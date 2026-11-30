@@ -13,7 +13,7 @@
  "rows": [
   {
    "week": "Week 1",
-   "day": "Day 1 - Full Body A",
+   "day": "Day 1",
    "exerciseName": "Back Squat",
    "sets": 4,
    "reps": "6",
@@ -24,7 +24,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 1 - Full Body A",
+   "day": "Day 1",
    "exerciseName": "Bench Press",
    "sets": 3,
    "reps": "8-10",
@@ -35,7 +35,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 1 - Full Body A",
+   "day": "Day 1",
    "exerciseName": "Barbell Row",
    "sets": 3,
    "reps": "10-12",
@@ -46,7 +46,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 1 - Full Body A",
+   "day": "Day 1",
    "exerciseName": "Barbell Hip Thrust",
    "sets": 3,
    "reps": "10-12",
@@ -57,7 +57,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 1 - Full Body A",
+   "day": "Day 1",
    "exerciseName": "Pallof Press",
    "sets": 3,
    "reps": "10-12",
@@ -68,7 +68,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 2 - Full Body B",
+   "day": "Day 2",
    "exerciseName": "Trap Bar Deadlift",
    "sets": 4,
    "reps": "6",
@@ -79,7 +79,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 2 - Full Body B",
+   "day": "Day 2",
    "exerciseName": "Overhead Press",
    "sets": 3,
    "reps": "8-10",
@@ -90,7 +90,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 2 - Full Body B",
+   "day": "Day 2",
    "exerciseName": "Chin-Up",
    "sets": 3,
    "reps": "10-12",
@@ -101,7 +101,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 2 - Full Body B",
+   "day": "Day 2",
    "exerciseName": "Bulgarian Split Squat",
    "sets": 3,
    "reps": "10-12",
@@ -112,7 +112,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 2 - Full Body B",
+   "day": "Day 2",
    "exerciseName": "Farmer's Carry",
    "sets": 3,
    "reps": null,
@@ -123,7 +123,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 3 - Full Body C",
+   "day": "Day 3",
    "exerciseName": "Goblet Squat",
    "sets": 4,
    "reps": "6",
@@ -134,7 +134,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 3 - Full Body C",
+   "day": "Day 3",
    "exerciseName": "Dumbbell Bench Press",
    "sets": 3,
    "reps": "8-10",
@@ -145,7 +145,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 3 - Full Body C",
+   "day": "Day 3",
    "exerciseName": "Seated Cable Row",
    "sets": 3,
    "reps": "10-12",
@@ -156,7 +156,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 3 - Full Body C",
+   "day": "Day 3",
    "exerciseName": "Dumbbell RDL",
    "sets": 3,
    "reps": "10-12",
@@ -167,7 +167,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 3 - Full Body C",
+   "day": "Day 3",
    "exerciseName": "Dead Bug",
    "sets": 3,
    "reps": "10-12",
@@ -768,10 +768,10 @@
  "extraRows": 0,
  "usage": {
   "calls": 1,
-  "inputTokens": 1305,
-  "outputTokens": 1350,
-  "costUsd": 0.01611,
-  "ms": 9151
+  "inputTokens": 1593,
+  "outputTokens": 1444,
+  "costUsd": 0.017626,
+  "ms": 10309
  },
- "ms": 9155
+ "ms": 10314
 }

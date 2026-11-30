@@ -24,54 +24,68 @@
   "goal": "strength"
  },
  "plan": {
-  "slots": 6,
-  "daysPerWeek": 3,
+  "slots": 8,
+  "daysPerWeek": 4,
   "weeks": 2
  },
- "athleteId": "a0d17000-0000-4000-8000-000000000279",
+ "athleteId": "a0d17000-0000-4000-8000-000000000263",
  "stopped": null,
  "dayLog": [
   {
    "week": 1,
    "day": 1,
    "status": 200,
-   "ms": 18023,
+   "ms": 27208,
    "title": "Lower Body Strength"
   },
   {
    "week": 1,
    "day": 2,
    "status": 200,
-   "ms": 13847,
+   "ms": 18707,
    "title": "Upper Body Strength"
   },
   {
    "week": 1,
    "day": 3,
    "status": 200,
-   "ms": 27329,
-   "title": "Full Body Strength"
+   "ms": 5845,
+   "title": "Lower Body Strength (Posterior Chain Focus)"
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "status": 200,
+   "ms": 27703,
+   "title": "Upper Body Strength (Volume Focus)"
   },
   {
    "week": 2,
    "day": 1,
    "status": 200,
-   "ms": 16534,
+   "ms": 15490,
    "title": "Lower Body Strength"
   },
   {
    "week": 2,
    "day": 2,
    "status": 200,
-   "ms": 12919,
+   "ms": 4604,
    "title": "Upper Body Strength"
   },
   {
    "week": 2,
    "day": 3,
    "status": 200,
-   "ms": 38274,
-   "title": "Full Body Strength"
+   "ms": 4430,
+   "title": "Lower Body Strength (Posterior Chain Focus)"
+  },
+  {
+   "week": 2,
+   "day": 4,
+   "status": 200,
+   "ms": 4769,
+   "title": "Upper Body Strength (Volume Focus)"
   }
  ],
  "kept": [],
@@ -86,17 +100,7 @@
      "sets": 4,
      "reps": "5",
      "rpe": 7,
-     "restSec": 120,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Leg Press",
-     "sets": 3,
-     "reps": "8-10",
-     "rpe": 7,
-     "restSec": 90,
+     "restSec": 180,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -104,7 +108,17 @@
     {
      "name": "Bulgarian Split Squat",
      "sets": 3,
-     "reps": "8-10",
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Leg Press",
+     "sets": 3,
+     "reps": "10",
      "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
@@ -114,7 +128,7 @@
     {
      "name": "Lying Leg Curl",
      "sets": 3,
-     "reps": "10-12",
+     "reps": "12",
      "rpe": 7,
      "restSec": 60,
      "restMaxSec": null,
@@ -124,31 +138,21 @@
     {
      "name": "Standing Calf Raises",
      "sets": 3,
-     "reps": "12-15",
-     "rpe": 7,
+     "reps": "12",
+     "rpe": 6,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Hanging Leg Raise",
+     "name": "Cable Standing Pallof Press",
      "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Plank",
-     "sets": 3,
-     "reps": null,
-     "rpe": null,
+     "reps": "12",
+     "rpe": 6,
      "restSec": 45,
      "restMaxSec": null,
-     "timeSec": 45,
+     "timeSec": null,
      "weight": null
     }
    ]
@@ -161,9 +165,9 @@
     {
      "name": "Dumbbell Bench Press",
      "sets": 4,
-     "reps": "6-8",
-     "rpe": null,
-     "restSec": 90,
+     "reps": "6",
+     "rpe": 7,
+     "restSec": 150,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -171,9 +175,9 @@
     {
      "name": "Chest Supported Row",
      "sets": 4,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -181,9 +185,9 @@
     {
      "name": "Standing Dumbbell Press",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 75,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -191,8 +195,8 @@
     {
      "name": "Pull-Up",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
+     "reps": "8",
+     "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
@@ -201,18 +205,8 @@
     {
      "name": "Dumbbell Lateral Raise",
      "sets": 3,
-     "reps": "12-15",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Curl",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
+     "reps": "12",
+     "rpe": 6,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
@@ -221,21 +215,21 @@
     {
      "name": "Tricep Pushdown",
      "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
+     "reps": "12",
+     "rpe": 6,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Plank",
+     "name": "Dumbbell Curl",
      "sets": 3,
-     "reps": null,
-     "rpe": null,
-     "restSec": 45,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
-     "timeSec": 45,
+     "timeSec": null,
      "weight": null
     }
    ]
@@ -243,24 +237,111 @@
   {
    "week": 1,
    "day": 3,
-   "title": "Full Body Strength",
+   "title": "Lower Body Strength (Posterior Chain Focus)",
    "exercises": [
     {
-     "name": "Goblet Squat",
+     "name": "Trap Bar Deadlift",
      "sets": 4,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
+     "reps": "5",
+     "rpe": 8,
+     "restSec": 150,
+     "restMaxSec": 180,
      "timeSec": null,
      "weight": null
     },
     {
      "name": "Dumbbell Romanian Deadlift",
      "sets": 3,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Step Up",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hamstring Curl Machine",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": 90,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hip Thrust",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Calf Raises (Bent Leg)",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Banded Standing Pallof Press",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 6,
+     "restSec": 45,
+     "restMaxSec": 60,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "title": "Upper Body Strength (Volume Focus)",
+   "exercises": [
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 4,
+     "reps": "6-8",
+     "rpe": 7,
+     "restSec": 180,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chin-Up",
+     "sets": 4,
+     "reps": "6-8",
+     "rpe": 7,
+     "restSec": 150,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Alternating Dumbbell Shoulder Press",
+     "sets": 3,
      "reps": "8-10",
-     "rpe": null,
-     "restSec": null,
+     "rpe": 7,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -268,61 +349,41 @@
     {
      "name": "Seated Cable Row",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Incline Dumbbell Bench Press",
-     "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Cable Lat Pulldown",
-     "sets": 3,
      "reps": "10-12",
-     "rpe": null,
-     "restSec": null,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Lateral Raise",
+     "name": "Cable Rear Delt Flyes",
      "sets": 3,
      "reps": "12-15",
-     "rpe": null,
-     "restSec": null,
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Hanging Leg Raise",
+     "name": "Cable Bicep Curls",
      "sets": 3,
      "reps": "10-12",
-     "rpe": null,
-     "restSec": null,
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Plank",
+     "name": "Cable Tricep Pushdown (Rope)",
      "sets": 3,
-     "reps": null,
-     "rpe": null,
-     "restSec": null,
+     "reps": "12-15",
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
-     "timeSec": 30,
+     "timeSec": null,
      "weight": null
     }
    ]
@@ -336,17 +397,17 @@
      "name": "Trap Bar Deadlift",
      "sets": 4,
      "reps": "5",
-     "rpe": null,
-     "restSec": 120,
+     "rpe": 7.5,
+     "restSec": 180,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Walking Lunge",
+     "name": "Dumbbell Step Up",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
+     "reps": "9",
+     "rpe": 7.5,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
@@ -355,51 +416,41 @@
     {
      "name": "Leg Press",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
+     "reps": "12",
+     "rpe": 7.5,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Standing Hamstring Curl",
+     "name": "Lying Leg Curl",
      "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
+     "reps": "12",
+     "rpe": 7.5,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Single Leg Calf Raise",
+     "name": "Standing Calf Raises",
      "sets": 3,
-     "reps": "12-15",
-     "rpe": null,
+     "reps": "14",
+     "rpe": 6.5,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Hanging Leg Raise",
+     "name": "Cable Standing Pallof Press",
      "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": 60,
+     "reps": "12",
+     "rpe": 6.5,
+     "restSec": 45,
      "restMaxSec": null,
      "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Plank",
-     "sets": 3,
-     "reps": null,
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": 30,
      "weight": null
     }
    ]
@@ -412,9 +463,9 @@
     {
      "name": "Dumbbell Bench Press",
      "sets": 4,
-     "reps": "6-8",
-     "rpe": null,
-     "restSec": 90,
+     "reps": "6",
+     "rpe": 7.5,
+     "restSec": 150,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -422,9 +473,9 @@
     {
      "name": "Chest Supported Row",
      "sets": 4,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
+     "reps": "8",
+     "rpe": 7.5,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -432,9 +483,9 @@
     {
      "name": "Standing Dumbbell Press",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
+     "reps": "8",
+     "rpe": 7.5,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -442,8 +493,8 @@
     {
      "name": "Pull-Up",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
+     "reps": "9",
+     "rpe": 7.5,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
@@ -452,18 +503,8 @@
     {
      "name": "Dumbbell Lateral Raise",
      "sets": 3,
-     "reps": "12-15",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Curl",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
+     "reps": "12",
+     "rpe": 6.5,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
@@ -472,21 +513,21 @@
     {
      "name": "Tricep Pushdown",
      "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
+     "reps": "12",
+     "rpe": 6.5,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Plank",
+     "name": "Dumbbell Curl",
      "sets": 3,
-     "reps": null,
-     "rpe": null,
-     "restSec": 45,
+     "reps": "10",
+     "rpe": 6.5,
+     "restSec": 60,
      "restMaxSec": null,
-     "timeSec": 45,
+     "timeSec": null,
      "weight": null
     }
    ]
@@ -494,144 +535,221 @@
   {
    "week": 2,
    "day": 3,
-   "title": "Full Body Strength",
+   "title": "Lower Body Strength (Posterior Chain Focus)",
    "exercises": [
     {
-     "name": "Dumbbell Step Up",
+     "name": "Trap Bar Deadlift",
      "sets": 4,
-     "reps": "8-10",
-     "rpe": null,
+     "reps": "5",
+     "rpe": 8,
+     "restSec": 150,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "9",
+     "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Single Leg Romanian Deadlift",
+     "name": "Dumbbell Step Up",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 75,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Chest Supported Row",
-     "sets": 4,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 75,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Alternating Incline Dumbbell Bench Press",
+     "name": "Hamstring Curl Machine",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 75,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Pull-Up",
-     "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 75,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Lateral Raise",
-     "sets": 3,
-     "reps": "12-15",
-     "rpe": null,
+     "reps": "12",
+     "rpe": 7,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Hanging Leg Raise",
+     "name": "Hip Thrust",
      "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
+     "reps": "11",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Calf Raises (Bent Leg)",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 7,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Plank",
+     "name": "Banded Standing Pallof Press",
      "sets": 3,
-     "reps": null,
-     "rpe": null,
+     "reps": "12",
+     "rpe": 6,
      "restSec": 45,
      "restMaxSec": null,
-     "timeSec": 30,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "day": 4,
+   "title": "Upper Body Strength (Volume Focus)",
+   "exercises": [
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 4,
+     "reps": "6-8",
+     "rpe": 7.5,
+     "restSec": 180,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chin-Up",
+     "sets": 4,
+     "reps": "6-8",
+     "rpe": 7.5,
+     "restSec": 150,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Alternating Dumbbell Shoulder Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": 7.5,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Cable Row",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 7.5,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Rear Delt Flyes",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": 6.5,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Bicep Curls",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 6.5,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Tricep Pushdown (Rope)",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": 6.5,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
      "weight": null
     }
    ]
   }
  ],
- "programText": "Week 1, Day 1: Lower Body Strength\n- Trap Bar Deadlift: 4 x 5, RPE 7, rest 120s\n- Leg Press: 3 x 8-10, RPE 7, rest 90s\n- Bulgarian Split Squat: 3 x 8-10, RPE 7, rest 90s\n- Lying Leg Curl: 3 x 10-12, RPE 7, rest 60s\n- Standing Calf Raises: 3 x 12-15, RPE 7, rest 60s\n- Hanging Leg Raise: 3 x 10-12, rest 60s\n- Plank: 3 x 45s, rest 45s\n\nWeek 1, Day 2: Upper Body Strength\n- Dumbbell Bench Press: 4 x 6-8, rest 90s\n- Chest Supported Row: 4 x 8-10, rest 90s\n- Standing Dumbbell Press: 3 x 8-10, rest 75s\n- Pull-Up: 3 x 8-10, rest 90s\n- Dumbbell Lateral Raise: 3 x 12-15, rest 60s\n- Dumbbell Curl: 3 x 10-12, rest 60s\n- Tricep Pushdown: 3 x 10-12, rest 60s\n- Plank: 3 x 45s, rest 45s\n\nWeek 1, Day 3: Full Body Strength\n- Goblet Squat: 4 x 8-10\n- Dumbbell Romanian Deadlift: 3 x 8-10\n- Seated Cable Row: 3 x 8-10\n- Incline Dumbbell Bench Press: 3 x 8-10\n- Cable Lat Pulldown: 3 x 10-12\n- Dumbbell Lateral Raise: 3 x 12-15\n- Hanging Leg Raise: 3 x 10-12\n- Plank: 3 x 30s\n\nWeek 2, Day 1: Lower Body Strength\n- Trap Bar Deadlift: 4 x 5, rest 120s\n- Dumbbell Walking Lunge: 3 x 8-10, rest 90s\n- Leg Press: 3 x 8-10, rest 90s\n- Standing Hamstring Curl: 3 x 10-12, rest 60s\n- Single Leg Calf Raise: 3 x 12-15, rest 60s\n- Hanging Leg Raise: 3 x 10-12, rest 60s\n- Plank: 3 x 30s, rest 60s\n\nWeek 2, Day 2: Upper Body Strength\n- Dumbbell Bench Press: 4 x 6-8, rest 90s\n- Chest Supported Row: 4 x 8-10, rest 90s\n- Standing Dumbbell Press: 3 x 8-10, rest 90s\n- Pull-Up: 3 x 8-10, rest 90s\n- Dumbbell Lateral Raise: 3 x 12-15, rest 60s\n- Dumbbell Curl: 3 x 10-12, rest 60s\n- Tricep Pushdown: 3 x 10-12, rest 60s\n- Plank: 3 x 45s, rest 45s\n\nWeek 2, Day 3: Full Body Strength\n- Dumbbell Step Up: 4 x 8-10, rest 90s\n- Single Leg Romanian Deadlift: 3 x 8-10, rest 75s\n- Chest Supported Row: 4 x 8-10, rest 75s\n- Alternating Incline Dumbbell Bench Press: 3 x 8-10, rest 75s\n- Pull-Up: 3 x 8-10, rest 75s\n- Dumbbell Lateral Raise: 3 x 12-15, rest 60s\n- Hanging Leg Raise: 3 x 10-12, rest 60s\n- Plank: 3 x 30s, rest 45s",
+ "programText": "Week 1, Day 1: Lower Body Strength\n- Trap Bar Deadlift: 4 x 5, RPE 7, rest 180s\n- Bulgarian Split Squat: 3 x 8, RPE 7, rest 90s\n- Leg Press: 3 x 10, RPE 7, rest 90s\n- Lying Leg Curl: 3 x 12, RPE 7, rest 60s\n- Standing Calf Raises: 3 x 12, RPE 6, rest 60s\n- Cable Standing Pallof Press: 3 x 12, RPE 6, rest 45s\n\nWeek 1, Day 2: Upper Body Strength\n- Dumbbell Bench Press: 4 x 6, RPE 7, rest 150s\n- Chest Supported Row: 4 x 8, RPE 7, rest 120s\n- Standing Dumbbell Press: 3 x 8, RPE 7, rest 120s\n- Pull-Up: 3 x 8, RPE 7, rest 90s\n- Dumbbell Lateral Raise: 3 x 12, RPE 6, rest 60s\n- Tricep Pushdown: 3 x 12, RPE 6, rest 60s\n- Dumbbell Curl: 3 x 10, RPE 6, rest 60s\n\nWeek 1, Day 3: Lower Body Strength (Posterior Chain Focus)\n- Trap Bar Deadlift: 4 x 5, RPE 8, rest 150-180s\n- Dumbbell Romanian Deadlift: 3 x 8, RPE 7, rest 90s\n- Dumbbell Step Up: 3 x 10, RPE 7, rest 90s\n- Hamstring Curl Machine: 3 x 12, RPE 7, rest 60-90s\n- Hip Thrust: 3 x 10, RPE 7, rest 90s\n- Single Leg Calf Raises (Bent Leg): 3 x 12, RPE 7, rest 60s\n- Banded Standing Pallof Press: 3 x 12, RPE 6, rest 45-60s\n\nWeek 1, Day 4: Upper Body Strength (Volume Focus)\n- Incline Dumbbell Bench Press: 4 x 6-8, RPE 7, rest 180s\n- Chin-Up: 4 x 6-8, RPE 7, rest 150s\n- Alternating Dumbbell Shoulder Press: 3 x 8-10, RPE 7, rest 120s\n- Seated Cable Row: 3 x 10-12, RPE 7, rest 90s\n- Cable Rear Delt Flyes: 3 x 12-15, RPE 6, rest 60s\n- Cable Bicep Curls: 3 x 10-12, RPE 6, rest 60s\n- Cable Tricep Pushdown (Rope): 3 x 12-15, RPE 6, rest 60s\n\nWeek 2, Day 1: Lower Body Strength\n- Trap Bar Deadlift: 4 x 5, RPE 7.5, rest 180s\n- Dumbbell Step Up: 3 x 9, RPE 7.5, rest 90s\n- Leg Press: 3 x 12, RPE 7.5, rest 90s\n- Lying Leg Curl: 3 x 12, RPE 7.5, rest 60s\n- Standing Calf Raises: 3 x 14, RPE 6.5, rest 60s\n- Cable Standing Pallof Press: 3 x 12, RPE 6.5, rest 45s\n\nWeek 2, Day 2: Upper Body Strength\n- Dumbbell Bench Press: 4 x 6, RPE 7.5, rest 150s\n- Chest Supported Row: 4 x 8, RPE 7.5, rest 120s\n- Standing Dumbbell Press: 3 x 8, RPE 7.5, rest 120s\n- Pull-Up: 3 x 9, RPE 7.5, rest 90s\n- Dumbbell Lateral Raise: 3 x 12, RPE 6.5, rest 60s\n- Tricep Pushdown: 3 x 12, RPE 6.5, rest 60s\n- Dumbbell Curl: 3 x 10, RPE 6.5, rest 60s\n\nWeek 2, Day 3: Lower Body Strength (Posterior Chain Focus)\n- Trap Bar Deadlift: 4 x 5, RPE 8, rest 150s\n- Dumbbell Romanian Deadlift: 3 x 9, RPE 7, rest 90s\n- Dumbbell Step Up: 3 x 10, RPE 7, rest 90s\n- Hamstring Curl Machine: 3 x 12, RPE 7, rest 60s\n- Hip Thrust: 3 x 11, RPE 7, rest 90s\n- Single Leg Calf Raises (Bent Leg): 3 x 12, RPE 7, rest 60s\n- Banded Standing Pallof Press: 3 x 12, RPE 6, rest 45s\n\nWeek 2, Day 4: Upper Body Strength (Volume Focus)\n- Incline Dumbbell Bench Press: 4 x 6-8, RPE 7.5, rest 180s\n- Chin-Up: 4 x 6-8, RPE 7.5, rest 150s\n- Alternating Dumbbell Shoulder Press: 3 x 8-10, RPE 7.5, rest 120s\n- Seated Cable Row: 3 x 10-12, RPE 7.5, rest 90s\n- Cable Rear Delt Flyes: 3 x 12-15, RPE 6.5, rest 60s\n- Cable Bicep Curls: 3 x 10-12, RPE 6.5, rest 60s\n- Cable Tricep Pushdown (Rope): 3 x 12-15, RPE 6.5, rest 60s",
  "auto": {
   "daysWanted": 8,
-  "daysBuilt": 6,
-  "week1Days": 3,
+  "daysBuilt": 8,
+  "week1Days": 4,
   "mobilityWanted": 0,
   "mobilityBuilt": 0,
   "mobilityDayNumbers": [],
-  "exercises": 46,
+  "exercises": 54,
   "notInLibrary": [],
   "equipmentViolations": [],
   "forbidHits": [],
   "youthRpeOver8": null,
   "rpeOutOfRange": 0,
-  "noRest": 7,
+  "noRest": 0,
   "minutes": [
    {
     "week": 1,
     "day": 1,
-    "minutes": 49
+    "minutes": 45
    },
    {
     "week": 1,
     "day": 2,
-    "minutes": 57
+    "minutes": 54
    },
    {
     "week": 1,
+    "day": 3,
+    "minutes": 50
+   },
+   {
+    "week": 1,
+    "day": 4,
+    "minutes": 61
+   },
+   {
+    "week": 2,
+    "day": 1,
+    "minutes": 46
+   },
+   {
+    "week": 2,
+    "day": 2,
+    "minutes": 54
+   },
+   {
+    "week": 2,
     "day": 3,
     "minutes": 51
    },
    {
     "week": 2,
-    "day": 1,
-    "minutes": 49
-   },
-   {
-    "week": 2,
-    "day": 2,
-    "minutes": 57
-   },
-   {
-    "week": 2,
-    "day": 3,
-    "minutes": 55
+    "day": 4,
+    "minutes": 61
    }
   ],
   "overTime": [],
   "setsByCategory": {
-   "Legs": 23,
-   "Core": 15,
-   "Push": 19,
-   "Pull": 16
+   "Legs": 35,
+   "Core": 6,
+   "Push": 23,
+   "Pull": 23
   },
   "patternsByDay": [
    {
@@ -639,12 +757,11 @@
     "title": "Lower Body Strength",
     "patterns": [
      "Hinge",
-     "Squat",
      "Lunge",
+     "Squat",
      "Hinge",
      "?",
-     "Core: Flexion",
-     "Core: Stability"
+     "Core: Anti-rotation"
     ]
    },
    {
@@ -656,82 +773,92 @@
      "Vertical Press",
      "Vertical Pull",
      "Vertical Press",
-     "Elbow Flexion (Biceps)",
      "?",
-     "Core: Stability"
+     "Elbow Flexion (Biceps)"
     ]
    },
    {
     "day": 3,
-    "title": "Full Body Strength",
+    "title": "Lower Body Strength (Posterior Chain Focus)",
     "patterns": [
-     "Squat",
      "Hinge",
-     "Horizontal Pull",
+     "Hinge",
+     "?",
+     "?",
+     "Hinge",
+     "?",
+     "?"
+    ]
+   },
+   {
+    "day": 4,
+    "title": "Upper Body Strength (Volume Focus)",
+    "patterns": [
      "Horizontal Press",
      "Vertical Pull",
      "Vertical Press",
-     "Core: Flexion",
-     "Core: Stability"
+     "Horizontal Pull",
+     "?",
+     "?",
+     "?"
     ]
    }
   ],
   "progression": {
-   "compared": 3,
-   "changed": 2,
-   "sameNames": 1
+   "compared": 4,
+   "changed": 4,
+   "sameNames": 3
   },
   "flags": [
-   "\"Bulgarian Split Squat\" (Week 1, Day 1) contains \"squat\", which your description said to leave out.",
-   "\"Goblet Squat\" (Week 1, Day 3) contains \"squat\", which your description said to leave out."
+   "\"Bulgarian Split Squat\" (Week 1, Day 1) contains \"squat\", which your description said to leave out."
   ]
  },
  "usage": {
-  "calls": 11,
-  "inputTokens": 55654,
-  "outputTokens": 14008,
-  "costUsd": 0.251388,
-  "ms": 121778
+  "calls": 12,
+  "inputTokens": 71223,
+  "outputTokens": 12207,
+  "costUsd": 0.26451600000000003,
+  "ms": 105150
  },
- "ms": 126927,
- "dbWrites": 98,
- "libraryReads": 40,
+ "ms": 108758,
+ "dbWrites": 116,
+ "libraryReads": 48,
  "grade": {
-  "requestKept": 2,
+  "requestKept": 5,
   "constraintsKept": 5,
   "exerciseChoice": 4,
-  "volumeIntensity": 3,
-  "progression": 2,
-  "overall": 3,
+  "volumeIntensity": 4,
+  "progression": 4,
+  "overall": 4,
   "issues": [
    {
-    "severity": "HIGH",
-    "text": "Only 6 of the 8 planned sessions were built (3 days/week x 2 weeks) instead of the requested 4-day/week split, leaving the program incomplete."
+    "severity": "MEDIUM",
+    "text": "Trap Bar Deadlift is programmed as the main heavy lift on both lower-body days each week at nearly identical volume/intensity, creating repeated heavy spinal loading that's riskier for a client with a back history, even though trap bar is the cleared variant."
    },
    {
     "severity": "MEDIUM",
-    "text": "Week 2 is not a true progression: sets, reps and RPE are nearly identical to Week 1, with only lateral exercise swaps (e.g., Bulgarian split squat → walking lunge) rather than increased load/effort."
-   },
-   {
-    "severity": "MEDIUM",
-    "text": "RPE is missing entirely for Day 2, Day 3, and several Week 2 exercises, breaking the required RPE 5-9 guidance for almost every lift."
+    "text": "Upper-body days (Day2 ~49min, Day4 ~53min of pure work+rest) leave almost no margin for warm-up or transitions within the 60-minute cap."
    },
    {
     "severity": "LOW",
-    "text": "Core finishers (hanging leg raise, plank) are repeated nearly verbatim every session with no variation or progression in difficulty."
+    "text": "Weekly posterior-chain/hamstring volume (deadlift x2, RDL, hip thrust, two leg curl variants) sits near 20 sets, at the very top of the advanced range, which is a lot of hip-hinge loading for a back-sensitive client."
    },
    {
     "severity": "LOW",
-    "text": "Day 3 'Full Body' sessions overlap heavily with Day 1/2 patterns (press, row, hip hinge) rather than offering distinct full-body stimulus."
+    "text": "Cable Pallof Press and Banded Pallof Press on the two lower days are nearly redundant core work rather than varied anti-rotation/anti-extension patterns."
+   },
+   {
+    "severity": "LOW",
+    "text": "No loaded carry pattern included despite advanced level and full gym access, leaving the weekly movement spread slightly incomplete."
    }
   ],
-  "summary": "The program respects the no-barbell-squat/back constraint well and picks sensible exercises, but it delivers only 6 of the requested 8 sessions, lacks consistent RPE data, and shows little real week-to-week progression.",
+  "summary": "A well-structured, constraint-respecting 4-day program with good exercise balance and sensible week-2 progression, but it leans on the trap bar deadlift twice weekly and runs close to the 60-minute cap on upper-body days.",
   "usage": {
    "calls": 1,
-   "inputTokens": 2173,
-   "outputTokens": 1863,
-   "costUsd": 0.022976,
-   "ms": 21914
+   "inputTokens": 2865,
+   "outputTokens": 5429,
+   "costUsd": 0.06002,
+   "ms": 60867
   }
  }
 }

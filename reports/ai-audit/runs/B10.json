@@ -21,28 +21,28 @@
   "daysPerWeek": 3,
   "weeks": 1
  },
- "athleteId": "a0d17000-0000-4000-8000-0000000004a8",
+ "athleteId": "a0d17000-0000-4000-8000-000000000491",
  "stopped": null,
  "dayLog": [
   {
    "week": 1,
    "day": 1,
    "status": 200,
-   "ms": 7368,
+   "ms": 14714,
    "title": "Full Body"
   },
   {
    "week": 1,
    "day": 2,
    "status": 200,
-   "ms": 4524,
+   "ms": 10408,
    "title": "Full Body"
   },
   {
    "week": 1,
    "day": 3,
    "status": 200,
-   "ms": 15947,
+   "ms": 13398,
    "title": "Full Body"
   }
  ],
@@ -54,31 +54,11 @@
    "title": "Full Body",
    "exercises": [
     {
-     "name": "Treadmill",
-     "sets": 1,
-     "reps": null,
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
-     "timeSec": 300,
-     "weight": null
-    },
-    {
      "name": "Goblet Squat",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Romanian Deadlift",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -87,8 +67,8 @@
      "name": "Dumbbell Bench Press",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -97,18 +77,28 @@
      "name": "Dumbbell One Arm Row",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Cable Standing Pallof Press",
+     "name": "Dumbbell Romanian Deadlift",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": 45,
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Lat Pulldown",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 6,
+     "restSec": 75,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -131,73 +121,63 @@
    "title": "Full Body",
    "exercises": [
     {
-     "name": "Treadmill",
-     "sets": 1,
+     "name": "Dumbbell Walking Lunge",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Dumbbell Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Cable Row",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "B Stance RDL",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": 3,
+     "reps": "15",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
      "reps": null,
      "rpe": null,
      "restSec": null,
      "restMaxSec": null,
-     "timeSec": 300,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Split Squat",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Reverse Lunge",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Incline Dumbbell Bench Press",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Cable Lat Pulldown",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Lateral Raise",
-     "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Cable Woodchop",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": null,
+     "timeSec": 30,
      "weight": null
     }
    ]
@@ -208,81 +188,61 @@
    "title": "Full Body",
    "exercises": [
     {
-     "name": "Treadmill",
-     "sets": 1,
-     "reps": null,
-     "rpe": null,
-     "restSec": null,
+     "name": "Dumbbell Split Squat",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
-     "timeSec": 300,
+     "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Step Up",
+     "name": "Dumbbell Seated Arnold Press",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Arm Cable Lat Pulldown (45 Degree Angle)",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": 90,
      "timeSec": null,
      "weight": null
     },
     {
      "name": "Single Leg Romanian Deadlift",
      "sets": 3,
-     "reps": "8",
-     "rpe": null,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Rear Delt Flyes",
+     "sets": 3,
+     "reps": "15",
+     "rpe": 6,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Alternating Dumbbell Flat Bench Press",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Seated Cable Row",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Shoulder Z Press",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Cable Woodchop",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Plank",
+     "name": "Hollow Body Hold",
      "sets": 3,
      "reps": null,
      "rpe": null,
-     "restSec": 45,
+     "restSec": null,
      "restMaxSec": null,
      "timeSec": 30,
      "weight": null
@@ -290,7 +250,7 @@
    ]
   }
  ],
- "programText": "Week 1, Day 1: Full Body\n- Treadmill: 1 x 300s\n- Goblet Squat: 3 x 10, rest 60s\n- Dumbbell Romanian Deadlift: 3 x 10, rest 60s\n- Dumbbell Bench Press: 3 x 10, rest 60s\n- Dumbbell One Arm Row: 3 x 10, rest 60s\n- Cable Standing Pallof Press: 3 x 10, rest 45s\n- Plank: 3 x 30s, rest 45s\n\nWeek 1, Day 2: Full Body\n- Treadmill: 1 x 300s\n- Dumbbell Split Squat: 3 x 10, rest 60s\n- Dumbbell Reverse Lunge: 3 x 10, rest 60s\n- Incline Dumbbell Bench Press: 3 x 10, rest 60s\n- Cable Lat Pulldown: 3 x 10, rest 60s\n- Dumbbell Lateral Raise: 3 x 12, rest 45s\n- Cable Woodchop: 3 x 10, rest 45s\n\nWeek 1, Day 3: Full Body\n- Treadmill: 1 x 300s\n- Dumbbell Step Up: 3 x 10, rest 60s\n- Single Leg Romanian Deadlift: 3 x 8, rest 60s\n- Alternating Dumbbell Flat Bench Press: 3 x 10, rest 60s\n- Seated Cable Row: 3 x 10, rest 60s\n- Dumbbell Shoulder Z Press: 3 x 10, rest 60s\n- Cable Woodchop: 3 x 10, rest 45s\n- Plank: 3 x 30s, rest 45s",
+ "programText": "Week 1, Day 1: Full Body\n- Goblet Squat: 3 x 10, RPE 7, rest 90s\n- Dumbbell Bench Press: 3 x 10, RPE 7, rest 90s\n- Dumbbell One Arm Row: 3 x 10, RPE 7, rest 90s\n- Dumbbell Romanian Deadlift: 3 x 10, RPE 7, rest 90s\n- Cable Lat Pulldown: 3 x 12, RPE 6, rest 75s\n- Plank: 3 x 30s, rest 45s\n\nWeek 1, Day 2: Full Body\n- Dumbbell Walking Lunge: 3 x 10, RPE 7, rest 90s\n- Standing Dumbbell Press: 3 x 10, RPE 7, rest 90s\n- Seated Cable Row: 3 x 12, RPE 7, rest 90s\n- B Stance RDL: 3 x 10, RPE 7, rest 90s\n- Cable Face Pull: 3 x 15, RPE 6, rest 60s\n- Plank: 3 x 30s\n\nWeek 1, Day 3: Full Body\n- Dumbbell Split Squat: 3 x 10, RPE 7, rest 90s\n- Dumbbell Seated Arnold Press: 3 x 10, RPE 7, rest 90s\n- Single Arm Cable Lat Pulldown (45 Degree Angle): 3 x 12, RPE 7, rest 60-90s\n- Single Leg Romanian Deadlift: 3 x 10, RPE 7, rest 90s\n- Cable Rear Delt Flyes: 3 x 15, RPE 6, rest 60s\n- Hollow Body Hold: 3 x 30s",
  "auto": {
   "daysWanted": 3,
   "daysBuilt": 3,
@@ -298,7 +258,7 @@
   "mobilityWanted": 0,
   "mobilityBuilt": 0,
   "mobilityDayNumbers": [],
-  "exercises": 22,
+  "exercises": 18,
   "notInLibrary": [],
   "equipmentViolations": [],
   "forbidHits": [],
@@ -309,38 +269,36 @@
    {
     "week": 1,
     "day": 1,
-    "minutes": 42
+    "minutes": 40
    },
    {
     "week": 1,
     "day": 2,
-    "minutes": 42
+    "minutes": 41
    },
    {
     "week": 1,
     "day": 3,
-    "minutes": 47
+    "minutes": 40
    }
   ],
   "overTime": [],
   "setsByCategory": {
-   "Cardio/Mobility": 3,
    "Legs": 18,
-   "Push": 15,
-   "Pull": 9,
-   "Core": 15
+   "Push": 9,
+   "Pull": 18,
+   "Core": 9
   },
   "patternsByDay": [
    {
     "day": 1,
     "title": "Full Body",
     "patterns": [
-     "?",
      "Squat",
-     "Hinge",
      "Horizontal Press",
      "Horizontal Pull",
-     "Core: Anti-rotation",
+     "Hinge",
+     "Vertical Pull",
      "Core: Stability"
     ]
    },
@@ -348,26 +306,23 @@
     "day": 2,
     "title": "Full Body",
     "patterns": [
-     "?",
      "Lunge",
-     "Lunge",
-     "Horizontal Press",
-     "Vertical Pull",
      "Vertical Press",
-     "Core: Rotation"
+     "Horizontal Pull",
+     "?",
+     "?",
+     "Core: Stability"
     ]
    },
    {
     "day": 3,
     "title": "Full Body",
     "patterns": [
+     "Lunge",
      "?",
      "?",
      "Hinge",
-     "Horizontal Press",
-     "Horizontal Pull",
      "?",
-     "Core: Rotation",
      "Core: Stability"
     ]
    }
@@ -377,50 +332,46 @@
  },
  "usage": {
   "calls": 3,
-  "inputTokens": 13346,
-  "outputTokens": 3020,
-  "costUsd": 0.056892,
-  "ms": 26423
+  "inputTokens": 15500,
+  "outputTokens": 4240,
+  "costUsd": 0.07339999999999999,
+  "ms": 37166
  },
- "ms": 27840,
- "dbWrites": 47,
+ "ms": 38520,
+ "dbWrites": 39,
  "libraryReads": 15,
  "grade": {
   "requestKept": 5,
   "constraintsKept": 5,
-  "exerciseChoice": 4,
-  "volumeIntensity": 3,
+  "exerciseChoice": 5,
+  "volumeIntensity": 4,
   "progression": null,
   "overall": 4,
   "issues": [
    {
     "severity": "MEDIUM",
-    "text": "No RPE or intensity cues given anywhere in the program, leaving effort level undefined for an intermediate trainee."
+    "text": "Treadmill, though listed as available equipment, is never incorporated (no warm-up, conditioning, or cash-out use), leaving a usable piece of equipment unused across all 3 sessions."
    },
    {
     "severity": "LOW",
-    "text": "60s rest on primary compound lifts (squat, RDL, bench, row) is shorter than the typical 90-120s used for intermediate strength/hypertrophy work."
+    "text": "No explicit warm-up or cool-down protocol is included; with 18 working sets per day at 60-90s rests, the 45-minute cap is tight once a proper warm-up is added."
    },
    {
     "severity": "LOW",
-    "text": "Day 2 pairs split squat and reverse lunge back-to-back (both unilateral quad-dominant) with no hinge pattern that day, creating minor pattern redundancy/imbalance."
+    "text": "Weekly volume per movement pattern (~9 sets) sits at the low end of the intermediate hypertrophy range (10-20 sets), acceptable for a 3-day full-body hotel-gym plan but worth nudging up slightly."
    },
    {
     "severity": "LOW",
-    "text": "Core/anti-rotation volume (pallof press, woodchop x2, plank x2) totals ~15 sets across the week, more than needed relative to other accessory work."
-   },
-   {
-    "severity": "LOW",
-    "text": "Warm-up is limited to treadmill only; no dynamic mobility or activation work before loaded lifts."
+    "text": "Three different RDL-pattern variations (standard, B-stance, single-leg) across the week add technical complexity without any coaching cue to manage form carryover, though variety itself is fine."
    }
   ],
-  "summary": "A well-equipped, time-respecting full-body split with sensible pattern coverage, but it lacks explicit RPE targets and has slightly short rest periods and minor pattern redundancy that a coach would need to tighten up.",
+  "summary": "A well-balanced, equipment-appropriate full-body 3-day plan with sound exercise selection and reasonable volume, but it slightly underuses the treadmill and omits warm-up/cool-down guidance within the 45-minute cap.",
   "usage": {
    "calls": 1,
-   "inputTokens": 1439,
-   "outputTokens": 3395,
-   "costUsd": 0.036828,
-   "ms": 36706
+   "inputTokens": 1449,
+   "outputTokens": 2149,
+   "costUsd": 0.024388,
+   "ms": 22987
   }
  }
 }

@@ -13,7 +13,7 @@
  "rows": [
   {
    "week": "Week 1",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -24,7 +24,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Bench",
    "sets": 3,
    "reps": "8-10",
@@ -35,29 +35,31 @@
   },
   {
    "week": "Week 1",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Hip Thrust",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "Pallof Press",
    "sets": 3,
    "reps": "10-12",
@@ -68,7 +70,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Trap Bar DL",
    "sets": 4,
    "reps": "6",
@@ -79,7 +81,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "8-10",
@@ -90,29 +92,31 @@
   },
   {
    "week": "Week 1",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Chin ups",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Bulgarian SS",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Farmer Carry",
    "sets": 3,
    "reps": null,
@@ -123,7 +127,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "Goblet Sq",
    "sets": 4,
    "reps": "6",
@@ -134,7 +138,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "DB Bench Press",
    "sets": 3,
    "reps": "8-10",
@@ -145,29 +149,31 @@
   },
   {
    "week": "Week 1",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "Cable Row",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "DB RDL",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "Dead Bugs",
    "sets": 3,
    "reps": "10-12",
@@ -178,7 +184,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -189,7 +195,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Bench",
    "sets": 3,
    "reps": "8-10",
@@ -200,29 +206,31 @@
   },
   {
    "week": "Week 2",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Hip Thrust",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "Pallof Press",
    "sets": 3,
    "reps": "10-12",
@@ -233,7 +241,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Trap Bar DL",
    "sets": 4,
    "reps": "6",
@@ -244,7 +252,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "8-10",
@@ -255,29 +263,31 @@
   },
   {
    "week": "Week 2",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Chin ups",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Bulgarian SS",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Farmer Carry",
    "sets": 3,
    "reps": null,
@@ -288,7 +298,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "Goblet Sq",
    "sets": 4,
    "reps": "6",
@@ -299,7 +309,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "DB Bench Press",
    "sets": 3,
    "reps": "8-10",
@@ -310,29 +320,31 @@
   },
   {
    "week": "Week 2",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "Cable Row",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "DB RDL",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "Dead Bugs",
    "sets": 3,
    "reps": "10-12",
@@ -343,7 +355,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -354,7 +366,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Bench",
    "sets": 3,
    "reps": "8-10",
@@ -365,29 +377,31 @@
   },
   {
    "week": "Week 3",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 3",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Hip Thrust",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 3",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "Pallof Press",
    "sets": 3,
    "reps": "10-12",
@@ -398,7 +412,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Trap Bar DL",
    "sets": 4,
    "reps": "6",
@@ -409,7 +423,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "8-10",
@@ -420,29 +434,31 @@
   },
   {
    "week": "Week 3",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Chin ups",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 3",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Bulgarian SS",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 3",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Farmer Carry",
    "sets": 3,
    "reps": null,
@@ -453,7 +469,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "Goblet Sq",
    "sets": 4,
    "reps": "6",
@@ -464,7 +480,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "DB Bench Press",
    "sets": 3,
    "reps": "8-10",
@@ -475,29 +491,31 @@
   },
   {
    "week": "Week 3",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "Cable Row",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 3",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "DB RDL",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 3",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "Dead Bugs",
    "sets": 3,
    "reps": "10-12",
@@ -508,7 +526,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Back Squat",
    "sets": 3,
    "reps": "6",
@@ -519,7 +537,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Bench",
    "sets": 2,
    "reps": "8-10",
@@ -530,29 +548,31 @@
   },
   {
    "week": "Week 4",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Row",
    "sets": 2,
    "reps": "10-12",
    "weight": null,
    "rpe": null,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 4",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "BB Hip Thrust",
    "sets": 2,
    "reps": "10-12",
    "weight": null,
    "rpe": null,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 4",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "Pallof Press",
    "sets": 2,
    "reps": "10-12",
@@ -563,7 +583,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Trap Bar DL",
    "sets": 3,
    "reps": "6",
@@ -574,7 +594,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "OHP",
    "sets": 2,
    "reps": "8-10",
@@ -585,29 +605,31 @@
   },
   {
    "week": "Week 4",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Chin ups",
    "sets": 2,
    "reps": "10-12",
    "weight": null,
    "rpe": null,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 4",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Bulgarian SS",
    "sets": 2,
    "reps": "10-12",
    "weight": null,
    "rpe": null,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 4",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Farmer Carry",
    "sets": 2,
    "reps": null,
@@ -618,7 +640,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "Goblet Sq",
    "sets": 3,
    "reps": "6",
@@ -629,7 +651,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "DB Bench Press",
    "sets": 2,
    "reps": "8-10",
@@ -640,29 +662,31 @@
   },
   {
    "week": "Week 4",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "Cable Row",
    "sets": 2,
    "reps": "10-12",
    "weight": null,
    "rpe": null,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 4",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "DB RDL",
    "sets": 2,
    "reps": "10-12",
    "weight": null,
    "rpe": null,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 4",
-   "day": "D3",
+   "day": "Day 3",
    "exerciseName": "Dead Bugs",
    "sets": 2,
    "reps": "10-12",
@@ -715,11 +739,11 @@
   },
   {
    "raw": "Trap Bar DL",
-   "final": "Trap Bar DL",
-   "confidence": "none",
-   "score": 0.5,
+   "final": "Trap Bar Deadlift",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "OHP",
@@ -739,11 +763,11 @@
   },
   {
    "raw": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "confidence": "none",
-   "score": 0.16666666666666666,
+   "final": "Bulgarian Split Squat",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "Farmer Carry",
@@ -755,11 +779,11 @@
   },
   {
    "raw": "Goblet Sq",
-   "final": "Goblet Sq",
-   "confidence": "none",
-   "score": 0.3333333333333333,
+   "final": "Goblet Squat",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "DB Bench Press",
@@ -974,8 +998,8 @@
    "truth": "Trap Bar Deadlift",
    "written": "Trap Bar DL",
    "read": "Trap Bar DL",
-   "final": "Trap Bar DL",
-   "verdict": "new_but_existed",
+   "final": "Trap Bar Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1064,8 +1088,8 @@
    "truth": "Bulgarian Split Squat",
    "written": "Bulgarian SS",
    "read": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "verdict": "new_but_existed",
+   "final": "Bulgarian Split Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1124,8 +1148,8 @@
    "truth": "Goblet Squat",
    "written": "Goblet Sq",
    "read": "Goblet Sq",
-   "final": "Goblet Sq",
-   "verdict": "new_but_existed",
+   "final": "Goblet Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1424,8 +1448,8 @@
    "truth": "Trap Bar Deadlift",
    "written": "Trap Bar DL",
    "read": "Trap Bar DL",
-   "final": "Trap Bar DL",
-   "verdict": "new_but_existed",
+   "final": "Trap Bar Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1514,8 +1538,8 @@
    "truth": "Bulgarian Split Squat",
    "written": "Bulgarian SS",
    "read": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "verdict": "new_but_existed",
+   "final": "Bulgarian Split Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1574,8 +1598,8 @@
    "truth": "Goblet Squat",
    "written": "Goblet Sq",
    "read": "Goblet Sq",
-   "final": "Goblet Sq",
-   "verdict": "new_but_existed",
+   "final": "Goblet Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1874,8 +1898,8 @@
    "truth": "Trap Bar Deadlift",
    "written": "Trap Bar DL",
    "read": "Trap Bar DL",
-   "final": "Trap Bar DL",
-   "verdict": "new_but_existed",
+   "final": "Trap Bar Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1964,8 +1988,8 @@
    "truth": "Bulgarian Split Squat",
    "written": "Bulgarian SS",
    "read": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "verdict": "new_but_existed",
+   "final": "Bulgarian Split Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2024,8 +2048,8 @@
    "truth": "Goblet Squat",
    "written": "Goblet Sq",
    "read": "Goblet Sq",
-   "final": "Goblet Sq",
-   "verdict": "new_but_existed",
+   "final": "Goblet Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2324,8 +2348,8 @@
    "truth": "Trap Bar Deadlift",
    "written": "Trap Bar DL",
    "read": "Trap Bar DL",
-   "final": "Trap Bar DL",
-   "verdict": "new_but_existed",
+   "final": "Trap Bar Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2414,8 +2438,8 @@
    "truth": "Bulgarian Split Squat",
    "written": "Bulgarian SS",
    "read": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "verdict": "new_but_existed",
+   "final": "Bulgarian Split Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2474,8 +2498,8 @@
    "truth": "Goblet Squat",
    "written": "Goblet Sq",
    "read": "Goblet Sq",
-   "final": "Goblet Sq",
-   "verdict": "new_but_existed",
+   "final": "Goblet Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2622,10 +2646,10 @@
  "extraRows": 0,
  "usage": {
   "calls": 1,
-  "inputTokens": 1584,
-  "outputTokens": 5689,
-  "costUsd": 0.060058,
-  "ms": 38517
+  "inputTokens": 1872,
+  "outputTokens": 6199,
+  "costUsd": 0.065734,
+  "ms": 40110
  },
- "ms": 38517
+ "ms": 40110
 }

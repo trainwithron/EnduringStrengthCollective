@@ -21,29 +21,29 @@
   "daysPerWeek": 3,
   "weeks": 1
  },
- "athleteId": "a0d17000-0000-4000-8000-00000000039e",
+ "athleteId": "a0d17000-0000-4000-8000-0000000003aa",
  "stopped": null,
  "dayLog": [
   {
    "week": 1,
    "day": 1,
    "status": 200,
-   "ms": 9577,
-   "title": "Full Body"
+   "ms": 4077,
+   "title": "Full Body Bodyweight"
   },
   {
    "week": 1,
    "day": 2,
    "status": 200,
-   "ms": 4336,
-   "title": "Full Body"
+   "ms": 17553,
+   "title": "Full Body Bodyweight"
   },
   {
    "week": 1,
    "day": 3,
    "status": 200,
-   "ms": 12683,
-   "title": "Full Body"
+   "ms": 15245,
+   "title": "Full Body Bodyweight"
   }
  ],
  "kept": [],
@@ -51,33 +51,70 @@
   {
    "week": 1,
    "day": 1,
-   "title": "Full Body",
+   "title": "Full Body Bodyweight",
    "exercises": [
     {
      "name": "Bodyweight Squat Holds",
      "sets": 3,
      "reps": null,
-     "rpe": null,
-     "restSec": 45,
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
-     "timeSec": 30,
+     "timeSec": 60,
      "weight": null
     },
     {
-     "name": "Hand Release Push-Up",
+     "name": "Glute Bridge",
      "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
+     "reps": "12",
+     "rpe": 6,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Inverted Row",
+     "name": "Hand Release Push-Up",
      "sets": 3,
-     "reps": "10-12",
+     "reps": "8-10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": 6,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Walk",
+     "sets": 1,
+     "reps": null,
      "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 300,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Full Body Bodyweight",
+   "exercises": [
+    {
+     "name": "Cossack Squats",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": 6,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
@@ -86,9 +123,19 @@
     {
      "name": "Glute Bridge (Single Leg)",
      "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 45,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Burpee",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -98,63 +145,53 @@
      "sets": 3,
      "reps": null,
      "rpe": null,
-     "restSec": 45,
+     "restSec": null,
      "restMaxSec": null,
      "timeSec": 30,
      "weight": null
     },
     {
-     "name": "Burpee",
-     "sets": 3,
-     "reps": "10",
+     "name": "Walk",
+     "sets": 1,
+     "reps": null,
      "rpe": null,
-     "restSec": 60,
+     "restSec": null,
      "restMaxSec": null,
-     "timeSec": null,
+     "timeSec": 300,
      "weight": null
     }
    ]
   },
   {
    "week": 1,
-   "day": 2,
-   "title": "Full Body",
+   "day": 3,
+   "title": "Full Body Bodyweight",
    "exercises": [
     {
-     "name": "Dip",
-     "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Chin-Up",
-     "sets": 3,
-     "reps": "6-8",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Cossack Squats",
+     "name": "Step Up",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
+     "rpe": 6,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Glute Bridge",
+     "name": "Hip Thrust (Bodyweight)",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Sit-Up",
      "sets": 3,
      "reps": "15",
-     "rpe": null,
+     "rpe": 6,
      "restSec": 45,
      "restMaxSec": null,
      "timeSec": null,
@@ -171,86 +208,19 @@
      "weight": null
     },
     {
-     "name": "Jump Rope (Single Unders)",
-     "sets": 3,
+     "name": "Walk",
+     "sets": 1,
      "reps": null,
      "rpe": null,
-     "restSec": 30,
+     "restSec": null,
      "restMaxSec": null,
-     "timeSec": 45,
-     "weight": null
-    }
-   ]
-  },
-  {
-   "week": 1,
-   "day": 3,
-   "title": "Full Body",
-   "exercises": [
-    {
-     "name": "Pull-Up",
-     "sets": 3,
-     "reps": "6-8",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Deficit Push Ups",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Step Up",
-     "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Sit-Up",
-     "sets": 3,
-     "reps": "15",
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Superman Back Extensions",
-     "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Hollow Body Plank",
-     "sets": 3,
-     "reps": null,
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": 30,
+     "timeSec": 300,
      "weight": null
     }
    ]
   }
  ],
- "programText": "Week 1, Day 1: Full Body\n- Bodyweight Squat Holds: 3 x 30s, rest 45s\n- Hand Release Push-Up: 3 x 10-12, rest 60s\n- Inverted Row: 3 x 10-12, rest 60s\n- Glute Bridge (Single Leg): 3 x 12, rest 45s\n- Plank: 3 x 30s, rest 45s\n- Burpee: 3 x 10, rest 60s\n\nWeek 1, Day 2: Full Body\n- Dip: 3 x 8-10, rest 60s\n- Chin-Up: 3 x 6-8, rest 60s\n- Cossack Squats: 3 x 10, rest 60s\n- Glute Bridge: 3 x 15, rest 45s\n- Hollow Body Hold: 3 x 30s, rest 45s\n- Jump Rope (Single Unders): 3 x 45s, rest 30s\n\nWeek 1, Day 3: Full Body\n- Pull-Up: 3 x 6-8, rest 60s\n- Deficit Push Ups: 3 x 10-12, rest 60s\n- Step Up: 3 x 12, rest 60s\n- Sit-Up: 3 x 15, rest 45s\n- Superman Back Extensions: 3 x 12, rest 45s\n- Hollow Body Plank: 3 x 30s, rest 45s",
+ "programText": "Week 1, Day 1: Full Body Bodyweight\n- Bodyweight Squat Holds: 3 x 60s, RPE 6, rest 60s\n- Glute Bridge: 3 x 12, RPE 6, rest 60s\n- Hand Release Push-Up: 3 x 8-10, RPE 6, rest 60s\n- Plank: 3 x 30s, RPE 6, rest 45s\n- Walk: 1 x 300s\n\nWeek 1, Day 2: Full Body Bodyweight\n- Cossack Squats: 3 x 8-10, RPE 6, rest 60s\n- Glute Bridge (Single Leg): 3 x 10, RPE 6, rest 60s\n- Burpee: 3 x 10, RPE 7, rest 90s\n- Plank: 3 x 30s\n- Walk: 1 x 300s\n\nWeek 1, Day 3: Full Body Bodyweight\n- Step Up: 3 x 10, RPE 6, rest 60s\n- Hip Thrust (Bodyweight): 3 x 12, RPE 6, rest 60s\n- Sit-Up: 3 x 15, RPE 6, rest 45s\n- Hollow Body Hold: 3 x 30s, rest 45s\n- Walk: 1 x 300s",
  "auto": {
   "daysWanted": 3,
   "daysBuilt": 3,
@@ -258,12 +228,9 @@
   "mobilityWanted": 0,
   "mobilityBuilt": 0,
   "mobilityDayNumbers": [],
-  "exercises": 18,
+  "exercises": 15,
   "notInLibrary": [],
   "equipmentViolations": [
-   "Dip (pullupBar)",
-   "Chin-Up (pullupBar)",
-   "Pull-Up (pullupBar)",
    "Step Up (bench)"
   ],
   "forbidHits": [],
@@ -274,73 +241,58 @@
    {
     "week": 1,
     "day": 1,
-    "minutes": 35
+    "minutes": 31
    },
    {
     "week": 1,
     "day": 2,
-    "minutes": 34
+    "minutes": 32
    },
    {
     "week": 1,
     "day": 3,
-    "minutes": 36
+    "minutes": 31
    }
   ],
-  "overTime": [
-   {
-    "week": 1,
-    "day": 1,
-    "minutes": 35
-   },
-   {
-    "week": 1,
-    "day": 3,
-    "minutes": 36
-   }
-  ],
+  "overTime": [],
   "setsByCategory": {
-   "Legs": 15,
-   "Push": 12,
-   "Pull": 9,
+   "Legs": 18,
+   "Push": 3,
    "Core": 12,
-   "Other/Custom": 3,
-   "Cardio/Mobility": 3
+   "Cardio/Mobility": 3,
+   "Other/Custom": 3
   },
   "patternsByDay": [
    {
     "day": 1,
-    "title": "Full Body",
+    "title": "Full Body Bodyweight",
     "patterns": [
      "?",
+     "Hinge",
      "Horizontal Press",
-     "Horizontal Pull",
-     "?",
      "Core: Stability",
      "?"
     ]
    },
    {
     "day": 2,
-    "title": "Full Body",
+    "title": "Full Body Bodyweight",
     "patterns": [
-     "Horizontal Press",
-     "Vertical Pull",
      "?",
-     "Hinge",
+     "?",
+     "?",
      "Core: Stability",
      "?"
     ]
    },
    {
     "day": 3,
-    "title": "Full Body",
+    "title": "Full Body Bodyweight",
     "patterns": [
-     "Vertical Pull",
-     "?",
      "Lunge",
+     "?",
      "Core: Flexion",
-     "Core: Extension",
+     "Core: Stability",
      "?"
     ]
    }
@@ -350,54 +302,54 @@
  },
  "usage": {
   "calls": 3,
-  "inputTokens": 13227,
-  "outputTokens": 2884,
-  "costUsd": 0.055293999999999996,
-  "ms": 25356
+  "inputTokens": 15381,
+  "outputTokens": 3886,
+  "costUsd": 0.069622,
+  "ms": 35949
  },
- "ms": 26596,
- "dbWrites": 39,
+ "ms": 36876,
+ "dbWrites": 33,
  "libraryReads": 15,
  "grade": {
-  "requestKept": 4,
-  "constraintsKept": 2,
+  "requestKept": 5,
+  "constraintsKept": 5,
   "exerciseChoice": 2,
-  "volumeIntensity": 2,
+  "volumeIntensity": 3,
   "progression": null,
-  "overall": 2,
+  "overall": 3,
   "issues": [
    {
     "severity": "HIGH",
-    "text": "Pull-Up, Chin-Up and Dip are prescribed for a 27yo beginner who almost certainly cannot perform these at 3x6-10 reps; unsafe/unrealistic for a true beginner and violates 'technique/ability-appropriate' programming."
-   },
-   {
-    "severity": "HIGH",
-    "text": "Equipment mismatch: Pull-Up, Chin-Up, Dip and Inverted Row all require a bar/rings/dip station, contradicting the stated 'bodyweight only' constraint (no equipment specified as available)."
+    "text": "No horizontal or vertical pulling movement (e.g., bodyweight rows, superman/prone Y) appears anywhere across all three days, leaving a major movement-pattern gap for a general fitness program."
    },
    {
     "severity": "MEDIUM",
-    "text": "18 working sets plus 45-60s rests per day likely exceeds the 30-minute session cap once transitions are included, especially for a deconditioned beginner."
+    "text": "Burpees (RPE 7) and Cossack Squats are relatively complex, high-skill/high-impact movements for a true beginner with no regressions or technique cueing offered."
    },
    {
     "severity": "MEDIUM",
-    "text": "Heavy redundancy in core work across the week (Plank, Hollow Body Hold, Hollow Body Plank, Sit-Up, Superman) with no regression/variation suited to a beginner."
+    "text": "Push volume is minimal (only one day, 3 sets of push-ups) compared to squat/hinge patterns which appear across all three days, creating uneven weekly volume distribution."
    },
    {
     "severity": "LOW",
-    "text": "No RPE or effort guidance given anywhere, making it hard for a beginner to self-regulate intensity on unfamiliar movements."
+    "text": "Rest periods are inconsistently specified (e.g., Plank on Day 2 has no listed rest while Day 1 and Day 3 do)."
    },
    {
     "severity": "LOW",
-    "text": "Burpees included as a conditioning filler for a general-fitness beginner adds unnecessary high-impact fatigue without a lower-impact regression offered."
+    "text": "No warm-up or cool-down guidance included despite 30-minute sessions leaving headroom."
+   },
+   {
+    "severity": "LOW",
+    "text": "The same 300s walk is repeated identically every day with no variation or progression rationale."
    }
   ],
-  "summary": "The split and weekly structure fit the brief, but prescribing pull-ups, chin-ups and dips to a true beginner breaches both the bodyweight-only equipment rule and basic exercise-selection judgment, making this program unsafe and impractical as written.",
+  "summary": "A safe, well-timed bodyweight plan for the stated constraints, but it omits pulling movements entirely and includes a few advanced-for-beginner exercises, undermining balance and exercise selection quality.",
   "usage": {
    "calls": 1,
-   "inputTokens": 1304,
-   "outputTokens": 3205,
-   "costUsd": 0.034658,
-   "ms": 34969
+   "inputTokens": 1273,
+   "outputTokens": 2869,
+   "costUsd": 0.031236,
+   "ms": 30245
   }
  }
 }

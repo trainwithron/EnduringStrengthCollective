@@ -5,3 +5,9 @@ export * from "../../../lib/free-tier-server";
 export async function freeTierUseOrRefuse(): Promise<null> {
   return null;
 }
+
+// The day builder takes its use right before the AI work and gives it back when the gate refused before anything was sent (review of cec2e25d): neither touches anything here.
+export async function takeFreeTierUse(): Promise<{ ok: true; free: false }> {
+  return { ok: true, free: false };
+}
+export async function giveBackFreeTierUse(): Promise<void> {}

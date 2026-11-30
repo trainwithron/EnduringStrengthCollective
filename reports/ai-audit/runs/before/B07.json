@@ -1,0 +1,450 @@
+{
+ "id": "B07",
+ "request": "3 day program for a high school pitcher in season, full gym, 60 minutes, 1 week",
+ "answers": [],
+ "asked": [],
+ "said": "3 day program for a high school pitcher in season, full gym, 60 minutes, 1 week",
+ "client": {
+  "age": 16,
+  "sex": "male",
+  "level": "intermediate",
+  "note": "Baseball pitcher, in season."
+ },
+ "expect": {
+  "days": 3,
+  "weeks": 1,
+  "maxMinutes": 60,
+  "equipment": "full",
+  "youth": true,
+  "goal": "sport"
+ },
+ "plan": {
+  "slots": 3,
+  "daysPerWeek": 3,
+  "weeks": 1
+ },
+ "athleteId": "a0d17000-0000-4000-8000-000000000342",
+ "stopped": null,
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 200,
+   "ms": 16309,
+   "title": "Full Body + Arm Care"
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "status": 200,
+   "ms": 19331,
+   "title": "Full Body (Posterior Chain Focus) + Arm Care"
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "status": 200,
+   "ms": 15395,
+   "title": "Full Body + Arm Care"
+  }
+ ],
+ "kept": [],
+ "program": [
+  {
+   "week": 1,
+   "day": 1,
+   "title": "Full Body + Arm Care",
+   "exercises": [
+    {
+     "name": "Jump Rope (Single Unders)",
+     "sets": 1,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 60,
+     "weight": null
+    },
+    {
+     "name": "Shoulder CARs",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": 45,
+     "weight": null
+    },
+    {
+     "name": "Band Pull Apart",
+     "sets": 3,
+     "reps": "15",
+     "rpe": 5,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Goblet Squat",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Romanian Deadlift",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Side Lying Dumbbell Shoulder External Rotation",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 5,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Full Body (Posterior Chain Focus) + Arm Care",
+   "exercises": [
+    {
+     "name": "Jump Rope (Single Unders)",
+     "sets": 1,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 60,
+     "weight": null
+    },
+    {
+     "name": "Prone Swimmers",
+     "sets": 2,
+     "reps": "12",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Banded Face Pull",
+     "sets": 3,
+     "reps": "15",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bulgarian Split Squat",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 6,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell One Arm Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hollow Body Hold",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Full Body + Arm Care",
+   "exercises": [
+    {
+     "name": "Incline Walking",
+     "sets": 1,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 300,
+     "weight": null
+    },
+    {
+     "name": "Cat Cow",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": 60,
+     "weight": null
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": 3,
+     "reps": "15",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Reverse Lunge",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": 90,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Single Arm Dumbbell Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": 90,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Cable Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": 90,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Lying Shoulder Internal and External Rotations",
+     "sets": 3,
+     "reps": "12",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Banded Standing Pallof Press",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 6,
+     "restSec": 45,
+     "restMaxSec": 60,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  }
+ ],
+ "programText": "Week 1, Day 1: Full Body + Arm Care\n- Jump Rope (Single Unders): 1 x 60s\n- Shoulder CARs: 2 x 45s, rest 30s\n- Band Pull Apart: 3 x 15, RPE 5, rest 45s\n- Goblet Squat: 3 x 10, RPE 6, rest 90s\n- Single Leg Romanian Deadlift: 3 x 8, RPE 6, rest 90s\n- Chest Supported Row: 3 x 10, RPE 6, rest 60s\n- Side Lying Dumbbell Shoulder External Rotation: 3 x 12, RPE 5, rest 45s\n- Plank: 3 x 30s, rest 45s\n\nWeek 1, Day 2: Full Body (Posterior Chain Focus) + Arm Care\n- Jump Rope (Single Unders): 1 x 60s\n- Prone Swimmers: 2 x 12\n- Banded Face Pull: 3 x 15\n- Dumbbell Romanian Deadlift: 3 x 10, RPE 6\n- Bulgarian Split Squat: 3 x 8, RPE 6\n- Dumbbell Bench Press: 3 x 10, RPE 7\n- Dumbbell One Arm Row: 3 x 10, RPE 7\n- Hollow Body Hold: 3 x 30s\n\nWeek 1, Day 3: Full Body + Arm Care\n- Incline Walking: 1 x 300s\n- Cat Cow: 2 x 60s, rest 30s\n- Cable Face Pull: 3 x 15, RPE 6, rest 60s\n- Dumbbell Reverse Lunge: 3 x 10, RPE 6, rest 60-90s\n- Seated Single Arm Dumbbell Press: 3 x 10, RPE 6, rest 60-90s\n- Seated Cable Row: 3 x 10, RPE 6, rest 60-90s\n- Lying Shoulder Internal and External Rotations: 3 x 12, rest 45s\n- Banded Standing Pallof Press: 3 x 12, RPE 6, rest 45-60s",
+ "auto": {
+  "daysWanted": 3,
+  "daysBuilt": 3,
+  "week1Days": 3,
+  "mobilityWanted": 0,
+  "mobilityBuilt": 0,
+  "mobilityDayNumbers": [],
+  "exercises": 24,
+  "notInLibrary": [],
+  "equipmentViolations": [],
+  "forbidHits": [],
+  "youthRpeOver8": 0,
+  "rpeOutOfRange": 0,
+  "noRest": 6,
+  "minutes": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 44
+   },
+   {
+    "week": 1,
+    "day": 2,
+    "minutes": 44
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 48
+   }
+  ],
+  "overTime": [],
+  "setsByCategory": {
+   "Cardio/Mobility": 15,
+   "Pull": 18,
+   "Legs": 15,
+   "Core": 9,
+   "Push": 6
+  },
+  "patternsByDay": [
+   {
+    "day": 1,
+    "title": "Full Body + Arm Care",
+    "patterns": [
+     "?",
+     "?",
+     "Horizontal Pull",
+     "Squat",
+     "Hinge",
+     "Horizontal Pull",
+     "?",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 2,
+    "title": "Full Body (Posterior Chain Focus) + Arm Care",
+    "patterns": [
+     "?",
+     "?",
+     "Horizontal Pull",
+     "Hinge",
+     "Lunge",
+     "Horizontal Press",
+     "Horizontal Pull",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 3,
+    "title": "Full Body + Arm Care",
+    "patterns": [
+     "?",
+     "?",
+     "?",
+     "Lunge",
+     "Vertical Press",
+     "Horizontal Pull",
+     "?",
+     "?"
+    ]
+   }
+  ],
+  "progression": null,
+  "flags": []
+ },
+ "usage": {
+  "calls": 3,
+  "inputTokens": 15158,
+  "outputTokens": 5471,
+  "costUsd": 0.08502599999999999,
+  "ms": 49865
+ },
+ "ms": 51035,
+ "dbWrites": 51,
+ "libraryReads": 15,
+ "grade": {
+  "requestKept": 5,
+  "constraintsKept": 2,
+  "exerciseChoice": 3,
+  "volumeIntensity": 4,
+  "progression": null,
+  "overall": 3,
+  "issues": [
+   {
+    "severity": "HIGH",
+    "text": "Includes overhead pressing (Seated Single Arm Dumbbell Press) for an in-season high school pitcher, which adds unnecessary overhead shoulder loading on top of throwing volume - most conservative in-season pitching programs avoid or heavily limit overhead pressing."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "Day 2 exercises are missing explicit rest period prescriptions (no rest listed for most movements), unlike Days 1 and 3, creating inconsistency the coach would need to fix."
+   },
+   {
+    "severity": "LOW",
+    "text": "Jump rope and incline walking as warm-ups add extra lower-body impact/volume on top of a pitcher's in-season running and mound work, which could be trimmed."
+   },
+   {
+    "severity": "LOW",
+    "text": "No vertical pulling pattern (e.g., lat pulldown/chin-up variation) is included across the week, slightly unbalancing the pull-pattern spread despite strong horizontal pull coverage."
+   },
+   {
+    "severity": "LOW",
+    "text": "Flat dumbbell bench press on Day 2 alongside seated single-arm overhead press on Day 3 gives two direct pressing days in one week, which is more pressing volume than typical in-season arm-care-focused programming recommends for a throwing athlete."
+   }
+  ],
+  "summary": "A well-structured full-body arm-care template with good unilateral and rotational core work, but the inclusion of overhead pressing and unmanaged pressing volume is a meaningful safety concern for an in-season high school pitcher.",
+  "usage": {
+   "calls": 1,
+   "inputTokens": 1585,
+   "outputTokens": 2413,
+   "costUsd": 0.0273,
+   "ms": 27158
+  }
+ }
+}

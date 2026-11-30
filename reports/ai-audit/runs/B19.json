@@ -22,50 +22,50 @@
   "daysPerWeek": 3,
   "weeks": 2
  },
- "athleteId": "a0d17000-0000-4000-8000-000000000833",
+ "athleteId": "a0d17000-0000-4000-8000-00000000081f",
  "stopped": null,
  "dayLog": [
   {
    "week": 1,
    "day": 1,
    "status": 200,
-   "ms": 9628,
+   "ms": 9806,
    "title": "Full Body Power & Strength"
   },
   {
    "week": 1,
    "day": 2,
    "status": 200,
-   "ms": 5183,
-   "title": "Full Body Power & Strength"
+   "ms": 13693,
+   "title": "Speed, Power & Upper Body Strength"
   },
   {
    "week": 1,
    "day": 3,
    "status": 200,
-   "ms": 10202,
-   "title": "Full Body Power & Strength"
+   "ms": 14920,
+   "title": "Lower Body Strength & Rotational Power"
   },
   {
    "week": 2,
    "day": 1,
    "status": 200,
-   "ms": 4542,
+   "ms": 4572,
    "title": "Full Body Power & Strength"
   },
   {
    "week": 2,
    "day": 2,
    "status": 200,
-   "ms": 4963,
-   "title": "Full Body Power & Strength"
+   "ms": 5437,
+   "title": "Speed, Power & Upper Body Strength"
   },
   {
    "week": 2,
    "day": 3,
    "status": 200,
-   "ms": 20968,
-   "title": "Full Body Power & Strength"
+   "ms": 10968,
+   "title": "Lower Body Strength & Rotational Power"
   }
  ],
  "kept": [],
@@ -79,84 +79,7 @@
      "name": "Box Jump",
      "sets": 4,
      "reps": "3",
-     "rpe": null,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Barbell Back Squat",
-     "sets": 4,
-     "reps": "5",
      "rpe": 7,
-     "restSec": 120,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Bench Press",
-     "sets": 4,
-     "reps": "6-8",
-     "rpe": 7,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Chin-Up",
-     "sets": 3,
-     "reps": "6-8",
-     "rpe": null,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Barbell Romanian Deadlift",
-     "sets": 3,
-     "reps": "8",
-     "rpe": 7,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Cable Standing Pallof Press",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Farmers Carry",
-     "sets": 3,
-     "reps": null,
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": 40,
-     "weight": null
-    }
-   ]
-  },
-  {
-   "week": 1,
-   "day": 2,
-   "title": "Full Body Power & Strength",
-   "exercises": [
-    {
-     "name": "Broad Jump",
-     "sets": 4,
-     "reps": "3",
-     "rpe": null,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
@@ -167,27 +90,7 @@
      "sets": 4,
      "reps": "5",
      "rpe": 8,
-     "restSec": 120,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Barbell Overhead Press",
-     "sets": 4,
-     "reps": "6-8",
-     "rpe": null,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Single Arm Cable Lat Pulldown (45 Degree Angle)",
-     "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 75,
+     "restSec": 180,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -196,17 +99,114 @@
      "name": "Bulgarian Split Squat",
      "sets": 3,
      "reps": "8",
-     "rpe": null,
+     "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Hanging Leg Raise",
+     "name": "Chest Supported Row",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Arm Landmine Press",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Copenhagen Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 60,
+     "weight": null
+    },
+    {
+     "name": "Farmers Carry",
+     "sets": 3,
+     "reps": null,
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 40,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Speed, Power & Upper Body Strength",
+   "exercises": [
+    {
+     "name": "Broad Jump",
+     "sets": 4,
+     "reps": "3",
+     "rpe": 7,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Bench Press",
+     "sets": 4,
+     "reps": "5",
+     "rpe": 8,
+     "restSec": 150,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Pull-Up",
+     "sets": 4,
+     "reps": "6-8",
+     "rpe": 7,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Romanian Deadlift",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Lateral Raise",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Standing Pallof Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
@@ -216,7 +216,7 @@
      "name": "Suitcase Carry",
      "sets": 3,
      "reps": null,
-     "rpe": null,
+     "rpe": 6,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": 40,
@@ -227,33 +227,33 @@
   {
    "week": 1,
    "day": 3,
-   "title": "Full Body Power & Strength",
+   "title": "Lower Body Strength & Rotational Power",
    "exercises": [
     {
      "name": "Lateral Skater Bound",
-     "sets": 4,
-     "reps": "4",
-     "rpe": null,
+     "sets": 3,
+     "reps": "5",
+     "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Barbell Front Squat",
+     "name": "Barbell Back Squat",
      "sets": 4,
      "reps": "5",
-     "rpe": null,
-     "restSec": 120,
+     "rpe": 8,
+     "restSec": 180,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Incline Dumbbell Bench Press",
-     "sets": 4,
-     "reps": "6-8",
-     "rpe": null,
+     "name": "Barbell Rear Foot Elevated Split Squat",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
@@ -262,29 +262,39 @@
     {
      "name": "Seated Cable Row",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 75,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Step Up",
+     "name": "Standing Dumbbell Press",
      "sets": 3,
      "reps": "8",
-     "rpe": null,
-     "restSec": 75,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Alternating Dead Bug",
+     "name": "Medicine Ball Rotational Throw",
+     "sets": 3,
+     "reps": "6",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hanging Leg Raise",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": 45,
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -293,10 +303,10 @@
      "name": "Overhead Carry Walks",
      "sets": 3,
      "reps": null,
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 6,
+     "restSec": 90,
      "restMaxSec": null,
-     "timeSec": 30,
+     "timeSec": 40,
      "weight": null
     }
    ]
@@ -307,30 +317,30 @@
    "title": "Full Body Power & Strength",
    "exercises": [
     {
-     "name": "Depth Jump",
+     "name": "Box Jump",
      "sets": 4,
      "reps": "3",
-     "rpe": null,
+     "rpe": 7.5,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Barbell Box Squat",
+     "name": "Trap Bar Deadlift",
      "sets": 4,
      "reps": "5",
-     "rpe": null,
-     "restSec": 120,
+     "rpe": 8,
+     "restSec": 180,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Standing Dumbbell Press",
-     "sets": 4,
-     "reps": "6-8",
-     "rpe": null,
+     "name": "Bulgarian Split Squat",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 7.5,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
@@ -339,38 +349,38 @@
     {
      "name": "Chest Supported Row",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
+     "reps": "10",
+     "rpe": 7.5,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Single Leg Romanian Deadlift",
+     "name": "Single Arm Landmine Press",
      "sets": 3,
      "reps": "8",
-     "rpe": null,
-     "restSec": 75,
+     "rpe": 7.5,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Banded Standing Pallof Press",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Sandbag Bear Hug Carry",
+     "name": "Copenhagen Plank",
      "sets": 3,
      "reps": null,
-     "rpe": null,
+     "rpe": 7.5,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 60,
+     "weight": null
+    },
+    {
+     "name": "Farmers Carry",
+     "sets": 3,
+     "reps": null,
+     "rpe": 6.5,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": 40,
@@ -381,76 +391,76 @@
   {
    "week": 2,
    "day": 2,
-   "title": "Full Body Power & Strength",
+   "title": "Speed, Power & Upper Body Strength",
    "exercises": [
     {
-     "name": "Squat Jump",
+     "name": "Broad Jump",
      "sets": 4,
      "reps": "3",
-     "rpe": null,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Conventional Deadlift",
-     "sets": 4,
-     "reps": "5",
-     "rpe": null,
+     "rpe": 7,
      "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Incline Barbell Bench Press",
+     "name": "Barbell Bench Press",
      "sets": 4,
-     "reps": "6-8",
-     "rpe": null,
-     "restSec": 90,
+     "reps": "5",
+     "rpe": 8,
+     "restSec": 150,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
      "name": "Pull-Up",
+     "sets": 4,
+     "reps": "7-9",
+     "rpe": 7.5,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Romanian Deadlift",
      "sets": 3,
-     "reps": "6-8",
-     "rpe": null,
+     "reps": "9",
+     "rpe": 7.5,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Walking Lunge",
+     "name": "Dumbbell Lateral Raise",
      "sets": 3,
-     "reps": "8",
-     "rpe": null,
-     "restSec": 75,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Hollow Body Hold",
-     "sets": 3,
-     "reps": null,
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": 30,
-     "weight": null
-    },
-    {
-     "name": "Single Arm Overhead Carry Walks",
-     "sets": 3,
-     "reps": null,
-     "rpe": null,
+     "reps": "12",
+     "rpe": 6.5,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Standing Pallof Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6.5,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Suitcase Carry",
+     "sets": 3,
+     "reps": null,
+     "rpe": 6.5,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 40,
      "weight": null
     }
    ]
@@ -458,82 +468,92 @@
   {
    "week": 2,
    "day": 3,
-   "title": "Full Body Power & Strength",
+   "title": "Lower Body Strength & Rotational Power",
    "exercises": [
     {
-     "name": "Diagonal Bounding Jumps",
-     "sets": 4,
-     "reps": "4",
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Zercher Squat",
-     "sets": 4,
-     "reps": "5",
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Alternating Incline Dumbbell Bench Press",
-     "sets": 4,
-     "reps": "6-8",
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Landmine Row with Handle",
+     "name": "Lateral Skater Bound",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": null,
+     "reps": "6",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Reverse Lunge",
+     "name": "Barbell Back Squat",
+     "sets": 4,
+     "reps": "6",
+     "rpe": 8,
+     "restSec": 180,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Rear Foot Elevated Split Squat",
      "sets": 3,
-     "reps": "8",
-     "rpe": null,
-     "restSec": null,
+     "reps": "9",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "3-Point Bird Dog",
+     "name": "Seated Cable Row",
      "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": null,
+     "reps": "11",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Farmers Carry",
+     "name": "Standing Dumbbell Press",
+     "sets": 3,
+     "reps": "9",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Medicine Ball Rotational Throw",
+     "sets": 3,
+     "reps": "7",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hanging Leg Raise",
+     "sets": 3,
+     "reps": "11",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Overhead Carry Walks",
      "sets": 3,
      "reps": null,
-     "rpe": null,
-     "restSec": null,
+     "rpe": 6,
+     "restSec": 90,
      "restMaxSec": null,
-     "timeSec": null,
+     "timeSec": 45,
      "weight": null
     }
    ]
   }
  ],
- "programText": "Week 1, Day 1: Full Body Power & Strength\n- Box Jump: 4 x 3, rest 90s\n- Barbell Back Squat: 4 x 5, RPE 7, rest 120s\n- Dumbbell Bench Press: 4 x 6-8, RPE 7, rest 90s\n- Chin-Up: 3 x 6-8, rest 90s\n- Barbell Romanian Deadlift: 3 x 8, RPE 7, rest 90s\n- Cable Standing Pallof Press: 3 x 10, rest 60s\n- Farmers Carry: 3 x 40s, rest 60s\n\nWeek 1, Day 2: Full Body Power & Strength\n- Broad Jump: 4 x 3, rest 90s\n- Trap Bar Deadlift: 4 x 5, RPE 8, rest 120s\n- Barbell Overhead Press: 4 x 6-8, rest 90s\n- Single Arm Cable Lat Pulldown (45 Degree Angle): 3 x 8-10, rest 75s\n- Bulgarian Split Squat: 3 x 8, rest 90s\n- Hanging Leg Raise: 3 x 10, rest 60s\n- Suitcase Carry: 3 x 40s, rest 60s\n\nWeek 1, Day 3: Full Body Power & Strength\n- Lateral Skater Bound: 4 x 4, rest 90s\n- Barbell Front Squat: 4 x 5, rest 120s\n- Incline Dumbbell Bench Press: 4 x 6-8, rest 90s\n- Seated Cable Row: 3 x 8-10, rest 75s\n- Dumbbell Step Up: 3 x 8, rest 75s\n- Alternating Dead Bug: 3 x 10, rest 45s\n- Overhead Carry Walks: 3 x 30s, rest 60s\n\nWeek 2, Day 1: Full Body Power & Strength\n- Depth Jump: 4 x 3, rest 90s\n- Barbell Box Squat: 4 x 5, rest 120s\n- Standing Dumbbell Press: 4 x 6-8, rest 90s\n- Chest Supported Row: 3 x 8-10, rest 90s\n- Single Leg Romanian Deadlift: 3 x 8, rest 75s\n- Banded Standing Pallof Press: 3 x 10, rest 60s\n- Sandbag Bear Hug Carry: 3 x 40s, rest 60s\n\nWeek 2, Day 2: Full Body Power & Strength\n- Squat Jump: 4 x 3, rest 90s\n- Conventional Deadlift: 4 x 5, rest 120s\n- Incline Barbell Bench Press: 4 x 6-8, rest 90s\n- Pull-Up: 3 x 6-8, rest 90s\n- Dumbbell Walking Lunge: 3 x 8, rest 75s\n- Hollow Body Hold: 3 x 30s, rest 45s\n- Single Arm Overhead Carry Walks: 3 x ?, rest 60s\n\nWeek 2, Day 3: Full Body Power & Strength\n- Diagonal Bounding Jumps: 4 x 4\n- Zercher Squat: 4 x 5\n- Alternating Incline Dumbbell Bench Press: 4 x 6-8\n- Landmine Row with Handle: 3 x 8-10\n- Dumbbell Reverse Lunge: 3 x 8\n- 3-Point Bird Dog: 3 x 10\n- Farmers Carry: 3 x ?",
+ "programText": "Week 1, Day 1: Full Body Power & Strength\n- Box Jump: 4 x 3, RPE 7, rest 90s\n- Trap Bar Deadlift: 4 x 5, RPE 8, rest 180s\n- Bulgarian Split Squat: 3 x 8, RPE 7, rest 90s\n- Chest Supported Row: 3 x 10, RPE 7, rest 90s\n- Single Arm Landmine Press: 3 x 8, RPE 7, rest 90s\n- Copenhagen Plank: 3 x 60s, RPE 7, rest 60s\n- Farmers Carry: 3 x 40s, RPE 6, rest 60s\n\nWeek 1, Day 2: Speed, Power & Upper Body Strength\n- Broad Jump: 4 x 3, RPE 7, rest 120s\n- Barbell Bench Press: 4 x 5, RPE 8, rest 150s\n- Pull-Up: 4 x 6-8, RPE 7, rest 120s\n- Single Leg Romanian Deadlift: 3 x 8, RPE 7, rest 90s\n- Dumbbell Lateral Raise: 3 x 12, RPE 6, rest 60s\n- Cable Standing Pallof Press: 3 x 10, RPE 6, rest 60s\n- Suitcase Carry: 3 x 40s, RPE 6, rest 60s\n\nWeek 1, Day 3: Lower Body Strength & Rotational Power\n- Lateral Skater Bound: 3 x 5, RPE 7, rest 90s\n- Barbell Back Squat: 4 x 5, RPE 8, rest 180s\n- Barbell Rear Foot Elevated Split Squat: 3 x 8, RPE 7, rest 90s\n- Seated Cable Row: 3 x 10, RPE 7, rest 90s\n- Standing Dumbbell Press: 3 x 8, RPE 7, rest 90s\n- Medicine Ball Rotational Throw: 3 x 6, RPE 7, rest 60s\n- Hanging Leg Raise: 3 x 10, RPE 6, rest 60s\n- Overhead Carry Walks: 3 x 40s, RPE 6, rest 90s\n\nWeek 2, Day 1: Full Body Power & Strength\n- Box Jump: 4 x 3, RPE 7.5, rest 90s\n- Trap Bar Deadlift: 4 x 5, RPE 8, rest 180s\n- Bulgarian Split Squat: 3 x 8, RPE 7.5, rest 90s\n- Chest Supported Row: 3 x 10, RPE 7.5, rest 90s\n- Single Arm Landmine Press: 3 x 8, RPE 7.5, rest 90s\n- Copenhagen Plank: 3 x 60s, RPE 7.5, rest 60s\n- Farmers Carry: 3 x 40s, RPE 6.5, rest 60s\n\nWeek 2, Day 2: Speed, Power & Upper Body Strength\n- Broad Jump: 4 x 3, RPE 7, rest 120s\n- Barbell Bench Press: 4 x 5, RPE 8, rest 150s\n- Pull-Up: 4 x 7-9, RPE 7.5, rest 120s\n- Single Leg Romanian Deadlift: 3 x 9, RPE 7.5, rest 90s\n- Dumbbell Lateral Raise: 3 x 12, RPE 6.5, rest 60s\n- Cable Standing Pallof Press: 3 x 10, RPE 6.5, rest 60s\n- Suitcase Carry: 3 x 40s, RPE 6.5, rest 60s\n\nWeek 2, Day 3: Lower Body Strength & Rotational Power\n- Lateral Skater Bound: 3 x 6, RPE 7, rest 90s\n- Barbell Back Squat: 4 x 6, RPE 8, rest 180s\n- Barbell Rear Foot Elevated Split Squat: 3 x 9, RPE 7, rest 90s\n- Seated Cable Row: 3 x 11, RPE 7, rest 90s\n- Standing Dumbbell Press: 3 x 9, RPE 7, rest 90s\n- Medicine Ball Rotational Throw: 3 x 7, RPE 7, rest 60s\n- Hanging Leg Raise: 3 x 11, RPE 6, rest 60s\n- Overhead Carry Walks: 3 x 45s, RPE 6, rest 90s",
  "auto": {
   "daysWanted": 6,
   "daysBuilt": 6,
@@ -541,51 +561,51 @@
   "mobilityWanted": 0,
   "mobilityBuilt": 0,
   "mobilityDayNumbers": [],
-  "exercises": 42,
+  "exercises": 44,
   "notInLibrary": [],
   "equipmentViolations": [],
   "forbidHits": [],
   "youthRpeOver8": null,
   "rpeOutOfRange": 0,
-  "noRest": 7,
+  "noRest": 0,
   "minutes": [
    {
     "week": 1,
     "day": 1,
-    "minutes": 50
+    "minutes": 53
    },
    {
     "week": 1,
     "day": 2,
-    "minutes": 50
+    "minutes": 55
    },
    {
     "week": 1,
     "day": 3,
-    "minutes": 49
+    "minutes": 57
    },
    {
     "week": 2,
     "day": 1,
-    "minutes": 50
+    "minutes": 53
    },
    {
     "week": 2,
     "day": 2,
-    "minutes": 49
+    "minutes": 55
    },
    {
     "week": 2,
     "day": 3,
-    "minutes": 43
+    "minutes": 58
    }
   ],
   "overTime": [],
   "setsByCategory": {
-   "Plyometric/Sprint": 12,
-   "Legs": 21,
-   "Push": 12,
-   "Pull": 9,
+   "Plyometric/Sprint": 14,
+   "Legs": 17,
+   "Pull": 10,
+   "Push": 13,
    "Core": 9,
    "Cardio/Mobility": 9
   },
@@ -595,37 +615,38 @@
     "title": "Full Body Power & Strength",
     "patterns": [
      "?",
-     "Squat",
-     "Horizontal Press",
-     "Vertical Pull",
      "Hinge",
+     "Lunge",
+     "Horizontal Pull",
+     "Vertical Press",
      "Core: Anti-rotation",
      "Loaded Carry"
     ]
    },
    {
     "day": 2,
-    "title": "Full Body Power & Strength",
+    "title": "Speed, Power & Upper Body Strength",
     "patterns": [
      "?",
+     "Horizontal Press",
+     "Vertical Pull",
      "Hinge",
      "Vertical Press",
-     "?",
-     "Lunge",
-     "Core: Flexion",
+     "Core: Anti-rotation",
      "Loaded Carry"
     ]
    },
    {
     "day": 3,
-    "title": "Full Body Power & Strength",
+    "title": "Lower Body Strength & Rotational Power",
     "patterns": [
      "?",
      "Squat",
-     "Horizontal Press",
+     "Lunge",
      "Horizontal Pull",
-     "?",
-     "Core: Stability",
+     "Vertical Press",
+     "Core: Rotation",
+     "Core: Flexion",
      "Loaded Carry"
     ]
    }
@@ -633,60 +654,56 @@
   "progression": {
    "compared": 3,
    "changed": 3,
-   "sameNames": 0
+   "sameNames": 3
   },
   "flags": []
  },
  "usage": {
   "calls": 6,
-  "inputTokens": 29813,
-  "outputTokens": 6170,
-  "costUsd": 0.121326,
-  "ms": 53198
+  "inputTokens": 34945,
+  "outputTokens": 6707,
+  "costUsd": 0.13696,
+  "ms": 57150
  },
- "ms": 55487,
- "dbWrites": 90,
+ "ms": 59398,
+ "dbWrites": 94,
  "libraryReads": 30,
  "grade": {
-  "requestKept": 4,
+  "requestKept": 5,
   "constraintsKept": 5,
-  "exerciseChoice": 4,
-  "volumeIntensity": 2,
-  "progression": 2,
-  "overall": 3,
+  "exerciseChoice": 5,
+  "volumeIntensity": 3,
+  "progression": 4,
+  "overall": 4,
   "issues": [
    {
     "severity": "HIGH",
-    "text": "Several lines are left incomplete (e.g., 'Single Arm Overhead Carry Walks: 3 x ?', 'Farmers Carry: 3 x ?'), making the program unusable as written."
-   },
-   {
-    "severity": "HIGH",
-    "text": "Week 2 Day 3 has no rest periods listed for any exercise, breaking the heavy-compound and accessory rest-period rule."
+    "text": "Weekly lower-body/power volume is very high (~28 hard sets combining heavy squats, hinges, unilateral work and multiple plyometric drills across 3 sessions) for an athlete who is also doing on-court basketball training, risking overuse and interference with practice performance."
    },
    {
     "severity": "MEDIUM",
-    "text": "RPE is only specified for a few lifts in Week 1 and is almost entirely absent in Week 2, so effort/intensity isn't consistently controlled."
+    "text": "Progression is inconsistent: several exercises (Barbell Bench Press, Trap Bar Deadlift, Broad Jump) are identical in week 2 with no change in load, reps, or RPE, undermining the overload intent of the block."
    },
    {
     "severity": "MEDIUM",
-    "text": "Squat-dominant pattern volume (back squat, front squat, box squat, step-ups, lunges, reverse lunges) across all six sessions is heavy for a basketball player's knees without a clear volume-management rationale."
-   },
-   {
-    "severity": "MEDIUM",
-    "text": "Week 2 progression is mostly exercise substitution (e.g., box squat, zercher squat, depth jump) rather than a clear, trackable increase in load, reps, or effort from Week 1."
+    "text": "No built-in recovery/low-impact day despite three sessions each containing multiple high-impact plyometric movements (box jump, broad jump, skater bound) stacked with heavy squats/deadlifts, which is aggressive for a 2-week cycle without deload."
    },
    {
     "severity": "LOW",
-    "text": "Core work is redundant across the week (two Pallof press variants plus dead bug and bird dog) with little progression in loading or difficulty."
+    "text": "7-8 exercises per session is dense for a 75-minute cap; while the math works on paper, transition/warm-up time isn't accounted for and could push sessions over."
+   },
+   {
+    "severity": "LOW",
+    "text": "Rotational/agility work is limited to one throw and one bound pattern; a true 'athletic performance' basketball program would benefit from more lateral/change-of-direction and reactive agility drills."
    }
   ],
-  "summary": "Solid exercise selection and structure for an advanced off-season athlete, but missing RPE/rest data, incomplete set prescriptions, heavy squat-pattern volume, and vague week-to-week progression keep this from being a clean, usable program.",
+  "summary": "A well-structured, sport-appropriate split with good movement balance and logical ordering, but total lower-body/power volume is too high for an athlete also doing on-court work and progression isn't applied consistently across all lifts.",
   "usage": {
    "calls": 1,
-   "inputTokens": 2063,
-   "outputTokens": 2870,
-   "costUsd": 0.032826,
-   "ms": 31934
+   "inputTokens": 2403,
+   "outputTokens": 3881,
+   "costUsd": 0.043616,
+   "ms": 42964
   }
  }
 }

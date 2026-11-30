@@ -42,7 +42,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
@@ -53,7 +54,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
@@ -108,7 +110,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
@@ -119,7 +122,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
@@ -163,7 +167,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
@@ -174,7 +179,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
@@ -229,7 +235,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
@@ -240,7 +247,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 1",
@@ -284,7 +292,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
@@ -295,7 +304,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
@@ -350,7 +360,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
@@ -361,7 +372,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
@@ -405,7 +417,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
@@ -416,7 +429,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
@@ -471,7 +485,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
@@ -482,7 +497,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90s",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "superset": "C"
   },
   {
    "week": "Week 2",
@@ -523,11 +539,11 @@
   },
   {
    "raw": "Lat PD",
-   "final": "Lat PD",
-   "confidence": "none",
-   "score": 0.25,
+   "final": "Cable Lat Pulldown",
+   "confidence": "alias",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "Face Pulls",
@@ -563,19 +579,19 @@
   },
   {
    "raw": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "confidence": "none",
-   "score": 0.16666666666666666,
+   "final": "Bulgarian Split Squat",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "confidence": "none",
-   "score": 0.5,
+   "final": "Lying Leg Curl",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "Plank",
@@ -612,18 +628,18 @@
   {
    "raw": "1-Arm DB Row",
    "final": "Dumbbell One Arm Row",
-   "confidence": "fuzzy",
-   "score": 0.6,
-   "asksCoach": true,
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
    "inLibrary": true
   },
   {
    "raw": "DB Lat Raise",
-   "final": "DB Lat Raise",
-   "confidence": "none",
-   "score": 0.5,
+   "final": "Dumbbell Lateral Raise",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "DB Hammer Curls",
@@ -635,19 +651,19 @@
   },
   {
    "raw": "Conv. Deadlift",
-   "final": "Conv. Deadlift",
-   "confidence": "none",
-   "score": 0.3333333333333333,
+   "final": "Conventional Deadlift",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "Goblet Sq",
-   "final": "Goblet Sq",
-   "confidence": "none",
-   "score": 0.3333333333333333,
+   "final": "Goblet Squat",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "DB Walking Lunges",
@@ -659,19 +675,19 @@
   },
   {
    "raw": "Leg Ext",
-   "final": "Leg Ext",
-   "confidence": "none",
-   "score": 0.3333333333333333,
+   "final": "Leg Extension",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "Hanging LR",
-   "final": "Hanging LR",
-   "confidence": "none",
-   "score": 0.25,
+   "final": "Hanging Leg Raise",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   }
  ],
  "structure": {
@@ -788,8 +804,8 @@
    "truth": "Cable Lat Pulldown",
    "written": "Lat PD",
    "read": "Lat PD",
-   "final": "Lat PD",
-   "verdict": "new_but_existed",
+   "final": "Cable Lat Pulldown",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -938,8 +954,8 @@
    "truth": "Bulgarian Split Squat",
    "written": "Bulgarian SS",
    "read": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "verdict": "new_but_existed",
+   "final": "Bulgarian Split Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -968,8 +984,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1120,7 +1136,7 @@
    "read": "1-Arm DB Row",
    "final": "Dumbbell One Arm Row",
    "verdict": "right_match",
-   "asksCoach": true,
+   "asksCoach": false,
    "sets": true,
    "reps": true,
    "rest": true,
@@ -1148,8 +1164,8 @@
    "truth": "Dumbbell Lateral Raise",
    "written": "DB Lat Raise",
    "read": "DB Lat Raise",
-   "final": "DB Lat Raise",
-   "verdict": "new_but_existed",
+   "final": "Dumbbell Lateral Raise",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1208,8 +1224,8 @@
    "truth": "Conventional Deadlift",
    "written": "Conv. Deadlift",
    "read": "Conv. Deadlift",
-   "final": "Conv. Deadlift",
-   "verdict": "new_but_existed",
+   "final": "Conventional Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1238,8 +1254,8 @@
    "truth": "Goblet Squat",
    "written": "Goblet Sq",
    "read": "Goblet Sq",
-   "final": "Goblet Sq",
-   "verdict": "new_but_existed",
+   "final": "Goblet Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1298,8 +1314,8 @@
    "truth": "Leg Extension",
    "written": "Leg Ext",
    "read": "Leg Ext",
-   "final": "Leg Ext",
-   "verdict": "new_but_existed",
+   "final": "Leg Extension",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1328,8 +1344,8 @@
    "truth": "Hanging Leg Raise",
    "written": "Hanging LR",
    "read": "Hanging LR",
-   "final": "Hanging LR",
-   "verdict": "new_but_existed",
+   "final": "Hanging Leg Raise",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1448,8 +1464,8 @@
    "truth": "Cable Lat Pulldown",
    "written": "Lat PD",
    "read": "Lat PD",
-   "final": "Lat PD",
-   "verdict": "new_but_existed",
+   "final": "Cable Lat Pulldown",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1598,8 +1614,8 @@
    "truth": "Bulgarian Split Squat",
    "written": "Bulgarian SS",
    "read": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "verdict": "new_but_existed",
+   "final": "Bulgarian Split Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1628,8 +1644,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1780,7 +1796,7 @@
    "read": "1-Arm DB Row",
    "final": "Dumbbell One Arm Row",
    "verdict": "right_match",
-   "asksCoach": true,
+   "asksCoach": false,
    "sets": true,
    "reps": true,
    "rest": true,
@@ -1808,8 +1824,8 @@
    "truth": "Dumbbell Lateral Raise",
    "written": "DB Lat Raise",
    "read": "DB Lat Raise",
-   "final": "DB Lat Raise",
-   "verdict": "new_but_existed",
+   "final": "Dumbbell Lateral Raise",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1868,8 +1884,8 @@
    "truth": "Conventional Deadlift",
    "written": "Conv. Deadlift",
    "read": "Conv. Deadlift",
-   "final": "Conv. Deadlift",
-   "verdict": "new_but_existed",
+   "final": "Conventional Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1898,8 +1914,8 @@
    "truth": "Goblet Squat",
    "written": "Goblet Sq",
    "read": "Goblet Sq",
-   "final": "Goblet Sq",
-   "verdict": "new_but_existed",
+   "final": "Goblet Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1958,8 +1974,8 @@
    "truth": "Leg Extension",
    "written": "Leg Ext",
    "read": "Leg Ext",
-   "final": "Leg Ext",
-   "verdict": "new_but_existed",
+   "final": "Leg Extension",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1988,8 +2004,8 @@
    "truth": "Hanging Leg Raise",
    "written": "Hanging LR",
    "read": "Hanging LR",
-   "final": "Hanging LR",
-   "verdict": "new_but_existed",
+   "final": "Hanging Leg Raise",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2016,10 +2032,10 @@
  "extraRows": 0,
  "usage": {
   "calls": 1,
-  "inputTokens": 1399,
-  "outputTokens": 4329,
-  "costUsd": 0.046088,
-  "ms": 28316
+  "inputTokens": 1687,
+  "outputTokens": 5326,
+  "costUsd": 0.056634,
+  "ms": 37263
  },
- "ms": 28323
+ "ms": 37269
 }

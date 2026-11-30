@@ -13,7 +13,7 @@
  "rows": [
   {
    "week": "Week 1",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "BB Bench",
    "sets": 4,
    "reps": "6",
@@ -24,7 +24,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "Incline DB Press",
    "sets": 3,
    "reps": "8-10",
@@ -35,7 +35,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "10-12",
@@ -46,7 +46,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "DB Lat Raise",
    "sets": 3,
    "reps": "10-12",
@@ -57,7 +57,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "Rope Pushdowns",
    "sets": 3,
    "reps": "10-12",
@@ -68,7 +68,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Conv. Deadlift",
    "sets": 4,
    "reps": "6",
@@ -79,7 +79,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Pullups",
    "sets": 3,
    "reps": "8-10",
@@ -90,7 +90,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "10-12",
@@ -101,7 +101,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Face Pulls",
    "sets": 3,
    "reps": "10-12",
@@ -112,7 +112,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "EZ Curl",
    "sets": 3,
    "reps": "10-12",
@@ -123,7 +123,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -134,7 +134,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "BB RDL",
    "sets": 3,
    "reps": "8-10",
@@ -145,7 +145,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Leg Press",
    "sets": 3,
    "reps": "10-12",
@@ -156,7 +156,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Lying Ham Curl",
    "sets": 3,
    "reps": "10-12",
@@ -167,7 +167,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Calf Raises",
    "sets": 3,
    "reps": "10-12",
@@ -178,7 +178,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "BB Bench",
    "sets": 4,
    "reps": "6",
@@ -189,7 +189,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "8-10",
@@ -200,7 +200,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "10-12",
@@ -211,7 +211,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Lat PD",
    "sets": 3,
    "reps": "10-12",
@@ -222,7 +222,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Face Pulls",
    "sets": 3,
    "reps": "10-12",
@@ -233,7 +233,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Rope Pushdowns",
    "sets": 3,
    "reps": "10-12",
@@ -244,7 +244,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -255,7 +255,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "BB RDL",
    "sets": 3,
    "reps": "8-10",
@@ -266,7 +266,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Bulgarian SS",
    "sets": 3,
    "reps": "10-12",
@@ -277,7 +277,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Lying Ham Curl",
    "sets": 3,
    "reps": "10-12",
@@ -288,7 +288,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Plank",
    "sets": 3,
    "reps": null,
@@ -299,7 +299,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "BB Bench",
    "sets": 4,
    "reps": "6",
@@ -310,7 +310,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "Incline DB Press",
    "sets": 3,
    "reps": "8-10",
@@ -321,7 +321,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "10-12",
@@ -332,7 +332,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "DB Lat Raise",
    "sets": 3,
    "reps": "10-12",
@@ -343,7 +343,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "Rope Pushdowns",
    "sets": 3,
    "reps": "10-12",
@@ -354,7 +354,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Conv. Deadlift",
    "sets": 4,
    "reps": "6",
@@ -365,7 +365,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Pullups",
    "sets": 3,
    "reps": "8-10",
@@ -376,7 +376,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "10-12",
@@ -387,7 +387,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Face Pulls",
    "sets": 3,
    "reps": "10-12",
@@ -398,7 +398,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "EZ Curl",
    "sets": 3,
    "reps": "10-12",
@@ -409,7 +409,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -420,7 +420,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "BB RDL",
    "sets": 3,
    "reps": "8-10",
@@ -431,7 +431,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Leg Press",
    "sets": 3,
    "reps": "10-12",
@@ -442,7 +442,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Lying Ham Curl",
    "sets": 3,
    "reps": "10-12",
@@ -453,7 +453,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Calf Raises",
    "sets": 3,
    "reps": "10-12",
@@ -464,7 +464,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "BB Bench",
    "sets": 4,
    "reps": "6",
@@ -475,7 +475,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "8-10",
@@ -486,7 +486,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "10-12",
@@ -497,7 +497,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Lat PD",
    "sets": 3,
    "reps": "10-12",
@@ -508,7 +508,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Face Pulls",
    "sets": 3,
    "reps": "10-12",
@@ -519,7 +519,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Rope Pushdowns",
    "sets": 3,
    "reps": "10-12",
@@ -530,7 +530,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -541,7 +541,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "BB RDL",
    "sets": 3,
    "reps": "8-10",
@@ -552,7 +552,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Bulgarian SS",
    "sets": 3,
    "reps": "10-12",
@@ -563,7 +563,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Lying Ham Curl",
    "sets": 3,
    "reps": "10-12",
@@ -574,7 +574,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Plank",
    "sets": 3,
    "reps": null,
@@ -585,7 +585,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "BB Bench",
    "sets": 4,
    "reps": "6",
@@ -596,7 +596,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "Incline DB Press",
    "sets": 3,
    "reps": "8-10",
@@ -607,7 +607,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "10-12",
@@ -618,7 +618,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "DB Lat Raise",
    "sets": 3,
    "reps": "10-12",
@@ -629,7 +629,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "Rope Pushdowns",
    "sets": 3,
    "reps": "10-12",
@@ -640,7 +640,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Conv. Deadlift",
    "sets": 4,
    "reps": "6",
@@ -651,7 +651,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Pullups",
    "sets": 3,
    "reps": "8-10",
@@ -662,7 +662,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "10-12",
@@ -673,7 +673,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Face Pulls",
    "sets": 3,
    "reps": "10-12",
@@ -684,7 +684,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "EZ Curl",
    "sets": 3,
    "reps": "10-12",
@@ -695,7 +695,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -706,7 +706,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "BB RDL",
    "sets": 3,
    "reps": "8-10",
@@ -717,7 +717,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Leg Press",
    "sets": 3,
    "reps": "10-12",
@@ -728,7 +728,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Lying Ham Curl",
    "sets": 3,
    "reps": "10-12",
@@ -739,7 +739,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Calf Raises",
    "sets": 3,
    "reps": "10-12",
@@ -750,7 +750,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "BB Bench",
    "sets": 4,
    "reps": "6",
@@ -761,7 +761,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "8-10",
@@ -772,7 +772,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "10-12",
@@ -783,7 +783,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Lat PD",
    "sets": 3,
    "reps": "10-12",
@@ -794,7 +794,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Face Pulls",
    "sets": 3,
    "reps": "10-12",
@@ -805,7 +805,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Rope Pushdowns",
    "sets": 3,
    "reps": "10-12",
@@ -816,7 +816,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -827,7 +827,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "BB RDL",
    "sets": 3,
    "reps": "8-10",
@@ -838,7 +838,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Bulgarian SS",
    "sets": 3,
    "reps": "10-12",
@@ -849,7 +849,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Lying Ham Curl",
    "sets": 3,
    "reps": "10-12",
@@ -860,7 +860,7 @@
   },
   {
    "week": "Week 3",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Plank",
    "sets": 3,
    "reps": null,
@@ -871,7 +871,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "BB Bench",
    "sets": 4,
    "reps": "6",
@@ -882,7 +882,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "Incline DB Press",
    "sets": 3,
    "reps": "8-10",
@@ -893,7 +893,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "10-12",
@@ -904,7 +904,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "DB Lat Raise",
    "sets": 3,
    "reps": "10-12",
@@ -915,7 +915,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "Rope Pushdowns",
    "sets": 3,
    "reps": "10-12",
@@ -926,7 +926,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Conv. Deadlift",
    "sets": 4,
    "reps": "6",
@@ -937,7 +937,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Pullups",
    "sets": 3,
    "reps": "8-10",
@@ -948,7 +948,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "10-12",
@@ -959,7 +959,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Face Pulls",
    "sets": 3,
    "reps": "10-12",
@@ -970,7 +970,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "EZ Curl",
    "sets": 3,
    "reps": "10-12",
@@ -981,7 +981,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -992,7 +992,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "BB RDL",
    "sets": 3,
    "reps": "8-10",
@@ -1003,7 +1003,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Leg Press",
    "sets": 3,
    "reps": "10-12",
@@ -1014,7 +1014,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Lying Ham Curl",
    "sets": 3,
    "reps": "10-12",
@@ -1025,7 +1025,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Calf Raises",
    "sets": 3,
    "reps": "10-12",
@@ -1036,7 +1036,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "BB Bench",
    "sets": 4,
    "reps": "6",
@@ -1047,7 +1047,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "8-10",
@@ -1058,7 +1058,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "10-12",
@@ -1069,7 +1069,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Lat PD",
    "sets": 3,
    "reps": "10-12",
@@ -1080,7 +1080,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Face Pulls",
    "sets": 3,
    "reps": "10-12",
@@ -1091,7 +1091,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Rope Pushdowns",
    "sets": 3,
    "reps": "10-12",
@@ -1102,7 +1102,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -1113,7 +1113,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "BB RDL",
    "sets": 3,
    "reps": "8-10",
@@ -1124,7 +1124,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Bulgarian SS",
    "sets": 3,
    "reps": "10-12",
@@ -1135,7 +1135,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Lying Ham Curl",
    "sets": 3,
    "reps": "10-12",
@@ -1146,7 +1146,7 @@
   },
   {
    "week": "Week 4",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Plank",
    "sets": 3,
    "reps": null,
@@ -1157,7 +1157,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "BB Bench",
    "sets": 4,
    "reps": "6",
@@ -1168,7 +1168,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "Incline DB Press",
    "sets": 3,
    "reps": "8-10",
@@ -1179,7 +1179,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "10-12",
@@ -1190,7 +1190,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "DB Lat Raise",
    "sets": 3,
    "reps": "10-12",
@@ -1201,7 +1201,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "Rope Pushdowns",
    "sets": 3,
    "reps": "10-12",
@@ -1212,7 +1212,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Conv. Deadlift",
    "sets": 4,
    "reps": "6",
@@ -1223,7 +1223,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Pullups",
    "sets": 3,
    "reps": "8-10",
@@ -1234,7 +1234,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "10-12",
@@ -1245,7 +1245,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Face Pulls",
    "sets": 3,
    "reps": "10-12",
@@ -1256,7 +1256,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "EZ Curl",
    "sets": 3,
    "reps": "10-12",
@@ -1267,7 +1267,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -1278,7 +1278,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "BB RDL",
    "sets": 3,
    "reps": "8-10",
@@ -1289,7 +1289,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Leg Press",
    "sets": 3,
    "reps": "10-12",
@@ -1300,7 +1300,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Lying Ham Curl",
    "sets": 3,
    "reps": "10-12",
@@ -1311,7 +1311,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Calf Raises",
    "sets": 3,
    "reps": "10-12",
@@ -1322,7 +1322,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "BB Bench",
    "sets": 4,
    "reps": "6",
@@ -1333,7 +1333,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "8-10",
@@ -1344,7 +1344,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "10-12",
@@ -1355,7 +1355,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Lat PD",
    "sets": 3,
    "reps": "10-12",
@@ -1366,7 +1366,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Face Pulls",
    "sets": 3,
    "reps": "10-12",
@@ -1377,7 +1377,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Rope Pushdowns",
    "sets": 3,
    "reps": "10-12",
@@ -1388,7 +1388,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -1399,7 +1399,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "BB RDL",
    "sets": 3,
    "reps": "8-10",
@@ -1410,7 +1410,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Bulgarian SS",
    "sets": 3,
    "reps": "10-12",
@@ -1421,7 +1421,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Lying Ham Curl",
    "sets": 3,
    "reps": "10-12",
@@ -1432,7 +1432,7 @@
   },
   {
    "week": "Week 5",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Plank",
    "sets": 3,
    "reps": null,
@@ -1443,7 +1443,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "BB Bench",
    "sets": 4,
    "reps": "6",
@@ -1454,7 +1454,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "Incline DB Press",
    "sets": 3,
    "reps": "8-10",
@@ -1465,7 +1465,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "10-12",
@@ -1476,7 +1476,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "DB Lat Raise",
    "sets": 3,
    "reps": "10-12",
@@ -1487,7 +1487,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D1 PUSH",
+   "day": "Day 1",
    "exerciseName": "Rope Pushdowns",
    "sets": 3,
    "reps": "10-12",
@@ -1498,7 +1498,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Conv. Deadlift",
    "sets": 4,
    "reps": "6",
@@ -1509,7 +1509,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Pullups",
    "sets": 3,
    "reps": "8-10",
@@ -1520,7 +1520,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "10-12",
@@ -1531,7 +1531,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "Face Pulls",
    "sets": 3,
    "reps": "10-12",
@@ -1542,7 +1542,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D2 PULL",
+   "day": "Day 2",
    "exerciseName": "EZ Curl",
    "sets": 3,
    "reps": "10-12",
@@ -1553,7 +1553,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -1564,7 +1564,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "BB RDL",
    "sets": 3,
    "reps": "8-10",
@@ -1575,7 +1575,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Leg Press",
    "sets": 3,
    "reps": "10-12",
@@ -1586,7 +1586,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Lying Ham Curl",
    "sets": 3,
    "reps": "10-12",
@@ -1597,7 +1597,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D3 LEGS",
+   "day": "Day 3",
    "exerciseName": "Calf Raises",
    "sets": 3,
    "reps": "10-12",
@@ -1608,7 +1608,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "BB Bench",
    "sets": 4,
    "reps": "6",
@@ -1619,7 +1619,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "BB Row",
    "sets": 3,
    "reps": "8-10",
@@ -1630,7 +1630,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "OHP",
    "sets": 3,
    "reps": "10-12",
@@ -1641,7 +1641,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Lat PD",
    "sets": 3,
    "reps": "10-12",
@@ -1652,7 +1652,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Face Pulls",
    "sets": 3,
    "reps": "10-12",
@@ -1663,7 +1663,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D4 UPPER A",
+   "day": "Day 4",
    "exerciseName": "Rope Pushdowns",
    "sets": 3,
    "reps": "10-12",
@@ -1674,7 +1674,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "BB Back Squat",
    "sets": 4,
    "reps": "6",
@@ -1685,7 +1685,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "BB RDL",
    "sets": 3,
    "reps": "8-10",
@@ -1696,7 +1696,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Bulgarian SS",
    "sets": 3,
    "reps": "10-12",
@@ -1707,7 +1707,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Lying Ham Curl",
    "sets": 3,
    "reps": "10-12",
@@ -1718,7 +1718,7 @@
   },
   {
    "week": "Week 6",
-   "day": "D5 LOWER A",
+   "day": "Day 5",
    "exerciseName": "Plank",
    "sets": 3,
    "reps": null,
@@ -1755,11 +1755,11 @@
   },
   {
    "raw": "DB Lat Raise",
-   "final": "DB Lat Raise",
-   "confidence": "none",
-   "score": 0.5,
+   "final": "Dumbbell Lateral Raise",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "Rope Pushdowns",
@@ -1771,11 +1771,11 @@
   },
   {
    "raw": "Conv. Deadlift",
-   "final": "Conv. Deadlift",
-   "confidence": "none",
-   "score": 0.3333333333333333,
+   "final": "Conventional Deadlift",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "Pullups",
@@ -1835,11 +1835,11 @@
   },
   {
    "raw": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "confidence": "none",
-   "score": 0.5,
+   "final": "Lying Leg Curl",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "Calf Raises",
@@ -1851,19 +1851,19 @@
   },
   {
    "raw": "Lat PD",
-   "final": "Lat PD",
-   "confidence": "none",
-   "score": 0.25,
+   "final": "Cable Lat Pulldown",
+   "confidence": "alias",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "confidence": "none",
-   "score": 0.16666666666666666,
+   "final": "Bulgarian Split Squat",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "Plank",
@@ -2000,8 +2000,8 @@
    "truth": "Dumbbell Lateral Raise",
    "written": "DB Lat Raise",
    "read": "DB Lat Raise",
-   "final": "DB Lat Raise",
-   "verdict": "new_but_existed",
+   "final": "Dumbbell Lateral Raise",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2060,8 +2060,8 @@
    "truth": "Conventional Deadlift",
    "written": "Conv. Deadlift",
    "read": "Conv. Deadlift",
-   "final": "Conv. Deadlift",
-   "verdict": "new_but_existed",
+   "final": "Conventional Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2300,8 +2300,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2450,8 +2450,8 @@
    "truth": "Cable Lat Pulldown",
    "written": "Lat PD",
    "read": "Lat PD",
-   "final": "Lat PD",
-   "verdict": "new_but_existed",
+   "final": "Cable Lat Pulldown",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2600,8 +2600,8 @@
    "truth": "Bulgarian Split Squat",
    "written": "Bulgarian SS",
    "read": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "verdict": "new_but_existed",
+   "final": "Bulgarian Split Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2630,8 +2630,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2780,8 +2780,8 @@
    "truth": "Dumbbell Lateral Raise",
    "written": "DB Lat Raise",
    "read": "DB Lat Raise",
-   "final": "DB Lat Raise",
-   "verdict": "new_but_existed",
+   "final": "Dumbbell Lateral Raise",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -2840,8 +2840,8 @@
    "truth": "Conventional Deadlift",
    "written": "Conv. Deadlift",
    "read": "Conv. Deadlift",
-   "final": "Conv. Deadlift",
-   "verdict": "new_but_existed",
+   "final": "Conventional Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -3080,8 +3080,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -3230,8 +3230,8 @@
    "truth": "Cable Lat Pulldown",
    "written": "Lat PD",
    "read": "Lat PD",
-   "final": "Lat PD",
-   "verdict": "new_but_existed",
+   "final": "Cable Lat Pulldown",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -3380,8 +3380,8 @@
    "truth": "Bulgarian Split Squat",
    "written": "Bulgarian SS",
    "read": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "verdict": "new_but_existed",
+   "final": "Bulgarian Split Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -3410,8 +3410,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -3560,8 +3560,8 @@
    "truth": "Dumbbell Lateral Raise",
    "written": "DB Lat Raise",
    "read": "DB Lat Raise",
-   "final": "DB Lat Raise",
-   "verdict": "new_but_existed",
+   "final": "Dumbbell Lateral Raise",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -3620,8 +3620,8 @@
    "truth": "Conventional Deadlift",
    "written": "Conv. Deadlift",
    "read": "Conv. Deadlift",
-   "final": "Conv. Deadlift",
-   "verdict": "new_but_existed",
+   "final": "Conventional Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -3860,8 +3860,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -4010,8 +4010,8 @@
    "truth": "Cable Lat Pulldown",
    "written": "Lat PD",
    "read": "Lat PD",
-   "final": "Lat PD",
-   "verdict": "new_but_existed",
+   "final": "Cable Lat Pulldown",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -4160,8 +4160,8 @@
    "truth": "Bulgarian Split Squat",
    "written": "Bulgarian SS",
    "read": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "verdict": "new_but_existed",
+   "final": "Bulgarian Split Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -4190,8 +4190,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -4340,8 +4340,8 @@
    "truth": "Dumbbell Lateral Raise",
    "written": "DB Lat Raise",
    "read": "DB Lat Raise",
-   "final": "DB Lat Raise",
-   "verdict": "new_but_existed",
+   "final": "Dumbbell Lateral Raise",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -4400,8 +4400,8 @@
    "truth": "Conventional Deadlift",
    "written": "Conv. Deadlift",
    "read": "Conv. Deadlift",
-   "final": "Conv. Deadlift",
-   "verdict": "new_but_existed",
+   "final": "Conventional Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -4640,8 +4640,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -4790,8 +4790,8 @@
    "truth": "Cable Lat Pulldown",
    "written": "Lat PD",
    "read": "Lat PD",
-   "final": "Lat PD",
-   "verdict": "new_but_existed",
+   "final": "Cable Lat Pulldown",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -4940,8 +4940,8 @@
    "truth": "Bulgarian Split Squat",
    "written": "Bulgarian SS",
    "read": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "verdict": "new_but_existed",
+   "final": "Bulgarian Split Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -4970,8 +4970,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -5120,8 +5120,8 @@
    "truth": "Dumbbell Lateral Raise",
    "written": "DB Lat Raise",
    "read": "DB Lat Raise",
-   "final": "DB Lat Raise",
-   "verdict": "new_but_existed",
+   "final": "Dumbbell Lateral Raise",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -5180,8 +5180,8 @@
    "truth": "Conventional Deadlift",
    "written": "Conv. Deadlift",
    "read": "Conv. Deadlift",
-   "final": "Conv. Deadlift",
-   "verdict": "new_but_existed",
+   "final": "Conventional Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -5420,8 +5420,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -5570,8 +5570,8 @@
    "truth": "Cable Lat Pulldown",
    "written": "Lat PD",
    "read": "Lat PD",
-   "final": "Lat PD",
-   "verdict": "new_but_existed",
+   "final": "Cable Lat Pulldown",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -5720,8 +5720,8 @@
    "truth": "Bulgarian Split Squat",
    "written": "Bulgarian SS",
    "read": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "verdict": "new_but_existed",
+   "final": "Bulgarian Split Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -5750,8 +5750,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -5900,8 +5900,8 @@
    "truth": "Dumbbell Lateral Raise",
    "written": "DB Lat Raise",
    "read": "DB Lat Raise",
-   "final": "DB Lat Raise",
-   "verdict": "new_but_existed",
+   "final": "Dumbbell Lateral Raise",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -5960,8 +5960,8 @@
    "truth": "Conventional Deadlift",
    "written": "Conv. Deadlift",
    "read": "Conv. Deadlift",
-   "final": "Conv. Deadlift",
-   "verdict": "new_but_existed",
+   "final": "Conventional Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -6200,8 +6200,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -6350,8 +6350,8 @@
    "truth": "Cable Lat Pulldown",
    "written": "Lat PD",
    "read": "Lat PD",
-   "final": "Lat PD",
-   "verdict": "new_but_existed",
+   "final": "Cable Lat Pulldown",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -6500,8 +6500,8 @@
    "truth": "Bulgarian Split Squat",
    "written": "Bulgarian SS",
    "read": "Bulgarian SS",
-   "final": "Bulgarian SS",
-   "verdict": "new_but_existed",
+   "final": "Bulgarian Split Squat",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -6530,8 +6530,8 @@
    "truth": "Lying Leg Curl",
    "written": "Lying Ham Curl",
    "read": "Lying Ham Curl",
-   "final": "Lying Ham Curl",
-   "verdict": "new_but_existed",
+   "final": "Lying Leg Curl",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -6588,10 +6588,10 @@
  "extraRows": 0,
  "usage": {
   "calls": 1,
-  "inputTokens": 2206,
-  "outputTokens": 13498,
-  "costUsd": 0.139392,
-  "ms": 86071
+  "inputTokens": 2494,
+  "outputTokens": 15350,
+  "costUsd": 0.158488,
+  "ms": 99004
  },
- "ms": 86072
+ "ms": 99006
 }

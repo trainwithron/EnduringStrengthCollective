@@ -2,12 +2,128 @@
 
 Order: `reports/ai-builder-accuracy-audit-ORDER.md`. This is a measurement only; nothing was fixed.
 
+## Before / after: the audit fixes 1-13 (Nov 30)
+
+The same 35 cases, harness, model (`claude-sonnet-5`) and library were run twice:
+
+- **Before:** master `8c499509`, the first run. Its raw JSON is in `runs/before/`.
+- **After:** master `3cc9fd11`, live as dpl_oCK6sCcL, which has `ai-builder-fixes` 640568fd and `ai-import-fixes` 237e1198. Its raw JSON is in `runs/`.
+
+The re-run cost **$3.38 for 118 model calls** (cap $15). The numbers come from `node scripts/ai-audit/compare.mjs reports/ai-audit/runs/before reports/ai-audit/runs`.
+
+| | Before (8c499509) | After (3cc9fd11) |
+|---|---|---|
+| A: weeks right | 12/15 | 15/15 |
+| A: days right | 82% | 100% |
+| A: names right (all) | 79% | 100% |
+| A: names right (AI reader) | 84% | 100% |
+| A: names right (spreadsheets) | 75% | 100% |
+| A: a different lift swapped in | 0 | 0 |
+| A: new exercise where the library had it | 71 | 2 |
+| A: entries lost or misplaced | 158 | 0 |
+| A: sets right | 89% | 100% |
+| A: reps/time right | 95% | 100% |
+| A: rest right | 100% | 100% |
+| A: RPE right | 94% | 100% |
+| A: notes kept | 0% | 100% |
+| A: superset labels read | 0 rows labelled | 40 rows labelled |
+| A: weeks right (AI reader) | 7/7 | 7/7 |
+| A: weeks right (spreadsheets) | 5/8 | 8/8 |
+| A: warnings shown | 0 | 0 |
+| B: days built / planned | 81 / 85 | 85 / 85 |
+| B: days per week as asked | 18/20 | 20/20 |
+| B: builds that stopped on an error | 1 | 0 |
+| B: mobility days where asked | B03 2/2 (d2,4); B18 2/2 (d2,4) | B03 2/2 (d2,4); B18 2/2 (d2,4) |
+| B: exercises / not in the library | 572 / 0 | 568 / 0 |
+| B: exclusions and injuries kept | 4/4 | 4/4 |
+| B: under-18 RPE cap held | 2/2 | 2/2 |
+| B: equipment kept | 19/20 | 19/20 |
+| B: within the session cap (estimate) | 19/20 | 20/20 |
+| B: RPE written (lifting rows) | 77/478 (16%) | 461/462 (100%) |
+| B: rest written (lifting rows) | 400/478 (84%) | 462/462 (100%) |
+| B: lifting days with no rest at all | 12 | 0 |
+| B: days with no RPE at all | 66 of 81 | 2 of 85 |
+| B: rows with no dose (reps or time) | 4 | 0 |
+| B: exercises per day (avg, min-max) | 7.06 (6-8) | 6.68 (5-9) |
+| B: week 2 keeps week 1's lifts (days) | 1 of 12 | 12 of 13 |
+| B: Spotter self-check notes left | 2 | 2 |
+| B: average time / cost per build | 42 s / $0.088 | 48 s / $0.103 |
+| B: rubric requestKept | 4.25 | 4.70 |
+| B: rubric constraintsKept | 4.30 | 4.55 |
+| B: rubric exerciseChoice | 3.90 | 3.95 |
+| B: rubric volumeIntensity | 2.95 | 3.60 |
+| B: rubric progression | 2.00 | 4.25 |
+| B: rubric overall | 3.35 | 3.70 |
+| B: rubric graded | 20/20 | 20/20 |
+
+The rubric is a separate model pass. Single builds vary from run to run, so read the per-build scores as samples.
+
+| Build | Before overall | After overall | Days before | Days after |
+|---|---|---|---|---|
+| B01 | 4 | 4 | 3/3 | 3/3 |
+| B02 | 3 | 4 | 8/8 | 8/8 |
+| B03 | 4 | 4 | 5/5 | 5/5 |
+| B04 | 4 | 2 | 2/2 | 2/2 |
+| B05 | 4 | 4 | 3/3 | 3/3 |
+| B06 | 3 | 4 | 6/8 | 8/8 |
+| B07 | 3 | 4 | 3/3 | 3/3 |
+| B08 | 2 | 3 | 3/3 | 3/3 |
+| B09 | 3 | 4 | 6/6 | 6/6 |
+| B10 | 4 | 4 | 3/3 | 3/3 |
+| B11 | 4 | 3 | 3/3 | 3/3 |
+| B12 | 2 | 3 | 2/4 | 4/4 |
+| B13 | 3 | 5 | 4/4 | 4/4 |
+| B14 | 3 | 4 | 5/5 | 5/5 |
+| B15 | 3 | 3 | 3/3 | 3/3 |
+| B16 | 3 | 3 | 4/4 | 4/4 |
+| B17 | 4 | 4 | 3/3 | 3/3 |
+| B18 | 4 | 4 | 5/5 | 5/5 |
+| B19 | 3 | 4 | 6/6 | 6/6 |
+| B20 | 4 | 4 | 4/4 | 4/4 |
+
+Fixed, as measured:
+
+**Importer**
+
+- Every week and day structure is right, including the "W1 D1" + "4x6" sheets, the per-set sheets, and the Strong and Hevy exports.
+- Names are right 100% of the time (79% before). Duplicates where a library match existed fell from 71 to 2.
+- Sets, reps, rest and RPE are 100% right. Notes are kept on every row that had one, and 40 rows carry their superset label.
+- Still no wrong lift.
+
+**Builder**
+
+- Every build planned its asked days (B06 "4 day strength program" now builds 8 of 8).
+- No build stopped on an error (B12 now completes).
+- RPE and rest are on every lifting row (16% and 84% before), and no row is left with no dose.
+- Week 2 keeps week 1's lifts on 12 of 13 days (1 of 12 before).
+- Rubric progression rose from 2.00 to 4.25, volume and intensity from 2.95 to 3.60, and overall from 3.35 to 3.70.
+- Hallucinated names (0), exclusions and injuries (4/4), the under-18 cap (2/2) and the mobility days (2/2) held.
+
+### New or remaining failure patterns (after)
+
+| # | Pattern | Seen in | Where | Rank / size |
+|---|---|---|---|---|
+| N1 | Equipment that a lift needs without naming it. "Home with dumbbells only" got Dumbbell Bench Press (it needs a bench); "bodyweight only" got Step Up (it needs a box or step). The home rule names "a bench ..." only as an example of named kit, and the model does not apply it to lifts that need a bench. The first run's B04 had the same Dumbbell Bench Press; the grader did not flag it then. | B04, B08 | `lib/ai-day-run.ts` `buildDaySystemPrompt` (the bodyweight / at-home rule) | MEDIUM, quick: say that a bench, box or step is equipment, and that with "dumbbells only" the pressing is on the floor (floor press) |
+| N2 | Exercise choice for an older beginner at home: Renegade Row (high skill and core demand, a fall and strain risk) for a 62-year-old beginner training alone. | B04 | `lib/ai-day-run.ts` (no rule on age or level for skill-heavy lifts) | MEDIUM, quick: for a beginner over about 55 or training alone, prefer stable, low-skill variations |
+| N3 | Week 2 progression is mechanical: +0.5 RPE on nearly every lift, and a few lifts are unchanged. That is right as a direction, but nothing is ever added as a load (there are no training maxes) or as reps within the range. | B02, B06, B13, B19 | `lib/ai-day-run.ts` (the week 2 rule: "add a little load, a rep, a set, or about half to one point of RPE") | LOW, quick: prefer a rep within the given range first (double progression), then RPE; and progress every main lift |
+| N4 | A 60-minute cap still allows 8 exercises (about 25 sets) on some days. The estimates are 59-62 min (B11 day 3, B06, B20), and the grader calls B11 day 3 too long for 60. | B06, B11, B20 | `lib/ai-day-request.ts` `exerciseRangeForMinutes` (5-8 for an hour or more) | LOW, quick: 5-7 for 60 min, 6-8 for 75 or more |
+| N5 | Remaining from run 1: "Copenhagen" becomes a new exercise (the library has Copenhagen Plank), and Incline Dumbbell Bench for shoulder impingement is still judged risky by the grader (as in run 1). | A05, B11 | `lib/exercise-matching.ts` (no "copenhagen" twin), the injury rule in `lib/ai-day-run.ts` | LOW |
+
+Not a failure:
+
+- **No RPE on B18's two mobility days, and 9 items on one of them.** Mobility rows take no RPE, and a mobility day may have up to 10 items.
+- **RPE on some timed rows** (Plank @6, Farmers Carry @6). This is harmless.
+
+---
+
+## Run 1 (before the fixes): the first audit
+
 How it was run:
 
 - **Code:** master `8c499509`, the live code with the import-review-names matcher, picked-client and drag-to-move.
 - **Model:** the production model, the app default `claude-sonnet-5`, with no override.
 - **Data:** Ron's real exercise library (255 exercises, 59 aliases, 124 movement patterns), read-only. Every program and client was invented and held in memory, with zero writes to the database.
-- **Harness:** `scripts/ai-audit/` (see its README). Raw JSON for every run is in `reports/ai-audit/runs/`.
+- **Harness:** `scripts/ai-audit/` (see its README). This run's raw JSON is now in `reports/ai-audit/runs/before/`.
 
 **Cost: $3.38 for 136 model calls** (cap $15).
 

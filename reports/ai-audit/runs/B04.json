@@ -28,15 +28,15 @@
    "week": 1,
    "day": 1,
    "status": 200,
-   "ms": 11868,
-   "title": "Full Body"
+   "ms": 5858,
+   "title": "Full Body Strength"
   },
   {
    "week": 1,
    "day": 2,
    "status": 200,
-   "ms": 15214,
-   "title": "Full Body"
+   "ms": 18884,
+   "title": "Full Body Strength"
   }
  ],
  "kept": [],
@@ -44,101 +44,24 @@
   {
    "week": 1,
    "day": 1,
-   "title": "Full Body",
+   "title": "Full Body Strength",
    "exercises": [
-    {
-     "name": "Goblet Squat",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
     {
      "name": "Dumbbell Romanian Deadlift",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 6,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Floor Press",
+     "name": "Dumbbell Split Squat",
      "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell One Arm Row",
-     "sets": 3,
-     "reps": "10 each side",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Standing Dumbbell Press",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Curl",
-     "sets": 2,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Plank",
-     "sets": 3,
-     "reps": null,
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": 30,
-     "weight": null
-    }
-   ]
-  },
-  {
-   "week": 1,
-   "day": 2,
-   "title": "Full Body",
-   "exercises": [
-    {
-     "name": "Dumbbell Walking Lunge",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Glute Bridge (Single Leg)",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
+     "reps": "8-10",
+     "rpe": 6,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -147,8 +70,8 @@
      "name": "Dumbbell Bench Press",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 6,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -157,18 +80,8 @@
      "name": "Dumbbell One Arm Row",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Alternating Dumbbell Shoulder Press",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 6,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -177,15 +90,15 @@
      "name": "Dumbbell Lateral Raise",
      "sets": 2,
      "reps": "12",
-     "rpe": null,
-     "restSec": 45,
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
      "name": "Plank",
-     "sets": 3,
+     "sets": 2,
      "reps": null,
      "rpe": null,
      "restSec": 45,
@@ -194,9 +107,76 @@
      "weight": null
     }
    ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Full Body Strength",
+   "exercises": [
+    {
+     "name": "Dumbbell Reverse Lunge",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Floor Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Renegade Row",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Step Up",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Rear Delt Raise",
+     "sets": 2,
+     "reps": "12",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Alternating Dead Bug",
+     "sets": 2,
+     "reps": "12",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
   }
  ],
- "programText": "Week 1, Day 1: Full Body\n- Goblet Squat: 3 x 10, rest 60s\n- Dumbbell Romanian Deadlift: 3 x 10, rest 60s\n- Dumbbell Floor Press: 3 x 10, rest 60s\n- Dumbbell One Arm Row: 3 x 10 each side, rest 60s\n- Standing Dumbbell Press: 3 x 10, rest 60s\n- Dumbbell Curl: 2 x 12, rest 45s\n- Plank: 3 x 30s, rest 45s\n\nWeek 1, Day 2: Full Body\n- Dumbbell Walking Lunge: 3 x 10, rest 60s\n- Glute Bridge (Single Leg): 3 x 10, rest 60s\n- Dumbbell Bench Press: 3 x 10, rest 60s\n- Dumbbell One Arm Row: 3 x 10, rest 60s\n- Alternating Dumbbell Shoulder Press: 3 x 10, rest 60s\n- Dumbbell Lateral Raise: 2 x 12, rest 45s\n- Plank: 3 x 30s, rest 45s",
+ "programText": "Week 1, Day 1: Full Body Strength\n- Dumbbell Romanian Deadlift: 3 x 10, RPE 6, rest 90s\n- Dumbbell Split Squat: 3 x 8-10, RPE 6, rest 90s\n- Dumbbell Bench Press: 3 x 10, RPE 6, rest 90s\n- Dumbbell One Arm Row: 3 x 10, RPE 6, rest 90s\n- Dumbbell Lateral Raise: 2 x 12, RPE 6, rest 60s\n- Plank: 2 x 30s, rest 45s\n\nWeek 1, Day 2: Full Body Strength\n- Dumbbell Reverse Lunge: 3 x 10, RPE 6, rest 90s\n- Dumbbell Floor Press: 3 x 10, RPE 6, rest 90s\n- Renegade Row: 3 x 8, RPE 6, rest 90s\n- Dumbbell Step Up: 3 x 10, RPE 6, rest 90s\n- Dumbbell Rear Delt Raise: 2 x 12, RPE 6, rest 60s\n- Alternating Dead Bug: 2 x 12, rest 45s",
  "auto": {
   "daysWanted": 2,
   "daysBuilt": 2,
@@ -204,7 +184,7 @@
   "mobilityWanted": 0,
   "mobilityBuilt": 0,
   "mobilityDayNumbers": [],
-  "exercises": 14,
+  "exercises": 12,
   "notInLibrary": [],
   "equipmentViolations": [],
   "forbidHits": [],
@@ -215,45 +195,43 @@
    {
     "week": 1,
     "day": 1,
-    "minutes": 39
+    "minutes": 36
    },
    {
     "week": 1,
     "day": 2,
-    "minutes": 39
+    "minutes": 37
    }
   ],
   "overTime": [],
   "setsByCategory": {
    "Legs": 12,
-   "Push": 14,
-   "Pull": 8,
-   "Core": 6
+   "Push": 10,
+   "Pull": 6,
+   "Core": 4
   },
   "patternsByDay": [
    {
     "day": 1,
-    "title": "Full Body",
+    "title": "Full Body Strength",
     "patterns": [
-     "Squat",
      "Hinge",
+     "Lunge",
      "Horizontal Press",
      "Horizontal Pull",
      "Vertical Press",
-     "Elbow Flexion (Biceps)",
      "Core: Stability"
     ]
    },
    {
     "day": 2,
-    "title": "Full Body",
+    "title": "Full Body Strength",
     "patterns": [
      "Lunge",
-     "?",
      "Horizontal Press",
      "Horizontal Pull",
-     "Vertical Press",
-     "Vertical Press",
+     "?",
+     "?",
      "Core: Stability"
     ]
    }
@@ -263,46 +241,54 @@
  },
  "usage": {
   "calls": 2,
-  "inputTokens": 8758,
-  "outputTokens": 2896,
-  "costUsd": 0.046476,
-  "ms": 25951
+  "inputTokens": 10219,
+  "outputTokens": 2638,
+  "costUsd": 0.046818,
+  "ms": 23639
  },
- "ms": 27082,
- "dbWrites": 30,
+ "ms": 24742,
+ "dbWrites": 26,
  "libraryReads": 10,
  "grade": {
   "requestKept": 5,
-  "constraintsKept": 4,
-  "exerciseChoice": 4,
+  "constraintsKept": 2,
+  "exerciseChoice": 2,
   "volumeIntensity": 4,
   "progression": null,
-  "overall": 4,
+  "overall": 2,
   "issues": [
    {
+    "severity": "HIGH",
+    "text": "Dumbbell Bench Press requires a bench, violating the 'home with dumbbells only' equipment constraint (Day 2 correctly uses a floor press alternative, Day 1 does not)."
+   },
+   {
+    "severity": "HIGH",
+    "text": "Renegade Row is a high-skill, high-core-demand exercise that's inappropriate for a 62-year-old true beginner training at home alone - fall/strain risk outweighs benefit."
+   },
+   {
     "severity": "MEDIUM",
-    "text": "Rest periods of only 60s for compound lifts (squat, RDL, presses) are a bit short for a 62‑year‑old beginner; 90–120s would be safer and more sustainable."
+    "text": "Lower-body patterns are redundant across the week (split squat, reverse lunge, step-up are nearly the same movement) while no vertical pulling pattern is included anywhere."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "No warm-up or cool-down guidance is given for a 62-year-old beginner, which is important for joint readiness and balance work."
    },
    {
     "severity": "LOW",
-    "text": "No explicit vertical pulling pattern (e.g., band pull‑apart or dumbbell pullover) is included, leaving the pull pattern slightly horizontal‑dominant."
+    "text": "Session volume/time is right at the edge of 45 minutes once setup and transitions for 6 exercises plus rests are counted."
    },
    {
     "severity": "LOW",
-    "text": "No RPE or effort cue is specified, making it harder for the coach to monitor intensity safely for an older client."
-   },
-   {
-    "severity": "LOW",
-    "text": "Both days use nearly identical movement patterns (squat, hinge, horizontal push/pull, vertical push), offering little exercise variety across the week."
+    "text": "Rep ranges and RPE are nearly identical across every exercise, giving a monotonous stimulus rather than varying slightly between compound and accessory work."
    }
   ],
-  "summary": "A safe, well-balanced beginner full-body program for a 62-year-old using dumbbells that fits the time and equipment constraints, with only minor tweaks needed around rest timing and pattern variety.",
+  "summary": "A reasonable beginner full-body template undermined by an equipment breach (bench press) and an unsafe, overly advanced exercise choice (renegade row) for a 62-year-old beginner.",
   "usage": {
    "calls": 1,
-   "inputTokens": 1236,
-   "outputTokens": 2575,
-   "costUsd": 0.028222,
-   "ms": 27318
+   "inputTokens": 1251,
+   "outputTokens": 2371,
+   "costUsd": 0.026212,
+   "ms": 25833
   }
  }
 }

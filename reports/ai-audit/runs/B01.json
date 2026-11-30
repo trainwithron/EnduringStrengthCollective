@@ -28,22 +28,22 @@
    "week": 1,
    "day": 1,
    "status": 200,
-   "ms": 4976,
-   "title": "Full Body Strength A"
+   "ms": 10427,
+   "title": "Full Body Strength"
   },
   {
    "week": 1,
    "day": 2,
    "status": 200,
-   "ms": 5888,
-   "title": "Full Body Strength B"
+   "ms": 10139,
+   "title": "Full Body Strength"
   },
   {
    "week": 1,
    "day": 3,
    "status": 200,
-   "ms": 10538,
-   "title": "Full Body Strength C"
+   "ms": 11200,
+   "title": "Full Body Strength"
   }
  ],
  "kept": [],
@@ -51,43 +51,43 @@
   {
    "week": 1,
    "day": 1,
-   "title": "Full Body Strength A",
+   "title": "Full Body Strength",
    "exercises": [
     {
      "name": "Barbell Back Squat",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
+     "reps": "5",
+     "rpe": 7,
+     "restSec": 150,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Bench Press",
+     "sets": 3,
+     "reps": "5",
+     "rpe": 7,
+     "restSec": 150,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bent Over Barbell Row",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 6,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Bench Press",
+     "name": "Barbell Romanian Deadlift",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Chest Supported Row",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Romanian Deadlift",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
+     "reps": "8",
+     "rpe": 6,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
@@ -96,9 +96,9 @@
     {
      "name": "Standing Dumbbell Press",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 60,
+     "reps": "8",
+     "rpe": 6,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -112,117 +112,30 @@
      "restMaxSec": null,
      "timeSec": 30,
      "weight": null
+    },
+    {
+     "name": "Farmers Carry",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 40,
+     "weight": null
     }
    ]
   },
   {
    "week": 1,
    "day": 2,
-   "title": "Full Body Strength B",
+   "title": "Full Body Strength",
    "exercises": [
     {
      "name": "Trap Bar Deadlift",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Incline Dumbbell Bench Press",
-     "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Seated Cable Row",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Walking Lunge",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Lateral Raises",
-     "sets": 3,
-     "reps": "12-15",
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Alternating Dead Bug",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    }
-   ]
-  },
-  {
-   "week": 1,
-   "day": 3,
-   "title": "Full Body Strength C",
-   "exercises": [
-    {
-     "name": "Goblet Squat",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Barbell Bench Press",
-     "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Cable Lat Pulldown",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Single Leg Romanian Deadlift",
-     "sets": 3,
-     "reps": "8",
-     "rpe": null,
-     "restSec": null,
+     "reps": "5",
+     "rpe": 7,
+     "restSec": 180,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -230,27 +143,144 @@
     {
      "name": "Barbell Overhead Press",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": null,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Russian Twists",
+     "name": "Goblet Squat",
      "sets": 3,
-     "reps": "15",
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Lat Pulldown",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell One Arm Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hollow Body Hold",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Suitcase Carry",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 40,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Full Body Strength",
+   "exercises": [
+    {
+     "name": "Barbell Front Squat",
+     "sets": 3,
+     "reps": "5",
+     "rpe": 7,
+     "restSec": 150,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Lateral Raise",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Front Plank to Side Plank",
+     "sets": 3,
+     "reps": null,
      "rpe": null,
      "restSec": null,
      "restMaxSec": null,
-     "timeSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Overhead Carry Walks",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 30,
      "weight": null
     }
    ]
   }
  ],
- "programText": "Week 1, Day 1: Full Body Strength A\n- Barbell Back Squat: 3 x 8-10, rest 90s\n- Dumbbell Bench Press: 3 x 8-10, rest 90s\n- Chest Supported Row: 3 x 10-12, rest 90s\n- Dumbbell Romanian Deadlift: 3 x 10, rest 90s\n- Standing Dumbbell Press: 3 x 8-10, rest 60s\n- Plank: 3 x 30s, rest 45s\n\nWeek 1, Day 2: Full Body Strength B\n- Trap Bar Deadlift: 3 x 8-10, rest 90s\n- Incline Dumbbell Bench Press: 3 x 8-10, rest 90s\n- Seated Cable Row: 3 x 10-12, rest 60s\n- Dumbbell Walking Lunge: 3 x 10, rest 60s\n- Lateral Raises: 3 x 12-15, rest 45s\n- Alternating Dead Bug: 3 x 10, rest 45s\n\nWeek 1, Day 3: Full Body Strength C\n- Goblet Squat: 3 x 10-12\n- Barbell Bench Press: 3 x 8-10\n- Cable Lat Pulldown: 3 x 10-12\n- Single Leg Romanian Deadlift: 3 x 8\n- Barbell Overhead Press: 3 x 8-10\n- Russian Twists: 3 x 15",
+ "programText": "Week 1, Day 1: Full Body Strength\n- Barbell Back Squat: 3 x 5, RPE 7, rest 150s\n- Barbell Bench Press: 3 x 5, RPE 7, rest 150s\n- Bent Over Barbell Row: 3 x 8, RPE 6, rest 90s\n- Barbell Romanian Deadlift: 3 x 8, RPE 6, rest 90s\n- Standing Dumbbell Press: 3 x 8, RPE 6, rest 90s\n- Plank: 3 x 30s, rest 45s\n- Farmers Carry: 3 x 40s, rest 60s\n\nWeek 1, Day 2: Full Body Strength\n- Trap Bar Deadlift: 3 x 5, RPE 7, rest 180s\n- Barbell Overhead Press: 3 x 8, RPE 7, rest 120s\n- Goblet Squat: 3 x 8, RPE 7, rest 120s\n- Cable Lat Pulldown: 3 x 10, RPE 6, rest 90s\n- Dumbbell One Arm Row: 3 x 10, RPE 6, rest 90s\n- Hollow Body Hold: 3 x 30s, rest 45s\n- Suitcase Carry: 3 x 40s, rest 60s\n\nWeek 1, Day 3: Full Body Strength\n- Barbell Front Squat: 3 x 5, RPE 7, rest 150s\n- Incline Dumbbell Bench Press: 3 x 8, RPE 7, rest 90s\n- Chest Supported Row: 3 x 10, RPE 7, rest 90s\n- Dumbbell Romanian Deadlift: 3 x 8, RPE 7, rest 120s\n- Dumbbell Lateral Raise: 3 x 12, RPE 6, rest 60s\n- Front Plank to Side Plank: 3 x 30s\n- Overhead Carry Walks: 3 x 30s",
  "auto": {
   "daysWanted": 3,
   "daysBuilt": 3,
@@ -258,72 +288,76 @@
   "mobilityWanted": 0,
   "mobilityBuilt": 0,
   "mobilityDayNumbers": [],
-  "exercises": 18,
+  "exercises": 21,
   "notInLibrary": [],
   "equipmentViolations": [],
   "forbidHits": [],
   "youthRpeOver8": null,
   "rpeOutOfRange": 0,
-  "noRest": 6,
+  "noRest": 0,
   "minutes": [
    {
     "week": 1,
     "day": 1,
-    "minutes": 39
+    "minutes": 47
    },
    {
     "week": 1,
     "day": 2,
-    "minutes": 38
+    "minutes": 49
    },
    {
     "week": 1,
     "day": 3,
-    "minutes": 37
+    "minutes": 47
    }
   ],
   "overTime": [],
   "setsByCategory": {
    "Legs": 18,
-   "Push": 18,
-   "Pull": 9,
-   "Core": 9
+   "Push": 15,
+   "Pull": 12,
+   "Core": 9,
+   "Cardio/Mobility": 9
   },
   "patternsByDay": [
    {
     "day": 1,
-    "title": "Full Body Strength A",
+    "title": "Full Body Strength",
     "patterns": [
      "Squat",
      "Horizontal Press",
      "Horizontal Pull",
      "Hinge",
      "Vertical Press",
-     "Core: Stability"
+     "Core: Stability",
+     "Loaded Carry"
     ]
    },
    {
     "day": 2,
-    "title": "Full Body Strength B",
+    "title": "Full Body Strength",
     "patterns": [
      "Hinge",
-     "Horizontal Press",
+     "Vertical Press",
+     "Squat",
+     "Vertical Pull",
      "Horizontal Pull",
-     "Lunge",
-     "?",
-     "Core: Stability"
+     "Core: Stability",
+     "Loaded Carry"
     ]
    },
    {
     "day": 3,
-    "title": "Full Body Strength C",
+    "title": "Full Body Strength",
     "patterns": [
      "Squat",
      "Horizontal Press",
-     "Vertical Pull",
+     "Horizontal Pull",
      "Hinge",
      "Vertical Press",
-     "?"
+     "?",
+     "Loaded Carry"
     ]
    }
   ],
@@ -332,46 +366,54 @@
  },
  "usage": {
   "calls": 3,
-  "inputTokens": 13293,
-  "outputTokens": 2455,
-  "costUsd": 0.051136,
-  "ms": 20222
+  "inputTokens": 15493,
+  "outputTokens": 3394,
+  "costUsd": 0.064926,
+  "ms": 30284
  },
- "ms": 21405,
- "dbWrites": 39,
+ "ms": 31771,
+ "dbWrites": 45,
  "libraryReads": 15,
  "grade": {
   "requestKept": 5,
   "constraintsKept": 5,
-  "exerciseChoice": 5,
+  "exerciseChoice": 4,
   "volumeIntensity": 4,
   "progression": null,
   "overall": 4,
   "issues": [
    {
     "severity": "MEDIUM",
-    "text": "No RPE or intensity guidance is given for any exercise, making it hard for a beginner to self-regulate effort."
+    "text": "Uses three different squat variations (back, goblet, front) and three different carry variations across only three sessions – for a true beginner, repeating the same primary lifts would build motor skill faster than this much variety."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "No warm-up sets are specified for the heavy compounds (squat, bench, deadlift, press); a beginner will need these, and adding them will push some sessions close to or over the 60-minute cap."
    },
    {
     "severity": "LOW",
-    "text": "Day 3 exercises list no rest periods at all, inconsistent with Days 1-2."
+    "text": "7 exercises per session is on the high end for a brand-new lifter; a leaner session (5-6 movements) would allow more coaching/technique focus within the time cap."
    },
    {
     "severity": "LOW",
-    "text": "Rest of 90s on barbell squat and deadlift is a bit short for a true beginner learning heavy compound lifts; 2 min+ would be safer."
+    "text": "Weekly pulling volume (bent row + lat pulldown + one-arm row + chest-supported row ≈ 12 sets) sits at the top of the beginner range; could be trimmed slightly."
    },
    {
     "severity": "LOW",
-    "text": "Three separate press/raise shoulder movements across the week (OHP, standing DB press, lateral raise) slightly front-loads shoulder volume relative to other accessory patterns."
+    "text": "Overhead carry walks and suitcase carry are more advanced loaded-carry variants than needed for an initial beginner program; a single carry pattern (e.g., farmer's carry) repeated would be simpler to coach."
+   },
+   {
+    "severity": "LOW",
+    "text": "Hollow body hold and front-to-side plank are moderately advanced core progressions for a first week; a standard plank/dead-bug progression would be more appropriate initially."
    }
   ],
-  "summary": "A well-balanced, appropriately-dosed 3-day full body beginner program that meets the request and constraints but omits RPE targets and has minor rest-period and formatting inconsistencies.",
+  "summary": "A well-structured, properly dosed full-body beginner program with good exercise order and intensity, but it introduces too many lift variations and advanced carry/core drills too soon and omits warm-up guidance for the main compounds.",
   "usage": {
    "calls": 1,
-   "inputTokens": 1329,
-   "outputTokens": 2205,
-   "costUsd": 0.024708,
-   "ms": 23829
+   "inputTokens": 1500,
+   "outputTokens": 5234,
+   "costUsd": 0.05534,
+   "ms": 58299
   }
  }
 }

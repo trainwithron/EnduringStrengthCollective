@@ -13,29 +13,31 @@
  "rows": [
   {
    "week": "Week 1",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Bench Press",
    "sets": 4,
    "reps": "6",
    "weight": null,
    "rpe": 7,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "3 sec lowering"
   },
   {
    "week": "Week 1",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Barbell Row",
    "sets": 3,
    "reps": "8-10",
    "weight": null,
    "rpe": 7,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "squeeze at the top"
   },
   {
    "week": "Week 1",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Overhead Press",
    "sets": 3,
    "reps": "10-12",
@@ -46,7 +48,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Lat Pulldown",
    "sets": 3,
    "reps": "10-12",
@@ -57,7 +59,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Cable Face Pull",
    "sets": 3,
    "reps": "10-12",
@@ -68,7 +70,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Rope Tricep Pushdown",
    "sets": 3,
    "reps": "10-12",
@@ -79,40 +81,43 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Back Squat",
    "sets": 4,
    "reps": "6",
    "weight": null,
    "rpe": 7,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "pause 1 sec at the bottom"
   },
   {
    "week": "Week 1",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Romanian Deadlift",
    "sets": 3,
    "reps": "8-10",
    "weight": null,
    "rpe": 7,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "stop just below the knee"
   },
   {
    "week": "Week 1",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Bulgarian Split Squat",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90 sec",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "back foot on a bench"
   },
   {
    "week": "Week 1",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Lying Leg Curl",
    "sets": 3,
    "reps": "10-12",
@@ -123,7 +128,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Plank",
    "sets": 3,
    "reps": null,
@@ -134,7 +139,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Incline Dumbbell Press",
    "sets": 4,
    "reps": "6",
@@ -145,7 +150,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Pull-Ups",
    "sets": 3,
    "reps": "8-10",
@@ -156,7 +161,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Standing Dumbbell Press",
    "sets": 3,
    "reps": "10-12",
@@ -167,7 +172,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "One Arm Dumbbell Row",
    "sets": 3,
    "reps": "10-12",
@@ -178,7 +183,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Dumbbell Lateral Raise",
    "sets": 3,
    "reps": "10-12",
@@ -189,7 +194,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Hammer Curl",
    "sets": 3,
    "reps": "10-12",
@@ -200,18 +205,19 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Deadlift",
    "sets": 4,
    "reps": "6",
    "weight": null,
    "rpe": 7,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "reset each rep"
   },
   {
    "week": "Week 1",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Goblet Squat",
    "sets": 3,
    "reps": "8-10",
@@ -222,7 +228,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Dumbbell Walking Lunge",
    "sets": 3,
    "reps": "10-12",
@@ -233,7 +239,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Leg Extensions",
    "sets": 3,
    "reps": "10-12",
@@ -244,7 +250,7 @@
   },
   {
    "week": "Week 1",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Hanging Leg Raises",
    "sets": 3,
    "reps": "10-12",
@@ -255,29 +261,31 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Bench Press",
    "sets": 4,
    "reps": "5",
    "weight": null,
    "rpe": 7.5,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "3 sec lowering"
   },
   {
    "week": "Week 2",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Barbell Row",
    "sets": 3,
    "reps": "8-10",
    "weight": null,
    "rpe": 7.5,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "squeeze at the top"
   },
   {
    "week": "Week 2",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Overhead Press",
    "sets": 3,
    "reps": "10-12",
@@ -288,7 +296,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Lat Pulldown",
    "sets": 3,
    "reps": "10-12",
@@ -299,7 +307,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Cable Face Pull",
    "sets": 3,
    "reps": "10-12",
@@ -310,7 +318,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Rope Tricep Pushdown",
    "sets": 3,
    "reps": "10-12",
@@ -321,40 +329,43 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Back Squat",
    "sets": 4,
    "reps": "5",
    "weight": null,
    "rpe": 7.5,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "pause 1 sec at the bottom"
   },
   {
    "week": "Week 2",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Romanian Deadlift",
    "sets": 3,
    "reps": "8-10",
    "weight": null,
    "rpe": 7.5,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "stop just below the knee"
   },
   {
    "week": "Week 2",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Bulgarian Split Squat",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90 sec",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "back foot on a bench"
   },
   {
    "week": "Week 2",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Lying Leg Curl",
    "sets": 3,
    "reps": "10-12",
@@ -365,7 +376,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Plank",
    "sets": 3,
    "reps": null,
@@ -376,7 +387,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Incline Dumbbell Press",
    "sets": 4,
    "reps": "5",
@@ -387,7 +398,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Pull-Ups",
    "sets": 3,
    "reps": "8-10",
@@ -398,7 +409,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Standing Dumbbell Press",
    "sets": 3,
    "reps": "10-12",
@@ -409,7 +420,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "One Arm Dumbbell Row",
    "sets": 3,
    "reps": "10-12",
@@ -420,7 +431,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Dumbbell Lateral Raise",
    "sets": 3,
    "reps": "10-12",
@@ -431,7 +442,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Hammer Curl",
    "sets": 3,
    "reps": "10-12",
@@ -442,18 +453,19 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Deadlift",
    "sets": 4,
    "reps": "5",
    "weight": null,
    "rpe": 7.5,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "reset each rep"
   },
   {
    "week": "Week 2",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Goblet Squat",
    "sets": 3,
    "reps": "8-10",
@@ -464,7 +476,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Dumbbell Walking Lunge",
    "sets": 3,
    "reps": "10-12",
@@ -475,7 +487,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Leg Extensions",
    "sets": 3,
    "reps": "10-12",
@@ -486,7 +498,7 @@
   },
   {
    "week": "Week 2",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Hanging Leg Raises",
    "sets": 3,
    "reps": "10-12",
@@ -497,29 +509,31 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Bench Press",
    "sets": 4,
    "reps": "4",
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "3 sec lowering"
   },
   {
    "week": "Week 3",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Barbell Row",
    "sets": 3,
    "reps": "8-10",
    "weight": null,
    "rpe": 8,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "squeeze at the top"
   },
   {
    "week": "Week 3",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Overhead Press",
    "sets": 3,
    "reps": "10-12",
@@ -530,7 +544,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Lat Pulldown",
    "sets": 3,
    "reps": "10-12",
@@ -541,7 +555,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Cable Face Pull",
    "sets": 3,
    "reps": "10-12",
@@ -552,7 +566,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Rope Tricep Pushdown",
    "sets": 3,
    "reps": "10-12",
@@ -563,40 +577,43 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Back Squat",
    "sets": 4,
    "reps": "4",
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "pause 1 sec at the bottom"
   },
   {
    "week": "Week 3",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Romanian Deadlift",
    "sets": 3,
    "reps": "8-10",
    "weight": null,
    "rpe": 8,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "stop just below the knee"
   },
   {
    "week": "Week 3",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Bulgarian Split Squat",
    "sets": 3,
    "reps": "10-12",
    "weight": null,
    "rpe": 8,
    "rest": "90 sec",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "back foot on a bench"
   },
   {
    "week": "Week 3",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Lying Leg Curl",
    "sets": 3,
    "reps": "10-12",
@@ -607,7 +624,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Plank",
    "sets": 3,
    "reps": null,
@@ -618,7 +635,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Incline Dumbbell Press",
    "sets": 4,
    "reps": "4",
@@ -629,7 +646,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Pull-Ups",
    "sets": 3,
    "reps": "8-10",
@@ -640,7 +657,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Standing Dumbbell Press",
    "sets": 3,
    "reps": "10-12",
@@ -651,7 +668,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "One Arm Dumbbell Row",
    "sets": 3,
    "reps": "10-12",
@@ -662,7 +679,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Dumbbell Lateral Raise",
    "sets": 3,
    "reps": "10-12",
@@ -673,7 +690,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Hammer Curl",
    "sets": 3,
    "reps": "10-12",
@@ -684,18 +701,19 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Deadlift",
    "sets": 4,
    "reps": "4",
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "reset each rep"
   },
   {
    "week": "Week 3",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Goblet Squat",
    "sets": 3,
    "reps": "8-10",
@@ -706,7 +724,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Dumbbell Walking Lunge",
    "sets": 3,
    "reps": "10-12",
@@ -717,7 +735,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Leg Extensions",
    "sets": 3,
    "reps": "10-12",
@@ -728,7 +746,7 @@
   },
   {
    "week": "Week 3",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Hanging Leg Raises",
    "sets": 3,
    "reps": "10-12",
@@ -739,29 +757,31 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Bench Press",
    "sets": 3,
    "reps": "6",
    "weight": null,
    "rpe": 6,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "3 sec lowering"
   },
   {
    "week": "Week 4",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Barbell Row",
    "sets": 2,
    "reps": "8-10",
    "weight": null,
    "rpe": 6,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "squeeze at the top"
   },
   {
    "week": "Week 4",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Overhead Press",
    "sets": 2,
    "reps": "10-12",
@@ -772,7 +792,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Lat Pulldown",
    "sets": 2,
    "reps": "10-12",
@@ -783,7 +803,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Cable Face Pull",
    "sets": 2,
    "reps": "10-12",
@@ -794,7 +814,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 1 - Upper A",
+   "day": "Day 1",
    "exerciseName": "Rope Tricep Pushdown",
    "sets": 2,
    "reps": "10-12",
@@ -805,40 +825,43 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Back Squat",
    "sets": 3,
    "reps": "6",
    "weight": null,
    "rpe": 6,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "pause 1 sec at the bottom"
   },
   {
    "week": "Week 4",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Romanian Deadlift",
    "sets": 2,
    "reps": "8-10",
    "weight": null,
    "rpe": 6,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "stop just below the knee"
   },
   {
    "week": "Week 4",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Bulgarian Split Squat",
    "sets": 2,
    "reps": "10-12",
    "weight": null,
    "rpe": null,
    "rest": "90 sec",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "back foot on a bench"
   },
   {
    "week": "Week 4",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Lying Leg Curl",
    "sets": 2,
    "reps": "10-12",
@@ -849,7 +872,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 2 - Lower A",
+   "day": "Day 2",
    "exerciseName": "Plank",
    "sets": 2,
    "reps": null,
@@ -860,7 +883,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Incline Dumbbell Press",
    "sets": 3,
    "reps": "6",
@@ -871,7 +894,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Pull-Ups",
    "sets": 2,
    "reps": "8-10",
@@ -882,7 +905,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Standing Dumbbell Press",
    "sets": 2,
    "reps": "10-12",
@@ -893,7 +916,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "One Arm Dumbbell Row",
    "sets": 2,
    "reps": "10-12",
@@ -904,7 +927,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Dumbbell Lateral Raise",
    "sets": 2,
    "reps": "10-12",
@@ -915,7 +938,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 3 - Upper B",
+   "day": "Day 3",
    "exerciseName": "Hammer Curl",
    "sets": 2,
    "reps": "10-12",
@@ -926,18 +949,19 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Deadlift",
    "sets": 3,
    "reps": "6",
    "weight": null,
    "rpe": 6,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "reset each rep"
   },
   {
    "week": "Week 4",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Goblet Squat",
    "sets": 2,
    "reps": "8-10",
@@ -948,7 +972,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Dumbbell Walking Lunge",
    "sets": 2,
    "reps": "10-12",
@@ -959,7 +983,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Leg Extensions",
    "sets": 2,
    "reps": "10-12",
@@ -970,7 +994,7 @@
   },
   {
    "week": "Week 4",
-   "day": "Day 4 - Lower B",
+   "day": "Day 4",
    "exerciseName": "Hanging Leg Raises",
    "sets": 2,
    "reps": "10-12",
@@ -1195,7 +1219,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -1225,7 +1249,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -1375,7 +1399,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -1405,7 +1429,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -1435,7 +1459,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -1705,7 +1729,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -1855,7 +1879,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -1885,7 +1909,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -2035,7 +2059,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -2065,7 +2089,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -2095,7 +2119,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -2365,7 +2389,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -2515,7 +2539,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -2545,7 +2569,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -2695,7 +2719,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -2725,7 +2749,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -2755,7 +2779,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -3025,7 +3049,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -3175,7 +3199,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -3205,7 +3229,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 2,
@@ -3355,7 +3379,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -3385,7 +3409,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 2,
@@ -3415,7 +3439,7 @@
    "reps": true,
    "rest": true,
    "rpe": null,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 2,
@@ -3685,7 +3709,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -3826,10 +3850,10 @@
  "extraRows": 0,
  "usage": {
   "calls": 1,
-  "inputTokens": 4134,
-  "outputTokens": 8527,
-  "costUsd": 0.093538,
-  "ms": 56389
+  "inputTokens": 4422,
+  "outputTokens": 9567,
+  "costUsd": 0.104514,
+  "ms": 62006
  },
- "ms": 56389
+ "ms": 62007
 }

@@ -1,0 +1,901 @@
+{
+ "id": "B02",
+ "request": "4 day upper/lower hypertrophy split, full gym, 75 minute sessions, 2 weeks",
+ "answers": [],
+ "asked": [],
+ "said": "4 day upper/lower hypertrophy split, full gym, 75 minute sessions, 2 weeks",
+ "client": {
+  "age": 29,
+  "sex": "female",
+  "level": "intermediate"
+ },
+ "expect": {
+  "days": 4,
+  "weeks": 2,
+  "maxMinutes": 75,
+  "equipment": "full",
+  "goal": "hypertrophy"
+ },
+ "plan": {
+  "slots": 8,
+  "daysPerWeek": 4,
+  "weeks": 2
+ },
+ "athleteId": "a0d17000-0000-4000-8000-00000000004f",
+ "stopped": null,
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 200,
+   "ms": 8156,
+   "title": "Upper Hypertrophy"
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "status": 200,
+   "ms": 5279,
+   "title": "Lower Hypertrophy"
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "status": 200,
+   "ms": 4958,
+   "title": "Upper Hypertrophy"
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "status": 200,
+   "ms": 4365,
+   "title": "Lower Hypertrophy"
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "status": 200,
+   "ms": 4778,
+   "title": "Upper Hypertrophy"
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "status": 200,
+   "ms": 4720,
+   "title": "Lower Hypertrophy"
+  },
+  {
+   "week": 2,
+   "day": 3,
+   "status": 200,
+   "ms": 4705,
+   "title": "Upper Hypertrophy"
+  },
+  {
+   "week": 2,
+   "day": 4,
+   "status": 200,
+   "ms": 4257,
+   "title": "Lower Hypertrophy"
+  }
+ ],
+ "kept": [],
+ "program": [
+  {
+   "week": 1,
+   "day": 1,
+   "title": "Upper Hypertrophy",
+   "exercises": [
+    {
+     "name": "Barbell Bench Press",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": 8,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 4,
+     "reps": "10-12",
+     "rpe": 8,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Overhead Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": 8,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Lat Pulldown",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 7,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 8,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Lateral Raise",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Curl",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Triceps Pushdown",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Lower Hypertrophy",
+   "exercises": [
+    {
+     "name": "Barbell Back Squat",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 4,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Leg Press",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bulgarian Split Squat",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Lying Leg Curl",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Calf Raises",
+     "sets": 4,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hanging Leg Raise",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Upper Hypertrophy",
+   "exercises": [
+    {
+     "name": "Incline Barbell Bench Press",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Pull-Up",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Single Arm Dumbbell Press",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Cable Row",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Rear Delt Flyes",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Skull Crusher",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "title": "Lower Hypertrophy",
+   "exercises": [
+    {
+     "name": "Trap Bar Deadlift",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Hip Thrust",
+     "sets": 4,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Leg Extension",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Walking Lunge",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Hamstring Curl",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Barbell Calf Raise",
+     "sets": 4,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Ab Wheel Rollout",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "title": "Upper Hypertrophy",
+   "exercises": [
+    {
+     "name": "Dumbbell Bench Press",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bent Over Barbell Row",
+     "sets": 4,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Arsenal Military Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Arm Cable Lat Pulldown (45 Degree Angle)",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Fly (low to high)",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Lateral Raises",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "EZ Bar Curl",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Rope Pushdowns",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "title": "Lower Hypertrophy",
+   "exercises": [
+    {
+     "name": "Barbell Front Squat",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Romanian Deadlift",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hip Thrust",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Step Up",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hamstring Curl Machine",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Calf Raises",
+     "sets": 4,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Russian Twists",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "day": 3,
+   "title": "Upper Hypertrophy",
+   "exercises": [
+    {
+     "name": "Barbell Bench Press",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 4,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Single Arm Dumbbell Press",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Rodgers Lat Pulldown",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Rear Delt Flyes",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "DB Mixed Protocol Bicep Curls",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Tricep Pushdown (Rope)",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "day": 4,
+   "title": "Lower Hypertrophy",
+   "exercises": [
+    {
+     "name": "Conventional Deadlift",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Leg Press",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bulgarian Split Squat",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Lying Leg Curl",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Barbell Calf Raise",
+     "sets": 4,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hanging Leg Raise",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  }
+ ],
+ "programText": "Week 1, Day 1: Upper Hypertrophy\n- Barbell Bench Press: 4 x 8-10, RPE 8, rest 90s\n- Chest Supported Row: 4 x 10-12, RPE 8, rest 90s\n- Barbell Overhead Press: 3 x 8-10, RPE 8, rest 90s\n- Cable Lat Pulldown: 3 x 10-12, RPE 7, rest 75s\n- Incline Dumbbell Bench Press: 3 x 10-12, RPE 8, rest 75s\n- Dumbbell Lateral Raise: 3 x 12-15, RPE 7, rest 60s\n- Barbell Curl: 3 x 10-12, RPE 7, rest 60s\n- Cable Triceps Pushdown: 3 x 10-12, RPE 7, rest 60s\n\nWeek 1, Day 2: Lower Hypertrophy\n- Barbell Back Squat: 4 x 8-10, rest 90s\n- Dumbbell Romanian Deadlift: 4 x 10-12, rest 90s\n- Leg Press: 3 x 10-12, rest 75s\n- Bulgarian Split Squat: 3 x 10-12, rest 75s\n- Lying Leg Curl: 3 x 12-15, rest 60s\n- Standing Calf Raises: 4 x 12-15, rest 60s\n- Hanging Leg Raise: 3 x 12-15, rest 60s\n\nWeek 1, Day 3: Upper Hypertrophy\n- Incline Barbell Bench Press: 4 x 8-10, rest 90s\n- Pull-Up: 4 x 8-10, rest 90s\n- Seated Single Arm Dumbbell Press: 3 x 10-12, rest 75s\n- Seated Cable Row: 3 x 10-12, rest 75s\n- Cable Rear Delt Flyes: 3 x 12-15, rest 60s\n- Hammer Curl: 3 x 10-12, rest 60s\n- Dumbbell Skull Crusher: 3 x 10-12, rest 60s\n\nWeek 1, Day 4: Lower Hypertrophy\n- Trap Bar Deadlift: 4 x 8-10, rest 120s\n- Barbell Hip Thrust: 4 x 10-12, rest 90s\n- Leg Extension: 3 x 12-15, rest 60s\n- Dumbbell Walking Lunge: 3 x 10-12, rest 90s\n- Standing Hamstring Curl: 3 x 12-15, rest 60s\n- Seated Barbell Calf Raise: 4 x 12-15, rest 60s\n- Ab Wheel Rollout: 3 x 10-12, rest 60s\n\nWeek 2, Day 1: Upper Hypertrophy\n- Dumbbell Bench Press: 4 x 8-10, rest 90s\n- Bent Over Barbell Row: 4 x 10-12, rest 90s\n- Arsenal Military Press: 3 x 8-10, rest 90s\n- Single Arm Cable Lat Pulldown (45 Degree Angle): 3 x 10-12, rest 60s\n- Cable Fly (low to high): 3 x 10-12, rest 60s\n- Lateral Raises: 3 x 12-15, rest 45s\n- EZ Bar Curl: 3 x 10-12, rest 60s\n- Rope Pushdowns: 3 x 10-12, rest 60s\n\nWeek 2, Day 2: Lower Hypertrophy\n- Barbell Front Squat: 4 x 8-10, rest 90s\n- Single Leg Romanian Deadlift: 3 x 10-12, rest 75s\n- Hip Thrust: 3 x 10-12, rest 75s\n- Dumbbell Step Up: 3 x 10-12, rest 60s\n- Hamstring Curl Machine: 3 x 12-15, rest 60s\n- Standing Calf Raises: 4 x 12-15, rest 60s\n- Russian Twists: 3 x 12-15, rest 45s\n\nWeek 2, Day 3: Upper Hypertrophy\n- Barbell Bench Press: 4 x 8-10, rest 90s\n- Chest Supported Row: 4 x 10-12, rest 90s\n- Seated Single Arm Dumbbell Press: 3 x 10-12, rest 75s\n- Rodgers Lat Pulldown: 3 x 10-12, rest 75s\n- Cable Rear Delt Flyes: 3 x 12-15, rest 60s\n- DB Mixed Protocol Bicep Curls: 3 x 10-12, rest 60s\n- Cable Tricep Pushdown (Rope): 3 x 10-12, rest 60s\n\nWeek 2, Day 4: Lower Hypertrophy\n- Conventional Deadlift: 4 x 8-10, rest 120s\n- Barbell Romanian Deadlift: 3 x 10-12, rest 90s\n- Leg Press: 3 x 10-12, rest 90s\n- Bulgarian Split Squat: 3 x 10-12, rest 75s\n- Lying Leg Curl: 3 x 12-15, rest 60s\n- Seated Barbell Calf Raise: 4 x 12-15, rest 60s\n- Hanging Leg Raise: 3 x 12-15, rest 60s",
+ "auto": {
+  "daysWanted": 8,
+  "daysBuilt": 8,
+  "week1Days": 4,
+  "mobilityWanted": 0,
+  "mobilityBuilt": 0,
+  "mobilityDayNumbers": [],
+  "exercises": 58,
+  "notInLibrary": [],
+  "equipmentViolations": [],
+  "forbidHits": [],
+  "youthRpeOver8": null,
+  "rpeOutOfRange": 0,
+  "noRest": 0,
+  "minutes": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 59
+   },
+   {
+    "week": 1,
+    "day": 2,
+    "minutes": 56
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 52
+   },
+   {
+    "week": 1,
+    "day": 4,
+    "minutes": 57
+   },
+   {
+    "week": 2,
+    "day": 1,
+    "minutes": 58
+   },
+   {
+    "week": 2,
+    "day": 2,
+    "minutes": 52
+   },
+   {
+    "week": 2,
+    "day": 3,
+    "minutes": 52
+   },
+   {
+    "week": 2,
+    "day": 4,
+    "minutes": 55
+   }
+  ],
+  "overTime": [],
+  "setsByCategory": {
+   "Push": 26,
+   "Pull": 23,
+   "Legs": 42,
+   "Core": 6
+  },
+  "patternsByDay": [
+   {
+    "day": 1,
+    "title": "Upper Hypertrophy",
+    "patterns": [
+     "Horizontal Press",
+     "Horizontal Pull",
+     "Vertical Press",
+     "Vertical Pull",
+     "Horizontal Press",
+     "Vertical Press",
+     "Elbow Flexion (Biceps)",
+     "Elbow Extension (Triceps)"
+    ]
+   },
+   {
+    "day": 2,
+    "title": "Lower Hypertrophy",
+    "patterns": [
+     "Squat",
+     "Hinge",
+     "Squat",
+     "Lunge",
+     "Hinge",
+     "?",
+     "Core: Flexion"
+    ]
+   },
+   {
+    "day": 3,
+    "title": "Upper Hypertrophy",
+    "patterns": [
+     "Horizontal Press",
+     "Vertical Pull",
+     "Vertical Press",
+     "Horizontal Pull",
+     "?",
+     "Elbow Flexion (Biceps)",
+     "Elbow Extension (Triceps)"
+    ]
+   },
+   {
+    "day": 4,
+    "title": "Lower Hypertrophy",
+    "patterns": [
+     "Hinge",
+     "Hinge",
+     "Squat",
+     "Lunge",
+     "?",
+     "?",
+     "Core: Stability"
+    ]
+   }
+  ],
+  "progression": {
+   "compared": 4,
+   "changed": 4,
+   "sameNames": 0
+  },
+  "flags": []
+ },
+ "usage": {
+  "calls": 8,
+  "inputTokens": 38805,
+  "outputTokens": 4946,
+  "costUsd": 0.12707,
+  "ms": 38552
+ },
+ "ms": 41220,
+ "dbWrites": 124,
+ "libraryReads": 40,
+ "grade": {
+  "requestKept": 5,
+  "constraintsKept": 5,
+  "exerciseChoice": 4,
+  "volumeIntensity": 3,
+  "progression": 2,
+  "overall": 3,
+  "issues": [
+   {
+    "severity": "MEDIUM",
+    "text": "RPE is missing entirely on 6 of the 8 sessions (all lower-body days and Week 2 upper days), making effort regulation impossible to verify and inconsistent with the two days that do list RPE."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "Week 2 is not a true progressive overload of Week 1 — exercises are mostly swapped for variants (e.g. trap bar deadlift → conventional deadlift, back squat → front squat) rather than increasing load, reps, or sets, so there's no clear stimulus progression."
+   },
+   {
+    "severity": "LOW",
+    "text": "Day 1 pairs flat barbell bench press and incline dumbbell bench press back-to-back, which is a near-redundant horizontal/incline chest pairing rather than a distinct pattern."
+   },
+   {
+    "severity": "LOW",
+    "text": "No loaded carry work is included anywhere across the 2-week block despite full gym access, leaving one common hypertrophy/core-stability pattern unused."
+   },
+   {
+    "severity": "LOW",
+    "text": "Lower days occasionally stack two hinge-dominant lifts (e.g. trap bar deadlift + hip thrust, or deadlift + RDL) without a squat pattern that session, skewing pattern balance within the day."
+   },
+   {
+    "severity": "LOW",
+    "text": "With 7-8 exercises per 75-minute session, especially on compound-heavy days with 90-120s rests, timing is tight and leaves little room for warm-up sets."
+   }
+  ],
+  "summary": "The split, days, and weekly structure match the request well with sound exercise selection and sane set volumes, but inconsistent RPE reporting and exercise-swap-only 'progression' in Week 2 keep this from being a clean, coach-ready program.",
+  "usage": {
+   "calls": 1,
+   "inputTokens": 2665,
+   "outputTokens": 4716,
+   "costUsd": 0.05249,
+   "ms": 50678
+  }
+ }
+}

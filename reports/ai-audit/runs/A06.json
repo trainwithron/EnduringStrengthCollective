@@ -20,7 +20,8 @@
    "weight": null,
    "rpe": 7,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "3 sec lowering"
   },
   {
    "week": "Week 1",
@@ -31,7 +32,8 @@
    "weight": null,
    "rpe": 7,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "squeeze at the top"
   },
   {
    "week": "Week 1",
@@ -86,7 +88,8 @@
    "weight": null,
    "rpe": 7,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "pause 1 sec at the bottom"
   },
   {
    "week": "Week 1",
@@ -97,7 +100,8 @@
    "weight": null,
    "rpe": 7,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "stop just below the knee"
   },
   {
    "week": "Week 1",
@@ -108,7 +112,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90 sec",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "back foot on a bench"
   },
   {
    "week": "Week 1",
@@ -207,7 +212,8 @@
    "weight": null,
    "rpe": 7,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "reset each rep"
   },
   {
    "week": "Week 1",
@@ -262,7 +268,8 @@
    "weight": null,
    "rpe": 7.5,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "3 sec lowering"
   },
   {
    "week": "Week 2",
@@ -273,7 +280,8 @@
    "weight": null,
    "rpe": 7.5,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "squeeze at the top"
   },
   {
    "week": "Week 2",
@@ -328,7 +336,8 @@
    "weight": null,
    "rpe": 7.5,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "pause 1 sec at the bottom"
   },
   {
    "week": "Week 2",
@@ -339,7 +348,8 @@
    "weight": null,
    "rpe": 7.5,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "stop just below the knee"
   },
   {
    "week": "Week 2",
@@ -350,7 +360,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90 sec",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "back foot on a bench"
   },
   {
    "week": "Week 2",
@@ -449,7 +460,8 @@
    "weight": null,
    "rpe": 7.5,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "reset each rep"
   },
   {
    "week": "Week 2",
@@ -504,7 +516,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "3 sec lowering"
   },
   {
    "week": "Week 3",
@@ -515,7 +528,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "squeeze at the top"
   },
   {
    "week": "Week 3",
@@ -570,7 +584,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "pause 1 sec at the bottom"
   },
   {
    "week": "Week 3",
@@ -581,7 +596,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "stop just below the knee"
   },
   {
    "week": "Week 3",
@@ -592,7 +608,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90 sec",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "back foot on a bench"
   },
   {
    "week": "Week 3",
@@ -691,7 +708,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "reset each rep"
   },
   {
    "week": "Week 3",
@@ -746,7 +764,8 @@
    "weight": null,
    "rpe": 6,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "3 sec lowering"
   },
   {
    "week": "Week 4",
@@ -757,7 +776,8 @@
    "weight": null,
    "rpe": 6,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "squeeze at the top"
   },
   {
    "week": "Week 4",
@@ -812,7 +832,8 @@
    "weight": null,
    "rpe": 6,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "pause 1 sec at the bottom"
   },
   {
    "week": "Week 4",
@@ -823,7 +844,8 @@
    "weight": null,
    "rpe": 6,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "stop just below the knee"
   },
   {
    "week": "Week 4",
@@ -834,7 +856,8 @@
    "weight": null,
    "rpe": null,
    "rest": "90 sec",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "back foot on a bench"
   },
   {
    "week": "Week 4",
@@ -933,7 +956,8 @@
    "weight": null,
    "rpe": 6,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "reset each rep"
   },
   {
    "week": "Week 4",
@@ -988,7 +1012,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "3 sec lowering"
   },
   {
    "week": "Week 5",
@@ -999,7 +1024,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "squeeze at the top"
   },
   {
    "week": "Week 5",
@@ -1054,7 +1080,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "pause 1 sec at the bottom"
   },
   {
    "week": "Week 5",
@@ -1065,7 +1092,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "stop just below the knee"
   },
   {
    "week": "Week 5",
@@ -1076,7 +1104,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90 sec",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "back foot on a bench"
   },
   {
    "week": "Week 5",
@@ -1175,7 +1204,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "reset each rep"
   },
   {
    "week": "Week 5",
@@ -1230,7 +1260,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "3 sec lowering"
   },
   {
    "week": "Week 6",
@@ -1241,7 +1272,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "squeeze at the top"
   },
   {
    "week": "Week 6",
@@ -1296,7 +1328,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "pause 1 sec at the bottom"
   },
   {
    "week": "Week 6",
@@ -1307,7 +1340,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "stop just below the knee"
   },
   {
    "week": "Week 6",
@@ -1318,7 +1352,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90 sec",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "back foot on a bench"
   },
   {
    "week": "Week 6",
@@ -1417,7 +1452,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "reset each rep"
   },
   {
    "week": "Week 6",
@@ -1472,7 +1508,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "3 sec lowering"
   },
   {
    "week": "Week 7",
@@ -1483,7 +1520,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "squeeze at the top"
   },
   {
    "week": "Week 7",
@@ -1538,7 +1576,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "pause 1 sec at the bottom"
   },
   {
    "week": "Week 7",
@@ -1549,7 +1588,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "stop just below the knee"
   },
   {
    "week": "Week 7",
@@ -1560,7 +1600,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "90 sec",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "back foot on a bench"
   },
   {
    "week": "Week 7",
@@ -1659,7 +1700,8 @@
    "weight": null,
    "rpe": 8,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "reset each rep"
   },
   {
    "week": "Week 7",
@@ -1714,7 +1756,8 @@
    "weight": null,
    "rpe": 6,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "3 sec lowering"
   },
   {
    "week": "Week 8",
@@ -1725,7 +1768,8 @@
    "weight": null,
    "rpe": 6,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "squeeze at the top"
   },
   {
    "week": "Week 8",
@@ -1780,7 +1824,8 @@
    "weight": null,
    "rpe": 6,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "pause 1 sec at the bottom"
   },
   {
    "week": "Week 8",
@@ -1791,7 +1836,8 @@
    "weight": null,
    "rpe": 6,
    "rest": "2 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "stop just below the knee"
   },
   {
    "week": "Week 8",
@@ -1802,7 +1848,8 @@
    "weight": null,
    "rpe": null,
    "rest": "90 sec",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "back foot on a bench"
   },
   {
    "week": "Week 8",
@@ -1901,7 +1948,8 @@
    "weight": null,
    "rpe": 6,
    "rest": "3 min",
-   "timeSeconds": null
+   "timeSeconds": null,
+   "note": "reset each rep"
   },
   {
    "week": "Week 8",
@@ -2175,7 +2223,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -2205,7 +2253,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -2355,7 +2403,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -2385,7 +2433,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -2415,7 +2463,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -2685,7 +2733,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -2835,7 +2883,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -2865,7 +2913,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -3015,7 +3063,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -3045,7 +3093,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -3075,7 +3123,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -3345,7 +3393,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -3495,7 +3543,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -3525,7 +3573,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -3675,7 +3723,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -3705,7 +3753,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -3735,7 +3783,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -4005,7 +4053,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -4155,7 +4203,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -4185,7 +4233,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 2,
@@ -4335,7 +4383,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -4365,7 +4413,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 2,
@@ -4395,7 +4443,7 @@
    "reps": true,
    "rest": true,
    "rpe": null,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 2,
@@ -4665,7 +4713,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -4815,7 +4863,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -4845,7 +4893,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -4995,7 +5043,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -5025,7 +5073,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -5055,7 +5103,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -5325,7 +5373,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -5475,7 +5523,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -5505,7 +5553,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -5655,7 +5703,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -5685,7 +5733,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -5715,7 +5763,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -5985,7 +6033,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -6135,7 +6183,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -6165,7 +6213,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -6315,7 +6363,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -6345,7 +6393,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -6375,7 +6423,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -6645,7 +6693,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 4,
@@ -6795,7 +6843,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -6825,7 +6873,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 2,
@@ -6975,7 +7023,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -7005,7 +7053,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 2,
@@ -7035,7 +7083,7 @@
    "reps": true,
    "rest": true,
    "rpe": null,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 2,
@@ -7305,7 +7353,7 @@
    "reps": true,
    "rest": true,
    "rpe": true,
-   "note": "lost",
+   "note": "kept",
    "supersetAdjacent": null,
    "got": {
     "sets": 3,
@@ -7451,5 +7499,5 @@
   "costUsd": 0,
   "ms": 0
  },
- "ms": 8
+ "ms": 12
 }

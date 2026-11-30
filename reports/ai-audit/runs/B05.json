@@ -21,28 +21,28 @@
   "daysPerWeek": 3,
   "weeks": 1
  },
- "athleteId": "a0d17000-0000-4000-8000-000000000220",
+ "athleteId": "a0d17000-0000-4000-8000-000000000216",
  "stopped": null,
  "dayLog": [
   {
    "week": 1,
    "day": 1,
    "status": 200,
-   "ms": 9012,
+   "ms": 13050,
    "title": "Full Body Fat Loss"
   },
   {
    "week": 1,
    "day": 2,
    "status": 200,
-   "ms": 13755,
+   "ms": 8897,
    "title": "Full Body Fat Loss"
   },
   {
    "week": 1,
    "day": 3,
    "status": 200,
-   "ms": 21285,
+   "ms": 9578,
    "title": "Full Body Fat Loss"
   }
  ],
@@ -57,8 +57,8 @@
      "name": "Goblet Squat",
      "sets": 3,
      "reps": "12",
-     "rpe": null,
-     "restSec": 45,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -66,19 +66,9 @@
     {
      "name": "Dumbbell Romanian Deadlift",
      "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Bench Press",
-     "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 45,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -87,8 +77,18 @@
      "name": "Dumbbell One Arm Row",
      "sets": 3,
      "reps": "12",
-     "rpe": null,
-     "restSec": 45,
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Floor Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -97,30 +97,20 @@
      "name": "Dumbbell Walking Lunge",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": 45,
+     "rpe": 7,
+     "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Lateral Raise",
-     "sets": 3,
-     "reps": "15",
-     "rpe": null,
-     "restSec": 30,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Plank",
+     "name": "Suitcase Carry",
      "sets": 3,
      "reps": null,
      "rpe": null,
-     "restSec": 30,
+     "restSec": 60,
      "restMaxSec": null,
-     "timeSec": 45,
+     "timeSec": 40,
      "weight": null
     }
    ]
@@ -133,9 +123,9 @@
     {
      "name": "Dumbbell Step Up",
      "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 60,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -143,19 +133,9 @@
     {
      "name": "Dumbbell Reverse Lunge",
      "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Floor Press",
-     "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 60,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -164,18 +144,18 @@
      "name": "Renegade Row",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Shoulder Z Press",
+     "name": "Standing Dumbbell Press",
      "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 60,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -184,20 +164,20 @@
      "name": "Dumbbell Curl",
      "sets": 3,
      "reps": "12",
-     "rpe": null,
+     "rpe": 6,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Hollow Body Hold",
+     "name": "Farmers Carry",
      "sets": 3,
      "reps": null,
-     "rpe": null,
-     "restSec": 45,
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
-     "timeSec": 30,
+     "timeSec": 40,
      "weight": null
     }
    ]
@@ -208,11 +188,11 @@
    "title": "Full Body Fat Loss",
    "exercises": [
     {
-     "name": "Bulgarian Split Squat",
+     "name": "Dumbbell Split Squat",
      "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": null,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -221,66 +201,56 @@
      "name": "Single Leg Romanian Deadlift",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": null,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Alternating Dumbbell Flat Bench Press",
+     "name": "Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Upright Rows",
      "sets": 3,
      "reps": "12",
-     "rpe": null,
-     "restSec": null,
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell One Arm Row",
+     "name": "Dumbbell Lateral Raise",
      "sets": 3,
      "reps": "12",
-     "rpe": null,
-     "restSec": null,
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Standing Dumbbell Press",
-     "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Hammer Curl",
-     "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Hollow Body Plank",
+     "name": "Overhead Carry Walks",
      "sets": 3,
      "reps": null,
-     "rpe": null,
-     "restSec": null,
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
-     "timeSec": 30,
+     "timeSec": 40,
      "weight": null
     }
    ]
   }
  ],
- "programText": "Week 1, Day 1: Full Body Fat Loss\n- Goblet Squat: 3 x 12, rest 45s\n- Dumbbell Romanian Deadlift: 3 x 12, rest 45s\n- Dumbbell Bench Press: 3 x 12, rest 45s\n- Dumbbell One Arm Row: 3 x 12, rest 45s\n- Dumbbell Walking Lunge: 3 x 10, rest 45s\n- Dumbbell Lateral Raise: 3 x 15, rest 30s\n- Plank: 3 x 45s, rest 30s\n\nWeek 1, Day 2: Full Body Fat Loss\n- Dumbbell Step Up: 3 x 12, rest 60s\n- Dumbbell Reverse Lunge: 3 x 12, rest 60s\n- Dumbbell Floor Press: 3 x 12, rest 60s\n- Renegade Row: 3 x 10, rest 60s\n- Dumbbell Shoulder Z Press: 3 x 12, rest 60s\n- Dumbbell Curl: 3 x 12, rest 60s\n- Hollow Body Hold: 3 x 30s, rest 45s\n\nWeek 1, Day 3: Full Body Fat Loss\n- Bulgarian Split Squat: 3 x 12\n- Single Leg Romanian Deadlift: 3 x 10\n- Alternating Dumbbell Flat Bench Press: 3 x 12\n- Dumbbell One Arm Row: 3 x 12\n- Standing Dumbbell Press: 3 x 12\n- Hammer Curl: 3 x 12\n- Hollow Body Plank: 3 x 30s",
+ "programText": "Week 1, Day 1: Full Body Fat Loss\n- Goblet Squat: 3 x 12, RPE 7, rest 90s\n- Dumbbell Romanian Deadlift: 3 x 10, RPE 7, rest 90s\n- Dumbbell One Arm Row: 3 x 12, RPE 7, rest 60s\n- Dumbbell Floor Press: 3 x 10, RPE 7, rest 90s\n- Dumbbell Walking Lunge: 3 x 10, RPE 7, rest 60s\n- Suitcase Carry: 3 x 40s, rest 60s\n\nWeek 1, Day 2: Full Body Fat Loss\n- Dumbbell Step Up: 3 x 10, RPE 7, rest 90s\n- Dumbbell Reverse Lunge: 3 x 10, RPE 7, rest 90s\n- Renegade Row: 3 x 10, RPE 7, rest 90s\n- Standing Dumbbell Press: 3 x 10, RPE 7, rest 90s\n- Dumbbell Curl: 3 x 12, RPE 6, rest 60s\n- Farmers Carry: 3 x 40s, RPE 6, rest 60s\n\nWeek 1, Day 3: Full Body Fat Loss\n- Dumbbell Split Squat: 3 x 10, RPE 7, rest 90s\n- Single Leg Romanian Deadlift: 3 x 10, RPE 7, rest 90s\n- Dumbbell Bench Press: 3 x 10, RPE 7, rest 90s\n- Dumbbell Upright Rows: 3 x 12, RPE 6, rest 60s\n- Dumbbell Lateral Raise: 3 x 12, RPE 6, rest 60s\n- Overhead Carry Walks: 3 x 40s, RPE 6, rest 60s",
  "auto": {
   "daysWanted": 3,
   "daysBuilt": 3,
@@ -288,13 +258,13 @@
   "mobilityWanted": 0,
   "mobilityBuilt": 0,
   "mobilityDayNumbers": [],
-  "exercises": 21,
+  "exercises": 18,
   "notInLibrary": [],
   "equipmentViolations": [],
   "forbidHits": [],
   "youthRpeOver8": null,
   "rpeOutOfRange": 0,
-  "noRest": 6,
+  "noRest": 0,
   "minutes": [
    {
     "week": 1,
@@ -304,20 +274,20 @@
    {
     "week": 1,
     "day": 2,
-    "minutes": 43
+    "minutes": 40
    },
    {
     "week": 1,
     "day": 3,
-    "minutes": 44
+    "minutes": 40
    }
   ],
   "overTime": [],
   "setsByCategory": {
    "Legs": 21,
-   "Push": 18,
-   "Pull": 15,
-   "Core": 9
+   "Pull": 12,
+   "Push": 12,
+   "Cardio/Mobility": 9
   },
   "patternsByDay": [
    {
@@ -326,11 +296,10 @@
     "patterns": [
      "Squat",
      "Hinge",
-     "Horizontal Press",
      "Horizontal Pull",
+     "Horizontal Press",
      "Lunge",
-     "Vertical Press",
-     "Core: Stability"
+     "Loaded Carry"
     ]
    },
    {
@@ -339,11 +308,10 @@
     "patterns": [
      "?",
      "Lunge",
-     "Horizontal Press",
      "Horizontal Pull",
-     "?",
+     "Vertical Press",
      "Elbow Flexion (Biceps)",
-     "Core: Stability"
+     "Loaded Carry"
     ]
    },
    {
@@ -353,10 +321,9 @@
      "Lunge",
      "Hinge",
      "Horizontal Press",
-     "Horizontal Pull",
+     "?",
      "Vertical Press",
-     "Elbow Flexion (Biceps)",
-     "?"
+     "Loaded Carry"
     ]
    }
   ],
@@ -365,50 +332,50 @@
  },
  "usage": {
   "calls": 3,
-  "inputTokens": 13333,
-  "outputTokens": 4924,
-  "costUsd": 0.075906,
-  "ms": 42577
+  "inputTokens": 15488,
+  "outputTokens": 3382,
+  "costUsd": 0.06479599999999999,
+  "ms": 30248
  },
- "ms": 44052,
- "dbWrites": 45,
+ "ms": 31526,
+ "dbWrites": 39,
  "libraryReads": 15,
  "grade": {
-  "requestKept": 4,
+  "requestKept": 5,
   "constraintsKept": 5,
   "exerciseChoice": 4,
-  "volumeIntensity": 3,
+  "volumeIntensity": 4,
   "progression": null,
   "overall": 4,
   "issues": [
    {
     "severity": "MEDIUM",
-    "text": "No RPE or effort guidance given for any exercise, making it hard to regulate intensity for an intermediate client."
+    "text": "Day 2 stacks two near-identical unilateral leg movements (Step Up, Reverse Lunge) back-to-back, adding redundant quad/glute fatigue without balancing patterns."
    },
    {
     "severity": "MEDIUM",
-    "text": "Rest periods of 30-45s on heavy compound lifts (squat, RDL, bench, split squat) are short for maintaining form/load at 3x12, even in a fat-loss context."
+    "text": "No true vertical pulling movement (e.g., dumbbell pullover, high pull-to-row variant) appears across the week; pattern coverage is skewed toward squat/lunge and horizontal push/pull."
    },
    {
     "severity": "LOW",
-    "text": "Day 2 pairs Step Up and Reverse Lunge back-to-back, both heavily quad/glute unilateral patterns with no hinge-dominant exercise that day, slightly unbalancing the day's structure."
+    "text": "Dumbbell upright rows carry some shoulder-impingement risk; a safer lateral/front raise substitution would be preferable for a general client."
    },
    {
     "severity": "LOW",
-    "text": "Day 3 omits rest times entirely, leaving ambiguity on total session duration versus the 45-minute cap."
+    "text": "90s rest on heavier hinge/squat moves is on the short end for an intermediate lifter, though acceptable for a fat-loss circuit style."
    },
    {
     "severity": "LOW",
-    "text": "Hamstring/glute-specific (hinge) weekly volume (~6 sets) is on the low end relative to quad-dominant volume (~15 sets), creating a mild pattern imbalance."
+    "text": "Quad-dominant volume (squat/lunge variants) is high across all three days, bordering the upper end of sane weekly volume for one muscle group."
    }
   ],
-  "summary": "A solid, well-structured 3-day full-body dumbbell program for fat loss that respects equipment and time constraints, but lacks RPE guidance and has slightly short rest periods for compound lifts and minor pattern imbalance.",
+  "summary": "A solid, well-constrained home-dumbbell fat-loss program with good equipment and time adherence, but minor redundancy in unilateral leg work and a missing vertical pull pattern keep it from top marks.",
   "usage": {
    "calls": 1,
-   "inputTokens": 1406,
-   "outputTokens": 2912,
-   "costUsd": 0.031932,
-   "ms": 33690
+   "inputTokens": 1469,
+   "outputTokens": 2567,
+   "costUsd": 0.028608,
+   "ms": 28828
   }
  }
 }

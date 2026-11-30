@@ -22,43 +22,43 @@
   "daysPerWeek": 5,
   "weeks": 1
  },
- "athleteId": "a0d17000-0000-4000-8000-0000000007a4",
+ "athleteId": "a0d17000-0000-4000-8000-00000000078b",
  "stopped": null,
  "dayLog": [
   {
    "week": 1,
    "day": 1,
    "status": 200,
-   "ms": 6203,
+   "ms": 7718,
    "title": "Full Body Strength"
   },
   {
    "week": 1,
    "day": 2,
    "status": 200,
-   "ms": 5061,
+   "ms": 5027,
    "title": "Mobility"
   },
   {
    "week": 1,
    "day": 3,
    "status": 200,
-   "ms": 11268,
-   "title": "Full Body Strength B"
+   "ms": 18292,
+   "title": "Full Body Strength"
   },
   {
    "week": 1,
    "day": 4,
    "status": 200,
-   "ms": 5230,
+   "ms": 12187,
    "title": "Mobility"
   },
   {
    "week": 1,
    "day": 5,
    "status": 200,
-   "ms": 9577,
-   "title": "Full Body Strength C"
+   "ms": 13690,
+   "title": "Full Body Strength"
   }
  ],
  "kept": [],
@@ -71,9 +71,9 @@
     {
      "name": "Barbell Back Squat",
      "sets": 4,
-     "reps": "6-8",
+     "reps": "5",
      "rpe": 7,
-     "restSec": 120,
+     "restSec": 180,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -81,7 +81,17 @@
     {
      "name": "Barbell Bench Press",
      "sets": 4,
-     "reps": "6-8",
+     "reps": "6",
+     "rpe": 7,
+     "restSec": 150,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bent Over Barbell Row",
+     "sets": 3,
+     "reps": "8",
      "rpe": 7,
      "restSec": 120,
      "restMaxSec": null,
@@ -89,9 +99,9 @@
      "weight": null
     },
     {
-     "name": "Bent Over Barbell Row",
-     "sets": 4,
-     "reps": "8-10",
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "10",
      "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
@@ -99,29 +109,9 @@
      "weight": null
     },
     {
-     "name": "Barbell Romanian Deadlift",
+     "name": "Standing Dumbbell Press",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": 7,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Barbell Overhead Press",
-     "sets": 3,
-     "reps": "8-10",
-     "rpe": 7,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Pull-Up",
-     "sets": 3,
-     "reps": "8-10",
+     "reps": "10",
      "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
@@ -133,9 +123,19 @@
      "sets": 3,
      "reps": null,
      "rpe": null,
-     "restSec": 60,
+     "restSec": 45,
      "restMaxSec": null,
      "timeSec": 45,
+     "weight": null
+    },
+    {
+     "name": "Farmers Carry",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 40,
      "weight": null
     }
    ]
@@ -152,27 +152,37 @@
      "rpe": null,
      "restSec": null,
      "restMaxSec": null,
-     "timeSec": 120,
+     "timeSec": 60,
      "weight": null
     },
     {
      "name": "Cat Cow",
      "sets": 2,
-     "reps": null,
+     "reps": "10",
      "rpe": null,
-     "restSec": 30,
+     "restSec": null,
      "restMaxSec": null,
-     "timeSec": 45,
+     "timeSec": null,
      "weight": null
     },
     {
      "name": "Thoracic Extension (Quadruped)",
      "sets": 2,
-     "reps": null,
+     "reps": "10",
      "rpe": null,
-     "restSec": 30,
+     "restSec": null,
      "restMaxSec": null,
-     "timeSec": 45,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hip CARs",
+     "sets": 2,
+     "reps": "6",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
      "weight": null
     },
     {
@@ -180,17 +190,7 @@
      "sets": 2,
      "reps": null,
      "rpe": null,
-     "restSec": 30,
-     "restMaxSec": null,
-     "timeSec": 60,
-     "weight": null
-    },
-    {
-     "name": "Hip CARs",
-     "sets": 2,
-     "reps": null,
-     "rpe": null,
-     "restSec": 30,
+     "restSec": null,
      "restMaxSec": null,
      "timeSec": 45,
      "weight": null
@@ -198,25 +198,25 @@
     {
      "name": "Shoulder CARs",
      "sets": 2,
-     "reps": null,
+     "reps": "6",
      "rpe": null,
-     "restSec": 30,
-     "restMaxSec": null,
-     "timeSec": 45,
-     "weight": null
-    },
-    {
-     "name": "Prone Swimmers",
-     "sets": 2,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 30,
+     "restSec": null,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Walk",
+     "name": "Side Lying Chest Opener (Book Opener)",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Incline Walking",
      "sets": 1,
      "reps": null,
      "rpe": null,
@@ -230,14 +230,14 @@
   {
    "week": 1,
    "day": 3,
-   "title": "Full Body Strength B",
+   "title": "Full Body Strength",
    "exercises": [
     {
      "name": "Trap Bar Deadlift",
      "sets": 4,
      "reps": "5",
-     "rpe": null,
-     "restSec": null,
+     "rpe": 7,
+     "restSec": 180,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -245,19 +245,19 @@
     {
      "name": "Incline Dumbbell Bench Press",
      "sets": 4,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": null,
+     "reps": "6",
+     "rpe": 7,
+     "restSec": 150,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Chin-Up",
+     "name": "Pull-Up",
      "sets": 3,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": null,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -266,18 +266,8 @@
      "name": "Dumbbell Walking Lunge",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": null,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Seated Cable Row",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": null,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -285,21 +275,31 @@
     {
      "name": "Dumbbell Lateral Raise",
      "sets": 3,
-     "reps": "12-15",
-     "rpe": null,
-     "restSec": null,
+     "reps": "12",
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Hanging Leg Raise",
+     "name": "Ab Wheel Rollout",
      "sets": 3,
-     "reps": "12",
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Suitcase Carry",
+     "sets": 3,
+     "reps": null,
      "rpe": null,
      "restSec": null,
      "restMaxSec": null,
-     "timeSec": null,
+     "timeSec": 40,
      "weight": null
     }
    ]
@@ -324,7 +324,7 @@
      "sets": 2,
      "reps": "10",
      "rpe": null,
-     "restSec": 30,
+     "restSec": null,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -332,9 +332,19 @@
     {
      "name": "Adductor Rock Backs",
      "sets": 2,
-     "reps": "10",
+     "reps": "8",
      "rpe": null,
-     "restSec": 30,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Ankle CARS",
+     "sets": 2,
+     "reps": "6",
+     "rpe": null,
+     "restSec": null,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -344,49 +354,49 @@
      "sets": 2,
      "reps": null,
      "rpe": null,
-     "restSec": 30,
+     "restSec": null,
      "restMaxSec": null,
      "timeSec": 30,
      "weight": null
     },
     {
-     "name": "Side Lying Chest Opener (Book Opener)",
+     "name": "Prone Swimmers",
      "sets": 2,
-     "reps": "8",
+     "reps": "10",
      "rpe": null,
-     "restSec": 30,
+     "restSec": null,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Overhead Thoracic Opener (Foam Roller)",
+     "name": "Thoracic Rotation Stretch (Lunge)",
      "sets": 2,
      "reps": null,
      "rpe": null,
-     "restSec": 30,
+     "restSec": null,
      "restMaxSec": null,
-     "timeSec": 45,
+     "timeSec": 60,
      "weight": null
     },
     {
-     "name": "Ankle CARS",
+     "name": "Side Lying Dumbbell Shoulder External Rotation",
      "sets": 2,
-     "reps": "8",
+     "reps": "10",
      "rpe": null,
-     "restSec": 30,
+     "restSec": null,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Incline Walking",
+     "name": "Walk",
      "sets": 1,
      "reps": null,
      "rpe": null,
      "restSec": null,
      "restMaxSec": null,
-     "timeSec": 600,
+     "timeSec": 300,
      "weight": null
     }
    ]
@@ -394,82 +404,92 @@
   {
    "week": 1,
    "day": 5,
-   "title": "Full Body Strength C",
+   "title": "Full Body Strength",
    "exercises": [
     {
      "name": "Barbell Front Squat",
      "sets": 4,
-     "reps": "6-8",
-     "rpe": null,
-     "restSec": null,
+     "reps": "5",
+     "rpe": 7,
+     "restSec": 150,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Bench Press",
+     "name": "Barbell Overhead Press",
      "sets": 4,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": null,
+     "reps": "6",
+     "rpe": 7,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Chest Supported Row",
-     "sets": 4,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": null,
+     "name": "Chin-Up",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Romanian Deadlift",
+     "name": "Dumbbell Step Up",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": null,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Bulgarian Split Squat",
+     "name": "Seated Cable Row",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
-     "restSec": null,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Seated Arnold Press",
+     "name": "Dumbbell Rear Delt Raise",
      "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": null,
+     "reps": "12",
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Ab Wheel Rollout",
+     "name": "Hollow Body Hold",
      "sets": 3,
-     "reps": "10",
+     "reps": null,
      "rpe": null,
-     "restSec": null,
+     "restSec": 45,
      "restMaxSec": null,
-     "timeSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Overhead Carry Walks",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 40,
      "weight": null
     }
    ]
   }
  ],
- "programText": "Week 1, Day 1: Full Body Strength\n- Barbell Back Squat: 4 x 6-8, RPE 7, rest 120s\n- Barbell Bench Press: 4 x 6-8, RPE 7, rest 120s\n- Bent Over Barbell Row: 4 x 8-10, RPE 7, rest 90s\n- Barbell Romanian Deadlift: 3 x 8-10, RPE 7, rest 90s\n- Barbell Overhead Press: 3 x 8-10, RPE 7, rest 90s\n- Pull-Up: 3 x 8-10, RPE 7, rest 90s\n- Plank: 3 x 45s, rest 60s\n\nWeek 1, Day 2: Mobility\n- Foam Rolling: 1 x 120s\n- Cat Cow: 2 x 45s, rest 30s\n- Thoracic Extension (Quadruped): 2 x 45s, rest 30s\n- Couch Stretch: 2 x 60s, rest 30s\n- Hip CARs: 2 x 45s, rest 30s\n- Shoulder CARs: 2 x 45s, rest 30s\n- Prone Swimmers: 2 x 12, rest 30s\n- Walk: 1 x 600s\n\nWeek 1, Day 3: Full Body Strength B\n- Trap Bar Deadlift: 4 x 5\n- Incline Dumbbell Bench Press: 4 x 8-10\n- Chin-Up: 3 x 8-10\n- Dumbbell Walking Lunge: 3 x 10\n- Seated Cable Row: 3 x 10-12\n- Dumbbell Lateral Raise: 3 x 12-15\n- Hanging Leg Raise: 3 x 12\n\nWeek 1, Day 4: Mobility\n- Foam Rolling: 1 x 60s\n- Cat Camel: 2 x 10, rest 30s\n- Adductor Rock Backs: 2 x 10, rest 30s\n- Hip Flexor Stretch: 2 x 30s, rest 30s\n- Side Lying Chest Opener (Book Opener): 2 x 8, rest 30s\n- Overhead Thoracic Opener (Foam Roller): 2 x 45s, rest 30s\n- Ankle CARS: 2 x 8, rest 30s\n- Incline Walking: 1 x 600s\n\nWeek 1, Day 5: Full Body Strength C\n- Barbell Front Squat: 4 x 6-8\n- Dumbbell Bench Press: 4 x 8-10\n- Chest Supported Row: 4 x 8-10\n- Dumbbell Romanian Deadlift: 3 x 10\n- Bulgarian Split Squat: 3 x 10\n- Dumbbell Seated Arnold Press: 3 x 10\n- Ab Wheel Rollout: 3 x 10",
+ "programText": "Week 1, Day 1: Full Body Strength\n- Barbell Back Squat: 4 x 5, RPE 7, rest 180s\n- Barbell Bench Press: 4 x 6, RPE 7, rest 150s\n- Bent Over Barbell Row: 3 x 8, RPE 7, rest 120s\n- Dumbbell Romanian Deadlift: 3 x 10, RPE 7, rest 90s\n- Standing Dumbbell Press: 3 x 10, RPE 7, rest 90s\n- Plank: 3 x 45s, rest 45s\n- Farmers Carry: 3 x 40s, rest 60s\n\nWeek 1, Day 2: Mobility\n- Foam Rolling: 1 x 60s\n- Cat Cow: 2 x 10\n- Thoracic Extension (Quadruped): 2 x 10\n- Hip CARs: 2 x 6\n- Couch Stretch: 2 x 45s\n- Shoulder CARs: 2 x 6\n- Side Lying Chest Opener (Book Opener): 2 x 30s\n- Incline Walking: 1 x 600s\n\nWeek 1, Day 3: Full Body Strength\n- Trap Bar Deadlift: 4 x 5, RPE 7, rest 180s\n- Incline Dumbbell Bench Press: 4 x 6, RPE 7, rest 150s\n- Pull-Up: 3 x 8, RPE 7, rest 120s\n- Dumbbell Walking Lunge: 3 x 10, RPE 7, rest 90s\n- Dumbbell Lateral Raise: 3 x 12, RPE 6, rest 60s\n- Ab Wheel Rollout: 3 x 10, RPE 6, rest 60s\n- Suitcase Carry: 3 x 40s\n\nWeek 1, Day 4: Mobility\n- Foam Rolling: 1 x 60s\n- Cat Camel: 2 x 10\n- Adductor Rock Backs: 2 x 8\n- Ankle CARS: 2 x 6\n- Hip Flexor Stretch: 2 x 30s\n- Prone Swimmers: 2 x 10\n- Thoracic Rotation Stretch (Lunge): 2 x 60s\n- Side Lying Dumbbell Shoulder External Rotation: 2 x 10\n- Walk: 1 x 300s\n\nWeek 1, Day 5: Full Body Strength\n- Barbell Front Squat: 4 x 5, RPE 7, rest 150s\n- Barbell Overhead Press: 4 x 6, RPE 7, rest 120s\n- Chin-Up: 3 x 8, RPE 7, rest 90s\n- Dumbbell Step Up: 3 x 10, RPE 7, rest 90s\n- Seated Cable Row: 3 x 10, RPE 7, rest 90s\n- Dumbbell Rear Delt Raise: 3 x 12, RPE 6, rest 60s\n- Hollow Body Hold: 3 x 30s, rest 45s\n- Overhead Carry Walks: 3 x 40s, rest 60s",
  "auto": {
   "daysWanted": 5,
   "daysBuilt": 5,
@@ -480,13 +500,13 @@
    2,
    4
   ],
-  "exercises": 37,
+  "exercises": 39,
   "notInLibrary": [],
   "equipmentViolations": [],
   "forbidHits": [],
   "youthRpeOver8": null,
   "rpeOutOfRange": 0,
-  "noRest": 14,
+  "noRest": 0,
   "minutes": [
    {
     "week": 1,
@@ -496,30 +516,31 @@
    {
     "week": 1,
     "day": 2,
-    "minutes": 41
+    "minutes": 40
    },
    {
     "week": 1,
     "day": 3,
-    "minutes": 46
+    "minutes": 56
    },
    {
     "week": 1,
     "day": 4,
-    "minutes": 37
+    "minutes": 40
    },
    {
     "week": 1,
     "day": 5,
-    "minutes": 46
+    "minutes": 58
    }
   ],
   "overTime": [],
   "setsByCategory": {
-   "Legs": 24,
+   "Legs": 21,
    "Push": 21,
-   "Pull": 17,
-   "Core": 9
+   "Pull": 12,
+   "Core": 9,
+   "Cardio/Mobility": 9
   },
   "patternsByDay": [
    {
@@ -531,34 +552,35 @@
      "Horizontal Pull",
      "Hinge",
      "Vertical Press",
-     "Vertical Pull",
-     "Core: Stability"
+     "Core: Stability",
+     "Loaded Carry"
     ]
    },
    {
     "day": 3,
-    "title": "Full Body Strength B",
+    "title": "Full Body Strength",
     "patterns": [
      "Hinge",
      "Horizontal Press",
      "Vertical Pull",
      "Lunge",
-     "Horizontal Pull",
      "Vertical Press",
-     "Core: Flexion"
+     "Core: Stability",
+     "Loaded Carry"
     ]
    },
    {
     "day": 5,
-    "title": "Full Body Strength C",
+    "title": "Full Body Strength",
     "patterns": [
      "Squat",
-     "Horizontal Press",
-     "Horizontal Pull",
-     "Hinge",
-     "Lunge",
+     "Vertical Press",
+     "Vertical Pull",
      "?",
-     "Core: Stability"
+     "Horizontal Pull",
+     "?",
+     "Core: Stability",
+     "Loaded Carry"
     ]
    }
   ],
@@ -567,50 +589,46 @@
  },
  "usage": {
   "calls": 5,
-  "inputTokens": 23065,
-  "outputTokens": 4172,
-  "costUsd": 0.08785000000000001,
-  "ms": 35510
+  "inputTokens": 26693,
+  "outputTokens": 6594,
+  "costUsd": 0.119326,
+  "ms": 55134
  },
- "ms": 37339,
- "dbWrites": 79,
+ "ms": 56915,
+ "dbWrites": 83,
  "libraryReads": 21,
  "grade": {
   "requestKept": 5,
   "constraintsKept": 5,
   "exerciseChoice": 5,
-  "volumeIntensity": 3,
+  "volumeIntensity": 4,
   "progression": null,
   "overall": 4,
   "issues": [
    {
     "severity": "MEDIUM",
-    "text": "Day 3 and Day 5 exercises are missing RPE and rest-period prescriptions entirely, making intensity and pacing ambiguous for an otherwise well-specified program."
-   },
-   {
-    "severity": "MEDIUM",
-    "text": "Day 1 and Day 5 each run 7 exercises with 90-120s rests on compounds; once warm-up sets and transitions are added this likely exceeds the 60-minute cap."
+    "text": "Hip-hinge/hamstring volume (~7 sets/week from RDL + trap bar deadlift) is on the low end for an intermediate hypertrophy-oriented week compared with the quad/push/pull totals."
    },
    {
     "severity": "LOW",
-    "text": "Back squat (Day1) and front squat (Day5) both serve as the primary quad lift with no clear periodization rationale, slightly redundant within a single week."
+    "text": "Mobility days (~20-25 min of listed work) don't come close to filling the 60-minute session cap, leaving unused time the coach would need to pad."
    },
    {
     "severity": "LOW",
-    "text": "No explicit warm-up/ramp-up sets specified before heavy compounds (squat, trap bar deadlift), which matters for an intermediate strength-focused session."
+    "text": "No explicit warm-up/ramp-up sets are specified before heavy compounds (squat, deadlift, bench), which a careful intermediate program would include."
    },
    {
     "severity": "LOW",
-    "text": "Mobility days are well structured and appropriate but lack any effort/intensity guidance (e.g., CARs tempo cues), a minor polish gap."
+    "text": "Overhead Carry Walks on Day 5 is missing a rest period, inconsistent with the rest of the formatting."
    }
   ],
-  "summary": "Solid, well-balanced full-body split with good exercise selection and sensible structure, but missing RPE/rest data on two lifting days and potential time overage against the 60-minute cap keep it from a top score.",
+  "summary": "A well-balanced, well-ordered 3-lift/2-mobility split that fully respects the requested structure and equipment, with only minor volume and session-time polish issues.",
   "usage": {
    "calls": 1,
-   "inputTokens": 1807,
-   "outputTokens": 3376,
-   "costUsd": 0.037374,
-   "ms": 37554
+   "inputTokens": 1898,
+   "outputTokens": 2313,
+   "costUsd": 0.026926,
+   "ms": 23870
   }
  }
 }

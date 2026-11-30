@@ -13,7 +13,7 @@
  "rows": [
   {
    "week": "Week 1",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "SSB Squat",
    "sets": 4,
    "reps": "6",
@@ -24,7 +24,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "Pendlay Row",
    "sets": 3,
    "reps": "8-10",
@@ -35,7 +35,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "Sumo DL",
    "sets": 3,
    "reps": "10-12",
@@ -46,7 +46,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "Reverse Hypers",
    "sets": 3,
    "reps": "10-12",
@@ -57,7 +57,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "Sled Push",
    "sets": 3,
    "reps": null,
@@ -68,7 +68,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Box Jumps",
    "sets": 4,
    "reps": "6",
@@ -79,7 +79,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Trap Bar DL",
    "sets": 3,
    "reps": "8-10",
@@ -90,7 +90,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "DB Bench Press",
    "sets": 3,
    "reps": "10-12",
@@ -101,7 +101,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Chest Sup. Row",
    "sets": 3,
    "reps": "10-12",
@@ -112,7 +112,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Copenhagen",
    "sets": 3,
    "reps": null,
@@ -123,7 +123,7 @@
   },
   {
    "week": "Week 1",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "KB Swings",
    "sets": 3,
    "reps": "10-12",
@@ -134,7 +134,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "SSB Squat",
    "sets": 4,
    "reps": "6",
@@ -145,7 +145,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "Pendlay Row",
    "sets": 3,
    "reps": "8-10",
@@ -156,7 +156,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "Sumo DL",
    "sets": 3,
    "reps": "10-12",
@@ -167,7 +167,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "Reverse Hypers",
    "sets": 3,
    "reps": "10-12",
@@ -178,7 +178,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D1",
+   "day": "Day 1",
    "exerciseName": "Sled Push",
    "sets": 3,
    "reps": null,
@@ -189,7 +189,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Box Jumps",
    "sets": 4,
    "reps": "6",
@@ -200,7 +200,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Trap Bar DL",
    "sets": 3,
    "reps": "8-10",
@@ -211,7 +211,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "DB Bench Press",
    "sets": 3,
    "reps": "10-12",
@@ -222,7 +222,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Chest Sup. Row",
    "sets": 3,
    "reps": "10-12",
@@ -233,7 +233,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "Copenhagen",
    "sets": 3,
    "reps": null,
@@ -244,7 +244,7 @@
   },
   {
    "week": "Week 2",
-   "day": "D2",
+   "day": "Day 2",
    "exerciseName": "KB Swings",
    "sets": 3,
    "reps": "10-12",
@@ -305,11 +305,11 @@
   },
   {
    "raw": "Trap Bar DL",
-   "final": "Trap Bar DL",
-   "confidence": "none",
-   "score": 0.5,
+   "final": "Trap Bar Deadlift",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "DB Bench Press",
@@ -321,11 +321,11 @@
   },
   {
    "raw": "Chest Sup. Row",
-   "final": "Chest Sup. Row",
-   "confidence": "none",
-   "score": 0.5,
+   "final": "Chest Supported Row",
+   "confidence": "exact",
+   "score": 1,
    "asksCoach": false,
-   "inLibrary": false
+   "inLibrary": true
   },
   {
    "raw": "Copenhagen",
@@ -548,8 +548,8 @@
    "truth": "Trap Bar Deadlift",
    "written": "Trap Bar DL",
    "read": "Trap Bar DL",
-   "final": "Trap Bar DL",
-   "verdict": "new_but_existed",
+   "final": "Trap Bar Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -608,8 +608,8 @@
    "truth": "Chest Supported Row",
    "written": "Chest Sup. Row",
    "read": "Chest Sup. Row",
-   "final": "Chest Sup. Row",
-   "verdict": "new_but_existed",
+   "final": "Chest Supported Row",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -878,8 +878,8 @@
    "truth": "Trap Bar Deadlift",
    "written": "Trap Bar DL",
    "read": "Trap Bar DL",
-   "final": "Trap Bar DL",
-   "verdict": "new_but_existed",
+   "final": "Trap Bar Deadlift",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -938,8 +938,8 @@
    "truth": "Chest Supported Row",
    "written": "Chest Sup. Row",
    "read": "Chest Sup. Row",
-   "final": "Chest Sup. Row",
-   "verdict": "new_but_existed",
+   "final": "Chest Supported Row",
+   "verdict": "right_match",
    "asksCoach": false,
    "sets": true,
    "reps": true,
@@ -1026,10 +1026,10 @@
  "extraRows": 0,
  "usage": {
   "calls": 1,
-  "inputTokens": 1362,
-  "outputTokens": 2073,
-  "costUsd": 0.023454,
-  "ms": 14109
+  "inputTokens": 1650,
+  "outputTokens": 2557,
+  "costUsd": 0.02887,
+  "ms": 18129
  },
- "ms": 14109
+ "ms": 18129
 }

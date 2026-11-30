@@ -21,50 +21,50 @@
   "daysPerWeek": 6,
   "weeks": 1
  },
- "athleteId": "a0d17000-0000-4000-8000-0000000003eb",
+ "athleteId": "a0d17000-0000-4000-8000-0000000003e5",
  "stopped": null,
  "dayLog": [
   {
    "week": 1,
    "day": 1,
    "status": 200,
-   "ms": 5616,
-   "title": "Push (Chest, Shoulders, Triceps)"
+   "ms": 6256,
+   "title": "Push"
   },
   {
    "week": 1,
    "day": 2,
    "status": 200,
-   "ms": 5037,
-   "title": "Pull (Back, Biceps)"
+   "ms": 11130,
+   "title": "Pull"
   },
   {
    "week": 1,
    "day": 3,
    "status": 200,
-   "ms": 6017,
-   "title": "Legs (Quads, Hamstrings, Glutes)"
+   "ms": 5456,
+   "title": "Legs"
   },
   {
    "week": 1,
    "day": 4,
    "status": 200,
-   "ms": 5552,
-   "title": "Push (Chest, Shoulders, Triceps)"
+   "ms": 14693,
+   "title": "Push"
   },
   {
    "week": 1,
    "day": 5,
    "status": 200,
-   "ms": 8712,
-   "title": "Pull (Back, Biceps)"
+   "ms": 8974,
+   "title": "Pull (Hypertrophy)"
   },
   {
    "week": 1,
    "day": 6,
    "status": 200,
-   "ms": 4564,
-   "title": "Legs (Quads, Hamstrings, Glutes)"
+   "ms": 9371,
+   "title": "Legs (Hypertrophy)"
   }
  ],
  "kept": [],
@@ -72,14 +72,24 @@
   {
    "week": 1,
    "day": 1,
-   "title": "Push (Chest, Shoulders, Triceps)",
+   "title": "Push",
    "exercises": [
     {
      "name": "Barbell Bench Press",
      "sets": 4,
-     "reps": "8-10",
+     "reps": "6-8",
      "rpe": 8,
-     "restSec": 90,
+     "restSec": 150,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Overhead Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": 7,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -88,18 +98,8 @@
      "name": "Incline Dumbbell Bench Press",
      "sets": 3,
      "reps": "10-12",
-     "rpe": 8,
-     "restSec": 75,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Standing Dumbbell Press",
-     "sets": 3,
-     "reps": "8-10",
-     "rpe": 8,
-     "restSec": 75,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -115,7 +115,17 @@
      "weight": null
     },
     {
-     "name": "Cable Fly (low to high)",
+     "name": "Dip",
+     "sets": 3,
+     "reps": "8-12",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Triceps Pushdown",
      "sets": 3,
      "reps": "12-15",
      "rpe": 7,
@@ -125,21 +135,11 @@
      "weight": null
     },
     {
-     "name": "Tricep Pushdown",
+     "name": "Rear Delt Fly",
      "sets": 3,
-     "reps": "10-12",
-     "rpe": 8,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Overhead Tricep Extension",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": 8,
-     "restSec": 60,
+     "reps": "12-15",
+     "rpe": 6,
+     "restSec": 45,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -149,24 +149,24 @@
   {
    "week": 1,
    "day": 2,
-   "title": "Pull (Back, Biceps)",
+   "title": "Pull",
    "exercises": [
     {
-     "name": "Pull-Up",
+     "name": "Bent Over Barbell Row",
      "sets": 4,
      "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
+     "rpe": 8,
+     "restSec": 150,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Bent Over Barbell Row",
-     "sets": 4,
+     "name": "Chin-Up",
+     "sets": 3,
      "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
+     "rpe": 7,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -175,38 +175,38 @@
      "name": "Seated Cable Row",
      "sets": 3,
      "reps": "10-12",
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Straight Arm Pulldown",
-     "sets": 3,
-     "reps": "12-15",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Banded Face Pull",
-     "sets": 3,
-     "reps": "15",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Dumbbell Curl",
+     "name": "Dumbbell One Arm Row",
      "sets": 3,
      "reps": "10-12",
-     "rpe": null,
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": 6,
      "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Curl",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 7,
+     "restSec": 75,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -215,7 +215,7 @@
      "name": "Hammer Curl",
      "sets": 3,
      "reps": "10-12",
-     "rpe": null,
+     "rpe": 7,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
@@ -226,24 +226,24 @@
   {
    "week": 1,
    "day": 3,
-   "title": "Legs (Quads, Hamstrings, Glutes)",
+   "title": "Legs",
    "exercises": [
     {
      "name": "Barbell Back Squat",
      "sets": 4,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
+     "reps": "6-8",
+     "rpe": 8,
+     "restSec": 150,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
      "name": "Barbell Romanian Deadlift",
-     "sets": 4,
+     "sets": 3,
      "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
+     "rpe": 7,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -252,18 +252,18 @@
      "name": "Leg Press",
      "sets": 3,
      "reps": "10-12",
-     "rpe": null,
-     "restSec": 75,
+     "rpe": 8,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Walking Lunge",
+     "name": "Bulgarian Split Squat",
      "sets": 3,
      "reps": "10-12",
-     "rpe": null,
-     "restSec": 75,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -271,20 +271,10 @@
     {
      "name": "Lying Leg Curl",
      "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Leg Extension",
-     "sets": 3,
      "reps": "12-15",
-     "rpe": null,
+     "rpe": 7,
      "restSec": 60,
-     "restMaxSec": null,
+     "restMaxSec": 90,
      "timeSec": null,
      "weight": null
     },
@@ -292,7 +282,7 @@
      "name": "Standing Calf Raises",
      "sets": 4,
      "reps": "12-15",
-     "rpe": null,
+     "rpe": 7,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
@@ -303,73 +293,63 @@
   {
    "week": 1,
    "day": 4,
-   "title": "Push (Chest, Shoulders, Triceps)",
+   "title": "Push",
    "exercises": [
     {
      "name": "Incline Barbell Bench Press",
      "sets": 4,
      "reps": "8-10",
-     "rpe": null,
+     "rpe": 7.5,
+     "restSec": 150,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Dumbbell Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": 7,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Fly (low to high)",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Seated Single Arm Dumbbell Press",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": 75,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Machine Chest Press",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": 75,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Lateral Raises",
-     "sets": 4,
-     "reps": "12-15",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Rear Delt Fly",
+     "name": "Dumbbell Lateral Raise",
      "sets": 3,
      "reps": "12-15",
-     "rpe": null,
+     "rpe": 7,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Cable Tricep Pushdown (Rope)",
+     "name": "Rope Pushdowns",
      "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
+     "reps": "12-15",
+     "rpe": 7,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "EZ Bar Skull Crusher",
+     "name": "TRX Y Raise",
      "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
+     "reps": "12-15",
+     "rpe": 6,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
@@ -380,23 +360,23 @@
   {
    "week": 1,
    "day": 5,
-   "title": "Pull (Back, Biceps)",
+   "title": "Pull (Hypertrophy)",
    "exercises": [
     {
-     "name": "Chin-Up",
+     "name": "Pull-Up",
      "sets": 4,
      "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
+     "rpe": 7,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
      "name": "Chest Supported Row",
-     "sets": 4,
-     "reps": "8-10",
-     "rpe": null,
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
@@ -406,47 +386,47 @@
      "name": "Cable Lat Pulldown",
      "sets": 3,
      "reps": "10-12",
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell One Arm Row",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Cable Rear Delt Flyes",
+     "name": "Dumbbell Shrug",
      "sets": 3,
      "reps": "12-15",
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Barbell Curl",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
+     "rpe": 7,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Preacher Curl",
+     "name": "Banded Face Pull",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "EZ Bar Curl",
      "sets": 3,
      "reps": "10-12",
-     "rpe": null,
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Hammer Curl (Rope)",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": 7,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
@@ -457,44 +437,34 @@
   {
    "week": 1,
    "day": 6,
-   "title": "Legs (Quads, Hamstrings, Glutes)",
+   "title": "Legs (Hypertrophy)",
    "exercises": [
     {
+     "name": "Trap Bar Deadlift",
+     "sets": 4,
+     "reps": "6-8",
+     "rpe": 8,
+     "restSec": 150,
+     "restMaxSec": 180,
+     "timeSec": null,
+     "weight": null
+    },
+    {
      "name": "Barbell Front Squat",
-     "sets": 4,
+     "sets": 3,
      "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
+     "rpe": 7,
+     "restSec": 120,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Romanian Deadlift",
-     "sets": 4,
-     "reps": "8-10",
-     "rpe": null,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Bulgarian Split Squat",
+     "name": "Dumbbell Walking Lunge",
      "sets": 3,
      "reps": "10-12",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Hamstring Curl Machine",
-     "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -503,19 +473,19 @@
      "name": "Leg Extension",
      "sets": 3,
      "reps": "12-15",
-     "rpe": null,
+     "rpe": 7,
      "restSec": 60,
-     "restMaxSec": null,
+     "restMaxSec": 90,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Hip Thrust",
+     "name": "Standing Hamstring Curl",
      "sets": 3,
-     "reps": "10-12",
-     "rpe": null,
+     "reps": "12-15",
+     "rpe": 7,
      "restSec": 60,
-     "restMaxSec": null,
+     "restMaxSec": 90,
      "timeSec": null,
      "weight": null
     },
@@ -523,8 +493,8 @@
      "name": "Seated Barbell Calf Raise",
      "sets": 4,
      "reps": "12-15",
-     "rpe": null,
-     "restSec": 45,
+     "rpe": 7,
+     "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -532,7 +502,7 @@
    ]
   }
  ],
- "programText": "Week 1, Day 1: Push (Chest, Shoulders, Triceps)\n- Barbell Bench Press: 4 x 8-10, RPE 8, rest 90s\n- Incline Dumbbell Bench Press: 3 x 10-12, RPE 8, rest 75s\n- Standing Dumbbell Press: 3 x 8-10, RPE 8, rest 75s\n- Cable Shoulder Lateral Raises: 3 x 12-15, RPE 7, rest 60s\n- Cable Fly (low to high): 3 x 12-15, RPE 7, rest 60s\n- Tricep Pushdown: 3 x 10-12, RPE 8, rest 60s\n- Dumbbell Overhead Tricep Extension: 3 x 10-12, RPE 8, rest 60s\n\nWeek 1, Day 2: Pull (Back, Biceps)\n- Pull-Up: 4 x 8-10, rest 90s\n- Bent Over Barbell Row: 4 x 8-10, rest 90s\n- Seated Cable Row: 3 x 10-12, rest 60s\n- Straight Arm Pulldown: 3 x 12-15, rest 60s\n- Banded Face Pull: 3 x 15, rest 60s\n- Dumbbell Curl: 3 x 10-12, rest 60s\n- Hammer Curl: 3 x 10-12, rest 60s\n\nWeek 1, Day 3: Legs (Quads, Hamstrings, Glutes)\n- Barbell Back Squat: 4 x 8-10, rest 90s\n- Barbell Romanian Deadlift: 4 x 8-10, rest 90s\n- Leg Press: 3 x 10-12, rest 75s\n- Dumbbell Walking Lunge: 3 x 10-12, rest 75s\n- Lying Leg Curl: 3 x 10-12, rest 60s\n- Leg Extension: 3 x 12-15, rest 60s\n- Standing Calf Raises: 4 x 12-15, rest 60s\n\nWeek 1, Day 4: Push (Chest, Shoulders, Triceps)\n- Incline Barbell Bench Press: 4 x 8-10, rest 90s\n- Seated Single Arm Dumbbell Press: 3 x 10-12, rest 75s\n- Machine Chest Press: 3 x 10-12, rest 75s\n- Lateral Raises: 4 x 12-15, rest 60s\n- Rear Delt Fly: 3 x 12-15, rest 60s\n- Cable Tricep Pushdown (Rope): 3 x 10-12, rest 60s\n- EZ Bar Skull Crusher: 3 x 10-12, rest 60s\n\nWeek 1, Day 5: Pull (Back, Biceps)\n- Chin-Up: 4 x 8-10, rest 90s\n- Chest Supported Row: 4 x 8-10, rest 90s\n- Cable Lat Pulldown: 3 x 10-12, rest 60s\n- Dumbbell One Arm Row: 3 x 10-12, rest 60s\n- Cable Rear Delt Flyes: 3 x 12-15, rest 45s\n- Barbell Curl: 3 x 10-12, rest 60s\n- Preacher Curl: 3 x 10-12, rest 60s\n\nWeek 1, Day 6: Legs (Quads, Hamstrings, Glutes)\n- Barbell Front Squat: 4 x 8-10, rest 90s\n- Dumbbell Romanian Deadlift: 4 x 8-10, rest 90s\n- Bulgarian Split Squat: 3 x 10-12, rest 60s\n- Hamstring Curl Machine: 3 x 10-12, rest 60s\n- Leg Extension: 3 x 12-15, rest 60s\n- Hip Thrust: 3 x 10-12, rest 60s\n- Seated Barbell Calf Raise: 4 x 12-15, rest 45s",
+ "programText": "Week 1, Day 1: Push\n- Barbell Bench Press: 4 x 6-8, RPE 8, rest 150s\n- Barbell Overhead Press: 3 x 8-10, RPE 7, rest 120s\n- Incline Dumbbell Bench Press: 3 x 10-12, RPE 7, rest 90s\n- Cable Shoulder Lateral Raises: 3 x 12-15, RPE 7, rest 60s\n- Dip: 3 x 8-12, RPE 7, rest 90s\n- Cable Triceps Pushdown: 3 x 12-15, RPE 7, rest 60s\n- Rear Delt Fly: 3 x 12-15, RPE 6, rest 45s\n\nWeek 1, Day 2: Pull\n- Bent Over Barbell Row: 4 x 8-10, RPE 8, rest 150s\n- Chin-Up: 3 x 8-10, RPE 7, rest 120s\n- Seated Cable Row: 3 x 10-12, RPE 7, rest 90s\n- Dumbbell One Arm Row: 3 x 10-12, RPE 7, rest 90s\n- Cable Face Pull: 3 x 12-15, RPE 6, rest 60s\n- Barbell Curl: 3 x 10-12, RPE 7, rest 75s\n- Hammer Curl: 3 x 10-12, RPE 7, rest 60s\n\nWeek 1, Day 3: Legs\n- Barbell Back Squat: 4 x 6-8, RPE 8, rest 150s\n- Barbell Romanian Deadlift: 3 x 8-10, RPE 7, rest 120s\n- Leg Press: 3 x 10-12, RPE 8, rest 90s\n- Bulgarian Split Squat: 3 x 10-12, RPE 7, rest 90s\n- Lying Leg Curl: 3 x 12-15, RPE 7, rest 60-90s\n- Standing Calf Raises: 4 x 12-15, RPE 7, rest 60s\n\nWeek 1, Day 4: Push\n- Incline Barbell Bench Press: 4 x 8-10, RPE 7.5, rest 150s\n- Standing Dumbbell Press: 3 x 8-10, RPE 7, rest 120s\n- Cable Fly (low to high): 3 x 12-15, RPE 7, rest 90s\n- Dumbbell Lateral Raise: 3 x 12-15, RPE 7, rest 60s\n- Rope Pushdowns: 3 x 12-15, RPE 7, rest 60s\n- TRX Y Raise: 3 x 12-15, RPE 6, rest 60s\n\nWeek 1, Day 5: Pull (Hypertrophy)\n- Pull-Up: 4 x 8-10, RPE 7, rest 120s\n- Chest Supported Row: 3 x 10-12, RPE 7, rest 90s\n- Cable Lat Pulldown: 3 x 10-12, RPE 7, rest 90s\n- Dumbbell Shrug: 3 x 12-15, RPE 7, rest 60s\n- Banded Face Pull: 3 x 12-15, RPE 6, rest 60s\n- EZ Bar Curl: 3 x 10-12, RPE 7, rest 60s\n- Cable Hammer Curl (Rope): 3 x 12-15, RPE 7, rest 60s\n\nWeek 1, Day 6: Legs (Hypertrophy)\n- Trap Bar Deadlift: 4 x 6-8, RPE 8, rest 150-180s\n- Barbell Front Squat: 3 x 8-10, RPE 7, rest 120s\n- Dumbbell Walking Lunge: 3 x 10-12, RPE 7, rest 90s\n- Leg Extension: 3 x 12-15, RPE 7, rest 60-90s\n- Standing Hamstring Curl: 3 x 12-15, RPE 7, rest 60-90s\n- Seated Barbell Calf Raise: 4 x 12-15, RPE 7, rest 60s",
  "auto": {
   "daysWanted": 6,
   "daysBuilt": 6,
@@ -540,7 +510,7 @@
   "mobilityWanted": 0,
   "mobilityBuilt": 0,
   "mobilityDayNumbers": [],
-  "exercises": 42,
+  "exercises": 39,
   "notInLibrary": [],
   "equipmentViolations": [],
   "forbidHits": [],
@@ -551,116 +521,113 @@
    {
     "week": 1,
     "day": 1,
-    "minutes": 49
-   },
-   {
-    "week": 1,
-    "day": 2,
-    "minutes": 52
-   },
-   {
-    "week": 1,
-    "day": 3,
     "minutes": 55
    },
    {
     "week": 1,
-    "day": 4,
-    "minutes": 52
+    "day": 2,
+    "minutes": 55
    },
    {
     "week": 1,
-    "day": 5,
+    "day": 3,
     "minutes": 50
    },
    {
     "week": 1,
-    "day": 6,
+    "day": 4,
+    "minutes": 49
+   },
+   {
+    "week": 1,
+    "day": 5,
     "minutes": 53
+   },
+   {
+    "week": 1,
+    "day": 6,
+    "minutes": 50
    }
   ],
   "overTime": [],
   "setsByCategory": {
-   "Push": 45,
-   "Pull": 46,
-   "Legs": 48
+   "Push": 41,
+   "Pull": 44,
+   "Legs": 40
   },
   "patternsByDay": [
    {
     "day": 1,
-    "title": "Push (Chest, Shoulders, Triceps)",
+    "title": "Push",
     "patterns": [
      "Horizontal Press",
-     "Horizontal Press",
      "Vertical Press",
+     "Horizontal Press",
      "?",
-     "?",
-     "?",
-     "Elbow Extension (Triceps)"
+     "Horizontal Press",
+     "Elbow Extension (Triceps)",
+     "Horizontal Pull"
     ]
    },
    {
     "day": 2,
-    "title": "Pull (Back, Biceps)",
+    "title": "Pull",
     "patterns": [
-     "Vertical Pull",
-     "Horizontal Pull",
      "Horizontal Pull",
      "Vertical Pull",
      "Horizontal Pull",
+     "Horizontal Pull",
+     "?",
      "Elbow Flexion (Biceps)",
      "Elbow Flexion (Biceps)"
     ]
    },
    {
     "day": 3,
-    "title": "Legs (Quads, Hamstrings, Glutes)",
+    "title": "Legs",
     "patterns": [
      "Squat",
      "Hinge",
      "Squat",
      "Lunge",
      "Hinge",
-     "Squat",
      "?"
     ]
    },
    {
     "day": 4,
-    "title": "Push (Chest, Shoulders, Triceps)",
+    "title": "Push",
     "patterns": [
      "Horizontal Press",
      "Vertical Press",
-     "Horizontal Press",
      "?",
-     "Horizontal Pull",
+     "Vertical Press",
      "?",
-     "Elbow Extension (Triceps)"
+     "?"
     ]
    },
    {
     "day": 5,
-    "title": "Pull (Back, Biceps)",
+    "title": "Pull (Hypertrophy)",
     "patterns": [
      "Vertical Pull",
      "Horizontal Pull",
      "Vertical Pull",
+     "?",
      "Horizontal Pull",
      "?",
-     "Elbow Flexion (Biceps)",
-     "Elbow Flexion (Biceps)"
+     "?"
     ]
    },
    {
     "day": 6,
-    "title": "Legs (Quads, Hamstrings, Glutes)",
+    "title": "Legs (Hypertrophy)",
     "patterns": [
-     "Squat",
      "Hinge",
+     "Squat",
      "Lunge",
-     "?",
      "Squat",
-     "Hinge",
+     "?",
      "?"
     ]
    }
@@ -670,54 +637,50 @@
  },
  "usage": {
   "calls": 6,
-  "inputTokens": 28143,
-  "outputTokens": 4123,
-  "costUsd": 0.09751599999999999,
-  "ms": 33335
+  "inputTokens": 32197,
+  "outputTokens": 6413,
+  "costUsd": 0.128524,
+  "ms": 53545
  },
- "ms": 35500,
- "dbWrites": 90,
+ "ms": 55882,
+ "dbWrites": 84,
  "libraryReads": 30,
  "grade": {
   "requestKept": 5,
   "constraintsKept": 5,
-  "exerciseChoice": 4,
-  "volumeIntensity": 2,
+  "exerciseChoice": 5,
+  "volumeIntensity": 4,
   "progression": null,
-  "overall": 3,
+  "overall": 4,
   "issues": [
    {
-    "severity": "HIGH",
-    "text": "Back/lat volume totals roughly 28-34 hard sets per week (pull-up/chin-up, rows, pulldowns across two pull days), well above the sane 10-20 set range even for an advanced lifter, risking excessive fatigue and poor recovery."
-   },
-   {
     "severity": "MEDIUM",
-    "text": "RPE is specified for Day 1 (Push) but omitted entirely for Days 2-6, leaving no effort guidance for most of the week."
-   },
-   {
-    "severity": "MEDIUM",
-    "text": "No direct core/anti-rotation work is programmed anywhere across the 6-day split, leaving a key movement pattern unaddressed."
-   },
-   {
-    "severity": "MEDIUM",
-    "text": "Quad volume (~22-23 sets/week from squats, leg press, lunges, split squats, leg extensions) runs above the typical advanced hypertrophy ceiling, compounding overall lower-body fatigue."
+    "text": "Heavier days (Legs Day 3 and 6) have ~20 sets with 90-180s rests, pushing close to or over the 75-minute cap when transitions are added."
    },
    {
     "severity": "LOW",
-    "text": "Leg extension is repeated identically on both leg days with little variation, reducing stimulus variety for an advanced trainee."
+    "text": "Weekly back volume (~23 sets across Pull days) is slightly above the typical 10-20 set advanced hypertrophy range."
    },
    {
     "severity": "LOW",
-    "text": "No loaded carry or single-arm/unilateral core-stability work is included despite full gym access, leaving the program slightly pattern-incomplete."
+    "text": "No dedicated core/anti-rotation work included despite otherwise balanced movement pattern coverage."
+   },
+   {
+    "severity": "LOW",
+    "text": "Rear delt and face pull work appear on both push and pull days, creating mild redundancy in posterior shoulder stimulus."
+   },
+   {
+    "severity": "LOW",
+    "text": "No explicit verification that each day fits within the 75-minute session cap given total set/rest volume."
    }
   ],
-  "summary": "The 6-day PPL split hits the requested structure and time cap but overloads back and quad volume beyond sane advanced ranges, omits core work, and drops RPE guidance for most days.",
+  "summary": "A well-structured, balanced 6-day PPL hypertrophy program for an advanced lifter with appropriate exercise selection and RPE, but a few days risk exceeding the time cap and back volume runs slightly high.",
   "usage": {
    "calls": 1,
-   "inputTokens": 2182,
-   "outputTokens": 4142,
-   "costUsd": 0.045784,
-   "ms": 42721
+   "inputTokens": 2222,
+   "outputTokens": 2605,
+   "costUsd": 0.030494,
+   "ms": 29403
   }
  }
 }

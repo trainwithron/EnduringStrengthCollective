@@ -28,28 +28,28 @@
   "daysPerWeek": 3,
   "weeks": 1
  },
- "athleteId": "a0d17000-0000-4000-8000-0000000004ff",
+ "athleteId": "a0d17000-0000-4000-8000-0000000004de",
  "stopped": null,
  "dayLog": [
   {
    "week": 1,
    "day": 1,
    "status": 200,
-   "ms": 9569,
-   "title": "Full Body A"
+   "ms": 12296,
+   "title": "Full Body"
   },
   {
    "week": 1,
    "day": 2,
    "status": 200,
-   "ms": 4822,
+   "ms": 12037,
    "title": "Full Body B"
   },
   {
    "week": 1,
    "day": 3,
    "status": 200,
-   "ms": 8958,
+   "ms": 15570,
    "title": "Full Body C"
   }
  ],
@@ -58,13 +58,33 @@
   {
    "week": 1,
    "day": 1,
-   "title": "Full Body A",
+   "title": "Full Body",
    "exercises": [
     {
-     "name": "Goblet Squat",
+     "name": "Barbell Back Squat",
+     "sets": 4,
+     "reps": "5",
+     "rpe": 7,
+     "restSec": 150,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Machine Chest Press",
      "sets": 3,
      "reps": "10",
-     "rpe": 6,
+     "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
@@ -74,47 +94,17 @@
      "name": "Chest Supported Row",
      "sets": 3,
      "reps": "10",
-     "rpe": 6,
+     "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell Bench Press",
-     "sets": 3,
-     "reps": "10",
-     "rpe": 6,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Barbell Romanian Deadlift",
-     "sets": 3,
-     "reps": "8",
-     "rpe": 6,
-     "restSec": 120,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Cable Lat Pulldown",
+     "name": "Cable Face Pull",
      "sets": 3,
      "reps": "12",
      "rpe": 6,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Side Lying Dumbbell Shoulder External Rotation",
-     "sets": 2,
-     "reps": "15",
-     "rpe": null,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
@@ -125,9 +115,9 @@
      "sets": 3,
      "reps": null,
      "rpe": null,
-     "restSec": 60,
+     "restSec": 45,
      "restMaxSec": null,
-     "timeSec": 45,
+     "timeSec": 40,
      "weight": null
     }
    ]
@@ -139,10 +129,30 @@
    "exercises": [
     {
      "name": "Trap Bar Deadlift",
+     "sets": 4,
+     "reps": "5",
+     "rpe": 7,
+     "restSec": 180,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bulgarian Split Squat",
      "sets": 3,
      "reps": "8",
-     "rpe": null,
-     "restSec": 120,
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
@@ -151,60 +161,30 @@
      "name": "Seated Cable Row",
      "sets": 3,
      "reps": "10",
-     "rpe": null,
+     "rpe": 7,
      "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Incline Dumbbell Bench Press",
+     "name": "Dumbbell Lateral Raise",
      "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Bulgarian Split Squat",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Banded Face Pull",
-     "sets": 3,
-     "reps": "15",
-     "rpe": null,
+     "reps": "12",
+     "rpe": 6,
      "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Prone Swimmers",
-     "sets": 2,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 45,
+     "name": "Banded Standing Pallof Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
      "restMaxSec": null,
      "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Hollow Body Hold",
-     "sets": 3,
-     "reps": null,
-     "rpe": null,
-     "restSec": 45,
-     "restMaxSec": null,
-     "timeSec": 30,
      "weight": null
     }
    ]
@@ -216,78 +196,88 @@
    "exercises": [
     {
      "name": "Leg Press",
-     "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 90,
+     "sets": 4,
+     "reps": "6",
+     "rpe": 7,
+     "restSec": 150,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Dumbbell One Arm Row",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 60,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Machine Chest Press",
-     "sets": 3,
-     "reps": "10",
-     "rpe": null,
-     "restSec": 90,
-     "restMaxSec": null,
-     "timeSec": null,
-     "weight": null
-    },
-    {
-     "name": "Single Leg Romanian Deadlift",
+     "name": "Dumbbell Romanian Deadlift",
      "sets": 3,
      "reps": "8",
-     "rpe": null,
-     "restSec": 60,
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Banded Lat Pulldown",
+     "name": "Incline Dumbbell Bench Press",
      "sets": 3,
-     "reps": "12",
-     "rpe": null,
-     "restSec": 60,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Scaptions",
-     "sets": 2,
+     "name": "Cable Lat Pulldown",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Band Pull Apart",
+     "sets": 3,
      "reps": "15",
-     "rpe": null,
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Step Up",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Russian Twists",
+     "sets": 3,
+     "reps": "20",
+     "rpe": 6,
      "restSec": 45,
      "restMaxSec": null,
      "timeSec": null,
      "weight": null
     },
     {
-     "name": "Cable Standing Pallof Press",
+     "name": "Farmers Carry",
      "sets": 3,
-     "reps": "12",
+     "reps": null,
      "rpe": null,
-     "restSec": 45,
+     "restSec": 60,
      "restMaxSec": null,
-     "timeSec": null,
+     "timeSec": 40,
      "weight": null
     }
    ]
   }
  ],
- "programText": "Week 1, Day 1: Full Body A\n- Goblet Squat: 3 x 10, RPE 6, rest 90s\n- Chest Supported Row: 3 x 10, RPE 6, rest 90s\n- Dumbbell Bench Press: 3 x 10, RPE 6, rest 90s\n- Barbell Romanian Deadlift: 3 x 8, RPE 6, rest 120s\n- Cable Lat Pulldown: 3 x 12, RPE 6, rest 90s\n- Side Lying Dumbbell Shoulder External Rotation: 2 x 15, rest 60s\n- Plank: 3 x 45s, rest 60s\n\nWeek 1, Day 2: Full Body B\n- Trap Bar Deadlift: 3 x 8, rest 120s\n- Seated Cable Row: 3 x 10, rest 90s\n- Incline Dumbbell Bench Press: 3 x 10, rest 90s\n- Bulgarian Split Squat: 3 x 10, rest 90s\n- Banded Face Pull: 3 x 15, rest 60s\n- Prone Swimmers: 2 x 12, rest 45s\n- Hollow Body Hold: 3 x 30s, rest 45s\n\nWeek 1, Day 3: Full Body C\n- Leg Press: 3 x 12, rest 90s\n- Dumbbell One Arm Row: 3 x 10, rest 60s\n- Machine Chest Press: 3 x 10, rest 90s\n- Single Leg Romanian Deadlift: 3 x 8, rest 60s\n- Banded Lat Pulldown: 3 x 12, rest 60s\n- Scaptions: 2 x 15, rest 45s\n- Cable Standing Pallof Press: 3 x 12, rest 45s",
+ "programText": "Week 1, Day 1: Full Body\n- Barbell Back Squat: 4 x 5, RPE 7, rest 150s\n- Barbell Romanian Deadlift: 3 x 8, RPE 7, rest 120s\n- Machine Chest Press: 3 x 10, RPE 7, rest 90s\n- Chest Supported Row: 3 x 10, RPE 7, rest 90s\n- Cable Face Pull: 3 x 12, RPE 6, rest 60s\n- Plank: 3 x 40s, rest 45s\n\nWeek 1, Day 2: Full Body B\n- Trap Bar Deadlift: 4 x 5, RPE 7, rest 180s\n- Bulgarian Split Squat: 3 x 8, RPE 7, rest 90s\n- Dumbbell Bench Press: 3 x 10, RPE 7, rest 90s\n- Seated Cable Row: 3 x 10, RPE 7, rest 90s\n- Dumbbell Lateral Raise: 3 x 12, RPE 6, rest 60s\n- Banded Standing Pallof Press: 3 x 10, RPE 6, rest 60s\n\nWeek 1, Day 3: Full Body C\n- Leg Press: 4 x 6, RPE 7, rest 150s\n- Dumbbell Romanian Deadlift: 3 x 8, RPE 7, rest 90s\n- Incline Dumbbell Bench Press: 3 x 10, RPE 7, rest 90s\n- Cable Lat Pulldown: 3 x 10, RPE 7, rest 90s\n- Band Pull Apart: 3 x 15, RPE 6, rest 60s\n- Dumbbell Step Up: 3 x 10, RPE 7, rest 90s\n- Russian Twists: 3 x 20, RPE 6, rest 45s\n- Farmers Carry: 3 x 40s, rest 60s",
  "auto": {
   "daysWanted": 3,
   "daysBuilt": 3,
@@ -295,7 +285,7 @@
   "mobilityWanted": 0,
   "mobilityBuilt": 0,
   "mobilityDayNumbers": [],
-  "exercises": 21,
+  "exercises": 20,
   "notInLibrary": [],
   "equipmentViolations": [],
   "forbidHits": [],
@@ -306,7 +296,7 @@
    {
     "week": 1,
     "day": 1,
-    "minutes": 47
+    "minutes": 44
    },
    {
     "week": 1,
@@ -316,27 +306,26 @@
    {
     "week": 1,
     "day": 3,
-    "minutes": 43
+    "minutes": 59
    }
   ],
   "overTime": [],
   "setsByCategory": {
-   "Legs": 18,
-   "Pull": 18,
-   "Push": 11,
-   "Cardio/Mobility": 4,
-   "Core": 9
+   "Legs": 24,
+   "Push": 12,
+   "Pull": 15,
+   "Core": 9,
+   "Cardio/Mobility": 3
   },
   "patternsByDay": [
    {
     "day": 1,
-    "title": "Full Body A",
+    "title": "Full Body",
     "patterns": [
      "Squat",
-     "Horizontal Pull",
-     "Horizontal Press",
      "Hinge",
-     "Vertical Pull",
+     "Horizontal Press",
+     "Horizontal Pull",
      "?",
      "Core: Stability"
     ]
@@ -346,12 +335,11 @@
     "title": "Full Body B",
     "patterns": [
      "Hinge",
-     "Horizontal Pull",
-     "Horizontal Press",
      "Lunge",
+     "Horizontal Press",
      "Horizontal Pull",
-     "?",
-     "Core: Stability"
+     "Vertical Press",
+     "?"
     ]
    },
    {
@@ -359,12 +347,13 @@
     "title": "Full Body C",
     "patterns": [
      "Squat",
-     "Horizontal Pull",
-     "Horizontal Press",
      "Hinge",
+     "Horizontal Press",
      "Vertical Pull",
+     "Horizontal Pull",
      "?",
-     "Core: Anti-rotation"
+     "?",
+     "Loaded Carry"
     ]
    }
   ],
@@ -373,50 +362,50 @@
  },
  "usage": {
   "calls": 3,
-  "inputTokens": 14369,
-  "outputTokens": 2553,
-  "costUsd": 0.054268000000000004,
-  "ms": 21579
+  "inputTokens": 16504,
+  "outputTokens": 4141,
+  "costUsd": 0.074418,
+  "ms": 38884
  },
- "ms": 23350,
- "dbWrites": 45,
+ "ms": 39904,
+ "dbWrites": 43,
  "libraryReads": 15,
  "grade": {
-  "requestKept": 5,
+  "requestKept": 3,
   "constraintsKept": 4,
   "exerciseChoice": 4,
   "volumeIntensity": 3,
   "progression": null,
-  "overall": 4,
+  "overall": 3,
   "issues": [
    {
     "severity": "HIGH",
-    "text": "RPE is missing entirely for Day 2 and Day 3 exercises, making it impossible to judge effort/safety for a shoulder returning from injury."
+    "text": "Day 3 has 8 exercises and ~25 total sets, which cannot realistically fit in the requested 60-minute session."
    },
    {
     "severity": "MEDIUM",
-    "text": "Incline Dumbbell Bench Press loads the anterior/superior shoulder similarly to pressing work and may aggravate impingement even though it isn't technically 'overhead'; a flat or neutral-grip press would be safer."
+    "text": "Incline Dumbbell Bench Press loads the anterior shoulder similarly to a partial overhead press and is risky for a client recovering from shoulder impingement, even though it isn't a true overhead movement."
    },
    {
     "severity": "MEDIUM",
-    "text": "No ROM, tempo, or pain-monitoring cue given for pressing/rowing movements despite the client 'coming back' from a shoulder injury—cautious re-entry protocols usually specify these."
+    "text": "Session volume is inconsistent across the week (Day1/2 ~19 sets vs Day3 ~25 sets) without clear rationale, making time-capping harder to manage."
    },
    {
     "severity": "LOW",
-    "text": "Hinge pattern (RDL, trap bar deadlift, single-leg RDL) appears in all three sessions, which is slightly redundant for a full-body split."
+    "text": "No explicit cue or regression note for monitoring shoulder discomfort during pressing exercises, which would be prudent given the injury history."
    },
    {
     "severity": "LOW",
-    "text": "Rear-delt/rotator-cuff accessory work (external rotation, face pull, swimmers, scaptions) is spread well but lacks any load/rep progression guidance for next cycle."
+    "text": "Farmers Carry and Russian Twists stacked at the end of an already long Day 3 add further time without clear necessity."
    }
   ],
-  "summary": "Solid full-body structure with appropriate avoidance of overhead pressing and good pulling/rotator-cuff emphasis, but missing RPE data on two days and a borderline incline press choice keep it from being fully fix-free.",
+  "summary": "Solid exercise selection and injury-aware avoidance of overhead pressing, but the session length cap is likely breached (especially Day 3) and a few pressing choices could still stress the healing shoulder.",
   "usage": {
    "calls": 1,
-   "inputTokens": 1490,
-   "outputTokens": 3282,
-   "costUsd": 0.0358,
-   "ms": 37319
+   "inputTokens": 1533,
+   "outputTokens": 2552,
+   "costUsd": 0.028586,
+   "ms": 29314
   }
  }
 }
