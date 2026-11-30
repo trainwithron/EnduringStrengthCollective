@@ -1,0 +1,53 @@
+{
+ "summary": {
+  "dry": false,
+  "at": "2026-11-30T20:07:09.956Z",
+  "models": [
+   "claude-sonnet-5"
+  ],
+  "capUsd": 14.5,
+  "totalUsd": 0.100202,
+  "calls": 2,
+  "byFeature": {
+   "program_import_pdf": {
+    "calls": 2,
+    "in": 4521,
+    "out": 9116,
+    "usd": 0.100202
+   }
+  },
+  "imports": [
+   "A12",
+   "A13",
+   "A14",
+   "A15"
+  ],
+  "builds": []
+ },
+ "calls": [
+  {
+   "feature": "program_import_pdf",
+   "tag": "A12",
+   "model": "claude-sonnet-5",
+   "inputTokens": 3122,
+   "outputTokens": 4787,
+   "status": "ok",
+   "costUsd": 0.054114,
+   "ms": 30644,
+   "requestChars": 5769,
+   "maxTokens": 16000
+  },
+  {
+   "feature": "program_import_pdf",
+   "tag": "A13",
+   "model": "claude-sonnet-5",
+   "inputTokens": 1399,
+   "outputTokens": 4329,
+   "status": "ok",
+   "costUsd": 0.046088,
+   "ms": 28316,
+   "requestChars": 2978,
+   "maxTokens": 16000
+  }
+ ]
+}

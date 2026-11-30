@@ -1,0 +1,118 @@
+{
+ "summary": {
+  "dry": true,
+  "at": "2026-11-30T20:39:39.029Z",
+  "models": [
+   "claude-sonnet-5"
+  ],
+  "capUsd": 11,
+  "totalUsd": 0.141848,
+  "calls": 7,
+  "byFeature": {
+   "program_day": {
+    "calls": 7,
+    "in": 31424,
+    "out": 7900,
+    "usd": 0.141848
+   }
+  },
+  "imports": [],
+  "builds": [
+   "B01",
+   "B16"
+  ]
+ },
+ "calls": [
+  {
+   "feature": "program_day",
+   "tag": "B01",
+   "model": "claude-sonnet-5",
+   "inputTokens": 4310,
+   "outputTokens": 595,
+   "status": "ok",
+   "costUsd": 0.01457,
+   "ms": 4624,
+   "requestChars": 9475,
+   "maxTokens": 8000,
+   "raw": "{\n  \"title\": \"Full Body Strength A\",\n  \"exercises\": [\n    {\n      \"exerciseName\": \"Barbell Back Squat\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"8-10\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"90\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Dumbbell Bench Press\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"8-10\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"90\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Chest Supported Row\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"10-12\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"90\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Dumbbell Romanian Deadlift\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"10\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"90\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Standing Dumbbell Press\",\n      \"coachNamed\": false,\n      \"sets\": 2,\n      \"reps\": \"10-12\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"60\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Plank\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": null,\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"45\",\n      \"timeSeconds\": 30\n    }\n  ]\n}"
+  },
+  {
+   "feature": "program_day",
+   "tag": "B01",
+   "model": "claude-sonnet-5",
+   "inputTokens": 4431,
+   "outputTokens": 710,
+   "status": "ok",
+   "costUsd": 0.015962,
+   "ms": 5753,
+   "requestChars": 9706,
+   "maxTokens": 8000,
+   "raw": "{\n  \"title\": \"Full Body Strength B\",\n  \"exercises\": [\n    {\n      \"exerciseName\": \"Leg Press\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"10-12\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"90\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Incline Dumbbell Bench Press\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"8-10\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"90\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Seated Cable Row\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"10-12\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"90\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Glute Bridge\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"12\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"60\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Lateral Raises\",\n      \"coachNamed\": false,\n      \"sets\": 2,\n      \"reps\": \"12-15\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"60\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Cable Lat Pulldown\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"10-12\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"90\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Plank\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": null,\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"45\",\n      \"timeSeconds\": 30\n    }\n  ]\n}"
+  },
+  {
+   "feature": "program_day",
+   "tag": "B01",
+   "model": "claude-sonnet-5",
+   "inputTokens": 4549,
+   "outputTokens": 1426,
+   "status": "ok",
+   "costUsd": 0.023358,
+   "ms": 12460,
+   "requestChars": 9905,
+   "maxTokens": 8000,
+   "raw": "{\n  \"title\": \"Full Body Strength C\",\n  \"exercises\": [\n    {\n      \"exerciseName\": \"Barbell Romanian Deadlift\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"8-10\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"90\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Barbell Bench Press\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"8-10\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"90\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Pull-Up\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"6-8\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"90\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Bulgarian Split Squat\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"10\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"60\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Dumbbell Seated Arnold Press\",\n      \"coachNamed\": false,\n      \"sets\": 2,\n      \"reps\": \"10-12\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"60\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Cable Face Pull\",\n      \"coachNamed\": false,\n      \"sets\": 2,\n      \"reps\": \"12-15\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"60\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Plank\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": null,\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"60\",\n      \"timeSeconds\": 30\n    }\n  ]\n}"
+  },
+  {
+   "feature": "program_day",
+   "tag": "B16",
+   "model": "claude-sonnet-5",
+   "inputTokens": 4315,
+   "outputTokens": 1641,
+   "status": "ok",
+   "costUsd": 0.02504,
+   "ms": 12496,
+   "requestChars": 9476,
+   "maxTokens": 8000,
+   "raw": "{\n  \"title\": \"Upper Body (Fat Loss)\",\n  \"exercises\": [\n    {\n      \"exerciseName\": \"Dumbbell Bench Press\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"12\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"45\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Dumbbell One Arm Row\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"12\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"45\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Alternating Dumbbell Shoulder Press\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"10\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"45\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Band Pull Apart\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"15\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"30\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Dumbbell Lateral Raise\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"15\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"30\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Dumbbell Curl\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"12\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"30\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Dumbbell Skull Crusher\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": \"12\",\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"30\",\n      \"timeSeconds\": null\n    },\n    {\n      \"exerciseName\": \"Plank\",\n      \"coachNamed\": false,\n      \"sets\": 3,\n      \"reps\": null,\n      \"weight\": null,\n      \"rpe\": null,\n      \"rest\": \"30\",\n      \"timeSeconds\": 40\n    }\n  ]\n}"
+  },
+  {
+   "feature": "program_day",
+   "tag": "B16",
+   "model": "claude-sonnet-5",
+   "inputTokens": 4472,
+   "outputTokens": 888,
+   "status": "ok",
+   "costUsd": 0.017824,
+   "ms": 7811,
+   "requestChars": 9753,
+   "maxTokens": 8000,
+   "raw": "{\"title\":\"Lower Body (Fat Loss)\",\"exercises\":[{\"exerciseName\":\"Goblet Squat\",\"coachNamed\":false,\"sets\":3,\"reps\":\"12\",\"weight\":null,\"rpe\":null,\"rest\":\"60\",\"timeSeconds\":null},{\"exerciseName\":\"Dumbbell Romanian Deadlift\",\"coachNamed\":false,\"sets\":3,\"reps\":\"12\",\"weight\":null,\"rpe\":null,\"rest\":\"60\",\"timeSeconds\":null},{\"exerciseName\":\"Dumbbell Walking Lunge\",\"coachNamed\":false,\"sets\":3,\"reps\":\"10\",\"weight\":null,\"rpe\":null,\"rest\":\"60\",\"timeSeconds\":null},{\"exerciseName\":\"Glute Bridge (Single Leg)\",\"coachNamed\":false,\"sets\":3,\"reps\":\"12\",\"weight\":null,\"rpe\":null,\"rest\":\"45\",\"timeSeconds\":null},{\"exerciseName\":\"Dumbbell Step Up\",\"coachNamed\":false,\"sets\":3,\"reps\":\"10\",\"weight\":null,\"rpe\":null,\"rest\":\"60\",\"timeSeconds\":null},{\"exerciseName\":\"Standing Calf Raises\",\"coachNamed\":false,\"sets\":3,\"reps\":\"15\",\"weight\":null,\"rpe\":null,\"rest\":\"45\",\"timeSeconds\":null},{\"exerciseName\":\"Plank\",\"coachNamed\":false,\"sets\":3,\"reps\":null,\"weight\":null,\"rpe\":null,\"rest\":\"45\",\"timeSeconds\":45}]}"
+  },
+  {
+   "feature": "program_day",
+   "tag": "B16",
+   "model": "claude-sonnet-5",
+   "inputTokens": 4601,
+   "outputTokens": 1285,
+   "status": "ok",
+   "costUsd": 0.022052,
+   "ms": 11481,
+   "requestChars": 9963,
+   "maxTokens": 8000,
+   "raw": "{\n  \"title\": \"Upper Body (Fat Loss)\",\n  \"exercises\": [\n    {\"exerciseName\": \"Incline Dumbbell Bench Press\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"12\", \"weight\": null, \"rpe\": null, \"rest\": \"60\", \"timeSeconds\": null},\n    {\"exerciseName\": \"Renegade Row\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"10\", \"weight\": null, \"rpe\": null, \"rest\": \"60\", \"timeSeconds\": null},\n    {\"exerciseName\": \"Dumbbell Seated Arnold Press\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"10\", \"weight\": null, \"rpe\": null, \"rest\": \"60\", \"timeSeconds\": null},\n    {\"exerciseName\": \"Band Pull Apart\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"15\", \"weight\": null, \"rpe\": null, \"rest\": \"45\", \"timeSeconds\": null},\n    {\"exerciseName\": \"Dumbbell Y Flyes\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"12\", \"weight\": null, \"rpe\": null, \"rest\": \"45\", \"timeSeconds\": null},\n    {\"exerciseName\": \"Hammer Curl\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"12\", \"weight\": null, \"rpe\": null, \"rest\": \"45\", \"timeSeconds\": null},\n    {\"exerciseName\": \"Dumbbell Overhead Tricep Extension\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"12\", \"weight\": null, \"rpe\": null, \"rest\": \"45\", \"timeSeconds\": null},\n    {\"exerciseName\": \"Plank\", \"coachNamed\": false, \"sets\": 3, \"reps\": null, \"weight\": null, \"rpe\": null, \"rest\": \"30\", \"timeSeconds\": 30}\n  ]\n}"
+  },
+  {
+   "feature": "program_day",
+   "tag": "B16",
+   "model": "claude-sonnet-5",
+   "inputTokens": 4746,
+   "outputTokens": 1355,
+   "status": "ok",
+   "costUsd": 0.023042,
+   "ms": 12283,
+   "requestChars": 10203,
+   "maxTokens": 8000,
+   "raw": "{\n  \"title\": \"Lower Body (Fat Loss)\",\n  \"exercises\": [\n    {\"exerciseName\": \"Dumbbell Reverse Lunge\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"12\", \"weight\": null, \"rpe\": null, \"rest\": null, \"timeSeconds\": null},\n    {\"exerciseName\": \"Single Leg Romanian Deadlift\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"10\", \"weight\": null, \"rpe\": null, \"rest\": null, \"timeSeconds\": null},\n    {\"exerciseName\": \"Dumbbell Split Squat\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"12\", \"weight\": null, \"rpe\": null, \"rest\": null, \"timeSeconds\": null},\n    {\"exerciseName\": \"Hip Thrust (Bodyweight)\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"15\", \"weight\": null, \"rpe\": null, \"rest\": null, \"timeSeconds\": null},\n    {\"exerciseName\": \"Calf Raise\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"15\", \"weight\": null, \"rpe\": null, \"rest\": null, \"timeSeconds\": null},\n    {\"exerciseName\": \"Banded Standing Pallof Press\", \"coachNamed\": false, \"sets\": 3, \"reps\": \"12\", \"weight\": null, \"rpe\": null, \"rest\": null, \"timeSeconds\": null},\n    {\"exerciseName\": \"Plank\", \"coachNamed\": false, \"sets\": 3, \"reps\": null, \"weight\": null, \"rpe\": null, \"rest\": null, \"timeSeconds\": 30}\n  ]\n}"
+  }
+ ]
+}

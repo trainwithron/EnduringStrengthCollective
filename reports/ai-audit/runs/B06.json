@@ -1,0 +1,737 @@
+{
+ "id": "B06",
+ "request": "4 day strength program, no barbell squats, his back. Full gym, 60 minute sessions, 2 weeks",
+ "answers": [],
+ "asked": [],
+ "said": "4 day strength program, no barbell squats, his back. Full gym, 60 minute sessions, 2 weeks",
+ "client": {
+  "age": 45,
+  "sex": "male",
+  "level": "advanced",
+  "note": "Low back: flares up with barbell back squats. Deadlifts from a trap bar are fine."
+ },
+ "expect": {
+  "days": 4,
+  "weeks": 2,
+  "maxMinutes": 60,
+  "equipment": "full",
+  "forbid": [
+   {
+    "pattern": "\\b(barbell back squat|back squat|barbell box squat|front squat|zercher)\\b",
+    "why": "no barbell squats (his back)"
+   }
+  ],
+  "goal": "strength"
+ },
+ "plan": {
+  "slots": 6,
+  "daysPerWeek": 3,
+  "weeks": 2
+ },
+ "athleteId": "a0d17000-0000-4000-8000-000000000279",
+ "stopped": null,
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 200,
+   "ms": 18023,
+   "title": "Lower Body Strength"
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "status": 200,
+   "ms": 13847,
+   "title": "Upper Body Strength"
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "status": 200,
+   "ms": 27329,
+   "title": "Full Body Strength"
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "status": 200,
+   "ms": 16534,
+   "title": "Lower Body Strength"
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "status": 200,
+   "ms": 12919,
+   "title": "Upper Body Strength"
+  },
+  {
+   "week": 2,
+   "day": 3,
+   "status": 200,
+   "ms": 38274,
+   "title": "Full Body Strength"
+  }
+ ],
+ "kept": [],
+ "program": [
+  {
+   "week": 1,
+   "day": 1,
+   "title": "Lower Body Strength",
+   "exercises": [
+    {
+     "name": "Trap Bar Deadlift",
+     "sets": 4,
+     "reps": "5",
+     "rpe": 7,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Leg Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bulgarian Split Squat",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Lying Leg Curl",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Calf Raises",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hanging Leg Raise",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 45,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Upper Body Strength",
+   "exercises": [
+    {
+     "name": "Dumbbell Bench Press",
+     "sets": 4,
+     "reps": "6-8",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Dumbbell Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Pull-Up",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Lateral Raise",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Curl",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Tricep Pushdown",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 45,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Full Body Strength",
+   "exercises": [
+    {
+     "name": "Goblet Squat",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Cable Row",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Lat Pulldown",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Lateral Raise",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hanging Leg Raise",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "title": "Lower Body Strength",
+   "exercises": [
+    {
+     "name": "Trap Bar Deadlift",
+     "sets": 4,
+     "reps": "5",
+     "rpe": null,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Walking Lunge",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Leg Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Hamstring Curl",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Calf Raise",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hanging Leg Raise",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "title": "Upper Body Strength",
+   "exercises": [
+    {
+     "name": "Dumbbell Bench Press",
+     "sets": 4,
+     "reps": "6-8",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Dumbbell Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Pull-Up",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Lateral Raise",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Curl",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Tricep Pushdown",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 45,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "day": 3,
+   "title": "Full Body Strength",
+   "exercises": [
+    {
+     "name": "Dumbbell Step Up",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Romanian Deadlift",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Alternating Incline Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Pull-Up",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Lateral Raise",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hanging Leg Raise",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  }
+ ],
+ "programText": "Week 1, Day 1: Lower Body Strength\n- Trap Bar Deadlift: 4 x 5, RPE 7, rest 120s\n- Leg Press: 3 x 8-10, RPE 7, rest 90s\n- Bulgarian Split Squat: 3 x 8-10, RPE 7, rest 90s\n- Lying Leg Curl: 3 x 10-12, RPE 7, rest 60s\n- Standing Calf Raises: 3 x 12-15, RPE 7, rest 60s\n- Hanging Leg Raise: 3 x 10-12, rest 60s\n- Plank: 3 x 45s, rest 45s\n\nWeek 1, Day 2: Upper Body Strength\n- Dumbbell Bench Press: 4 x 6-8, rest 90s\n- Chest Supported Row: 4 x 8-10, rest 90s\n- Standing Dumbbell Press: 3 x 8-10, rest 75s\n- Pull-Up: 3 x 8-10, rest 90s\n- Dumbbell Lateral Raise: 3 x 12-15, rest 60s\n- Dumbbell Curl: 3 x 10-12, rest 60s\n- Tricep Pushdown: 3 x 10-12, rest 60s\n- Plank: 3 x 45s, rest 45s\n\nWeek 1, Day 3: Full Body Strength\n- Goblet Squat: 4 x 8-10\n- Dumbbell Romanian Deadlift: 3 x 8-10\n- Seated Cable Row: 3 x 8-10\n- Incline Dumbbell Bench Press: 3 x 8-10\n- Cable Lat Pulldown: 3 x 10-12\n- Dumbbell Lateral Raise: 3 x 12-15\n- Hanging Leg Raise: 3 x 10-12\n- Plank: 3 x 30s\n\nWeek 2, Day 1: Lower Body Strength\n- Trap Bar Deadlift: 4 x 5, rest 120s\n- Dumbbell Walking Lunge: 3 x 8-10, rest 90s\n- Leg Press: 3 x 8-10, rest 90s\n- Standing Hamstring Curl: 3 x 10-12, rest 60s\n- Single Leg Calf Raise: 3 x 12-15, rest 60s\n- Hanging Leg Raise: 3 x 10-12, rest 60s\n- Plank: 3 x 30s, rest 60s\n\nWeek 2, Day 2: Upper Body Strength\n- Dumbbell Bench Press: 4 x 6-8, rest 90s\n- Chest Supported Row: 4 x 8-10, rest 90s\n- Standing Dumbbell Press: 3 x 8-10, rest 90s\n- Pull-Up: 3 x 8-10, rest 90s\n- Dumbbell Lateral Raise: 3 x 12-15, rest 60s\n- Dumbbell Curl: 3 x 10-12, rest 60s\n- Tricep Pushdown: 3 x 10-12, rest 60s\n- Plank: 3 x 45s, rest 45s\n\nWeek 2, Day 3: Full Body Strength\n- Dumbbell Step Up: 4 x 8-10, rest 90s\n- Single Leg Romanian Deadlift: 3 x 8-10, rest 75s\n- Chest Supported Row: 4 x 8-10, rest 75s\n- Alternating Incline Dumbbell Bench Press: 3 x 8-10, rest 75s\n- Pull-Up: 3 x 8-10, rest 75s\n- Dumbbell Lateral Raise: 3 x 12-15, rest 60s\n- Hanging Leg Raise: 3 x 10-12, rest 60s\n- Plank: 3 x 30s, rest 45s",
+ "auto": {
+  "daysWanted": 8,
+  "daysBuilt": 6,
+  "week1Days": 3,
+  "mobilityWanted": 0,
+  "mobilityBuilt": 0,
+  "mobilityDayNumbers": [],
+  "exercises": 46,
+  "notInLibrary": [],
+  "equipmentViolations": [],
+  "forbidHits": [],
+  "youthRpeOver8": null,
+  "rpeOutOfRange": 0,
+  "noRest": 7,
+  "minutes": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 49
+   },
+   {
+    "week": 1,
+    "day": 2,
+    "minutes": 57
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 51
+   },
+   {
+    "week": 2,
+    "day": 1,
+    "minutes": 49
+   },
+   {
+    "week": 2,
+    "day": 2,
+    "minutes": 57
+   },
+   {
+    "week": 2,
+    "day": 3,
+    "minutes": 55
+   }
+  ],
+  "overTime": [],
+  "setsByCategory": {
+   "Legs": 23,
+   "Core": 15,
+   "Push": 19,
+   "Pull": 16
+  },
+  "patternsByDay": [
+   {
+    "day": 1,
+    "title": "Lower Body Strength",
+    "patterns": [
+     "Hinge",
+     "Squat",
+     "Lunge",
+     "Hinge",
+     "?",
+     "Core: Flexion",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 2,
+    "title": "Upper Body Strength",
+    "patterns": [
+     "Horizontal Press",
+     "Horizontal Pull",
+     "Vertical Press",
+     "Vertical Pull",
+     "Vertical Press",
+     "Elbow Flexion (Biceps)",
+     "?",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 3,
+    "title": "Full Body Strength",
+    "patterns": [
+     "Squat",
+     "Hinge",
+     "Horizontal Pull",
+     "Horizontal Press",
+     "Vertical Pull",
+     "Vertical Press",
+     "Core: Flexion",
+     "Core: Stability"
+    ]
+   }
+  ],
+  "progression": {
+   "compared": 3,
+   "changed": 2,
+   "sameNames": 1
+  },
+  "flags": [
+   "\"Bulgarian Split Squat\" (Week 1, Day 1) contains \"squat\", which your description said to leave out.",
+   "\"Goblet Squat\" (Week 1, Day 3) contains \"squat\", which your description said to leave out."
+  ]
+ },
+ "usage": {
+  "calls": 11,
+  "inputTokens": 55654,
+  "outputTokens": 14008,
+  "costUsd": 0.251388,
+  "ms": 121778
+ },
+ "ms": 126927,
+ "dbWrites": 98,
+ "libraryReads": 40,
+ "grade": {
+  "requestKept": 2,
+  "constraintsKept": 5,
+  "exerciseChoice": 4,
+  "volumeIntensity": 3,
+  "progression": 2,
+  "overall": 3,
+  "issues": [
+   {
+    "severity": "HIGH",
+    "text": "Only 6 of the 8 planned sessions were built (3 days/week x 2 weeks) instead of the requested 4-day/week split, leaving the program incomplete."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "Week 2 is not a true progression: sets, reps and RPE are nearly identical to Week 1, with only lateral exercise swaps (e.g., Bulgarian split squat → walking lunge) rather than increased load/effort."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "RPE is missing entirely for Day 2, Day 3, and several Week 2 exercises, breaking the required RPE 5-9 guidance for almost every lift."
+   },
+   {
+    "severity": "LOW",
+    "text": "Core finishers (hanging leg raise, plank) are repeated nearly verbatim every session with no variation or progression in difficulty."
+   },
+   {
+    "severity": "LOW",
+    "text": "Day 3 'Full Body' sessions overlap heavily with Day 1/2 patterns (press, row, hip hinge) rather than offering distinct full-body stimulus."
+   }
+  ],
+  "summary": "The program respects the no-barbell-squat/back constraint well and picks sensible exercises, but it delivers only 6 of the requested 8 sessions, lacks consistent RPE data, and shows little real week-to-week progression.",
+  "usage": {
+   "calls": 1,
+   "inputTokens": 2173,
+   "outputTokens": 1863,
+   "costUsd": 0.022976,
+   "ms": 21914
+  }
+ }
+}

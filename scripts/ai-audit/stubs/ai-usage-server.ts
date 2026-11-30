@@ -23,6 +23,7 @@ export async function reserveAiCall(meta: AiCallMeta): Promise<UsageHandle> {
         ms: Date.now() - started,
         requestChars: ledger.lastRequest.chars,
         maxTokens: ledger.lastRequest.maxTokens,
+        ...(ledger.keepRaw ? { raw: ledger.lastRaw } : {}),
       });
     },
   };

@@ -1,23 +1,100 @@
 {
  "summary": {
   "dry": true,
-  "at": "2026-11-30T18:29:29.788Z",
-  "models": [],
-  "capUsd": 15,
-  "totalUsd": 0,
-  "calls": 0,
-  "byFeature": {},
-  "imports": [
-   "A06",
-   "A07",
-   "A08",
-   "A09",
-   "A10",
-   "A11",
-   "A14",
-   "A15"
+  "at": "2026-11-30T20:01:54.938Z",
+  "models": [
+   "claude-sonnet-5"
   ],
-  "builds": []
+  "capUsd": 15,
+  "totalUsd": 0.085816,
+  "calls": 5,
+  "byFeature": {
+   "program_import_text": {
+    "calls": 1,
+    "in": 1305,
+    "out": 1318,
+    "usd": 0.01579
+   },
+   "program_day": {
+    "calls": 3,
+    "in": 13335,
+    "out": 2555,
+    "usd": 0.05222
+   },
+   "audit_grade": {
+    "calls": 1,
+    "in": 1403,
+    "out": 1500,
+    "usd": 0.017806
+   }
+  },
+  "imports": [
+   "A01"
+  ],
+  "builds": [
+   "B01"
+  ]
  },
- "calls": []
+ "calls": [
+  {
+   "feature": "program_import_text",
+   "tag": "A01",
+   "model": "claude-sonnet-5",
+   "inputTokens": 1305,
+   "outputTokens": 1318,
+   "status": "ok",
+   "costUsd": 0.01579,
+   "ms": 8971,
+   "requestChars": 2951,
+   "maxTokens": 16000
+  },
+  {
+   "feature": "program_day",
+   "tag": "B01",
+   "model": "claude-sonnet-5",
+   "inputTokens": 4310,
+   "outputTokens": 514,
+   "status": "ok",
+   "costUsd": 0.01376,
+   "ms": 4152,
+   "requestChars": 9475,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "program_day",
+   "tag": "B01",
+   "model": "claude-sonnet-5",
+   "inputTokens": 4449,
+   "outputTokens": 1223,
+   "status": "ok",
+   "costUsd": 0.021128,
+   "ms": 11513,
+   "requestChars": 9725,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "program_day",
+   "tag": "B01",
+   "model": "claude-sonnet-5",
+   "inputTokens": 4576,
+   "outputTokens": 818,
+   "status": "ok",
+   "costUsd": 0.017332,
+   "ms": 6931,
+   "requestChars": 9947,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "audit_grade",
+   "tag": "B01-grade",
+   "model": "claude-sonnet-5",
+   "inputTokens": 1403,
+   "outputTokens": 1500,
+   "status": "truncated",
+   "costUsd": 0.017806,
+   "ms": 17293,
+   "requestChars": 3111,
+   "maxTokens": 1500
+  }
+ ]
 }

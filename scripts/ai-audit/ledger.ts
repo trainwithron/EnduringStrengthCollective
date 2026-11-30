@@ -13,6 +13,8 @@ export interface CallRecord {
   // the size of what was sent (system + user text), as a check on the token counts and an estimate when a call failed
   requestChars: number;
   maxTokens: number;
+  // the model's own answer, kept only with --raw (diagnosis)
+  raw?: string;
 }
 
 export const ledger = {
@@ -20,6 +22,8 @@ export const ledger = {
   capUsd: 15,
   tag: "",
   lastRequest: { chars: 0, maxTokens: 0 },
+  keepRaw: false,
+  lastRaw: "",
   total(): number {
     return this.calls.reduce((s, c) => s + c.costUsd, 0);
   },

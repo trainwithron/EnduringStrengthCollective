@@ -1,0 +1,3835 @@
+{
+ "id": "A02",
+ "title": "Typed: 4-week upper/lower with a deload and notes",
+ "format": "text",
+ "path": "/api/ai/parse-workout",
+ "input": "4-week upper/lower with a deload and notes\n\nWeek 1\nDay 1 - Upper A\n1. Bench Press: 4 x 6, rest 3 min, RPE 7. Note: 3 sec lowering\n2. Barbell Row: 3 x 8-10, rest 2 min, RPE 7. Note: squeeze at the top\n3. Overhead Press: 3 x 10-12, rest 90 sec, RPE 8\n4. Lat Pulldown: 3 x 10-12, rest 90 sec, RPE 8\n5. Cable Face Pull: 3 x 10-12, rest 90 sec, RPE 8\n6. Rope Tricep Pushdown: 3 x 10-12, rest 90 sec, RPE 8\n\nDay 2 - Lower A\n1. Back Squat: 4 x 6, rest 3 min, RPE 7. Note: pause 1 sec at the bottom\n2. Romanian Deadlift: 3 x 8-10, rest 2 min, RPE 7. Note: stop just below the knee\n3. Bulgarian Split Squat: 3 x 10-12, rest 90 sec, RPE 8. Note: back foot on a bench\n4. Lying Leg Curl: 3 x 10-12, rest 90 sec, RPE 8\n5. Plank: 3 x 45 sec, rest 1 min\n\nDay 3 - Upper B\n1. Incline Dumbbell Press: 4 x 6, rest 3 min, RPE 7\n2. Pull-Ups: 3 x 8-10, rest 2 min, RPE 7\n3. Standing Dumbbell Press: 3 x 10-12, rest 90 sec, RPE 8\n4. One Arm Dumbbell Row: 3 x 10-12, rest 90 sec, RPE 8\n5. Dumbbell Lateral Raise: 3 x 10-12, rest 90 sec, RPE 8\n6. Hammer Curl: 3 x 10-12, rest 90 sec, RPE 8\n\nDay 4 - Lower B\n1. Deadlift: 4 x 6, rest 3 min, RPE 7. Note: reset each rep\n2. Goblet Squat: 3 x 8-10, rest 2 min, RPE 7\n3. Dumbbell Walking Lunge: 3 x 10-12, rest 90 sec, RPE 8\n4. Leg Extensions: 3 x 10-12, rest 90 sec, RPE 8\n5. Hanging Leg Raises: 3 x 10-12, rest 90 sec, RPE 8\n\nWeek 2\nDay 1 - Upper A\n1. Bench Press: 4 x 5, rest 3 min, RPE 7.5. Note: 3 sec lowering\n2. Barbell Row: 3 x 8-10, rest 2 min, RPE 7.5. Note: squeeze at the top\n3. Overhead Press: 3 x 10-12, rest 90 sec, RPE 8\n4. Lat Pulldown: 3 x 10-12, rest 90 sec, RPE 8\n5. Cable Face Pull: 3 x 10-12, rest 90 sec, RPE 8\n6. Rope Tricep Pushdown: 3 x 10-12, rest 90 sec, RPE 8\n\nDay 2 - Lower A\n1. Back Squat: 4 x 5, rest 3 min, RPE 7.5. Note: pause 1 sec at the bottom\n2. Romanian Deadlift: 3 x 8-10, rest 2 min, RPE 7.5. Note: stop just below the knee\n3. Bulgarian Split Squat: 3 x 10-12, rest 90 sec, RPE 8. Note: back foot on a bench\n4. Lying Leg Curl: 3 x 10-12, rest 90 sec, RPE 8\n5. Plank: 3 x 50 sec, rest 1 min\n\nDay 3 - Upper B\n1. Incline Dumbbell Press: 4 x 5, rest 3 min, RPE 7.5\n2. Pull-Ups: 3 x 8-10, rest 2 min, RPE 7.5\n3. Standing Dumbbell Press: 3 x 10-12, rest 90 sec, RPE 8\n4. One Arm Dumbbell Row: 3 x 10-12, rest 90 sec, RPE 8\n5. Dumbbell Lateral Raise: 3 x 10-12, rest 90 sec, RPE 8\n6. Hammer Curl: 3 x 10-12, rest 90 sec, RPE 8\n\nDay 4 - Lower B\n1. Deadlift: 4 x 5, rest 3 min, RPE 7.5. Note: reset each rep\n2. Goblet Squat: 3 x 8-10, rest 2 min, RPE 7.5\n3. Dumbbell Walking Lunge: 3 x 10-12, rest 90 sec, RPE 8\n4. Leg Extensions: 3 x 10-12, rest 90 sec, RPE 8\n5. Hanging Leg Raises: 3 x 10-12, rest 90 sec, RPE 8\n\nWeek 3\nDay 1 - Upper A\n1. Bench Press: 4 x 4, rest 3 min, RPE 8. Note: 3 sec lowering\n2. Barbell Row: 3 x 8-10, rest 2 min, RPE 8. Note: squeeze at the top\n3. Overhead Press: 3 x 10-12, rest 90 sec, RPE 8\n4. Lat Pulldown: 3 x 10-12, rest 90 sec, RPE 8\n5. Cable Face Pull: 3 x 10-12, rest 90 sec, RPE 8\n6. Rope Tricep Pushdown: 3 x 10-12, rest 90 sec, RPE 8\n\nDay 2 - Lower A\n1. Back Squat: 4 x 4, rest 3 min, RPE 8. Note: pause 1 sec at the bottom\n2. Romanian Deadlift: 3 x 8-10, rest 2 min, RPE 8. Note: stop just below the knee\n3. Bulgarian Split Squat: 3 x 10-12, rest 90 sec, RPE 8. Note: back foot on a bench\n4. Lying Leg Curl: 3 x 10-12, rest 90 sec, RPE 8\n5. Plank: 3 x 55 sec, rest 1 min\n\nDay 3 - Upper B\n1. Incline Dumbbell Press: 4 x 4, rest 3 min, RPE 8\n2. Pull-Ups: 3 x 8-10, rest 2 min, RPE 8\n3. Standing Dumbbell Press: 3 x 10-12, rest 90 sec, RPE 8\n4. One Arm Dumbbell Row: 3 x 10-12, rest 90 sec, RPE 8\n5. Dumbbell Lateral Raise: 3 x 10-12, rest 90 sec, RPE 8\n6. Hammer Curl: 3 x 10-12, rest 90 sec, RPE 8\n\nDay 4 - Lower B\n1. Deadlift: 4 x 4, rest 3 min, RPE 8. Note: reset each rep\n2. Goblet Squat: 3 x 8-10, rest 2 min, RPE 8\n3. Dumbbell Walking Lunge: 3 x 10-12, rest 90 sec, RPE 8\n4. Leg Extensions: 3 x 10-12, rest 90 sec, RPE 8\n5. Hanging Leg Raises: 3 x 10-12, rest 90 sec, RPE 8\n\nWeek 4\nDay 1 - Upper A\n1. Bench Press: 3 x 6, rest 3 min, RPE 6. Note: 3 sec lowering\n2. Barbell Row: 2 x 8-10, rest 2 min, RPE 6. Note: squeeze at the top\n3. Overhead Press: 2 x 10-12, rest 90 sec\n4. Lat Pulldown: 2 x 10-12, rest 90 sec\n5. Cable Face Pull: 2 x 10-12, rest 90 sec\n6. Rope Tricep Pushdown: 2 x 10-12, rest 90 sec\n\nDay 2 - Lower A\n1. Back Squat: 3 x 6, rest 3 min, RPE 6. Note: pause 1 sec at the bottom\n2. Romanian Deadlift: 2 x 8-10, rest 2 min, RPE 6. Note: stop just below the knee\n3. Bulgarian Split Squat: 2 x 10-12, rest 90 sec. Note: back foot on a bench\n4. Lying Leg Curl: 2 x 10-12, rest 90 sec\n5. Plank: 2 x 45 sec, rest 1 min\n\nDay 3 - Upper B\n1. Incline Dumbbell Press: 3 x 6, rest 3 min, RPE 6\n2. Pull-Ups: 2 x 8-10, rest 2 min, RPE 6\n3. Standing Dumbbell Press: 2 x 10-12, rest 90 sec\n4. One Arm Dumbbell Row: 2 x 10-12, rest 90 sec\n5. Dumbbell Lateral Raise: 2 x 10-12, rest 90 sec\n6. Hammer Curl: 2 x 10-12, rest 90 sec\n\nDay 4 - Lower B\n1. Deadlift: 3 x 6, rest 3 min, RPE 6. Note: reset each rep\n2. Goblet Squat: 2 x 8-10, rest 2 min, RPE 6\n3. Dumbbell Walking Lunge: 2 x 10-12, rest 90 sec\n4. Leg Extensions: 2 x 10-12, rest 90 sec\n5. Hanging Leg Raises: 2 x 10-12, rest 90 sec\n",
+ "fileName": "typed_4_week_upper_lower_with_a_deload_a.txt",
+ "error": null,
+ "neededColumnPick": false,
+ "parts": 1,
+ "warnings": [],
+ "rowsRead": 88,
+ "rows": [
+  {
+   "week": "Week 1",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Bench Press",
+   "sets": 4,
+   "reps": "6",
+   "weight": null,
+   "rpe": 7,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Barbell Row",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 7,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Overhead Press",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Lat Pulldown",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Cable Face Pull",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Rope Tricep Pushdown",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Back Squat",
+   "sets": 4,
+   "reps": "6",
+   "weight": null,
+   "rpe": 7,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Romanian Deadlift",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 7,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Bulgarian Split Squat",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Lying Leg Curl",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Plank",
+   "sets": 3,
+   "reps": null,
+   "weight": null,
+   "rpe": null,
+   "rest": "1 min",
+   "timeSeconds": 45
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Incline Dumbbell Press",
+   "sets": 4,
+   "reps": "6",
+   "weight": null,
+   "rpe": 7,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Pull-Ups",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 7,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Standing Dumbbell Press",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "One Arm Dumbbell Row",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Dumbbell Lateral Raise",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Hammer Curl",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Deadlift",
+   "sets": 4,
+   "reps": "6",
+   "weight": null,
+   "rpe": 7,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Goblet Squat",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 7,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Dumbbell Walking Lunge",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Leg Extensions",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Hanging Leg Raises",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Bench Press",
+   "sets": 4,
+   "reps": "5",
+   "weight": null,
+   "rpe": 7.5,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Barbell Row",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 7.5,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Overhead Press",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Lat Pulldown",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Cable Face Pull",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Rope Tricep Pushdown",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Back Squat",
+   "sets": 4,
+   "reps": "5",
+   "weight": null,
+   "rpe": 7.5,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Romanian Deadlift",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 7.5,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Bulgarian Split Squat",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Lying Leg Curl",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Plank",
+   "sets": 3,
+   "reps": null,
+   "weight": null,
+   "rpe": null,
+   "rest": "1 min",
+   "timeSeconds": 50
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Incline Dumbbell Press",
+   "sets": 4,
+   "reps": "5",
+   "weight": null,
+   "rpe": 7.5,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Pull-Ups",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 7.5,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Standing Dumbbell Press",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "One Arm Dumbbell Row",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Dumbbell Lateral Raise",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Hammer Curl",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Deadlift",
+   "sets": 4,
+   "reps": "5",
+   "weight": null,
+   "rpe": 7.5,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Goblet Squat",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 7.5,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Dumbbell Walking Lunge",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Leg Extensions",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Hanging Leg Raises",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Bench Press",
+   "sets": 4,
+   "reps": "4",
+   "weight": null,
+   "rpe": 8,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Barbell Row",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 8,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Overhead Press",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Lat Pulldown",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Cable Face Pull",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Rope Tricep Pushdown",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Back Squat",
+   "sets": 4,
+   "reps": "4",
+   "weight": null,
+   "rpe": 8,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Romanian Deadlift",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 8,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Bulgarian Split Squat",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Lying Leg Curl",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Plank",
+   "sets": 3,
+   "reps": null,
+   "weight": null,
+   "rpe": null,
+   "rest": "1 min",
+   "timeSeconds": 55
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Incline Dumbbell Press",
+   "sets": 4,
+   "reps": "4",
+   "weight": null,
+   "rpe": 8,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Pull-Ups",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 8,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Standing Dumbbell Press",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "One Arm Dumbbell Row",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Dumbbell Lateral Raise",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Hammer Curl",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Deadlift",
+   "sets": 4,
+   "reps": "4",
+   "weight": null,
+   "rpe": 8,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Goblet Squat",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 8,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Dumbbell Walking Lunge",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Leg Extensions",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 3",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Hanging Leg Raises",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Bench Press",
+   "sets": 3,
+   "reps": "6",
+   "weight": null,
+   "rpe": 6,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Barbell Row",
+   "sets": 2,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 6,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Overhead Press",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Lat Pulldown",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Cable Face Pull",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 1 - Upper A",
+   "exerciseName": "Rope Tricep Pushdown",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Back Squat",
+   "sets": 3,
+   "reps": "6",
+   "weight": null,
+   "rpe": 6,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Romanian Deadlift",
+   "sets": 2,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 6,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Bulgarian Split Squat",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Lying Leg Curl",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 2 - Lower A",
+   "exerciseName": "Plank",
+   "sets": 2,
+   "reps": null,
+   "weight": null,
+   "rpe": null,
+   "rest": "1 min",
+   "timeSeconds": 45
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Incline Dumbbell Press",
+   "sets": 3,
+   "reps": "6",
+   "weight": null,
+   "rpe": 6,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Pull-Ups",
+   "sets": 2,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 6,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Standing Dumbbell Press",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "One Arm Dumbbell Row",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Dumbbell Lateral Raise",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 3 - Upper B",
+   "exerciseName": "Hammer Curl",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Deadlift",
+   "sets": 3,
+   "reps": "6",
+   "weight": null,
+   "rpe": 6,
+   "rest": "3 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Goblet Squat",
+   "sets": 2,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 6,
+   "rest": "2 min",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Dumbbell Walking Lunge",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Leg Extensions",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 4",
+   "day": "Day 4 - Lower B",
+   "exerciseName": "Hanging Leg Raises",
+   "sets": 2,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": null,
+   "rest": "90 sec",
+   "timeSeconds": null
+  }
+ ],
+ "resolutions": [
+  {
+   "raw": "Bench Press",
+   "final": "Barbell Bench Press",
+   "confidence": "fuzzy",
+   "score": 0.6666666666666666,
+   "asksCoach": true,
+   "inLibrary": true
+  },
+  {
+   "raw": "Barbell Row",
+   "final": "Bent Over Barbell Row",
+   "confidence": "fuzzy",
+   "score": 0.5,
+   "asksCoach": true,
+   "inLibrary": true
+  },
+  {
+   "raw": "Overhead Press",
+   "final": "Barbell Overhead Press",
+   "confidence": "fuzzy",
+   "score": 0.6666666666666666,
+   "asksCoach": true,
+   "inLibrary": true
+  },
+  {
+   "raw": "Lat Pulldown",
+   "final": "Cable Lat Pulldown",
+   "confidence": "alias",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Cable Face Pull",
+   "final": "Cable Face Pull",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Rope Tricep Pushdown",
+   "final": "Cable Tricep Pushdown (Rope)",
+   "confidence": "fuzzy",
+   "score": 0.75,
+   "asksCoach": true,
+   "inLibrary": true
+  },
+  {
+   "raw": "Back Squat",
+   "final": "Barbell Back Squat",
+   "confidence": "alias",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Romanian Deadlift",
+   "final": "Barbell Romanian Deadlift",
+   "confidence": "alias",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Bulgarian Split Squat",
+   "final": "Bulgarian Split Squat",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Lying Leg Curl",
+   "final": "Lying Leg Curl",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Plank",
+   "final": "Plank",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Incline Dumbbell Press",
+   "final": "Incline Dumbbell Bench Press",
+   "confidence": "alias",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Pull-Ups",
+   "final": "Pull-Up",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Standing Dumbbell Press",
+   "final": "Standing Dumbbell Press",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "One Arm Dumbbell Row",
+   "final": "Dumbbell One Arm Row",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Dumbbell Lateral Raise",
+   "final": "Dumbbell Lateral Raise",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Hammer Curl",
+   "final": "Hammer Curl",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Deadlift",
+   "final": "Conventional Deadlift",
+   "confidence": "alias",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Goblet Squat",
+   "final": "Goblet Squat",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Dumbbell Walking Lunge",
+   "final": "Dumbbell Walking Lunge",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Leg Extensions",
+   "final": "Leg Extension",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Hanging Leg Raises",
+   "final": "Hanging Leg Raise",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  }
+ ],
+ "structure": {
+  "weeksWanted": 4,
+  "weeksGot": 4,
+  "daysWanted": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "daysGot": [
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ "weekOk": true,
+ "dayOk": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "exScores": [
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Barbell Bench Press",
+   "written": "Bench Press",
+   "read": "Bench Press",
+   "final": "Barbell Bench Press",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Bent Over Barbell Row",
+   "written": "Barbell Row",
+   "read": "Barbell Row",
+   "final": "Bent Over Barbell Row",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Barbell Overhead Press",
+   "written": "Overhead Press",
+   "read": "Overhead Press",
+   "final": "Barbell Overhead Press",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Cable Lat Pulldown",
+   "written": "Lat Pulldown",
+   "read": "Lat Pulldown",
+   "final": "Cable Lat Pulldown",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Cable Face Pull",
+   "written": "Cable Face Pull",
+   "read": "Cable Face Pull",
+   "final": "Cable Face Pull",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Cable Tricep Pushdown (Rope)",
+   "written": "Rope Tricep Pushdown",
+   "read": "Rope Tricep Pushdown",
+   "final": "Cable Tricep Pushdown (Rope)",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Barbell Back Squat",
+   "written": "Back Squat",
+   "read": "Back Squat",
+   "final": "Barbell Back Squat",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Barbell Romanian Deadlift",
+   "written": "Romanian Deadlift",
+   "read": "Romanian Deadlift",
+   "final": "Barbell Romanian Deadlift",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Bulgarian Split Squat",
+   "written": "Bulgarian Split Squat",
+   "read": "Bulgarian Split Squat",
+   "final": "Bulgarian Split Squat",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Lying Leg Curl",
+   "written": "Lying Leg Curl",
+   "read": "Lying Leg Curl",
+   "final": "Lying Leg Curl",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Plank",
+   "written": "Plank",
+   "read": "Plank",
+   "final": "Plank",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": null,
+    "time": 45,
+    "rest": 60,
+    "rpe": null
+   },
+   "want": {
+    "sets": 3,
+    "reps": null,
+    "time": 45,
+    "rest": 60,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "truth": "Incline Dumbbell Bench Press",
+   "written": "Incline Dumbbell Press",
+   "read": "Incline Dumbbell Press",
+   "final": "Incline Dumbbell Bench Press",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "truth": "Pull-Up",
+   "written": "Pull-Ups",
+   "read": "Pull-Ups",
+   "final": "Pull-Up",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "truth": "Standing Dumbbell Press",
+   "written": "Standing Dumbbell Press",
+   "read": "Standing Dumbbell Press",
+   "final": "Standing Dumbbell Press",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "truth": "Dumbbell One Arm Row",
+   "written": "One Arm Dumbbell Row",
+   "read": "One Arm Dumbbell Row",
+   "final": "Dumbbell One Arm Row",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "truth": "Dumbbell Lateral Raise",
+   "written": "Dumbbell Lateral Raise",
+   "read": "Dumbbell Lateral Raise",
+   "final": "Dumbbell Lateral Raise",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "truth": "Hammer Curl",
+   "written": "Hammer Curl",
+   "read": "Hammer Curl",
+   "final": "Hammer Curl",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "truth": "Conventional Deadlift",
+   "written": "Deadlift",
+   "read": "Deadlift",
+   "final": "Conventional Deadlift",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "truth": "Goblet Squat",
+   "written": "Goblet Squat",
+   "read": "Goblet Squat",
+   "final": "Goblet Squat",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "truth": "Dumbbell Walking Lunge",
+   "written": "Dumbbell Walking Lunge",
+   "read": "Dumbbell Walking Lunge",
+   "final": "Dumbbell Walking Lunge",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "truth": "Leg Extension",
+   "written": "Leg Extensions",
+   "read": "Leg Extensions",
+   "final": "Leg Extension",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "truth": "Hanging Leg Raise",
+   "written": "Hanging Leg Raises",
+   "read": "Hanging Leg Raises",
+   "final": "Hanging Leg Raise",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "truth": "Barbell Bench Press",
+   "written": "Bench Press",
+   "read": "Bench Press",
+   "final": "Barbell Bench Press",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "5",
+    "time": null,
+    "rest": 180,
+    "rpe": 7.5
+   },
+   "want": {
+    "sets": 4,
+    "reps": "5",
+    "time": null,
+    "rest": 180,
+    "rpe": 7.5
+   }
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "truth": "Bent Over Barbell Row",
+   "written": "Barbell Row",
+   "read": "Barbell Row",
+   "final": "Bent Over Barbell Row",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7.5
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7.5
+   }
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "truth": "Barbell Overhead Press",
+   "written": "Overhead Press",
+   "read": "Overhead Press",
+   "final": "Barbell Overhead Press",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "truth": "Cable Lat Pulldown",
+   "written": "Lat Pulldown",
+   "read": "Lat Pulldown",
+   "final": "Cable Lat Pulldown",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "truth": "Cable Face Pull",
+   "written": "Cable Face Pull",
+   "read": "Cable Face Pull",
+   "final": "Cable Face Pull",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "truth": "Cable Tricep Pushdown (Rope)",
+   "written": "Rope Tricep Pushdown",
+   "read": "Rope Tricep Pushdown",
+   "final": "Cable Tricep Pushdown (Rope)",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "truth": "Barbell Back Squat",
+   "written": "Back Squat",
+   "read": "Back Squat",
+   "final": "Barbell Back Squat",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "5",
+    "time": null,
+    "rest": 180,
+    "rpe": 7.5
+   },
+   "want": {
+    "sets": 4,
+    "reps": "5",
+    "time": null,
+    "rest": 180,
+    "rpe": 7.5
+   }
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "truth": "Barbell Romanian Deadlift",
+   "written": "Romanian Deadlift",
+   "read": "Romanian Deadlift",
+   "final": "Barbell Romanian Deadlift",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7.5
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7.5
+   }
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "truth": "Bulgarian Split Squat",
+   "written": "Bulgarian Split Squat",
+   "read": "Bulgarian Split Squat",
+   "final": "Bulgarian Split Squat",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "truth": "Lying Leg Curl",
+   "written": "Lying Leg Curl",
+   "read": "Lying Leg Curl",
+   "final": "Lying Leg Curl",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "truth": "Plank",
+   "written": "Plank",
+   "read": "Plank",
+   "final": "Plank",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": null,
+    "time": 50,
+    "rest": 60,
+    "rpe": null
+   },
+   "want": {
+    "sets": 3,
+    "reps": null,
+    "time": 50,
+    "rest": 60,
+    "rpe": null
+   }
+  },
+  {
+   "week": 2,
+   "day": 3,
+   "truth": "Incline Dumbbell Bench Press",
+   "written": "Incline Dumbbell Press",
+   "read": "Incline Dumbbell Press",
+   "final": "Incline Dumbbell Bench Press",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "5",
+    "time": null,
+    "rest": 180,
+    "rpe": 7.5
+   },
+   "want": {
+    "sets": 4,
+    "reps": "5",
+    "time": null,
+    "rest": 180,
+    "rpe": 7.5
+   }
+  },
+  {
+   "week": 2,
+   "day": 3,
+   "truth": "Pull-Up",
+   "written": "Pull-Ups",
+   "read": "Pull-Ups",
+   "final": "Pull-Up",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7.5
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7.5
+   }
+  },
+  {
+   "week": 2,
+   "day": 3,
+   "truth": "Standing Dumbbell Press",
+   "written": "Standing Dumbbell Press",
+   "read": "Standing Dumbbell Press",
+   "final": "Standing Dumbbell Press",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 3,
+   "truth": "Dumbbell One Arm Row",
+   "written": "One Arm Dumbbell Row",
+   "read": "One Arm Dumbbell Row",
+   "final": "Dumbbell One Arm Row",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 3,
+   "truth": "Dumbbell Lateral Raise",
+   "written": "Dumbbell Lateral Raise",
+   "read": "Dumbbell Lateral Raise",
+   "final": "Dumbbell Lateral Raise",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 3,
+   "truth": "Hammer Curl",
+   "written": "Hammer Curl",
+   "read": "Hammer Curl",
+   "final": "Hammer Curl",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 4,
+   "truth": "Conventional Deadlift",
+   "written": "Deadlift",
+   "read": "Deadlift",
+   "final": "Conventional Deadlift",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "5",
+    "time": null,
+    "rest": 180,
+    "rpe": 7.5
+   },
+   "want": {
+    "sets": 4,
+    "reps": "5",
+    "time": null,
+    "rest": 180,
+    "rpe": 7.5
+   }
+  },
+  {
+   "week": 2,
+   "day": 4,
+   "truth": "Goblet Squat",
+   "written": "Goblet Squat",
+   "read": "Goblet Squat",
+   "final": "Goblet Squat",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7.5
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7.5
+   }
+  },
+  {
+   "week": 2,
+   "day": 4,
+   "truth": "Dumbbell Walking Lunge",
+   "written": "Dumbbell Walking Lunge",
+   "read": "Dumbbell Walking Lunge",
+   "final": "Dumbbell Walking Lunge",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 4,
+   "truth": "Leg Extension",
+   "written": "Leg Extensions",
+   "read": "Leg Extensions",
+   "final": "Leg Extension",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 4,
+   "truth": "Hanging Leg Raise",
+   "written": "Hanging Leg Raises",
+   "read": "Hanging Leg Raises",
+   "final": "Hanging Leg Raise",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 1,
+   "truth": "Barbell Bench Press",
+   "written": "Bench Press",
+   "read": "Bench Press",
+   "final": "Barbell Bench Press",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "4",
+    "time": null,
+    "rest": 180,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 4,
+    "reps": "4",
+    "time": null,
+    "rest": 180,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 1,
+   "truth": "Bent Over Barbell Row",
+   "written": "Barbell Row",
+   "read": "Barbell Row",
+   "final": "Bent Over Barbell Row",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 1,
+   "truth": "Barbell Overhead Press",
+   "written": "Overhead Press",
+   "read": "Overhead Press",
+   "final": "Barbell Overhead Press",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 1,
+   "truth": "Cable Lat Pulldown",
+   "written": "Lat Pulldown",
+   "read": "Lat Pulldown",
+   "final": "Cable Lat Pulldown",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 1,
+   "truth": "Cable Face Pull",
+   "written": "Cable Face Pull",
+   "read": "Cable Face Pull",
+   "final": "Cable Face Pull",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 1,
+   "truth": "Cable Tricep Pushdown (Rope)",
+   "written": "Rope Tricep Pushdown",
+   "read": "Rope Tricep Pushdown",
+   "final": "Cable Tricep Pushdown (Rope)",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 2,
+   "truth": "Barbell Back Squat",
+   "written": "Back Squat",
+   "read": "Back Squat",
+   "final": "Barbell Back Squat",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "4",
+    "time": null,
+    "rest": 180,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 4,
+    "reps": "4",
+    "time": null,
+    "rest": 180,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 2,
+   "truth": "Barbell Romanian Deadlift",
+   "written": "Romanian Deadlift",
+   "read": "Romanian Deadlift",
+   "final": "Barbell Romanian Deadlift",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 2,
+   "truth": "Bulgarian Split Squat",
+   "written": "Bulgarian Split Squat",
+   "read": "Bulgarian Split Squat",
+   "final": "Bulgarian Split Squat",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 2,
+   "truth": "Lying Leg Curl",
+   "written": "Lying Leg Curl",
+   "read": "Lying Leg Curl",
+   "final": "Lying Leg Curl",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 2,
+   "truth": "Plank",
+   "written": "Plank",
+   "read": "Plank",
+   "final": "Plank",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": null,
+    "time": 55,
+    "rest": 60,
+    "rpe": null
+   },
+   "want": {
+    "sets": 3,
+    "reps": null,
+    "time": 55,
+    "rest": 60,
+    "rpe": null
+   }
+  },
+  {
+   "week": 3,
+   "day": 3,
+   "truth": "Incline Dumbbell Bench Press",
+   "written": "Incline Dumbbell Press",
+   "read": "Incline Dumbbell Press",
+   "final": "Incline Dumbbell Bench Press",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "4",
+    "time": null,
+    "rest": 180,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 4,
+    "reps": "4",
+    "time": null,
+    "rest": 180,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 3,
+   "truth": "Pull-Up",
+   "written": "Pull-Ups",
+   "read": "Pull-Ups",
+   "final": "Pull-Up",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 3,
+   "truth": "Standing Dumbbell Press",
+   "written": "Standing Dumbbell Press",
+   "read": "Standing Dumbbell Press",
+   "final": "Standing Dumbbell Press",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 3,
+   "truth": "Dumbbell One Arm Row",
+   "written": "One Arm Dumbbell Row",
+   "read": "One Arm Dumbbell Row",
+   "final": "Dumbbell One Arm Row",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 3,
+   "truth": "Dumbbell Lateral Raise",
+   "written": "Dumbbell Lateral Raise",
+   "read": "Dumbbell Lateral Raise",
+   "final": "Dumbbell Lateral Raise",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 3,
+   "truth": "Hammer Curl",
+   "written": "Hammer Curl",
+   "read": "Hammer Curl",
+   "final": "Hammer Curl",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 4,
+   "truth": "Conventional Deadlift",
+   "written": "Deadlift",
+   "read": "Deadlift",
+   "final": "Conventional Deadlift",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "4",
+    "time": null,
+    "rest": 180,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 4,
+    "reps": "4",
+    "time": null,
+    "rest": 180,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 4,
+   "truth": "Goblet Squat",
+   "written": "Goblet Squat",
+   "read": "Goblet Squat",
+   "final": "Goblet Squat",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 4,
+   "truth": "Dumbbell Walking Lunge",
+   "written": "Dumbbell Walking Lunge",
+   "read": "Dumbbell Walking Lunge",
+   "final": "Dumbbell Walking Lunge",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 4,
+   "truth": "Leg Extension",
+   "written": "Leg Extensions",
+   "read": "Leg Extensions",
+   "final": "Leg Extension",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 3,
+   "day": 4,
+   "truth": "Hanging Leg Raise",
+   "written": "Hanging Leg Raises",
+   "read": "Hanging Leg Raises",
+   "final": "Hanging Leg Raise",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 4,
+   "day": 1,
+   "truth": "Barbell Bench Press",
+   "written": "Bench Press",
+   "read": "Bench Press",
+   "final": "Barbell Bench Press",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 6
+   },
+   "want": {
+    "sets": 3,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 6
+   }
+  },
+  {
+   "week": 4,
+   "day": 1,
+   "truth": "Bent Over Barbell Row",
+   "written": "Barbell Row",
+   "read": "Barbell Row",
+   "final": "Bent Over Barbell Row",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 6
+   },
+   "want": {
+    "sets": 2,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 6
+   }
+  },
+  {
+   "week": 4,
+   "day": 1,
+   "truth": "Barbell Overhead Press",
+   "written": "Overhead Press",
+   "read": "Overhead Press",
+   "final": "Barbell Overhead Press",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 1,
+   "truth": "Cable Lat Pulldown",
+   "written": "Lat Pulldown",
+   "read": "Lat Pulldown",
+   "final": "Cable Lat Pulldown",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 1,
+   "truth": "Cable Face Pull",
+   "written": "Cable Face Pull",
+   "read": "Cable Face Pull",
+   "final": "Cable Face Pull",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 1,
+   "truth": "Cable Tricep Pushdown (Rope)",
+   "written": "Rope Tricep Pushdown",
+   "read": "Rope Tricep Pushdown",
+   "final": "Cable Tricep Pushdown (Rope)",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 2,
+   "truth": "Barbell Back Squat",
+   "written": "Back Squat",
+   "read": "Back Squat",
+   "final": "Barbell Back Squat",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 6
+   },
+   "want": {
+    "sets": 3,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 6
+   }
+  },
+  {
+   "week": 4,
+   "day": 2,
+   "truth": "Barbell Romanian Deadlift",
+   "written": "Romanian Deadlift",
+   "read": "Romanian Deadlift",
+   "final": "Barbell Romanian Deadlift",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 6
+   },
+   "want": {
+    "sets": 2,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 6
+   }
+  },
+  {
+   "week": 4,
+   "day": 2,
+   "truth": "Bulgarian Split Squat",
+   "written": "Bulgarian Split Squat",
+   "read": "Bulgarian Split Squat",
+   "final": "Bulgarian Split Squat",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 2,
+   "truth": "Lying Leg Curl",
+   "written": "Lying Leg Curl",
+   "read": "Lying Leg Curl",
+   "final": "Lying Leg Curl",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 2,
+   "truth": "Plank",
+   "written": "Plank",
+   "read": "Plank",
+   "final": "Plank",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": null,
+    "time": 45,
+    "rest": 60,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": null,
+    "time": 45,
+    "rest": 60,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 3,
+   "truth": "Incline Dumbbell Bench Press",
+   "written": "Incline Dumbbell Press",
+   "read": "Incline Dumbbell Press",
+   "final": "Incline Dumbbell Bench Press",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 6
+   },
+   "want": {
+    "sets": 3,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 6
+   }
+  },
+  {
+   "week": 4,
+   "day": 3,
+   "truth": "Pull-Up",
+   "written": "Pull-Ups",
+   "read": "Pull-Ups",
+   "final": "Pull-Up",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 6
+   },
+   "want": {
+    "sets": 2,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 6
+   }
+  },
+  {
+   "week": 4,
+   "day": 3,
+   "truth": "Standing Dumbbell Press",
+   "written": "Standing Dumbbell Press",
+   "read": "Standing Dumbbell Press",
+   "final": "Standing Dumbbell Press",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 3,
+   "truth": "Dumbbell One Arm Row",
+   "written": "One Arm Dumbbell Row",
+   "read": "One Arm Dumbbell Row",
+   "final": "Dumbbell One Arm Row",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 3,
+   "truth": "Dumbbell Lateral Raise",
+   "written": "Dumbbell Lateral Raise",
+   "read": "Dumbbell Lateral Raise",
+   "final": "Dumbbell Lateral Raise",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 3,
+   "truth": "Hammer Curl",
+   "written": "Hammer Curl",
+   "read": "Hammer Curl",
+   "final": "Hammer Curl",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 4,
+   "truth": "Conventional Deadlift",
+   "written": "Deadlift",
+   "read": "Deadlift",
+   "final": "Conventional Deadlift",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": "lost",
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 6
+   },
+   "want": {
+    "sets": 3,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 6
+   }
+  },
+  {
+   "week": 4,
+   "day": 4,
+   "truth": "Goblet Squat",
+   "written": "Goblet Squat",
+   "read": "Goblet Squat",
+   "final": "Goblet Squat",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 6
+   },
+   "want": {
+    "sets": 2,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 6
+   }
+  },
+  {
+   "week": 4,
+   "day": 4,
+   "truth": "Dumbbell Walking Lunge",
+   "written": "Dumbbell Walking Lunge",
+   "read": "Dumbbell Walking Lunge",
+   "final": "Dumbbell Walking Lunge",
+   "verdict": "exact",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 4,
+   "truth": "Leg Extension",
+   "written": "Leg Extensions",
+   "read": "Leg Extensions",
+   "final": "Leg Extension",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  },
+  {
+   "week": 4,
+   "day": 4,
+   "truth": "Hanging Leg Raise",
+   "written": "Hanging Leg Raises",
+   "read": "Hanging Leg Raises",
+   "final": "Hanging Leg Raise",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   },
+   "want": {
+    "sets": 2,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": null
+   }
+  }
+ ],
+ "extraRows": 0,
+ "usage": {
+  "calls": 1,
+  "inputTokens": 4134,
+  "outputTokens": 8527,
+  "costUsd": 0.093538,
+  "ms": 56389
+ },
+ "ms": 56389
+}

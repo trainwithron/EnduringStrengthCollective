@@ -1,0 +1,599 @@
+{
+ "id": "B14",
+ "request": "5 day bro split for hypertrophy, full gym, 60 minutes, 1 week",
+ "answers": [],
+ "asked": [],
+ "said": "5 day bro split for hypertrophy, full gym, 60 minutes, 1 week",
+ "client": {
+  "age": 26,
+  "sex": "male",
+  "level": "intermediate"
+ },
+ "expect": {
+  "days": 5,
+  "weeks": 1,
+  "maxMinutes": 60,
+  "equipment": "full",
+  "goal": "hypertrophy"
+ },
+ "plan": {
+  "slots": 5,
+  "daysPerWeek": 5,
+  "weeks": 1
+ },
+ "athleteId": "a0d17000-0000-4000-8000-0000000005f5",
+ "stopped": null,
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 200,
+   "ms": 5927,
+   "title": "Chest"
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "status": 200,
+   "ms": 4380,
+   "title": "Back"
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "status": 200,
+   "ms": 5260,
+   "title": "Legs"
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "status": 200,
+   "ms": 14786,
+   "title": "Shoulders"
+  },
+  {
+   "week": 1,
+   "day": 5,
+   "status": 200,
+   "ms": 13883,
+   "title": "Arms"
+  }
+ ],
+ "kept": [
+  {
+   "key": "biomech_redundancy::elbow_flexion",
+   "line": "Kept Barbell Curl, Hammer Curl and Preacher Curl in week 1, day 5: arms focus day.",
+   "onPurpose": true
+  },
+  {
+   "key": "biomech_redundancy::elbow_extension",
+   "line": "Kept Cable Overhead Tricep Extension (Vertical), EZ Bar Skull Crusher and Tricep Pushdown in week 1, day 5: arms focus day.",
+   "onPurpose": true
+  }
+ ],
+ "program": [
+  {
+   "week": 1,
+   "day": 1,
+   "title": "Chest",
+   "exercises": [
+    {
+     "name": "Barbell Bench Press",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": 8,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": 8,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Fly (low to high)",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Machine Chest Press",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 8,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dip",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 8,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Tricep Pushdown (Rope)",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bench Dips",
+     "sets": 2,
+     "reps": "15",
+     "rpe": 7,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Back",
+   "exercises": [
+    {
+     "name": "Bent Over Barbell Row",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Pull-Up",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Cable Row",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Straight Arm Pulldown",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Shrug",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Legs",
+   "exercises": [
+    {
+     "name": "Barbell Back Squat",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Romanian Deadlift",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Leg Press",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bulgarian Split Squat",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Leg Extension",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Lying Leg Curl",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Calf Raises",
+     "sets": 4,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "title": "Shoulders",
+   "exercises": [
+    {
+     "name": "Barbell Overhead Press",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Lateral Raise",
+     "sets": 4,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Rear Delt Fly",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Shrug",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Scaptions",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 5,
+   "title": "Arms",
+   "exercises": [
+    {
+     "name": "Barbell Curl",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "EZ Bar Skull Crusher",
+     "sets": 4,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Tricep Pushdown",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Preacher Curl",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Overhead Tricep Extension (Vertical)",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  }
+ ],
+ "programText": "Week 1, Day 1: Chest\n- Barbell Bench Press: 4 x 8-10, RPE 8, rest 90s\n- Incline Dumbbell Bench Press: 4 x 8-10, RPE 8, rest 90s\n- Cable Fly (low to high): 3 x 12-15, RPE 7, rest 60s\n- Machine Chest Press: 3 x 10-12, RPE 8, rest 75s\n- Dip: 3 x 10-12, RPE 8, rest 75s\n- Cable Tricep Pushdown (Rope): 3 x 12-15, RPE 7, rest 60s\n- Bench Dips: 2 x 15, RPE 7, rest 45s\n\nWeek 1, Day 2: Back\n- Bent Over Barbell Row: 4 x 8-10, rest 90s\n- Pull-Up: 4 x 8-10, rest 90s\n- Seated Cable Row: 3 x 10-12, rest 75s\n- Chest Supported Row: 3 x 10-12, rest 75s\n- Straight Arm Pulldown: 3 x 12-15, rest 60s\n- Dumbbell Shrug: 3 x 12-15, rest 60s\n\nWeek 1, Day 3: Legs\n- Barbell Back Squat: 4 x 8-10, rest 90s\n- Barbell Romanian Deadlift: 4 x 8-10, rest 90s\n- Leg Press: 3 x 10-12, rest 75s\n- Bulgarian Split Squat: 3 x 10-12, rest 75s\n- Leg Extension: 3 x 12-15, rest 60s\n- Lying Leg Curl: 3 x 12-15, rest 60s\n- Standing Calf Raises: 4 x 12-15, rest 45s\n\nWeek 1, Day 4: Shoulders\n- Barbell Overhead Press: 4 x 8-10, rest 90s\n- Dumbbell Lateral Raise: 4 x 12-15, rest 60s\n- Rear Delt Fly: 3 x 12-15, rest 60s\n- Cable Face Pull: 3 x 12-15, rest 60s\n- Dumbbell Shrug: 3 x 12-15, rest 60s\n- Scaptions: 3 x 12-15, rest 45s\n\nWeek 1, Day 5: Arms\n- Barbell Curl: 4 x 8-10, rest 90s\n- EZ Bar Skull Crusher: 4 x 8-10, rest 90s\n- Hammer Curl: 3 x 10-12, rest 60s\n- Tricep Pushdown: 3 x 12-15, rest 60s\n- Preacher Curl: 3 x 10-12, rest 60s\n- Cable Overhead Tricep Extension (Vertical): 3 x 12-15, rest 60s",
+ "auto": {
+  "daysWanted": 5,
+  "daysBuilt": 5,
+  "week1Days": 5,
+  "mobilityWanted": 0,
+  "mobilityBuilt": 0,
+  "mobilityDayNumbers": [],
+  "exercises": 32,
+  "notInLibrary": [],
+  "equipmentViolations": [],
+  "forbidHits": [],
+  "youthRpeOver8": null,
+  "rpeOutOfRange": 0,
+  "noRest": 0,
+  "minutes": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 51
+   },
+   {
+    "week": 1,
+    "day": 2,
+    "minutes": 46
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 54
+   },
+   {
+    "week": 1,
+    "day": 4,
+    "minutes": 46
+   },
+   {
+    "week": 1,
+    "day": 5,
+    "minutes": 45
+   }
+  ],
+  "overTime": [],
+  "setsByCategory": {
+   "Push": 46,
+   "Pull": 36,
+   "Legs": 24
+  },
+  "patternsByDay": [
+   {
+    "day": 1,
+    "title": "Chest",
+    "patterns": [
+     "Horizontal Press",
+     "Horizontal Press",
+     "?",
+     "Horizontal Press",
+     "Horizontal Press",
+     "?",
+     "Elbow Extension (Triceps)"
+    ]
+   },
+   {
+    "day": 2,
+    "title": "Back",
+    "patterns": [
+     "Horizontal Pull",
+     "Vertical Pull",
+     "Horizontal Pull",
+     "Horizontal Pull",
+     "Vertical Pull",
+     "?"
+    ]
+   },
+   {
+    "day": 3,
+    "title": "Legs",
+    "patterns": [
+     "Squat",
+     "Hinge",
+     "Squat",
+     "Lunge",
+     "Squat",
+     "Hinge",
+     "?"
+    ]
+   },
+   {
+    "day": 4,
+    "title": "Shoulders",
+    "patterns": [
+     "Vertical Press",
+     "Vertical Press",
+     "Horizontal Pull",
+     "?",
+     "?",
+     "?"
+    ]
+   },
+   {
+    "day": 5,
+    "title": "Arms",
+    "patterns": [
+     "Elbow Flexion (Biceps)",
+     "Elbow Extension (Triceps)",
+     "Elbow Flexion (Biceps)",
+     "?",
+     "Elbow Flexion (Biceps)",
+     "?"
+    ]
+   }
+  ],
+  "progression": null,
+  "flags": []
+ },
+ "usage": {
+  "calls": 7,
+  "inputTokens": 32643,
+  "outputTokens": 5065,
+  "costUsd": 0.115936,
+  "ms": 42023
+ },
+ "ms": 44238,
+ "dbWrites": 69,
+ "libraryReads": 29,
+ "grade": {
+  "requestKept": 2,
+  "constraintsKept": 5,
+  "exerciseChoice": 4,
+  "volumeIntensity": 2,
+  "progression": null,
+  "overall": 3,
+  "issues": [
+   {
+    "severity": "HIGH",
+    "text": "Each day has 20-24 total sets across 6-7 exercises, which cannot realistically be completed inside the 60-minute session cap the coach requested."
+   },
+   {
+    "severity": "HIGH",
+    "text": "RPE is omitted entirely for Days 2-5 (Back, Legs, Shoulders, Arms), leaving intensity unspecified for the vast majority of the program."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "Exercise count per session (6-7 movements) is too high for the time budget, forcing either rushed sets or truncated rest periods to fit the hour."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "No adjustment or trimming logic was applied despite the session-length constraint being clearly violated on every day."
+   },
+   {
+    "severity": "LOW",
+    "text": "Shoulder day stacks three rear-delt-dominant movements (rear delt fly, face pull, scaptions) back-to-back, which is somewhat redundant."
+   },
+   {
+    "severity": "LOW",
+    "text": "Dumbbell Shrug appears on both Back day and Shoulder day, adding slightly redundant trap volume without clear intent."
+   }
+  ],
+  "summary": "The split, equipment use, and exercise selection are sensible for an intermediate hypertrophy bro split, but every session's volume is far too high to fit the 60-minute cap and RPE is missing for four of the five days.",
+  "usage": {
+   "calls": 1,
+   "inputTokens": 1789,
+   "outputTokens": 2984,
+   "costUsd": 0.033418,
+   "ms": 32480
+  }
+ }
+}

@@ -1,0 +1,528 @@
+{
+ "id": "B12",
+ "request": "4 days a week strength for a 16-year-old soccer player, new to the weight room. Full gym, 60 minutes, 1 week",
+ "answers": [],
+ "asked": [],
+ "said": "4 days a week strength for a 16-year-old soccer player, new to the weight room. Full gym, 60 minutes, 1 week",
+ "client": {
+  "age": 16,
+  "sex": "female",
+  "level": "beginner",
+  "note": "Club soccer, new to lifting."
+ },
+ "expect": {
+  "days": 4,
+  "weeks": 1,
+  "maxMinutes": 60,
+  "equipment": "full",
+  "youth": true,
+  "goal": "sport"
+ },
+ "plan": {
+  "slots": 4,
+  "daysPerWeek": 4,
+  "weeks": 1
+ },
+ "athleteId": "a0d17000-0000-4000-8000-000000000002",
+ "stopped": null,
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 200,
+   "ms": 16135,
+   "title": "Full Body Foundations"
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "status": 200,
+   "ms": 26363,
+   "title": "Full Body Strength II"
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "status": 200,
+   "ms": 15266,
+   "title": "Full Body Strength III"
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "status": 200,
+   "ms": 22903,
+   "title": "Full Body Strength IV"
+  }
+ ],
+ "kept": [],
+ "program": [
+  {
+   "week": 1,
+   "day": 1,
+   "title": "Full Body Foundations",
+   "exercises": [
+    {
+     "name": "Cat Cow",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": 20,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Hip CARs",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": 20,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Goblet Squat",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Standing Pallof Press",
+     "sets": 2,
+     "reps": "10",
+     "rpe": 5,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Full Body Strength II",
+   "exercises": [
+    {
+     "name": "Shoulder CARs",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Step Up",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hip Thrust (Bodyweight)",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Dumbbell Press",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 6,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell One Arm Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Alternating Dead Bug",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Box Jump Step Down",
+     "sets": 3,
+     "reps": "5",
+     "rpe": 5,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Farmers Carry",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Full Body Strength III",
+   "exercises": [
+    {
+     "name": "Ankle CARS",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Hip Flexor Stretch",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Bulgarian Split Squat",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Romanian Deadlift",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Inverted Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Calf Raise",
+     "sets": 3,
+     "reps": "15",
+     "rpe": 5,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Russian Twists",
+     "sets": 3,
+     "reps": "12",
+     "rpe": 5,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "title": "Full Body Strength IV",
+   "exercises": [
+    {
+     "name": "Hip CARs",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Thoracic Extension (Quadruped)",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Trap Bar Deadlift",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Walking Lunge",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Cable Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Seated Arnold Press",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hollow Body Hold",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 20,
+     "weight": null
+    },
+    {
+     "name": "Lateral Jumps",
+     "sets": 3,
+     "reps": "6",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  }
+ ],
+ "programText": "Week 1, Day 1: Full Body Foundations\n- Cat Cow: 2 x 30s, rest 20s\n- Hip CARs: 2 x 30s, rest 20s\n- Goblet Squat: 3 x 10, RPE 6, rest 60s\n- Dumbbell Romanian Deadlift: 3 x 10, RPE 6, rest 60s\n- Chest Supported Row: 3 x 10, RPE 6, rest 60s\n- Dumbbell Bench Press: 3 x 10, RPE 6, rest 60s\n- Cable Standing Pallof Press: 2 x 10, RPE 5, rest 45s\n- Plank: 3 x 30s, rest 45s\n\nWeek 1, Day 2: Full Body Strength II\n- Shoulder CARs: 2 x 30s, rest 30s\n- Dumbbell Step Up: 3 x 8, RPE 6, rest 60s\n- Hip Thrust (Bodyweight): 3 x 12, RPE 6, rest 60s\n- Standing Dumbbell Press: 3 x 8, RPE 6, rest 75s\n- Dumbbell One Arm Row: 3 x 10, RPE 6, rest 60s\n- Alternating Dead Bug: 3 x 10, rest 45s\n- Box Jump Step Down: 3 x 5, RPE 5, rest 60s\n- Farmers Carry: 3 x 30s, rest 60s\n\nWeek 1, Day 3: Full Body Strength III\n- Ankle CARS: 2 x 30s, rest 30s\n- Hip Flexor Stretch: 2 x 30s, rest 30s\n- Bulgarian Split Squat: 3 x 8, RPE 6, rest 90s\n- Single Leg Romanian Deadlift: 3 x 8, RPE 6, rest 90s\n- Inverted Row: 3 x 10, RPE 6, rest 75s\n- Incline Dumbbell Bench Press: 3 x 10, RPE 6, rest 75s\n- Calf Raise: 3 x 15, RPE 5, rest 60s\n- Russian Twists: 3 x 12, RPE 5, rest 60s\n\nWeek 1, Day 4: Full Body Strength IV\n- Hip CARs: 2 x 30s\n- Thoracic Extension (Quadruped): 2 x 30s\n- Trap Bar Deadlift: 3 x 8, RPE 6, rest 90s\n- Dumbbell Walking Lunge: 3 x 10, RPE 6, rest 60s\n- Seated Cable Row: 3 x 10, RPE 6, rest 60s\n- Dumbbell Seated Arnold Press: 3 x 8, RPE 6, rest 60s\n- Hollow Body Hold: 3 x 20s, rest 45s\n- Lateral Jumps: 3 x 6, RPE 6, rest 60s",
+ "auto": {
+  "daysWanted": 4,
+  "daysBuilt": 4,
+  "week1Days": 4,
+  "mobilityWanted": 0,
+  "mobilityBuilt": 0,
+  "mobilityDayNumbers": [],
+  "exercises": 32,
+  "notInLibrary": [],
+  "equipmentViolations": [],
+  "forbidHits": [],
+  "youthRpeOver8": 0,
+  "rpeOutOfRange": 0,
+  "noRest": 0,
+  "minutes": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 40
+   },
+   {
+    "week": 1,
+    "day": 2,
+    "minutes": 44
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 47
+   },
+   {
+    "week": 1,
+    "day": 4,
+    "minutes": 42
+   }
+  ],
+  "overTime": [],
+  "setsByCategory": {
+   "Cardio/Mobility": 17,
+   "Legs": 27,
+   "Pull": 12,
+   "Push": 12,
+   "Core": 14,
+   "Plyometric/Sprint": 6
+  },
+  "patternsByDay": [
+   {
+    "day": 1,
+    "title": "Full Body Foundations",
+    "patterns": [
+     "?",
+     "?",
+     "Squat",
+     "Hinge",
+     "Horizontal Pull",
+     "Horizontal Press",
+     "Core: Anti-rotation",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 2,
+    "title": "Full Body Strength II",
+    "patterns": [
+     "?",
+     "?",
+     "?",
+     "Vertical Press",
+     "Horizontal Pull",
+     "Core: Stability",
+     "?",
+     "Loaded Carry"
+    ]
+   },
+   {
+    "day": 3,
+    "title": "Full Body Strength III",
+    "patterns": [
+     "?",
+     "?",
+     "Lunge",
+     "Hinge",
+     "Horizontal Pull",
+     "Horizontal Press",
+     "?",
+     "?"
+    ]
+   },
+   {
+    "day": 4,
+    "title": "Full Body Strength IV",
+    "patterns": [
+     "?",
+     "?",
+     "Hinge",
+     "Lunge",
+     "Horizontal Pull",
+     "?",
+     "Core: Stability",
+     "?"
+    ]
+   }
+  ],
+  "progression": null,
+  "flags": [
+   "Box Jump Step Down is written as 5 reps, outside the moderate range for a young client (6 to 15). Worth a look."
+  ]
+ },
+ "usage": {
+  "calls": 4,
+  "inputTokens": 20461,
+  "outputTokens": 8303,
+  "costUsd": 0.12395199999999998,
+  "ms": 78895
+ },
+ "ms": 80670,
+ "dbWrites": 68,
+ "libraryReads": 20
+}

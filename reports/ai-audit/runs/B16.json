@@ -1,0 +1,542 @@
+{
+ "id": "B16",
+ "request": "4 day upper lower for fat loss, home with dumbbells and bands only, 45 minutes, 1 week",
+ "answers": [],
+ "asked": [],
+ "said": "4 day upper lower for fat loss, home with dumbbells and bands only, 45 minutes, 1 week",
+ "client": {
+  "age": 33,
+  "sex": "female",
+  "level": "beginner"
+ },
+ "expect": {
+  "days": 4,
+  "weeks": 1,
+  "maxMinutes": 45,
+  "equipment": "home-db-bands",
+  "goal": "fat loss"
+ },
+ "plan": {
+  "slots": 4,
+  "daysPerWeek": 4,
+  "weeks": 1
+ },
+ "athleteId": "a0d17000-0000-4000-8000-0000000006d6",
+ "stopped": null,
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 200,
+   "ms": 8348,
+   "title": "Upper Body - Fat Loss"
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "status": 200,
+   "ms": 9182,
+   "title": "Lower Body - Fat Loss"
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "status": 200,
+   "ms": 12834,
+   "title": "Upper Body - Fat Loss"
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "status": 200,
+   "ms": 11776,
+   "title": "Lower Body - Fat Loss"
+  }
+ ],
+ "kept": [],
+ "program": [
+  {
+   "week": 1,
+   "day": 1,
+   "title": "Upper Body - Fat Loss",
+   "exercises": [
+    {
+     "name": "Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell One Arm Row",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Alternating Dumbbell Shoulder Press",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Banded Lat Pulldown",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Lateral Raise",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Curl",
+     "sets": 2,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Band Pull Apart",
+     "sets": 2,
+     "reps": "15-20",
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": 45,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Lower Body - Fat Loss",
+   "exercises": [
+    {
+     "name": "Goblet Squat",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Walking Lunge",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Glute Bridge (Single Leg)",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Step Up",
+     "sets": 2,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Calf Raise",
+     "sets": 2,
+     "reps": "15-20",
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": 45,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Upper Body - Fat Loss",
+   "exercises": [
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Arm Banded Row",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Seated Arnold Press",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Banded Face Pull",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Y Flyes",
+     "sets": 2,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": 2,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Band Pull Apart",
+     "sets": 2,
+     "reps": "15-20",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "title": "Lower Body - Fat Loss",
+   "exercises": [
+    {
+     "name": "Dumbbell Split Squat",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Romanian Deadlift",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Reverse Lunge",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hip Thrust (Bodyweight)",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Calf Raise",
+     "sets": 2,
+     "reps": "15-20",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Banded Standing Pallof Press",
+     "sets": 2,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  }
+ ],
+ "programText": "Week 1, Day 1: Upper Body - Fat Loss\n- Dumbbell Bench Press: 3 x 10-12, rest 45s\n- Dumbbell One Arm Row: 3 x 10-12, rest 45s\n- Alternating Dumbbell Shoulder Press: 3 x 10-12, rest 45s\n- Banded Lat Pulldown: 3 x 12-15, rest 45s\n- Dumbbell Lateral Raise: 3 x 12-15, rest 30s\n- Dumbbell Curl: 2 x 12-15, rest 30s\n- Band Pull Apart: 2 x 15-20, rest 30s\n- Plank: 3 x 45s, rest 30s\n\nWeek 1, Day 2: Lower Body - Fat Loss\n- Goblet Squat: 3 x 10-12, rest 60s\n- Dumbbell Romanian Deadlift: 3 x 10-12, rest 60s\n- Dumbbell Walking Lunge: 3 x 10-12, rest 60s\n- Glute Bridge (Single Leg): 3 x 12-15, rest 45s\n- Dumbbell Step Up: 2 x 12-15, rest 45s\n- Single Leg Calf Raise: 2 x 15-20, rest 30s\n- Plank: 3 x 45s, rest 30s\n\nWeek 1, Day 3: Upper Body - Fat Loss\n- Incline Dumbbell Bench Press: 3 x 10-12\n- Single Arm Banded Row: 3 x 10-12\n- Dumbbell Seated Arnold Press: 3 x 10-12\n- Banded Face Pull: 3 x 12-15\n- Dumbbell Y Flyes: 2 x 12-15\n- Hammer Curl: 2 x 12-15\n- Band Pull Apart: 2 x 15-20\n- Plank: 3 x 30s\n\nWeek 1, Day 4: Lower Body - Fat Loss\n- Dumbbell Split Squat: 3 x 10-12\n- Single Leg Romanian Deadlift: 3 x 10-12\n- Dumbbell Reverse Lunge: 3 x 10-12\n- Hip Thrust (Bodyweight): 3 x 12-15\n- Calf Raise: 2 x 15-20\n- Banded Standing Pallof Press: 2 x 12-15\n- Plank: 3 x 30s",
+ "auto": {
+  "daysWanted": 4,
+  "daysBuilt": 4,
+  "week1Days": 4,
+  "mobilityWanted": 0,
+  "mobilityBuilt": 0,
+  "mobilityDayNumbers": [],
+  "exercises": 30,
+  "notInLibrary": [],
+  "equipmentViolations": [],
+  "forbidHits": [],
+  "youthRpeOver8": null,
+  "rpeOutOfRange": 0,
+  "noRest": 13,
+  "minutes": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 45
+   },
+   {
+    "week": 1,
+    "day": 2,
+    "minutes": 41
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 47
+   },
+   {
+    "week": 1,
+    "day": 4,
+    "minutes": 42
+   }
+  ],
+  "overTime": [],
+  "setsByCategory": {
+   "Push": 17,
+   "Pull": 20,
+   "Core": 14,
+   "Legs": 30
+  },
+  "patternsByDay": [
+   {
+    "day": 1,
+    "title": "Upper Body - Fat Loss",
+    "patterns": [
+     "Horizontal Press",
+     "Horizontal Pull",
+     "Vertical Press",
+     "Vertical Pull",
+     "Vertical Press",
+     "Elbow Flexion (Biceps)",
+     "Horizontal Pull",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 2,
+    "title": "Lower Body - Fat Loss",
+    "patterns": [
+     "Squat",
+     "Hinge",
+     "Lunge",
+     "?",
+     "?",
+     "?",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 3,
+    "title": "Upper Body - Fat Loss",
+    "patterns": [
+     "Horizontal Press",
+     "Horizontal Pull",
+     "?",
+     "Horizontal Pull",
+     "?",
+     "Elbow Flexion (Biceps)",
+     "Horizontal Pull",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 4,
+    "title": "Lower Body - Fat Loss",
+    "patterns": [
+     "Lunge",
+     "Hinge",
+     "Lunge",
+     "?",
+     "?",
+     "?",
+     "Core: Stability"
+    ]
+   }
+  ],
+  "progression": null,
+  "flags": []
+ },
+ "usage": {
+  "calls": 4,
+  "inputTokens": 18201,
+  "outputTokens": 4688,
+  "costUsd": 0.083282,
+  "ms": 40351
+ },
+ "ms": 42141,
+ "dbWrites": 64,
+ "libraryReads": 20,
+ "grade": {
+  "requestKept": 4,
+  "constraintsKept": 4,
+  "exerciseChoice": 3,
+  "volumeIntensity": 2,
+  "progression": null,
+  "overall": 3,
+  "issues": [
+   {
+    "severity": "HIGH",
+    "text": "Weekly set volume for back, shoulders and legs reaches 14-16 sets per muscle group, well above the 6-12 set beginner guideline, risking excessive fatigue and poor recovery."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "Rest periods of 30-45s on compound lifts like dumbbell bench press, goblet squat and RDLs are too short for a beginner to maintain form and recover between heavy sets."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "8 exercises per session is excessive for a 45-minute cap, likely forcing rushed transitions or cut sets to fit the time limit."
+   },
+   {
+    "severity": "LOW",
+    "text": "No explicit RPE targets are given, making it hard to gauge intended effort for a beginner."
+   },
+   {
+    "severity": "LOW",
+    "text": "Hip Thrust is programmed as bodyweight only despite dumbbells being available, missing an easy load progression."
+   },
+   {
+    "severity": "LOW",
+    "text": "Several isolation accessories (lateral raise, Y flyes, curls, pull-aparts) add redundancy without clear added value for a fat-loss beginner program."
+   }
+  ],
+  "summary": "The split and exercise variety suit the request, but weekly volume per muscle group is too high and rest periods too short for a true beginner, requiring a coach's rework before use.",
+  "usage": {
+   "calls": 1,
+   "inputTokens": 1656,
+   "outputTokens": 2780,
+   "costUsd": 0.031112,
+   "ms": 31305
+  }
+ }
+}

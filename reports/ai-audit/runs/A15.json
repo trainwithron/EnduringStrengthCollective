@@ -429,19 +429,19 @@
   },
   {
    "raw": "Triceps Rope Pushdown",
-   "final": "Triceps Rope Pushdown",
-   "confidence": "none",
-   "score": 0.5,
-   "asksCoach": false,
-   "inLibrary": false
+   "final": "Cable Tricep Pushdown (Rope)",
+   "confidence": "fuzzy",
+   "score": 0.75,
+   "asksCoach": true,
+   "inLibrary": true
   },
   {
    "raw": "Squat (Barbell)",
-   "final": "Barbell Back Squat",
-   "confidence": "fuzzy",
+   "final": "Squat (Barbell)",
+   "confidence": "none",
    "score": 0.6666666666666666,
-   "asksCoach": true,
-   "inLibrary": true
+   "asksCoach": false,
+   "inLibrary": false
   },
   {
    "raw": "Romanian Deadlift (Barbell)",
@@ -697,9 +697,9 @@
    "truth": "Cable Tricep Pushdown (Rope)",
    "written": "Triceps Rope Pushdown",
    "read": "Triceps Rope Pushdown",
-   "final": "Triceps Rope Pushdown",
-   "verdict": "new_but_existed",
-   "asksCoach": false,
+   "final": "Cable Tricep Pushdown (Rope)",
+   "verdict": "right_match",
+   "asksCoach": true,
    "sets": true,
    "reps": true,
    "rest": null,

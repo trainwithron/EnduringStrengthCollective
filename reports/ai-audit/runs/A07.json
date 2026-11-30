@@ -526,11 +526,11 @@
   },
   {
    "raw": "Barbell Row",
-   "final": "Barbell Row",
-   "confidence": "none",
+   "final": "Bent Over Barbell Row",
+   "confidence": "fuzzy",
    "score": 0.5,
-   "asksCoach": false,
-   "inLibrary": false
+   "asksCoach": true,
+   "inLibrary": true
   },
   {
    "raw": "Barbell Hip Thrust",
@@ -542,11 +542,11 @@
   },
   {
    "raw": "Pallof Press",
-   "final": "Pallof Press",
-   "confidence": "none",
+   "final": "Cable Standing Pallof Press",
+   "confidence": "fuzzy",
    "score": 0.5,
-   "asksCoach": false,
-   "inLibrary": false
+   "asksCoach": true,
+   "inLibrary": true
   },
   {
    "raw": "Trap Bar Deadlift",
@@ -714,9 +714,9 @@
    "truth": "Bent Over Barbell Row",
    "written": "Barbell Row",
    "read": "Barbell Row",
-   "final": "Barbell Row",
-   "verdict": "new_but_existed",
-   "asksCoach": false,
+   "final": "Bent Over Barbell Row",
+   "verdict": "right_match",
+   "asksCoach": true,
    "sets": false,
    "reps": false,
    "rest": true,
@@ -774,9 +774,9 @@
    "truth": "Cable Standing Pallof Press",
    "written": "Pallof Press",
    "read": "Pallof Press",
-   "final": "Pallof Press",
-   "verdict": "new_but_existed",
-   "asksCoach": false,
+   "final": "Cable Standing Pallof Press",
+   "verdict": "right_match",
+   "asksCoach": true,
    "sets": false,
    "reps": false,
    "rest": true,
