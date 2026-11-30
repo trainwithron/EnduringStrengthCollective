@@ -117,3 +117,22 @@ describe("which copies are templates (Commander, Nov 30)", () => {
     expect(read("supabase/apply/apply-step232-0476.sql")).toContain(read("supabase/migrations/0476_program_is_template.sql").trimEnd());
   });
 });
+
+describe("an empty New template gets the template menu, never Assign (Commander, Nov 30)", () => {
+  it("the card menu's template rule is the Templates tab's: started as a template, or a slot", () => {
+    const menu = read("components/coach/desktop/program-card-menu.tsx");
+    expect(menu).toContain("const isTemplate = startedAsTemplate || slotCount > 0;");
+    // a template: Use this template, and no Assign
+    expect(menu).toContain("{showAssignButton && !isTemplate && (");
+    expect(menu).toContain("{isTemplate && !hideAssignAndDuplicate && (");
+    expect(read("components/coach/desktop/program-card-grid.tsx")).toContain("startedAsTemplate={!program.athleteId && program.isTemplate === true}");
+  });
+  it("the builder hides its own Assign for a template (an empty one too) and passes the mark to its menu; the mark is read on its own", () => {
+    const builder = read("components/coach/desktop/program-builder-desktop.tsx");
+    expect(builder).toContain('{!(!athleteId && (startedAsTemplate || days.some((d) => d.items.some((i) => i.kind === "exercise" && !!i.slot)))) && (');
+    expect(builder).toContain("startedAsTemplate={startedAsTemplate && !athleteId}");
+    const page = read("app/(coach)/groups/[groupId]/programs/[programId]/page.tsx");
+    expect(page).toContain('Promise.resolve(supabase.from("programs").select("is_template").eq("id", programId).maybeSingle()).catch(() => ({ data: null })),');
+    expect(page).toContain("startedAsTemplate={(templateMark as { is_template?: boolean | null } | null)?.is_template === true}");
+  });
+});
