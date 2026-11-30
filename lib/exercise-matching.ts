@@ -64,10 +64,21 @@ function contextualToken(t: string, tokens: string[], i: number): string {
     // "1-Arm", "1 Leg": one.
     case "1":
       return ["arm", "leg", "hand"].includes(tokens[i + 1] ?? "") ? "one" : t;
+    // "Farmers Walk" is the farmers carry (Strong's name for it), and a suitcase walk the suitcase carry; an overhead carry walk stays as written.
+    case "walk":
+    case "walks":
+      return has("farmer", "farmers", "suitcase") ? "carry" : t;
     default:
       return TOKEN_SYNONYMS[t] ?? t;
   }
 }
+
+// The implement tag Strong and Hevy put after a name: "Squat (Barbell)", "Lat Pulldown (Cable)", "Deadlift (Trap bar)".
+const APP_EXPORT_TAG = /\((barbell|dumbbell|cable|machine|kettlebell|band|smith machine|ez bar|trap bar|bodyweight|weighted)\)\s*$/i;
+// Strong / Hevy names (with their tag, punctuation out) whose lift has a name of its own in a coach's library (Code Chat's measure of ecba3a91: "Squat (Barbell)" became a new exercise).
+const APP_EXPORT_NAMES: Record<string, string> = {
+  "squat barbell": "barbell back squat",
+};
 
 function stripAndCollapse(s: string): string {
   return s
@@ -82,8 +93,12 @@ function stripAndCollapse(s: string): string {
 // "Back Squats, Barbell" normalize identically regardless of word order.
 // The phrase synonyms are checked once the shorthand is spelled out, so "Bulgarian SS" is the Bulgarian split squat too.
 export function normalizeName(raw: string): string {
-  const s = stripAndCollapse(raw);
+  let s = stripAndCollapse(raw);
   if (!s) return "";
+  // Strong / Hevy write the implement after the name ("Bench Press (Dumbbell)"): the words are sorted below, so that reads as Dumbbell Bench Press already. Only the names where the app
+  // leaves out a word the lift is known by are spelled out here.
+  const exportTag = (raw ?? "").match(APP_EXPORT_TAG);
+  if (exportTag && APP_EXPORT_NAMES[s]) s = APP_EXPORT_NAMES[s];
 
   const tokens = s.split(" ");
   let expanded = tokens.flatMap((t, i) => contextualToken(t, tokens, i).split(" ")).filter(Boolean);
@@ -143,6 +158,7 @@ export function matchExercise(
 ): MatchResult {
   const normalizedRaw = normalizeName(rawName);
   if (!normalizedRaw) return { exerciseName: null, confidence: "none", score: 0 };
+  const named = namedImplements(rawName);
 
   // An exercise that is in the library under this very name (case, spacing, hyphens and a plural aside) is that exercise, ALWAYS: a remembered match never overrides it
   // (Oct 26: an old alias sent "Barbell Bench Press" to Barbell Overhead Press although the library has Barbell Bench Press).
@@ -168,9 +184,9 @@ export function matchExercise(
   // overlap of the words (plurals aside), so a guess like that is never picked for them; it is only ranked better.
   let best: { name: string; score: number; fit: number; implementRank: number; addedKind: number } | null = null;
   for (const l of library) {
-    const c = guessFit(normalizedRaw, normalizeName(l.name));
+    const c = guessFit(normalizedRaw, normalizeName(l.name), named);
     if ((opts.acceptOnFit ? c.fit : c.score) < FUZZY_THRESHOLD) continue;
-    if (c.addsVariation || c.dropsVariation) continue;
+    if (c.addsVariation || c.dropsVariation || c.dropsImplement) continue;
     const better =
       !best ||
       c.fit > best.fit ||
@@ -219,6 +235,16 @@ const TYPED_FILLER_WORDS = new Set(["hold"]);
 const IMPLEMENT_EXTRA_WORDS = new Set(["barbell", "dumbbell", "kettlebell", "kb", "cable", "machine", "band", "banded", "ez", "bar"]);
 // One implement, two spellings (an implement swap is judged on these).
 const IMPLEMENT_SPELLING: Record<string, string> = { kb: "kettlebell", banded: "band" };
+// The implements that make a lift of their own when written in the typed name (Commander, Nov 30, after Code Chat's measure of ecba3a91: "KB DL" was offered as Conventional Deadlift).
+// Not barbell: a plain or conventional name is the barbell lift ("Barbell Deadlift" -> Conventional Deadlift). Not machine: "Leg Press Machine" and "Leg Extension Machine" are the plain
+// Leg Press and Leg Extension.
+const NAMED_IMPLEMENTS = new Set(["kettlebell", "dumbbell", "cable", "band", "ez", "smith"]);
+// The non-barbell implements written in the name itself. Strong / Hevy's tag after the name ("Lying Leg Curl (Machine)", "Hammer Curl (Dumbbell)") only files the lift under an implement
+// and does not count.
+export function namedImplements(rawName: string): Set<string> {
+  const words = normalizeName((rawName ?? "").replace(APP_EXPORT_TAG, " ")).split(" ");
+  return new Set(words.map((t) => IMPLEMENT_SPELLING[t] ?? t).filter((t) => NAMED_IMPLEMENTS.has(t)));
+}
 // The typed side: a word on the TYPED name that makes it a different lift when the library name leaves it out ("Incline Dumbbell Bench Press" is not Dumbbell Bench Press,
 // "Side Plank" is not Plank). Used by the guess (matchExercise); the AI program route's substitute is stricter still (it keeps every typed word but an implement or a plain extra).
 export const VARIATION_WORDS = new Set([
@@ -243,8 +269,9 @@ const overlap = (a: Set<string>, b: Set<string>) => {
 // library name leaves out.
 export function guessFit(
   normalizedRaw: string,
-  normalizedCandidate: string
-): { score: number; fit: number; addsVariation: boolean; dropsVariation: boolean; dropsWord: boolean; implementRank: number; addedKind: number } {
+  normalizedCandidate: string,
+  named: Set<string> = new Set()
+): { score: number; fit: number; addsVariation: boolean; dropsVariation: boolean; dropsWord: boolean; dropsImplement: boolean; implementRank: number; addedKind: number } {
   const raw = wordSet(normalizedRaw);
   const cand = wordSet(normalizedCandidate);
   const score = overlap(raw, cand);
@@ -266,7 +293,9 @@ export function guessFit(
   // So "Hamstring Curls" is Hamstring Curl Machine before Standing Hamstring Curl.
   const added = [...cand].filter((t) => !raw.has(t));
   const addedKind = added.length === 0 ? 0 : added.every((t) => IMPLEMENT_EXTRA_WORDS.has(t) || PLAIN_EXTRA_WORDS.has(t) || (t === "arm" && oneArm)) ? 1 : 2;
-  return { score, fit, addsVariation, dropsVariation, dropsWord, implementRank, addedKind };
+  // A non-barbell implement written in the typed name that the library name does not have: a different lift ("KB DL" is not Conventional Deadlift).
+  const dropsImplement = [...named].some((t) => !candImpl.has(t));
+  return { score, fit, addsVariation, dropsVariation, dropsWord, dropsImplement, implementRank, addedKind };
 }
 
 export interface RankedMatch {
@@ -299,11 +328,12 @@ const CANDIDATE_THRESHOLD = 0.15;
 // better fit ("Deadlift" -> Conventional Deadlift), then the plain overlap, then what it adds (nothing, an implement or plain extra, anything else harmless), then Cable, Machine, any other added implement, then the shorter, then the A to Z first name.
 export function nearestPlainSubstitute(rawName: string, library: LibraryExercise[], minScore = 0.4): string | null {
   const raw = normalizeName(rawName);
+  const named = namedImplements(rawName);
   if (!raw) return null;
   let best: { name: string; score: number; fit: number; implementRank: number; addedKind: number } | null = null;
   for (const l of library) {
-    const c = guessFit(raw, normalizeName(l.name));
-    if (c.addsVariation || c.dropsWord || c.fit < minScore) continue;
+    const c = guessFit(raw, normalizeName(l.name), named);
+    if (c.addsVariation || c.dropsWord || c.dropsImplement || c.fit < minScore) continue;
     const better =
       !best ||
       c.fit > best.fit ||

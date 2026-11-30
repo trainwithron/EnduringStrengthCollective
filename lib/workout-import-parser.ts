@@ -20,7 +20,8 @@ export type ImportColumn =
   | "notes"
   | "superset"
   | "setNumber"
-  | "date";
+  | "date"
+  | "time";
 
 export const HEADER_ALIASES: Record<ImportColumn, string[]> = {
   week: ["week", "macrocycle week", "phase week"],
@@ -43,7 +44,12 @@ export const HEADER_ALIASES: Record<ImportColumn, string[]> = {
   setNumber: ["set #", "set number", "set order", "set index", "set no", "set no.", "set num", "set nr"],
   // The date of a logged workout (Strong's "Date", Hevy's "start_time"): read into the week when there is no Week column.
   date: ["date", "workout date", "start time", "start date"],
+  // The seconds of a timed set (Strong's "Seconds", Hevy's "duration_seconds"): a plank or a carry keeps its time instead of reps "0". Whole headers only, best first: Strong's "Duration" is
+  // the whole workout ("55m"), so it is only used when nothing better is there, and only a plain number of seconds is read from it.
+  time: ["seconds", "duration seconds", "time seconds", "time sec", "time (sec)", "time (s)", "duration (sec)", "duration (s)", "secs", "duration", "time"],
 };
+// Columns whose aliases are matched only as whole headers, the earliest alias in the list first (not the earliest header).
+const RANKED_EXACT_COLUMNS = new Set<ImportColumn>(["time"]);
 
 // Matched only as the whole header, never inside a longer one ("Exercise Title" is not the day, "Update Date" not the date).
 const EXACT_ONLY_ALIASES = new Set(["title", "workout", "date"]);
@@ -66,6 +72,7 @@ export const IMPORT_COLUMNS: ImportColumn[] = [
   "superset",
   "setNumber",
   "date",
+  "time",
 ];
 
 // A header the way it is compared: lower case, underscores and hyphens read as spaces, runs of spaces as one ("Exercise_Name" is "exercise name").
@@ -93,6 +100,11 @@ export function detectColumns(headerRow: string[]): ColumnMapping {
 
   for (const col of IMPORT_COLUMNS) {
     const aliases = HEADER_ALIASES[col];
+    if (RANKED_EXACT_COLUMNS.has(col)) {
+      const alias = aliases.find((a) => normalizedHeaders.includes(a));
+      if (alias) mapping[col] = normalizedHeaders.indexOf(alias);
+      continue;
+    }
     let exactIndex = -1;
     const containing: number[] = [];
     for (let i = 0; i < normalizedHeaders.length; i++) {
@@ -316,6 +328,14 @@ export function readWorkoutDate(text: string): number | null {
   return check.getUTCDate() === d && check.getUTCMonth() === mo - 1 ? ms : null;
 }
 
+// A seconds cell: "40", "40s", "40 sec", "1:30". Zero or anything else (Strong's whole-workout "55m") is no time.
+export function readSecondsCell(text: string): number | null {
+  const t = (text ?? "").trim().toLowerCase();
+  const clock = t.match(/^(\d{1,2}):(\d{2})$/);
+  const n = clock ? parseInt(clock[1], 10) * 60 + parseInt(clock[2], 10) : t.match(/^(\d+(?:\.\d+)?)\s*(?:s|secs?|seconds?)?$/) ? parseFloat(t) : NaN;
+  return Number.isFinite(n) && n > 0 ? Math.round(n) : null;
+}
+
 const DAY_MS = 86_400_000;
 // The Monday that starts the week of a date (in days since 1970).
 const mondayOf = (ms: number) => {
@@ -447,6 +467,9 @@ export function parseImportRows(dataRows: string[][], mapping: ColumnMapping): P
     const noteCell = readNoteCell(cell(row, mapping.notes), rpeFromRow != null && Number.isFinite(rpeFromRow));
     const rpe = rpeFromRow != null && Number.isFinite(rpeFromRow) ? rpeFromRow : noteCell.rpe;
     const rest = cell(row, mapping.rest) || null;
+    // A Seconds / duration_seconds column: a timed set keeps its time, and its reps of "0" are not reps.
+    const secondsFromColumn = readSecondsCell(cell(row, mapping.time));
+    if (secondsFromColumn != null && (reps == null || /^0+$/.test(reps.trim()))) reps = null;
     const supersetCell = cell(row, mapping.superset).slice(0, MAX_SUPERSET_LABEL);
     const superset = supersetCell || labelled.superset;
 
@@ -460,7 +483,7 @@ export function parseImportRows(dataRows: string[][], mapping: ColumnMapping): P
       weight: weight != null && Number.isFinite(weight) ? weight : null,
       rpe: rpe != null && Number.isFinite(rpe) ? rpe : null,
       rest,
-      timeSeconds: timeSeconds ?? split?.timeSeconds ?? null,
+      timeSeconds: timeSeconds ?? split?.timeSeconds ?? (reps == null ? secondsFromColumn : null) ?? null,
       ...(weightNote ? { weightNote } : {}),
       ...(setsCapped && setNumber == null ? { setsCapped } : {}),
       ...(noteCell.note ? { note: noteCell.note } : {}),

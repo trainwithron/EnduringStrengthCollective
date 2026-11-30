@@ -8,6 +8,7 @@ import {
   parseImportRows,
   readCombinedPrescription,
   readNoteCell,
+  readSecondsCell,
   readSessionLabel,
   readWorkoutDate,
   splitSupersetLabel,
@@ -253,11 +254,14 @@ describe("fix 9: Strong and Hevy exports, each workout its own day (audit A14, A
   });
   it("the columns: Workout Name / title is the day, Date / start_time the date, Set Order / set_index the set", () => {
     expect(detectColumns(["Date", "Workout Name", "Duration", "Exercise Name", "Set Order", "Weight", "Reps", "Distance", "Seconds", "Notes", "Workout Notes", "RPE"])).toEqual({
-      date: 0, day: 1, exercise: 3, setNumber: 4, weight: 5, reps: 6, notes: 9, rpe: 11,
+      date: 0, day: 1, exercise: 3, setNumber: 4, weight: 5, reps: 6, time: 8, notes: 9, rpe: 11,
     });
     expect(detectColumns(["title", "start_time", "end_time", "description", "exercise_title", "superset_id", "exercise_notes", "set_index", "set_type", "weight_lbs", "reps", "distance_miles", "duration_seconds", "rpe"])).toEqual({
-      day: 0, date: 1, exercise: 4, superset: 5, notes: 6, setNumber: 7, weight: 9, reps: 10, rpe: 13,
+      day: 0, date: 1, exercise: 4, superset: 5, notes: 6, setNumber: 7, weight: 9, reps: 10, time: 12, rpe: 13,
     });
+    // a Duration that is the whole workout is only used when there is no seconds column
+    expect(detectColumns(["Exercise", "Duration", "Reps"]).time).toBe(1);
+    expect(detectColumns(["Exercise", "Start Time", "Rest Time"]).time).toBeUndefined();
     // a title or a date only as the whole header
     expect(detectColumns(["Exercise Title", "Sets"]).day).toBeUndefined();
     expect(detectColumns(["Exercise", "Update Date"]).date).toBeUndefined();
@@ -280,6 +284,20 @@ describe("fix 9: Strong and Hevy exports, each workout its own day (audit A14, A
       ]);
       expect(weeks[1].days[0].exercises[0]).toMatchObject({ exerciseName: "Deadlift (Barbell)", sets: 4, reps: "6" });
     }
+  });
+  it("L1: a timed set keeps its seconds (Strong's Seconds, Hevy's duration_seconds), not reps 0", () => {
+    const days = program(1, ["fullA", "fullB"]);
+    for (const csv of [strongCsv(days), hevyCsv(days)]) {
+      const { weeks } = importSheet(csv);
+      const carry = weeks[0].days[1].exercises[4];
+      expect(carry).toMatchObject({ exerciseName: "Farmers Walk", sets: 3, reps: null, timeSeconds: 40 });
+      // a lift with reps keeps them, and Strong's 0 seconds on it is no time
+      expect(weeks[0].days[0].exercises[0]).toMatchObject({ sets: 4, reps: "6", timeSeconds: null });
+    }
+    expect(readSecondsCell("40")).toBe(40);
+    expect(readSecondsCell("45 sec")).toBe(45);
+    expect(readSecondsCell("1:30")).toBe(90);
+    for (const t of ["0", "", "55m", "heavy"]) expect(readSecondsCell(t), t).toBeNull();
   });
   it("two workouts with the same name in one week stay two days, told apart by the date; a week starts on Monday", () => {
     const { header, body } = read(
