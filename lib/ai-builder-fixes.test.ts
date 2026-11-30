@@ -293,16 +293,38 @@ describe("review of bf338e1a", () => {
     const out = fillCarryTimes([{ exerciseName: "Farmer’s Walk", reps: null, timeSeconds: null }], () => undefined);
     expect(out[0].timeSeconds).toBe(DEFAULT_CARRY_SECONDS);
   });
-  it("LOW: the free-tier use is taken right before the AI work and given back on every answer that does not write the day", () => {
+  it("the free-tier use is taken after every check that refuses without AI, right before the AI work", () => {
     const take = route.indexOf('const take = await takeFreeTierUse(createServiceRoleClient(), user.id, "program");');
-    expect(take).toBeGreaterThan(route.indexOf("const failToken = () =>"));
+    expect(take).toBeGreaterThan(route.indexOf("readProgramIsFollowed(supabase, programId)"));
+    expect(take).toBeGreaterThan(route.indexOf('canRunAiAction(supabase, user.id, "program_generation")'));
+    expect(take).toBeGreaterThan(route.indexOf("HEALTH_READ_FAILED_MESSAGE }, { status: 503 }"));
+    expect(take).toBeGreaterThan(route.indexOf('"That day already has exercises, so it was left as it is."'));
     expect(take).toBeLessThan(route.indexOf("first = await attempt(null"));
-    expect(route).toContain("if (freeUseId) {\n      await giveBackFreeTierUse(createServiceRoleClient(), freeUseId);\n      freeUseId = null;\n    }\n    return NextResponse.json({ error, ...failToken() }, { status });");
-    // after the take, every failure goes through failDay (the use back, or the token)
-    const after = route.slice(route.indexOf("const failDay = async"));
-    const failures = after.split("\n").filter((l) => /return NextResponse\.json\(\{ error/.test(l));
-    expect(failures).toEqual(["    return NextResponse.json({ error, ...failToken() }, { status });"]);
-    expect(after.split("return failDay(").length - 1).toBeGreaterThanOrEqual(9);
     expect(route).not.toContain("freeTierUseOrRefuse(");
+  });
+  it("Ron's Oct 17 rule holds: once a request reached the model the use counts; it goes back only when the gate refused before anything was sent", () => {
+    // the one give-back, and only for a gate refusal with nothing sent
+    expect(route.split("giveBackFreeTierUse(").length - 1).toBe(1);
+    expect(route).toContain("  const failDay = async (error: string, status: number, gate = false) => {\n    if (freeUseId && gate && sent === 0) {\n      await giveBackFreeTierUse(createServiceRoleClient(), freeUseId);");
+    // a request that was sent counts, even one cut off, timed out or refused by the provider; the gate's own refusals do not
+    expect(route).toContain("if (!(err instanceof AiRateLimitedError) && !(err instanceof AiNotConfiguredError)) sent++;\n      throw err;\n    }\n    sent++;");
+    // only the gate errors pass gate = true
+    const gateCalls = route.split("\n").filter((l) => /return failDay\([^)]*, true\)/.test(l));
+    expect(gateCalls).toEqual(["    if (err instanceof AiRateLimitedError) return failDay(err.message, 429, true);", "    if (err instanceof AiNotConfiguredError) return failDay(err.message, 503, true);"]);
+    // a 502 after model calls (an unusable answer), a cut-off, a time-out, a failed write and a refused credit all keep it
+    for (const call of ['return failDay("Couldn\'t build that day. Try Resume, or tell it what to change.", 502);', "return failDay(TOO_LONG_MESSAGE, 502);", 'return failDay("Couldn\'t build that day. Try Resume, or tell it what to change.", 504);', 'return failDay("Couldn\'t build that day. Try Resume, or tell it what to change.", 500);', 'return failDay(spend.error ?? "Couldn\'t build that day.", 402);']) {
+      expect(route, call).toContain(call);
+    }
+    // after the take, every failure goes through failDay
+    const after = route.slice(route.indexOf("const failDay = async"));
+    expect(after.split("\n").filter((l) => /return NextResponse\.json\(\{ error/.test(l))).toEqual(["    return NextResponse.json({ error, ...failToken() }, { status });"]);
+  });
+  it("once the day is written (and a new run charged) the use is final: nothing after can give it back", () => {
+    const spend = route.indexOf('const spend = await checkAndSpendCoachCredits(createServiceRoleClient(), user.id, "program_generation");');
+    const final = route.indexOf("    freeUseId = null;", spend);
+    expect(final).toBeGreaterThan(spend);
+    expect(final).toBeLessThan(route.indexOf("if (oldIds.length > 0) await supabase.from(\"group_workout_exercises\").delete()"));
+    // and a throw after it reaches the catch with freeUseId already null
+    expect(final).toBeLessThan(route.lastIndexOf("  } catch (err) {"));
   });
 });

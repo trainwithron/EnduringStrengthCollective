@@ -239,14 +239,24 @@ export async function POST(request: Request) {
 
   // The AI calls this request made that the usage log counts (it leaves out errors and cut-off answers): carried on the run token, so a retried day is not "another run".
   let calls = 0;
+  // Requests that reached the model at all (Ron, Oct 17, lib/ai-usage.ts: a failed or cut-off attempt counts too, so retrying cannot spend money for free).
+  let sent = 0;
   async function attempt(retryNote: string | null, timeoutMs: number) {
-    const text = await callClaude({ retryOnTruncation: false,
+    let text: string;
+    try {
+      text = await callClaude({ retryOnTruncation: false,
       meta: { feature: "program_day", userId: user!.id },
       system: buildDaySystemPrompt({ youthBlock, hasInjury: injuryContext !== null }),
       userText: buildDayUserText({ slot: { week, day }, instruction, corrections, built, fixing: mode === "fix" ? targetBuilt : null, youthBlock, injuryContext, libraryText, mobilityNote, retryNote, learnedBlock: taught, notesBlock: notes, referenceBlock: reference, progressFrom, sessionNote }),
       maxTokens: DAY_MAX_TOKENS,
       timeoutMs,
-    });
+      });
+    } catch (err) {
+      // a request that was sent (cut off, timed out, or an error from the provider) still counts; the gate's refusals are thrown before anything is sent
+      if (!(err instanceof AiRateLimitedError) && !(err instanceof AiNotConfiguredError)) sent++;
+      throw err;
+    }
+    sent++;
     // the call came back (logged "ok"), whatever is done with its answer
     calls++;
     const parsed = parseDayAnswer(text, `Day ${day}`, extractJson);
@@ -275,17 +285,18 @@ export async function POST(request: Request) {
   // A day that fails after AI calls were logged under a run that was already charged: the answer still carries a token that counts those calls, so Resume carries on the same run and is not
   // charged again (review of ee32d2c1). A run not charged yet gets none: its first day that is written is the one that charges it.
   const failToken = () => (run.ok && calls > 0 ? { runToken: issueRunToken(user!.id, programId, run.days, Date.now(), run.issuedAt, run.calls + calls) } : {});
-  // A new run is one big use for a free-tier coach (later days of the same run carry the token and are not counted again). It is taken here, right before the AI work, and given back when
-  // the day is not written, so a run counts only once its first day really is (review of bf338e1a: a failed first day and Resume counted twice).
+  // A new run is one big use for a free-tier coach (later days of the same run carry the token and are not counted again). It is taken here, right before the AI work, after every check that
+  // refuses without AI (a followed program, the allowance, a health screening that cannot be read, a day already built), so those never use it.
   let freeUseId: string | null = null;
   if (!run.ok) {
     const take = await takeFreeTierUse(createServiceRoleClient(), user.id, "program");
     if (!take.ok) return NextResponse.json({ error: take.error }, { status: 402 });
     freeUseId = take.useId ?? null;
   }
-  // Every answer that does not write the day: the free use goes back (a new run), or the token counts the calls (a run already charged).
-  const failDay = async (error: string, status: number) => {
-    if (freeUseId) {
+  // Every answer that does not write the day: the token counts the calls (a run already charged). The free use goes back ONLY when no request reached the model (the gate refused before
+  // anything was sent: `gate`); once one was sent it counts, as every other big use does (Ron, Oct 17: a failed attempt counts too, so retrying cannot spend money for free).
+  const failDay = async (error: string, status: number, gate = false) => {
+    if (freeUseId && gate && sent === 0) {
       await giveBackFreeTierUse(createServiceRoleClient(), freeUseId);
       freeUseId = null;
     }
@@ -410,6 +421,8 @@ export async function POST(request: Request) {
         return failDay(spend.error ?? "Couldn't build that day.", 402);
       }
     }
+    // the day is written (and a new run charged): the free use is final, whatever happens after
+    freeUseId = null;
     if (oldIds.length > 0) await supabase.from("group_workout_exercises").delete().in("id", oldIds);
 
     const longDay = longDayFlag(week, day, rows.length, exercisesWanted(sayings));
@@ -436,8 +449,8 @@ export async function POST(request: Request) {
       runToken: issueRunToken(user.id, programId, (run.ok ? run.days : 0) + 1, Date.now(), run.ok ? run.issuedAt : startedAt, (run.ok ? run.calls : 0) + calls),
     });
   } catch (err) {
-    if (err instanceof AiRateLimitedError) return failDay(err.message, 429);
-    if (err instanceof AiNotConfiguredError) return failDay(err.message, 503);
+    if (err instanceof AiRateLimitedError) return failDay(err.message, 429, true);
+    if (err instanceof AiNotConfiguredError) return failDay(err.message, 503, true);
     if (err instanceof AiTimeoutError) return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 504);
     if (err instanceof AiTruncatedError) return failDay(TOO_LONG_MESSAGE, 502);
     return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 502);
