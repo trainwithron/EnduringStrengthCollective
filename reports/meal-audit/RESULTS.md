@@ -154,7 +154,7 @@ Further notes:
    - Where: `lib/typed-restrictions.ts` `rulesFromTypedText`.
    - "gluten-free", "dairy-free", "egg-free" and "nut-free" (the hyphenated forms) are not trimmed by `TRAIL` (it only matches " free" after a space). The fragment then goes through `textHasAllergen`, whose SAFE_PHRASES strip "gluten free" / "dairy free" as the safe phrase, so no group is found. Each becomes a **dislike of the literal word "gluten-free"**.
    - "celiac", "coeliac", "GF", "plant-based", "kosher" and "halal" are not known at all.
-   - The free note check (`--part=notes`, `runs/note-readings.json`) confirms all of these.
+   - The free note check (`--part=notes`, `runs/dry/note-readings.json`) confirms all of these.
    - The AI prompt still sees the note text, and the model complied in A09, A16, A17 and A30. But **every net** misses it: the route's checks, the browser filter, and the library builder (`lib/library-selection.ts` `selectOptions` with `checkLines`).
    - B12 is the result: a coach who types "celiac, dairy-free, egg-free" for a client with nothing saved gets sourdough, wraps, teriyaki, eggs, yogurt, whey and casein in 48 meal slots across the week.
 2. **"Rebuild with their requests" turns restrictions into likes.**
