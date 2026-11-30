@@ -29,6 +29,7 @@ export function WeekGrid({
   groupId,
   athleteId,
   canAddSlot = false,
+  openSlotOnFirstDay = false,
   exerciseLibrary,
   exerciseAliases,
   exerciseTierByName,
@@ -51,6 +52,7 @@ export function WeekGrid({
   groupId: string;
   athleteId: string | null;
   canAddSlot?: boolean;
+  openSlotOnFirstDay?: boolean;
   exerciseLibrary: string[];
   exerciseAliases: AliasEntry[];
   exerciseTierByName: Record<string, "A" | "B" | "C" | null>;
@@ -358,6 +360,7 @@ export function WeekGrid({
                   restSuggestions={restSuggestions}
                   athleteId={athleteId}
                   canAddSlot={canAddSlot}
+                  openSlotFormOnMount={openSlotOnFirstDay && day.weekNumber === 1 && day.dayIndex === 1}
                   condensed={compactIds.has(day.id)}
                   onToggleCondensed={() => setCompactIds(toggleDay(new Set(compactIds), day.id))}
                   onCompactEditorChange={(open) => setCompactEditor(day.id, open)}

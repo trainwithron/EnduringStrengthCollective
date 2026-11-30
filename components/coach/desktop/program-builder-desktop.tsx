@@ -36,6 +36,8 @@ export function ProgramBuilderDesktop({
   groupId,
   athleteId,
   canAddSlot = false,
+  openSlotOnFirstDay = false,
+  startedAsTemplate = false,
   programName,
   programDescription,
   initialDays,
@@ -66,6 +68,10 @@ export function ProgramBuilderDesktop({
   // athlete_training_maxes row instead of having no athlete context.
   athleteId: string | null;
   canAddSlot?: boolean;
+  // A new template (Nov 30): the slot adder opens on Week 1 Day 1.
+  openSlotOnFirstDay?: boolean;
+  // Started as a template (programs.is_template): it is one before its first slot (no Assign; the menu offers Use this template).
+  startedAsTemplate?: boolean;
   programName: string;
   programDescription: string | null;
   // Still passed by the page; the separate "Ask the AI" program chat it gated is now part of the builder chat (Nov 24), which explain-program grounds in these notes itself.
@@ -319,6 +325,7 @@ export function ProgramBuilderDesktop({
             aiDraft={aiDraft}
             hideAssignAndDuplicate={embedded}
             slotCount={days.reduce((n, d) => n + d.items.filter((i) => i.kind === "exercise" && !!i.slot).length, 0)}
+            startedAsTemplate={startedAsTemplate && !athleteId}
             assignOnPage
             printHref={`/print/programs/${programId}`}
           />
@@ -331,6 +338,8 @@ export function ProgramBuilderDesktop({
         </div>
         {/* One toolbar: the one filled Assign (the menu no longer repeats it; Print is in the menu: clutter audit DK21, Nov 21) */}
         <div className="flex flex-wrap gap-3 mt-4">
+          {/* A template is never assigned as it is (its menu offers Use this template), including an empty one started as a template (Nov 30). */}
+          {!(!athleteId && (startedAsTemplate || days.some((d) => d.items.some((i) => i.kind === "exercise" && !!i.slot)))) && (
           <button
             type="button"
             onClick={() => setAssignOpen(true)}
@@ -338,6 +347,7 @@ export function ProgramBuilderDesktop({
           >
             Assign
           </button>
+          )}
           {toolbarExtra}
           {startDate && trainingDays && trainingDays.length > 0 && (
             <Link
@@ -430,6 +440,7 @@ export function ProgramBuilderDesktop({
                 groupId={groupId}
                 athleteId={athleteId}
                 canAddSlot={canAddSlot}
+                openSlotOnFirstDay={openSlotOnFirstDay}
                 exerciseLibrary={exerciseLibrary}
                 exerciseAliases={exerciseAliases}
                 exerciseTierByName={exerciseTierByName}

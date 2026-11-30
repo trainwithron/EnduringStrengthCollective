@@ -75,8 +75,8 @@ describe("templates under Programs", () => {
   it("the page, the filter and the card are wired", () => {
     // the Templates tab (Oct 26) took the place of the filter option
     expect(read("components/coach/desktop/programs-list.tsx")).toContain("applyProgramsFilter(programsForTab(programs, tab), mode, value || null)");
-    expect(read("components/coach/desktop/programs-list.tsx")).toContain("No templates yet. Open a program and choose Make a template.");
-    expect(read("components/coach/desktop/program-card-grid.tsx")).toContain("Template, {program.slotCount}");
+    expect(read("components/coach/desktop/programs-list.tsx")).toContain('<p className="font-body text-sm text-steel">No templates yet.</p>');
+    expect(read("components/coach/desktop/program-card-grid.tsx")).toContain("`Template, ${program.slotCount} ${program.slotCount === 1 ? \"slot\" : \"slots\"}`");
     expect(read("app/(coach)/programs/page.tsx")).toContain('.eq("is_slot", true)');
   });
 });

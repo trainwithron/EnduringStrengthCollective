@@ -50,7 +50,7 @@ export default async function ProgramDetailPage(
     // always landed back at the top and had to manually find and expand
     // that week themselves. `?week=N` lets the mini-view jump straight
     // to the right week already open.
-    searchParams: Promise<{ week?: string; forClient?: string; clientGroup?: string; edit?: string; templateNote?: string; swap?: string; reopened?: string }>;
+    searchParams: Promise<{ week?: string; forClient?: string; clientGroup?: string; edit?: string; templateNote?: string; swap?: string; reopened?: string; addSlot?: string }>;
   }
 ) {
   const params = await props.params;
@@ -135,6 +135,7 @@ export default async function ProgramDetailPage(
         forClientId={searchParams.forClient ?? null}
         clientGroupId={searchParams.clientGroup ?? null}
         reopened={searchParams.reopened === "1"}
+        addSlot={searchParams.addSlot === "1"}
         templateNote={typeof searchParams.templateNote === "string" && searchParams.templateNote.length <= 400 ? searchParams.templateNote : null}
       />
     );
@@ -311,6 +312,7 @@ async function CoachProgramBuilder({
   forClientId,
   clientGroupId,
   reopened,
+  addSlot,
   templateNote = null,
 }: {
   groupId: string;
@@ -321,12 +323,14 @@ async function CoachProgramBuilder({
   clientGroupId: string | null;
   // Build program opened the client's draft instead of a new one (step 229): the banner offers "Start a new one instead".
   reopened: boolean;
+  // a new template: the slot adder opens on Week 1 Day 1
+  addSlot: boolean;
   // Just made with Make a template: the line saying which exercises became slots.
   templateNote?: string | null;
 }) {
   const supabase = await createServerClient();
   // The builder's data, the program's label/order, and the quiet question after a sign-off do not depend on each other: one batch.
-  const [data, { data: roleRow, error: roleError }, { data: askedRule }, { data: progressionRules }] = await Promise.all([
+  const [data, { data: roleRow, error: roleError }, { data: askedRule }, { data: progressionRules }, { data: templateMark }] = await Promise.all([
     getProgramBuilderData(supabase, { groupId, programId, coachId }),
     // Label and order come from a later migration; until it is applied the read fails and the
     // control just explains that. Nothing else depends on it.
@@ -342,6 +346,8 @@ async function CoachProgramBuilder({
       .gte("created_at", new Date(Date.now() - 7 * 86400000).toISOString())
       .maybeSingle(),
     supabase.from("exercise_progressions").select("exercise_name, slot, model, config").eq("program_id", programId),
+    // Started as a template (0476): its own read, so before the update it just reads as no (the builder works as before).
+    Promise.resolve(supabase.from("programs").select("is_template").eq("id", programId).maybeSingle()).catch(() => ({ data: null })),
   ]);
   const isAiDraft = (roleRow as { ai_draft?: boolean } | null)?.ai_draft === true;
   const roleInfo = {
@@ -405,6 +411,8 @@ async function CoachProgramBuilder({
         }
         athleteId={data.athleteId}
         canAddSlot={data.canAddSlot}
+        openSlotOnFirstDay={data.canAddSlot && addSlot}
+        startedAsTemplate={(templateMark as { is_template?: boolean | null } | null)?.is_template === true}
         programName={data.programName}
         programDescription={data.programDescription}
         aiSequencingNotes={data.aiSequencingNotes}
