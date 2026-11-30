@@ -11,6 +11,8 @@ import type { BuilderDay } from "@/lib/types";
 import { isRestDayTitle } from "@/lib/empty-sweep";
 import type { AliasEntry } from "@/lib/exercise-matching";
 import { WeekGrid } from "./week-grid";
+import { ChevronRight } from "lucide-react";
+import { builderGridClass, readChatCollapsed, writeChatCollapsed } from "@/lib/builder-chat-collapse";
 import { ProgramScheduleSettings } from "../program-schedule-settings";
 import { computeScheduledDates, type VisibilityWindow } from "@/lib/program-schedule";
 import type { MovementPatternOption } from "../exercise-builder-card";
@@ -135,6 +137,17 @@ export function ProgramBuilderDesktop({
   const [name, setName] = useState(programName);
   const [lastSavedName, setLastSavedName] = useState(programName);
   const [days, setDays] = useState<BuilderDay[]>(initialDays);
+  // "Build with AI" folded to a slim tab on a wide screen (Ron, Nov 30), kept on this device; the chat stays mounted underneath, so nothing in it is lost.
+  const [chatCollapsed, setChatCollapsed] = useState(false);
+  const [chatHasNew, setChatHasNew] = useState(false);
+  useEffect(() => {
+    setChatCollapsed(readChatCollapsed(typeof window === "undefined" ? null : window.localStorage));
+  }, []);
+  function setCollapsed(next: boolean) {
+    setChatCollapsed(next);
+    if (!next) setChatHasNew(false);
+    writeChatCollapsed(typeof window === "undefined" ? null : window.localStorage, next);
+  }
   // Something typed that has not been saved yet (every field saves when the coach leaves it): closing or reloading the tab then asks first. "Saved" clears it.
   const rootRef = useRef<HTMLDivElement>(null);
   const unsavedRef = useRef(false);
@@ -396,9 +409,26 @@ export function ProgramBuilderDesktop({
       </details>
 
       {/* The AI Program Builder as ONE conversation (Ron, Nov 24): beside the weeks on a wide screen (it stays in view while the program fills in), above them otherwise. */}
-      <div className={embedded ? "" : "@5xl:grid @5xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] @5xl:gap-6 @5xl:items-start"}>
+      <div className={embedded ? "" : builderGridClass(chatCollapsed)}>
         {!embedded && (
-          <div className="mb-6 @5xl:mb-0 @5xl:sticky @5xl:top-4 min-w-0">
+          // Sticky under the coach shell's own sticky top bar (h-14), so the whole panel stays in view while the weeks scroll (it was at top-4, behind that bar).
+          <div className="mb-6 @5xl:mb-0 @5xl:sticky @5xl:top-[4.5rem] min-w-0" data-builder-chat-column>
+            {chatCollapsed && (
+              <button
+                type="button"
+                onClick={() => setCollapsed(false)}
+                aria-label={chatHasNew ? "Show Build with AI (new)" : "Show Build with AI"}
+                aria-expanded={false}
+                className="hidden @5xl:flex relative w-11 h-[calc(100dvh-5.5rem)] flex-col items-center gap-2 pt-3 border border-steel/25 bg-surface/40 text-steel hover:text-chalk active:text-rust-ink"
+                data-builder-chat-tab
+              >
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                <span className="font-display text-sm uppercase tracking-wide [writing-mode:vertical-rl]">AI</span>
+                {chatHasNew && <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rust" aria-hidden="true" data-builder-chat-dot />}
+              </button>
+            )}
+            {/* Kept mounted while folded (the typed draft, the conversation and a build in progress go on), only hidden on a wide screen; below it, nothing changes. */}
+            <div className={chatCollapsed ? "@5xl:hidden" : ""}>
             <ProgramBuilderChat
               programId={programId}
               groupId={groupId}
@@ -410,7 +440,12 @@ export function ProgramBuilderDesktop({
               onDay={handleAiDay}
               orgProgram={orgProgram}
               spotterNotes={spotterNotes}
+              onCollapse={() => setCollapsed(true)}
+              onNewOutput={() => {
+                if (chatCollapsed) setChatHasNew(true);
+              }}
             />
+            </div>
           </div>
         )}
         <div className="min-w-0">

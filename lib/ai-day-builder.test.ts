@@ -42,7 +42,8 @@ describe("The builder chat (the AI Program Builder since Nov 24)", () => {
   it("sits at the top of the full builder, not the small embedded copy, and the builder draws the day it makes", () => {
     const builder = read("components/coach/desktop/program-builder-desktop.tsx");
     expect(builder).toContain("<ProgramBuilderChat");
-    expect(builder).toMatch(/\{!embedded && \(\n\s+<div[^>]*>\n\s+<ProgramBuilderChat/);
+    // (Nov 30: the column also holds the folded "AI" tab; the chat itself stays mounted inside it)
+    expect(builder).toMatch(/\{!embedded && \(\n\s+\/\/[^\n]*\n\s+<div[^>]*data-builder-chat-column>[\s\S]*?<ProgramBuilderChat/);
     for (const gone of ["AiProgramBuilderBox", "ProgramChatPanel", "AiRunPanel"]) expect(builder, gone).not.toContain(gone);
     expect(builder).toContain("function handleAiDay(day: BuilderDay)");
     // Import program lives in the chat's header (above the thread and the mic), not as a link in the toolbar
