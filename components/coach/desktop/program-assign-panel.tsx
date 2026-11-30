@@ -280,7 +280,7 @@ export function ProgramAssignPanel({ programId, programName, groupId, aiDraft, o
 
   const row = "flex items-center gap-3 min-h-11 px-3 py-1.5 font-body text-sm text-chalk cursor-pointer hover:bg-graphite/50";
   return createPortal(
-    <div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/60 p-4 overflow-y-auto" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/60 p-4 pt-[max(1rem,env(safe-area-inset-top))] overflow-y-auto" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div role="dialog" aria-modal="true" aria-label={`Assign ${programName}`} className="w-full max-w-lg bg-surface border border-steel/30 shadow-xl mt-8">
         <div className="flex items-start justify-between gap-3 px-4 pt-4">
           <h2 className="font-display font-bold text-lg uppercase leading-tight min-w-0 break-words">Assign &ldquo;{programName}&rdquo;</h2>

@@ -11,7 +11,10 @@ import { generateSlotsForDate, formatSlotTime, minimumNoticeBlockedRange, slotCo
 import { expiryWindowLine } from "@/lib/expiry-checkin";
 import { creditExpiryWithHold } from "@/lib/credit-expiration";
 import { getBlockedRangesForDate } from "@/lib/availability-exceptions";
-import { zonedTimeToUtc, DEFAULT_COACH_TIMEZONE } from "@/lib/timezone";
+import { zonedTimeToUtc, DEFAULT_COACH_TIMEZONE, dateKeyInZone } from "@/lib/timezone";
+import { RescheduleDayNav } from "@/components/athlete/reschedule-day-nav";
+import { findNextOpenDay } from "@/lib/next-open-day-server";
+import { noTimesLine, shortDayLabel } from "@/lib/next-open-day";
 import { addDaysToDateKey } from "@/lib/series-schedule";
 import { BookSlotButton } from "@/components/athlete/book-slot-button";
 import { JustBookedLine } from "@/components/athlete/just-booked-line";
@@ -253,6 +256,9 @@ export default async function DayDetailPage(
   let resolvedBufferMinutes = 0;
   let waitlistStatusByTime = new Map<number, "waiting" | "offered">();
   let timezone: string = DEFAULT_COACH_TIMEZONE;
+  // For a client's day with nothing to pick (Nov 30): whether the coach has hours on this weekday at all, and what finding the next day with times needs.
+  let dayHasHours = false;
+  let nextOpenArgs: { windows: Parameters<typeof findNextOpenDay>[1]["windows"]; minimumNoticeHours: number; bufferMinutes: number } | null = null;
 
   if (coachMembership) {
     const { data: coachProfile } = await supabase
@@ -282,6 +288,8 @@ export default async function DayDetailPage(
       .eq("coach_id", coachMembership.profile_id)
       .maybeSingle();
     resolvedBufferMinutes = policyRow?.buffer_minutes ?? 0;
+    dayHasHours = windows.some((w) => w.weekday === date.getDay());
+    nextOpenArgs = { windows, minimumNoticeHours: policyRow?.minimum_notice_hours ?? 0, bufferMinutes: resolvedBufferMinutes };
 
     const blockedRangesFromExceptions = await getBlockedRangesForDate(
       supabase,
@@ -504,6 +512,12 @@ export default async function DayDetailPage(
     }
   }
 
+  // A client's day with nothing to pick: the next day that has times (Nov 30), unless the coach schedules everyone or is fully booked (those lines say what to do).
+  const nextOpenDay =
+    viewingAsAthlete && coachMembership && nextOpenArgs && slots.length === 0 && bookingMode !== "coach_schedules" && !fullyBooked
+      ? await findNextOpenDay(supabase, { coachId: coachMembership.profile_id, fromDateKey: params.date, timezone, ignoreBookingId: reschedulingBooking?.id ?? null, ...nextOpenArgs })
+      : null;
+
   return (
     <main className="min-h-screen bg-graphite text-chalk font-body pb-24">
       {isActingAsOther && (
@@ -541,8 +555,16 @@ export default async function DayDetailPage(
         {reschedulingBooking && (
           // One line (CL16, Nov 21)
           <p className="font-body text-xs text-rust-ink mt-2" data-reschedule-line>
-            {rescheduleLine(new Date(reschedulingBooking.start_at), bookingMode === "request")}
+            {rescheduleLine(new Date(reschedulingBooking.start_at), bookingMode === "request", timezone)}
           </p>
+        )}
+        {reschedulingBooking && (
+          // A different day one tap away while moving (Nov 30); every link keeps the move going.
+          <RescheduleDayNav
+            prevHref={params.date > dateKeyInZone(timezone) ? `${backHref}/${addDaysToDateKey(params.date, -1)}?reschedule=${reschedulingBooking.id}` : null}
+            nextHref={`${backHref}/${addDaysToDateKey(params.date, 1)}?reschedule=${reschedulingBooking.id}`}
+            monthHref={`${backHref}?reschedule=${reschedulingBooking.id}`}
+          />
         )}
       </header>
 
@@ -579,7 +601,15 @@ export default async function DayDetailPage(
               ? "Your coach schedules your sessions. Message them to set one up."
               : fullyBooked
                 ? `${fullyBooked}. Message your coach to ask for a time.`
-                : "No open hours on this day. Message your coach to ask for a time."}
+                : noTimesLine(dayHasHours, nextOpenDay)}
+            {nextOpenDay && (
+              <>
+                <br />
+                <Link href={`${backHref}/${nextOpenDay}${reschedulingBooking ? `?reschedule=${reschedulingBooking.id}` : ""}`} className="inline-flex items-center min-h-11 font-body text-sm font-semibold text-rust-ink" data-next-open-day>
+                  See {shortDayLabel(nextOpenDay)} &rarr;
+                </Link>
+              </>
+            )}
             <br />
             <MessageCoachLink groupId={params.groupId} />
           </p>
@@ -708,11 +738,12 @@ export default async function DayDetailPage(
             ))}
           </div>
         )}
-        {bookingMode === "request" && !reschedulingBooking && coachMembership && customStarts.length > 0 && (
+        {bookingMode === "request" && coachMembership && customStarts.length > 0 && (
           <RequestDifferentTime
             coachId={coachMembership.profile_id}
             athleteId={athleteId}
             groupId={params.groupId}
+            moveBookingId={reschedulingBooking?.id ?? null}
             sessionMinutes={customStarts[0]?.durationMinutes ?? null}
             options={customStarts.map((o) => ({
               startAt: o.start.toISOString(),

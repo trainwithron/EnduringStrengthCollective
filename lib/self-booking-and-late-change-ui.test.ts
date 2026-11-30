@@ -47,7 +47,8 @@ describe("a late change is never described to the client as a session taken", ()
     // one line now (CL16, Nov 21), written once in lib/reschedule-line.ts
     for (const p of dayPages) {
       const src = read(p);
-      expect(src).toContain('rescheduleLine(new Date(reschedulingBooking.start_at), bookingMode === "request")');
+      // the session's day on the coach's clock (Nov 30)
+      expect(src).toContain('rescheduleLine(new Date(reschedulingBooking.start_at), bookingMode === "request", timezone)');
       expect(src).not.toContain("still uses 1 session");
     }
     const line = read("../lib/reschedule-line.ts");

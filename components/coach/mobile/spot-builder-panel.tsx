@@ -75,7 +75,7 @@ export function SpotBuilderPanel({
   // Drawn on the page itself, not inside the Spotlight card (whose blurred glass holds a fixed box inside the card): the builder fills the screen (audit P34, Nov 21).
   const box = (
     <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Build a program" className="fixed inset-0 z-50 bg-graphite overflow-y-auto" data-spot-program-box>
-      <div className="sticky top-0 z-10 bg-graphite border-b border-steel/20 px-4 py-3 flex items-center justify-between gap-3">
+      <div className="sticky top-0 z-10 bg-graphite border-b border-steel/20 px-4 pb-3 pt-[calc(0.75rem+env(safe-area-inset-top))] flex items-center justify-between gap-3">
         <p className="font-display font-bold text-lg uppercase leading-none">Build a program</p>
         <button type="button" onClick={onClose} aria-label="Close" className="w-11 h-11 -mr-2 flex items-center justify-center">
           <X className="w-5 h-5 text-steel" />

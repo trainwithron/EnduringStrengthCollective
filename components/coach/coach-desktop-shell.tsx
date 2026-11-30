@@ -47,6 +47,7 @@ import { BottomTabBar } from "@/components/athlete/bottom-tab-bar";
 import { CoachSpotHub } from "@/components/coach/mobile/coach-spot-hub";
 import { PendingNoticeFlusher } from "@/components/coach/pending-notice-flusher";
 import { useEmbedded } from "@/components/shared/embedded-context";
+import { PhoneBackButton } from "@/components/shared/phone-back";
 
 type Active =
   | "home"
@@ -454,7 +455,9 @@ function CoachDesktopShellFull({
           on every viewport. Houses the mobile nav toggle and the "View as
           Client" jump, since both need to stay reachable without scrolling
           or hunting through the sidebar. */}
-      <header className="sticky top-0 z-30 h-14 flex items-center gap-3 px-3 md:px-4 border-b border-steel/20 bg-graphite">
+      {/* On a phone this bar also holds the app's back arrow (iPhone, Nov 30) and keeps clear of the notch; it hosts the arrow, so the root bar stays hidden here. */}
+      <header data-phone-back-host className="sticky top-0 z-30 h-[calc(3.5rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] flex items-center gap-3 px-3 md:px-4 border-b border-steel/20 bg-graphite">
+        <PhoneBackButton />
         {/* Always visible, not just on mobile — the sidebar's own name
             label is easy to miss when your eyes are on the main content,
             and picking up someone else's client/program by mistake is a

@@ -196,7 +196,7 @@ export default async function ShareWorkoutPage(
 
   return (
     <main id="top" className="bg-graphite text-chalk font-body">
-      <section className="h-[100dvh] min-h-[540px] max-w-md mx-auto flex flex-col gap-3 px-4 pt-[max(12px,env(safe-area-inset-top))] pb-[max(12px,env(safe-area-inset-bottom))]">
+      <section className="h-[calc(100dvh-env(safe-area-inset-top))] min-h-[540px] max-w-md mx-auto flex flex-col gap-3 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
         <ShareScreen
           postId={params.postId}
           viewerId={user?.id ?? null}

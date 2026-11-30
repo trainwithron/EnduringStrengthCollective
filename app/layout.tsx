@@ -13,6 +13,8 @@ import { LoadingWatchdog } from "@/components/ui/loading-watchdog";
 import { LegalReacceptGate } from "@/components/legal/legal-reaccept-gate";
 import { TimezoneCapture } from "@/components/timezone-capture";
 import { ConfirmDialogHost } from "@/components/shared/confirm-dialog";
+import { PhoneBackBar } from "@/components/shared/phone-back";
+import { isEmbeddedRequest } from "@/lib/embedded-request";
 import { cookies } from "next/headers";
 import { ACTIVE_ORG_COOKIE_NAME, LAST_WORKSPACE_GROUP_COOKIE, decodeWorkspaceCookie } from "@/lib/workspace-header";
 import { getViewerOrgTheme } from "@/lib/org-theme-server";
@@ -47,6 +49,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#0F0E0D",
+  // The installed iPhone app draws under the status bar (appleWebApp black-translucent); "cover" is what makes env(safe-area-inset-*) real, so the top bars and the tab bar
+  // keep clear of the notch and the home bar (iPhone back arrow, Nov 30).
+  viewportFit: "cover",
 };
 
 // Organization branding (colors, fonts, button shape, logo/icon) is
@@ -60,7 +65,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [theme, teamWordsHint] = await Promise.all([getViewerOrgTheme(), getTeamWordsHint()]);
+  const [theme, teamWordsHint, embedded] = await Promise.all([getViewerOrgTheme(), getTeamWordsHint(), isEmbeddedRequest()]);
   const cssVars = orgThemeToCssVars(theme);
   // Which remembered workspace this look was made for; the coach area compares it with the cookie after each page change (components/shared/org-theme-sync.tsx).
   const workspaceGroup = decodeWorkspaceCookie((await cookies()).get(LAST_WORKSPACE_GROUP_COOKIE)?.value) ?? "";
@@ -100,6 +105,9 @@ export default async function RootLayout({
         </Suspense>
         <AddToHomeScreenPrompt />
         <LoadingWatchdog />
+        {/* A way back on every phone page that is not a main tab (Ron, Nov 30: an iPhone home-screen app has no back button), and the iPhone's top safe area. Not in a
+            workspace pane (it is a page inside a page there). The coach shell hosts the same arrow in its own top bar, which hides this one (app/globals.css). */}
+        {!embedded && <PhoneBackBar />}
         <TeamWordsHintProvider hint={teamWordsHint}>{children}</TeamWordsHintProvider>
         <LegalReacceptGate />
         <TimezoneCapture />

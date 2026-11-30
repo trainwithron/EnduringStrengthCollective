@@ -474,3 +474,9 @@ textarea[class*="border-steel"] {
     overflow-wrap: anywhere;
   }
 }
+
+/* The phone back arrow (components/shared/phone-back.tsx): a page whose shell puts the arrow in its own top bar (the coach shell) hides the root bar, so there is
+   only ever one arrow and one top safe area. */
+body:has([data-phone-back-host]) [data-phone-back-bar] {
+  display: none;
+}

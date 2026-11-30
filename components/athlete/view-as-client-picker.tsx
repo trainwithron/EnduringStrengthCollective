@@ -169,7 +169,7 @@ export function ViewAsClientPicker({ onClose }: { onClose: () => void }) {
 
   if (pendingClient) {
     return (
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="View as client" className="fixed inset-0 z-40 bg-graphite text-chalk font-body flex flex-col">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="View as client" className="fixed inset-0 z-40 bg-graphite text-chalk font-body flex flex-col pt-[env(safe-area-inset-top)]">
         <header className="px-5 pt-8 pb-4 border-b border-steel/20 flex items-center justify-between gap-3">
           <h1 className="font-display font-bold text-2xl uppercase leading-none">View as {pendingClient.fullName}?</h1>
           <button
@@ -208,7 +208,7 @@ export function ViewAsClientPicker({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="View as client" className="fixed inset-0 z-40 bg-graphite text-chalk font-body flex flex-col">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="View as client" className="fixed inset-0 z-40 bg-graphite text-chalk font-body flex flex-col pt-[env(safe-area-inset-top)]">
       <header className="px-5 pt-8 pb-4 border-b border-steel/20 flex items-center justify-between gap-3">
         <h1 className="font-display font-bold text-2xl uppercase leading-none">View as Client</h1>
         <button type="button" onClick={onClose} aria-label="Close" className="text-steel active:text-rust-ink">

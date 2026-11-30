@@ -158,7 +158,7 @@ export function ProgramImportPanel({
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Import program">
+    <div className="fixed inset-0 z-50 flex justify-end pt-[env(safe-area-inset-top)]" role="dialog" aria-modal="true" aria-label="Import program">
       <button type="button" aria-label="Close" tabIndex={-1} onClick={() => void close()} className="hidden md:block flex-1 bg-black/60" />
       <div className="w-full md:w-3/4 h-full overflow-y-auto bg-graphite border-l border-steel/20 p-4 md:p-6">
         <div className="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-steel/20">

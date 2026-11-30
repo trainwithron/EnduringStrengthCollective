@@ -34,6 +34,9 @@ import { MessageCoachLink } from "@/components/athlete/message-coach-link";
 import { WithdrawRequestButton } from "@/components/athlete/withdraw-request-button";
 import { MarkAttendedControl, type CreditState } from "@/components/coach/mark-attended-control";
 import { RescheduleSlotButton } from "@/components/athlete/reschedule-slot-button";
+import { RescheduleDayNav } from "@/components/athlete/reschedule-day-nav";
+import { findNextOpenDay } from "@/lib/next-open-day-server";
+import { noTimesLine, shortDayLabel } from "@/lib/next-open-day";
 import { RequestSlotButton } from "@/components/athlete/request-slot-button";
 import { RequestDifferentTime } from "@/components/athlete/request-different-time";
 import { BottomTabBar } from "@/components/athlete/bottom-tab-bar";
@@ -183,6 +186,9 @@ export default async function CoachDayDetailPage(
     // The coach's time zone, which the open times below are shown in. Declared here, not inside the block that reads it: the times are drawn outside that block, and there
     // `timezone` meant the coach branch's own one further down, read before it is set (every client day with an open time crashed, Oct 6 to Oct 27).
     let timezone = DEFAULT_COACH_TIMEZONE;
+    // For a day with nothing to pick (Nov 30): whether the coach has hours on this weekday at all, and what finding the next day with times needs.
+    let dayHasHours = false;
+    let nextOpenArgs: { windows: Parameters<typeof findNextOpenDay>[1]["windows"]; minimumNoticeHours: number; bufferMinutes: number } | null = null;
 
     if (coachMembership) {
       // Wave 1: none of these five depend on each other — coachProfile's
@@ -269,6 +275,8 @@ export default async function CoachDayDetailPage(
       dayEndUtc = zonedDayEnd;
       const bufferMinutes = policyRow?.buffer_minutes ?? 0;
       const minimumNoticeHours = policyRow?.minimum_notice_hours ?? 0;
+      dayHasHours = windows.some((w) => w.weekday === date.getDay());
+      nextOpenArgs = { windows, minimumNoticeHours, bufferMinutes };
 
       // Wave 2: both need timezone from wave 1, but not each other.
       const [blockedRangesFromExceptions, { data: bookingRows }, busyRanges] = await Promise.all([
@@ -314,7 +322,7 @@ export default async function CoachDayDetailPage(
         date,
         windows,
         blockedRanges,
-        bookings: bufferBlockingBookings,
+        bookings: bufferBlockingBookings.filter((b) => b.id !== reschedulingBooking?.id),
         bufferMinutes,
         timezone,
         excludeStarts: new Set(slots.map((s) => s.start.getTime())),
@@ -404,8 +412,17 @@ export default async function CoachDayDetailPage(
     const calendarHref = `/groups/${params.groupId}/calendar`;
     // While a session is being moved, Back keeps the move alive: the month opens on this day's month with the session still being rescheduled.
     const backHref = reschedulingBooking ? `${calendarHref}?month=${params.date.slice(0, 7)}&reschedule=${reschedulingBooking.id}` : calendarHref;
-    // In request mode, a day whose regular times are all taken still has the "Ask for a different time" form under the list.
-    const askBelow = bookingMode === "request" && !reschedulingBooking && customStarts.length > 0;
+    // In request mode, a day whose regular times are all taken still has the "Ask for a different time" form under the list; while moving a session too (Nov 30: it asks to move
+    // that session, request_booking_move, which accepts any time inside the coach's hours).
+    const askBelow = bookingMode === "request" && customStarts.length > 0;
+    // Nothing to pick on this day: the next day that has times (Nov 30), unless the coach schedules everyone or is fully booked (those lines say what to do).
+    const nextOpenDay =
+      coachMembership && nextOpenArgs && slots.length === 0 && !askBelow && bookingMode !== "coach_schedules" && !fullyBooked
+        ? await findNextOpenDay(supabase, { coachId: coachMembership.profile_id, fromDateKey: params.date, timezone, ignoreBookingId: reschedulingBooking?.id ?? null, ...nextOpenArgs })
+        : null;
+    const nextOpenHref = nextOpenDay ? `${calendarHref}/${nextOpenDay}${reschedulingBooking ? `?reschedule=${reschedulingBooking.id}` : ""}` : null;
+    // No "Day before" into the past while moving (nothing there can be picked).
+    const todayOnCoachClock = dateKeyInZone(timezone);
     // This day's workouts on the client's one Calendar: every dated program's workout for the day, one the coach put on this day, and anything logged (lib/client-calendar.ts).
     const dayTz = await getGroupCoachTimezone(supabase, params.groupId);
     const dayWorkouts = (
@@ -455,9 +472,10 @@ export default async function CoachDayDetailPage(
           {reschedulingBooking && (
             // One line (CL16, Nov 21: a two-to-three sentence paragraph sat above the times).
             <p className="font-body text-xs text-rust-ink mt-2" data-reschedule-line>
-              {rescheduleLine(new Date(reschedulingBooking.start_at), bookingMode === "request")}
+              {rescheduleLine(new Date(reschedulingBooking.start_at), bookingMode === "request", timezone)}
             </p>
           )}
+          {reschedulingBooking && <RescheduleDayNav prevHref={params.date > todayOnCoachClock ? swipe.prev : null} nextHref={swipe.next} monthHref={backHref} />}
         </header>
 
         {!reschedulingBooking && dayWorkouts.length > 0 && (
@@ -499,7 +517,15 @@ export default async function CoachDayDetailPage(
                   ? "The regular times are taken today. Ask for a different time below."
                   : fullyBooked
                     ? `${fullyBooked}. Message your coach to ask for a time.`
-                    : "No open hours on this day. Message your coach to ask for a time."}
+                    : noTimesLine(dayHasHours, nextOpenDay)}
+              {nextOpenHref && nextOpenDay && (
+                <>
+                  <br />
+                  <Link href={nextOpenHref} className="inline-flex items-center min-h-11 font-body text-sm font-semibold text-rust-ink" data-next-open-day>
+                    See {shortDayLabel(nextOpenDay)} &rarr;
+                  </Link>
+                </>
+              )}
               {!askBelow && (
                 <>
                   <br />
@@ -629,11 +655,12 @@ export default async function CoachDayDetailPage(
               ))}
             </div>
           )}
-          {bookingMode === "request" && !reschedulingBooking && coachMembership && customStarts.length > 0 && (
+          {bookingMode === "request" && coachMembership && customStarts.length > 0 && (
             <RequestDifferentTime
               coachId={coachMembership.profile_id}
               athleteId={athleteId}
               groupId={params.groupId}
+              moveBookingId={reschedulingBooking?.id ?? null}
               sessionMinutes={customStarts[0]?.durationMinutes ?? null}
               options={customStarts.map((o) => ({
                 startAt: o.start.toISOString(),

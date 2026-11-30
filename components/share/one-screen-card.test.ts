@@ -42,7 +42,8 @@ describe("one-screen card rules", () => {
     expect(page).toContain("pickSeededFunLine(funFacts, params.postId, { faith: shared.authorFaithOn, kg: imageInput.weightUnit === \"kg\" })");
   });
   it("the page gives the card the visible screen and keeps the rest below it", () => {
-    expect(page).toContain("h-[100dvh]");
+    // the visible screen under the iPhone top safe area, which the root bar now holds (Nov 30)
+    expect(page).toContain("h-[calc(100dvh-env(safe-area-inset-top))]");
     expect(page).toContain("env(safe-area-inset-bottom)");
     // ONE card (Oct 23): no second summary card below; only the owner's Customize your card
     expect(page).not.toContain('id="full-workout"');

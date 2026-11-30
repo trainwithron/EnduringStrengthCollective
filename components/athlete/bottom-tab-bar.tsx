@@ -8,6 +8,7 @@ import { createBrowserClient } from "@/lib/supabase/client";
 import { hasSocialTabAccess } from "@/lib/social-access";
 import { usePushStatus } from "@/lib/use-push-status";
 import { mySpaceHref } from "@/lib/my-space-target";
+import { setPhoneShellInfo } from "@/components/shared/phone-back";
 
 // Home/Workout merge (mobile_home_workout_tab_merge_idea.md, locked
 // 2026-09-14): Home itself is now today's workout — a hero CTA at the
@@ -43,6 +44,11 @@ export function BottomTabBar({
   spacer?: boolean;
 }) {
   const pathname = usePathname();
+  // Tells the phone back arrow (components/shared/phone-back.tsx) whether this page is none of the five tabs, and where the coach's own phone home is.
+  useEffect(() => {
+    setPhoneShellInfo({ noTabLit: activeOverride === null, home: variant === "own" ? homeHref ?? mySpaceHref(null) : null });
+    return () => setPhoneShellInfo(null);
+  }, [activeOverride, variant, homeHref]);
   // A small dot on Settings while notifications could be switched on but aren't — the way to
   // reach the toggle is right there. Not shown where the device can't do push at all.
   const { state: pushState } = usePushStatus();

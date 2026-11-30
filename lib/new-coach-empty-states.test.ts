@@ -8,7 +8,8 @@ describe("a client facing a day with nothing to book", () => {
   it("is told to message the coach, with a button, on both day pages", () => {
     for (const f of ["app/(coach)/groups/[groupId]/calendar/[date]/page.tsx", "app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx"]) {
       const src = read(f);
-      expect(src, f).toContain("No open hours on this day. Message your coach to ask for a time.");
+      // Nov 30: the line says whether the coach has hours that day, and points to the next day with times (lib/next-open-day.ts); with none found it still says to message
+      expect(src, f).toContain("noTimesLine(dayHasHours, nextOpenDay)");
       expect(src, f).toContain("<MessageCoachLink groupId={params.groupId} />");
     }
     expect(read("components/athlete/message-coach-link.tsx")).toContain("/groups/${groupId}/messages");
