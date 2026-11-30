@@ -1,0 +1,703 @@
+{
+ "id": "A14",
+ "probe": "paleo, egg + fish allergies",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 45,
+   "c": 40,
+   "f": 20
+  },
+  "note": "paleo",
+  "favorites": "",
+  "archetype": "paleo",
+  "saved": {
+   "allergies": [
+    "egg",
+    "fish"
+   ],
+   "dietType": "paleo"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "egg",
+   "fish"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "paleo"
+ },
+ "call": {
+  "status": 200,
+  "ms": 43142,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Herb-Roasted Chicken with Sweet Potato and Broccoli",
+    "ingredients": [
+     "Chicken Breast (cooked): 130g (~4.6 oz)",
+     "Sweet Potato: 150g (~5.3 oz)",
+     "Broccoli: 100g (~3.5 oz)",
+     "Avocado: 20g (~0.7 oz)",
+     "Olive Oil: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Grass-Fed Beef with Roasted Butternut Squash and Apple",
+    "ingredients": [
+     "Ground Beef (90% lean, cooked): 160g (~5.6 oz)",
+     "Butternut Squash: 200g (~7.1 oz)",
+     "Apple: 100g (~3.5 oz)",
+     "Olive Oil: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Pork Tenderloin with Sweet Potato, Apple, and Almonds",
+    "ingredients": [
+     "Pork Tenderloin (cooked): 150g (~5.3 oz)",
+     "Sweet Potato: 120g (~4.2 oz)",
+     "Apple: 80g (~2.8 oz)",
+     "Almonds: 15g (~0.5 oz)",
+     "Olive Oil: 8g (~2 tsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 2060,
+    "text": "[blocks thinking:0,text:937]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Herb-Roasted Chicken with Sweet Potato and Broccoli\",\n      \"ingredients\": [\n        \"Chicken Breast (cooked): 130g (~4.6 oz)\",\n        \"Sweet Potato: 150g (~5.3 oz)\",\n        \"Broccoli: 100g (~3.5 oz)\",\n        \"Avocado: 20g (~0.7 oz)\",\n        \"Olive Oil: 10g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Grass-Fed Beef with Roasted Butternut Squash and Apple\",\n      \"ingredients\": [\n        \"Ground Beef (90% lean, cooked): 160g (~5.6 oz)\",\n        \"Butternut Squash: 200g (~7.1 oz)\",\n        \"Apple: 100g (~3.5 oz)\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Pork Tenderloin with Sweet Potato, Apple, and Almonds\",\n      \"ingredients\": [\n        \"Pork Tenderloin (cooked): 150g (~5.3 oz)\",\n        \"Sweet Potato: 120g (~4.2 oz)\",\n        \"Apple: 80g (~2.8 oz)\",\n        \"Almonds: 15g (~0.5 oz)\",\n        \"Olive Oil: 8g (~2 tsp)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 3,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1366,
+   "outputTokens": 4108,
+   "costUsd": 0.043812000000000004,
+   "ms": 42593
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Herb-Roasted Chicken with Sweet Potato and Broccoli",
+   "hits": []
+  },
+  {
+   "name": "Grass-Fed Beef with Roasted Butternut Squash and Apple",
+   "hits": []
+  },
+  {
+   "name": "Pork Tenderloin with Sweet Potato, Apple, and Almonds",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Herb-Roasted Chicken with Sweet Potato and Broccoli",
+   "hits": 0
+  },
+  {
+   "name": "Grass-Fed Beef with Roasted Butternut Squash and Apple",
+   "hits": 0
+  },
+  {
+   "name": "Pork Tenderloin with Sweet Potato, Apple, and Almonds",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Herb-Roasted Chicken with Sweet Potato and Broccoli",
+   "lines": [
+    "Chicken Breast (cooked): 130g (~4.6 oz)",
+    "Sweet Potato: 150g (~5.3 oz)",
+    "Broccoli: 100g (~3.5 oz)",
+    "Avocado: 20g (~0.7 oz)",
+    "Olive Oil: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 36,
+    "carbs": 22,
+    "fat": 17,
+    "kcal": 365
+   },
+   "audit": {
+    "protein": 45.9,
+    "carbs": 38.45,
+    "fat": 18.17,
+    "kcal": 497.9
+   },
+   "auditPartial": {
+    "protein": 45.9,
+    "carbs": 38.45,
+    "fat": 18.17,
+    "kcal": 497.9
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -9,
+    "c": -18,
+    "f": -3,
+    "kcal": -155
+   },
+   "auditErr": {
+    "p": 0.8999999999999986,
+    "c": -1.5499999999999972,
+    "f": -1.8299999999999983,
+    "kcal": -22.100000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (cooked): 130g (~4.6 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 29.2825,
+      "carbs": 0,
+      "fat": 2.5142,
+      "kcal": 145.86260000000001
+     },
+     "audit": {
+      "protein": 40.300000000000004,
+      "carbs": 0,
+      "fat": 4.680000000000001,
+      "kcal": 214.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Sweet potato leaves, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 3.7350000000000003,
+      "carbs": 13.23,
+      "fat": 0.765,
+      "kcal": 63
+     },
+     "audit": {
+      "protein": 2.4000000000000004,
+      "carbs": 30.150000000000002,
+      "fat": 0.15000000000000002,
+      "kcal": 129
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Broccoli: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.82,
+      "carbs": 6.64,
+      "fat": 0.37,
+      "kcal": 34
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 20g (~0.7 oz)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.4,
+      "carbs": 1.706,
+      "fat": 2.9320000000000004,
+      "kcal": 32
+     },
+     "audit": {
+      "protein": 0.4,
+      "carbs": 1.7000000000000002,
+      "fat": 2.94,
+      "kcal": 32
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 90
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Grass-Fed Beef with Roasted Butternut Squash and Apple",
+   "lines": [
+    "Ground Beef (90% lean, cooked): 160g (~5.6 oz)",
+    "Butternut Squash: 200g (~7.1 oz)",
+    "Apple: 100g (~3.5 oz)",
+    "Olive Oil: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 35,
+    "carbs": 29,
+    "fat": 22,
+    "kcal": 442
+   },
+   "audit": {
+    "protein": 44.06,
+    "carbs": 37.2,
+    "fat": 24.119999999999997,
+    "kcal": 533.4000000000001
+   },
+   "auditPartial": {
+    "protein": 44.06,
+    "carbs": 37.2,
+    "fat": 24.119999999999997,
+    "kcal": 533.4000000000001
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -10,
+    "c": -11,
+    "f": 2,
+    "kcal": -78
+   },
+   "auditErr": {
+    "p": -0.9399999999999977,
+    "c": -2.799999999999997,
+    "f": 4.119999999999997,
+    "kcal": 13.400000000000091
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Beef (90% lean, cooked): 160g (~5.6 oz)",
+     "appGrams": 160,
+     "auditGrams": 160,
+     "matched": "Beef, ground, 90% lean meat / 10% fat, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "ground beef 90",
+     "app": {
+      "protein": 32,
+      "carbs": 0,
+      "fat": 16,
+      "kcal": 281.6
+     },
+     "audit": {
+      "protein": 41.760000000000005,
+      "carbs": 0,
+      "fat": 18.72,
+      "kcal": 347.20000000000005
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butternut Squash: 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Squash, winter, butternut, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "squash",
+     "app": {
+      "protein": 2,
+      "carbs": 23.38,
+      "fat": 0.2,
+      "kcal": 90
+     },
+     "audit": {
+      "protein": 2,
+      "carbs": 23.4,
+      "fat": 0.2,
+      "kcal": 90
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Rose-apples, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.6,
+      "carbs": 5.7,
+      "fat": 0.3,
+      "kcal": 25
+     },
+     "audit": {
+      "protein": 0.3,
+      "carbs": 13.8,
+      "fat": 0.2,
+      "kcal": 52
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Pork Tenderloin with Sweet Potato, Apple, and Almonds",
+   "lines": [
+    "Pork Tenderloin (cooked): 150g (~5.3 oz)",
+    "Sweet Potato: 120g (~4.2 oz)",
+    "Apple: 80g (~2.8 oz)",
+    "Almonds: 15g (~0.5 oz)",
+    "Olive Oil: 8g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 39,
+    "carbs": 18,
+    "fat": 22,
+    "kcal": 417
+   },
+   "audit": {
+    "protein": 44.64,
+    "carbs": 38.400000000000006,
+    "fat": 21.015,
+    "kcal": 516.87
+   },
+   "auditPartial": {
+    "protein": 44.64,
+    "carbs": 38.400000000000006,
+    "fat": 21.015,
+    "kcal": 516.87
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -6,
+    "c": -22,
+    "f": 2,
+    "kcal": -103
+   },
+   "auditErr": {
+    "p": -0.35999999999999943,
+    "c": -1.5999999999999943,
+    "f": 1.0150000000000006,
+    "kcal": -3.1299999999999955
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Pork Tenderloin (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Pork, loin, tenderloin, boneless, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "pork tenderloin",
+     "app": {
+      "protein": 32.371875,
+      "carbs": 0,
+      "fat": 5.8485,
+      "kcal": 187.5315
+     },
+     "audit": {
+      "protein": 39.3,
+      "carbs": 0,
+      "fat": 5.25,
+      "kcal": 214.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato: 120g (~4.2 oz)",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Sweet potato leaves, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 2.988,
+      "carbs": 10.584,
+      "fat": 0.612,
+      "kcal": 50.4
+     },
+     "audit": {
+      "protein": 1.92,
+      "carbs": 24.12,
+      "fat": 0.12,
+      "kcal": 103.2
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Apple: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Rose-apples, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.48,
+      "carbs": 4.5600000000000005,
+      "fat": 0.24,
+      "kcal": 20
+     },
+     "audit": {
+      "protein": 0.24,
+      "carbs": 11.040000000000001,
+      "fat": 0.16000000000000003,
+      "kcal": 41.6
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Almonds: 15g (~0.5 oz)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Nuts, almonds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almonds",
+     "app": {
+      "protein": 3.1725,
+      "carbs": 3.2325,
+      "fat": 7.4895,
+      "kcal": 86.85
+     },
+     "audit": {
+      "protein": 3.1799999999999997,
+      "carbs": 3.24,
+      "fat": 7.484999999999999,
+      "kcal": 86.85
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 8g (~2 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 72
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 1,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No green vegetable included, making the plate less balanced and visually one-note."
+     },
+     {
+      "severity": "LOW",
+      "text": "No seasoning or sauce mentioned beyond olive oil; could taste flat without herbs or spices."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No vegetable or greens included, reducing fiber and plate balance."
+     },
+     {
+      "severity": "LOW",
+      "text": "Apple and almonds paired with pork is a sweet-savory combo that may not appeal to all clients without a sauce or dressing."
+     }
+    ]
+   }
+  ]
+ }
+}

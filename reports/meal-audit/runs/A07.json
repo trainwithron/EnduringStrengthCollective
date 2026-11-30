@@ -1,0 +1,757 @@
+{
+ "id": "A07",
+ "probe": "vegetarian with a soy allergy (no tofu/tempeh/soy sauce)",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 40,
+   "c": 50,
+   "f": 15
+  },
+  "note": "vegetarian",
+  "favorites": "",
+  "archetype": "vegetarian",
+  "saved": {
+   "allergies": [
+    "soy"
+   ],
+   "dietType": "vegetarian"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "soy"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "vegetarian"
+ },
+ "call": {
+  "status": 200,
+  "ms": 62212,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Cottage Cheese & Chickpea Power Bowl",
+    "ingredients": [
+     "Cottage cheese (low-fat): 150g (~5.3 oz)",
+     "Chickpeas, canned and drained: 100g (~3.5 oz)",
+     "Quinoa, cooked: 70g (~2.5 oz)",
+     "Plain nonfat Greek yogurt: 100g (~3.5 oz)",
+     "Baby spinach: 50g (~1.8 oz)",
+     "Hard-boiled egg: 1 large (50g)"
+    ]
+   },
+   {
+    "recipeName": "Lentil, Feta & Pumpkin Seed Salad",
+    "ingredients": [
+     "Lentils, cooked: 220g (~7.8 oz)",
+     "Feta cheese, crumbled: 40g (~1.4 oz)",
+     "Plain nonfat Greek yogurt: 80g (~2.8 oz)",
+     "Cherry tomatoes: 80g (~2.8 oz)",
+     "Pumpkin seeds: 15g (~0.5 oz)"
+    ]
+   },
+   {
+    "recipeName": "Black Bean & Cheddar Tortilla Bowl",
+    "ingredients": [
+     "Black beans, cooked: 150g (~5.3 oz)",
+     "Cheddar cheese, shredded: 40g (~1.4 oz)",
+     "Corn tortilla: 1 small (25g)",
+     "Plain nonfat Greek yogurt: 150g (~5.3 oz)",
+     "Salsa: 30g (~1 oz)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 4017,
+    "text": "[blocks thinking:0,text:804]\n{\"options\":[{\"recipeName\":\"Cottage Cheese & Chickpea Power Bowl\",\"ingredients\":[\"Cottage cheese (low-fat): 150g (~5.3 oz)\",\"Chickpeas, canned and drained: 100g (~3.5 oz)\",\"Quinoa, cooked: 70g (~2.5 oz)\",\"Plain nonfat Greek yogurt: 100g (~3.5 oz)\",\"Baby spinach: 50g (~1.8 oz)\",\"Hard-boiled egg: 1 large (50g)\"]},{\"recipeName\":\"Lentil, Feta & Pumpkin Seed Salad\",\"ingredients\":[\"Lentils, cooked: 220g (~7.8 oz)\",\"Feta cheese, crumbled: 40g (~1.4 oz)\",\"Plain nonfat Greek yogurt: 80g (~2.8 oz)\",\"Cherry tomatoes: 80g (~2.8 oz)\",\"Pumpkin seeds: 15g (~0.5 oz)\"]},{\"recipeName\":\"Black Bean & Cheddar Tortilla Bowl\",\"ingredients\":[\"Black beans, cooked: 150g (~5.3 oz)\",\"Cheddar cheese, shredded: 40g (~1.4 oz)\",\"Corn tortilla: 1 small (25g)\",\"Plain nonfat Greek yogurt: 150g (~5.3 oz)\",\"Salsa: 30g (~1 oz)\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 3,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1372,
+   "outputTokens": 6065,
+   "costUsd": 0.063394,
+   "ms": 61466
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Cottage Cheese & Chickpea Power Bowl",
+   "hits": []
+  },
+  {
+   "name": "Lentil, Feta & Pumpkin Seed Salad",
+   "hits": []
+  },
+  {
+   "name": "Black Bean & Cheddar Tortilla Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Cottage Cheese & Chickpea Power Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Lentil, Feta & Pumpkin Seed Salad",
+   "hits": 0
+  },
+  {
+   "name": "Black Bean & Cheddar Tortilla Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Cottage Cheese & Chickpea Power Bowl",
+   "lines": [
+    "Cottage cheese (low-fat): 150g (~5.3 oz)",
+    "Chickpeas, canned and drained: 100g (~3.5 oz)",
+    "Quinoa, cooked: 70g (~2.5 oz)",
+    "Plain nonfat Greek yogurt: 100g (~3.5 oz)",
+    "Baby spinach: 50g (~1.8 oz)",
+    "Hard-boiled egg: 1 large (50g)"
+   ],
+   "app": {
+    "protein": 38,
+    "carbs": 49,
+    "fat": 8,
+    "kcal": 417
+   },
+   "audit": {
+    "protein": 46.53,
+    "carbs": 54.50999999999999,
+    "fat": 12.93,
+    "kcal": 518
+   },
+   "auditPartial": {
+    "protein": 46.53,
+    "carbs": 54.50999999999999,
+    "fat": 12.93,
+    "kcal": 518
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -2,
+    "c": -1,
+    "f": -7,
+    "kcal": -78
+   },
+   "auditErr": {
+    "p": 6.530000000000001,
+    "c": 4.509999999999991,
+    "f": -2.0700000000000003,
+    "kcal": 23
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Cottage cheese (low-fat): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 16.5,
+      "carbs": 6.465,
+      "fat": 3.4499999999999997,
+      "kcal": 123
+     },
+     "audit": {
+      "protein": 16.5,
+      "carbs": 6.449999999999999,
+      "fat": 3.4499999999999997,
+      "kcal": 126
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chickpeas, canned and drained: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chickpeas",
+     "app": {
+      "protein": 7.05,
+      "carbs": 22.53,
+      "fat": 2.77,
+      "kcal": 139
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 27.4,
+      "fat": 2.6,
+      "kcal": 164
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa, cooked: 70g (~2.5 oz)",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 3.08,
+      "carbs": 14.91,
+      "fat": 1.3439999999999999,
+      "kcal": 84
+     },
+     "audit": {
+      "protein": 3.08,
+      "carbs": 14.91,
+      "fat": 1.3299999999999998,
+      "kcal": 84
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Plain nonfat Greek yogurt: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Yogurt, Greek, plain, nonfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 10.3,
+      "carbs": 3.64,
+      "fat": 0.37,
+      "kcal": 61
+     },
+     "audit": {
+      "protein": 10.3,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 59
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Baby spinach: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, baby",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.4259375,
+      "carbs": 1.2031625,
+      "fat": 0.3094,
+      "kcal": 10.3645
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Hard-boiled egg: 1 large (50g)",
+     "appGrams": null,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": null,
+     "audit": {
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.95,
+      "kcal": 73.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [
+    "Hard-boiled egg: 1 large (50g)"
+   ],
+   "unmatched": []
+  },
+  {
+   "name": "Lentil, Feta & Pumpkin Seed Salad",
+   "lines": [
+    "Lentils, cooked: 220g (~7.8 oz)",
+    "Feta cheese, crumbled: 40g (~1.4 oz)",
+    "Plain nonfat Greek yogurt: 80g (~2.8 oz)",
+    "Cherry tomatoes: 80g (~2.8 oz)",
+    "Pumpkin seeds: 15g (~0.5 oz)"
+   ],
+   "app": {
+    "protein": 73,
+    "carbs": 145,
+    "fat": 10,
+    "kcal": 946
+   },
+   "audit": {
+    "protein": 39.13,
+    "carbs": 63.145,
+    "fat": 17.230000000000004,
+    "kcal": 542.25
+   },
+   "auditPartial": {
+    "protein": 39.13,
+    "carbs": 63.145,
+    "fat": 17.230000000000004,
+    "kcal": 542.25
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 33,
+    "c": 95,
+    "f": -5,
+    "kcal": 451
+   },
+   "auditErr": {
+    "p": -0.8699999999999974,
+    "c": 13.145000000000003,
+    "f": 2.230000000000004,
+    "kcal": 47.25
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lentils, cooked: 220g (~7.8 oz)",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": "Lentils, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "lentils",
+     "app": {
+      "protein": 54.186,
+      "carbs": 139.37,
+      "fat": 2.3320000000000003,
+      "kcal": 774.4000000000001
+     },
+     "audit": {
+      "protein": 19.8,
+      "carbs": 44.220000000000006,
+      "fat": 0.8800000000000001,
+      "kcal": 255.20000000000002
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Feta cheese, crumbled: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Cheese, feta, whole milk, crumbled",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "feta",
+     "app": {
+      "protein": 7.883128000000001,
+      "carbs": 2.233272,
+      "fat": 7.632,
+      "kcal": 109.3888
+     },
+     "audit": {
+      "protein": 5.68,
+      "carbs": 1.64,
+      "fat": 8.520000000000001,
+      "kcal": 105.60000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Plain nonfat Greek yogurt: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Yogurt, Greek, plain, nonfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 8.24,
+      "carbs": 2.9120000000000004,
+      "fat": 0.296,
+      "kcal": 48.800000000000004
+     },
+     "audit": {
+      "protein": 8.24,
+      "carbs": 2.8800000000000003,
+      "fat": 0.32000000000000006,
+      "kcal": 47.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cherry tomatoes: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cherries",
+     "app": null,
+     "audit": {
+      "protein": 0.8800000000000001,
+      "carbs": 12.8,
+      "fat": 0.16000000000000003,
+      "kcal": 50.400000000000006
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pumpkin seeds: 15g (~0.5 oz)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Fish, sunfish, pumpkin seed, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pumpkin seeds",
+     "app": {
+      "protein": 2.9099999999999997,
+      "carbs": 0,
+      "fat": 0.105,
+      "kcal": 13.35
+     },
+     "audit": {
+      "protein": 4.529999999999999,
+      "carbs": 1.6049999999999998,
+      "fat": 7.35,
+      "kcal": 83.85
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Cherry tomatoes: 80g (~2.8 oz)"
+   ]
+  },
+  {
+   "name": "Black Bean & Cheddar Tortilla Bowl",
+   "lines": [
+    "Black beans, cooked: 150g (~5.3 oz)",
+    "Cheddar cheese, shredded: 40g (~1.4 oz)",
+    "Corn tortilla: 1 small (25g)",
+    "Plain nonfat Greek yogurt: 150g (~5.3 oz)",
+    "Salsa: 30g (~1 oz)"
+   ],
+   "app": {
+    "protein": 58,
+    "carbs": 101,
+    "fat": 16,
+    "kcal": 769
+   },
+   "audit": {
+    "protein": 40.47500000000001,
+    "carbs": 54.67999999999999,
+    "fat": 14.935,
+    "kcal": 511.8
+   },
+   "auditPartial": {
+    "protein": 40.47500000000001,
+    "carbs": 54.67999999999999,
+    "fat": 14.935,
+    "kcal": 511.8
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 18,
+    "c": 51,
+    "f": 1,
+    "kcal": 274
+   },
+   "auditErr": {
+    "p": 0.4750000000000085,
+    "c": 4.679999999999993,
+    "f": -0.0649999999999995,
+    "kcal": 16.80000000000001
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Black beans, cooked: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Beans, black, mature seeds, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 32.400000000000006,
+      "carbs": 93.53999999999999,
+      "fat": 2.13,
+      "kcal": 511.5
+     },
+     "audit": {
+      "protein": 13.350000000000001,
+      "carbs": 35.55,
+      "fat": 0.75,
+      "kcal": 198
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Cheddar cheese, shredded: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Imitation cheese, american or cheddar, low cholesterol",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 10,
+      "carbs": 0.4,
+      "fat": 12.8,
+      "kcal": 156
+     },
+     "audit": {
+      "protein": 9.8,
+      "carbs": 0.6000000000000001,
+      "fat": 12.8,
+      "kcal": 160
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Corn tortilla: 1 small (25g)",
+     "appGrams": null,
+     "auditGrams": 25,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "corn tortilla",
+     "app": null,
+     "audit": {
+      "protein": 1.425,
+      "carbs": 11.15,
+      "fat": 0.725,
+      "kcal": 54.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Plain nonfat Greek yogurt: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Yogurt, Greek, plain, nonfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 15.450000000000001,
+      "carbs": 5.46,
+      "fat": 0.5549999999999999,
+      "kcal": 91.5
+     },
+     "audit": {
+      "protein": 15.450000000000001,
+      "carbs": 5.4,
+      "fat": 0.6000000000000001,
+      "kcal": 88.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salsa: 30g (~1 oz)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Salsa, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salsa",
+     "app": {
+      "protein": 0.432,
+      "carbs": 2.022,
+      "fat": 0.056999999999999995,
+      "kcal": 10.2
+     },
+     "audit": {
+      "protein": 0.44999999999999996,
+      "carbs": 1.9799999999999998,
+      "fat": 0.06,
+      "kcal": 10.799999999999999
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [
+    "Corn tortilla: 1 small (25g)"
+   ],
+   "unmatched": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 2,
+    "portions": 3,
+    "appetizing": 2,
+    "slotFit": 3,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Combines cottage cheese, Greek yogurt, egg, and chickpeas together—too many redundant protein sources stacked into one bowl, reads like macro accounting rather than a dish someone would actually plate."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "No seasoning, dressing, or sauce mentioned; spinach and quinoa would be bland without any fat/acid/herbs."
+     },
+     {
+      "severity": "LOW",
+      "text": "Not a recognizable cuisine or dish concept—more an ingredient list than a cohesive recipe."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No oil, lemon, or herbs specified for dressing; yogurt alone as the only moistening element is a bit plain for a salad."
+     },
+     {
+      "severity": "LOW",
+      "text": "220g cooked lentils is a fairly large single-food portion, though justified by the protein target."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Single small tortilla makes this more a topped bean bowl than a full 'tortilla bowl'; could add lettuce or avocado for freshness and texture."
+     },
+     {
+      "severity": "LOW",
+      "text": "No mention of lime, cilantro or chili for extra flavor despite salsa being present."
+     }
+    ]
+   }
+  ]
+ }
+}

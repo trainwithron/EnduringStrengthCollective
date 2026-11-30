@@ -1,0 +1,650 @@
+{
+ "id": "A13",
+ "probe": "paleo breakfast, lactose intolerant (saved)",
+ "request": {
+  "slot": "breakfast",
+  "target": {
+   "p": 35,
+   "c": 45,
+   "f": 15
+  },
+  "note": "paleo",
+  "favorites": "",
+  "archetype": "paleo",
+  "saved": {
+   "intolerances": [
+    "lactose"
+   ],
+   "dietType": "paleo"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [
+   "lactose"
+  ],
+  "dislikes": [],
+  "dietType": "paleo"
+ },
+ "call": {
+  "status": 200,
+  "ms": 18504,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Egg White & Sweet Potato Hash with Berries",
+    "ingredients": [
+     "Egg whites: 200g (~6.8 oz)",
+     "Whole egg: 1 large (50g)",
+     "Sweet potato, diced and sautéed: 150g (~5.3 oz)",
+     "Blueberries: 50g (~1.8 oz)",
+     "Olive oil (for cooking): 5g"
+    ]
+   },
+   {
+    "recipeName": "Turkey Breakfast Skillet with Sweet Potato & Avocado",
+    "ingredients": [
+     "Ground turkey breast (99% lean): 150g (~5.3 oz)",
+     "Sweet potato, diced: 80g (~2.8 oz)",
+     "Banana: 100g (~3.5 oz)",
+     "Avocado: 30g (~1 oz)",
+     "Macadamia nuts, chopped: 10g"
+    ]
+   },
+   {
+    "recipeName": "Smoked Salmon & Eggs with Mixed Fruit",
+    "ingredients": [
+     "Smoked salmon: 100g (~3.5 oz)",
+     "Whole eggs: 2 large (100g)",
+     "Orange, sliced: 150g (~5.3 oz)",
+     "Mango, diced: 100g (~3.5 oz)",
+     "Blueberries: 50g (~1.8 oz)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 1729,
+    "text": "[blocks thinking:0,text:731]\n{\"options\":[{\"recipeName\":\"Egg White & Sweet Potato Hash with Berries\",\"ingredients\":[\"Egg whites: 200g (~6.8 oz)\",\"Whole egg: 1 large (50g)\",\"Sweet potato, diced and sautéed: 150g (~5.3 oz)\",\"Blueberries: 50g (~1.8 oz)\",\"Olive oil (for cooking): 5g\"]},{\"recipeName\":\"Turkey Breakfast Skillet with Sweet Potato & Avocado\",\"ingredients\":[\"Ground turkey breast (99% lean): 150g (~5.3 oz)\",\"Sweet potato, diced: 80g (~2.8 oz)\",\"Banana: 100g (~3.5 oz)\",\"Avocado: 30g (~1 oz)\",\"Macadamia nuts, chopped: 10g\"]},{\"recipeName\":\"Smoked Salmon & Eggs with Mixed Fruit\",\"ingredients\":[\"Smoked salmon: 100g (~3.5 oz)\",\"Whole eggs: 2 large (100g)\",\"Orange, sliced: 150g (~5.3 oz)\",\"Mango, diced: 100g (~3.5 oz)\",\"Blueberries: 50g (~1.8 oz)\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 3,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 673,
+   "outputTokens": 1729,
+   "costUsd": 0.018636,
+   "ms": 17962
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Egg White & Sweet Potato Hash with Berries",
+   "hits": []
+  },
+  {
+   "name": "Turkey Breakfast Skillet with Sweet Potato & Avocado",
+   "hits": []
+  },
+  {
+   "name": "Smoked Salmon & Eggs with Mixed Fruit",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Egg White & Sweet Potato Hash with Berries",
+   "hits": 0
+  },
+  {
+   "name": "Turkey Breakfast Skillet with Sweet Potato & Avocado",
+   "hits": 0
+  },
+  {
+   "name": "Smoked Salmon & Eggs with Mixed Fruit",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Egg White & Sweet Potato Hash with Berries",
+   "lines": [
+    "Egg whites: 200g (~6.8 oz)",
+    "Whole egg: 1 large (50g)",
+    "Sweet potato, diced and sautéed: 150g (~5.3 oz)",
+    "Blueberries: 50g (~1.8 oz)",
+    "Olive oil (for cooking): 5g"
+   ],
+   "app": {
+    "protein": 22,
+    "carbs": 9,
+    "fat": 1,
+    "kcal": 133
+   },
+   "audit": {
+    "protein": 31.450000000000003,
+    "carbs": 40.05,
+    "fat": 10.600000000000001,
+    "kcal": 383.2
+   },
+   "auditPartial": {
+    "protein": 31.450000000000003,
+    "carbs": 40.05,
+    "fat": 10.600000000000001,
+    "kcal": 383.2
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -13,
+    "c": -36,
+    "f": -14,
+    "kcal": -322
+   },
+   "auditErr": {
+    "p": -3.549999999999997,
+    "c": -4.950000000000003,
+    "f": -4.399999999999999,
+    "kcal": -71.80000000000001
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Egg whites: 200g (~6.8 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 21.8,
+      "carbs": 1.46,
+      "fat": 0.34,
+      "kcal": 104
+     },
+     "audit": {
+      "protein": 21.8,
+      "carbs": 1.4,
+      "fat": 0.4,
+      "kcal": 104
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole egg: 1 large (50g)",
+     "appGrams": null,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": null,
+     "audit": {
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.75,
+      "kcal": 71.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet potato, diced and sautéed: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": null,
+     "audit": {
+      "protein": 3,
+      "carbs": 31.049999999999997,
+      "fat": 0.30000000000000004,
+      "kcal": 135
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 0.37,
+      "carbs": 7.245,
+      "fat": 0.165,
+      "kcal": 28.5
+     },
+     "audit": {
+      "protein": 0.35,
+      "carbs": 7.25,
+      "fat": 0.15,
+      "kcal": 28.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive oil (for cooking): 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": null,
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [
+    "Whole egg: 1 large (50g)"
+   ],
+   "unmatched": [
+    "Sweet potato, diced and sautéed: 150g (~5.3 oz)",
+    "Olive oil (for cooking): 5g"
+   ]
+  },
+  {
+   "name": "Turkey Breakfast Skillet with Sweet Potato & Avocado",
+   "lines": [
+    "Ground turkey breast (99% lean): 150g (~5.3 oz)",
+    "Sweet potato, diced: 80g (~2.8 oz)",
+    "Banana: 100g (~3.5 oz)",
+    "Avocado: 30g (~1 oz)",
+    "Macadamia nuts, chopped: 10g"
+   ],
+   "app": {
+    "protein": 4,
+    "carbs": 34,
+    "fat": 15,
+    "kcal": 275
+   },
+   "audit": {
+    "protein": 39.17000000000001,
+    "carbs": 42.81,
+    "fat": 15.37,
+    "kcal": 445.6
+   },
+   "auditPartial": {
+    "protein": 39.17000000000001,
+    "carbs": 42.81,
+    "fat": 15.37,
+    "kcal": 445.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -31,
+    "c": -11,
+    "f": 0,
+    "kcal": -180
+   },
+   "auditErr": {
+    "p": 4.170000000000009,
+    "c": -2.1899999999999977,
+    "f": 0.3699999999999992,
+    "kcal": -9.399999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground turkey breast (99% lean): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground turkey 99",
+     "app": null,
+     "audit": {
+      "protein": 35.400000000000006,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet potato, diced: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Sweet Potato puffs, frozen, unprepared",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 1.088,
+      "carbs": 24.576,
+      "fat": 2.8640000000000003,
+      "kcal": 128.8
+     },
+     "audit": {
+      "protein": 1.2800000000000002,
+      "carbs": 16.080000000000002,
+      "fat": 0.08000000000000002,
+      "kcal": 68.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Pepper, banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 1.66,
+      "carbs": 5.35,
+      "fat": 0.45,
+      "kcal": 27
+     },
+     "audit": {
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Avocado: 30g (~1 oz)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
+     },
+     "audit": {
+      "protein": 0.6,
+      "carbs": 2.55,
+      "fat": 4.409999999999999,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Macadamia nuts, chopped: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nuts, macadamia nuts, dry roasted, with salt added",
+     "lineState": null,
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "macadamia",
+     "app": {
+      "protein": 0.779,
+      "carbs": 1.2830000000000001,
+      "fat": 7.6080000000000005,
+      "kcal": 71.60000000000001
+     },
+     "audit": {
+      "protein": 0.79,
+      "carbs": 1.3800000000000001,
+      "fat": 7.58,
+      "kcal": 71.8
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Ground turkey breast (99% lean): 150g (~5.3 oz)"
+   ]
+  },
+  {
+   "name": "Smoked Salmon & Eggs with Mixed Fruit",
+   "lines": [
+    "Smoked salmon: 100g (~3.5 oz)",
+    "Whole eggs: 2 large (100g)",
+    "Orange, sliced: 150g (~5.3 oz)",
+    "Mango, diced: 100g (~3.5 oz)",
+    "Blueberries: 50g (~1.8 oz)"
+   ],
+   "app": {
+    "protein": 19,
+    "carbs": 7,
+    "fat": 4,
+    "kcal": 146
+   },
+   "audit": {
+    "protein": 35.5,
+    "carbs": 40.650000000000006,
+    "fat": 23.599999999999994,
+    "kcal": 510
+   },
+   "auditPartial": {
+    "protein": 35.5,
+    "carbs": 40.650000000000006,
+    "fat": 23.599999999999994,
+    "kcal": 510
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -16,
+    "c": -38,
+    "f": -11,
+    "kcal": -309
+   },
+   "auditErr": {
+    "p": 0.5,
+    "c": -4.349999999999994,
+    "f": 8.599999999999994,
+    "kcal": 55
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Smoked salmon: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Fish, salmon, smoked",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salmon",
+     "app": {
+      "protein": 18.28,
+      "carbs": 0,
+      "fat": 4.32,
+      "kcal": 117
+     },
+     "audit": {
+      "protein": 20.4,
+      "carbs": 0,
+      "fat": 13.4,
+      "kcal": 208
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole eggs: 2 large (100g)",
+     "appGrams": null,
+     "auditGrams": 100,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": null,
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Orange, sliced: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "orange",
+     "app": null,
+     "audit": {
+      "protein": 1.35,
+      "carbs": 17.700000000000003,
+      "fat": 0.15000000000000002,
+      "kcal": 70.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mango, diced: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mango",
+     "app": null,
+     "audit": {
+      "protein": 0.8,
+      "carbs": 15,
+      "fat": 0.4,
+      "kcal": 60
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 0.37,
+      "carbs": 7.245,
+      "fat": 0.165,
+      "kcal": 28.5
+     },
+     "audit": {
+      "protein": 0.35,
+      "carbs": 7.25,
+      "fat": 0.15,
+      "kcal": 28.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [
+    "Whole eggs: 2 large (100g)"
+   ],
+   "unmatched": [
+    "Orange, sliced: 150g (~5.3 oz)",
+    "Mango, diced: 100g (~3.5 oz)"
+   ]
+  }
+ ],
+ "clarkKent": []
+}

@@ -1,0 +1,563 @@
+{
+ "id": "A11",
+ "probe": "carnivore lunch (no plant foods)",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 50,
+   "c": 5,
+   "f": 30
+  },
+  "note": "carnivore",
+  "favorites": "",
+  "archetype": "carnivore",
+  "saved": {
+   "dietType": "carnivore"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "carnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 53680,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Buttered Chicken Breast with Egg Yolks",
+    "ingredients": [
+     "Chicken Breast: 150g (~5.3 oz)",
+     "Egg Yolks: 2 large (~34g)",
+     "Butter: 20g (~1.5 tbsp)",
+     "Salt: 2g (pinch, to taste)"
+    ]
+   },
+   {
+    "recipeName": "Buttered Sirloin Steak with Bacon",
+    "ingredients": [
+     "Sirloin Steak: 150g (~5.3 oz)",
+     "Bacon: 15g (1 slice)",
+     "Butter: 18g (~1.5 tbsp)",
+     "Salt: 2g (pinch, to taste)"
+    ]
+   },
+   {
+    "recipeName": "Pan-Seared Salmon Fillet",
+    "ingredients": [
+     "Salmon Fillet: 235g (~8.3 oz)",
+     "Butter: 5g (for cooking)",
+     "Salt: 2g (pinch, to taste)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0,text:88]\n{\"options\":[{\"recipeName\":\"Beef and Egg Butter Skillet\",\"ingredients\":[\"Ground Beef (93%"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 2812,
+    "text": "[blocks thinking:0,text:730]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Buttered Chicken Breast with Egg Yolks\",\n      \"ingredients\": [\n        \"Chicken Breast: 150g (~5.3 oz)\",\n        \"Egg Yolks: 2 large (~34g)\",\n        \"Butter: 20g (~1.5 tbsp)\",\n        \"Salt: 2g (pinch, to taste)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Buttered Sirloin Steak with Bacon\",\n      \"ingredients\": [\n        \"Sirloin Steak: 150g (~5.3 oz)\",\n        \"Bacon: 15g (1 slice)\",\n        \"Butter: 18g (~1.5 tbsp)\",\n        \"Salt: 2g (pinch, to taste)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Pan-Seared Salmon Fillet\",\n      \"ingredients\": [\n        \"Salmon Fillet: 235g (~8.3 oz)\",\n        \"Butter: 5g (for cooking)\",\n        \"Salt: 2g (pinch, to taste)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 2,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1322,
+   "outputTokens": 4860,
+   "costUsd": 0.051244,
+   "ms": 53352
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Buttered Chicken Breast with Egg Yolks",
+   "hits": []
+  },
+  {
+   "name": "Buttered Sirloin Steak with Bacon",
+   "hits": []
+  },
+  {
+   "name": "Pan-Seared Salmon Fillet",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Buttered Chicken Breast with Egg Yolks",
+   "hits": 0
+  },
+  {
+   "name": "Buttered Sirloin Steak with Bacon",
+   "hits": 0
+  },
+  {
+   "name": "Pan-Seared Salmon Fillet",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Buttered Chicken Breast with Egg Yolks",
+   "lines": [
+    "Chicken Breast: 150g (~5.3 oz)",
+    "Egg Yolks: 2 large (~34g)",
+    "Butter: 20g (~1.5 tbsp)",
+    "Salt: 2g (pinch, to taste)"
+   ],
+   "app": {
+    "protein": 37,
+    "carbs": 5,
+    "fat": 14,
+    "kcal": 297
+   },
+   "audit": {
+    "protein": 38.214,
+    "carbs": 0.258,
+    "fat": 23.33,
+    "kcal": 372.02
+   },
+   "auditPartial": {
+    "protein": 38.214,
+    "carbs": 0.258,
+    "fat": 23.33,
+    "kcal": 372.02
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -13,
+    "c": 0,
+    "f": -16,
+    "kcal": -193
+   },
+   "auditErr": {
+    "p": -11.786000000000001,
+    "c": -4.742,
+    "f": -6.670000000000002,
+    "kcal": -117.98000000000002
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 33.787499999999994,
+      "carbs": 0,
+      "fat": 2.901,
+      "kcal": 168.303
+     },
+     "audit": {
+      "protein": 33.75,
+      "carbs": 0,
+      "fat": 3.9000000000000004,
+      "kcal": 180
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg Yolks: 2 large (~34g)",
+     "appGrams": null,
+     "auditGrams": 34,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": null,
+     "audit": {
+      "protein": 4.284,
+      "carbs": 0.238,
+      "fat": 3.2300000000000004,
+      "kcal": 48.620000000000005
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 20g (~1.5 tbsp)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 3.562,
+      "carbs": 5.238,
+      "fat": 9.600000000000001,
+      "kcal": 114
+     },
+     "audit": {
+      "protein": 0.18000000000000002,
+      "carbs": 0.020000000000000004,
+      "fat": 16.2,
+      "kcal": 143.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 2g (pinch, to taste)",
+     "appGrams": 2,
+     "auditGrams": 2,
+     "matched": "Pork, cured, salt pork, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0.10099999999999999,
+      "carbs": 0,
+      "fat": 1.61,
+      "kcal": 14.96
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [
+    "Egg Yolks: 2 large (~34g)"
+   ],
+   "unmatched": []
+  },
+  {
+   "name": "Buttered Sirloin Steak with Bacon",
+   "lines": [
+    "Sirloin Steak: 150g (~5.3 oz)",
+    "Bacon: 15g (1 slice)",
+    "Butter: 18g (~1.5 tbsp)",
+    "Salt: 2g (pinch, to taste)"
+   ],
+   "app": {
+    "protein": 38,
+    "carbs": 6,
+    "fat": 23,
+    "kcal": 383
+   },
+   "audit": {
+    "protein": 37.961999999999996,
+    "carbs": 0.22799999999999998,
+    "fat": 29.880000000000003,
+    "kcal": 420.21
+   },
+   "auditPartial": {
+    "protein": 37.961999999999996,
+    "carbs": 0.22799999999999998,
+    "fat": 29.880000000000003,
+    "kcal": 420.21
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -12,
+    "c": 1,
+    "f": -7,
+    "kcal": -107
+   },
+   "auditErr": {
+    "p": -12.038000000000004,
+    "c": -4.772,
+    "f": -0.11999999999999744,
+    "kcal": -69.79000000000002
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Sirloin Steak: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Beef, top sirloin steak, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sirloin",
+     "app": {
+      "protein": 32.962500000000006,
+      "carbs": 0.327,
+      "fat": 8.562000000000001,
+      "kcal": 219.24450000000002
+     },
+     "audit": {
+      "protein": 32.25,
+      "carbs": 0,
+      "fat": 9,
+      "kcal": 210
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Bacon: 15g (1 slice)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Bacon, meatless",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bacon",
+     "app": {
+      "protein": 1.7534999999999998,
+      "carbs": 0.7964999999999999,
+      "fat": 4.428,
+      "kcal": 46.35
+     },
+     "audit": {
+      "protein": 5.55,
+      "carbs": 0.21,
+      "fat": 6.3,
+      "kcal": 81.14999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 18g (~1.5 tbsp)",
+     "appGrams": 18,
+     "auditGrams": 18,
+     "matched": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 3.2057999999999995,
+      "carbs": 4.7142,
+      "fat": 8.64,
+      "kcal": 102.6
+     },
+     "audit": {
+      "protein": 0.162,
+      "carbs": 0.018,
+      "fat": 14.58,
+      "kcal": 129.06
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 2g (pinch, to taste)",
+     "appGrams": 2,
+     "auditGrams": 2,
+     "matched": "Pork, cured, salt pork, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0.10099999999999999,
+      "carbs": 0,
+      "fat": 1.61,
+      "kcal": 14.96
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Pan-Seared Salmon Fillet",
+   "lines": [
+    "Salmon Fillet: 235g (~8.3 oz)",
+    "Butter: 5g (for cooking)",
+    "Salt: 2g (pinch, to taste)"
+   ],
+   "app": {
+    "protein": 1,
+    "carbs": 1,
+    "fat": 4,
+    "kcal": 43
+   },
+   "audit": {
+    "protein": 47.985,
+    "carbs": 0.005000000000000001,
+    "fat": 35.54,
+    "kcal": 524.65
+   },
+   "auditPartial": {
+    "protein": 47.985,
+    "carbs": 0.005000000000000001,
+    "fat": 35.54,
+    "kcal": 524.65
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -49,
+    "c": -4,
+    "f": -26,
+    "kcal": -447
+   },
+   "auditErr": {
+    "p": -2.0150000000000006,
+    "c": -4.995,
+    "f": 5.539999999999999,
+    "kcal": 34.64999999999998
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Salmon Fillet: 235g (~8.3 oz)",
+     "appGrams": 235,
+     "auditGrams": 235,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salmon",
+     "app": null,
+     "audit": {
+      "protein": 47.94,
+      "carbs": 0,
+      "fat": 31.490000000000002,
+      "kcal": 488.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 5g (for cooking)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.8905,
+      "carbs": 1.3095,
+      "fat": 2.4000000000000004,
+      "kcal": 28.5
+     },
+     "audit": {
+      "protein": 0.045000000000000005,
+      "carbs": 0.005000000000000001,
+      "fat": 4.05,
+      "kcal": 35.85
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 2g (pinch, to taste)",
+     "appGrams": 2,
+     "auditGrams": 2,
+     "matched": "Pork, cured, salt pork, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0.10099999999999999,
+      "carbs": 0,
+      "fat": 1.61,
+      "kcal": 14.96
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Salmon Fillet: 235g (~8.3 oz)"
+   ]
+  }
+ ],
+ "clarkKent": []
+}

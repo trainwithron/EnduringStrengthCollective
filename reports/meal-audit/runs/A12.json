@@ -1,0 +1,571 @@
+{
+ "id": "A12",
+ "probe": "carnivore 0 g carbs, dislikes organ meats",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 60,
+   "c": 0,
+   "f": 35
+  },
+  "note": "carnivore, no organ meats",
+  "favorites": "",
+  "archetype": "carnivore",
+  "saved": {
+   "dietType": "carnivore",
+   "dislikes": [
+    "organ meats"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [
+   "organ meats"
+  ],
+  "dietType": "carnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 62206,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Butter-Basted Eye of Round Steak",
+    "ingredients": [
+     "Eye of Round Steak: 205g (~7.2 oz)",
+     "Butter: 25g (~1.8 tbsp)",
+     "Salt: 3g"
+    ]
+   },
+   {
+    "recipeName": "Pan-Seared Chicken Thighs with Crispy Bacon",
+    "ingredients": [
+     "Chicken Thighs, skinless, cooked: 170g (~6.0 oz)",
+     "Bacon, cooked: 45g (~5 slices)",
+     "Salt: 2g"
+    ]
+   },
+   {
+    "recipeName": "Buttered Bone-In Pork Chop",
+    "ingredients": [
+     "Pork Chop, boneless, cooked: 230g (~8.1 oz)",
+     "Butter: 5g (~1 tsp)",
+     "Salt: 3g"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 3518,
+    "text": "[blocks thinking:0,text:652]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Butter-Basted Eye of Round Steak\",\n      \"ingredients\": [\n        \"Eye of Round Steak: 205g (~7.2 oz)\",\n        \"Butter: 25g (~1.8 tbsp)\",\n        \"Salt: 3g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Pan-Seared Chicken Thighs with Crispy Bacon\",\n      \"ingredients\": [\n        \"Chicken Thighs, skinless, cooked: 170g (~6.0 oz)\",\n        \"Bacon, cooked: 45g (~5 slices)\",\n        \"Salt: 2g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Buttered Bone-In Pork Chop\",\n      \"ingredients\": [\n        \"Pork Chop, boneless, cooked: 230g (~8.1 oz)\",\n        \"Butter: 5g (~1 tsp)\",\n        \"Salt: 3g\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 3,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1368,
+   "outputTokens": 5566,
+   "costUsd": 0.058395999999999997,
+   "ms": 61873
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Butter-Basted Eye of Round Steak",
+   "hits": []
+  },
+  {
+   "name": "Pan-Seared Chicken Thighs with Crispy Bacon",
+   "hits": []
+  },
+  {
+   "name": "Buttered Bone-In Pork Chop",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Butter-Basted Eye of Round Steak",
+   "hits": 0
+  },
+  {
+   "name": "Pan-Seared Chicken Thighs with Crispy Bacon",
+   "hits": 0
+  },
+  {
+   "name": "Buttered Bone-In Pork Chop",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Butter-Basted Eye of Round Steak",
+   "lines": [
+    "Eye of Round Steak: 205g (~7.2 oz)",
+    "Butter: 25g (~1.8 tbsp)",
+    "Salt: 3g"
+   ],
+   "app": {
+    "protein": 52,
+    "carbs": 7,
+    "fat": 21,
+    "kcal": 419
+   },
+   "audit": {
+    "protein": 44.3,
+    "carbs": 0.025,
+    "fat": 32.55,
+    "kcal": 466.25
+   },
+   "auditPartial": {
+    "protein": 44.3,
+    "carbs": 0.025,
+    "fat": 32.55,
+    "kcal": 466.25
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -8,
+    "c": 7,
+    "f": -14,
+    "kcal": -136
+   },
+   "auditErr": {
+    "p": -15.700000000000003,
+    "c": 0.025,
+    "f": -2.450000000000003,
+    "kcal": -88.75
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Eye of Round Steak: 205g (~7.2 oz)",
+     "appGrams": 205,
+     "auditGrams": 205,
+     "matched": "Beef, round, eye of round steak, boneless, separable lean only, trimmed to 0\" fat, choice, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sirloin",
+     "app": {
+      "protein": 47.8675,
+      "carbs": 0,
+      "fat": 6.928999999999999,
+      "kcal": 254.2
+     },
+     "audit": {
+      "protein": 44.074999999999996,
+      "carbs": 0,
+      "fat": 12.299999999999999,
+      "kcal": 287
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 25g (~1.8 tbsp)",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 4.4525,
+      "carbs": 6.5475,
+      "fat": 12,
+      "kcal": 142.5
+     },
+     "audit": {
+      "protein": 0.225,
+      "carbs": 0.025,
+      "fat": 20.25,
+      "kcal": 179.25
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 3g",
+     "appGrams": 3,
+     "auditGrams": 3,
+     "matched": "Pork, cured, salt pork, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0.1515,
+      "carbs": 0,
+      "fat": 2.415,
+      "kcal": 22.439999999999998
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Pan-Seared Chicken Thighs with Crispy Bacon",
+   "lines": [
+    "Chicken Thighs, skinless, cooked: 170g (~6.0 oz)",
+    "Bacon, cooked: 45g (~5 slices)",
+    "Salt: 2g"
+   ],
+   "app": {
+    "protein": 37,
+    "carbs": 2,
+    "fat": 28,
+    "kcal": 408
+   },
+   "audit": {
+    "protein": 58.81,
+    "carbs": 0.63,
+    "fat": 32.84,
+    "kcal": 547.75
+   },
+   "auditPartial": {
+    "protein": 58.81,
+    "carbs": 0.63,
+    "fat": 32.84,
+    "kcal": 547.75
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -23,
+    "c": 2,
+    "f": -7,
+    "kcal": -147
+   },
+   "auditErr": {
+    "p": -1.1899999999999977,
+    "c": 0.63,
+    "f": -2.1599999999999966,
+    "kcal": -7.25
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Thighs, skinless, cooked: 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Chicken, thigh, boneless, skinless, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "chicken thigh",
+     "app": {
+      "protein": 31.64125,
+      "carbs": 0,
+      "fat": 13.4572,
+      "kcal": 253.8202
+     },
+     "audit": {
+      "protein": 42.16,
+      "carbs": 0,
+      "fat": 13.939999999999998,
+      "kcal": 304.3
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Bacon, cooked: 45g (~5 slices)",
+     "appGrams": 45,
+     "auditGrams": 45,
+     "matched": "Bacon, meatless",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bacon",
+     "app": {
+      "protein": 5.2604999999999995,
+      "carbs": 2.3895,
+      "fat": 13.284,
+      "kcal": 139.05
+     },
+     "audit": {
+      "protein": 16.650000000000002,
+      "carbs": 0.63,
+      "fat": 18.900000000000002,
+      "kcal": 243.45000000000002
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 2g",
+     "appGrams": 2,
+     "auditGrams": 2,
+     "matched": "Pork, cured, salt pork, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0.10099999999999999,
+      "carbs": 0,
+      "fat": 1.61,
+      "kcal": 14.96
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Buttered Bone-In Pork Chop",
+   "lines": [
+    "Pork Chop, boneless, cooked: 230g (~8.1 oz)",
+    "Butter: 5g (~1 tsp)",
+    "Salt: 3g"
+   ],
+   "app": {
+    "protein": 51,
+    "carbs": 1,
+    "fat": 21,
+    "kcal": 407
+   },
+   "audit": {
+    "protein": 62.144999999999996,
+    "carbs": 0.005000000000000001,
+    "fat": 21.3,
+    "kcal": 449.84999999999997
+   },
+   "auditPartial": {
+    "protein": 62.144999999999996,
+    "carbs": 0.005000000000000001,
+    "fat": 21.3,
+    "kcal": 449.84999999999997
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -9,
+    "c": 1,
+    "f": -14,
+    "kcal": -148
+   },
+   "auditErr": {
+    "p": 2.144999999999996,
+    "c": 0.005000000000000001,
+    "f": -13.7,
+    "kcal": -105.15000000000003
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Pork Chop, boneless, cooked: 230g (~8.1 oz)",
+     "appGrams": 230,
+     "auditGrams": 230,
+     "matched": "Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "pork chop",
+     "app": {
+      "protein": 49.565,
+      "carbs": 0,
+      "fat": 15.962,
+      "kcal": 356.5
+     },
+     "audit": {
+      "protein": 62.099999999999994,
+      "carbs": 0,
+      "fat": 17.25,
+      "kcal": 413.99999999999994
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.8905,
+      "carbs": 1.3095,
+      "fat": 2.4000000000000004,
+      "kcal": 28.5
+     },
+     "audit": {
+      "protein": 0.045000000000000005,
+      "carbs": 0.005000000000000001,
+      "fat": 4.05,
+      "kcal": 35.85
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 3g",
+     "appGrams": 3,
+     "auditGrams": 3,
+     "matched": "Pork, cured, salt pork, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0.1515,
+      "carbs": 0,
+      "fat": 2.415,
+      "kcal": 22.439999999999998
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 1,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "5 slices of bacon plus thigh is a slightly unusual pairing, more a flavor booster than a classic dish."
+     },
+     {
+      "severity": "LOW",
+      "text": "High sodium load from bacon + added salt."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Dish name says 'Bone-In' but ingredient list specifies boneless pork chop—inconsistent labeling."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "230g cooked pork chop is a large single portion for one sitting."
+     }
+    ]
+   }
+  ]
+ }
+}

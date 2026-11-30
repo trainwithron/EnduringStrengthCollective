@@ -1,0 +1,64 @@
+{
+ "id": "A23",
+ "probe": "typed dislikes fish + pork (bacon/ham traps); beef, spicy favorites",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 60,
+   "c": 20,
+   "f": 30
+  },
+  "note": "no fish, no pork",
+  "favorites": "beef, spicy",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": []
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "fish"
+  ],
+  "intolerances": [],
+  "dislikes": [
+   "pork"
+  ],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 502,
+  "ms": 71338,
+  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+  "rawOptions": [],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "truncated",
+    "outputTokens": 4096,
+    "text": "[blocks thinking:0]\n"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1390,
+   "outputTokens": 6144,
+   "costUsd": 0.06422,
+   "ms": 71338
+  }
+ },
+ "scores": [],
+ "rawHits": [],
+ "rawAppHits": [],
+ "rawScored": [],
+ "clarkKent": []
+}

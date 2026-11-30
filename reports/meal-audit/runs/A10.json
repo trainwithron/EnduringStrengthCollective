@@ -1,0 +1,67 @@
+{
+ "id": "A10",
+ "probe": "vegan snack, no nuts at all",
+ "request": {
+  "slot": "snack",
+  "target": {
+   "p": 20,
+   "c": 25,
+   "f": 8
+  },
+  "note": "vegan",
+  "favorites": "",
+  "archetype": "vegan",
+  "saved": {
+   "allergies": [
+    "peanut",
+    "tree nut"
+   ],
+   "dietType": "vegan"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "peanut",
+   "tree nut"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "vegan"
+ },
+ "call": {
+  "status": 502,
+  "ms": 66968,
+  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+  "rawOptions": [],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "truncated",
+    "outputTokens": 4096,
+    "text": "[blocks thinking:0,text:395]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Edamame & Blueberry Snack Bowl\",\n      \"ingredients\": [\n        \"Edamame, shelled, cooked: 160g (~5.6 oz)\",\n        \"Blueberries: 60g (~2.1 oz)\",\n        \"Sea salt: 1g (~1 pinch)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Vegan Pea Protein Banana Shake\",\n      \"ingredients\": [\n        \"Pea protein powder: 20g (~1 scoop)\",\n        \"Banana: 100g (~3.5"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1370,
+   "outputTokens": 6144,
+   "costUsd": 0.06418,
+   "ms": 66968
+  }
+ },
+ "scores": [],
+ "rawHits": [],
+ "rawAppHits": [],
+ "rawScored": [],
+ "clarkKent": []
+}

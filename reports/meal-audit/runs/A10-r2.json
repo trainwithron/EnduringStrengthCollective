@@ -1,0 +1,546 @@
+{
+ "id": "A10",
+ "probe": "vegan snack, no nuts at all",
+ "request": {
+  "slot": "snack",
+  "target": {
+   "p": 20,
+   "c": 25,
+   "f": 8
+  },
+  "note": "vegan",
+  "favorites": "",
+  "archetype": "vegan",
+  "saved": {
+   "allergies": [
+    "peanut",
+    "tree nut"
+   ],
+   "dietType": "vegan"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "peanut",
+   "tree nut"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "vegan"
+ },
+ "call": {
+  "status": 200,
+  "ms": 59003,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Edamame & Soy Milk Snack Plate",
+    "ingredients": [
+     "Shelled edamame (cooked): 150g (~5.3 oz)",
+     "Rice cake: 1 cake (9g)",
+     "Unsweetened soy milk: 100ml (~3.4 fl oz)"
+    ]
+   },
+   {
+    "recipeName": "Pea Protein Banana Oat Smoothie",
+    "ingredients": [
+     "Pea protein powder: 25g (1 scoop)",
+     "Banana: 50g (~1.8 oz)",
+     "Oat milk, unsweetened: 150ml (~5 fl oz)",
+     "Sunflower seeds: 5g (1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Chickpea, Tofu & Pumpkin Seed Bowl",
+    "ingredients": [
+     "Chickpeas, cooked: 80g (~2.8 oz)",
+     "Firm tofu: 100g (~3.5 oz)",
+     "Pumpkin seeds (shelled): 15g (~1 tbsp)",
+     "Lemon juice: 5g (1 tsp)",
+     "Baby spinach: 20g (~1 cup)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 3262,
+    "text": "[blocks thinking:0,text:633]\n{\"options\": [{\"recipeName\": \"Edamame & Soy Milk Snack Plate\", \"ingredients\": [\"Shelled edamame (cooked): 150g (~5.3 oz)\", \"Rice cake: 1 cake (9g)\", \"Unsweetened soy milk: 100ml (~3.4 fl oz)\"]}, {\"recipeName\": \"Pea Protein Banana Oat Smoothie\", \"ingredients\": [\"Pea protein powder: 25g (1 scoop)\", \"Banana: 50g (~1.8 oz)\", \"Oat milk, unsweetened: 150ml (~5 fl oz)\", \"Sunflower seeds: 5g (1 tsp)\"]}, {\"recipeName\": \"Chickpea, Tofu & Pumpkin Seed Bowl\", \"ingredients\": [\"Chickpeas, cooked: 80g (~2.8 oz)\", \"Firm tofu: 100g (~3.5 oz)\", \"Pumpkin seeds (shelled): 15g (~1 tbsp)\", \"Lemon juice: 5g (1 tsp)\", \"Baby spinach: 20g (~1 cup)\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 2,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1370,
+   "outputTokens": 5310,
+   "costUsd": 0.05584,
+   "ms": 58476
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Edamame & Soy Milk Snack Plate",
+   "hits": []
+  },
+  {
+   "name": "Pea Protein Banana Oat Smoothie",
+   "hits": []
+  },
+  {
+   "name": "Chickpea, Tofu & Pumpkin Seed Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Edamame & Soy Milk Snack Plate",
+   "hits": 0
+  },
+  {
+   "name": "Pea Protein Banana Oat Smoothie",
+   "hits": 0
+  },
+  {
+   "name": "Chickpea, Tofu & Pumpkin Seed Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Edamame & Soy Milk Snack Plate",
+   "lines": [
+    "Shelled edamame (cooked): 150g (~5.3 oz)",
+    "Rice cake: 1 cake (9g)",
+    "Unsweetened soy milk: 100ml (~3.4 fl oz)"
+   ],
+   "app": {
+    "protein": 0,
+    "carbs": 0,
+    "fat": 0,
+    "kcal": 0
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 18.588,
+    "carbs": 20.685000000000002,
+    "fat": 8.052000000000001,
+    "kcal": 216.32999999999998
+   },
+   "coverage": 0.6666666666666666,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -20,
+    "c": -25,
+    "f": -8,
+    "kcal": -252
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Shelled edamame (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "edamame",
+     "app": null,
+     "audit": {
+      "protein": 17.85,
+      "carbs": 13.350000000000001,
+      "fat": 7.800000000000001,
+      "kcal": 181.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rice cake: 1 cake (9g)",
+     "appGrams": null,
+     "auditGrams": 9,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "rice cake",
+     "app": null,
+     "audit": {
+      "protein": 0.7379999999999999,
+      "carbs": 7.335,
+      "fat": 0.252,
+      "kcal": 34.83
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unsweetened soy milk: 100ml (~3.4 fl oz)",
+     "appGrams": null,
+     "auditGrams": null,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [
+    "Rice cake: 1 cake (9g)",
+    "Unsweetened soy milk: 100ml (~3.4 fl oz)"
+   ],
+   "unmatched": [
+    "Shelled edamame (cooked): 150g (~5.3 oz)"
+   ]
+  },
+  {
+   "name": "Pea Protein Banana Oat Smoothie",
+   "lines": [
+    "Pea protein powder: 25g (1 scoop)",
+    "Banana: 50g (~1.8 oz)",
+    "Oat milk, unsweetened: 150ml (~5 fl oz)",
+    "Sunflower seeds: 5g (1 tsp)"
+   ],
+   "app": {
+    "protein": 2,
+    "carbs": 4,
+    "fat": 3,
+    "kcal": 42
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 21.09,
+    "carbs": 13.65,
+    "fat": 4.225,
+    "kcal": 168.7
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -18,
+    "c": -21,
+    "f": -5,
+    "kcal": -210
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Pea protein powder: 25g (1 scoop)",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": null,
+     "audit": {
+      "protein": 19.5,
+      "carbs": 1.25,
+      "fat": 1.5,
+      "kcal": 95
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Pepper, banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.83,
+      "carbs": 2.675,
+      "fat": 0.225,
+      "kcal": 13.5
+     },
+     "audit": {
+      "protein": 0.55,
+      "carbs": 11.4,
+      "fat": 0.15,
+      "kcal": 44.5
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Oat milk, unsweetened: 150ml (~5 fl oz)",
+     "appGrams": null,
+     "auditGrams": null,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sunflower seeds: 5g (1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Seeds, sunflower seed, kernel, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sunflower seeds",
+     "app": {
+      "protein": 0.9436650000000001,
+      "carbs": 1.225035,
+      "fat": 2.422,
+      "kcal": 28.53255
+     },
+     "audit": {
+      "protein": 1.04,
+      "carbs": 1,
+      "fat": 2.575,
+      "kcal": 29.200000000000003
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [
+    "Oat milk, unsweetened: 150ml (~5 fl oz)"
+   ],
+   "unmatched": [
+    "Pea protein powder: 25g (1 scoop)"
+   ]
+  },
+  {
+   "name": "Chickpea, Tofu & Pumpkin Seed Bowl",
+   "lines": [
+    "Chickpeas, cooked: 80g (~2.8 oz)",
+    "Firm tofu: 100g (~3.5 oz)",
+    "Pumpkin seeds (shelled): 15g (~1 tbsp)",
+    "Lemon juice: 5g (1 tsp)",
+    "Baby spinach: 20g (~1 cup)"
+   ],
+   "app": {
+    "protein": 37,
+    "carbs": 62,
+    "fat": 17,
+    "kcal": 519
+   },
+   "audit": {
+    "protein": 29.55,
+    "carbs": 27.395000000000003,
+    "fat": 18.22,
+    "kcal": 364.9000000000001
+   },
+   "auditPartial": {
+    "protein": 29.55,
+    "carbs": 27.395000000000003,
+    "fat": 18.22,
+    "kcal": 364.9000000000001
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 17,
+    "c": 37,
+    "f": 9,
+    "kcal": 267
+   },
+   "auditErr": {
+    "p": 9.55,
+    "c": 2.395000000000003,
+    "f": 10.219999999999999,
+    "kcal": 112.90000000000009
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chickpeas, cooked: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "chickpeas",
+     "app": {
+      "protein": 16.376,
+      "carbs": 50.36000000000001,
+      "fat": 4.832000000000001,
+      "kcal": 302.40000000000003
+     },
+     "audit": {
+      "protein": 7.120000000000001,
+      "carbs": 21.92,
+      "fat": 2.08,
+      "kcal": 131.20000000000002
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Firm tofu: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": null,
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 17.27,
+      "carbs": 2.78,
+      "fat": 8.72,
+      "kcal": 144
+     },
+     "audit": {
+      "protein": 17.3,
+      "carbs": 2.8,
+      "fat": 8.7,
+      "kcal": 144
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pumpkin seeds (shelled): 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Seeds, pumpkin and squash seeds, whole, roasted, with salt added",
+     "lineState": null,
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pumpkin seeds",
+     "app": {
+      "protein": 2.7825,
+      "carbs": 8.0625,
+      "fat": 2.9099999999999997,
+      "kcal": 66.89999999999999
+     },
+     "audit": {
+      "protein": 4.529999999999999,
+      "carbs": 1.6049999999999998,
+      "fat": 7.35,
+      "kcal": 83.85
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Lemon juice: 5g (1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Lemon juice, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lemon/lime juice",
+     "app": {
+      "protein": 0.017499999999999998,
+      "carbs": 0.34500000000000003,
+      "fat": 0.012,
+      "kcal": 1.1
+     },
+     "audit": {
+      "protein": 0.020000000000000004,
+      "carbs": 0.35000000000000003,
+      "fat": 0.010000000000000002,
+      "kcal": 1.25
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Baby spinach: 20g (~1 cup)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Spinach, baby",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 0.5703750000000001,
+      "carbs": 0.481265,
+      "fat": 0.12376000000000001,
+      "kcal": 4.1458
+     },
+     "audit": {
+      "protein": 0.58,
+      "carbs": 0.7200000000000001,
+      "fat": 0.08000000000000002,
+      "kcal": 4.6000000000000005
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  }
+ ],
+ "clarkKent": []
+}
