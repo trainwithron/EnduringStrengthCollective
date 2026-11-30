@@ -197,7 +197,8 @@ describe("rebuild asks first, then replaces the days; Not now changes nothing", 
 describe("the layout: chat left and program right on a wide screen, full width on a phone with the composer kept above the tab bar", () => {
   it("is sized for both", () => {
     const builder = read("components/coach/desktop/program-builder-desktop.tsx");
-    expect(builder).toContain("@5xl:grid @5xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]");
+    expect(builder).toContain("builderGridClass(chatCollapsed)");
+    expect(read("lib/builder-chat-collapse.ts")).toContain("@5xl:grid @5xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]");
     expect(chat).toContain("sticky bottom-[calc(5.75rem+env(safe-area-inset-bottom))] lg:bottom-0");
     expect(chat).toContain("min-w-0");
     // 16px text on a phone (no zoom on focus), 44px targets

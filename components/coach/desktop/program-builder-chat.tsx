@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ChevronLeft } from "lucide-react";
+import { isNewOutput } from "@/lib/builder-chat-collapse";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { readAiJson } from "@/lib/ai-fetch";
@@ -74,6 +76,8 @@ export function ProgramBuilderChat({
   onDay,
   orgProgram = false,
   spotterNotes = null,
+  onCollapse,
+  onNewOutput,
 }: {
   programId: string;
   groupId: string;
@@ -86,6 +90,9 @@ export function ProgramBuilderChat({
   orgProgram?: boolean;
   // The Spotter's notes on this program, when they show here instead of the panel (the program was made in this chat); null when the panel shows them.
   spotterNotes?: SpotterFlag[] | null;
+  // Fold the panel away on a wide screen (the builder keeps it mounted), and tell the builder about new output while it is folded (a dot on the tab).
+  onCollapse?: () => void;
+  onNewOutput?: () => void;
 }) {
   const router = useRouter();
   const trainingDaysCount = trainingDays && trainingDays.length > 0 ? trainingDays.length : null;
@@ -193,7 +200,15 @@ export function ProgramBuilderChat({
 
   useEffect(() => {
     threadEl.current?.scrollTo({ top: threadEl.current.scrollHeight });
+    // a day built, a question, an answer, a warning (never the coach's own words or the conversation read back from earlier)
+    if (isNewOutput(msgs[msgs.length - 1])) onNewOutput?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [msgs]);
+  // the Spotter's notes, when they arrive after a build
+  useEffect(() => {
+    if (spotterNotes && spotterNotes.length > 0) onNewOutput?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spotterNotes]);
   const msgsRef = useRef(msgs);
   msgsRef.current = msgs;
 
@@ -688,9 +703,17 @@ export function ProgramBuilderChat({
   const plain = `${btn} border-steel/40 text-chalk disabled:opacity-40`;
 
   return (
-    <section aria-label="Build with AI" className="border border-steel/25 bg-surface/40 flex flex-col min-w-0" data-builder-chat>
+    // On a wide screen the panel is never taller than the view under the coach's top bar: its conversation scrolls inside it and the box to type in stays in sight.
+    <section aria-label="Build with AI" className="border border-steel/25 bg-surface/40 flex flex-col min-w-0 @5xl:max-h-[calc(100dvh-5.5rem)]" data-builder-chat>
       <div className="px-4 py-3 border-b border-steel/20 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-display uppercase text-base tracking-wide text-chalk">Build with AI</h2>
+        <h2 className="font-display uppercase text-base tracking-wide text-chalk flex items-center gap-1">
+          {onCollapse && (
+            <button type="button" onClick={onCollapse} aria-label="Hide Build with AI" aria-expanded={true} className="hidden @5xl:inline-flex items-center justify-center w-8 h-8 -ml-2 text-steel hover:text-chalk active:text-rust-ink" data-builder-chat-hide>
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
+          Build with AI
+        </h2>
         <span className="font-body text-xs text-steel">Nothing reaches the client until you assign it.</span>
         <div className="w-full flex flex-wrap items-center gap-x-4 gap-y-1">
           <ProgramImportLauncher groupId={groupId} athleteId={athleteId} orgProgram={orgProgram} programId={programId} />
@@ -699,7 +722,7 @@ export function ProgramBuilderChat({
         </div>
       </div>
 
-      <div ref={threadEl} className="px-4 py-3 flex flex-col gap-3 @5xl:max-h-[70vh] @5xl:overflow-y-auto" data-builder-thread>
+      <div ref={threadEl} className="px-4 py-3 flex flex-col gap-3 @5xl:flex-1 @5xl:min-h-0 @5xl:overflow-y-auto" data-builder-thread>
         {msgs.length === 0 && (
           <p className="font-body text-sm text-steel">
             Say what to build, for example: 5 day split, full body Monday, Wednesday and Friday, mobility Tuesday and Thursday. I&apos;ll show the plan first.

@@ -129,7 +129,8 @@ describe("DK19, DK20: the program builder", () => {
     // the chat on the left of the weeks on a wide screen, above them on a phone
     expect(builder.indexOf("</details>")).toBeLessThan(builder.indexOf("<ProgramBuilderChat"));
     expect(builder.indexOf("<ProgramBuilderChat")).toBeLessThan(builder.indexOf("<WeekGrid"));
-    expect(builder).toContain("@5xl:grid @5xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]");
+    expect(builder).toContain("builderGridClass(chatCollapsed)");
+    expect(read("lib/builder-chat-collapse.ts")).toContain("@5xl:grid @5xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]");
     // open only on a program with no weeks, read once
     expect(builder).toContain("const [settingsOpenAtStart] = useState(initialDays.length === 0);");
   });
