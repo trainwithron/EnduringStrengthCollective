@@ -186,12 +186,35 @@ describe("one component, in both shells, clear of the notch", () => {
       for (const name of readdirSync(join(ROOT, dir))) {
         const rel = `${dir}/${name}`;
         if (statSync(join(ROOT, rel)).isDirectory()) walk(rel);
-        else if (/\.tsx$/.test(name) && !/\.test\./.test(name) && readFileSync(join(ROOT, rel), "utf8").includes("data-phone-back\n")) hits.push(rel);
+        else if (/\.tsx$/.test(name) && !/\.test\./.test(name) && /data-phone-back\r?\n/.test(readFileSync(join(ROOT, rel), "utf8"))) hits.push(rel);
       }
     };
     walk("app");
     walk("components");
     expect(hits).toEqual(["components/shared/phone-back.tsx"]);
+  });
+  it("every sticky top bar that pads the notch hosts the arrow itself, so the root bar hides (one notch gap, nothing under it when scrolled; review of 6c03f5bf)", () => {
+    const bars: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(join(ROOT, dir))) {
+        const rel = `${dir}/${name}`;
+        if (statSync(join(ROOT, rel)).isDirectory()) walk(rel);
+        else if (/\.tsx$/.test(name) && !/\.test\./.test(name)) {
+          const src = readFileSync(join(ROOT, rel), "utf8");
+          for (const m of src.matchAll(/className="([^"]*)"/g)) if (/\bsticky top-0\b/.test(m[1]) && m[1].includes("pt-[env(safe-area-inset-top)]")) bars.push(rel);
+        }
+      }
+    };
+    walk("app");
+    walk("components");
+    // the root bar itself, and every other one is a host
+    expect([...new Set(bars)].sort()).toEqual(["components/coach/coach-desktop-shell.tsx", "components/coach/mobile/coach-mode-bar.tsx", "components/shared/phone-back.tsx"]);
+    for (const bar of new Set(bars)) if (bar !== "components/shared/phone-back.tsx") expect(read(bar), bar).toContain("data-phone-back-host");
+    const mode = read("components/coach/mobile/coach-mode-bar.tsx");
+    expect(mode).toContain('data-testid="coach-mode-bar" data-phone-back-host');
+    expect(mode).toContain("<PhoneBackButton onAccent");
+    // the coach shell's header is the other host
+    expect(read("components/coach/coach-desktop-shell.tsx")).toContain("<header data-phone-back-host");
   });
   it("the full-screen panels that start at the top keep clear of the notch", () => {
     expect(read("components/athlete/view-as-client-picker.tsx")).toContain("flex flex-col pt-[env(safe-area-inset-top)]");

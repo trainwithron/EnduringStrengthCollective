@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AvailabilityWindow } from "@/lib/booking-slots";
-import { minimumNoticeBlockedRange } from "@/lib/booking-slots";
+import { clientNoticeRange } from "@/lib/booking-slots";
 import { coachBusyRanges } from "@/lib/coach-busy";
 import { zonedTimeToUtc } from "@/lib/timezone";
 import { addDaysToDateKey } from "@/lib/series-schedule";
@@ -34,7 +34,7 @@ export async function findNextOpenDay(
       windows: args.windows,
       exceptions,
       timezone: args.timezone,
-      noticeRange: minimumNoticeBlockedRange(new Date(), args.minimumNoticeHours),
+      noticeRange: clientNoticeRange(new Date(), args.minimumNoticeHours),
       busy,
       bufferMinutes: args.bufferMinutes,
       ignoreBookingId: args.ignoreBookingId,

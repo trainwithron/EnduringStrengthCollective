@@ -60,7 +60,8 @@ export function installHistoryIndex() {
   if (indexOf(h.state) === null) History.prototype.replaceState.call(h, withIndex(h.state, 0), "");
 }
 
-export function PhoneBackButton({ className = "" }: { className?: string }) {
+// `onAccent`: on a coloured bar (the rust Coach mode bar), dark like that bar's own text.
+export function PhoneBackButton({ className = "", onAccent = false }: { className?: string; onAccent?: boolean }) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
   const shell = useShellInfo();
@@ -91,7 +92,7 @@ export function PhoneBackButton({ className = "" }: { className?: string }) {
       onClick={onClick}
       aria-label="Back"
       data-phone-back
-      className={`lg:hidden inline-flex items-center justify-center w-11 h-11 -ml-1 rounded-token-pill text-chalk active:bg-surface-2 active:text-rust-ink shrink-0 ${className}`}
+      className={`lg:hidden inline-flex items-center justify-center w-11 h-11 -ml-1 rounded-token-pill shrink-0 ${onAccent ? "text-graphite active:bg-graphite/15" : "text-chalk active:bg-surface-2 active:text-rust-ink"} ${className}`}
     >
       <ChevronLeft className="w-6 h-6" aria-hidden="true" />
     </Link>

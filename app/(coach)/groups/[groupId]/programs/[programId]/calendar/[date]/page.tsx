@@ -7,12 +7,14 @@ import Link from "next/link";
 import { NoAccess } from "@/components/shared/no-access";
 import { redirect } from "next/navigation";
 import { createServerClient } from "@/lib/supabase/server";
-import { generateSlotsForDate, formatSlotTime, minimumNoticeBlockedRange, slotConflict, customStartOptions } from "@/lib/booking-slots";
+import { generateSlotsForDate, formatSlotTime, clientNoticeRange, slotConflict, customStartOptions } from "@/lib/booking-slots";
 import { expiryWindowLine } from "@/lib/expiry-checkin";
 import { creditExpiryWithHold } from "@/lib/credit-expiration";
 import { getBlockedRangesForDate } from "@/lib/availability-exceptions";
 import { zonedTimeToUtc, DEFAULT_COACH_TIMEZONE, dateKeyInZone } from "@/lib/timezone";
-import { RescheduleDayNav } from "@/components/athlete/reschedule-day-nav";
+import { MoveSessionPicker } from "@/components/athlete/move-session-picker";
+import { loadOpenMoveDays } from "@/lib/move-picker-server";
+import { moveChoices, moveLandingDay } from "@/lib/move-picker";
 import { findNextOpenDay } from "@/lib/next-open-day-server";
 import { noTimesLine, shortDayLabel } from "@/lib/next-open-day";
 import { addDaysToDateKey } from "@/lib/series-schedule";
@@ -318,7 +320,7 @@ export default async function DayDetailPage(
     // v_is_self gate), so it's excluded from the shared slot list unless
     // the current viewer is genuinely the athlete.
     const noticeRange = viewingAsAthlete
-      ? minimumNoticeBlockedRange(new Date(), policyRow?.minimum_notice_hours ?? 0)
+      ? clientNoticeRange(new Date(), policyRow?.minimum_notice_hours ?? 0)
       : null;
     const blockedRanges = noticeRange ? [...blockedRangesFromExceptions, noticeRange] : blockedRangesFromExceptions;
     slots = generateSlotsForDate(date, windows, blockedRanges, timezone);
@@ -514,10 +516,32 @@ export default async function DayDetailPage(
     }
   }
 
-  // A client's day with nothing to pick: the next day that has times (Nov 30), unless the coach schedules everyone or is fully booked (those lines say what to do).
+  // Moving a session (Ron, Nov 30: Month, Day and Time dropdowns, lib/move-picker.ts), as on the Calendar's day page: this day's open times (never the session's own slot, never
+  // one taken or too close to another session; the session being moved does not count against itself), and the days in the next four weeks with a time to move to.
+  const moveTimes = reschedulingBooking
+    ? slots
+        .filter((s) => {
+          if (bookingByTime.get(s.start.getTime())) return false;
+          const others = bufferBlockingBookings.filter((b) => b.id !== reschedulingBooking.id);
+          return slotConflict(s.start, new Date(s.start.getTime() + s.durationMinutes * 60000), others, resolvedBufferMinutes) === null;
+        })
+        .map((s) => ({ startAt: s.start.toISOString(), endAt: new Date(s.start.getTime() + s.durationMinutes * 60000).toISOString(), label: formatSlotTime(s.start, timezone) }))
+    : [];
+  const openMoveDays =
+    reschedulingBooking && coachMembership && nextOpenArgs && bookingMode !== "coach_schedules"
+      ? await loadOpenMoveDays(supabase, { coachId: coachMembership.profile_id, todayKey: dateKeyInZone(timezone), timezone, ignoreBookingId: reschedulingBooking.id, ...nextOpenArgs })
+      : null;
+  // (null when a read failed: the day's own list of times shows instead, as before)
+  const moveDays = openMoveDays ? [...new Set([...openMoveDays, ...(moveTimes.length > 0 ? [params.date] : [])])] : null;
+  // The session's own day is often too soon to move to: the move opens on the first day that has a time.
+  const landing = moveDays && reschedulingBooking ? moveLandingDay(params.date, moveTimes.length > 0, moveDays) : null;
+  if (landing && reschedulingBooking) redirect(`${backHref}/${landing}?reschedule=${reschedulingBooking.id}`);
+  const movePicker = !!reschedulingBooking && moveDays !== null;
+
+  // A client booking (not moving), with nothing to pick on this day: the next day that has times (Nov 30), unless the coach schedules everyone or is fully booked.
   const nextOpenDay =
-    viewingAsAthlete && coachMembership && nextOpenArgs && slots.length === 0 && bookingMode !== "coach_schedules" && !fullyBooked
-      ? await findNextOpenDay(supabase, { coachId: coachMembership.profile_id, fromDateKey: params.date, timezone, ignoreBookingId: reschedulingBooking?.id ?? null, ...nextOpenArgs })
+    viewingAsAthlete && !reschedulingBooking && coachMembership && nextOpenArgs && slots.length === 0 && bookingMode !== "coach_schedules" && !fullyBooked
+      ? await findNextOpenDay(supabase, { coachId: coachMembership.profile_id, fromDateKey: params.date, timezone, ignoreBookingId: null, ...nextOpenArgs })
       : null;
 
   return (
@@ -560,14 +584,13 @@ export default async function DayDetailPage(
             {rescheduleLine(new Date(reschedulingBooking.start_at), bookingMode === "request", timezone)}
           </p>
         )}
-        {reschedulingBooking && (
-          // A different day one tap away while moving (Nov 30); every link keeps the move going.
-          <RescheduleDayNav
-            prevHref={params.date > dateKeyInZone(timezone) ? `${backHref}/${addDaysToDateKey(params.date, -1)}?reschedule=${reschedulingBooking.id}` : null}
-            nextHref={`${backHref}/${addDaysToDateKey(params.date, 1)}?reschedule=${reschedulingBooking.id}`}
-            monthHref={`${backHref}?reschedule=${reschedulingBooking.id}`}
-          />
-        )}
+        {movePicker && moveDays && reschedulingBooking && (moveDays.length > 0 && moveTimes.length > 0 ? (
+          <MoveSessionPicker key={params.date} choices={moveChoices(moveDays)} dateKey={params.date} times={moveTimes} bookingId={reschedulingBooking.id} requestOnly={bookingMode === "request"} dayBase={backHref} />
+        ) : (
+          <p className="font-body text-sm text-steel mt-3" data-move-none>
+            No open times to move this session to in the next 4 weeks. <MessageCoachLink groupId={params.groupId} />
+          </p>
+        ))}
       </header>
 
       {viewingAsAthlete && (dayWorkout || dayMacros || dayHabits.length > 0 || dayMeals) && (
@@ -591,6 +614,9 @@ export default async function DayDetailPage(
       )}
 
       <section className="px-5 pt-6">
+        {/* While moving with the dropdowns above, the day's list of times is not shown again (the Time dropdown is that list). */}
+        {!movePicker && (
+        <>
         <h2 className="font-display uppercase text-sm tracking-wide text-steel mb-2">
           {reschedulingBooking ? "Pick a new time" : "Open sessions"}
         </h2>
@@ -727,6 +753,8 @@ export default async function DayDetailPage(
               );
             })}
           </div>
+        )}
+        </>
         )}
 
         {bookingMode === "request" && offGridRequests.length > 0 && (

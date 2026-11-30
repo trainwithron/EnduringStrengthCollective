@@ -138,6 +138,12 @@ export function minimumNoticeBlockedRange(now: Date, minimumNoticeHours: number)
   return { start: now, end: new Date(now.getTime() + minimumNoticeHours * 3600000) };
 }
 
+// What a CLIENT can never pick: anything that has already started, and anything inside the coach's minimum notice. The notice range above starts at now, so on today's page the
+// morning's times that had already gone by were still offered (Nov 30: with Ron's 6 hours' notice, a client moving a session at 9am saw 6, 7 and 8am, which the server refuses).
+export function clientNoticeRange(now: Date, minimumNoticeHours: number): BlockedRange {
+  return { start: new Date(0), end: new Date(now.getTime() + Math.max(0, minimumNoticeHours) * 3600000) };
+}
+
 // The real server-side enforcement (book_session/reschedule_booking) is
 // the load-bearing check; this mirrors that same predicate for the UI so
 // a slot within buffer_minutes of an adjacent confirmed booking can be

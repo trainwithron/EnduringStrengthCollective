@@ -2,8 +2,10 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { firstOpenDay, noTimesLine, shortDayLabel } from "@/lib/next-open-day";
-import { minimumNoticeBlockedRange } from "@/lib/booking-slots";
+import { clientNoticeRange } from "@/lib/booking-slots";
 import { rescheduleLine } from "@/lib/reschedule-line";
+import { MOVE_WINDOW_DAYS, dayForMonth, dayLabel, monthLabel, moveChoices, moveLandingDay } from "@/lib/move-picker";
+import { openTimesByDay } from "@/lib/move-open-days";
 
 // Ron, Nov 30: "my client this morning said they tried to reschedule a session and couldn't reschedule it for a different day" (reports/iphone-back-navigation-ORDER.md Part 2).
 const read = (p: string) => readFileSync(join(__dirname, "..", p), "utf8").replace(/\r\n/g, "\n");
@@ -20,7 +22,7 @@ describe("cause 1: a day with nothing left to pick was a dead end", () => {
     // 9:00 PST on Mon Nov 30 = 17:00 UTC
     const now = at("2026-11-30T17:00:00Z");
     const busy = [session("b-mon-3pm", "2026-11-30T23:00:00Z"), session("b-mon-4pm", "2026-12-01T00:00:00Z"), session("b-tue-6am", "2026-12-01T14:00:00Z")];
-    const next = firstOpenDay({ fromDateKey: "2026-11-30", windows: RON_WINDOWS, exceptions: [], timezone: TZ, noticeRange: minimumNoticeBlockedRange(now, 6), busy, bufferMinutes: 5, ignoreBookingId: "b-mon-3pm" });
+    const next = firstOpenDay({ fromDateKey: "2026-11-30", windows: RON_WINDOWS, exceptions: [], timezone: TZ, noticeRange: clientNoticeRange(now, 6), busy, bufferMinutes: 5, ignoreBookingId: "b-mon-3pm" });
     expect(next).toBe("2026-12-01");
   });
   it("skips a day with no hours (Wednesday) and a day that is full, and the session being moved never blocks itself", () => {
@@ -28,14 +30,14 @@ describe("cause 1: a day with nothing left to pick was a dead end", () => {
     // all of Thursday taken except the hour of the session being moved
     const thursday = Array.from({ length: 11 }, (_, h) => session(`thu-${h}`, new Date(Date.UTC(2026, 11, 3, 14 + h)).toISOString()));
     const busy = thursday.map((b, i) => (i === 4 ? { ...b, id: "moving" } : b));
-    expect(firstOpenDay({ fromDateKey: "2026-12-01", windows: RON_WINDOWS, exceptions: [], timezone: TZ, noticeRange: minimumNoticeBlockedRange(now, 6), busy, bufferMinutes: 5, ignoreBookingId: "moving" })).toBe("2026-12-03");
+    expect(firstOpenDay({ fromDateKey: "2026-12-01", windows: RON_WINDOWS, exceptions: [], timezone: TZ, noticeRange: clientNoticeRange(now, 6), busy, bufferMinutes: 5, ignoreBookingId: "moving" })).toBe("2026-12-03");
     // the same day with that session someone else's: Thursday is full, so Friday
-    expect(firstOpenDay({ fromDateKey: "2026-12-01", windows: RON_WINDOWS, exceptions: [], timezone: TZ, noticeRange: minimumNoticeBlockedRange(now, 6), busy, bufferMinutes: 5, ignoreBookingId: null })).toBe("2026-12-04");
+    expect(firstOpenDay({ fromDateKey: "2026-12-01", windows: RON_WINDOWS, exceptions: [], timezone: TZ, noticeRange: clientNoticeRange(now, 6), busy, bufferMinutes: 5, ignoreBookingId: null })).toBe("2026-12-04");
   });
   it("time off counts too, and with no day in two weeks it finds none", () => {
     const now = at("2026-12-01T17:00:00Z");
     const away = [{ kind: "one_off" as const, startAt: "2026-12-02T00:00:00Z", endAt: "2026-12-30T00:00:00Z", weekday: null, startTime: null, endTime: null }];
-    expect(firstOpenDay({ fromDateKey: "2026-12-01", windows: RON_WINDOWS, exceptions: away, timezone: TZ, noticeRange: minimumNoticeBlockedRange(now, 6), busy: [], bufferMinutes: 5, ignoreBookingId: null })).toBeNull();
+    expect(firstOpenDay({ fromDateKey: "2026-12-01", windows: RON_WINDOWS, exceptions: away, timezone: TZ, noticeRange: clientNoticeRange(now, 6), busy: [], bufferMinutes: 5, ignoreBookingId: null })).toBeNull();
     expect(firstOpenDay({ fromDateKey: "2026-12-01", windows: [], exceptions: [], timezone: TZ, noticeRange: null, busy: [], bufferMinutes: 0, ignoreBookingId: null })).toBeNull();
   });
   it("says it plainly: not 'no open hours' when the hours are open, and where to go next", () => {
@@ -44,30 +46,94 @@ describe("cause 1: a day with nothing left to pick was a dead end", () => {
     expect(noTimesLine(true, null)).toBe("No times left on this day that you can pick. Message your coach to ask for a time.");
     expect(shortDayLabel("2026-12-04")).toBe("Fri, Dec 4");
   });
-  it("both day pages use it, with a link to that day that keeps the move going", () => {
+  it("both day pages use it when booking (moving has its own dropdowns, which only offer open days)", () => {
     const day = read("app/(coach)/groups/[groupId]/calendar/[date]/page.tsx");
     expect(day).toContain("noTimesLine(dayHasHours, nextOpenDay)");
-    expect(day).toContain("const nextOpenHref = nextOpenDay ? `${calendarHref}/${nextOpenDay}${reschedulingBooking ? `?reschedule=${reschedulingBooking.id}` : \"\"}` : null;");
-    expect(day).toContain("ignoreBookingId: reschedulingBooking?.id ?? null");
+    expect(day).toContain("const nextOpenHref = nextOpenDay ? `${calendarHref}/${nextOpenDay}` : null;");
+    expect(day).toContain("!reschedulingBooking && coachMembership && nextOpenArgs && slots.length === 0");
     const program = read("app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx");
     expect(program).toContain("noTimesLine(dayHasHours, nextOpenDay)");
     expect(program).toContain("href={`${backHref}/${nextOpenDay}${reschedulingBooking ? `?reschedule=${reschedulingBooking.id}` : \"\"}`}");
   });
 });
 
-describe("cause 2: the only way to another day was a small 'Back to calendar' link", () => {
-  const day = read("app/(coach)/groups/[groupId]/calendar/[date]/page.tsx");
-  const program = read("app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx");
-  const nav = read("components/athlete/reschedule-day-nav.tsx");
-  it("under 'Pick a new time for your ... session': day before, Pick a different day, next day, each keeping the move (no day before in the past)", () => {
-    expect(day).toContain("{reschedulingBooking && <RescheduleDayNav prevHref={params.date > todayOnCoachClock ? swipe.prev : null} nextHref={swipe.next} monthHref={backHref} />}");
-    // the swipe links keep ?reschedule=, and the month link is the one that keeps the move (lib/day-swipe.ts, the page's backHref)
-    expect(day).toContain("daySwipeHrefs(params.groupId, params.date, { client: searchParams.client, reschedule: searchParams.reschedule })");
-    expect(day).toContain("const backHref = reschedulingBooking ? `${calendarHref}?month=${params.date.slice(0, 7)}&reschedule=${reschedulingBooking.id}` : calendarHref;");
-    expect(program).toContain("monthHref={`${backHref}?reschedule=${reschedulingBooking.id}`}");
-    expect(program).toContain("nextHref={`${backHref}/${addDaysToDateKey(params.date, 1)}?reschedule=${reschedulingBooking.id}`}");
-    expect(nav).toContain("Pick a different day");
-    expect(nav).toContain("min-h-11");
+describe("cause 2: the only way to another day was a small 'Back to calendar' link; now Month, Day and Time dropdowns (Ron, Nov 30)", () => {
+  // Ron's setup at 9am Los Angeles on Mon Nov 30: his 3pm and 4pm sessions today, 6am Tuesday taken, and the client's own Thursday 10am session being moved.
+  const now = at("2026-11-30T17:00:00Z");
+  const busy = [session("b-mon-3pm", "2026-11-30T23:00:00Z"), session("b-mon-4pm", "2026-12-01T00:00:00Z"), session("b-tue-6am", "2026-12-01T14:00:00Z"), session("moving", "2026-12-03T18:00:00Z")];
+  const open = openTimesByDay({ fromDateKey: "2026-11-30", days: MOVE_WINDOW_DAYS, windows: RON_WINDOWS, exceptions: [], timezone: TZ, noticeRange: clientNoticeRange(now, 6), busy, bufferMinutes: 5, ignoreBookingId: "moving" });
+  const keys = open.map((d) => d.dateKey);
+  it("only days with an open time: not today (6 hours' notice, then 3pm and 4pm taken), never a Wednesday or Sunday, four weeks ahead", () => {
+    expect(keys[0]).toBe("2026-12-01");
+    expect(keys).not.toContain("2026-11-30");
+    for (const k of keys) expect([0, 3]).not.toContain(new Date(`${k}T00:00:00`).getDay());
+    expect(keys[keys.length - 1] <= "2026-12-27").toBe(true);
+    // Tue Dec 1 to Sat Dec 26: his five working weekdays, 4 + 5 + 5 + 5 (today has nothing left)
+    expect(keys.length).toBe(19);
+  });
+  it("only open times on a day: Tuesday starts at 7am (6am is taken), and the 5-minute buffer never lets two sessions touch", () => {
+    const tue = open.find((d) => d.dateKey === "2026-12-01")!;
+    expect(tue.slots[0].start.toISOString()).toBe("2026-12-01T15:00:00.000Z");
+    expect(tue.slots).toHaveLength(10);
+  });
+  it("the session being moved does not block its own slot (and it would, if it were someone else's)", () => {
+    const thu = open.find((d) => d.dateKey === "2026-12-03")!;
+    expect(thu.slots.map((x) => x.start.toISOString())).toContain("2026-12-03T18:00:00.000Z");
+    const notIgnored = openTimesByDay({ fromDateKey: "2026-12-03", days: 1, windows: RON_WINDOWS, exceptions: [], timezone: TZ, noticeRange: null, busy, bufferMinutes: 5, ignoreBookingId: null });
+    expect(notIgnored[0].slots.map((x) => x.start.toISOString())).not.toContain("2026-12-03T18:00:00.000Z");
+  });
+  it("Month lists only the months with open days (\"November\" is gone: nothing left in it), Day only that month's open days", () => {
+    const c = moveChoices(keys);
+    expect(c.months).toEqual([{ key: "2026-12", label: "December" }]);
+    expect(c.days[0]).toEqual({ key: "2026-12-01", label: "Tue, Dec 1", month: "2026-12" });
+    expect(moveChoices(["2026-12-30", "2027-01-04"]).months).toEqual([{ key: "2026-12", label: "December" }, { key: "2027-01", label: "January 2027" }]);
+    expect(monthLabel("2027-01", 2027)).toBe("January");
+    expect(dayLabel("2026-12-03")).toBe("Thu, Dec 3");
+  });
+  it("changing Month opens its first open day; changing Day opens that day; each day starts its Time list again", () => {
+    const c = moveChoices(["2026-12-29", "2026-12-31", "2027-01-04", "2027-01-05"]);
+    expect(dayForMonth(c, "2027-01")).toBe("2027-01-04");
+    expect(dayForMonth(c, "2026-12")).toBe("2026-12-29");
+    expect(dayForMonth(c, "2027-02")).toBeNull();
+    const picker = read("components/athlete/move-session-picker.tsx");
+    expect(picker).toContain("const first = dayForMonth(choices, e.target.value);");
+    expect(picker).toContain("if (first) router.push(dayHref(first));");
+    expect(picker).toContain("onChange={(e) => router.push(dayHref(e.target.value))}");
+    expect(picker).toContain("const dayHref = (key: string) => `${dayBase}/${key}?reschedule=${encodeURIComponent(bookingId)}`;");
+    // the Time starts at the day's first open time; a new day remounts the picker (keyed by the day on both pages)
+    expect(picker).toContain('useState(times[0]?.startAt ?? "")');
+    for (const p of ["app/(coach)/groups/[groupId]/calendar/[date]/page.tsx", "app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx"]) expect(read(p), p).toContain("<MoveSessionPicker key={params.date}");
+  });
+  it("a move opens on the first open day when its own day has nothing (Ron's 6 hours' notice), never loops, stays when the day has times", () => {
+    expect(moveLandingDay("2026-11-30", false, keys)).toBe("2026-12-01");
+    expect(moveLandingDay("2026-12-03", true, keys)).toBeNull();
+    expect(moveLandingDay("2026-12-01", false, keys)).toBeNull();
+    expect(moveLandingDay("2026-11-30", false, [])).toBeNull();
+  });
+  it("native dropdowns, 44px high; then one button: Ask to move here (request mode) or Move here (with its confirm)", () => {
+    const picker = read("components/athlete/move-session-picker.tsx");
+    expect(picker.match(/<select/g)).toHaveLength(3);
+    expect(picker).toContain('"h-11 w-full bg-surface border border-steel/30 text-chalk px-2 font-body text-base sm:text-sm"');
+    expect(picker).toContain("<RescheduleSlotButton key={picked.startAt} requestOnly={requestOnly} bookingId={bookingId} startAt={picked.startAt} endAt={picked.endAt} />");
+    const button = read("components/athlete/reschedule-slot-button.tsx");
+    expect(button).toContain('"Ask to move here"');
+    expect(button).toContain('rpc("request_booking_move"');
+    expect(button).toContain('"Move here"');
+    expect(button).toContain('confirmLabel: "Move here"');
+    expect(button).toContain('rpc("reschedule_booking"');
+    for (const p of ["app/(coach)/groups/[groupId]/calendar/[date]/page.tsx", "app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx"]) expect(read(p), p).toContain('requestOnly={bookingMode === "request"}');
+  });
+  it("both pages: the dropdowns replace the day's own list while moving; no open time at all is one plain line and the message link; a failed read shows the list as before", () => {
+    for (const p of ["app/(coach)/groups/[groupId]/calendar/[date]/page.tsx", "app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx"]) {
+      const src = read(p);
+      expect(src, p).toContain("const movePicker = !!reschedulingBooking && moveDays !== null;");
+      expect(src, p).toContain("{!movePicker && (");
+      expect(src, p).toContain("No open times to move this session to in the next 4 weeks. <MessageCoachLink groupId={params.groupId} />");
+      expect(src, p).toContain("if (landing && reschedulingBooking) redirect(");
+      expect(src, p).toContain("ignoreBookingId: reschedulingBooking.id");
+      expect(src, p).not.toContain("RescheduleDayNav");
+    }
+    expect(read("lib/move-picker-server.ts")).toContain("if (!exceptions) return null;");
   });
 });
 
@@ -100,5 +166,31 @@ describe("cause 4: the line over the times named the wrong day for a late-aftern
     const mon4pm = at("2026-12-01T00:00:00Z");
     expect(rescheduleLine(mon4pm, true, TZ)).toBe("Pick a new time for your Mon, Nov 30 session. Your coach confirms it.");
     expect(new Date(mon4pm).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" })).toBe("Tue");
+  });
+});
+
+describe("cause 5: today's times that had already gone by were offered (the notice range started at now)", () => {
+  it("at 9am with 6 hours' notice, today offers nothing before 3pm, the morning included; both day pages and the move and next-day helpers use it", async () => {
+    const { generateSlotsForDate, minimumNoticeBlockedRange } = await import("@/lib/booking-slots");
+    const now = at("2026-11-30T17:00:00Z");
+    const today = new Date("2026-11-30T00:00:00");
+    const old = generateSlotsForDate(today, RON_WINDOWS, [minimumNoticeBlockedRange(now, 6)!], TZ).map((x) => x.start.toISOString());
+    expect(old).toContain("2026-11-30T14:00:00.000Z"); // 6am, already gone, was offered
+    const fixed = generateSlotsForDate(today, RON_WINDOWS, [clientNoticeRange(now, 6)], TZ).map((x) => x.start.toISOString());
+    expect(fixed).toEqual(["2026-11-30T23:00:00.000Z", "2026-12-01T00:00:00.000Z"]);
+    // no notice at all: still nothing in the past
+    expect(generateSlotsForDate(today, RON_WINDOWS, [clientNoticeRange(now, 0)], TZ)[0].start.toISOString()).toBe("2026-11-30T17:00:00.000Z");
+    for (const p of ["app/(coach)/groups/[groupId]/calendar/[date]/page.tsx", "app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx", "lib/move-picker-server.ts", "lib/next-open-day-server.ts"]) {
+      expect(read(p), p).toContain("clientNoticeRange(new Date(), ");
+      expect(read(p), p).not.toContain("minimumNoticeBlockedRange(");
+    }
+  });
+});
+
+describe("the dropdowns run in the browser", () => {
+  it("lib/move-picker.ts imports nothing that reaches the server (the open days are worked out in lib/move-open-days.ts)", () => {
+    const picker = read("lib/move-picker.ts");
+    expect(picker.match(/^import .*$/gm)).toEqual(['import type { resolveBlockedRangesForDate } from "@/lib/booking-slots";']);
+    expect(read("components/athlete/move-session-picker.tsx")).not.toMatch(/coach-busy|move-open-days|move-picker-server|service-role/);
   });
 });
