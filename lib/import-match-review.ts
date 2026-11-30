@@ -40,6 +40,13 @@ export function customName(typed: string, libraryNames: string[]): CustomName | 
   return existing ? { name: existing, isNew: false } : { name, isNew: true };
 }
 
+// Enter in the name box: the library exercise the text is, else the top one in the list; never a new exercise (a half-typed "Dumb" must not become one; adding is a deliberate tap).
+export function enterChoice(typed: string, libraryNames: string[], topResult: string | null): CustomName | null {
+  const c = customName(typed, libraryNames);
+  if (c && !c.isNew) return c;
+  return topResult ? { name: topResult, isNew: false } : null;
+}
+
 // What the import does with one reviewed suggestion: the exercise name it uses, whether that is a new library exercise, and the alias to save (the coach's own match for the name).
 export function reviewedChoice(row: { key: string; rawName: string; matchedTo: string; useRaw: boolean | null; twin: string | null; custom?: CustomName | null }): {
   exerciseName: string;

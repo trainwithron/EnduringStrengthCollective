@@ -433,7 +433,8 @@ export function ImportWizard({
     }
 
     for (const [key, rawDisplay] of uniqueExercises) {
-      const match = matchExercise(rawDisplay, initialLibrary, initialAliases);
+      // every guess here is shown to the coach to confirm, so one that only fits once an implement or a plain extra is left out is offered too (lib/exercise-matching.ts)
+      const match = matchExercise(rawDisplay, initialLibrary, initialAliases, { acceptOnFit: true });
       const usesTime = parsed.some(
         (r) => normalizeName(r.exerciseName) === key && r.timeSeconds != null
       );

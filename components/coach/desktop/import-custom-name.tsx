@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Pencil } from "lucide-react";
 import type { AliasEntry } from "@/lib/exercise-matching";
 import { searchExercises } from "@/lib/exercise-search";
-import { customName, type CustomName } from "@/lib/import-match-review";
+import { customName, enterChoice, type CustomName } from "@/lib/import-match-review";
 
 // A name of the coach's own for one import suggestion (Ron, Nov 30: "it would be nice to click into the suggestions and customize the names from there"). "Use another name"
 // opens a box filled with the suggested name; as the coach types, up to 5 exercises of their library show (the builder's own search), and a name that is not in the library is
@@ -30,6 +30,8 @@ export function ImportCustomName({
   const typed = customName(text, libraryNames);
   // "Add <typed> as a new exercise" only when the typed name is not already one of the coach's exercises (that one is in the list above).
   const offerNew = typed?.isNew ? typed : null;
+  // Enter: the library exercise the text is, else the top one in the list; never a new exercise (half-typed "Dumb" must not become one: adding is a deliberate tap).
+  const onEnter = enterChoice(text, libraryNames, results[0]?.name ?? null);
 
   function choose(choice: CustomName | null) {
     if (!choice) return;
@@ -66,11 +68,17 @@ export function ImportCustomName({
             autoFocus
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
+              // kept to this box: the import's own Escape (leave the import) and the Spotlight panel's (close it) must not fire
               if (e.key === "Enter") {
                 e.preventDefault();
-                choose(typed);
+                e.stopPropagation();
+                choose(onEnter);
               }
-              if (e.key === "Escape") setOpen(false);
+              if (e.key === "Escape") {
+                e.preventDefault();
+                e.stopPropagation();
+                setOpen(false);
+              }
             }}
             aria-label={`Exercise name for ${suggested}`}
             className="w-full h-11 sm:h-9 bg-graphite border border-steel/30 text-chalk px-2 font-body text-sm focus:outline-none focus:border-rust"

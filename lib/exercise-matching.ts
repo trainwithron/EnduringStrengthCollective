@@ -94,10 +94,14 @@ function jaccard(a: string, b: string): number {
 // rejecting that class of false positive.
 const FUZZY_THRESHOLD = 0.6;
 
+// `acceptOnFit` (the import review only, where every guess is shown to the coach to confirm): a guess is also offered when it only fits once an implement or a plain extra
+// is left out ("Barbell Deadlift" -> Deadlift, shown at its plain 50%). Every other caller keeps the plain bar (a fuzzy match is one whose words overlap by 60% or more), so a
+// library entry is never claimed on that looser fit (Code Chat's review of e072c87d: the AI program route takes any match as a real library entry).
 export function matchExercise(
   rawName: string,
   library: LibraryExercise[],
-  aliases: AliasEntry[]
+  aliases: AliasEntry[],
+  opts: { acceptOnFit?: boolean } = {}
 ): MatchResult {
   const normalizedRaw = normalizeName(rawName);
   if (!normalizedRaw) return { exerciseName: null, confidence: "none", score: 0 };
@@ -126,7 +130,7 @@ export function matchExercise(
   let best: { name: string; score: number; fit: number; addsVariation: boolean } | null = null;
   for (const l of library) {
     const c = guessFit(normalizedRaw, normalizeName(l.name));
-    if (c.fit < FUZZY_THRESHOLD) continue;
+    if ((opts.acceptOnFit ? c.fit : c.score) < FUZZY_THRESHOLD) continue;
     const better =
       !best ||
       Number(c.addsVariation) < Number(best.addsVariation) ||
@@ -147,11 +151,13 @@ export function matchExercise(
 export const VARIATION_WORDS = new Set([
   "romanian", "sumo", "upright", "front", "overhead", "incline", "decline", "deficit", "pause", "paused", "tempo", "stiff", "leg", "snatch", "hack", "zercher", "jefferson",
   "pendlay", "seal", "renegade", "rack", "block", "reverse", "close", "wide", "split", "bulgarian", "goblet", "jump", "box", "landmine", "trap", "hex", "good", "morning",
+  "straight", "hammer", "preacher", "spider", "lying", "kneeling", "pike", "diamond",
 ]);
 // The implement written on the typed name but not on a plain library name ("Barbell Deadlift" against "Deadlift"): not a reason against the match.
 const EQUIPMENT_WORDS = new Set(["barbell", "dumbbell", "kettlebell", "cable", "machine", "smith", "band", "banded", "ez", "bodyweight"]);
-// Words on a library name that say nothing new about the lift ("Dumbbell One Arm Row" for "Dumbbell Rows", "Conventional Deadlift" for "Deadlift").
-const PLAIN_EXTRA_WORDS = new Set(["one", "single", "arm", "conventional", "standard", "regular", "traditional", "flat"]);
+// Words on a library name that say nothing new about the lift ("Dumbbell One Arm Row" for "Dumbbell Rows", "Conventional Deadlift" for "Deadlift"). "arm" only with one or single
+// ("One Arm", "Single-Arm"): in "Straight Arm Lat Pulldown" it is part of a different lift.
+const PLAIN_EXTRA_WORDS = new Set(["one", "single", "conventional", "standard", "regular", "traditional", "flat"]);
 
 // "rows" and "row" are one word (never "press" -> "pres": a double s stays).
 const stem = (t: string) => (t.length > 3 && t.endsWith("s") && !t.endsWith("ss") ? t.slice(0, -1) : t);
@@ -170,7 +176,8 @@ export function guessFit(normalizedRaw: string, normalizedCandidate: string): { 
   const cand = wordSet(normalizedCandidate);
   const score = overlap(raw, cand);
   const rawKept = new Set([...raw].filter((t) => cand.has(t) || !EQUIPMENT_WORDS.has(t)));
-  const candKept = new Set([...cand].filter((t) => raw.has(t) || !PLAIN_EXTRA_WORDS.has(t)));
+  const oneArm = (cand.has("one") || cand.has("single")) && !raw.has("one") && !raw.has("single");
+  const candKept = new Set([...cand].filter((t) => raw.has(t) || !(PLAIN_EXTRA_WORDS.has(t) || (t === "arm" && oneArm))));
   const fit = Math.max(score, overlap(rawKept, candKept));
   const addsVariation = [...cand].some((t) => !raw.has(t) && VARIATION_WORDS.has(t));
   return { score, fit, addsVariation };

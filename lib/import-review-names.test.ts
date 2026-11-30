@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { guessFit, matchExercise, normalizeName } from "./exercise-matching";
-import { allMatchesChosen, customName, preselectUseRaw, reviewedChoice } from "./import-match-review";
+import { allMatchesChosen, customName, enterChoice, preselectUseRaw, reviewedChoice } from "./import-match-review";
 import { weekNumbersOfLabel } from "./import-week-range";
 import { groupIntoWeeks, type ParsedImportRow } from "./workout-import-parser";
 import { validateProgramRows } from "./program-validation";
@@ -13,32 +13,34 @@ import { ImportCustomName } from "@/components/coach/desktop/import-custom-name"
 // Ron, Nov 30, on the import review: custom names in each suggestion, no suggestion of a different lift, and "Weeks 7-9" filling every week.
 const src = (p: string) => readFileSync(join(__dirname, "..", p), "utf8").replace(/\r\n/g, "\n");
 const lib = (...names: string[]) => names.map((name) => ({ name }));
+// the import review offers a guess that fits once an implement or a plain extra is left out (shown to the coach to confirm); every other caller keeps the plain 60% bar
+const IMPORT = { acceptOnFit: true };
 
 describe("a suggestion is never a different lift", () => {
   const library = lib("Deadlift", "Conventional Deadlift", "Barbell Romanian Deadlift", "Dumbbell One Arm Row", "Single-Arm DB Row", "Dumbbell Upright Rows", "Romanian Deadlift", "Dumbbell Walking Lunge");
   it("Barbell Deadlift: Deadlift or Conventional Deadlift, not Barbell Romanian Deadlift", () => {
-    const m = matchExercise("Barbell Deadlift", library, []);
+    const m = matchExercise("Barbell Deadlift", library, [], IMPORT);
     expect(["Deadlift", "Conventional Deadlift"]).toContain(m.exerciseName);
     expect(m.confidence).toBe("fuzzy");
   });
   it("Dumbbell Rows: Dumbbell One Arm Row or Single-Arm DB Row, never Upright", () => {
-    const m = matchExercise("Dumbbell Rows", library, []);
+    const m = matchExercise("Dumbbell Rows", library, [], IMPORT);
     expect(["Dumbbell One Arm Row", "Single-Arm DB Row"]).toContain(m.exerciseName);
   });
   it("a true variation still matches its variation", () => {
-    expect(matchExercise("Romanian Deadlift", library, []).exerciseName).toBe("Romanian Deadlift");
-    expect(matchExercise("Barbell Romanian Deadlift", lib("Romanian Deadlift", "Deadlift"), []).exerciseName).toBe("Romanian Deadlift");
+    expect(matchExercise("Romanian Deadlift", library, [], IMPORT).exerciseName).toBe("Romanian Deadlift");
+    expect(matchExercise("Barbell Romanian Deadlift", lib("Romanian Deadlift", "Deadlift"), [], IMPORT).exerciseName).toBe("Romanian Deadlift");
   });
   it("with only variation candidates, one is still offered (never above a plain one)", () => {
-    expect(matchExercise("Dumbbell Rows", lib("Dumbbell Upright Rows", "Leg Press"), []).exerciseName).toBe("Dumbbell Upright Rows");
-    expect(matchExercise("Dumbbell Rows", lib("Dumbbell Upright Rows", "Dumbbell One Arm Row"), []).exerciseName).toBe("Dumbbell One Arm Row");
+    expect(matchExercise("Dumbbell Rows", lib("Dumbbell Upright Rows", "Leg Press"), [], IMPORT).exerciseName).toBe("Dumbbell Upright Rows");
+    expect(matchExercise("Dumbbell Rows", lib("Dumbbell Upright Rows", "Dumbbell One Arm Row"), [], IMPORT).exerciseName).toBe("Dumbbell One Arm Row");
   });
   it("the score the coach sees stays the plain overlap, so these guesses are never picked for them", () => {
-    const m = matchExercise("Barbell Deadlift", library, []);
+    const m = matchExercise("Barbell Deadlift", library, [], IMPORT);
     expect(m.score).toBeCloseTo(0.5);
     expect(preselectUseRaw("fuzzy", m.score)).toBeNull();
     // another implement is never made a confident match ("Dumbbell Bench Press" against a plain "Bench Press")
-    expect(matchExercise("Dumbbell Bench Press", lib("Bench Press"), []).score).toBeLessThan(0.9);
+    expect(matchExercise("Dumbbell Bench Press", lib("Bench Press"), [], IMPORT).score).toBeLessThan(0.9);
   });
   it("plurals are one word; an implement only on the typed name and a plain extra only on the library name do not count against it", () => {
     expect(guessFit(normalizeName("Dumbbell Rows"), normalizeName("Dumbbell Row")).score).toBe(1);
@@ -46,6 +48,30 @@ describe("a suggestion is never a different lift", () => {
     expect(guessFit(normalizeName("Dumbbell Rows"), normalizeName("Dumbbell One Arm Row"))).toMatchObject({ fit: 1, addsVariation: false });
     expect(guessFit(normalizeName("Barbell Deadlift"), normalizeName("Barbell Romanian Deadlift")).addsVariation).toBe(true);
     expect(guessFit(normalizeName("Bench Press"), normalizeName("Bench Press")).score).toBe(1);
+  });
+});
+
+describe("other callers keep the plain bar (Code Chat's review of e072c87d)", () => {
+  it("without acceptOnFit a match needs 60% of its words in common, as before (the AI program route takes any match as a real library entry)", () => {
+    expect(matchExercise("Smith Machine Squat", lib("Squat"), []).confidence).toBe("none");
+    expect(matchExercise("Kettlebell Deadlift", lib("Deadlift"), []).confidence).toBe("none");
+    expect(matchExercise("Cable Fly", lib("Fly"), []).confidence).toBe("none");
+    // the import review does offer them, at their plain score, for the coach to confirm
+    expect(matchExercise("Kettlebell Deadlift", lib("Deadlift"), [], IMPORT)).toMatchObject({ exerciseName: "Deadlift", confidence: "fuzzy" });
+    expect(matchExercise("Kettlebell Deadlift", lib("Deadlift"), [], IMPORT).score).toBeCloseTo(0.5);
+  });
+  it("the better ranking is everyone's: among 60% matches a plain one beats one that adds a variation", () => {
+    expect(matchExercise("Dumbbell Rows", lib("Dumbbell Upright Rows", "Dumbbell Row Machine"), []).exerciseName).toBe("Dumbbell Row Machine");
+    // and with only a variation over the bar, it is still the match (as before)
+    expect(matchExercise("Barbell Deadlift", lib("Deadlift", "Barbell Romanian Deadlift"), []).exerciseName).toBe("Barbell Romanian Deadlift");
+  });
+  it("Lat Pulldown is not Straight Arm Lat Pulldown ('arm' is plain only with one or single); more variation words", () => {
+    expect(matchExercise("Lat Pulldown", lib("Straight Arm Lat Pulldown"), [], IMPORT).exerciseName).toBeNull();
+    expect(matchExercise("Lat Pulldown", lib("Straight Arm Lat Pulldown", "Cable Lat Pulldown"), [], IMPORT).exerciseName).toBe("Cable Lat Pulldown");
+    expect(matchExercise("Dumbbell Rows", lib("Dumbbell One Arm Row"), [], IMPORT).exerciseName).toBe("Dumbbell One Arm Row");
+    for (const v of ["Hammer Curl", "Preacher Curl", "Spider Curl"]) expect(guessFit(normalizeName("Dumbbell Curl"), normalizeName(v)).addsVariation, v).toBe(true);
+    expect(guessFit(normalizeName("Push Up"), normalizeName("Diamond Push Up")).addsVariation).toBe(true);
+    expect(guessFit(normalizeName("Leg Curl"), normalizeName("Lying Leg Curl")).addsVariation).toBe(true);
   });
 });
 
@@ -72,6 +98,16 @@ describe("a name of the coach's own in each suggestion", () => {
     expect(reviewedChoice({ ...row, useRaw: true, custom: null })).toEqual({ exerciseName: "Barbell Deadlift", isNew: true, alias: null });
     expect(reviewedChoice({ ...row, useRaw: true, twin: "Deadlift", custom: null })).toEqual({ exerciseName: "Deadlift", isNew: false, alias: null });
   });
+  it("Enter takes the library exercise typed, else the top one in the list; never a new exercise (adding is a deliberate tap)", () => {
+    expect(enterChoice("deadlifts", names, "Conventional Deadlift")).toEqual({ name: "Deadlift", isNew: false });
+    expect(enterChoice("Dumb", names, "Dumbbell Row")).toEqual({ name: "Dumbbell Row", isNew: false });
+    expect(enterChoice("Trap Bar Deadlift", names, null)).toBeNull();
+    const box = src("components/coach/desktop/import-custom-name.tsx");
+    expect(box).toContain("const onEnter = enterChoice(text, libraryNames, results[0]?.name ?? null);");
+    expect(box).toContain("choose(onEnter);");
+    // Escape and Enter stay in the box (the import's leave-confirm and the Spotlight panel listen for Escape on the window / document)
+    expect(box.match(/e\.stopPropagation\(\);/g)?.length).toBe(2);
+  });
   it("the row shows a third choice, with the chosen name", () => {
     const html = renderToStaticMarkup(createElement(ImportCustomName, { rowKey: "k", suggested: "Deadlift", libraryNames: names, aliases: [], value: null, onChoose: () => {} }));
     expect(html).toContain("Use another name");
@@ -83,6 +119,7 @@ describe("a name of the coach's own in each suggestion", () => {
   it("the import uses it: one choice per row, the builder's own search, the alias saved", () => {
     const wizard = src("components/coach/desktop/import-wizard.tsx");
     expect(wizard).toContain("<ImportCustomName");
+    expect(wizard).toContain("matchExercise(rawDisplay, initialLibrary, initialAliases, { acceptOnFit: true });");
     expect(wizard).toContain("const choice = reviewedChoice(f);");
     expect(wizard).toContain("useRaw: null, custom } : f");
     expect(wizard).toContain("{ ...f, useRaw, custom: null }");
