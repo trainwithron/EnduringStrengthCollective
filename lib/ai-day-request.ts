@@ -37,12 +37,13 @@ export function parseBuildRequest(text: string): BuildRequest {
   // found "4 day strength program" built as 3 days a week. Last of all, so every more specific wording above still decides first. The words in between are never small linking words
   // ("the first 2 days of the program", "3 days off the program", "only 2 days for this program", "in 4 days I want a program" are corrections or timing, not the week: review of
   // ee32d2c1), and a number is never the tail of a longer one ("a 104 day block").
-  // Each pattern is tried past a match that is not a week ("a 28 day program built as a 4 day routine" is 4).
+  // Each pattern is tried past a match that is not a week ("a 28 day program built as a 4 day routine" is 4), and none reads the tail of a longer number ("a 104 day program").
+  // A linking word only counts as one when a space follows it, so "in-season", "off-season" and "at-home" are ordinary words; "at home" is too (review of bf338e1a).
   for (const re of [
-    new RegExp(`${word}\\s*[- ]?\\s*days?\\s*(?:program|split|week)\\b`),
-    new RegExp(`${word}\\s*(?:days?|x|sessions?|workouts?)\\s*(?:a|per|/|each|every)\\s*(?:week|wk)`),
-    new RegExp(`${word}\\s*[- ]?\\s*days?\\s*(?:upper\\s*(?:/|-|&|and)?\\s*lower|full[\\s-]*body|ppl|push\\s*(?:/|-|,)?\\s*pull\\s*(?:/|-|,)?\\s*(?:and\\s*|&\\s*)?legs?|bro\\s*split)\\b`),
-    new RegExp(`(?<![a-z\\d])${word}\\s*[- ]?\\s*days?\\s+(?:(?!(?:of|off|the|this|that|for|in|on|a|an|i|my|want|to|at|by|from|with|per|every|each)\\b)[a-z/&+-]+\\s+){0,3}(?:program|programme|plan|block|split|routine)\\b`),
+    new RegExp(`(?<![a-z\\d])${word}\\s*[- ]?\\s*days?\\s*(?:program|split|week)\\b`),
+    new RegExp(`(?<![a-z\\d])${word}\\s*[- ]?\\s*(?:days?|x|sessions?|workouts?)\\s*(?:a|per|/|each|every)\\s*(?:week|wk)`),
+    new RegExp(`(?<![a-z\\d])${word}\\s*[- ]?\\s*days?\\s*(?:upper\\s*(?:/|-|&|and)?\\s*lower|full[\\s-]*body|ppl|push\\s*(?:/|-|,)?\\s*pull\\s*(?:/|-|,)?\\s*(?:and\\s*|&\\s*)?legs?|bro\\s*split)\\b`),
+    new RegExp(`(?<![a-z\\d])${word}\\s*[- ]?\\s*days?\\s+(?:(?!(?:of|off|the|this|that|for|in|on|a|an|i|my|want|to|by|from|with|per|every|each|next)\\s)[a-z/&+'’-]+\\s+){0,3}(?:program|programme|plan|block|split|routine)\\b`),
   ]) {
     const global = new RegExp(re.source, "g");
     for (const d of t.matchAll(global)) {
@@ -169,12 +170,23 @@ export function sessionMinutesFrom(text: string): number | null {
   add(/\b(?:an?\s+)?(?:hour|hr)\s+and\s+a\s+half\b|\b(?:1\.5|one and a half)\s*(?:hours?|hrs?)\b/g, () => 90);
   add(/\bhalf\s+(?:an?\s+)?(?:hour|hr)\b/g, () => 30);
   add(/\b(\d|one|two|an?)\s*(?:hours?|hrs?)\s*(?:and\s+)?(\d{1,2})\s*-?\s*(?:min|mins|minutes?)\b/g, (m) => (n(m[1]) ?? 0) * 60 + Number(m[2]));
-  add(/\b(\d{1,3})\s*-?\s*(?:min|mins|minutes?)\b(?!\s*(?:of\b|warm|cardio|rest\b|finisher|cool|walk|stretch|mobility))/g, (m) => Number(m[1]));
-  add(/\b(\d|one|two|an?)\s*(?:hours?|hrs?)\b/g, (m) => (n(m[1]) ?? 0) * 60 || null);
+  // "of" only sets a figure aside before the parts that are not the session ("15 minutes of cardio"); "30 minutes of strength work" is the session (review of bf338e1a)
+  add(/\b(\d{1,3})\s*-?\s*(?:min|mins|minutes?)\b(?!\s*(?:of\s+(?:cardio|conditioning|mobility|stretch\w*|core|walk\w*|warm)|warm|cardio|conditioning|rest\b|finisher|cool|walk|stretch|mobility))/g, (m) => Number(m[1]));
+  add(/\b(\d|one|two|an?)\s*-?\s*(?:hours?|hrs?)\b/g, (m) => (n(m[1]) ?? 0) * 60 || null);
   const usable = found.filter((f) => f.min >= 20 && f.min <= 240).sort((a, b) => a.at - b.at);
   if (usable.length === 0) return null;
-  const near = (f: { at: number; end: number }) => /\b(?:sessions?|max|workouts?|each|long|per day|a day)\b/.test(t.slice(Math.max(0, f.at - 25), f.end + 25));
-  return (usable.find(near) ?? usable[0]).min;
+  // A figure's own words: from the last comma, full stop or other figure before it to the next one after it ("she walks 30 minutes a day, 60 minute sessions": "sessions" belongs to the 60).
+  const all = found.slice().sort((a, b) => a.at - b.at);
+  const around = (f: { at: number; end: number }) => {
+    const before = Math.max(0, ...all.filter((o) => o.end <= f.at).map((o) => o.end), t.slice(0, f.at).search(/[,.;:!?][^,.;:!?]*$/) + 1);
+    const nextFigure = all.find((o) => o.at >= f.end)?.at ?? t.length;
+    const stop = t.slice(f.end).search(/[,.;:!?]/);
+    return t.slice(before, Math.min(nextFigure, stop < 0 ? t.length : f.end + stop));
+  };
+  // "sessions", "max" and "workouts" name the session; "each", "long", "a day" only might ("she walks 30 minutes a day, 60 minute sessions" is 60)
+  const strong = usable.find((f) => /\b(?:sessions?|max|workouts?)\b/.test(around(f)));
+  const weak = usable.find((f) => /\b(?:each|long|per day|a day)\b/.test(around(f)));
+  return (strong ?? weak ?? usable[0]).min;
 }
 
 // About how many exercises a session of that length holds: 30 minutes 4-5, 45 minutes 5-6, an hour or more 5-8 (Ron's order, Nov 30). A mobility day is not counted here.

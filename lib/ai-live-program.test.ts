@@ -19,7 +19,8 @@ describe("the AI does not change a program clients are following", () => {
     const check = route.indexOf("readProgramIsFollowed(supabase, programId)");
     expect(check).toBeGreaterThan(0);
     expect(check).toBeLessThan(route.indexOf("canRunAiAction("));
-    expect(check).toBeLessThan(route.indexOf("freeTierUseOrRefuse("));
+    // the free-tier use is now taken right before the AI work (review of bf338e1a), still after this check
+    expect(check).toBeLessThan(route.indexOf("takeFreeTierUse("));
     expect(route).toContain('FOLLOWED_PROGRAM_MESSAGE, code: "program_followed" }, { status: 409 }');
     expect(FOLLOWED_PROGRAM_MESSAGE).toContain("Make a copy first");
   });

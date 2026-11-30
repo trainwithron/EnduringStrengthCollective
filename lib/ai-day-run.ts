@@ -207,7 +207,7 @@ const num = (v: unknown): number | null => (typeof v === "number" && Number.isFi
 
 // A carry that came back with neither reps nor a time (AI audit, Nov 30: "Farmers Carry 3 x ?") gets the time that carry already has in this program, else 30 seconds: never a row with
 // nothing to do. Carries only (review of ee32d2c1: "Hang Clean", "Plank Row", "Treadmill Walk" are not carries); holds are left to the timed-hold rule. Run after the program's own times are applied.
-export const CARRY_NAME = /\b(carry|carries|farmer'?s?\s+walks?|suitcase\s+walks?|waiter'?s?\s+walks?|overhead\s+walks?|yoke\s+walks?)\b/i;
+export const CARRY_NAME = /\b(carry|carries|farmer['’]?s?\s+walks?|suitcase\s+walks?|waiter['’]?s?\s+walks?|overhead\s+walks?|yoke\s+walks?)\b/i;
 export const DEFAULT_CARRY_SECONDS = 30;
 export function fillCarryTimes<T extends { exerciseName: string; reps: string | null; timeSeconds: number | null }>(rows: T[], knownSeconds: (name: string) => number | undefined): T[] {
   return rows.map((r) => (!r.reps && r.timeSeconds == null && CARRY_NAME.test(r.exerciseName) ? { ...r, timeSeconds: knownSeconds(r.exerciseName) ?? DEFAULT_CARRY_SECONDS } : r));

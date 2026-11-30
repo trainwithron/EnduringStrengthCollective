@@ -261,7 +261,11 @@ describe("wiring of the free tier", () => {
     ];
     for (const [f, kind] of places) {
       const code = src(f);
-      expect(code, f).toContain(`freeTierUseOrRefuse(`);
+      // the day builder takes its use with takeFreeTierUse right before its AI work and gives it back when no day is written (review of bf338e1a); the others use the one-step helper
+      if (f === "app/api/ai/build-day/route.ts") {
+        expect(code, f).toContain("takeFreeTierUse(");
+        expect(code.indexOf("takeFreeTierUse(")).toBeLessThan(code.indexOf("await attempt(null"));
+      } else expect(code, f).toContain(`freeTierUseOrRefuse(`);
       expect(code, f).toContain(kind);
     }
     expect(src("app/api/ai/meal-plan-credit-charge/route.ts").indexOf("freeTierUseOrRefuse(")).toBeLessThan(src("app/api/ai/meal-plan-credit-charge/route.ts").indexOf("checkAndSpendCoachCredits(createServiceRoleClient()"));

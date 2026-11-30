@@ -243,12 +243,11 @@ describe("review of ee32d2c1: the remaining items", () => {
   });
   it("M4: a failure after logged calls under a charged run hands back a token counting them, so Resume is not charged again; a run not charged yet gets none", () => {
     expect(route).toContain("const failToken = () => (run.ok && calls > 0 ? { runToken: issueRunToken(user!.id, programId, run.days, Date.now(), run.issuedAt, run.calls + calls) } : {});");
-    for (const status of ["{ status: 502 }", "{ status: 500 }", "{ status: 504 }"]) {
-      const lines = route.split("\n").filter((l) => l.includes("NextResponse.json(") && l.includes(status) && l.includes("Couldn't build that day"));
-      expect(lines.length, status).toBeGreaterThan(0);
-      for (const l of lines) expect(l, status).toContain("...failToken()");
+    // every answer that does not write the day goes through failDay, which carries the token (and gives a new run's free use back): review of bf338e1a
+    for (const call of ['failDay("Couldn\'t build that day. Try Resume, or tell it what to change.", 502)', 'failDay("Couldn\'t build that day. Try Resume, or tell it what to change.", 500)', 'failDay("Couldn\'t build that day. Try Resume, or tell it what to change.", 504)', "failDay(TOO_LONG_MESSAGE, 502)"]) {
+      expect(route, call).toContain(call);
     }
-    expect(route).toContain("NextResponse.json({ error: TOO_LONG_MESSAGE, ...failToken() }, { status: 502 })");
+    expect(route).toContain("return NextResponse.json({ error, ...failToken() }, { status });");
     // the token it hands back is the same run: same start, the days so far, the calls so far plus this request's
     const issuedAt = Date.now() - 60_000;
     const t = issueRunToken("u1", "p1", 2, Date.now(), issuedAt, 2 + 3);
@@ -261,5 +260,49 @@ describe("review of ee32d2c1: the remaining items", () => {
   it("NIT: the retry note asks for the number of exercises asked above", () => {
     expect(UNUSABLE_RETRY_NOTE).toContain("with the number of exercises asked above");
     expect(UNUSABLE_RETRY_NOTE).not.toContain("5 to 8");
+  });
+});
+
+describe("review of bf338e1a", () => {
+  it("MEDIUM: a hyphenated or apostrophe word before the program is still the week; 'at home' too", () => {
+    expect(parseBuildRequest("4 day in-season program").daysPerWeek).toBe(4);
+    expect(parseBuildRequest("3 day off-season block").daysPerWeek).toBe(3);
+    expect(parseBuildRequest("a 3 day at-home plan").daysPerWeek).toBe(3);
+    expect(parseBuildRequest("a 3 day at home program").daysPerWeek).toBe(3);
+    expect(parseBuildRequest("a 3-day per week plan").daysPerWeek).toBe(3);
+    expect(parseBuildRequest("4 day beginner's program").daysPerWeek).toBe(4);
+    expect(parseBuildRequest("4 day beginner’s program").daysPerWeek).toBe(4);
+    // the corrections stay corrections
+    for (const said of ["less volume on the first 2 days of the program", "3 days off the program", "only 2 days for this program", "in 4 days I want a program", "skip 2 days next block"]) {
+      expect(parseBuildRequest(said).daysPerWeek, said).toBeNull();
+    }
+  });
+  it("NIT: no pattern reads the tail of a longer number", () => {
+    expect(parseBuildRequest("a 104 day program").daysPerWeek).toBeNull();
+    expect(parseBuildRequest("a 110 day split").daysPerWeek).toBeNull();
+    expect(parseBuildRequest("103 days a week").daysPerWeek).toBeNull();
+  });
+  it("LOW: 'of' sets a figure aside only before cardio and the like; session / max / workout outrank each / a day; '1-hour'", () => {
+    expect(sessionMinutesFrom("30 minutes of strength work")).toBe(30);
+    expect(sessionMinutesFrom("15 minutes of conditioning, 45 minute sessions")).toBe(45);
+    expect(sessionMinutesFrom("20 minutes of core work after each session")).toBeNull();
+    expect(sessionMinutesFrom("she walks 30 minutes a day, 60 minute sessions")).toBe(60);
+    expect(sessionMinutesFrom("1-hour sessions")).toBe(60);
+  });
+  it("NIT: a curly apostrophe in a carry", () => {
+    const out = fillCarryTimes([{ exerciseName: "Farmer’s Walk", reps: null, timeSeconds: null }], () => undefined);
+    expect(out[0].timeSeconds).toBe(DEFAULT_CARRY_SECONDS);
+  });
+  it("LOW: the free-tier use is taken right before the AI work and given back on every answer that does not write the day", () => {
+    const take = route.indexOf('const take = await takeFreeTierUse(createServiceRoleClient(), user.id, "program");');
+    expect(take).toBeGreaterThan(route.indexOf("const failToken = () =>"));
+    expect(take).toBeLessThan(route.indexOf("first = await attempt(null"));
+    expect(route).toContain("if (freeUseId) {\n      await giveBackFreeTierUse(createServiceRoleClient(), freeUseId);\n      freeUseId = null;\n    }\n    return NextResponse.json({ error, ...failToken() }, { status });");
+    // after the take, every failure goes through failDay (the use back, or the token)
+    const after = route.slice(route.indexOf("const failDay = async"));
+    const failures = after.split("\n").filter((l) => /return NextResponse\.json\(\{ error/.test(l));
+    expect(failures).toEqual(["    return NextResponse.json({ error, ...failToken() }, { status });"]);
+    expect(after.split("return failDay(").length - 1).toBeGreaterThanOrEqual(9);
+    expect(route).not.toContain("freeTierUseOrRefuse(");
   });
 });

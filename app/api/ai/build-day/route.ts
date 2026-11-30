@@ -1,6 +1,6 @@
 import { readHealthAnswers, HEALTH_READ_FAILED_MESSAGE } from "@/lib/health-answers";
 import { loadClientPlanBlock } from "@/lib/client-plan-context";
-import { freeTierUseOrRefuse } from "@/lib/free-tier-server";
+import { giveBackFreeTierUse, takeFreeTierUse } from "@/lib/free-tier-server";
 import { NextResponse } from "next/server";
 import { isBadExerciseName, cleanExerciseName, exerciseNameProblem } from "@/lib/exercise-name-guard";
 import { existingLibraryName } from "@/lib/exercise-search";
@@ -84,9 +84,6 @@ export async function POST(request: Request) {
   if (!run.ok) {
     const canRun = await canRunAiAction(supabase, user.id, "program_generation");
     if (!canRun.ok) return NextResponse.json({ error: canRun.error }, { status: 402 });
-    // A new run is one big use for a free-tier coach (later days of the same run carry the token and are not counted again).
-    const noFreeUse = await freeTierUseOrRefuse(user.id, "program");
-    if (noFreeUse) return noFreeUse;
   }
 
   // The days already in the program (so a new day knows them and does not repeat them).
@@ -278,6 +275,22 @@ export async function POST(request: Request) {
   // A day that fails after AI calls were logged under a run that was already charged: the answer still carries a token that counts those calls, so Resume carries on the same run and is not
   // charged again (review of ee32d2c1). A run not charged yet gets none: its first day that is written is the one that charges it.
   const failToken = () => (run.ok && calls > 0 ? { runToken: issueRunToken(user!.id, programId, run.days, Date.now(), run.issuedAt, run.calls + calls) } : {});
+  // A new run is one big use for a free-tier coach (later days of the same run carry the token and are not counted again). It is taken here, right before the AI work, and given back when
+  // the day is not written, so a run counts only once its first day really is (review of bf338e1a: a failed first day and Resume counted twice).
+  let freeUseId: string | null = null;
+  if (!run.ok) {
+    const take = await takeFreeTierUse(createServiceRoleClient(), user.id, "program");
+    if (!take.ok) return NextResponse.json({ error: take.error }, { status: 402 });
+    freeUseId = take.useId ?? null;
+  }
+  // Every answer that does not write the day: the free use goes back (a new run), or the token counts the calls (a run already charged).
+  const failDay = async (error: string, status: number) => {
+    if (freeUseId) {
+      await giveBackFreeTierUse(createServiceRoleClient(), freeUseId);
+      freeUseId = null;
+    }
+    return NextResponse.json({ error, ...failToken() }, { status });
+  };
   // A flag that says a chosen exercise breaks something the coach said to leave out (not the softer "check this" notes).
   const isHard = (flag: string) => /conflicts with "no |which your description said to leave out/.test(flag);
 
@@ -289,7 +302,7 @@ export async function POST(request: Request) {
       // Cut off at the length limit: write the day once more, shorter (never charged; the coach is charged only after a day really comes back).
       if (!(err instanceof AiTruncatedError)) throw err;
       const retryTimeout = truncatedRetryTimeoutMs(Date.now() - startedAt);
-      if (retryTimeout === null) return NextResponse.json({ error: TOO_LONG_MESSAGE, ...failToken() }, { status: 502 });
+      if (retryTimeout === null) return failDay(TOO_LONG_MESSAGE, 502);
       first = await attempt(TRUNCATED_RETRY_NOTE, retryTimeout);
     }
     // An answer that could not be used (not JSON, no exercises, more than 14): written ONCE more with a short note, in the time left. It is the same run, so it is not charged again; the
@@ -304,7 +317,7 @@ export async function POST(request: Request) {
         }
       }
     }
-    if (!first) return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change.", ...failToken() }, { status: 502 });
+    if (!first) return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 502);
     // One automatic retry when the day breaks something the coach said to leave out, or stacks work the Spotter would question (the one repair try), if there is time left in this request.
     const hard = first.scan.filter(isHard);
     const elapsed = Date.now() - startedAt;
@@ -330,7 +343,7 @@ export async function POST(request: Request) {
         .insert({ program_id: programId, group_id: groupId, title: dayTitle, week_number: week, day_index: day })
         .select("id")
         .single();
-      if (createError || !created) return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change.", ...failToken() }, { status: 500 });
+      if (createError || !created) return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 500);
       workoutId = created.id as string;
       madeWorkout = true;
     }
@@ -387,14 +400,14 @@ export async function POST(request: Request) {
     };
     if (failed > 0) {
       await undoWrite();
-      return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change.", ...failToken() }, { status: 500 });
+      return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 500);
     }
     // The credit is spent once per run, only now that the whole day is really written.
     if (!run.ok) {
       const spend = await checkAndSpendCoachCredits(createServiceRoleClient(), user.id, "program_generation");
       if (!spend.ok) {
         await undoWrite();
-        return NextResponse.json({ error: spend.error }, { status: 402 });
+        return failDay(spend.error ?? "Couldn't build that day.", 402);
       }
     }
     if (oldIds.length > 0) await supabase.from("group_workout_exercises").delete().in("id", oldIds);
@@ -423,10 +436,10 @@ export async function POST(request: Request) {
       runToken: issueRunToken(user.id, programId, (run.ok ? run.days : 0) + 1, Date.now(), run.ok ? run.issuedAt : startedAt, (run.ok ? run.calls : 0) + calls),
     });
   } catch (err) {
-    if (err instanceof AiRateLimitedError) return NextResponse.json({ error: err.message, ...failToken() }, { status: 429 });
-    if (err instanceof AiNotConfiguredError) return NextResponse.json({ error: err.message, ...failToken() }, { status: 503 });
-    if (err instanceof AiTimeoutError) return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change.", ...failToken() }, { status: 504 });
-    if (err instanceof AiTruncatedError) return NextResponse.json({ error: TOO_LONG_MESSAGE, ...failToken() }, { status: 502 });
-    return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change.", ...failToken() }, { status: 502 });
+    if (err instanceof AiRateLimitedError) return failDay(err.message, 429);
+    if (err instanceof AiNotConfiguredError) return failDay(err.message, 503);
+    if (err instanceof AiTimeoutError) return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 504);
+    if (err instanceof AiTruncatedError) return failDay(TOO_LONG_MESSAGE, 502);
+    return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 502);
   }
 }

@@ -39,10 +39,11 @@ describe("MEDIUM: a day written twice (the one retry) is still one run", () => {
     expect(route).toContain("if (runTokenIsStale(count ?? 0, run.calls)) run = { ok: false };");
     expect(route).toContain("    calls++;\n    const parsed = parseDayAnswer(");
     expect(route).toContain("run.ok ? run.issuedAt : startedAt, (run.ok ? run.calls : 0) + calls),");
-    // the free-tier use and the allowance check are only for a new run
+    // the allowance check is only for a new run; so is the free-tier use, taken right before the AI work and given back when the day is not written (review of bf338e1a)
     const charge = route.slice(route.indexOf("if (!run.ok) {\n    const canRun"), route.indexOf("// The days already in the program"));
-    expect(charge).toContain('freeTierUseOrRefuse(user.id, "program")');
-    expect(route.split('freeTierUseOrRefuse(user.id, "program")')).toHaveLength(2);
+    expect(charge).toContain('canRunAiAction(supabase, user.id, "program_generation")');
+    expect(route.split('takeFreeTierUse(createServiceRoleClient(), user.id, "program")')).toHaveLength(2);
+    expect(route).toContain('  if (!run.ok) {\n    const take = await takeFreeTierUse(createServiceRoleClient(), user.id, "program");');
     // the log count leaves out what the token does not count
     expect(route).toContain('.neq("status", "error")');
     expect(route).toContain('.neq("status", "truncated")');
