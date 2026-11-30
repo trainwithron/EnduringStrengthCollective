@@ -33,6 +33,8 @@ const TOKEN_SYNONYMS: Record<string, string> = {
   rdl: "romanian deadlift",
   sldl: "stiff leg deadlift",
   med: "medicine",
+  kb: "kettlebell",
+  kbs: "kettlebell",
   bp: "bench press",
 };
 

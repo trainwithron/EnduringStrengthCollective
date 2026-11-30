@@ -129,6 +129,8 @@ describe("an added word is a different lift unless it is an implement or a plain
     expect(guess("Ab Rollout")).toBe("Ab Wheel Rollout");
     expect(guess("Plank Hold")).toBe("Plank");
     expect(paths("Med Ball Slam")).toEqual(["Medicine Ball Slam", "Medicine Ball Slam", "Medicine Ball Slam"]);
+    expect(guess("KB Swings")).toBe("Kettlebell Swing");
+    expect(guess("KBs Front Rack Walking Lunge")).toBe("Kettlebell Front Rack Walking Lunge");
     // "press" completes only a typed "bench": a lone body part or movement word is never made into a press
     for (const t of ["Leg", "Push", "Shoulder", "Military"]) expect(paths(t), t).toEqual([null, null, null]);
     // and none of the wrong lifts come back
