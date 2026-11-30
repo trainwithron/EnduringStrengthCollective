@@ -85,10 +85,12 @@ describe("the shared drag (use-session-drag.tsx)", () => {
     // while dragging: a move with the button already up, a pointercancel or the window losing focus ends it quietly
     expect(startDrag).toContain("if ((ev.buttons & 1) === 0) {\n        cancel();\n        return;\n      }");
     expect(startDrag).toContain('window.addEventListener("pointercancel", cancel);');
-    expect(startDrag).toContain('window.addEventListener("blur", cancel);');
+    expect(startDrag).toContain('window.addEventListener("blur", onBlur);');
+    // losing focus ends the drag, and a release that still reaches the page is swallowed (review of 0c2dc1db)
+    expect(startDrag).toContain("const onBlur = () => {\n      cancel();\n      if (moved) armReleaseSwallow();\n    };");
     const stop = startDrag.slice(startDrag.indexOf("const stopListening = () => {"), startDrag.indexOf("const cancel = () => {"));
     expect(stop).toContain('window.removeEventListener("pointercancel", cancel);');
-    expect(stop).toContain('window.removeEventListener("blur", cancel);');
+    expect(stop).toContain('window.removeEventListener("blur", onBlur);');
     const cancel = startDrag.slice(startDrag.indexOf("const cancel = () => {"), startDrag.indexOf("const onUp = () => {"));
     expect(cancel).toContain("stopListening();\n      setDragging(null);");
     expect(cancel).not.toContain("swallowNextClick");
@@ -128,7 +130,10 @@ describe("the move route refuses a time already past for the calendar's drag and
   });
   it("the route reads it from the request; the drag and the menu's Reschedule send it", () => {
     expect(read("app/api/bookings/move/route.ts")).toContain("futureOnly: body?.futureOnly === true");
-    expect(read("components/coach/session-menu.tsx")).toContain("newTime: time, notify: true, futureOnly: true");
+    // only for a session still to come: one already past (not yet marked) can still be re-timed, and saving it unchanged stays a quiet no-op (review of 0c2dc1db)
+    expect(read("components/coach/session-menu.tsx")).toContain("newTime: time, notify: true, futureOnly: session.startMs > Date.now() })");
+    const past = { startAt: "2026-11-29T17:00:00.000Z", endAt: "2026-11-29T18:00:00.000Z", status: "confirmed", attendedAt: null, creditState: "unsettled" };
+    expect(planBookingMove({ booking: past, newDateKey: "2026-11-29", newTime: "09:00", timezone: "America/Los_Angeles", now, futureOnly: Date.parse(past.startAt) > now.getTime() }).ok).toBe(true);
   });
 });
 

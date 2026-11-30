@@ -83,12 +83,17 @@ export function useSessionDrag(opts: {
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("keydown", onKey, true);
       window.removeEventListener("pointercancel", cancel);
-      window.removeEventListener("blur", cancel);
+      window.removeEventListener("blur", onBlur);
     };
     // a drag that ends without a release we can see (pointercancel, the window losing focus, a move with the button already up): put it back, ask nothing
     const cancel = () => {
       stopListening();
       setDragging(null);
+    };
+    // The window losing focus while dragging: the drag ends; if the release still comes to the page, its click is swallowed (review of 0c2dc1db).
+    const onBlur = () => {
+      cancel();
+      if (moved) armReleaseSwallow();
     };
     const onUp = () => {
       stopListening();
@@ -134,7 +139,7 @@ export function useSessionDrag(opts: {
     window.addEventListener("pointerup", onUp);
     window.addEventListener("keydown", onKey, true);
     window.addEventListener("pointercancel", cancel);
-    window.addEventListener("blur", cancel);
+    window.addEventListener("blur", onBlur);
   }
 
   async function confirmMove() {
