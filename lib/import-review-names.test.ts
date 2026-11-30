@@ -176,3 +176,24 @@ describe("week ranges fill every week", () => {
     expect(validateProgramRows([row("Week 1", "Day 1", "Squat"), row("Week 3", "Day 1", "Squat")]).map((f) => f.message)).toContain("Week 2 is empty.");
   });
 });
+
+describe("the AI program route's stand-in for a name not in the library (Commander, Nov 30)", () => {
+  it("never a different lift: the closest plain library name, else none (the AI's own name stays, flagged)", async () => {
+    const { nearestPlainSubstitute } = await import("./exercise-matching");
+    expect(nearestPlainSubstitute("Barbell Deadlift", lib("Barbell Romanian Deadlift", "Leg Press"))).toBeNull();
+    expect(nearestPlainSubstitute("Barbell Deadlift", lib("Barbell Romanian Deadlift", "Deadlift"))).toBe("Deadlift");
+    expect(nearestPlainSubstitute("Leg Curl", lib("Lying Leg Curl"))).toBeNull();
+    expect(nearestPlainSubstitute("Leg Curl", lib("Lying Leg Curl", "Seated Leg Curl Machine"))).toBe("Seated Leg Curl Machine");
+    expect(nearestPlainSubstitute("Push-ups", lib("Deficit Push Ups"))).toBeNull();
+    // plurals aside, the plain one is found
+    expect(nearestPlainSubstitute("Push-ups", lib("Deficit Push Ups", "Push Up"))).toBe("Push Up");
+    // under 40% of the words in common: none
+    expect(nearestPlainSubstitute("Turkish Get Up", lib("Bench Press"))).toBeNull();
+  });
+  it("the route uses it in place of the nearest match", () => {
+    const route = src("app/api/ai/generate-program/route.ts");
+    expect(route).toContain("const nearest = nearestPlainSubstitute(row.exerciseName, libraryForMatching, 0.4);");
+    expect(route).not.toContain("matchTopN(row.exerciseName, libraryForMatching, [], 1)");
+    expect(route).toContain('flaggedReason: "Not in your library, and no close match was found — review before using."');
+  });
+});

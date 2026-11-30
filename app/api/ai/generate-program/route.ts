@@ -11,7 +11,7 @@ import { normalizeTimedRow } from "@/lib/timed-exercise";
 import { hasFlaggedMusculoskeletalConcern } from "@/lib/athlete-injury-flag";
 import { checkAndSpendCoachCredits, canRunAiAction } from "@/lib/coach-credits";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
-import { matchExercise, matchTopN, type LibraryExercise } from "@/lib/exercise-matching";
+import { matchExercise, nearestPlainSubstitute, type LibraryExercise } from "@/lib/exercise-matching";
 import { scanConstraints } from "@/lib/constraint-scan";
 import { clampAiRow } from "@/lib/ai-row-clamps";
 import { athleteAgeStatus, clampYouthRows, effectiveAgeStatus, YOUTH_PROMPT_BLOCK } from "@/lib/youth-block";
@@ -508,13 +508,14 @@ export async function POST(request: Request) {
             // A genuine hallucination: nearest real library match where
             // one is close enough, otherwise flagged — never silently
             // created as a new library row.
-            const [nearest] = matchTopN(row.exerciseName, libraryForMatching, [], 1);
-            if (nearest && nearest.score >= 0.4) {
+            // Never a different lift in its place: a name that ADDS a variation word is passed over (Nov 30: "Barbell Deadlift" became Barbell Romanian Deadlift).
+            const nearest = nearestPlainSubstitute(row.exerciseName, libraryForMatching, 0.4);
+            if (nearest) {
               libraryFlags.push({
-                exerciseName: nearest.exerciseName,
+                exerciseName: nearest,
                 flaggedReason: `Substituted for "${row.exerciseName}" — that name isn't in your library.`,
               });
-              return { ...row, exerciseName: nearest.exerciseName };
+              return { ...row, exerciseName: nearest };
             }
 
             libraryFlags.push({

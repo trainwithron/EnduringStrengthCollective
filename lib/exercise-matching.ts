@@ -162,8 +162,8 @@ const EQUIPMENT_WORDS = new Set(["barbell", "dumbbell", "kettlebell", "cable", "
 // ("One Arm", "Single-Arm"): in "Straight Arm Lat Pulldown" it is part of a different lift.
 const PLAIN_EXTRA_WORDS = new Set(["one", "single", "conventional", "standard", "regular", "traditional", "flat"]);
 
-// "rows" and "row" are one word (never "press" -> "pres": a double s stays).
-const stem = (t: string) => (t.length > 3 && t.endsWith("s") && !t.endsWith("ss") ? t.slice(0, -1) : t);
+// "rows" and "row", "ups" and "up" are one word (never "press" -> "pres": a double s stays).
+const stem = (t: string) => (t.length >= 3 && t.endsWith("s") && !t.endsWith("ss") ? t.slice(0, -1) : t);
 const wordSet = (normalized: string) => new Set(normalized.split(" ").filter(Boolean).map(stem));
 const overlap = (a: Set<string>, b: Set<string>) => {
   if (a.size === 0 || b.size === 0) return 0;
@@ -209,6 +209,23 @@ const CANDIDATE_THRESHOLD = 0.15;
 // placement vs. rep sequencing) — ranking naturally surfaces the real
 // nearest matches and lets the coach disambiguate, rather than the matcher
 // guessing which one word they meant.
+// The library exercise the AI program route puts in place of a name that is not in the library (app/api/ai/generate-program/route.ts; Commander, Nov 30): the closest one at
+// `minScore` or more (plurals aside) that does NOT add a variation word, so "Barbell Deadlift" never becomes Barbell Romanian Deadlift, "Leg Curl" Lying Leg Curl, or "Push-ups"
+// Deficit Push Ups. Null when there is none: the AI's own name stays, flagged as not in the library. Ties go to the shorter, then the A to Z first name.
+export function nearestPlainSubstitute(rawName: string, library: LibraryExercise[], minScore = 0.4): string | null {
+  const raw = normalizeName(rawName);
+  if (!raw) return null;
+  let best: { name: string; score: number } | null = null;
+  for (const l of library) {
+    const c = guessFit(raw, normalizeName(l.name));
+    if (c.addsVariation || c.score < minScore) continue;
+    if (!best || c.score > best.score || (c.score === best.score && (l.name.length < best.name.length || (l.name.length === best.name.length && l.name < best.name)))) {
+      best = { name: l.name, score: c.score };
+    }
+  }
+  return best?.name ?? null;
+}
+
 export function matchTopN(
   rawName: string,
   library: LibraryExercise[],
