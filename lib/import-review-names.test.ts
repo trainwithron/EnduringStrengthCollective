@@ -56,8 +56,10 @@ describe("other callers keep the plain bar (Code Chat's review of e072c87d)", ()
     expect(matchExercise("Smith Machine Squat", lib("Squat"), []).confidence).toBe("none");
     expect(matchExercise("Kettlebell Deadlift", lib("Deadlift"), []).confidence).toBe("none");
     expect(matchExercise("Cable Fly", lib("Fly"), []).confidence).toBe("none");
-    // the import review does offer them, at their plain score, for the coach to confirm
-    expect(matchExercise("Kettlebell Deadlift", lib("Deadlift"), [], IMPORT)).toMatchObject({ exerciseName: "Deadlift", confidence: "fuzzy" });
+    // the import review does offer them, at their plain score, for the coach to confirm; but a kettlebell, dumbbell, cable, band, EZ bar or Smith machine the plain name lacks makes a
+    // different lift (Commander, Nov 30, after Code Chat's measure of ecba3a91: "KB DL" was offered as Conventional Deadlift), so the kettlebell deadlift is no longer offered as Deadlift
+    expect(matchExercise("Kettlebell Deadlift", lib("Deadlift"), [], IMPORT)).toMatchObject({ exerciseName: null, confidence: "none" });
+    expect(matchExercise("Barbell Deadlift", lib("Deadlift"), [], IMPORT)).toMatchObject({ exerciseName: "Deadlift", confidence: "fuzzy" });
     expect(matchExercise("Kettlebell Deadlift", lib("Deadlift"), [], IMPORT).score).toBeCloseTo(0.5);
   });
   it("the better ranking is everyone's: among 60% matches a plain one beats one that adds a variation", () => {
@@ -294,5 +296,113 @@ describe("the AI program route's stand-in for a name not in the library (Command
     expect(route).toContain("const nearest = nearestPlainSubstitute(row.exerciseName, libraryForMatching, 0.4);");
     expect(route).not.toContain("matchTopN(row.exerciseName, libraryForMatching, [], 1)");
     expect(route).toContain('flaggedReason: "Not in your library, and no close match was found — review before using."');
+  });
+});
+
+describe("gym shorthand finds the library twin (audit fix 7, Nov 30: A03, A04, A05, A13 made new exercises beside these)", () => {
+  const ron = lib(...RON_LIBRARY.split("|"));
+  const paths = (typed: string) => [
+    matchExercise(typed, ron, [], IMPORT).exerciseName,
+    matchExercise(typed, ron, []).exerciseName,
+    nearestPlainSubstitute(typed, ron),
+  ];
+  it("each audit name is its library exercise, on every path", () => {
+    const twins: [string, string][] = [
+      ["Trap Bar DL", "Trap Bar Deadlift"],
+      ["Lat PD", "Cable Lat Pulldown"],
+      ["Leg Ext", "Leg Extension"],
+      ["Bulgarian SS", "Bulgarian Split Squat"],
+      ["Hanging LR", "Hanging Leg Raise"],
+      ["DB Lat Raise", "Dumbbell Lateral Raise"],
+      ["Chest Sup. Row", "Chest Supported Row"],
+      ["Conv. Deadlift", "Conventional Deadlift"],
+      ["Lying Ham Curl", "Lying Leg Curl"],
+      ["Goblet Sq", "Goblet Squat"],
+    ];
+    for (const [typed, twin] of twins) expect(paths(typed), typed).toEqual([twin, twin, twin]);
+    // the exact ones are confident (no stop for the coach)
+    for (const typed of ["Trap Bar DL", "Leg Ext", "Bulgarian SS", "Hanging LR", "DB Lat Raise", "Chest Sup. Row", "Conv. Deadlift", "Lying Ham Curl", "Goblet Sq"])
+      expect(matchExercise(typed, ron, [], IMPORT).confidence, typed).toBe("exact");
+  });
+  it("the shorthand that was already read still is (BB, DB, KB, RDL, OHP, 1-Arm)", () => {
+    expect(paths("BB RDL")).toEqual(Array(3).fill("Barbell Romanian Deadlift"));
+    expect(matchExercise("OHP", ron, [], IMPORT).exerciseName).toBe("Barbell Overhead Press");
+    expect(matchExercise("1-Arm DB Row", ron, [], IMPORT).exerciseName).toBe("Dumbbell One Arm Row");
+    expect(matchExercise("KB Swings", ron, [], IMPORT).exerciseName).toBe("Kettlebell Swing");
+  });
+  it("only where it makes sense: Lat is lateral only in a raise, Ext is external in a rotation, Sup is supinated on a curl", () => {
+    expect(normalizeName("Lat Raise")).toBe(normalizeName("Lateral Raise"));
+    expect(normalizeName("Lat Pulldown")).toBe("lat pulldown");
+    expect(normalizeName("Cable Lat Prayer")).toBe("cable lat prayer");
+    expect(normalizeName("Ext Rotation")).toBe(normalizeName("External Rotation"));
+    expect(normalizeName("Tricep Ext")).toBe(normalizeName("Tricep Extension"));
+    expect(normalizeName("Sup Grip Curl")).toBe(normalizeName("Supinated Grip Curl"));
+    // SS next to a squat is not a split squat; a library name with "Ham" still matches itself
+    expect(normalizeName("SS Squat")).toBe("squat ss");
+    expect(paths("Glute-Ham Raise")).toEqual(Array(3).fill("Glute-Ham Raise"));
+    expect(paths("Lat Pulldown")).toEqual(Array(3).fill("Cable Lat Pulldown"));
+  });
+  it("never a different lift: a lift Ron does not have stays as typed", () => {
+    for (const t of ["Sumo DL", "SSB Squat"]) {
+      const [review, plain, stand] = paths(t);
+      expect([review, plain, stand], t).not.toContain("Conventional Deadlift");
+      expect(plain, t).toBeNull();
+    }
+    // and one he has is found the same way as written out
+    expect(paths("Front Sq")).toEqual(paths("Front Squat"));
+    expect(paths("Front Sq")[0]).toBe("Barbell Front Squat");
+  });
+});
+
+describe("Strong / Hevy names and a named implement (Commander's finish-it list after Code Chat's measure of ecba3a91)", () => {
+  const ron = lib(...RON_LIBRARY.split("|"));
+  const paths = (typed: string, library = ron) => [matchExercise(typed, library, [], IMPORT).exerciseName, matchExercise(typed, library, []).exerciseName, nearestPlainSubstitute(typed, library)];
+  it("L2: the app's implement tag after the name, and the names it shortens", () => {
+    expect(paths("Squat (Barbell)")).toEqual(Array(3).fill("Barbell Back Squat"));
+    expect(paths("Bench Press (Dumbbell)")).toEqual(Array(3).fill("Dumbbell Bench Press"));
+    expect(paths("Bench Press (Barbell)")).toEqual(Array(3).fill("Barbell Bench Press"));
+    expect(paths("Lat Pulldown (Cable)")).toEqual(Array(3).fill("Cable Lat Pulldown"));
+    expect(paths("Romanian Deadlift (Dumbbell)")).toEqual(Array(3).fill("Dumbbell Romanian Deadlift"));
+    expect(paths("Hip Thrust (Barbell)")).toEqual(Array(3).fill("Barbell Hip Thrust"));
+    // the tag only files the lift under an implement: the plain library name is still the lift
+    expect(matchExercise("Lying Leg Curl (Machine)", ron, [], IMPORT).exerciseName).toBe("Lying Leg Curl");
+    expect(matchExercise("Leg Extension (Machine)", ron, [], IMPORT).exerciseName).toBe("Leg Extension");
+    expect(matchExercise("Hammer Curl (Dumbbell)", ron, [], IMPORT).exerciseName).toBe("Hammer Curl");
+    // a plain "Barbell Squat" typed by a coach is still read as written (the table is for the app's tagged form only)
+    expect(normalizeName("Barbell Squat")).toBe("barbell squat");
+  });
+  it("L2: a farmers or suitcase walk is the carry", () => {
+    for (const t of ["Farmers Walk", "Farmer's Walk", "Farmers Carry"]) expect(matchExercise(t, ron, [], IMPORT).exerciseName, t).toBe("Farmers Carry");
+    expect(matchExercise("Suitcase Walk", ron, [], IMPORT).exerciseName).toBe("Suitcase Carry");
+    expect(matchExercise("Overhead Carry Walks", ron, [], IMPORT).exerciseName).toBe("Overhead Carry Walks");
+  });
+  it("L3: a kettlebell, dumbbell, cable, band, EZ bar or Smith machine in the typed name is kept; a typed barbell may still be the plain name", () => {
+    expect(paths("KB DL", lib(...RON_LIBRARY.split("|"), "Kettlebell Deadlift"))).toEqual(Array(3).fill("Kettlebell Deadlift"));
+    // without one in the library, never the barbell deadlift
+    expect(paths("KB DL")).toEqual([null, null, null]);
+    expect(matchExercise("DB Bench", ron, [], IMPORT).exerciseName).toBe("Dumbbell Bench Press");
+    expect(matchExercise("Barbell Deadlift", ron, [], IMPORT).exerciseName).toBe("Conventional Deadlift");
+    expect(nearestPlainSubstitute("Barbell Deadlift", ron)).toBe("Conventional Deadlift");
+    for (const p of paths("Cable Lat Raise")) expect(p === null || /cable/i.test(p), String(p)).toBe(true);
+    expect(paths("Cable Lat Raise", lib("Lateral Raises", "Dumbbell Lateral Raise"))).toEqual([null, null, null]);
+    // the machine word stays plain: "Leg Press Machine" is the Leg Press
+    expect(matchExercise("Leg Press Machine", ron, [], IMPORT).exerciseName).toBe("Leg Press");
+  });
+  it("an implement the library name implies is not missing from it (Code Chat's review of cdc6139b)", () => {
+    expect(matchExercise("DB Hammer Curls", ron, [], IMPORT).exerciseName).toBe("Hammer Curl");
+    expect(nearestPlainSubstitute("DB Hammer Curls", ron)).toBe("Hammer Curl");
+    for (const t of ["DB Goblet Squat", "KB Goblet Squat"]) {
+      expect(matchExercise(t, ron, [], IMPORT).exerciseName, t).toBe("Goblet Squat");
+      expect(nearestPlainSubstitute(t, ron), t).toBe("Goblet Squat");
+    }
+    expect(matchExercise("DB Renegade Row", ron, [], IMPORT).exerciseName).toBe("Renegade Row");
+    expect(matchExercise("DB Arnold Press", lib("Arnold Press"), [], IMPORT).exerciseName).toBe("Arnold Press");
+    expect(matchExercise("KB Turkish Get-Up", lib("Turkish Get-Up"), [], IMPORT).exerciseName).toBe("Turkish Get-Up");
+    // unchanged
+    expect(matchExercise("KB Swings", ron, [], IMPORT).exerciseName).toBe("Kettlebell Swing");
+    expect(paths("KB DL")).toEqual([null, null, null]);
+    expect(paths("Cable Lat Raise")).toEqual([null, null, null]);
+    // the implied implement only: a cable hammer curl is not the dumbbell one, a kettlebell is not implied by a hammer curl
+    expect(matchExercise("KB Hammer Curl", lib("Hammer Curl"), [], IMPORT).exerciseName).toBeNull();
   });
 });

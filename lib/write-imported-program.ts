@@ -182,7 +182,9 @@ export async function writeImportedProgram(supabase: SupabaseClient, input: Writ
             exercise_name: resolution.exerciseName,
             exercise_order: exIndex,
             tracked_fields: resolution.trackedFields,
+            // The coach's note as imported, and a superset (linked to the next exercise, the builder's own link: step 210).
             ...(ex.note ? { notes: ex.note } : {}),
+            ...(ex.supersetNext && exIndex < day.exercises.length - 1 ? { superset_next: true } : {}),
             ...(ex.progressionSlot ? { progression_slot: ex.progressionSlot } : {}),
           })
           .select("id")
