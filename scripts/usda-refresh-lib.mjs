@@ -102,8 +102,9 @@ export async function loadWithSplit(name, rows, loaded, call, depth = 0) {
 }
 
 // ---- products USDA dropped -------------------------------------------------------------------------------------------------------------------------------------------------
-// THE RULE (the simplest safe one): a product that was in the table before this release and is not in it is DELETED, unless a client has used it: its fdc_id is on a food log
-// entry or a saved meal item, or its barcode is on a food log entry. Those stay exactly as they were (still searchable, never changed). Nothing else points at these rows (no foreign
+// THE RULE (the simplest safe one): a product that was in the table before this release and is not in it is DELETED, unless it is used: its fdc_id is on a food log entry, a
+// saved meal item, a recipe ingredient (recipe_ingredients.usda_fdc_id) or a built-in ingredient mapping (builtin_ingredient_usda_mappings.usda_fdc_id), or its barcode is on a
+// food log entry (a packaged food is logged by barcode, with fdc_id null: lib/branded-foods.ts). Those stay exactly as they were (still searchable, never changed). Nothing else points at these rows (no foreign
 // keys), and a food log entry keeps its own numbers, so a deletion never changes anything a client logged.
 export function droppedProducts(before, releaseIds, used) {
   const inRelease = new Set(releaseIds);

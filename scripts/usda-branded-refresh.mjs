@@ -105,8 +105,11 @@ const productIds = async () => readAll("/rest/v1/usda_branded_foods?select=fdc_i
 async function usedByClients() {
   const logs = await readAll("/rest/v1/food_log_entries?select=id,fdc_id,barcode&or=(fdc_id.not.is.null,barcode.not.is.null)", { key: "id" });
   const saved = await readAll("/rest/v1/saved_meal_items?select=id,fdc_id&fdc_id=not.is.null", { key: "id" });
+  // a recipe's ingredient, and the built-in ingredient mapping, name their USDA food by fdc_id too
+  const recipe = await readAll("/rest/v1/recipe_ingredients?select=id,usda_fdc_id&usda_fdc_id=not.is.null", { key: "id" });
+  const builtin = await readAll("/rest/v1/builtin_ingredient_usda_mappings?select=ingredient_key,usda_fdc_id&usda_fdc_id=not.is.null", { key: "ingredient_key" });
   return {
-    fdcIds: [...logs.map((r) => r.fdc_id), ...saved.map((r) => r.fdc_id)].filter((x) => x != null).map(Number),
+    fdcIds: [...logs.map((r) => r.fdc_id), ...saved.map((r) => r.fdc_id), ...recipe.map((r) => r.usda_fdc_id), ...builtin.map((r) => r.usda_fdc_id)].filter((x) => x != null).map(Number),
     barcodes: logs.map((r) => r.barcode).filter(Boolean),
   };
 }

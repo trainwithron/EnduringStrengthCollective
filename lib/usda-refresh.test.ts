@@ -89,6 +89,12 @@ describe("products USDA dropped", () => {
     expect(r.keep.sort()).toEqual([3, 4]);
     expect(lib.addedAndUpdated([1, 2, 3], [1, 2, 9, 10])).toEqual({ added: 2, updated: 2 });
   });
+  it("the script counts a recipe ingredient and a built-in ingredient mapping as a use too (both name the food by fdc_id)", () => {
+    const src = readFileSync(join(ROOT, "scripts/usda-branded-refresh.mjs"), "utf8");
+    expect(src).toContain("/rest/v1/recipe_ingredients?select=id,usda_fdc_id&usda_fdc_id=not.is.null");
+    expect(src).toContain("/rest/v1/builtin_ingredient_usda_mappings?select=ingredient_key,usda_fdc_id&usda_fdc_id=not.is.null");
+    expect(src).toContain("...recipe.map((r) => r.usda_fdc_id), ...builtin.map((r) => r.usda_fdc_id)");
+  });
   it("one line at the end, also kept in the log", () => {
     const line = lib.summaryLine({ release: "2026-11-27", added: 1204, updated: 438911, removed: 312, kept: 3, minutes: 21 });
     expect(line).toBe("USDA packaged foods 2026-11-27: 1,204 added, 438,911 updated, 312 removed (3 kept: logged), 21 minutes.");
@@ -104,6 +110,9 @@ function fakeDb(opts: { timeoutOver: number; failOnceAt: string }) {
   const markers = new Set<string>(["branded-2026-10-0001", "branded-2026-10-0002"]);
   const logs = [{ id: "a1", fdc_id: 900002, barcode: null }, { id: "a2", fdc_id: null, barcode: "0000900003" }];
   const saved: { id: string; fdc_id: number }[] = [];
+  // a recipe ingredient and a built-in ingredient mapping that name a product by fdc_id
+  const recipe = [{ id: "r1", usda_fdc_id: 900005 }];
+  const builtin = [{ ingredient_key: "oats", usda_fdc_id: 900006 }];
   const succeeded: string[] = [];
   let failed = false;
   const send = (res: ServerResponse, status: number, body: unknown, headers: Record<string, string> = {}) => {
@@ -127,6 +136,8 @@ function fakeDb(opts: { timeoutOver: number; failOnceAt: string }) {
     if (req.method === "GET" && path === "/rest/v1/usda_branded_foods") return send(res, 200, page([...products.values()].map((p) => ({ fdc_id: p.fdc_id, gtin: p.gtin })), "fdc_id", q));
     if (req.method === "GET" && path === "/rest/v1/food_log_entries") return send(res, 200, page(logs, "id", q));
     if (req.method === "GET" && path === "/rest/v1/saved_meal_items") return send(res, 200, page(saved, "id", q));
+    if (req.method === "GET" && path === "/rest/v1/recipe_ingredients") return send(res, 200, page(recipe, "id", q));
+    if (req.method === "GET" && path === "/rest/v1/builtin_ingredient_usda_mappings") return send(res, 200, page(builtin, "ingredient_key", q));
     if (req.method === "POST" && path === "/rest/v1/rpc/load_usda_branded_batch") {
       const { p_name, p_rows } = JSON.parse(body) as { p_name: string; p_rows: Product[] };
       if (markers.has(p_name)) return send(res, 200, 0);
@@ -186,11 +197,12 @@ function run(cwd: string, dbUrl: string, extra: string[]): Promise<{ code: numbe
 describe("the whole refresh, against a stand-in database", () => {
   it("stops part-way, carries on with nothing loaded twice, removes the unused dropped products, keeps the logged ones, logs one line; then 'up to date'", async () => {
     const work = mkdtempSync(join(tmpdir(), "usda-refresh-"));
-    const releaseIds = Array.from({ length: 300 }, (_, i) => 900001 + i).filter((id) => id !== 900002 && id !== 900003 && id !== 900004);
+    const releaseIds = Array.from({ length: 300 }, (_, i) => 900001 + i).filter((id) => ![900002, 900003, 900004, 900005, 900006].includes(id));
     writeRelease(join(work, "release"), releaseIds);
     const db = fakeDb({ timeoutOver: 60, failOnceAt: "branded-2026-11-27-0002-1-2" });
     // in the table before: 900002 (logged by fdc_id), 900003 (logged by barcode) and 900004 (nobody's): all three dropped from the release; and 900010 (still in it).
-    for (const id of [900002, 900003, 900004, 900010]) db.products.set(id, { fdc_id: id, gtin: String(id), description: "old" });
+    // 900005 (in a recipe) and 900006 (a built-in ingredient mapping): dropped too, and kept.
+    for (const id of [900002, 900003, 900004, 900005, 900006, 900010]) db.products.set(id, { fdc_id: id, gtin: String(id), description: "old" });
     await new Promise<void>((r) => db.server.listen(0, "127.0.0.1", () => r()));
     const port = (db.server.address() as { port: number }).port;
     const dbUrl = `http://127.0.0.1:${port}`;
@@ -198,7 +210,7 @@ describe("the whole refresh, against a stand-in database", () => {
     try {
       const dry = await run(work, dbUrl, ["--dry-run", ...args]);
       expect(dry.code, dry.out).toBe(0);
-      expect(dry.out).toContain("Would add 296, update 1, remove 1 (keep 2 dropped ones a client used).");
+      expect(dry.out).toContain("Would add 294, update 1, remove 1 (keep 4 dropped ones a client used).");
       expect(db.succeeded).toEqual([]);
 
       const first = await run(work, dbUrl, args);
@@ -209,16 +221,18 @@ describe("the whole refresh, against a stand-in database", () => {
 
       const second = await run(work, dbUrl, args);
       expect(second.code, second.out).toBe(0);
-      expect(second.out).toContain("USDA packaged foods 2026-11-27: 296 added, 1 updated, 1 removed (2 kept: logged)");
+      expect(second.out).toContain("USDA packaged foods 2026-11-27: 294 added, 1 updated, 1 removed (4 kept: logged)");
       // nothing loaded twice: every batch name succeeded exactly once
       expect(new Set(db.succeeded).size).toBe(db.succeeded.length);
       // the table: the release, plus the two a client used; the unused dropped one is gone
-      expect(db.products.size).toBe(releaseIds.length + 2);
+      expect(db.products.size).toBe(releaseIds.length + 4);
       expect(db.products.has(900004)).toBe(false);
       expect(db.products.has(900002) && db.products.has(900003)).toBe(true);
+      // the recipe's and the built-in mapping's products are kept too
+      expect(db.products.has(900005) && db.products.has(900006)).toBe(true);
       expect(db.markers.has("branded-2026-11-27-done")).toBe(true);
       const log = readFileSync(join(work, "reports", "usda-refresh-log.md"), "utf8");
-      expect(log).toMatch(/^- \d{4}-\d{2}-\d{2} \d{2}:\d{2}: USDA packaged foods 2026-11-27: 296 added, 1 updated, 1 removed \(2 kept: logged\), \d+ minutes?\.$/m);
+      expect(log).toMatch(/^- \d{4}-\d{2}-\d{2} \d{2}:\d{2}: USDA packaged foods 2026-11-27: 294 added, 1 updated, 1 removed \(4 kept: logged\), \d+ minutes?\.$/m);
 
       const third = await run(work, dbUrl, args);
       expect(third.code).toBe(0);
