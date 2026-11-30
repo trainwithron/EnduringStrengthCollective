@@ -40,6 +40,9 @@ describe("the button", () => {
     expect(list).toContain("data-new-template-empty");
     expect(list).toContain('<p className="font-body text-sm text-steel">No templates yet.</p>');
     expect(list).not.toContain("Open a program and choose Make a template.");
+    // and not the program grid's own "No programs yet" above it (Commander's live look, Nov 30): the grid is not drawn on an empty Templates tab
+    expect(list).toContain('{mode !== "removed" && !(tab === "templates" && shown.length === 0) && <ProgramCardGrid');
+    expect(read("components/coach/desktop/program-card-grid.tsx")).toContain("No programs yet. Tap Build program.");
     expect(page).toContain("newTemplateHref={`/groups/${anchor.id}/programs/new?library=1&template=1`}");
     // the phone's own list (Spotlight > Program) has no such button
     expect(read("components/coach/mobile/programs-phone-list.tsx")).not.toContain("template=1");

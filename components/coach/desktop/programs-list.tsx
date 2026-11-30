@@ -104,7 +104,8 @@ export function ProgramsList({
           </select>
         )}
       </div>
-      {mode !== "removed" && <ProgramCardGrid groupId={groupId} programs={shown} visualsByProgramId={visualsByProgramId} chartProgramIds={chartProgramIds} />}
+      {/* An empty Templates tab says only "No templates yet." with New template (Nov 30, Commander's live look: the grid's "No programs yet" showed above it) */}
+      {mode !== "removed" && !(tab === "templates" && shown.length === 0) && <ProgramCardGrid groupId={groupId} programs={shown} visualsByProgramId={visualsByProgramId} chartProgramIds={chartProgramIds} />}
       {removedShown.length > 0 && <RemovedRows rows={removedShown} />}
       {mode === "removed" && removedShown.length === 0 && <p className="font-body text-sm text-steel">Nothing removed.</p>}
       {tab === "templates" && mode !== "removed" && shown.length === 0 && (
