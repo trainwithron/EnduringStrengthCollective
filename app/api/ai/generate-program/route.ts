@@ -508,7 +508,7 @@ export async function POST(request: Request) {
             // A genuine hallucination: nearest real library match where
             // one is close enough, otherwise flagged — never silently
             // created as a new library row.
-            // Never a different lift in its place: a name that ADDS a variation word is passed over (Nov 30: "Barbell Deadlift" became Barbell Romanian Deadlift).
+            // Never a different lift in its place: a name that adds a word but an implement or a plain extra, or leaves out a typed one, is passed over (Nov 30).
             const nearest = nearestPlainSubstitute(row.exerciseName, libraryForMatching, 0.4);
             if (nearest) {
               libraryFlags.push({

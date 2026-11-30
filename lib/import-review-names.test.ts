@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { guessFit, matchExercise, normalizeName } from "./exercise-matching";
+import { guessFit, matchExercise, nearestPlainSubstitute, normalizeName } from "./exercise-matching";
 import { allMatchesChosen, customName, enterChoice, preselectUseRaw, reviewedChoice } from "./import-match-review";
 import { weekNumbersOfLabel } from "./import-week-range";
 import { groupIntoWeeks, type ParsedImportRow } from "./workout-import-parser";
@@ -31,8 +31,8 @@ describe("a suggestion is never a different lift", () => {
     expect(matchExercise("Romanian Deadlift", library, [], IMPORT).exerciseName).toBe("Romanian Deadlift");
     expect(matchExercise("Barbell Romanian Deadlift", lib("Romanian Deadlift", "Deadlift"), [], IMPORT).exerciseName).toBe("Romanian Deadlift");
   });
-  it("with only variation candidates, one is still offered (never above a plain one)", () => {
-    expect(matchExercise("Dumbbell Rows", lib("Dumbbell Upright Rows", "Leg Press"), [], IMPORT).exerciseName).toBe("Dumbbell Upright Rows");
+  it("with only variation candidates, none is offered: the typed name stays, flagged (Commander, Nov 30: a different lift is never the guess, on any path)", () => {
+    expect(matchExercise("Dumbbell Rows", lib("Dumbbell Upright Rows", "Leg Press"), [], IMPORT)).toMatchObject({ exerciseName: null, confidence: "none" });
     expect(matchExercise("Dumbbell Rows", lib("Dumbbell Upright Rows", "Dumbbell One Arm Row"), [], IMPORT).exerciseName).toBe("Dumbbell One Arm Row");
   });
   it("the score the coach sees stays the plain overlap, so these guesses are never picked for them", () => {
@@ -66,9 +66,10 @@ describe("other callers keep the plain bar (Code Chat's review of e072c87d)", ()
     expect(matchExercise("Barbell Deadlift", lib("Deadlift", "Barbell Romanian Deadlift"), [])).toMatchObject({ exerciseName: null, confidence: "none" });
     // the import review still offers a guess for the coach to confirm (the plain Deadlift, ranked above the variation)
     expect(matchExercise("Barbell Deadlift", lib("Deadlift", "Barbell Romanian Deadlift"), [], IMPORT).exerciseName).toBe("Deadlift");
-    expect(matchExercise("Barbell Deadlift", lib("Barbell Romanian Deadlift"), [], IMPORT).exerciseName).toBe("Barbell Romanian Deadlift");
-    // a name that adds nothing still matches as before, and an exact name is always itself
-    expect(matchExercise("Dumbbell Bench", lib("Dumbbell Bench Press"), []).exerciseName).toBe("Dumbbell Bench Press");
+    expect(matchExercise("Barbell Deadlift", lib("Barbell Romanian Deadlift"), [], IMPORT).exerciseName).toBeNull();
+    // a name that adds only an implement or a plain extra still matches, and an exact name is always itself
+    expect(matchExercise("Bench Press", lib("Dumbbell Bench Press"), []).exerciseName).toBe("Dumbbell Bench Press");
+    expect(matchExercise("Seated Row", lib("Seated Cable Row"), []).exerciseName).toBe("Seated Cable Row");
     expect(matchExercise("Romanian Deadlift", lib("Romanian Deadlift", "Deadlift"), []).exerciseName).toBe("Romanian Deadlift");
   });
   it("Lat Pulldown is not Straight Arm Lat Pulldown ('arm' is plain only with one or single); more variation words", () => {
@@ -78,6 +79,57 @@ describe("other callers keep the plain bar (Code Chat's review of e072c87d)", ()
     for (const v of ["Hammer Curl", "Preacher Curl", "Spider Curl"]) expect(guessFit(normalizeName("Dumbbell Curl"), normalizeName(v)).addsVariation, v).toBe(true);
     expect(guessFit(normalizeName("Push Up"), normalizeName("Diamond Push Up")).addsVariation).toBe(true);
     expect(guessFit(normalizeName("Leg Curl"), normalizeName("Lying Leg Curl")).addsVariation).toBe(true);
+  });
+});
+
+describe("an added word is a different lift unless it is an implement or a plain extra (Commander, Nov 30, after Code Chat's probe of Ron's library)", () => {
+  // names from Ron's own library
+  const ron = lib(
+    "Plyo Push-Up", "Hand Release Push-Up", "Deficit Push Ups", "Conventional Deadlift", "Cossack Deadlift", "Trap Bar Deadlift", "Barbell Romanian Deadlift", "Sissy Squat",
+    "Sumo Squat", "Goblet Squat", "Barbell Back Squat", "Dumbbell Shoulder Z Press", "Alternating Dumbbell Shoulder Press", "Hip CARs", "Shoulder CARs", "Ankle CARS",
+    "Dumbbell One Arm Row", "Dumbbell Upright Rows", "Cable Lat Pulldown", "Straight Arm Pulldown", "Pull-Up", "Strict Pull-Up", "Romanian Deadlift", "Bench Dips"
+  );
+  const paths = (typed: string) => [
+    matchExercise(typed, ron, [], IMPORT).exerciseName,
+    matchExercise(typed, ron, []).exerciseName,
+    nearestPlainSubstitute(typed, ron),
+  ];
+  it("Push-ups stays as typed, flagged, on every path (Ron has no plain Push-Up)", () => {
+    for (const t of ["Push-ups", "Push Ups", "Pushups"]) expect(paths(t), t).toEqual([null, null, null]);
+  });
+  it("Deadlift -> Conventional Deadlift, never Cossack", () => {
+    for (const t of ["Deadlift", "Deadlifts", "Barbell Deadlift"]) {
+      expect(matchExercise(t, ron, [], IMPORT).exerciseName, t).toBe("Conventional Deadlift");
+      expect(nearestPlainSubstitute(t, ron), t).toBe("Conventional Deadlift");
+    }
+  });
+  it("Squat is never Sissy (or any other squat it does not say); Shoulder Press is never Z Press; CARs is not Hip CARs unless typed", () => {
+    for (const t of ["Squat", "Squats", "Shoulder Press", "CARs", "Bench"]) expect(paths(t), t).toEqual([null, null, null]);
+    expect(paths("Hip CARs")).toEqual(["Hip CARs", "Hip CARs", "Hip CARs"]);
+    expect(paths("Back Squat")).toEqual(["Barbell Back Squat", "Barbell Back Squat", "Barbell Back Squat"]);
+  });
+  it("the earlier cases still hold", () => {
+    expect(matchExercise("Dumbbell Rows", ron, [], IMPORT).exerciseName).toBe("Dumbbell One Arm Row");
+    expect(matchExercise("Lat Pulldown", ron, [], IMPORT).exerciseName).toBe("Cable Lat Pulldown");
+    expect(paths("Romanian Deadlift")).toEqual(["Romanian Deadlift", "Romanian Deadlift", "Romanian Deadlift"]);
+    expect(paths("Pull Ups")).toEqual(["Pull-Up", "Pull-Up", "Pull-Up"]);
+  });
+  it("only implements and plain extras are harmless; a word only the typed name has that names a variation is a different lift too", () => {
+    expect(guessFit(normalizeName("Push Ups"), normalizeName("Plyo Push-Up")).addsVariation).toBe(true);
+    expect(guessFit(normalizeName("Deadlift"), normalizeName("Cossack Deadlift")).addsVariation).toBe(true);
+    for (const plain of ["Barbell Squat", "DB Squat", "KB Squat", "Cable Squat", "Machine Squat", "Banded Squat", "EZ Bar Squat", "Conventional Squat", "Flat Squat", "Standard Squat", "Regular Squat", "Bilateral Squat", "Single Arm Squat", "One Arm Squat"])
+      expect(guessFit(normalizeName("Squat"), normalizeName(plain)).addsVariation, plain).toBe(false);
+    expect(matchExercise("Incline Dumbbell Bench Press", lib("Dumbbell Bench Press"), []).exerciseName).toBeNull();
+    expect(matchExercise("Side Plank", lib("Plank"), [], IMPORT).exerciseName).toBeNull();
+  });
+  it("another implement in place of the typed one is a different lift; one implement in two spellings is not", () => {
+    expect(nearestPlainSubstitute("Barbell Row", lib("Dumbbell One Arm Row"))).toBeNull();
+    expect(nearestPlainSubstitute("Cable Row", lib("Dumbbell One Arm Row"))).toBeNull();
+    expect(matchExercise("Barbell Bench Press", lib("Dumbbell Bench Press"), [], IMPORT).exerciseName).toBeNull();
+    expect(matchExercise("Barbell Curl", lib("EZ Bar Curl"), [], IMPORT).exerciseName).toBeNull();
+    expect(matchExercise("EZ Curl", lib("EZ Bar Curl"), []).exerciseName).toBe("EZ Bar Curl");
+    expect(guessFit(normalizeName("Band Pull Apart"), normalizeName("Banded Pull Apart")).addsVariation).toBe(false);
+    expect(guessFit(normalizeName("KB Swing"), normalizeName("Kettlebell Swing")).addsVariation).toBe(false);
   });
 });
 
@@ -183,12 +235,24 @@ describe("the AI program route's stand-in for a name not in the library (Command
     expect(nearestPlainSubstitute("Barbell Deadlift", lib("Barbell Romanian Deadlift", "Leg Press"))).toBeNull();
     expect(nearestPlainSubstitute("Barbell Deadlift", lib("Barbell Romanian Deadlift", "Deadlift"))).toBe("Deadlift");
     expect(nearestPlainSubstitute("Leg Curl", lib("Lying Leg Curl"))).toBeNull();
-    expect(nearestPlainSubstitute("Leg Curl", lib("Lying Leg Curl", "Seated Leg Curl Machine"))).toBe("Seated Leg Curl Machine");
+    expect(nearestPlainSubstitute("Leg Curl", lib("Lying Leg Curl", "Seated Leg Curl Machine"))).toBeNull();
+    expect(nearestPlainSubstitute("Leg Curl", lib("Lying Leg Curl", "Leg Curl Machine"))).toBe("Leg Curl Machine");
     expect(nearestPlainSubstitute("Push-ups", lib("Deficit Push Ups"))).toBeNull();
     // plurals aside, the plain one is found
     expect(nearestPlainSubstitute("Push-ups", lib("Deficit Push Ups", "Push Up"))).toBe("Push Up");
     // under 40% of the words in common: none
     expect(nearestPlainSubstitute("Turkish Get Up", lib("Bench Press"))).toBeNull();
+  });
+  it("ranked like the import review: the better fit first (Deadlift -> Conventional Deadlift, never Cossack)", async () => {
+    const { nearestPlainSubstitute } = await import("./exercise-matching");
+    expect(nearestPlainSubstitute("Deadlift", lib("Cossack Deadlift", "Conventional Deadlift", "Trap Bar Deadlift"))).toBe("Conventional Deadlift");
+    expect(nearestPlainSubstitute("Deadlift", lib("Cossack Deadlift"))).toBeNull();
+    // a typed word is never dropped: "Side Plank" is not Plank, "Farmers Walk" is not Walk
+    expect(nearestPlainSubstitute("Side Plank", lib("Plank", "Extended Side Plank"))).toBeNull();
+    expect(nearestPlainSubstitute("Farmers Walk", lib("Walk"))).toBeNull();
+    // an implement or a plain extra on either side is fine
+    expect(nearestPlainSubstitute("Shrugs", lib("Dumbbell Shrug"))).toBe("Dumbbell Shrug");
+    expect(nearestPlainSubstitute("Barbell Deadlift", lib("Conventional Deadlift"))).toBe("Conventional Deadlift");
   });
   it("the route uses it in place of the nearest match", () => {
     const route = src("app/api/ai/generate-program/route.ts");
