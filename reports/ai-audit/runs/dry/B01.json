@@ -1,0 +1,79 @@
+{
+ "id": "B01",
+ "request": "3 day full body strength program for a beginner, full gym, 60 minute sessions, 1 week",
+ "answers": [],
+ "asked": [],
+ "said": "3 day full body strength program for a beginner, full gym, 60 minute sessions, 1 week",
+ "client": {
+  "age": 34,
+  "sex": "male",
+  "level": "beginner"
+ },
+ "expect": {
+  "days": 3,
+  "weeks": 1,
+  "maxMinutes": 60,
+  "equipment": "full",
+  "goal": "strength"
+ },
+ "plan": {
+  "slots": 3,
+  "daysPerWeek": 3,
+  "weeks": 1
+ },
+ "athleteId": "a0d17000-0000-4000-8000-000000000002",
+ "stopped": "502: Couldn't build that day. Try Resume, or tell it what to change.",
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 502,
+   "ms": 356,
+   "error": "Couldn't build that day. Try Resume, or tell it what to change."
+  }
+ ],
+ "kept": [],
+ "program": [],
+ "programText": "",
+ "auto": {
+  "daysWanted": 3,
+  "daysBuilt": 0,
+  "week1Days": 0,
+  "mobilityWanted": 0,
+  "mobilityBuilt": 0,
+  "mobilityDayNumbers": [],
+  "exercises": 0,
+  "notInLibrary": [],
+  "equipmentViolations": [],
+  "forbidHits": [],
+  "youthRpeOver8": null,
+  "rpeOutOfRange": 0,
+  "noRest": 0,
+  "minutes": [],
+  "overTime": [],
+  "setsByCategory": {},
+  "patternsByDay": [],
+  "progression": null,
+  "flags": []
+ },
+ "usage": {
+  "calls": 1,
+  "inputTokens": 0,
+  "outputTokens": 0,
+  "costUsd": 0,
+  "ms": 119
+ },
+ "ms": 358,
+ "dbWrites": 0,
+ "libraryReads": 3,
+ "grade": {
+  "error": "Claude API error (401): {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChZazjtZC9rz4R12fTa6n\"}",
+  "usage": {
+   "calls": 1,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "costUsd": 0,
+   "ms": 158
+  }
+ }
+}

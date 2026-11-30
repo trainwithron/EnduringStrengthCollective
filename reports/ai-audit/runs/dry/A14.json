@@ -1,0 +1,707 @@
+{
+ "id": "A14",
+ "title": "Strong app export (logged sets): 1 week x 3 workouts",
+ "format": "strong",
+ "path": "browser spreadsheet reader (free)",
+ "input": "Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Reps,Distance,Seconds,Notes,Workout Notes,RPE\n2026-11-02 14:00:00,Full Body A,55m,Squat (Barbell),1,95,6,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Squat (Barbell),2,95,6,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Squat (Barbell),3,95,6,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Squat (Barbell),4,95,6,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Bench Press (Barbell),1,95,8,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Bench Press (Barbell),2,95,8,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Bench Press (Barbell),3,95,8,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Bent Over Row (Barbell),1,95,10,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Bent Over Row (Barbell),2,95,10,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Bent Over Row (Barbell),3,95,10,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Hip Thrust (Barbell),1,95,10,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Hip Thrust (Barbell),2,95,10,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Hip Thrust (Barbell),3,95,10,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Pallof Press (Cable),1,95,10,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Pallof Press (Cable),2,95,10,0,0,,,\n2026-11-02 14:00:00,Full Body A,55m,Pallof Press (Cable),3,95,10,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Deadlift (Trap bar),1,95,6,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Deadlift (Trap bar),2,95,6,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Deadlift (Trap bar),3,95,6,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Deadlift (Trap bar),4,95,6,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Overhead Press (Barbell),1,95,8,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Overhead Press (Barbell),2,95,8,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Overhead Press (Barbell),3,95,8,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Chin Up,1,95,10,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Chin Up,2,95,10,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Chin Up,3,95,10,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Bulgarian Split Squat,1,95,10,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Bulgarian Split Squat,2,95,10,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Bulgarian Split Squat,3,95,10,0,0,,,\n2026-11-04 14:00:00,Full Body B,55m,Farmers Walk,1,0,0,0,40,,,\n2026-11-04 14:00:00,Full Body B,55m,Farmers Walk,2,0,0,0,40,,,\n2026-11-04 14:00:00,Full Body B,55m,Farmers Walk,3,0,0,0,40,,,\n2026-11-06 14:00:00,Full Body C,55m,Goblet Squat,1,95,6,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Goblet Squat,2,95,6,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Goblet Squat,3,95,6,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Goblet Squat,4,95,6,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Bench Press (Dumbbell),1,95,8,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Bench Press (Dumbbell),2,95,8,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Bench Press (Dumbbell),3,95,8,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Seated Cable Row - V Grip (Cable),1,95,10,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Seated Cable Row - V Grip (Cable),2,95,10,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Seated Cable Row - V Grip (Cable),3,95,10,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Romanian Deadlift (Dumbbell),1,95,10,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Romanian Deadlift (Dumbbell),2,95,10,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Romanian Deadlift (Dumbbell),3,95,10,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Dead Bug,1,95,10,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Dead Bug,2,95,10,0,0,,,\n2026-11-06 14:00:00,Full Body C,55m,Dead Bug,3,95,10,0,0,,,\n",
+ "fileName": "strong_workouts.csv",
+ "error": null,
+ "neededColumnPick": false,
+ "parts": null,
+ "warnings": [],
+ "rowsRead": 15,
+ "rows": [
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Squat (Barbell)",
+   "sets": 4,
+   "reps": "6",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Bench Press (Barbell)",
+   "sets": 3,
+   "reps": "8",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Bent Over Row (Barbell)",
+   "sets": 3,
+   "reps": "10",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Hip Thrust (Barbell)",
+   "sets": 3,
+   "reps": "10",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Pallof Press (Cable)",
+   "sets": 3,
+   "reps": "10",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Deadlift (Trap bar)",
+   "sets": 4,
+   "reps": "6",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Overhead Press (Barbell)",
+   "sets": 3,
+   "reps": "8",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Chin Up",
+   "sets": 3,
+   "reps": "10",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Bulgarian Split Squat",
+   "sets": 3,
+   "reps": "10",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Farmers Walk",
+   "sets": 3,
+   "reps": "0",
+   "weight": 0,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Goblet Squat",
+   "sets": 4,
+   "reps": "6",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Bench Press (Dumbbell)",
+   "sets": 3,
+   "reps": "8",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Seated Cable Row - V Grip (Cable)",
+   "sets": 3,
+   "reps": "10",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Romanian Deadlift (Dumbbell)",
+   "sets": 3,
+   "reps": "10",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "Day 1",
+   "exerciseName": "Dead Bug",
+   "sets": 3,
+   "reps": "10",
+   "weight": 95,
+   "rpe": null,
+   "rest": null,
+   "timeSeconds": null
+  }
+ ],
+ "resolutions": [
+  {
+   "raw": "Squat (Barbell)",
+   "final": "Barbell Back Squat",
+   "confidence": "fuzzy",
+   "score": 0.6666666666666666,
+   "asksCoach": true,
+   "inLibrary": true
+  },
+  {
+   "raw": "Bench Press (Barbell)",
+   "final": "Barbell Bench Press",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Bent Over Row (Barbell)",
+   "final": "Bent Over Barbell Row",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Hip Thrust (Barbell)",
+   "final": "Barbell Hip Thrust",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Pallof Press (Cable)",
+   "final": "Cable Standing Pallof Press",
+   "confidence": "fuzzy",
+   "score": 0.75,
+   "asksCoach": true,
+   "inLibrary": true
+  },
+  {
+   "raw": "Deadlift (Trap bar)",
+   "final": "Trap Bar Deadlift",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Overhead Press (Barbell)",
+   "final": "Barbell Overhead Press",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Chin Up",
+   "final": "Chin-Up",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Bulgarian Split Squat",
+   "final": "Bulgarian Split Squat",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Farmers Walk",
+   "final": "Farmers Walk",
+   "confidence": "none",
+   "score": 0.5,
+   "asksCoach": false,
+   "inLibrary": false
+  },
+  {
+   "raw": "Goblet Squat",
+   "final": "Goblet Squat",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Bench Press (Dumbbell)",
+   "final": "Dumbbell Bench Press",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Seated Cable Row - V Grip (Cable)",
+   "final": "Seated Cable Row",
+   "confidence": "fuzzy",
+   "score": 0.6,
+   "asksCoach": true,
+   "inLibrary": true
+  },
+  {
+   "raw": "Romanian Deadlift (Dumbbell)",
+   "final": "Dumbbell Romanian Deadlift",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Dead Bug",
+   "final": "Alternating Dead Bug",
+   "confidence": "fuzzy",
+   "score": 0.6666666666666666,
+   "asksCoach": true,
+   "inLibrary": true
+  }
+ ],
+ "structure": {
+  "weeksWanted": 1,
+  "weeksGot": 1,
+  "daysWanted": [
+   3
+  ],
+  "daysGot": [
+   1
+  ]
+ },
+ "weekOk": true,
+ "dayOk": [
+  false
+ ],
+ "exScores": [
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Barbell Back Squat",
+   "written": "Squat (Barbell)",
+   "read": "Squat (Barbell)",
+   "final": "Barbell Back Squat",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   },
+   "want": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Barbell Bench Press",
+   "written": "Bench Press (Barbell)",
+   "read": "Bench Press (Barbell)",
+   "final": "Barbell Bench Press",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Bent Over Barbell Row",
+   "written": "Bent Over Row (Barbell)",
+   "read": "Bent Over Row (Barbell)",
+   "final": "Bent Over Barbell Row",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Barbell Hip Thrust",
+   "written": "Hip Thrust (Barbell)",
+   "read": "Hip Thrust (Barbell)",
+   "final": "Barbell Hip Thrust",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Cable Standing Pallof Press",
+   "written": "Pallof Press (Cable)",
+   "read": "Pallof Press (Cable)",
+   "final": "Cable Standing Pallof Press",
+   "verdict": "right_match",
+   "asksCoach": true,
+   "sets": true,
+   "reps": true,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Trap Bar Deadlift",
+   "written": "Deadlift (Trap bar)",
+   "read": null,
+   "final": null,
+   "verdict": "dropped",
+   "asksCoach": false,
+   "sets": null,
+   "reps": null,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "want": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Barbell Overhead Press",
+   "written": "Overhead Press (Barbell)",
+   "read": null,
+   "final": null,
+   "verdict": "dropped",
+   "asksCoach": false,
+   "sets": null,
+   "reps": null,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "want": {
+    "sets": 3,
+    "reps": "8",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Chin-Up",
+   "written": "Chin Up",
+   "read": null,
+   "final": null,
+   "verdict": "dropped",
+   "asksCoach": false,
+   "sets": null,
+   "reps": null,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "want": {
+    "sets": 3,
+    "reps": "10",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Bulgarian Split Squat",
+   "written": "Bulgarian Split Squat",
+   "read": null,
+   "final": null,
+   "verdict": "dropped",
+   "asksCoach": false,
+   "sets": null,
+   "reps": null,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "want": {
+    "sets": 3,
+    "reps": "10",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Farmers Carry",
+   "written": "Farmers Walk",
+   "read": null,
+   "final": null,
+   "verdict": "dropped",
+   "asksCoach": false,
+   "sets": null,
+   "reps": null,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "want": {
+    "sets": 3,
+    "reps": null,
+    "time": 40,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "truth": "Goblet Squat",
+   "written": "Goblet Squat",
+   "read": null,
+   "final": null,
+   "verdict": "dropped",
+   "asksCoach": false,
+   "sets": null,
+   "reps": null,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "want": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "truth": "Dumbbell Bench Press",
+   "written": "Bench Press (Dumbbell)",
+   "read": null,
+   "final": null,
+   "verdict": "dropped",
+   "asksCoach": false,
+   "sets": null,
+   "reps": null,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "want": {
+    "sets": 3,
+    "reps": "8",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "truth": "Seated Cable Row",
+   "written": "Seated Cable Row - V Grip (Cable)",
+   "read": null,
+   "final": null,
+   "verdict": "dropped",
+   "asksCoach": false,
+   "sets": null,
+   "reps": null,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "want": {
+    "sets": 3,
+    "reps": "10",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "truth": "Dumbbell Romanian Deadlift",
+   "written": "Romanian Deadlift (Dumbbell)",
+   "read": null,
+   "final": null,
+   "verdict": "dropped",
+   "asksCoach": false,
+   "sets": null,
+   "reps": null,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "want": {
+    "sets": 3,
+    "reps": "10",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "truth": "Alternating Dead Bug",
+   "written": "Dead Bug",
+   "read": null,
+   "final": null,
+   "verdict": "dropped",
+   "asksCoach": false,
+   "sets": null,
+   "reps": null,
+   "rest": null,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "want": {
+    "sets": 3,
+    "reps": "10",
+    "time": null,
+    "rest": null,
+    "rpe": null
+   }
+  }
+ ],
+ "extraRows": 10,
+ "usage": {
+  "calls": 0,
+  "inputTokens": 0,
+  "outputTokens": 0,
+  "costUsd": 0,
+  "ms": 0
+ },
+ "ms": 1
+}
