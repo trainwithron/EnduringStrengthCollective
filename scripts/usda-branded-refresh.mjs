@@ -19,7 +19,7 @@
 // --allow-shrink, --restart (plan a part-loaded release again under new batch names, when its batch plan is gone or other batch sizes are wanted).
 // It reads NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY from .env.local in the folder it is run from (or the environment). The key is sent only to that database and is
 // never printed. A person (or the monthly task) runs this on purpose; never the app or a deploy.
-import { appendFileSync, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, closeSync, createWriteStream, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync, writeSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -36,6 +36,8 @@ import {
   findBrandedReleases,
   isNewerRelease,
   isUsdaUrl,
+  LOCK_FILE,
+  lockState,
   loadWithSplit,
   loadedReleases,
   logEntry,
@@ -185,6 +187,64 @@ if (loaded && !isNewerRelease(release.date, loaded)) {
 }
 console.log(`Newest release: ${release.date}${loaded ? ` (loaded: ${loaded.complete.at(-1) ?? "nothing"}${loaded.started.includes(release.date) ? "; this one was started, carrying on" : ""})` : " (no database settings: not compared)"}.`);
 if (checkOnly) process.exit(0);
+
+// ---- one refresh at a time (lib: lockState) ----------------------------------------------------------------------------------------------------------------------------------
+// A lock file in the data folder, made only if it is not there (so two runs can never both make it), with this run's process id and start time; removed when this run ends,
+// however it ends (done, stopped, an error, or Ctrl+C).
+mkdirSync(dataDir, { recursive: true });
+const lockPath = join(dataDir, LOCK_FILE);
+let lockHeld = false;
+function releaseLock() {
+  if (!lockHeld) return;
+  lockHeld = false;
+  try {
+    const now = JSON.parse(readFileSync(lockPath, "utf8"));
+    if (now && now.pid === process.pid) unlinkSync(lockPath);
+  } catch {
+    // already gone
+  }
+}
+process.on("exit", releaseLock);
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exit(130));
+const isAlive = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    // EPERM: it is there, just not ours to signal
+    return e && e.code === "EPERM";
+  }
+};
+function takeLock() {
+  const fd = openSync(lockPath, "wx");
+  writeSync(fd, JSON.stringify({ pid: process.pid, startedAt: new Date().toISOString() }));
+  closeSync(fd);
+  lockHeld = true;
+}
+try {
+  takeLock();
+} catch (e) {
+  if (!e || e.code !== "EEXIST") throw e;
+  let lock = null;
+  try {
+    lock = JSON.parse(readFileSync(lockPath, "utf8"));
+  } catch {
+    lock = null;
+  }
+  const state = lockState(lock, Date.now(), isAlive);
+  if (state === "held") stop(`Another refresh is running (started ${lock.startedAt}, process ${lock.pid}). Nothing was changed; run this again when it has finished.`);
+  console.log(state === "stale" && lock ? `Taking over a lock left by an earlier refresh (started ${lock.startedAt}, process ${lock.pid}, no longer running or over 6 hours old).` : "Taking over an unreadable lock file.");
+  try {
+    unlinkSync(lockPath);
+  } catch {
+    // gone already
+  }
+  try {
+    takeLock();
+  } catch {
+    stop("Another refresh took the lock just now. Nothing was changed; run this again when it has finished.");
+  }
+}
 
 const releaseDir = join(dataDir, release.date);
 mkdirSync(releaseDir, { recursive: true });

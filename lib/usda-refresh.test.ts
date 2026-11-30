@@ -411,3 +411,57 @@ describe("the whole refresh, against a stand-in database", () => {
     expect(readFileSync(join(ROOT, "package.json"), "utf8")).toContain("node scripts/sql-tests/food-search-words-steps.test.mjs");
   });
 });
+
+describe("one refresh at a time (Code Chat's NIT on c665f7f1)", () => {
+  it("a lock is held by a live run under 6 hours old; a gone run or an old lock is stale; no lock is free", () => {
+    const now = Date.parse("2026-12-05T09:00:00Z");
+    const alive = (pid: number) => pid === 42;
+    expect(lib.lockState(null, now, alive)).toBe("free");
+    expect(lib.lockState({ nope: 1 }, now, alive)).toBe("free");
+    expect(lib.lockState({ pid: 42, startedAt: "2026-12-05T08:00:00Z" }, now, alive)).toBe("held");
+    expect(lib.lockState({ pid: 7, startedAt: "2026-12-05T08:00:00Z" }, now, alive)).toBe("stale");
+    expect(lib.lockState({ pid: 42, startedAt: "2026-12-05T02:59:00Z" }, now, alive)).toBe("stale");
+  });
+
+  it("a second run refuses while one is running; a stale lock is taken over; the lock is gone when a run stops or finishes", async () => {
+    const work = mkdtempSync(join(tmpdir(), "usda-refresh-"));
+    writeRelease(join(work, "release"), range(900001, 900100));
+    const db = fakeDb({ timeoutOver: 1000, failOnceAt: "branded-2026-11-27-0001" });
+    for (const id of range(900001, 900100)) db.products.set(id, { fdc_id: id, gtin: String(id), description: "old" });
+    const dbUrl = await started(db);
+    const dataDir = join(work, "data");
+    const lockPath = join(dataDir, ".refresh.lock");
+    const args = ["--csv", join(work, "release"), "--data", dataDir];
+    mkdirSync(dataDir, { recursive: true });
+    try {
+      // a live run (this test's own process) started a minute ago: refused, nothing done, its lock left alone
+      const held = JSON.stringify({ pid: process.pid, startedAt: new Date(Date.now() - 60_000).toISOString() });
+      writeFileSync(lockPath, held);
+      const refused = await run(work, dbUrl, args);
+      expect(refused.code, refused.out).toBe(1);
+      expect(refused.out).toContain("Another refresh is running (started");
+      expect(readFileSync(lockPath, "utf8")).toBe(held);
+      expect(db.succeeded).toEqual([]);
+      // a lock over 6 hours old is taken over; this run then stops at the pretend failure, and its lock is gone
+      writeFileSync(lockPath, JSON.stringify({ pid: process.pid, startedAt: new Date(Date.now() - 7 * 3600_000).toISOString() }));
+      const stopped = await run(work, dbUrl, args);
+      expect(stopped.code, stopped.out).toBe(1);
+      expect(stopped.out).toContain("Taking over a lock left by an earlier refresh");
+      expect(stopped.out).toContain("Stopped at batch-0001.json");
+      expect(existsSync(lockPath)).toBe(false);
+      // a lock whose run is gone is taken over too; a finished run leaves no lock
+      writeFileSync(lockPath, JSON.stringify({ pid: 2147483646, startedAt: new Date().toISOString() }));
+      const finished = await run(work, dbUrl, args);
+      expect(finished.code, finished.out).toBe(0);
+      expect(finished.out).toContain("Taking over a lock left by an earlier refresh");
+      expect(db.markers.has("branded-2026-11-27-done")).toBe(true);
+      expect(existsSync(lockPath)).toBe(false);
+      // --check needs no lock (it changes nothing)
+      writeFileSync(lockPath, held);
+      const check = await run(work, dbUrl, ["--check", ...args]);
+      expect(check.code).toBe(0);
+    } finally {
+      db.server.close();
+    }
+  }, 60_000);
+});

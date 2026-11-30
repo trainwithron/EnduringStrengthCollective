@@ -194,3 +194,18 @@ export function logEntry(line, now = new Date()) {
   const p = (x) => String(x).padStart(2, "0");
   return `- ${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())} ${p(now.getHours())}:${p(now.getMinutes())}: ${line}\n`;
 }
+
+// ---- one refresh at a time -----------------------------------------------------------------------------------------------------------------------------------------------
+// Two runs at once (the 5th-of-the-month task and a run by hand) could interleave the word list's steps and load the same batches twice over. A run holds a lock file in the data
+// folder ({ pid, startedAt }) from start to finish; another run stops. A lock whose run is gone (no such process) or is older than 6 hours is stale: the next run takes it over and
+// says so. Pure here: what a lock on disk means.
+export const LOCK_FILE = ".refresh.lock";
+export const STALE_LOCK_MS = 6 * 60 * 60 * 1000;
+
+// "free" (no lock, or an unreadable one), "held" (another run is on it), or "stale".
+export function lockState(lock, nowMs, isAlive) {
+  if (!lock || typeof lock.pid !== "number" || typeof lock.startedAt !== "string") return "free";
+  const started = Date.parse(lock.startedAt);
+  if (!Number.isFinite(started) || nowMs - started > STALE_LOCK_MS) return "stale";
+  return isAlive(lock.pid) ? "held" : "stale";
+}
