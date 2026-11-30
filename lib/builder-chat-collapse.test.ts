@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { BUILDER_CHAT_COLLAPSED_KEY, builderGridClass, isNewOutput, readChatCollapsed, writeChatCollapsed } from "@/lib/builder-chat-collapse";
+import { BUILDER_CHAT_COLLAPSED_KEY, builderGridClass, isNewOutput, readChatCollapsed, spotterNotesKey, writeChatCollapsed } from "@/lib/builder-chat-collapse";
 
 // "Build with AI" folds to a slim tab on the left (reports/builder-chat-collapse-ORDER.md, Ron Nov 30: "the ai builder either needs to stay at the top of the page or be
 // collapsible on the left").
@@ -81,7 +81,26 @@ describe("a dot on the tab for new output while folded", () => {
     expect(d).toContain("{chatHasNew && <span");
     const chat = read("components/coach/desktop/program-builder-chat.tsx");
     expect(chat).toContain("if (isNewOutput(msgs[msgs.length - 1])) onNewOutput?.();");
-    expect(chat).toContain("if (spotterNotes && spotterNotes.length > 0) onNewOutput?.();");
+  });
+});
+
+describe("review of b9767c48", () => {
+  it("folding stops a listening microphone (it would go on recording in the hidden panel)", () => {
+    const chat = read("components/coach/desktop/program-builder-chat.tsx");
+    const hide = chat.slice(chat.lastIndexOf("<button", chat.indexOf('aria-label="Hide Build with AI"')), chat.indexOf('aria-label="Hide Build with AI"'));
+    expect(hide).toMatch(/onClick=\{\(\) => \{\n\s+stopAllMics\(\);\n\s+onCollapse\(\);/);
+  });
+  it("the same Spotter notes read again (a refresh hands over a new array) are not new output; different notes are", () => {
+    const a = [{ checkKind: "redundancy", patternKey: "hinge", headline: "Two hinges on Day 1" }];
+    const again = a.map((n) => ({ ...n, promptStopSuggesting: false }));
+    expect(spotterNotesKey(again)).toBe(spotterNotesKey(a));
+    expect(spotterNotesKey([...a, { checkKind: "missing_pattern", patternKey: "pull", headline: "No pull on Day 2" }])).not.toBe(spotterNotesKey(a));
+    expect(spotterNotesKey(null)).toBe("");
+    expect(spotterNotesKey([])).toBe("");
+    const chat = read("components/coach/desktop/program-builder-chat.tsx");
+    expect(chat).toContain("const notesKey = spotterNotesKey(spotterNotes);");
+    expect(chat).toContain("    if (notesKey) onNewOutput?.();\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [notesKey]);");
+    expect(chat).not.toContain("}, [spotterNotes]);");
   });
 });
 

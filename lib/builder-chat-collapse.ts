@@ -32,6 +32,12 @@ export function builderGridClass(collapsed: boolean): string {
 }
 
 // New output from the builder while it is folded puts a dot on the tab: a message that is not the coach's own (what they typed, or the program they pasted) and not one read back from earlier.
+// The Spotter's notes as one string: the same notes read again (a page refresh hands over a new array with the same notes in it) give the same string, so only notes that are
+// really different put a dot on the tab (review of b9767c48).
+export function spotterNotesKey(notes: { checkKind: string; patternKey: string; headline: string }[] | null | undefined): string {
+  return (notes ?? []).map((n) => `${n.checkKind}|${n.patternKey}|${n.headline}`).join("\n");
+}
+
 export function isNewOutput(last: { kind: string; historic?: boolean } | undefined): boolean {
   return !!last && last.kind !== "coach" && last.kind !== "import" && !last.historic;
 }

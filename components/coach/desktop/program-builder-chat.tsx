@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft } from "lucide-react";
-import { isNewOutput } from "@/lib/builder-chat-collapse";
+import { isNewOutput, spotterNotesKey } from "@/lib/builder-chat-collapse";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { readAiJson } from "@/lib/ai-fetch";
@@ -204,11 +204,12 @@ export function ProgramBuilderChat({
     if (isNewOutput(msgs[msgs.length - 1])) onNewOutput?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [msgs]);
-  // the Spotter's notes, when they arrive after a build
+  // the Spotter's notes, when different ones arrive after a build (keyed on what they say: a refresh that reads the same notes again is not new output)
+  const notesKey = spotterNotesKey(spotterNotes);
   useEffect(() => {
-    if (spotterNotes && spotterNotes.length > 0) onNewOutput?.();
+    if (notesKey) onNewOutput?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [spotterNotes]);
+  }, [notesKey]);
   const msgsRef = useRef(msgs);
   msgsRef.current = msgs;
 
@@ -708,7 +709,14 @@ export function ProgramBuilderChat({
       <div className="px-4 py-3 border-b border-steel/20 flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-display uppercase text-base tracking-wide text-chalk flex items-center gap-1">
           {onCollapse && (
-            <button type="button" onClick={onCollapse} aria-label="Hide Build with AI" aria-expanded={true} className="hidden @5xl:inline-flex items-center justify-center w-8 h-8 -ml-2 text-steel hover:text-chalk active:text-rust-ink" data-builder-chat-hide>
+            <button
+              type="button"
+              // a microphone that is listening stops when the panel folds away (it would go on recording out of sight); review of b9767c48
+              onClick={() => {
+                stopAllMics();
+                onCollapse();
+              }}
+              aria-label="Hide Build with AI" aria-expanded={true} className="hidden @5xl:inline-flex items-center justify-center w-8 h-8 -ml-2 text-steel hover:text-chalk active:text-rust-ink" data-builder-chat-hide>
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             </button>
           )}
