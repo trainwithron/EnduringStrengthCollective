@@ -32,6 +32,7 @@ const TOKEN_SYNONYMS: Record<string, string> = {
   ohp: "overhead press",
   rdl: "romanian deadlift",
   sldl: "stiff leg deadlift",
+  med: "medicine",
   bp: "bench press",
 };
 
@@ -163,6 +164,17 @@ const HARMLESS_EXTRA_WORDS = new Set(["barbell", "dumbbell", "kettlebell", "kb",
 // When two library names fit equally and differ only in the implement they add, the usual one wins: Cable, then Machine, then the rest (Commander, Nov 30: Lat Pulldown -> Cable
 // Lat Pulldown and Face Pulls -> Cable Face Pull, not the Banded one first by A to Z). 0 = adds no implement.
 const addedImplementRank = (added: string[]) => (added.length === 0 ? 0 : added.includes("cable") ? 1 : added.includes("machine") ? 2 : 3);
+// The rest of a name the coach's sheet leaves off (Commander, Nov 30, after Code Chat's probe of 81508867): "Barbell Row" for Bent Over Barbell Row, "Ab Rollout" for Ab Wheel
+// Rollout, "Pallof Press" for Cable Standing Pallof Press. "press" only after a typed "bench" ("Dumbbell Bench" -> Dumbbell Bench Press; "Leg", "Push" and "Shoulder" stay themselves,
+// never Leg Press, Push Press or Shoulder Press), and "bench" only inside an incline, decline or flat bench press ("Incline DB Press" -> Incline Dumbbell Bench Press). Each is left
+// out of the fit as well, like a plain extra.
+const COMPLETION_WORDS = new Set(["standing", "wheel", "bent", "over"]);
+const isCompletion = (t: string, raw: Set<string>, cand: Set<string>) =>
+  COMPLETION_WORDS.has(t) ||
+  (t === "press" && raw.has("bench")) ||
+  (t === "bench" && cand.has("press") && (cand.has("incline") || cand.has("decline") || cand.has("flat")));
+// A word on the TYPED name that says nothing about the lift ("Plank Hold" is Plank).
+const TYPED_FILLER_WORDS = new Set(["hold"]);
 // One implement, two spellings (an implement swap is judged on these).
 const IMPLEMENT_SPELLING: Record<string, string> = { kb: "kettlebell", banded: "band" };
 // The typed side: a word on the TYPED name that makes it a different lift when the library name leaves it out ("Incline Dumbbell Bench Press" is not Dumbbell Bench Press,
@@ -194,19 +206,19 @@ export function guessFit(
   const raw = wordSet(normalizedRaw);
   const cand = wordSet(normalizedCandidate);
   const score = overlap(raw, cand);
-  const rawKept = new Set([...raw].filter((t) => cand.has(t) || !EQUIPMENT_WORDS.has(t)));
+  const rawKept = new Set([...raw].filter((t) => cand.has(t) || !(EQUIPMENT_WORDS.has(t) || TYPED_FILLER_WORDS.has(t))));
   const oneArm = (cand.has("one") || cand.has("single")) && !raw.has("one") && !raw.has("single");
-  const candKept = new Set([...cand].filter((t) => raw.has(t) || !(PLAIN_EXTRA_WORDS.has(t) || (t === "arm" && oneArm))));
+  const candKept = new Set([...cand].filter((t) => raw.has(t) || !(PLAIN_EXTRA_WORDS.has(t) || (t === "arm" && oneArm) || isCompletion(t, raw, cand))));
   const fit = Math.max(score, overlap(rawKept, candKept));
   // Another implement in place of the typed one ("Barbell Row" -> Dumbbell One Arm Row, "Barbell Bench Press" -> Dumbbell Bench Press) is a different lift as well.
   const implementsOf = (s: Set<string>) => new Set([...s].map((t) => IMPLEMENT_SPELLING[t] ?? t).filter((t) => EQUIPMENT_WORDS.has(t) || t === "bar"));
   const rawImpl = implementsOf(raw);
   const candImpl = implementsOf(cand);
   const swapsImplement = [...rawImpl].some((t) => !candImpl.has(t)) && [...candImpl].some((t) => !rawImpl.has(t));
-  const addsVariation = swapsImplement || [...cand].some((t) => !raw.has(t) && !HARMLESS_EXTRA_WORDS.has(t) && !(t === "arm" && oneArm));
+  const addsVariation = swapsImplement || [...cand].some((t) => !raw.has(t) && !HARMLESS_EXTRA_WORDS.has(t) && !(t === "arm" && oneArm) && !isCompletion(t, raw, cand));
   const dropped = [...raw].filter((t) => !cand.has(t));
   const dropsVariation = dropped.some((t) => VARIATION_WORDS.has(t));
-  const dropsWord = dropped.some((t) => !HARMLESS_EXTRA_WORDS.has(t) && !EQUIPMENT_WORDS.has(t) && t !== "arm");
+  const dropsWord = dropped.some((t) => !HARMLESS_EXTRA_WORDS.has(t) && !EQUIPMENT_WORDS.has(t) && !TYPED_FILLER_WORDS.has(t) && t !== "arm");
   const implementRank = addedImplementRank([...candImpl].filter((t) => !rawImpl.has(t)));
   return { score, fit, addsVariation, dropsVariation, dropsWord, implementRank };
 }

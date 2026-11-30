@@ -104,7 +104,9 @@ describe("an added word is a different lift unless it is an implement or a plain
     }
   });
   it("Squat is never Sissy (or any other squat it does not say); Shoulder Press is never Z Press; CARs is not Hip CARs unless typed", () => {
-    for (const t of ["Squat", "Squats", "CARs", "Bench"]) expect(paths(t), t).toEqual([null, null, null]);
+    for (const t of ["Squat", "Squats", "CARs"]) expect(paths(t), t).toEqual([null, null, null]);
+    // "Bench" alone: no guess; the AI program route's flagged stand-in is the bench press ("press" completes a typed "bench"), never Bench Dips
+    expect(paths("Bench")).toEqual([null, null, "Barbell Bench Press"]);
     // Shoulder Press: no guess; the AI program route's flagged stand-in is the plain alternating one ("alternating" is a plain extra), never the Z Press
     expect(paths("Shoulder Press")).toEqual([null, null, "Alternating Dumbbell Shoulder Press"]);
     expect(paths("Hip CARs")).toEqual(["Hip CARs", "Hip CARs", "Hip CARs"]);
@@ -115,6 +117,24 @@ describe("an added word is a different lift unless it is an implement or a plain
     expect(paths("Cable Row")).toEqual(["Seated Cable Row", "Seated Cable Row", "Seated Cable Row"]);
     expect(paths("Dead Bugs")).toEqual(["Alternating Dead Bug", "Alternating Dead Bug", "Alternating Dead Bug"]);
     expect(matchExercise("Leg Curl", lib("Banded Leg Curl", "Leg Curl Machine", "Barbell Leg Curl"), []).exerciseName).toBe("Leg Curl Machine");
+  });
+  it("the rest of a name the sheet leaves off is the same lift (Commander, Nov 30, after Code Chat's probe of 81508867)", () => {
+    const guess = (t: string) => matchExercise(t, ron, [], IMPORT).exerciseName;
+    expect(guess("Dumbbell Bench")).toBe("Dumbbell Bench Press");
+    expect(guess("Incline Barbell Bench")).toBe("Incline Barbell Bench Press");
+    expect(guess("Incline DB Press")).toBe("Incline Dumbbell Bench Press");
+    expect(guess("Barbell Row")).toBe("Bent Over Barbell Row");
+    expect(guess("BB Row")).toBe("Bent Over Barbell Row");
+    expect(guess("Pallof Press")).toBe("Cable Standing Pallof Press");
+    expect(guess("Ab Rollout")).toBe("Ab Wheel Rollout");
+    expect(guess("Plank Hold")).toBe("Plank");
+    expect(paths("Med Ball Slam")).toEqual(["Medicine Ball Slam", "Medicine Ball Slam", "Medicine Ball Slam"]);
+    // "press" completes only a typed "bench": a lone body part or movement word is never made into a press
+    for (const t of ["Leg", "Push", "Shoulder", "Military"]) expect(paths(t), t).toEqual([null, null, null]);
+    // and none of the wrong lifts come back
+    for (const t of ["Push-ups", "Squat"]) expect(paths(t), t).toEqual([null, null, null]);
+    expect([guess("Shoulder Press"), matchExercise("Shoulder Press", ron, []).exerciseName]).toEqual([null, null]);
+    expect(guess("Deadlift")).toBe("Conventional Deadlift");
   });
   it("the earlier cases still hold", () => {
     expect(matchExercise("Dumbbell Rows", ron, [], IMPORT).exerciseName).toBe("Dumbbell One Arm Row");
