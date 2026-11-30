@@ -5,6 +5,7 @@
 import { normalizeTimedRow } from "@/lib/timed-exercise";
 import { isNumericOnlyName, splitPrescriptionName } from "@/lib/exercise-name-guard";
 import { poundsFrom } from "@/lib/weight-units";
+import { weekNumbersOfLabel } from "@/lib/import-week-range";
 
 export type ImportColumn =
   | "week"
@@ -377,26 +378,35 @@ export function groupIntoWeeks(rows: ParsedImportRow[]): ImportedWeek[] {
   }
 
   // The week number is the number after "Week" or "Wk" ("Phase 1 Week 2" is week 2), else a label that is only a number; when that is missing or already used by an earlier week, the next free number in the order the weeks appear.
+  // A RANGE ("Weeks 7-9", "Wk 1-3", "W4-6"; Nov 30: they came out as one week each, leaving the weeks between empty) is that block copied into every week of the range, except a
+  // week that is also written out on its own, which keeps its own block (lib/import-week-range.ts).
+  const parsedLabels = weekOrder.map((week) => weekNumbersOfLabel(week));
+  const writtenOut = new Set(parsedLabels.filter((n): n is number[] => !!n && n.length === 1).map((n) => n[0]));
   const used = new Set<number>();
-  const numbers = weekOrder.map((week) => {
-    const named = week.match(/\b(?:week|wk)\.?\s*(\d+)/i) ?? week.match(/^\s*(\d+)\s*$/);
-    let n = named ? parseInt(named[1], 10) : 0;
+  const out: ImportedWeek[] = [];
+  const daysOf = (week: string) =>
+    dayOrderByWeek.get(week)!.map((day) => ({
+      dayLabel: day,
+      // each week its own copy of the rows (a range writes the same exercises into several weeks)
+      exercises: exercisesByWeekDay.get(`${week} ${day}`)!.map((e) => ({ ...e })),
+    }));
+  weekOrder.forEach((week, i) => {
+    const numbers = parsedLabels[i];
+    if (numbers && numbers.length > 1) {
+      for (const n of numbers) {
+        if (used.has(n) || writtenOut.has(n)) continue;
+        used.add(n);
+        out.push({ weekLabel: `Week ${n}`, weekNumber: n, days: daysOf(week) });
+      }
+      return;
+    }
+    let n = numbers ? numbers[0] : 0;
     if (n < 1 || used.has(n)) {
       n = 1;
       while (used.has(n)) n++;
     }
     used.add(n);
-    return n;
+    out.push({ weekLabel: week, weekNumber: n, days: daysOf(week) });
   });
-
-  return weekOrder.map((week, i) => {
-    return {
-      weekLabel: week,
-      weekNumber: numbers[i],
-      days: dayOrderByWeek.get(week)!.map((day) => ({
-        dayLabel: day,
-        exercises: exercisesByWeekDay.get(`${week} ${day}`)!,
-      })),
-    };
-  });
+  return out;
 }

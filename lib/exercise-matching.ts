@@ -119,17 +119,61 @@ export function matchExercise(
     return { exerciseName: alias.exerciseName, confidence: "alias", score: 1 };
   }
 
-  let best: { name: string; score: number } | null = null;
+  // The guess (Nov 30, Ron's import review: "Barbell Deadlift" was guessed as Barbell Romanian Deadlift and "Dumbbell Rows" as Dumbbell Upright Rows, although the library has
+  // Deadlift and Dumbbell One Arm Row): a candidate that ADDS a variation word the typed name does not have is a different lift and loses to one that does not; an equipment word
+  // only the typed name has ("Barbell" against "Deadlift") and a plain extra only the candidate has ("One Arm", "Conventional") do not count against a match. The score the coach
+  // sees stays the plain overlap of the words (plurals aside), so a guess like that is never picked for them; it is only ranked better.
+  let best: { name: string; score: number; fit: number; addsVariation: boolean } | null = null;
   for (const l of library) {
-    const score = jaccard(normalizedRaw, normalizeName(l.name));
-    if (!best || score > best.score) best = { name: l.name, score };
+    const c = guessFit(normalizedRaw, normalizeName(l.name));
+    if (c.fit < FUZZY_THRESHOLD) continue;
+    const better =
+      !best ||
+      Number(c.addsVariation) < Number(best.addsVariation) ||
+      (c.addsVariation === best.addsVariation && (c.fit > best.fit || (c.fit === best.fit && (c.score > best.score || (c.score === best.score && l.name < best.name)))));
+    if (better) best = { name: l.name, ...c };
   }
 
-  if (best && best.score >= FUZZY_THRESHOLD) {
+  if (best) {
     return { exerciseName: best.name, confidence: "fuzzy", score: best.score };
   }
 
-  return { exerciseName: null, confidence: "none", score: best?.score ?? 0 };
+  let top = 0;
+  for (const l of library) top = Math.max(top, jaccard(normalizedRaw, normalizeName(l.name)));
+  return { exerciseName: null, confidence: "none", score: top };
+}
+
+// A word that makes it a different lift when only the candidate has it ("Romanian Deadlift" is not a Deadlift).
+export const VARIATION_WORDS = new Set([
+  "romanian", "sumo", "upright", "front", "overhead", "incline", "decline", "deficit", "pause", "paused", "tempo", "stiff", "leg", "snatch", "hack", "zercher", "jefferson",
+  "pendlay", "seal", "renegade", "rack", "block", "reverse", "close", "wide", "split", "bulgarian", "goblet", "jump", "box", "landmine", "trap", "hex", "good", "morning",
+]);
+// The implement written on the typed name but not on a plain library name ("Barbell Deadlift" against "Deadlift"): not a reason against the match.
+const EQUIPMENT_WORDS = new Set(["barbell", "dumbbell", "kettlebell", "cable", "machine", "smith", "band", "banded", "ez", "bodyweight"]);
+// Words on a library name that say nothing new about the lift ("Dumbbell One Arm Row" for "Dumbbell Rows", "Conventional Deadlift" for "Deadlift").
+const PLAIN_EXTRA_WORDS = new Set(["one", "single", "arm", "conventional", "standard", "regular", "traditional", "flat"]);
+
+// "rows" and "row" are one word (never "press" -> "pres": a double s stays).
+const stem = (t: string) => (t.length > 3 && t.endsWith("s") && !t.endsWith("ss") ? t.slice(0, -1) : t);
+const wordSet = (normalized: string) => new Set(normalized.split(" ").filter(Boolean).map(stem));
+const overlap = (a: Set<string>, b: Set<string>) => {
+  if (a.size === 0 || b.size === 0) return 0;
+  let n = 0;
+  for (const t of a) if (b.has(t)) n++;
+  return n / new Set([...a, ...b]).size;
+};
+
+// How well a library name fits a typed one: `score` the plain overlap of the words (what the coach sees), `fit` the same once an implement only the typed name has and a plain
+// extra only the library name has are left out (how candidates are ranked and kept), and whether the library name adds a variation word.
+export function guessFit(normalizedRaw: string, normalizedCandidate: string): { score: number; fit: number; addsVariation: boolean } {
+  const raw = wordSet(normalizedRaw);
+  const cand = wordSet(normalizedCandidate);
+  const score = overlap(raw, cand);
+  const rawKept = new Set([...raw].filter((t) => cand.has(t) || !EQUIPMENT_WORDS.has(t)));
+  const candKept = new Set([...cand].filter((t) => raw.has(t) || !PLAIN_EXTRA_WORDS.has(t)));
+  const fit = Math.max(score, overlap(rawKept, candKept));
+  const addsVariation = [...cand].some((t) => !raw.has(t) && VARIATION_WORDS.has(t));
+  return { score, fit, addsVariation };
 }
 
 export interface RankedMatch {
