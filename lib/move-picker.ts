@@ -16,10 +16,10 @@ const fromKey = (dateKey: string) => {
   return new Date(Date.UTC(y, m - 1, d));
 };
 
-// "December" (with the year when it is not the year of the first day offered).
+// "Dec" (with the year when it is not the year of the first day offered: "Jan 2027"). Short, so it shows in full in a phone's narrow dropdown (Commander's 375px look, Nov 30).
 export function monthLabel(monthKey: string, firstYear: number): string {
   const [y, m] = monthKey.split("-").map(Number);
-  const name = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-US", { timeZone: "UTC", month: "long" });
+  const name = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-US", { timeZone: "UTC", month: "short" });
   return y === firstYear ? name : `${name} ${y}`;
 }
 
@@ -46,10 +46,10 @@ export function dayForMonth(choices: MoveChoices, monthKey: string): string | nu
   return choices.days.find((d) => d.month === monthKey)?.key ?? null;
 }
 
-// The page a move opens on: the day asked for when it has a time to move to, else the first open day (the session's own day is often too soon, Ron's 6 hours' notice).
-// Null when it should stay (no open day anywhere, or it is already the first open day).
-export function moveLandingDay(pageDateKey: string, pageHasTimes: boolean, openDays: string[]): string | null {
-  if (pageHasTimes || openDays.length === 0) return null;
-  const first = [...openDays].sort()[0];
-  return first === pageDateKey ? null : first;
+// The page a move opens on: the day asked for when it has a time to move to, else the first open day that is not this page (the session's own day is often too soon, Ron's 6
+// hours' notice). Null when it should stay: this page has times, there is no other open day, or the move already landed once (`landed`, so two pages can never send a client back
+// and forth if the server's list and a page ever disagree).
+export function moveLandingDay(pageDateKey: string, pageHasTimes: boolean, openDays: string[], landed = false): string | null {
+  if (pageHasTimes || landed) return null;
+  return [...openDays].sort().find((d) => d !== pageDateKey) ?? null;
 }

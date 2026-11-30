@@ -25,7 +25,8 @@ export async function readCoachExceptions(supabase: SupabaseClient, coachId: str
 
 export async function loadOpenMoveDays(
   supabase: SupabaseClient,
-  args: { coachId: string; todayKey: string; windows: AvailabilityWindow[]; timezone: string; minimumNoticeHours: number; bufferMinutes: number; ignoreBookingId: string }
+  // `movingStartIso`: the session's own time, never a place to move it to (the page leaves it out too, so a day whose only time is the session's own is not an open day)
+  args: { coachId: string; todayKey: string; windows: AvailabilityWindow[]; timezone: string; minimumNoticeHours: number; bufferMinutes: number; ignoreBookingId: string; movingStartIso: string }
 ): Promise<string[] | null> {
   if (args.windows.length === 0) return [];
   try {
@@ -37,6 +38,7 @@ export async function loadOpenMoveDays(
       supabase.from("coach_booking_policies").select("max_sessions_per_week, max_sessions_per_month, keep_together, lunch_start, lunch_end").eq("coach_id", args.coachId).maybeSingle(),
     ]);
     if (!exceptions) return null;
+    const movingStart = new Date(args.movingStartIso).getTime();
     const open = openTimesByDay({
       fromDateKey: args.todayKey,
       days: MOVE_WINDOW_DAYS,
@@ -47,7 +49,9 @@ export async function loadOpenMoveDays(
       busy,
       bufferMinutes: args.bufferMinutes,
       ignoreBookingId: args.ignoreBookingId,
-    });
+    })
+      .map((d) => ({ ...d, slots: d.slots.filter((s) => s.start.getTime() !== movingStart) }))
+      .filter((d) => d.slots.length > 0);
     // The caps, as the day page applies them (before the database update that adds them, nothing is limited).
     const limits = limitsRead.error ? null : limitsFromRow(limitsRead.data as Record<string, unknown> | null);
     if (!limits || !limitsActive(limits)) return open.map((d) => d.dateKey);

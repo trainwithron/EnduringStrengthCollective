@@ -82,12 +82,12 @@ describe("cause 2: the only way to another day was a small 'Back to calendar' li
     const notIgnored = openTimesByDay({ fromDateKey: "2026-12-03", days: 1, windows: RON_WINDOWS, exceptions: [], timezone: TZ, noticeRange: null, busy, bufferMinutes: 5, ignoreBookingId: null });
     expect(notIgnored[0].slots.map((x) => x.start.toISOString())).not.toContain("2026-12-03T18:00:00.000Z");
   });
-  it("Month lists only the months with open days (\"November\" is gone: nothing left in it), Day only that month's open days", () => {
+  it("Month lists only the months with open days (Nov is gone: nothing left in it), short so it shows in full on a phone; Day only that month's open days", () => {
     const c = moveChoices(keys);
-    expect(c.months).toEqual([{ key: "2026-12", label: "December" }]);
+    expect(c.months).toEqual([{ key: "2026-12", label: "Dec" }]);
     expect(c.days[0]).toEqual({ key: "2026-12-01", label: "Tue, Dec 1", month: "2026-12" });
-    expect(moveChoices(["2026-12-30", "2027-01-04"]).months).toEqual([{ key: "2026-12", label: "December" }, { key: "2027-01", label: "January 2027" }]);
-    expect(monthLabel("2027-01", 2027)).toBe("January");
+    expect(moveChoices(["2026-12-30", "2027-01-04"]).months).toEqual([{ key: "2026-12", label: "Dec" }, { key: "2027-01", label: "Jan 2027" }]);
+    expect(monthLabel("2027-01", 2027)).toBe("Jan");
     expect(dayLabel("2026-12-03")).toBe("Thu, Dec 3");
   });
   it("changing Month opens its first open day; changing Day opens that day; each day starts its Time list again", () => {
@@ -104,11 +104,20 @@ describe("cause 2: the only way to another day was a small 'Back to calendar' li
     expect(picker).toContain('useState(times[0]?.startAt ?? "")');
     for (const p of ["app/(coach)/groups/[groupId]/calendar/[date]/page.tsx", "app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx"]) expect(read(p), p).toContain("<MoveSessionPicker key={params.date}");
   });
-  it("a move opens on the first open day when its own day has nothing (Ron's 6 hours' notice), never loops, stays when the day has times", () => {
+  it("a move opens on the first open day that is not this page when this page has nothing (Ron's 6 hours' notice), once, and stays when the day has times", () => {
     expect(moveLandingDay("2026-11-30", false, keys)).toBe("2026-12-01");
     expect(moveLandingDay("2026-12-03", true, keys)).toBeNull();
-    expect(moveLandingDay("2026-12-01", false, keys)).toBeNull();
+    // this page is the first open day by the server's list but has no time here (review of 45ce5254): on to the next one, not a false "no open times"
+    expect(moveLandingDay("2026-12-01", false, keys)).toBe("2026-12-03");
     expect(moveLandingDay("2026-11-30", false, [])).toBeNull();
+    expect(moveLandingDay("2026-12-01", false, ["2026-12-01"])).toBeNull();
+    // it lands once: a page reached by landing never sends the client on again (two pages can never bounce)
+    expect(moveLandingDay("2026-12-01", false, keys, true)).toBeNull();
+    for (const p of ["app/(coach)/groups/[groupId]/calendar/[date]/page.tsx", "app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx"]) {
+      const src = read(p);
+      expect(src, p).toContain('moveLandingDay(params.date, moveTimes.length > 0, moveDays, searchParams.landed === "1")');
+      expect(src, p).toContain("?reschedule=${reschedulingBooking.id}&landed=1`);");
+    }
   });
   it("native dropdowns, 44px high; then one button: Ask to move here (request mode) or Move here (with its confirm)", () => {
     const picker = read("components/athlete/move-session-picker.tsx");
@@ -192,5 +201,64 @@ describe("the dropdowns run in the browser", () => {
     const picker = read("lib/move-picker.ts");
     expect(picker.match(/^import .*$/gm)).toEqual(['import type { resolveBlockedRangesForDate } from "@/lib/booking-slots";']);
     expect(read("components/athlete/move-session-picker.tsx")).not.toMatch(/coach-busy|move-open-days|move-picker-server|service-role/);
+  });
+});
+
+describe("review of 45ce5254: the session's own time is never an open time, and the caps are asked in fours of a hundred", () => {
+  it("the server's open days leave out the session's own time, so a day whose only time is the session's own is not offered (as the page leaves it out)", () => {
+    const server = read("lib/move-picker-server.ts");
+    expect(server).toContain(".map((d) => ({ ...d, slots: d.slots.filter((s) => s.start.getTime() !== movingStart) }))");
+    expect(server).toContain(".filter((d) => d.slots.length > 0);");
+    for (const p of ["app/(coach)/groups/[groupId]/calendar/[date]/page.tsx", "app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx"]) {
+      expect(read(p), p).toContain("movingStartIso: reschedulingBooking.start_at");
+    }
+  });
+  it("401 times are asked in two calls and every answer kept; a failed second call means no answer (the screen then offers as before)", async () => {
+    const { fetchSlotReasons, SLOT_REASONS_PER_CALL } = await import("@/lib/session-caps");
+    expect(SLOT_REASONS_PER_CALL).toBe(400);
+    const calls: number[] = [];
+    const rpc = async (_: string, args: { p_starts: string[] }) => {
+      calls.push(args.p_starts.length);
+      return { data: args.p_starts.map((x, i) => (i === args.p_starts.length - 1 ? "week_full" : null)), error: null };
+    };
+    const slots = Array.from({ length: 401 }, (_, i) => ({ start: new Date(Date.UTC(2026, 11, 1) + i * 3600000), end: new Date(Date.UTC(2026, 11, 1) + i * 3600000 + 3300000) }));
+    const out = await fetchSlotReasons({ rpc }, "c", slots, "b1");
+    expect(calls).toEqual([400, 1]);
+    expect(out).toHaveLength(401);
+    expect(out![399]).toBe("week_full");
+    expect(out![400]).toBe("week_full");
+    expect(out![398]).toBeNull();
+    let n = 0;
+    const failsSecond = async (_: string, args: { p_starts: string[] }) => (n++ === 0 ? { data: args.p_starts.map(() => null), error: null } : { data: null, error: { message: "x" } });
+    expect(await fetchSlotReasons({ rpc: failsSecond }, "c", slots)).toBeNull();
+  });
+});
+
+describe("a client always sees their own sessions on the day page (Commander, Nov 30)", () => {
+  it("Ron's setup: a 3pm session looked at at 10am (inside the 6 hours' notice) is listed, at its own time and length; someone else's is not", async () => {
+    const { generateSlotsForDate, withOwnSessions } = await import("@/lib/booking-slots");
+    const tenAm = at("2026-11-30T18:00:00Z");
+    const open = generateSlotsForDate(new Date("2026-11-30T00:00:00"), RON_WINDOWS, [clientNoticeRange(tenAm, 6)], TZ);
+    expect(open.map((x) => x.start.toISOString())).not.toContain("2026-11-30T23:00:00.000Z");
+    const listed = withOwnSessions(open, [
+      { athlete_id: "me", start_at: "2026-11-30T23:00:00.000Z", end_at: "2026-11-30T23:55:00.000Z" },
+      { athlete_id: "someone-else", start_at: "2026-11-30T22:00:00.000Z", end_at: "2026-11-30T22:55:00.000Z" },
+      // earlier today, already done: still the client's
+      { athlete_id: "me", start_at: "2026-11-30T15:20:00.000Z", end_at: "2026-11-30T16:15:00.000Z" },
+    ], "me");
+    expect(listed.map((x) => x.start.toISOString())).toEqual(["2026-11-30T15:20:00.000Z", "2026-11-30T23:00:00.000Z", "2026-12-01T00:00:00.000Z"]);
+    expect(listed.find((x) => x.start.toISOString() === "2026-11-30T23:00:00.000Z")!.durationMinutes).toBe(55);
+    // one already in the list is not added twice
+    expect(withOwnSessions(open, [{ athlete_id: "me", start_at: "2026-12-01T00:00:00.000Z", end_at: "2026-12-01T00:55:00.000Z" }], "me")).toHaveLength(open.length);
+  });
+  it("both day pages draw the list from it (Change and Cancel follow the existing rules: nothing once a session has started)", () => {
+    const day = read("app/(coach)/groups/[groupId]/calendar/[date]/page.tsx");
+    expect(day).toContain("const listedSlots = withOwnSessions(slots, bookingsForDay, athleteId);");
+    expect(day).toContain("{coachMembership && listedSlots.length > 0 && (");
+    expect(day).toContain("{listedSlots.map(({ start, durationMinutes }) => {");
+    expect(day).toContain("{start.getTime() > Date.now() ? (");
+    const program = read("app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx");
+    expect(program).toContain("const listedSlots = viewingAsAthlete ? withOwnSessions(slots, bookingsForDay, athleteId) : slots;");
+    expect(program).toContain("{listedSlots.map(({ start, durationMinutes }) => {");
   });
 });

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { NoAccess } from "@/components/shared/no-access";
 import { redirect } from "next/navigation";
 import { createServerClient } from "@/lib/supabase/server";
-import { generateSlotsForDate, formatSlotTime, clientNoticeRange, slotConflict, customStartOptions } from "@/lib/booking-slots";
+import { generateSlotsForDate, formatSlotTime, clientNoticeRange, slotConflict, customStartOptions, withOwnSessions } from "@/lib/booking-slots";
 import { expiryWindowLine } from "@/lib/expiry-checkin";
 import { creditExpiryWithHold } from "@/lib/credit-expiration";
 import { getBlockedRangesForDate } from "@/lib/availability-exceptions";
@@ -55,7 +55,7 @@ export const metadata = { title: "Calendar" };
 export default async function DayDetailPage(
   props: {
     params: Promise<{ groupId: string; programId: string; date: string }>;
-    searchParams: Promise<{ reschedule?: string; booked?: string }>;
+    searchParams: Promise<{ reschedule?: string; booked?: string; landed?: string }>;
   }
 ) {
   const searchParams = await props.searchParams;
@@ -529,14 +529,16 @@ export default async function DayDetailPage(
     : [];
   const openMoveDays =
     reschedulingBooking && coachMembership && nextOpenArgs && bookingMode !== "coach_schedules"
-      ? await loadOpenMoveDays(supabase, { coachId: coachMembership.profile_id, todayKey: dateKeyInZone(timezone), timezone, ignoreBookingId: reschedulingBooking.id, ...nextOpenArgs })
+      ? await loadOpenMoveDays(supabase, { coachId: coachMembership.profile_id, todayKey: dateKeyInZone(timezone), timezone, ignoreBookingId: reschedulingBooking.id, movingStartIso: reschedulingBooking.start_at, ...nextOpenArgs })
       : null;
   // (null when a read failed: the day's own list of times shows instead, as before)
   const moveDays = openMoveDays ? [...new Set([...openMoveDays, ...(moveTimes.length > 0 ? [params.date] : [])])] : null;
   // The session's own day is often too soon to move to: the move opens on the first day that has a time.
-  const landing = moveDays && reschedulingBooking ? moveLandingDay(params.date, moveTimes.length > 0, moveDays) : null;
-  if (landing && reschedulingBooking) redirect(`${backHref}/${landing}?reschedule=${reschedulingBooking.id}`);
+  const landing = moveDays && reschedulingBooking ? moveLandingDay(params.date, moveTimes.length > 0, moveDays, searchParams.landed === "1") : null;
+  if (landing && reschedulingBooking) redirect(`${backHref}/${landing}?reschedule=${reschedulingBooking.id}&landed=1`);
   const movePicker = !!reschedulingBooking && moveDays !== null;
+  // A client's own sessions on this day are always listed, whatever the notice or the time (Commander, Nov 30).
+  const listedSlots = viewingAsAthlete ? withOwnSessions(slots, bookingsForDay, athleteId) : slots;
 
   // A client booking (not moving), with nothing to pick on this day: the next day that has times (Nov 30), unless the coach schedules everyone or is fully booked.
   const nextOpenDay =
@@ -641,9 +643,10 @@ export default async function DayDetailPage(
             <br />
             <MessageCoachLink groupId={params.groupId} />
           </p>
-        ) : (
+        ) : null}
+        {coachMembership && listedSlots.length > 0 && (
           <div className="divide-y divide-steel/15">
-            {slots.map(({ start, durationMinutes }) => {
+            {listedSlots.map(({ start, durationMinutes }) => {
               const iso = start.toISOString();
               const booking = bookingByTime.get(start.getTime());
               const isMine = booking?.athlete_id === athleteId;

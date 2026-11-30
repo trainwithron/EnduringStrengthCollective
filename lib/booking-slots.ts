@@ -138,6 +138,25 @@ export function minimumNoticeBlockedRange(now: Date, minimumNoticeHours: number)
   return { start: now, end: new Date(now.getTime() + minimumNoticeHours * 3600000) };
 }
 
+// A client's day page lists their own sessions that day whatever the notice or the time (Commander, Nov 30): the list was made only from the open times, so a client's own 3pm
+// session was missing when they looked at 10am with 6 hours' notice (and, with clientNoticeRange, one earlier today). Their sessions are added at their own times and lengths,
+// in time order; one already in the list is not added twice. Change and Cancel then follow the existing rules (nothing once a session has started).
+export function withOwnSessions<T extends { start: Date; durationMinutes: number }>(
+  slots: T[],
+  bookings: { athlete_id?: string | null; start_at: string; end_at?: string | null }[],
+  athleteId: string
+): { start: Date; durationMinutes: number }[] {
+  const have = new Set(slots.map((s) => s.start.getTime()));
+  const own = bookings
+    .filter((b) => b.athlete_id === athleteId && !have.has(new Date(b.start_at).getTime()))
+    .map((b) => {
+      const start = new Date(b.start_at);
+      const end = b.end_at ? new Date(b.end_at) : null;
+      return { start, durationMinutes: end ? Math.max(1, Math.round((end.getTime() - start.getTime()) / 60000)) : 60 };
+    });
+  return [...slots.map((s) => ({ start: s.start, durationMinutes: s.durationMinutes })), ...own].sort((a, b) => a.start.getTime() - b.start.getTime());
+}
+
 // What a CLIENT can never pick: anything that has already started, and anything inside the coach's minimum notice. The notice range above starts at now, so on today's page the
 // morning's times that had already gone by were still offered (Nov 30: with Ron's 6 hours' notice, a client moving a session at 9am saw 6, 7 and 8am, which the server refuses).
 export function clientNoticeRange(now: Date, minimumNoticeHours: number): BlockedRange {

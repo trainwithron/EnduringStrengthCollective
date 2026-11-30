@@ -48,19 +48,26 @@ export function capLine(count: number, cap: number | null, period: "week" | "mon
 export const capToneClass = (tone: "plain" | "amber" | "rust"): string => (tone === "rust" ? "text-rust-ink" : tone === "amber" ? "text-amber" : "text-steel");
 
 /** Ask the server about the times a client screen is about to offer. Null when it cannot answer (the screen then offers as before). */
+export const SLOT_REASONS_PER_CALL = 400;
+
 export async function fetchSlotReasons(supabase: any, coachId: string, slots: { start: Date; end: Date }[], ignoreBookingId: string | null = null): Promise<(string | null)[] | null> {
   if (slots.length === 0) return [];
   try {
-    const { data, error } = await supabase.rpc("client_slot_reasons", {
-      p_coach_id: coachId,
-      p_starts: slots.slice(0, 400).map((s) => s.start.toISOString()),
-      p_ends: slots.slice(0, 400).map((s) => s.end.toISOString()),
-      // a client moving a session: that session is not counted (the server does the same)
-      ...(ignoreBookingId ? { p_ignore_booking_id: ignoreBookingId } : {}),
-    });
-    if (error || !Array.isArray(data)) return null;
-    // beyond 400 the extra times are not offered (a day or a fortnight of times is far fewer)
-    return [...(data as (string | null)[]), ...Array(Math.max(0, slots.length - 400)).fill("not_offered")];
+    // 400 times per ask (Nov 30: four weeks of a busy coach's times is more than one ask held, and the times past 400 used to be marked not offered)
+    const out: (string | null)[] = [];
+    for (let i = 0; i < slots.length; i += SLOT_REASONS_PER_CALL) {
+      const part = slots.slice(i, i + SLOT_REASONS_PER_CALL);
+      const { data, error } = await supabase.rpc("client_slot_reasons", {
+        p_coach_id: coachId,
+        p_starts: part.map((s) => s.start.toISOString()),
+        p_ends: part.map((s) => s.end.toISOString()),
+        // a client moving a session: that session is not counted (the server does the same)
+        ...(ignoreBookingId ? { p_ignore_booking_id: ignoreBookingId } : {}),
+      });
+      if (error || !Array.isArray(data) || data.length !== part.length) return null;
+      out.push(...(data as (string | null)[]));
+    }
+    return out;
   } catch {
     return null;
   }

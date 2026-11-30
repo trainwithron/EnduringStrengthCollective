@@ -33,9 +33,10 @@ export function MoveSessionPicker({
   const select = "h-11 w-full bg-surface border border-steel/30 text-chalk px-2 font-body text-base sm:text-sm";
   const label = "flex flex-col gap-1 font-body text-xs text-steel min-w-0";
 
+  // Two rows so every choice shows in full on a 320px phone: Month (as wide as "Jan 2027") and Day (the rest) first, then Time and the button.
   return (
-    <div className="mt-3" data-move-picker>
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)] gap-2">
+    <div className="mt-3 grid gap-2" data-move-picker>
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
         <label className={label}>
           Month
           <select
@@ -65,7 +66,9 @@ export function MoveSessionPicker({
               ))}
           </select>
         </label>
-        <label className={label}>
+      </div>
+      <div className="flex items-end gap-2">
+        <label className={`${label} flex-1`}>
           Time
           <select className={select} value={picked?.startAt ?? ""} onChange={(e) => setStartAt(e.target.value)}>
             {times.map((t) => (
@@ -75,13 +78,11 @@ export function MoveSessionPicker({
             ))}
           </select>
         </label>
-      </div>
-      {picked && (
-        <div className="mt-3 flex justify-end">
-          {/* keyed by the time, so a new choice starts a fresh button (no "Sent" or error left over from the last one) */}
+        {picked && (
+          // keyed by the time, so a new choice starts a fresh button (no "Sent" or error left over from the last one)
           <RescheduleSlotButton key={picked.startAt} requestOnly={requestOnly} bookingId={bookingId} startAt={picked.startAt} endAt={picked.endAt} />
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
