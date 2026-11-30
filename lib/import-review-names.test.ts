@@ -62,8 +62,14 @@ describe("other callers keep the plain bar (Code Chat's review of e072c87d)", ()
   });
   it("the better ranking is everyone's: among 60% matches a plain one beats one that adds a variation", () => {
     expect(matchExercise("Dumbbell Rows", lib("Dumbbell Upright Rows", "Dumbbell Row Machine"), []).exerciseName).toBe("Dumbbell Row Machine");
-    // and with only a variation over the bar, it is still the match (as before)
-    expect(matchExercise("Barbell Deadlift", lib("Deadlift", "Barbell Romanian Deadlift"), []).exerciseName).toBe("Barbell Romanian Deadlift");
+    // outside the import review, a name that ADDS a variation is never the match, even when it is the only one over the bar (Commander, Nov 30: it would put a different lift into AI builds)
+    expect(matchExercise("Barbell Deadlift", lib("Deadlift", "Barbell Romanian Deadlift"), [])).toMatchObject({ exerciseName: null, confidence: "none" });
+    // the import review still offers a guess for the coach to confirm (the plain Deadlift, ranked above the variation)
+    expect(matchExercise("Barbell Deadlift", lib("Deadlift", "Barbell Romanian Deadlift"), [], IMPORT).exerciseName).toBe("Deadlift");
+    expect(matchExercise("Barbell Deadlift", lib("Barbell Romanian Deadlift"), [], IMPORT).exerciseName).toBe("Barbell Romanian Deadlift");
+    // a name that adds nothing still matches as before, and an exact name is always itself
+    expect(matchExercise("Dumbbell Bench", lib("Dumbbell Bench Press"), []).exerciseName).toBe("Dumbbell Bench Press");
+    expect(matchExercise("Romanian Deadlift", lib("Romanian Deadlift", "Deadlift"), []).exerciseName).toBe("Romanian Deadlift");
   });
   it("Lat Pulldown is not Straight Arm Lat Pulldown ('arm' is plain only with one or single); more variation words", () => {
     expect(matchExercise("Lat Pulldown", lib("Straight Arm Lat Pulldown"), [], IMPORT).exerciseName).toBeNull();

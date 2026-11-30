@@ -131,6 +131,9 @@ export function matchExercise(
   for (const l of library) {
     const c = guessFit(normalizedRaw, normalizeName(l.name));
     if ((opts.acceptOnFit ? c.fit : c.score) < FUZZY_THRESHOLD) continue;
+    // Outside the import review (where the coach confirms every guess), a library name that ADDS a variation word is never taken as the typed one ("Barbell Deadlift" is not
+    // Barbell Romanian Deadlift): no match, so the caller's own path for an unknown name runs (the AI program route's flagged nearest match). Commander, Nov 30.
+    if (!opts.acceptOnFit && c.addsVariation) continue;
     const better =
       !best ||
       Number(c.addsVariation) < Number(best.addsVariation) ||
