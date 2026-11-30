@@ -388,4 +388,21 @@ describe("Strong / Hevy names and a named implement (Commander's finish-it list 
     // the machine word stays plain: "Leg Press Machine" is the Leg Press
     expect(matchExercise("Leg Press Machine", ron, [], IMPORT).exerciseName).toBe("Leg Press");
   });
+  it("an implement the library name implies is not missing from it (Code Chat's review of cdc6139b)", () => {
+    expect(matchExercise("DB Hammer Curls", ron, [], IMPORT).exerciseName).toBe("Hammer Curl");
+    expect(nearestPlainSubstitute("DB Hammer Curls", ron)).toBe("Hammer Curl");
+    for (const t of ["DB Goblet Squat", "KB Goblet Squat"]) {
+      expect(matchExercise(t, ron, [], IMPORT).exerciseName, t).toBe("Goblet Squat");
+      expect(nearestPlainSubstitute(t, ron), t).toBe("Goblet Squat");
+    }
+    expect(matchExercise("DB Renegade Row", ron, [], IMPORT).exerciseName).toBe("Renegade Row");
+    expect(matchExercise("DB Arnold Press", lib("Arnold Press"), [], IMPORT).exerciseName).toBe("Arnold Press");
+    expect(matchExercise("KB Turkish Get-Up", lib("Turkish Get-Up"), [], IMPORT).exerciseName).toBe("Turkish Get-Up");
+    // unchanged
+    expect(matchExercise("KB Swings", ron, [], IMPORT).exerciseName).toBe("Kettlebell Swing");
+    expect(paths("KB DL")).toEqual([null, null, null]);
+    expect(paths("Cable Lat Raise")).toEqual([null, null, null]);
+    // the implied implement only: a cable hammer curl is not the dumbbell one, a kettlebell is not implied by a hammer curl
+    expect(matchExercise("KB Hammer Curl", lib("Hammer Curl"), [], IMPORT).exerciseName).toBeNull();
+  });
 });

@@ -241,6 +241,14 @@ const IMPLEMENT_SPELLING: Record<string, string> = { kb: "kettlebell", banded: "
 const NAMED_IMPLEMENTS = new Set(["kettlebell", "dumbbell", "cable", "band", "ez", "smith"]);
 // The non-barbell implements written in the name itself. Strong / Hevy's tag after the name ("Lying Leg Curl (Machine)", "Hammer Curl (Dumbbell)") only files the lift under an implement
 // and does not count.
+// The implement a library name already implies (Code Chat's review of cdc6139b: "DB Hammer Curls" found nothing and became a duplicate of Hammer Curl): a typed implement that the name
+// implies is not missing from it. Words as normalizeName and the plural-free word set give them ("Turkish Get-Up" is get, turkish, up).
+const IMPLIED_IMPLEMENTS: Record<string, string[][]> = {
+  dumbbell: [["hammer", "curl"], ["goblet"], ["renegade", "row"], ["arnold", "press"], ["z", "press"]],
+  kettlebell: [["swing"], ["turkish", "get", "up"], ["goblet"]],
+};
+const impliedBy = (implement: string, cand: Set<string>) => (IMPLIED_IMPLEMENTS[implement] ?? []).some((words) => words.every((w) => cand.has(w)));
+
 export function namedImplements(rawName: string): Set<string> {
   const words = normalizeName((rawName ?? "").replace(APP_EXPORT_TAG, " ")).split(" ");
   return new Set(words.map((t) => IMPLEMENT_SPELLING[t] ?? t).filter((t) => NAMED_IMPLEMENTS.has(t)));
@@ -294,7 +302,7 @@ export function guessFit(
   const added = [...cand].filter((t) => !raw.has(t));
   const addedKind = added.length === 0 ? 0 : added.every((t) => IMPLEMENT_EXTRA_WORDS.has(t) || PLAIN_EXTRA_WORDS.has(t) || (t === "arm" && oneArm)) ? 1 : 2;
   // A non-barbell implement written in the typed name that the library name does not have: a different lift ("KB DL" is not Conventional Deadlift).
-  const dropsImplement = [...named].some((t) => !candImpl.has(t));
+  const dropsImplement = [...named].some((t) => !candImpl.has(t) && !impliedBy(t, cand));
   return { score, fit, addsVariation, dropsVariation, dropsWord, dropsImplement, implementRank, addedKind };
 }
 
