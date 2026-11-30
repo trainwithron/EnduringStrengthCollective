@@ -82,13 +82,13 @@ describe("other callers keep the plain bar (Code Chat's review of e072c87d)", ()
   });
 });
 
+// Ron's exercise library as it was on Nov 30 (255 names), for the matcher tests below.
+const RON_LIBRARY =
+  "3-Cone (L) Drill|3-Point Bird Dog|40-Yard Dash / Sprint Start|Ab Wheel Rollout|Adductor Rock Backs|Adductor Side Planks (Copenhagen Plank)|Alternating Dead Bug|Alternating Dumbbell Flat Bench Press|Alternating Dumbbell Shoulder Press|Alternating Incline Dumbbell Bench Press|Ankle CARS|Ankle Dorsiflexion|Arsenal Military Press|Assault Bike|B Stance RDL|Back Extension|Back Extensions (Hamstring Focus)|Band Pull Apart|Banded Face Pull|Banded Lat Pulldown|Banded Standing Pallof Press|Barbell Back Squat|Barbell Bench Press|Barbell Bicep Curls|Barbell Box Squat|Barbell Curl|Barbell Face Pull|Barbell Front Rack Walking Lunge|Barbell Front Squat|Barbell Hip Thrust|Barbell Overhead Press|Barbell Rear Foot Elevated Split Squat|Barbell Reverse Lunge|Barbell Romanian Deadlift|Barbell Shoulder Front Raise|Barbell Strict Press|Bench Dips|Bent Knee Copenhagen Side Plank|Bent Over Barbell Row|Bodyweight Squat Holds|Bounding|Box Jump|Box Jump Step Down|Broad Jump|Broad Jumps For Distance (Short Contact Time)|Bulgarian Split Squat|Burpee|Cable Bicep Curls|Cable Chest Flyes (Low to High)|Cable Face Pull|Cable Fly (low to high)|Cable Hammer Curl (Rope)|Cable Lat Prayer|Cable Lat Pulldown|Cable Overhead Tricep Extension (Vertical)|Cable Rear Delt Flyes|Cable Shoulder Lateral Raises|Cable Standing Pallof Press|Cable Tricep Pushdown (Rope)|Cable Triceps Pushdown|Cable Woodchop|Calf Raise|Calf Raises (Straight Leg)|Cat Camel|Cat Cow|Chest Supported Row|Chest Supported Row Machine (Neutral Grip)|Chin-Up|Clean and Jerk|Conventional Deadlift|Copenhagen Plank|Cossack Deadlift|Cossack Squats|Couch Stretch|Countermovement (Vertical) Jump|DB Mixed Protocol Bicep Curls|Deficit Push Ups|Depth Jump|Diagonal Bounding Jumps|Dip|Dual Kettlebell Clean From Floor|Dumbbell Bench Press|Dumbbell Bicep Curls (Supinated Grip)|Dumbbell Curl|Dumbbell Floor Press|Dumbbell Lateral Raise|Dumbbell One Arm Row|Dumbbell Overhead Tricep Extension|Dumbbell Pullover|Dumbbell Rear Delt Raise|Dumbbell Rear Foot Elevated Split Squat|Dumbbell Reverse Curl|Dumbbell Reverse Lunge|Dumbbell Romanian Deadlift|Dumbbell Seated Arnold Press|Dumbbell Shoulder Z Press|Dumbbell Shrug|Dumbbell Side and Front Delt Raise Combo|Dumbbell Skull Crusher|Dumbbell Split Squat|Dumbbell Step Up|Dumbbell Upright Rows|Dumbbell Walking Lunge|Dumbbell Y Flyes|Extended Side Plank|EZ Bar Curl|EZ Bar Skull Crusher|Farmers Carry|Flying Sprint|Foam Rolling|Front Plank to Side Plank|Front Squat Box Squat|Glute Bridge|Glute Bridge (Single Leg)|Glute-Ham Raise|GluteBuilder Hip Thrust|Goblet Cossack Squat|Goblet Squat|Hammer Curl|Hammer Curl (Chest Supported)|Hammer Strength Iso Lateral High Row|Hammer Strength Iso Lateral Row|Hammer Strength Iso Lateral Super Incline Press|Hammer Strength Pullover|Hamstring Curl Machine|Hand Release Push-Up|Handcuff W Rotation|Hanging L-Sit Flutter Kick|Hanging Leg Raise|Hinged Cable Chops|Hip Adductor Machine|Hip Aeroplanes|Hip Airplanes|Hip CARs|Hip Flexor Marches|Hip Flexor Stretch|Hip Thrust|Hip Thrust (Bodyweight)|Hollow Body Hold|Hollow Body Plank|Hollow Hold (Dish)|Horizontal Banded Chop|Incline Barbell Bench Press|Incline Dumbbell Bench Press|Incline Iso Lateral Chest Press|Incline Smith Machine Press|Incline Walking|Inverted Row|Jochum Ball|Jump Lunge|Jump Rope|Jump Rope (Single Unders)|Karina RDL|Keep It Up|Kettlebell Front Rack Walking Lunge|Kettlebell Swing|Landmine Row with Handle|Landmine Standing Press|Lateral Jumps|Lateral Raises|Lateral Skater Bound|Leg Extension|Leg Press|Lying Leg Curl|Lying Shoulder Internal and External Rotations|Machine Chest Press|Machine High Row|Meadows Row (Single Arm Landmine Row)|Medicine Ball Rotational Throw|Medicine Ball Slam|MegaMass Row|MegaMass Unilateral Row|Neck CARS|Nordic Hamstring Curl|Optional Ab Work|Overhead Carry Walks|Overhead Thoracic Opener (Foam Roller)|Pec Fly|Peterson Step Downs|Plank|Plyo Push-Up|Preacher Curl|Pro Agility Shuttle (5-10-5)|Prone Swimmers|Pull-Up|Push Press|Quadruped Lift Off|Rear Delt Fly|Renegade Row|Resisted Sled Sprint|Reverse Alternating Lunges|Rodgers Lat Pulldown|Rogue Belt Squat|Rope Pushdowns|Rowing Machine|Russian Twists|Sandbag Bear Hug Carry|Sapien Ball|Scaptions|Seated Barbell Calf Raise|Seated Cable Chest Press|Seated Cable Row|Seated Goodmorning|Seated Hip CAR|Seated Single Arm Dumbbell Press|Shoulder CARs|Shoulder Extension Stretch (Seated Extended Legs)|Side Lying Chest Opener (Book Opener)|Side Lying Dumbbell Shoulder External Rotation|Side Lying Hip CARS|Single Arm Banded Row|Single Arm Cable Lat Pulldown (45 Degree Angle)|Single Arm Landmine Press|Single Arm Overhead Carry Walks|Single Leg Calf Raise|Single Leg Calf Raises (Bent Leg)|Single Leg Romanian Deadlift|Sissy Squat|Sit-Up|SkiErg|Skullcrushers|Smith Machine Bulgarian Split Squat|Smith Machine Calf Raises|Spikeball Reaction Warm-Up|Spine CARS|Split Stance cable press|Split Stance Cable Row|Split Stance Cable Row With Thoracic Rotation|Sprint Drill: A-Skip & B-Skip|Squat Jump|Squat or Leg Press|Standing Calf Raises|Standing Dumbbell Press|Standing Hamstring Curl|Step Up|Straight Arm Pulldown|Strict Pull-Up|Suitcase Carry|Sumo Squat|Superman Back Extensions|Thoracic Extension (Quadruped)|Thoracic Rotation Stretch (Lunge)|Trap 3 Raise W Bands|Trap Bar Deadlift|Treadmill|Tricep Pushdown|TRX IYT|TRX Y Raise|Viking Press|Walk|Weighted Pull Ups|Wrist CARS|Wrist Extensions|Z Press|Zercher Squat";
+
 describe("an added word is a different lift unless it is an implement or a plain extra (Commander, Nov 30, after Code Chat's probe of Ron's library)", () => {
-  // names from Ron's own library
-  const ron = lib(
-    "Plyo Push-Up", "Hand Release Push-Up", "Deficit Push Ups", "Conventional Deadlift", "Cossack Deadlift", "Trap Bar Deadlift", "Barbell Romanian Deadlift", "Sissy Squat",
-    "Sumo Squat", "Goblet Squat", "Barbell Back Squat", "Dumbbell Shoulder Z Press", "Alternating Dumbbell Shoulder Press", "Hip CARs", "Shoulder CARs", "Ankle CARS",
-    "Dumbbell One Arm Row", "Dumbbell Upright Rows", "Cable Lat Pulldown", "Straight Arm Pulldown", "Pull-Up", "Strict Pull-Up", "Romanian Deadlift", "Bench Dips"
-  );
+  // Ron's whole library (exercise_library, Nov 30), so the ranking is tested against every name he has, not a slice
+  const ron = lib(...RON_LIBRARY.split("|"));
   const paths = (typed: string) => [
     matchExercise(typed, ron, [], IMPORT).exerciseName,
     matchExercise(typed, ron, []).exerciseName,
@@ -104,14 +104,23 @@ describe("an added word is a different lift unless it is an implement or a plain
     }
   });
   it("Squat is never Sissy (or any other squat it does not say); Shoulder Press is never Z Press; CARs is not Hip CARs unless typed", () => {
-    for (const t of ["Squat", "Squats", "Shoulder Press", "CARs", "Bench"]) expect(paths(t), t).toEqual([null, null, null]);
+    for (const t of ["Squat", "Squats", "CARs", "Bench"]) expect(paths(t), t).toEqual([null, null, null]);
+    // Shoulder Press: no guess; the AI program route's flagged stand-in is the plain alternating one ("alternating" is a plain extra), never the Z Press
+    expect(paths("Shoulder Press")).toEqual([null, null, "Alternating Dumbbell Shoulder Press"]);
     expect(paths("Hip CARs")).toEqual(["Hip CARs", "Hip CARs", "Hip CARs"]);
     expect(paths("Back Squat")).toEqual(["Barbell Back Squat", "Barbell Back Squat", "Barbell Back Squat"]);
+  });
+  it("Cable, then Machine, then any other implement when names fit equally (Commander, Nov 30); seated and alternating are plain extras", () => {
+    for (const t of ["Lat Pulldown", "Face Pulls", "Face Pull"]) expect(paths(t), t).toEqual(Array(3).fill(t === "Lat Pulldown" ? "Cable Lat Pulldown" : "Cable Face Pull"));
+    expect(paths("Cable Row")).toEqual(["Seated Cable Row", "Seated Cable Row", "Seated Cable Row"]);
+    expect(paths("Dead Bugs")).toEqual(["Alternating Dead Bug", "Alternating Dead Bug", "Alternating Dead Bug"]);
+    expect(matchExercise("Leg Curl", lib("Banded Leg Curl", "Leg Curl Machine", "Barbell Leg Curl"), []).exerciseName).toBe("Leg Curl Machine");
   });
   it("the earlier cases still hold", () => {
     expect(matchExercise("Dumbbell Rows", ron, [], IMPORT).exerciseName).toBe("Dumbbell One Arm Row");
     expect(matchExercise("Lat Pulldown", ron, [], IMPORT).exerciseName).toBe("Cable Lat Pulldown");
-    expect(paths("Romanian Deadlift")).toEqual(["Romanian Deadlift", "Romanian Deadlift", "Romanian Deadlift"]);
+    expect(paths("Romanian Deadlift")).toEqual(["Barbell Romanian Deadlift", "Barbell Romanian Deadlift", "Barbell Romanian Deadlift"]);
+    expect(matchExercise("Romanian Deadlift", lib("Romanian Deadlift", "Barbell Romanian Deadlift"), [], IMPORT).exerciseName).toBe("Romanian Deadlift");
     expect(paths("Pull Ups")).toEqual(["Pull-Up", "Pull-Up", "Pull-Up"]);
   });
   it("only implements and plain extras are harmless; a word only the typed name has that names a variation is a different lift too", () => {
@@ -235,7 +244,8 @@ describe("the AI program route's stand-in for a name not in the library (Command
     expect(nearestPlainSubstitute("Barbell Deadlift", lib("Barbell Romanian Deadlift", "Leg Press"))).toBeNull();
     expect(nearestPlainSubstitute("Barbell Deadlift", lib("Barbell Romanian Deadlift", "Deadlift"))).toBe("Deadlift");
     expect(nearestPlainSubstitute("Leg Curl", lib("Lying Leg Curl"))).toBeNull();
-    expect(nearestPlainSubstitute("Leg Curl", lib("Lying Leg Curl", "Seated Leg Curl Machine"))).toBeNull();
+    // "seated" is a plain extra (Commander, Nov 30); "lying" is not
+    expect(nearestPlainSubstitute("Leg Curl", lib("Lying Leg Curl", "Seated Leg Curl Machine"))).toBe("Seated Leg Curl Machine");
     expect(nearestPlainSubstitute("Leg Curl", lib("Lying Leg Curl", "Leg Curl Machine"))).toBe("Leg Curl Machine");
     expect(nearestPlainSubstitute("Push-ups", lib("Deficit Push Ups"))).toBeNull();
     // plurals aside, the plain one is found
