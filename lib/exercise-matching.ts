@@ -36,7 +36,38 @@ const TOKEN_SYNONYMS: Record<string, string> = {
   kb: "kettlebell",
   kbs: "kettlebell",
   bp: "bench press",
+  // Gym shorthand (Nov 30 audit, A03/A04/A05/A13: "Trap Bar DL", "Lat PD", "Leg Ext", "Hanging LR" were saved as new exercises beside the library's own).
+  dl: "deadlift",
+  sq: "squat",
+  pd: "pulldown",
+  lr: "leg raise",
+  ham: "hamstring",
+  conv: "conventional",
 };
+
+// Shorthand whose meaning depends on the rest of the name.
+function contextualToken(t: string, tokens: string[], i: number): string {
+  const has = (...words: string[]) => words.some((w) => tokens.includes(w));
+  switch (t) {
+    // "Bulgarian SS" is the split squat; "SS" next to "squat" is something else (a safety squat bar), so it stays.
+    case "ss":
+      return has("squat", "squats", "sq") ? t : "split squat";
+    // "Lat Raise" is a lateral raise; "Lat Pulldown", "Lat Prayer" stay lats.
+    case "lat":
+      return has("raise", "raises") && !has("pulldown", "pulldowns", "pd", "pull", "row", "prayer") ? "lateral" : t;
+    // "Leg Ext" is an extension; "Ext Rotation" an external rotation.
+    case "ext":
+      return has("rotation", "rotations", "rot") ? "external" : "extension";
+    // "Chest Sup. Row" is supported; "Sup Curl" / "Sup Grip" supinated.
+    case "sup":
+      return has("curl", "curls", "grip") ? "supinated" : "supported";
+    // "1-Arm", "1 Leg": one.
+    case "1":
+      return ["arm", "leg", "hand"].includes(tokens[i + 1] ?? "") ? "one" : t;
+    default:
+      return TOKEN_SYNONYMS[t] ?? t;
+  }
+}
 
 function stripAndCollapse(s: string): string {
   return s
@@ -49,15 +80,19 @@ function stripAndCollapse(s: string): string {
 // Order-invariant canonical key: strips punctuation, expands known
 // abbreviations/synonyms, then sorts tokens — so "Barbell Back Squat" and
 // "Back Squats, Barbell" normalize identically regardless of word order.
+// The phrase synonyms are checked once the shorthand is spelled out, so "Bulgarian SS" is the Bulgarian split squat too.
 export function normalizeName(raw: string): string {
-  let s = stripAndCollapse(raw);
+  const s = stripAndCollapse(raw);
   if (!s) return "";
-  if (PHRASE_SYNONYMS[s]) s = PHRASE_SYNONYMS[s];
 
-  const expanded = s
-    .split(" ")
-    .flatMap((t) => (TOKEN_SYNONYMS[t] ?? t).split(" "))
-    .filter(Boolean);
+  const tokens = s.split(" ");
+  let expanded = tokens.flatMap((t, i) => contextualToken(t, tokens, i).split(" ")).filter(Boolean);
+  // "Lying Ham Curl" / "Lying Hamstring Curl" is the lying leg curl.
+  if (expanded.includes("hamstring") && expanded.includes("curl") && (expanded.includes("lying") || expanded.includes("prone"))) {
+    expanded = expanded.map((t) => (t === "hamstring" ? "leg" : t));
+  }
+  const phrase = PHRASE_SYNONYMS[expanded.join(" ")];
+  if (phrase) expanded = phrase.split(" ");
 
   return expanded.slice().sort().join(" ");
 }

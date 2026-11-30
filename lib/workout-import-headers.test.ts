@@ -54,7 +54,8 @@ describe("counts are not row numbers", () => {
 describe("finding the columns", () => {
   it("the exact header row from the Gemini program: the exercise column is Exercise_Name, not Exercise_#", () => {
     const header = ["Week", "Intensity_Phase", "Day", "Exercise_#", "Exercise_Name", "Sets", "Prescription", "Notes"];
-    expect(detectColumns(header)).toEqual({ week: 0, day: 2, exercise: 4, sets: 5, prescription: 6 });
+    // Notes is read now (audit fix 10, Nov 30); its "Weight (lb): 3 sets" junk is still never kept (see the Gemini program file below).
+    expect(detectColumns(header)).toEqual({ week: 0, day: 2, exercise: 4, sets: 5, prescription: 6, notes: 7 });
   });
   it("ChatGPT-style variants", () => {
     expect(detectColumns(["Exercise Name", "Sets", "Reps"])).toMatchObject({ exercise: 0, sets: 1, reps: 2 });

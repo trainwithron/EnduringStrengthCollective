@@ -61,7 +61,9 @@ describe("the importer and the quick-add line match the same way", () => {
   });
   it("a name that is not in the library still matches nothing, and an alias still wins", () => {
     expect(matchExercise("Zercher Squat", lib, []).confidence).toBe("none");
-    expect(matchExercise("dl", lib, [{ rawName: "dl", exerciseName: "Deadlift" }])).toMatchObject({ confidence: "alias" });
+    // "dl" is now gym shorthand for deadlift (audit fix 7, Nov 30), so it is the library's Deadlift itself; an alias is shown with a name that is not shorthand
+    expect(matchExercise("dl", lib, [])).toMatchObject({ exerciseName: "Deadlift", confidence: "exact" });
+    expect(matchExercise("deads", lib, [{ rawName: "deads", exerciseName: "Deadlift" }])).toMatchObject({ confidence: "alias" });
   });
   it("the ranked list puts the variant first", () => {
     expect(matchTopN("deadlifts", lib, [])[0]).toMatchObject({ exerciseName: "Deadlift", score: 1 });

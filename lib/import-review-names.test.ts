@@ -296,3 +296,58 @@ describe("the AI program route's stand-in for a name not in the library (Command
     expect(route).toContain('flaggedReason: "Not in your library, and no close match was found — review before using."');
   });
 });
+
+describe("gym shorthand finds the library twin (audit fix 7, Nov 30: A03, A04, A05, A13 made new exercises beside these)", () => {
+  const ron = lib(...RON_LIBRARY.split("|"));
+  const paths = (typed: string) => [
+    matchExercise(typed, ron, [], IMPORT).exerciseName,
+    matchExercise(typed, ron, []).exerciseName,
+    nearestPlainSubstitute(typed, ron),
+  ];
+  it("each audit name is its library exercise, on every path", () => {
+    const twins: [string, string][] = [
+      ["Trap Bar DL", "Trap Bar Deadlift"],
+      ["Lat PD", "Cable Lat Pulldown"],
+      ["Leg Ext", "Leg Extension"],
+      ["Bulgarian SS", "Bulgarian Split Squat"],
+      ["Hanging LR", "Hanging Leg Raise"],
+      ["DB Lat Raise", "Dumbbell Lateral Raise"],
+      ["Chest Sup. Row", "Chest Supported Row"],
+      ["Conv. Deadlift", "Conventional Deadlift"],
+      ["Lying Ham Curl", "Lying Leg Curl"],
+      ["Goblet Sq", "Goblet Squat"],
+    ];
+    for (const [typed, twin] of twins) expect(paths(typed), typed).toEqual([twin, twin, twin]);
+    // the exact ones are confident (no stop for the coach)
+    for (const typed of ["Trap Bar DL", "Leg Ext", "Bulgarian SS", "Hanging LR", "DB Lat Raise", "Chest Sup. Row", "Conv. Deadlift", "Lying Ham Curl", "Goblet Sq"])
+      expect(matchExercise(typed, ron, [], IMPORT).confidence, typed).toBe("exact");
+  });
+  it("the shorthand that was already read still is (BB, DB, KB, RDL, OHP, 1-Arm)", () => {
+    expect(paths("BB RDL")).toEqual(Array(3).fill("Barbell Romanian Deadlift"));
+    expect(matchExercise("OHP", ron, [], IMPORT).exerciseName).toBe("Barbell Overhead Press");
+    expect(matchExercise("1-Arm DB Row", ron, [], IMPORT).exerciseName).toBe("Dumbbell One Arm Row");
+    expect(matchExercise("KB Swings", ron, [], IMPORT).exerciseName).toBe("Kettlebell Swing");
+  });
+  it("only where it makes sense: Lat is lateral only in a raise, Ext is external in a rotation, Sup is supinated on a curl", () => {
+    expect(normalizeName("Lat Raise")).toBe(normalizeName("Lateral Raise"));
+    expect(normalizeName("Lat Pulldown")).toBe("lat pulldown");
+    expect(normalizeName("Cable Lat Prayer")).toBe("cable lat prayer");
+    expect(normalizeName("Ext Rotation")).toBe(normalizeName("External Rotation"));
+    expect(normalizeName("Tricep Ext")).toBe(normalizeName("Tricep Extension"));
+    expect(normalizeName("Sup Grip Curl")).toBe(normalizeName("Supinated Grip Curl"));
+    // SS next to a squat is not a split squat; a library name with "Ham" still matches itself
+    expect(normalizeName("SS Squat")).toBe("squat ss");
+    expect(paths("Glute-Ham Raise")).toEqual(Array(3).fill("Glute-Ham Raise"));
+    expect(paths("Lat Pulldown")).toEqual(Array(3).fill("Cable Lat Pulldown"));
+  });
+  it("never a different lift: a lift Ron does not have stays as typed", () => {
+    for (const t of ["Sumo DL", "SSB Squat"]) {
+      const [review, plain, stand] = paths(t);
+      expect([review, plain, stand], t).not.toContain("Conventional Deadlift");
+      expect(plain, t).toBeNull();
+    }
+    // and one he has is found the same way as written out
+    expect(paths("Front Sq")).toEqual(paths("Front Squat"));
+    expect(paths("Front Sq")[0]).toBe("Barbell Front Squat");
+  });
+});

@@ -206,3 +206,22 @@ describe("where it is wired", () => {
     expect(read("components/coach/desktop/import-wizard.tsx")).toContain("openProgram: openProgram ?? null,");
   });
 });
+
+describe("notes and supersets are written (audit fix 10, Nov 30)", () => {
+  it("the note goes in the exercise's notes, a superset in the builder's own link (superset_next), never on the day's last exercise", async () => {
+    const day = (exercises: object[]) => ({ weekLabel: "Week 1", weekNumber: 1, days: [{ dayLabel: "Day 1", exercises }] }) as never;
+    const ex = (exerciseName: string, extra: object = {}) => ({ exerciseName, sets: 3, reps: "8", weight: null, rpe: null, timeSeconds: null, ...extra });
+    const { db, t } = makeDb({ programs: [] });
+    await writeImportedProgram(
+      db,
+      input({
+        weeks: [day([ex("Back Squat", { note: "pause 1 sec at the bottom" }), ex("Bench Press", { supersetNext: true }), ex("Deadlift", { supersetNext: true })])],
+      })
+    );
+    expect(t.group_workout_exercises.map((r) => [r.exercise_name, r.notes ?? null, r.superset_next ?? false])).toEqual([
+      ["Back Squat", "pause 1 sec at the bottom", false],
+      ["Bench Press", null, true],
+      ["Deadlift", null, false],
+    ]);
+  });
+});
