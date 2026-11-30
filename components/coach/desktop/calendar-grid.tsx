@@ -123,7 +123,7 @@ export function CalendarGrid({
   const router = useRouter();
   // Right-click (or press and hold) a client's session for Reschedule, Duplicate and Remove (Ron, Nov 2).
   const sessionMenu = useSessionMenu(timezone, () => router.refresh());
-  const { client, setClient } = useCalendarScheduling();
+  const { client, setClient, clear } = useCalendarScheduling();
   const [dragOverKey, setDragOverKey] = useState<string | null>(null);
   // The open day: a click, a tap or a drop opens it in place as a time grid, below the calendar. A day opened with no client shows what is on it and asks who.
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
@@ -385,6 +385,7 @@ export function CalendarGrid({
             defaultTypeId={client ? defaultTypeByClient[client.athleteId] ?? null : null}
             dayHref={dayHref(expandedKey)}
             onClientDrop={(c) => setClient(c)}
+            onClearClient={clear}
             onChanged={() => router.refresh()}
             onClose={() => setExpandedKey(null)}
           />
