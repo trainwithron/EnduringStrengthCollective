@@ -1,0 +1,43 @@
+# Meal plan builder audit
+
+The harness for `reports/meal-plan-audit-ORDER.md`. It is never shipped into the app and is never part of `npm test`, because it makes real model calls. The results are in `reports/meal-audit/RESULTS.md`.
+
+## What it runs
+
+- **Part A (one meal slot, 30 requests, `cases/slot-cases.ts`).** Each request is one "Ask the Nutrition Spot" click:
+  - the browser half of the planner is mirrored (`slot-audit.ts`): the restrictions note read as rules (`rulesFromTypedText` + `mergeRules`), the archetype from the note (`detectDietArchetype`), the exact request body, and the browser's second filter on what comes back (`filterOptionsByRules`);
+  - the server half is the real route `app/api/ai/generate-meal-plan/route.ts` (the real prompt, the USDA verification, the food-rule and macro checks);
+  - `plannerMirror()` reads `components/coach/desktop/meal-plan-generator.tsx` and stops the audit if the mirrored calls change.
+- **Part B (a day and a week, 12 plans, `cases/plan-cases.ts`).** The planner's flow (`plan-audit.ts`): Generate meal plan (library-first day, carb cycling), AI Suggest All on the day (the real route per meal, or the library fallback when the AI is unavailable), Build the week, "Rebuild with their requests", the client's retry (`lib/meal-plan-retry.ts`) and the allergy rebuild (`lib/allergy-conflict-rebuild.ts` + `suggestMealSlotOptions`).
+- **Scoring (`score.ts`).**
+  - Macros are recomputed independently from each ingredient line with the audit's own reference table (`reference-foods.ts`, USDA values by state: raw, cooked, dry) and compared with the app's verified numbers.
+  - Allergy, diet and dislike safety uses the audit's own explicit hidden-allergen list (`hidden-allergens.ts`), zero tolerance, independent of `lib/allergen-check.ts`.
+  - A separate model pass grades "real and appetizing" (`grade.ts`); five cases are graded by hand in RESULTS.md as a check on it.
+  - `--part=notes` (free) reads common coach phrasings through the planner's note reader.
+
+## Nothing is written anywhere
+
+`run.mjs` loads the app code through Vite with five modules swapped (`stubs/`):
+
+- Both Supabase clients become `fake-db.ts`: the invented client, their preferences and their plans live in memory; the USDA tables, recipes and Ron's starred meals are read from the live database read-only (a write throws before anything is sent); any other table throws.
+- The AI usage log becomes a local token ledger (`ledger.ts`) priced with `lib/ai-budget.ts`; it stops before a call once the spend passes the cap.
+- The credit and free-tier checks are always allowed, and nothing is spent.
+
+## Running
+
+From the repo root. The keys come from the main folder's `.env.local` and are never printed.
+
+```
+node --env-file="<main folder>/.env.local" scripts/meal-audit/run.mjs --dry
+node --env-file="<main folder>/.env.local" scripts/meal-audit/run.mjs --part=all --cap=10
+node scripts/meal-audit/summarize.mjs
+```
+
+Options:
+
+- `--part=slot|plan|notes|all`;
+- `--part=rescore` re-scores the saved Part A runs with the current checks (no model calls);
+- `--part=graderaw` grades every option the model wrote, shown or not;
+- `--only=A01,B03`, `--cap=10`, `--suffix=-r2` (a second Part A run, saved beside the first), `--nograde`.
+
+`match-probe.mts` (plain `node --env-file=... scripts/meal-audit/match-probe.mts`, read-only, free) shows how the app's matcher reads 30 common ingredient lines; its output is `reports/meal-audit/runs/match-probe.txt`.

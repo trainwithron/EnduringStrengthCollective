@@ -1,0 +1,64 @@
+{
+ "id": "A15",
+ "probe": "celiac saved as the structured gluten allergy",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 45,
+   "c": 55,
+   "f": 15
+  },
+  "note": "",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "wheat or gluten"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "wheat or gluten"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 502,
+  "ms": 65008,
+  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+  "rawOptions": [],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "truncated",
+    "outputTokens": 4096,
+    "text": "[blocks thinking:0]\n"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1352,
+   "outputTokens": 6144,
+   "costUsd": 0.064144,
+   "ms": 65008
+  }
+ },
+ "scores": [],
+ "rawHits": [],
+ "rawAppHits": [],
+ "rawScored": [],
+ "clarkKent": []
+}

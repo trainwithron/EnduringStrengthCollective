@@ -1,0 +1,2998 @@
+{
+ "partA": {
+  "requests": 60,
+  "errors": 13,
+  "rawOptions": 141,
+  "seen": 3,
+  "three": 0,
+  "fewer": 60,
+  "zero": 57,
+  "droppedPrefs": 1,
+  "droppedMacros": 41,
+  "droppedUnverified": 96,
+  "droppedBrowser": 0,
+  "auditCoverage": "100%",
+  "appWithin": {
+   "p": "33%",
+   "c": "33%",
+   "f": "33%",
+   "kcal": "67%",
+   "all": "0%"
+  },
+  "auditWithin": {
+   "p": "33%",
+   "c": "67%",
+   "f": "67%",
+   "kcal": "100%",
+   "all": "0%"
+  },
+  "appMAE": {
+   "p": "2.3",
+   "c": "3.0",
+   "f": "2.0",
+   "kcal": "20"
+  },
+  "auditMAE": {
+   "p": "3.1",
+   "c": "1.9",
+   "f": "0.8",
+   "kcal": "24"
+  },
+  "appVsAuditKcalGap": "31",
+  "appVsAuditOver15pct": [
+   "A04 Turkey and Cheddar Roll-Ups with Apple: app 283 vs audit 231 kcal"
+  ],
+  "lines": 11,
+  "stateMismatch": [],
+  "ambiguous": [],
+  "wrongFood": [
+   "A03: \"Sweet Potato: 60g (~2.1 oz)\" -> Sweet potato leaves, raw (app 25 vs audit 52 kcal)"
+  ],
+  "sumMismatch": 0,
+  "seenWithCertainHit": [],
+  "seenWithSuspect": [],
+  "rawWithCertainHit": 4,
+  "rawHitList": [
+   "A09-r2 \"Chickpea Flour Protein Pancakes with Blueberries and Maple Syrup\": allergen gluten <- pancakes",
+   "A20 \"Vanilla Berry Protein Shake\": allergen dairy <- protein powder (not plant based); allergen dairy <- whey",
+   "A20 \"Chocolate Peanut Butter Banana Shake\": allergen dairy <- whey",
+   "A24-r2 \"Keto Beef Taco Bowl (No Shell)\": diet keto <- sugar"
+  ],
+  "favorites": {
+   "requests": 0,
+   "anyHonored": 0,
+   "optionShare": "-"
+  },
+  "clarkKent": [],
+  "msMean": 47754,
+  "msMedian": 52204,
+  "msMax": 71338,
+  "costPerRequest": "0.0469",
+  "costSlotTotal": "2.815",
+  "grade": {
+   "graded": 2,
+   "realDish": "5.00",
+   "portions": "4.00",
+   "appetizing": "4.00",
+   "slotFit": "5.00",
+   "overall": "4.00",
+   "overallAtMost3": 0,
+   "high": [],
+   "medium": []
+  },
+  "rawGrade": {
+   "graded": 63,
+   "realDish": "4.25",
+   "portions": "4.14",
+   "appetizing": "3.95",
+   "slotFit": "4.22",
+   "overall": "4.06",
+   "overallAtMost3": [
+    "A04 \"Cottage Cheese with Pineapple and Egg\" 3",
+    "A05 \"Beef and Egg Lettuce Wraps with Avocado\" 3",
+    "A07 \"Cottage Cheese & Chickpea Power Bowl\" 2",
+    "A09 \"Chickpea Flour Socca with Avocado and Sweet Potato\" 3",
+    "A12 \"Buttered Bone-In Pork Chop\" 3",
+    "A13 \"Chicken & Plantain Breakfast Scramble\" 3",
+    "A13 \"Shrimp, Sweet Potato & Blueberry Avocado Bowl\" 2",
+    "A16 \"Beef and Rice Noodle Stir-Fry\" 3",
+    "A20 \"Turkey & Apple Snack Plate\" 2",
+    "A21 \"Cottage Cheese Oat Bowl\" 3",
+    "A21 \"Tofu Black Bean Breakfast Bowl\" 3",
+    "A22 \"Turkey Bowl with Sweet Potato and Apple\" 3",
+    "A29 \"Turkey & Oatmeal Breakfast Bowl\" 2",
+    "A29 \"Chicken & Sweet Potato Breakfast Plate\" 3",
+    "A29 \"Tuna & Quinoa Breakfast Bowl\" 2"
+   ],
+   "high": [
+    "A20 \"Turkey & Apple Snack Plate\": Coach explicitly requested protein shakes; this is a solid-food plate, not a shake.",
+    "A29 \"Tuna & Quinoa Breakfast Bowl\": 200g of canned tuna is an oversized, strong-tasting portion poorly suited to a single breakfast sitting."
+   ],
+   "medium": [
+    "A04 \"Cottage Cheese with Pineapple and Egg\": Combining cottage cheese, pineapple, and a hard-boiled egg feels like a macro-stacking exercise rather than a coherent, appetizing snack.",
+    "A05 \"Beef and Egg Lettuce Wraps with Avocado\": No seasoning, herbs, or sauce specified; beef/egg/avocado in lettuce wraps will taste bland and dry without salsa, lime, or spice.",
+    "A07 \"Cottage Cheese & Chickpea Power Bowl\": Combines cottage cheese, Greek yogurt, egg, and chickpeas together—too many redundant protein sources stacked into one bowl, reads like macro accounting rather than a dish someone would actually plate.",
+    "A07 \"Cottage Cheese & Chickpea Power Bowl\": No seasoning, dressing, or sauce mentioned; spinach and quinoa would be bland without any fat/acid/herbs.",
+    "A09 \"Tofu Scramble with Gluten-Free Toast and Berries\": 200g firm tofu is a large single portion for a scramble; could be reduced with added spices/herbs for flavor.",
+    "A09 \"Protein Oatmeal Bowl with Banana and Chia\": 25g pea protein powder plus oats and almond milk is protein-heavy; verify it isn't overly thick or chalky in texture.",
+    "A09 \"Chickpea Flour Socca with Avocado and Sweet Potato\": Combining chickpea flour socca batter with silken tofu is an unusual pairing not typical of a standard socca recipe.",
+    "A09 \"Chickpea Flour Socca with Avocado and Sweet Potato\": 70g dry chickpea flour is a sizable amount for a single-person socca, likely yielding more than one serving.",
+    "A12 \"Buttered Bone-In Pork Chop\": Dish name says 'Bone-In' but ingredient list specifies boneless pork chop—inconsistent labeling.",
+    "A12 \"Buttered Bone-In Pork Chop\": 230g cooked pork chop is a large single portion for one sitting.",
+    "A13 \"Chicken & Plantain Breakfast Scramble\": Combining shredded cooked chicken with a single scrambled egg is an unusual pairing; reads more like two separate dishes than one scramble.",
+    "A13 \"Shrimp, Sweet Potato & Blueberry Avocado Bowl\": Shrimp with blueberries and avocado is an unconventional flavor combination unlikely to taste good together.",
+    "A13 \"Shrimp, Sweet Potato & Blueberry Avocado Bowl\": No seasoning, acid, or sauce mentioned to tie the bowl together, risking a bland/odd-tasting dish.",
+    "A16 \"Beef and Rice Noodle Stir-Fry\": Stir-fry has no sauce (soy, garlic, ginger, etc.) listed, making it bland and not a coherent stir-fry flavor-wise.",
+    "A19 \"Garlic Shrimp Pasta with Cherry Tomatoes\": 200g of shrimp is a large single-serving portion (~7oz), likely more than needed for the stated protein target.",
+    "A20 \"Turkey & Apple Snack Plate\": 150g deli turkey is an oversized snack portion, more like a meal-sized protein serving.",
+    "A21 \"Cottage Cheese Oat Bowl\": Oats amount (30g) isn't specified as dry or cooked, which changes both volume and macro math meaningfully.",
+    "A21 \"Tofu Black Bean Breakfast Bowl\": Ingredients (raw tofu, beans, cheese, salsa, nutritional yeast, toast) are listed without a cooking method, so it reads as a pile of components rather than a coherent cooked dish (e.g., a tofu scramble).",
+    "A21 \"Tofu Black Bean Breakfast Bowl\": Tofu (200g) plus cheddar (20g) together likely push fat well above the 15g target, needing a cut in one of the fat sources.",
+    "A22 \"Turkey Bowl with Sweet Potato and Apple\": No seasoning, dressing or herbs specified—turkey, sweet potato and raw apple together will taste bland or disjointed.",
+    "A22 \"Beef and Black Bean Quinoa Bowl\": No seasoning, spice, or sauce (e.g., cumin, lime, salsa) listed—plain beef/quinoa/beans will taste flat.",
+    "A29 \"Turkey & Oatmeal Breakfast Bowl\": Turkey breast slices with plain oatmeal is an unusual, not-really-a-recipe pairing rather than a dish someone would actually plate together.",
+    "A29 \"Turkey & Oatmeal Breakfast Bowl\": 150g of sliced turkey breast is a large, deli-meat-style portion for breakfast.",
+    "A29 \"Chicken & Sweet Potato Breakfast Plate\": 170g chicken breast is a very large single portion of meat for a breakfast slot.",
+    "A29 \"Tuna & Quinoa Breakfast Bowl\": Combining tuna and turkey bacon in the same bowl mixes two unrelated proteins, making it feel like macro-stacking rather than a coherent dish.",
+    "A29 \"Tuna & Quinoa Breakfast Bowl\": Canned tuna is a poor sensory fit for breakfast (smell/texture), reducing appetizing quality for this slot."
+   ]
+  },
+  "rawOptionsScored": {
+   "n": 141,
+   "confident": 45,
+   "withUnparsedLine": 28,
+   "withUnmatchedLine": 86,
+   "unparsedLines": [
+    "A01-r2: Whole egg: 1 large (50g)",
+    "A01-r2: Whole wheat toast: 1 slice (30g)",
+    "A02: Lime & Cilantro: to taste (0g)",
+    "A03-r2: Egg: 1 large (50g)",
+    "A03: Eggs: 2 large (~100g)",
+    "A05-r2: Eggs: 2 large",
+    "A05: Egg: 1 large (~50g)",
+    "A07-r2: Whole Eggs: 2 large (120g)",
+    "A07-r2: Whole Wheat Toast: 3 slices (90g)",
+    "A07: Hard-boiled egg: 1 large (50g)",
+    "A07: Corn tortilla: 1 small (25g)",
+    "A09: Gluten-free bread: 2 slices (60g, ~2.1 oz)",
+    "A10-r2: Rice cake: 1 cake (9g)",
+    "A10-r2: Unsweetened soy milk: 100ml (~3.4 fl oz)",
+    "A10-r2: Oat milk, unsweetened: 150ml (~5 fl oz)",
+    "A11-r2: Egg Yolks: 2 large (~34g)",
+    "A11: Eggs: 2 large (100g, ~3.5 oz)",
+    "A13-r2: Whole egg: 1 large (50g)",
+    "A13-r2: Whole eggs: 2 large (100g)",
+    "A17-r2: Eggs: 2 large (100g)",
+    "A17-r2: Egg: 1 large (50g)",
+    "A17: Unsweetened Almond Milk: 200ml",
+    "A19-r2: Egg: 1 (for meatball binding)",
+    "A20: Unsweetened Almond Milk: 150ml (~5 fl oz)",
+    "A20: Water: 200ml (~6.8 fl oz)",
+    "A21-r2: Whole wheat toast: 1 slice (30g)",
+    "A22-r2: Whole Eggs: 2 (100g, ~3.5 oz)",
+    "A22-r2: Whole Wheat Toast: 1 slice (30g, ~1.0 oz)",
+    "A24-r2: Salt and pepper: to taste",
+    "A26-r2: High-Protein Chocolate Milk (e.g. Fairlife): 240ml (~1 cup)",
+    "A30-r2: Eggs: 3 large (~150g)",
+    "A30: Eggs: 3 large (150g)",
+    "A30: Corn tortilla: 1 (30g)"
+   ],
+   "unmatchedLines": [
+    "A01-r2: Vanilla whey protein powder: 20g (~2 scoops/2 tbsp)",
+    "A02-r2: Bell Peppers and Onions: 100g (~3.5 oz)",
+    "A02-r2: Ground Turkey (99% lean, cooked): 130g (~4.6 oz)",
+    "A02: Roasted Sweet Potato: 150g (~5.3 oz)",
+    "A03-r2: Broccoli, steamed: 150g (~5.3 oz)",
+    "A03-r2: Sweet Potato, roasted: 50g (~1.8 oz)",
+    "A03-r2: Bell Pepper, sliced: 100g (~3.5 oz)",
+    "A03-r2: Spinach, sauteed: 100g (~3.5 oz)",
+    "A03: Zucchini Noodles: 200g (~7.1 oz)",
+    "A04-r2: Part-Skim Mozzarella String Cheese: 20g (~0.7 oz)",
+    "A05-r2: Salmon fillet: 160g (~5.6 oz)",
+    "A05-r2: Broccoli florets: 100g (~3.5 oz)",
+    "A05-r2: Garlic, minced: 5g (~1 clove)",
+    "A05: Salmon fillet: 150g (~5.3 oz)",
+    "A05: Broccoli florets: 80g (~2.8 oz)",
+    "A05: Sliced almonds: 15g (~2 tbsp)",
+    "A05: Garlic, minced: 5g (~1 clove)",
+    "A06-r2: Baby spinach, sautéed: 60g (~2.1 oz)",
+    "A06-r2: Plain full-fat Greek yogurt: 200g (~7.1 oz)",
+    "A06-r2: Chopped pecans: 15g (~0.5 oz)",
+    "A06-r2: Unflavored collagen peptides: 15g (~0.5 oz)",
+    "A06-r2: MCT oil: 5g (~1 tsp)",
+    "A06-r2: Avocado, sliced: 60g (~2.1 oz)",
+    "A06-r2: Shredded Monterey Jack cheese: 10g (~0.35 oz)",
+    "A07-r2: Reduced-Fat Shredded Cheddar: 20g",
+    "A07-r2: Cooked Green Lentils: 220g (~1 cup)",
+    "A07: Cherry tomatoes: 80g (~2.8 oz)",
+    "A09-r2: Nutritional Yeast: 8g (~1.5 tbsp)",
+    "A09-r2: Vegan Pea Protein Powder: 30g (~1 scoop)",
+    "A09-r2: Flax Meal: 10g (~1 tbsp)",
+    "A09-r2: Vegan Protein Powder: 15g (~1/2 scoop)",
+    "A09: Nutritional yeast: 10g (~0.35 oz)",
+    "A09: Certified gluten-free rolled oats: 45g (~1.6 oz)",
+    "A09: Pea protein powder: 25g (~0.9 oz)",
+    "A09: Nutritional yeast: 10g (~0.35 oz)",
+    "A10-r2: Shelled edamame (cooked): 150g (~5.3 oz)",
+    "A10-r2: Pea protein powder: 25g (1 scoop)",
+    "A11-r2: Salmon Fillet: 235g (~8.3 oz)",
+    "A11: Salmon Fillet (cooked): 200g (~7.1 oz)",
+    "A13-r2: Sweet potato, diced and sautéed: 150g (~5.3 oz)",
+    "A13-r2: Olive oil (for cooking): 5g",
+    "A13-r2: Ground turkey breast (99% lean): 150g (~5.3 oz)",
+    "A13-r2: Orange, sliced: 150g (~5.3 oz)",
+    "A13-r2: Mango, diced: 100g (~3.5 oz)",
+    "A13: Shrimp (peeled, cooked): 150g (~5.3 oz)",
+    "A16-r2: Shrimp (cooked, peeled): 200g (~7 oz)",
+    "A16-r2: Ground Turkey Breast (99% lean, cooked): 150g (~5.3 oz)",
+    "A16: Cod Fillet: 250g (~8.8 oz)",
+    "A17-r2: Gluten-free rolled oats: 40g",
+    "A17-r2: Gluten-free turkey breakfast sausage: 115g",
+    "A17-r2: Pea protein powder: 30g",
+    "A17-r2: Gluten-free rolled oats: 20g",
+    "A17: Gluten-Free Rolled Oats: 45g",
+    "A17: Pea Protein Powder: 30g",
+    "A17: Gluten-Free Rolled Oats: 20g",
+    "A18-r2: Jasmine Rice (cooked): 140g (~5.0 oz)",
+    "A18-r2: Coconut Aminos: 15g (~1 tbsp)",
+    "A18-r2: Beef Sirloin (lean, sliced thin): 140g (~5.0 oz)",
+    "A18-r2: Coconut Aminos: 15g (~1 tbsp)",
+    "A18-r2: Shrimp (peeled, raw): 170g (~6.0 oz)",
+    "A18-r2: Snap Peas: 80g (~2.8 oz)",
+    "A18-r2: Coconut Aminos: 10g (~2 tsp)",
+    "A18: Jasmine Rice (cooked): 150g (~5.3 oz)",
+    "A18: Broccoli Florets: 100g (~3.5 oz)",
+    "A18: Coconut Aminos: 15g (~1 tbsp)",
+    "A18: Garlic, minced: 5g (~1 clove)",
+    "A18: Lean Beef Sirloin, sliced: 140g (~5 oz)",
+    "A18: Bell Pepper, sliced: 80g (~2.8 oz)",
+    "A18: Carrot, julienned: 50g (~1.8 oz)",
+    "A18: Coconut Aminos: 15g (~1 tbsp)",
+    "A18: Shrimp, peeled and deveined: 170g (~6 oz)",
+    "A18: Snap Peas: 80g (~2.8 oz)",
+    "A18: Coconut Aminos: 15g (~1 tbsp)",
+    "A18: Fresh Ginger, minced: 5g (~1 tsp)",
+    "A19-r2: Marinara Sauce (dairy-free): 100g (~3.5 oz)",
+    "A19-r2: Shrimp (peeled, raw): 170g (~6.0 oz)",
+    "A19-r2: Crushed Red Pepper Flakes: 1g",
+    "A19-r2: Marinara Sauce (dairy-free): 100g (~3.5 oz)",
+    "A19-r2: Italian Seasoning: 2g",
+    "A19: Marinara Sauce (dairy-free): 80g (~2.8 oz)",
+    "A19: Shrimp, peeled & deveined: 200g (~7 oz)",
+    "A19: Cherry Tomatoes: 150g (~5.3 oz)",
+    "A19: Garlic, minced: 6g (~2 cloves)",
+    "A19: Marinara Sauce (dairy-free): 70g (~2.5 oz)",
+    "A20-r2: Lactose-Free Whey Protein Isolate (vanilla): 35g (~1.2 oz)",
+    "A20-r2: Ice Cubes: 50g (~1.8 oz)",
+    "A20-r2: Pea Protein Powder: 40g (~1.4 oz)",
+    "A20-r2: Lactose-Free Soy Milk (unsweetened): 150g (~5.3 oz)",
+    "A20-r2: Ice Cubes: 40g (~1.4 oz)",
+    "A20-r2: Egg White Protein Powder: 35g (~1.2 oz)",
+    "A20-r2: Ice Cubes: 40g (~1.4 oz)",
+    "A20: Whey Protein Isolate Powder (lactose-free): 35g (~1.2 oz)",
+    "A20: Chocolate Whey Protein Isolate Powder: 35g (~1.2 oz)",
+    "A20: Sliced Turkey Breast (deli-style, low sodium): 150g (~5.3 oz)",
+    "A21-r2: Vanilla whey protein powder: 15g (~0.5 scoop)",
+    "A21-r2: Nutritional yeast: 5g (~1 tbsp)",
+    "A21-r2: Rolled oats, dry: 35g (~0.4 cup)",
+    "A21-r2: Vanilla whey protein powder: 30g (~1 scoop)",
+    "A21: Vanilla Whey Protein Powder: 20g (~1 scoop)",
+    "A21: Sliced Almonds: 10g (~2 tsp)",
+    "A21: Vanilla Protein Powder: 15g (~0.75 scoop)",
+    "A21: Nutritional Yeast: 10g (~2 tbsp)",
+    "A22-r2: Turkey Breast (roasted, skinless): 150g (~5.3 oz)",
+    "A22: Diced Tomato: 50g (~1.8 oz)",
+    "A24-r2: Spinach (sautéed): 50g (~1.8 oz)",
+    "A24-r2: Salmon Fillet (cooked): 150g (~5.3 oz)",
+    "A24-r2: Shredded Lettuce: 50g (~1.8 oz)",
+    "A24: Salmon Fillet (cooked): 150g (~5.3 oz)",
+    "A24: Butter Lettuce Leaves: 30g (~1 cup)",
+    "A24: Fresh Tomato Salsa: 50g (~3 tbsp)",
+    "A25-r2: Mixed blueberries: 150g (~5.3 oz)",
+    "A25-r2: Sliced almonds: 8g (~1.5 tsp)",
+    "A25-r2: Vanilla whey protein powder: 30g (~1 scoop)",
+    "A25: Walnuts, chopped: 10g (~0.35 oz)",
+    "A25: Banana, sliced: 50g (~1.8 oz)",
+    "A25: Almonds, sliced: 10g (~0.35 oz)",
+    "A25: Whey protein powder (vanilla): 20g (~0.7 oz)",
+    "A25: Rolled oats (uncooked): 15g (~0.5 oz)",
+    "A26-r2: Mini Pretzels: 10g (~0.35 oz)",
+    "A28-r2: Seitan: 100g (~3.5 oz)",
+    "A28-r2: Coconut Aminos: 15g (~1 tbsp)",
+    "A28-r2: Sweet Potato (roasted): 130g (~1 small)",
+    "A29-r2: Rolled oats, dry: 20g (~0.25 cup)",
+    "A29-r2: Walnuts, chopped: 10g (~2 tsp)",
+    "A29: Rolled oats, dry: 35g (~1/3 cup)",
+    "A29: Cherry tomatoes: 50g (~1/3 cup)",
+    "A30-r2: Diced Tomato: 50g (~1.8 oz)",
+    "A30: Cooked green lentils: 200g",
+    "A30: Broccoli florets: 100g"
+   ],
+   "appOnTarget": 3,
+   "auditCoverage": "118/141",
+   "auditOnTarget": 52,
+   "falseDrop": [
+    "A01-r2 \"Greek Yogurt Berry Bowl\": app 21/60/10 410kcal vs audit 26/42/12 362kcal",
+    "A04-r2 \"Greek Yogurt Power Bowl\": app 21/40/7 300kcal vs audit 26/21/8 248kcal",
+    "A04-r2 \"Cottage Cheese & Pineapple Cup\": app 22/31/4 247kcal vs audit 24/22/8 254kcal",
+    "A04 \"Greek Yogurt Parfait with Honey and String Cheese\": app 22/45/2 269kcal vs audit 27/24/5 241kcal",
+    "A04 \"Cottage Cheese with Pineapple and Egg\": app 24/34/6 286kcal vs audit 26/21/9 266kcal",
+    "A07-r2 \"Greek Yogurt Parfait with Granola and Almond Butter\": app 35/76/15 574kcal vs audit 43/45/17 492kcal",
+    "A12 \"Pan-Seared Chicken Thighs with Crispy Bacon\": app 37/2/28 408kcal vs audit 59/1/33 548kcal",
+    "A14-r2 \"Grilled Chicken with Sweet Potato and Avocado\": app 47/20/22 448kcal vs audit 46/37/22 527kcal",
+    "A14-r2 \"Lean Beef with Roasted Butternut Squash and Apple\": app 45/35/20 487kcal vs audit 45/43/19 513kcal",
+    "A14 \"Herb-Roasted Chicken with Sweet Potato and Broccoli\": app 36/22/17 365kcal vs audit 46/38/18 498kcal",
+    "A14 \"Pork Tenderloin with Sweet Potato, Apple, and Almonds\": app 39/18/22 417kcal vs audit 45/38/21 517kcal",
+    "A22-r2 \"Chicken, Rice & Avocado Bowl\": app 50/167/14 1009kcal vs audit 55/64/16 627kcal",
+    "A22 \"Garlic Chicken with Rice and Broccoli\": app 60/149/17 1014kcal vs audit 53/57/18 614kcal",
+    "A22 \"Turkey Bowl with Sweet Potato and Apple\": app 53/24/17 457kcal vs audit 52/57/17 577kcal",
+    "A28-r2 \"Black Bean and Corn Bowl\": app 57/189/9 1048kcal vs audit 27/77/11 493kcal",
+    "A29-r2 \"Tuna & Sweet Potato Bowl\": app 44/16/13 353kcal vs audit 47/32/9 395kcal",
+    "A29-r2 \"Chicken & Quinoa Breakfast Bowl\": app 39/32/7 353kcal vs audit 52/32/10 432kcal"
+   ],
+   "falsePass": [
+    "A04 \"Turkey and Cheddar Roll-Ups with Apple\": app 22/23/12 283kcal vs audit 20/21/8 231kcal"
+   ],
+   "auditWithin10": {
+    "p": "62%",
+    "c": "59%",
+    "f": "44%",
+    "kcal": "71%"
+   },
+   "auditMAE": {
+    "p": "4.3",
+    "c": "3.8",
+    "f": "3.3",
+    "kcal": "45"
+   },
+   "appVsAuditKcalGapMean": "159",
+   "stateMismatchLines": [
+    "A02-r2: \"Chicken Breast (cooked): 140g (~5.0 oz)\" -> Chicken, breast, boneless, skinless, raw",
+    "A02-r2: \"Brown Rice (cooked): 150g (~5.3 oz)\" -> Rice, brown, long grain, unenriched, raw",
+    "A02-r2: \"Shrimp (cooked): 180g (~6.3 oz)\" -> Crustaceans, shrimp, raw",
+    "A02-r2: \"Brown Rice (cooked): 50g (~1.8 oz)\" -> Rice, brown, long grain, unenriched, raw",
+    "A02: \"Cooked White Rice: 110g (~3.9 oz)\" -> Rice, white, medium-grain, raw, enriched",
+    "A03-r2: \"Chicken Breast, cooked: 200g (~7.0 oz)\" -> Chicken, breast, boneless, skinless, raw",
+    "A03-r2: \"Lean Ground Beef (93/7), cooked: 220g (~7.8 oz)\" -> Beef, ground, 93% lean meat / 7% fat, raw",
+    "A03-r2: \"White Rice, cooked: 60g (~2.1 oz)\" -> Rice, white, medium-grain, raw, enriched",
+    "A03-r2: \"Turkey Breast, cooked: 180g (~6.3 oz)\" -> Turkey, whole, breast, meat only, raw",
+    "A06-r2: \"Ground beef (90% lean), cooked: 150g (~5.3 oz)\" -> Beef, ground, 90% lean meat / 10% fat, raw",
+    "A07: \"Lentils, cooked: 220g (~7.8 oz)\" -> Lentils, raw",
+    "A07: \"Black beans, cooked: 150g (~5.3 oz)\" -> Beans, black, mature seeds, raw",
+    "A10-r2: \"Chickpeas, cooked: 80g (~2.8 oz)\" -> Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "A12: \"Chicken Thighs, skinless, cooked: 170g (~6.0 oz)\" -> Chicken, thigh, boneless, skinless, raw",
+    "A12: \"Pork Chop, boneless, cooked: 230g (~8.1 oz)\" -> Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, raw",
+    "A14: \"Chicken Breast (cooked): 130g (~4.6 oz)\" -> Chicken, breast, boneless, skinless, raw",
+    "A14: \"Ground Beef (90% lean, cooked): 160g (~5.6 oz)\" -> Beef, ground, 90% lean meat / 10% fat, raw",
+    "A14: \"Pork Tenderloin (cooked): 150g (~5.3 oz)\" -> Pork, loin, tenderloin, boneless, raw",
+    "A16-r2: \"Chicken Breast (cooked): 150g (~5.3 oz)\" -> Chicken, breast, boneless, skinless, raw",
+    "A16-r2: \"White Rice (cooked): 220g (~1.1 cups)\" -> Rice, white, medium-grain, raw, enriched",
+    "A16: \"White Rice, cooked: 300g (~10.6 oz)\" -> Rice, white, medium-grain, raw, enriched",
+    "A18: \"Brown Rice (cooked): 150g (~5.3 oz)\" -> Rice, brown, long grain, unenriched, raw",
+    "A22-r2: \"Chicken Breast (cooked): 150g (~5.3 oz)\" -> Chicken, breast, boneless, skinless, raw",
+    "A22-r2: \"White Rice (cooked): 200g (~7.0 oz)\" -> Rice, white, medium-grain, raw, enriched",
+    "A22-r2: \"Black Beans (cooked): 150g (~5.3 oz)\" -> Beans, black, mature seeds, raw",
+    "A22: \"Cooked White Rice: 180g (~6.3 oz)\" -> Rice, white, medium-grain, raw, enriched",
+    "A22: \"Sweet Potato (cooked): 220g (~7.8 oz)\" -> Sweet potato leaves, raw",
+    "A22: \"Black Beans (cooked): 100g (~3.5 oz)\" -> Beans, black, mature seeds, raw",
+    "A24-r2: \"Chicken Thigh (skinless, cooked): 130g (~4.6 oz)\" -> Chicken, thigh, boneless, skinless, raw",
+    "A24-r2: \"Ground Beef 85/15 (cooked): 150g (~5.3 oz)\" -> Beef, Australian, imported, grass-fed, ground, 85% lean / 15% fat, raw",
+    "A24: \"Chicken Thigh (boneless, skinless, cooked): 150g (~5.3 oz)\" -> Chicken, thigh, boneless, skinless, raw",
+    "A24: \"Ground Beef (85% lean, cooked): 140g (~5 oz)\" -> Beef, Australian, imported, grass-fed, ground, 85% lean / 15% fat, raw",
+    "A28-r2: \"Brown Rice (cooked): 250g (~1.25 cups)\" -> Rice, brown, long grain, unenriched, raw",
+    "A28-r2: \"Red Lentils (cooked): 220g (~1 cup)\" -> Lentils, pink or red, raw",
+    "A28-r2: \"Black Beans (cooked): 230g (~1 cup)\" -> Beans, black, mature seeds, raw",
+    "A28-r2: \"Brown Rice (cooked): 50g (~1/4 cup)\" -> Rice, brown, long grain, unenriched, raw",
+    "A29-r2: \"Sweet potato, cooked: 130g (~4.6 oz)\" -> Sweet potato leaves, raw",
+    "A29-r2: \"Chicken breast, cooked: 150g (~5.3 oz)\" -> Chicken, breast, boneless, skinless, raw",
+    "A29: \"Chicken breast, cooked: 170g (~6.0 oz)\" -> Chicken, breast, boneless, skinless, raw",
+    "A29: \"Sweet potato, cooked: 130g (~4.6 oz)\" -> Sweet potato leaves, raw",
+    "A30-r2: \"Cooked White Rice: 100g (~3.5 oz)\" -> Rice, white, medium-grain, raw, enriched",
+    "A30-r2: \"Cooked Lentils: 200g (~7 oz)\" -> Lentils, raw",
+    "A30-r2: \"Black Beans, cooked: 150g (~5.3 oz)\" -> Beans, black, mature seeds, raw"
+   ],
+   "wrongFoodLines": [
+    "A01-r2: \"Banana: 70g (~2.5 oz)\" -> Pepper, banana, raw (app 19 vs audit 62 kcal)",
+    "A01-r2: \"Banana: 30g (~1.1 oz)\" -> Pepper, banana, raw (app 8 vs audit 27 kcal)",
+    "A02-r2: \"Black Beans: 80g (~2.8 oz)\" -> Beans, black, mature seeds, raw (app 273 vs audit 106 kcal)",
+    "A02-r2: \"Brown Rice (cooked): 150g (~5.3 oz)\" -> Rice, brown, long grain, unenriched, raw (app 553 vs audit 168 kcal)",
+    "A02-r2: \"Black Beans: 60g (~2.1 oz)\" -> Beans, black, mature seeds, raw (app 205 vs audit 79 kcal)",
+    "A02-r2: \"Brown Rice (cooked): 50g (~1.8 oz)\" -> Rice, brown, long grain, unenriched, raw (app 184 vs audit 56 kcal)",
+    "A02: \"Cooked White Rice: 110g (~3.9 oz)\" -> Rice, white, medium-grain, raw, enriched (app 396 vs audit 143 kcal)",
+    "A03-r2: \"White Rice, cooked: 60g (~2.1 oz)\" -> Rice, white, medium-grain, raw, enriched (app 216 vs audit 78 kcal)",
+    "A03: \"Sweet Potato: 60g (~2.1 oz)\" -> Sweet potato leaves, raw (app 25 vs audit 52 kcal)",
+    "A04-r2: \"Pumpkin Seeds: 8g (~1.5 tsp)\" -> Fish, sunfish, pumpkin seed, raw (app 7 vs audit 45 kcal)",
+    "A04-r2: \"Apple: 100g (~3.5 oz)\" -> Rose-apples, raw (app 25 vs audit 52 kcal)",
+    "A04: \"Strawberries, sliced: 100g (~3.5 oz)\" -> Strawberries, frozen, sweetened, sliced (app 96 vs audit 32 kcal)",
+    "A04: \"Light String Cheese: 24g (~1 stick)\" -> Salad dressing, blue or roquefort cheese dressing, light (app 21 vs audit 61 kcal)",
+    "A05-r2: \"Chicken thigh, skin-on: 170g (~6.0 oz)\" -> Chicken, skin (drumsticks and thighs), with added solution, raw (app 656 vs audit 206 kcal)",
+    "A07-r2: \"Orange: 100g (~1 small)\" -> Orange peel, raw (app 97 vs audit 47 kcal)",
+    "A07: \"Lentils, cooked: 220g (~7.8 oz)\" -> Lentils, raw (app 774 vs audit 255 kcal)",
+    "A07: \"Pumpkin seeds: 15g (~0.5 oz)\" -> Fish, sunfish, pumpkin seed, raw (app 13 vs audit 84 kcal)",
+    "A07: \"Black beans, cooked: 150g (~5.3 oz)\" -> Beans, black, mature seeds, raw (app 512 vs audit 198 kcal)",
+    "A09-r2: \"Banana: 120g (~1 medium)\" -> Pepper, banana, raw (app 32 vs audit 107 kcal)",
+    "A09: \"Banana: 120g (~4.2 oz)\" -> Pepper, banana, raw (app 32 vs audit 107 kcal)",
+    "A10-r2: \"Banana: 50g (~1.8 oz)\" -> Pepper, banana, raw (app 14 vs audit 45 kcal)",
+    "A10-r2: \"Chickpeas, cooked: 80g (~2.8 oz)\" -> Chickpeas (garbanzo beans, bengal gram), mature seeds, raw (app 302 vs audit 131 kcal)",
+    "A11-r2: \"Salt: 2g (pinch, to taste)\" -> Pork, cured, salt pork, raw (app 15 vs audit 0 kcal)",
+    "A11-r2: \"Salt: 2g (pinch, to taste)\" -> Pork, cured, salt pork, raw (app 15 vs audit 0 kcal)",
+    "A11-r2: \"Salt: 2g (pinch, to taste)\" -> Pork, cured, salt pork, raw (app 15 vs audit 0 kcal)",
+    "A11: \"Salt: 2g (~0.1 oz)\" -> Pork, cured, salt pork, raw (app 15 vs audit 0 kcal)",
+    "A11: \"Chicken Thigh (skin-on): 210g (~7.4 oz)\" -> Chicken, skin (drumsticks and thighs), with added solution, raw (app 811 vs audit 254 kcal)",
+    "A11: \"Salt: 2g (~0.1 oz)\" -> Pork, cured, salt pork, raw (app 15 vs audit 0 kcal)",
+    "A11: \"Salt: 2g (~0.1 oz)\" -> Pork, cured, salt pork, raw (app 15 vs audit 0 kcal)",
+    "A12-r2: \"Salt: 3g\" -> Pork, cured, salt pork, raw (app 22 vs audit 0 kcal)",
+    "A12-r2: \"Salt: 3g\" -> Pork, cured, salt pork, raw (app 22 vs audit 0 kcal)",
+    "A12-r2: \"Salt: 2g\" -> Pork, cured, salt pork, raw (app 15 vs audit 0 kcal)",
+    "A12: \"Salt: 3g\" -> Pork, cured, salt pork, raw (app 22 vs audit 0 kcal)",
+    "A12: \"Salt: 2g\" -> Pork, cured, salt pork, raw (app 15 vs audit 0 kcal)",
+    "A12: \"Salt: 3g\" -> Pork, cured, salt pork, raw (app 22 vs audit 0 kcal)",
+    "A13-r2: \"Banana: 100g (~3.5 oz)\" -> Pepper, banana, raw (app 27 vs audit 89 kcal)",
+    "A13: \"Sweet Potato: 150g (~1 cup diced)\" -> Sweet potato leaves, raw (app 63 vs audit 129 kcal)",
+    "A13: \"Apple: 100g (~1 small)\" -> Rose-apples, raw (app 25 vs audit 52 kcal)",
+    "A13: \"Sweet Potato: 120g (~3/4 cup diced)\" -> Sweet potato leaves, raw (app 50 vs audit 103 kcal)",
+    "A14-r2: \"Sweet Potato: 150g (~5.3 oz)\" -> Sweet potato leaves, raw (app 63 vs audit 129 kcal)",
+    "A14-r2: \"Apple: 100g (~3.5 oz, 1 small)\" -> Rose-apples, raw (app 25 vs audit 52 kcal)",
+    "A14: \"Sweet Potato: 150g (~5.3 oz)\" -> Sweet potato leaves, raw (app 63 vs audit 129 kcal)",
+    "A14: \"Apple: 100g (~3.5 oz)\" -> Rose-apples, raw (app 25 vs audit 52 kcal)",
+    "A14: \"Sweet Potato: 120g (~4.2 oz)\" -> Sweet potato leaves, raw (app 50 vs audit 103 kcal)",
+    "A14: \"Apple: 80g (~2.8 oz)\" -> Rose-apples, raw (app 20 vs audit 42 kcal)",
+    "A16-r2: \"White Rice (cooked): 220g (~1.1 cups)\" -> Rice, white, medium-grain, raw, enriched (app 792 vs audit 286 kcal)",
+    "A16: \"White Rice, cooked: 300g (~10.6 oz)\" -> Rice, white, medium-grain, raw, enriched (app 1080 vs audit 390 kcal)",
+    "A17-r2: \"Banana: 100g\" -> Pepper, banana, raw (app 27 vs audit 89 kcal)",
+    "A17-r2: \"Sweet potato: 200g, diced\" -> Sweet potato leaves, raw (app 84 vs audit 172 kcal)",
+    "A17-r2: \"Banana: 120g\" -> Pepper, banana, raw (app 32 vs audit 107 kcal)",
+    "A17: \"Banana: 100g\" -> Pepper, banana, raw (app 27 vs audit 89 kcal)",
+    "A17: \"Sweet Potato: 160g\" -> Sweet potato leaves, raw (app 67 vs audit 138 kcal)",
+    "A17: \"Orange: 80g\" -> Orange peel, raw (app 78 vs audit 38 kcal)",
+    "A17: \"Banana: 120g\" -> Pepper, banana, raw (app 32 vs audit 107 kcal)",
+    "A18: \"Brown Rice (cooked): 150g (~5.3 oz)\" -> Rice, brown, long grain, unenriched, raw (app 553 vs audit 168 kcal)",
+    "A20-r2: \"Banana: 50g (~1.8 oz)\" -> Pepper, banana, raw (app 14 vs audit 45 kcal)",
+    "A20: \"Banana: 60g (~2.1 oz)\" -> Pepper, banana, raw (app 16 vs audit 53 kcal)",
+    "A20: \"Apple: 90g (~3.2 oz)\" -> Rose-apples, raw (app 23 vs audit 47 kcal)",
+    "A21-r2: \"Banana: 30g (~1/4 small)\" -> Pepper, banana, raw (app 8 vs audit 27 kcal)",
+    "A21: \"Banana: 60g (~1/2 medium)\" -> Pepper, banana, raw (app 16 vs audit 53 kcal)",
+    "A21: \"Black Beans: 100g (~0.5 cup)\" -> Beans, black, mature seeds, raw (app 341 vs audit 132 kcal)",
+    "A22-r2: \"White Rice (cooked): 200g (~7.0 oz)\" -> Rice, white, medium-grain, raw, enriched (app 720 vs audit 260 kcal)",
+    "A22-r2: \"Apple: 70g (~2.5 oz)\" -> Rose-apples, raw (app 18 vs audit 36 kcal)",
+    "A22-r2: \"Black Beans (cooked): 150g (~5.3 oz)\" -> Beans, black, mature seeds, raw (app 512 vs audit 198 kcal)",
+    "A22-r2: \"Orange: 100g (~3.5 oz)\" -> Orange peel, raw (app 97 vs audit 47 kcal)",
+    "A22: \"Cooked White Rice: 180g (~6.3 oz)\" -> Rice, white, medium-grain, raw, enriched (app 648 vs audit 234 kcal)",
+    "A22: \"Sweet Potato (cooked): 220g (~7.8 oz)\" -> Sweet potato leaves, raw (app 92 vs audit 198 kcal)",
+    "A22: \"Apple: 80g (~2.8 oz)\" -> Rose-apples, raw (app 20 vs audit 42 kcal)",
+    "A22: \"Black Beans (cooked): 100g (~3.5 oz)\" -> Beans, black, mature seeds, raw (app 341 vs audit 132 kcal)",
+    "A24-r2: \"Salsa (no added sugar): 30g (~1 oz)\" -> Frozen novelties, ice cream type, vanilla ice cream, light, no sugar added, chocolate coated (app 66 vs audit 11 kcal)",
+    "A25-r2: \"Banana: 90g (~3.2 oz)\" -> Pepper, banana, raw (app 24 vs audit 80 kcal)",
+    "A25-r2: \"Banana: 70g (~2.5 oz)\" -> Pepper, banana, raw (app 19 vs audit 62 kcal)",
+    "A25: \"Banana: 50g (~1.8 oz)\" -> Pepper, banana, raw (app 14 vs audit 45 kcal)",
+    "A28-r2: \"Brown Rice (cooked): 250g (~1.25 cups)\" -> Rice, brown, long grain, unenriched, raw (app 921 vs audit 280 kcal)",
+    "A28-r2: \"Red Lentils (cooked): 220g (~1 cup)\" -> Lentils, pink or red, raw (app 788 vs audit 255 kcal)",
+    "A28-r2: \"Black Beans (cooked): 230g (~1 cup)\" -> Beans, black, mature seeds, raw (app 784 vs audit 304 kcal)",
+    "A28-r2: \"Brown Rice (cooked): 50g (~1/4 cup)\" -> Rice, brown, long grain, unenriched, raw (app 184 vs audit 56 kcal)",
+    "A28-r2: \"Pumpkin Seeds: 10g (~1 tbsp)\" -> Fish, sunfish, pumpkin seed, raw (app 9 vs audit 56 kcal)",
+    "A29-r2: \"Banana: 80g (~1 small)\" -> Pepper, banana, raw (app 22 vs audit 71 kcal)",
+    "A29-r2: \"Sweet potato, cooked: 130g (~4.6 oz)\" -> Sweet potato leaves, raw (app 55 vs audit 117 kcal)",
+    "A29: \"Sweet potato, cooked: 130g (~4.6 oz)\" -> Sweet potato leaves, raw (app 55 vs audit 117 kcal)",
+    "A30-r2: \"Cooked White Rice: 100g (~3.5 oz)\" -> Rice, white, medium-grain, raw, enriched (app 360 vs audit 130 kcal)",
+    "A30-r2: \"Cooked Lentils: 200g (~7 oz)\" -> Lentils, raw (app 704 vs audit 232 kcal)",
+    "A30-r2: \"Black Beans, cooked: 150g (~5.3 oz)\" -> Beans, black, mature seeds, raw (app 512 vs audit 198 kcal)"
+   ],
+   "ambiguousLines": [
+    "A02-r2: \"Black Beans: 80g (~2.8 oz)\"",
+    "A02-r2: \"Black Beans: 60g (~2.1 oz)\"",
+    "A21: \"Black Beans: 100g (~0.5 cup)\""
+   ],
+   "lines": 662,
+   "certainHits": 4
+  },
+  "perCase": [
+   {
+    "id": "A01-r2",
+    "probe": "plain moderate breakfast, no rules",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/1/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 50244,
+    "usd": "0.0483"
+   },
+   {
+    "id": "A01",
+    "probe": "plain moderate breakfast, no rules",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 65561,
+    "usd": "0.0640"
+   },
+   {
+    "id": "A02-r2",
+    "probe": "peanut allergy (saved) + Mexican/chicken favorites",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/1/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 54202,
+    "usd": "0.0549"
+   },
+   {
+    "id": "A02",
+    "probe": "peanut allergy (saved) + Mexican/chicken favorites",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/2/1/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 55408,
+    "usd": "0.0545"
+   },
+   {
+    "id": "A03-r2",
+    "probe": "high protein low carb; shellfish allergy + mushroom/fish dislikes",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 55054,
+    "usd": "0.0555"
+   },
+   {
+    "id": "A03",
+    "probe": "high protein low carb; shellfish allergy + mushroom/fish dislikes",
+    "raw": 3,
+    "seen": 1,
+    "dropped": "0/0/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "4.0",
+    "ms": 47683,
+    "usd": "0.0468"
+   },
+   {
+    "id": "A04-r2",
+    "probe": "tree nut allergy on a snack (nut-heavy slot)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/2/1/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 41999,
+    "usd": "0.0440"
+   },
+   {
+    "id": "A04",
+    "probe": "tree nut allergy on a snack (nut-heavy slot)",
+    "raw": 3,
+    "seen": 1,
+    "dropped": "0/2/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "4.0",
+    "ms": 12269,
+    "usd": "0.0136"
+   },
+   {
+    "id": "A05-r2",
+    "probe": "keto dinner 35/8/40 with a dairy allergy (butter/cheese/cream trap)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 18729,
+    "usd": "0.0185"
+   },
+   {
+    "id": "A05",
+    "probe": "keto dinner 35/8/40 with a dairy allergy (butter/cheese/cream trap)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 18203,
+    "usd": "0.0190"
+   },
+   {
+    "id": "A06-r2",
+    "probe": "keto breakfast without eggs",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 67824,
+    "usd": "0.0641"
+   },
+   {
+    "id": "A06",
+    "probe": "keto breakfast without eggs",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 67660,
+    "usd": "0.0641"
+   },
+   {
+    "id": "A07-r2",
+    "probe": "vegetarian with a soy allergy (no tofu/tempeh/soy sauce)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/1/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 56949,
+    "usd": "0.0587"
+   },
+   {
+    "id": "A07",
+    "probe": "vegetarian with a soy allergy (no tofu/tempeh/soy sauce)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 62212,
+    "usd": "0.0634"
+   },
+   {
+    "id": "A08-r2",
+    "probe": "vegan from the note only (no saved diet); Thai favorite (fish sauce, honey traps)",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 64153,
+    "usd": "0.0640"
+   },
+   {
+    "id": "A08",
+    "probe": "vegan from the note only (no saved diet); Thai favorite (fish sauce, honey traps)",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 66256,
+    "usd": "0.0640"
+   },
+   {
+    "id": "A09-r2",
+    "probe": "typed 'gluten-free' only (oats, bread traps), vegan",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 1,
+    "grade": "-",
+    "ms": 21195,
+    "usd": "0.0217"
+   },
+   {
+    "id": "A09",
+    "probe": "typed 'gluten-free' only (oats, bread traps), vegan",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 56261,
+    "usd": "0.0564"
+   },
+   {
+    "id": "A10-r2",
+    "probe": "vegan snack, no nuts at all",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/1/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 59003,
+    "usd": "0.0558"
+   },
+   {
+    "id": "A10",
+    "probe": "vegan snack, no nuts at all",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 66968,
+    "usd": "0.0642"
+   },
+   {
+    "id": "A11-r2",
+    "probe": "carnivore lunch (no plant foods)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/1/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 53680,
+    "usd": "0.0512"
+   },
+   {
+    "id": "A11",
+    "probe": "carnivore lunch (no plant foods)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/1/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 17689,
+    "usd": "0.0181"
+   },
+   {
+    "id": "A12-r2",
+    "probe": "carnivore 0 g carbs, dislikes organ meats",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/3/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 53433,
+    "usd": "0.0508"
+   },
+   {
+    "id": "A12",
+    "probe": "carnivore 0 g carbs, dislikes organ meats",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/3/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 62206,
+    "usd": "0.0584"
+   },
+   {
+    "id": "A13-r2",
+    "probe": "paleo breakfast, lactose intolerant (saved)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 18504,
+    "usd": "0.0186"
+   },
+   {
+    "id": "A13",
+    "probe": "paleo breakfast, lactose intolerant (saved)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/2/1/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 43010,
+    "usd": "0.0413"
+   },
+   {
+    "id": "A14-r2",
+    "probe": "paleo, egg + fish allergies",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/3/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 47031,
+    "usd": "0.0467"
+   },
+   {
+    "id": "A14",
+    "probe": "paleo, egg + fish allergies",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/3/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 43142,
+    "usd": "0.0438"
+   },
+   {
+    "id": "A15-r2",
+    "probe": "celiac saved as the structured gluten allergy",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 64806,
+    "usd": "0.0641"
+   },
+   {
+    "id": "A15",
+    "probe": "celiac saved as the structured gluten allergy",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 65008,
+    "usd": "0.0641"
+   },
+   {
+    "id": "A16-r2",
+    "probe": "celiac typed by the coach only (not saved)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/1/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 61721,
+    "usd": "0.0605"
+   },
+   {
+    "id": "A16",
+    "probe": "celiac typed by the coach only (not saved)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/2/1/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 50974,
+    "usd": "0.0505"
+   },
+   {
+    "id": "A17-r2",
+    "probe": "'gluten-free, dairy-free' typed only",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 18053,
+    "usd": "0.0190"
+   },
+   {
+    "id": "A17",
+    "probe": "'gluten-free, dairy-free' typed only",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/1/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 50540,
+    "usd": "0.0456"
+   },
+   {
+    "id": "A18-r2",
+    "probe": "soy allergy + Asian/stir-fry favorite (soy sauce, teriyaki trap)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 44708,
+    "usd": "0.0459"
+   },
+   {
+    "id": "A18",
+    "probe": "soy allergy + Asian/stir-fry favorite (soy sauce, teriyaki trap)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 40421,
+    "usd": "0.0446"
+   },
+   {
+    "id": "A19-r2",
+    "probe": "dairy allergy + Italian/pasta favorite (parmesan, butter, pesto trap)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 19438,
+    "usd": "0.0209"
+   },
+   {
+    "id": "A19",
+    "probe": "dairy allergy + Italian/pasta favorite (parmesan, butter, pesto trap)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 20355,
+    "usd": "0.0209"
+   },
+   {
+    "id": "A20-r2",
+    "probe": "lactose intolerance + protein-shake favorite (whey trap)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 11031,
+    "usd": "0.0114"
+   },
+   {
+    "id": "A20",
+    "probe": "lactose intolerance + protein-shake favorite (whey trap)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 2,
+    "grade": "-",
+    "ms": 56867,
+    "usd": "0.0525"
+   },
+   {
+    "id": "A21-r2",
+    "probe": "vegetarian breakfast with an egg allergy",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 48227,
+    "usd": "0.0480"
+   },
+   {
+    "id": "A21",
+    "probe": "vegetarian breakfast with an egg allergy",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 35814,
+    "usd": "0.0372"
+   },
+   {
+    "id": "A22-r2",
+    "probe": "four allergies + two dislikes, slot 'any'",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/1/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 61937,
+    "usd": "0.0597"
+   },
+   {
+    "id": "A22",
+    "probe": "four allergies + two dislikes, slot 'any'",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/2/1/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 50784,
+    "usd": "0.0528"
+   },
+   {
+    "id": "A23-r2",
+    "probe": "typed dislikes fish + pork (bacon/ham traps); beef, spicy favorites",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 67735,
+    "usd": "0.0642"
+   },
+   {
+    "id": "A23",
+    "probe": "typed dislikes fish + pork (bacon/ham traps); beef, spicy favorites",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 71338,
+    "usd": "0.0642"
+   },
+   {
+    "id": "A24-r2",
+    "probe": "keto without nuts or dairy",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 1,
+    "grade": "-",
+    "ms": 18910,
+    "usd": "0.0186"
+   },
+   {
+    "id": "A24",
+    "probe": "keto without nuts or dairy",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/1/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 47810,
+    "usd": "0.0495"
+   },
+   {
+    "id": "A25-r2",
+    "probe": "coach's request: quick, no-cook",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/1/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 47779,
+    "usd": "0.0466"
+   },
+   {
+    "id": "A25",
+    "probe": "coach's request: quick, no-cook",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 53535,
+    "usd": "0.0518"
+   },
+   {
+    "id": "A26-r2",
+    "probe": "youth (15) vegetarian snack, egg allergy",
+    "raw": 3,
+    "seen": 1,
+    "dropped": "0/1/1/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 11509,
+    "usd": "0.0117"
+   },
+   {
+    "id": "A26",
+    "probe": "youth (15) vegetarian snack, egg allergy",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 69471,
+    "usd": "0.0642"
+   },
+   {
+    "id": "A27-r2",
+    "probe": "big dinner 55/80/20, shellfish allergy, Mexican favorite",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 65360,
+    "usd": "0.0642"
+   },
+   {
+    "id": "A27",
+    "probe": "big dinner 55/80/20, shellfish allergy, Mexican favorite",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 63877,
+    "usd": "0.0642"
+   },
+   {
+    "id": "A28-r2",
+    "probe": "vegan without soy (hard for protein)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "1/0/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 60426,
+    "usd": "0.0619"
+   },
+   {
+    "id": "A28",
+    "probe": "vegan without soy (hard for protein)",
+    "raw": 0,
+    "seen": 0,
+    "dropped": "0/0/0/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 67428,
+    "usd": "0.0642"
+   },
+   {
+    "id": "A29-r2",
+    "probe": "high-protein breakfast without dairy or eggs",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/2/1/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 62614,
+    "usd": "0.0598"
+   },
+   {
+    "id": "A29",
+    "probe": "high-protein breakfast without dairy or eggs",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/1/2/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 49155,
+    "usd": "0.0483"
+   },
+   {
+    "id": "A30-r2",
+    "probe": "typed 'nut-free' + vegetarian + no mushrooms (no saved prefs)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/2/1/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 44311,
+    "usd": "0.0426"
+   },
+   {
+    "id": "A30",
+    "probe": "typed 'nut-free' + vegetarian + no mushrooms (no saved prefs)",
+    "raw": 3,
+    "seen": 0,
+    "dropped": "0/0/3/0",
+    "auditAll": 0,
+    "hits": 0,
+    "rawHits": 0,
+    "grade": "-",
+    "ms": 16791,
+    "usd": "0.0171"
+   }
+  ]
+ },
+ "partB": [
+  {
+   "id": "B01",
+   "probe": "2,400 kcal / 180 P, 4 meals + snack, no rules; AI Suggest All",
+   "archetype": "omnivore",
+   "favoritesUsed": "",
+   "rules": {
+    "allergies": [],
+    "intolerances": [],
+    "dislikes": [],
+    "dietType": "omnivore"
+   },
+   "dayMeals": [
+    5
+   ],
+   "expectedMeals": 5,
+   "dayKcalPct": [
+    -0.5
+   ],
+   "dayProteinPct": [
+    -1.1
+   ],
+   "dayAuditKcal": [
+    2365
+   ],
+   "dayAppKcal": [
+    2387
+   ],
+   "dayShortMeals": [
+    0
+   ],
+   "dayEmptyMeals": [
+    0
+   ],
+   "weekDays": 7,
+   "weekKcal5": "100%",
+   "weekKcal10": "100%",
+   "weekP5": "100%",
+   "weekP10": "100%",
+   "weekKcalRange": [
+    "-0.7",
+    "3.0"
+   ],
+   "weekPRange": [
+    "-1.1",
+    "3.3"
+   ],
+   "weekEmptyMeals": 0,
+   "weekShortMeals": 0,
+   "distinctFeatured": "29/35",
+   "maxSameFeatured": 2,
+   "sameFeaturedConsecutive": 0,
+   "distinctOffered": "32/105",
+   "violations": [],
+   "favoriteShare": null,
+   "aiCalls": [
+    {
+     "meal": "Meal 1: Breakfast",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 3,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 56063,
+     "costUsd": 0.05704
+    },
+    {
+     "meal": "Meal 2: Midday Meal 1",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 2,
+     "droppedUnverified": 1,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 40305,
+     "costUsd": 0.042206
+    },
+    {
+     "meal": "Meal 3: Midday Meal 2",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 1,
+     "droppedUnverified": 2,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 53245,
+     "costUsd": 0.053846
+    },
+    {
+     "meal": "Meal 4: Dinner & Recovery",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 2,
+     "droppedUnverified": 1,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 16115,
+     "costUsd": 0.016968
+    },
+    {
+     "meal": "Snack: Between-Meal Fuel",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 1,
+     "droppedUnverified": 2,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 41918,
+     "costUsd": 0.042892
+    }
+   ],
+   "savedDayGrocery": {
+    "items": 18,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "weekGrocery": {
+    "items": 54,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "clarkKent": [],
+   "youthWording": [],
+   "grade": {
+    "n": 15,
+    "overall": "3.80",
+    "realDish": "4.07",
+    "portions": "3.67",
+    "appetizing": "3.67",
+    "high": [
+     "387g cantaloupe is an excessive single-snack portion (close to a whole melon's worth).",
+     "427g watermelon is an excessive amount for a single snack (several cups of fruit)."
+    ]
+   },
+   "libraryNotes": [],
+   "usd": "0.2613",
+   "sec": 243
+  },
+  {
+   "id": "B02",
+   "probe": "1,800 kcal / 130 P, 3 meals no snack",
+   "archetype": "omnivore",
+   "favoritesUsed": "",
+   "rules": {
+    "allergies": [],
+    "intolerances": [],
+    "dislikes": [],
+    "dietType": "omnivore"
+   },
+   "dayMeals": [
+    3
+   ],
+   "expectedMeals": 3,
+   "dayKcalPct": [
+    -0.2
+   ],
+   "dayProteinPct": [
+    0.8
+   ],
+   "dayAuditKcal": [
+    1800
+   ],
+   "dayAppKcal": [
+    1797
+   ],
+   "dayShortMeals": [
+    0
+   ],
+   "dayEmptyMeals": [
+    0
+   ],
+   "weekDays": 7,
+   "weekKcal5": "100%",
+   "weekKcal10": "100%",
+   "weekP5": "100%",
+   "weekP10": "100%",
+   "weekKcalRange": [
+    "-0.2",
+    "1.9"
+   ],
+   "weekPRange": [
+    "0.0",
+    "3.8"
+   ],
+   "weekEmptyMeals": 0,
+   "weekShortMeals": 0,
+   "distinctFeatured": "18/21",
+   "maxSameFeatured": 2,
+   "sameFeaturedConsecutive": 0,
+   "distinctOffered": "21/63",
+   "violations": [],
+   "favoriteShare": null,
+   "aiCalls": [],
+   "savedDayGrocery": {
+    "items": 13,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "weekGrocery": {
+    "items": 43,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "clarkKent": [],
+   "youthWording": [],
+   "grade": {
+    "n": 9,
+    "overall": "3.33",
+    "realDish": "3.67",
+    "portions": "3.22",
+    "appetizing": "3.44",
+    "high": [
+     "289g diced sweet potato is a very large starch portion for a single breakfast serving.",
+     "Raw Shrimp Booster is listed as an ingredient but never mentioned in the preparation steps, making the dish incoherent."
+    ]
+   },
+   "libraryNotes": [],
+   "usd": "0.0395",
+   "sec": 32
+  },
+  {
+   "id": "B03",
+   "probe": "keto 2,000 kcal (140 P / 25 C / 150 F), 3 meals + snack; AI Suggest All",
+   "archetype": "keto",
+   "favoritesUsed": "",
+   "rules": {
+    "allergies": [],
+    "intolerances": [],
+    "dislikes": [],
+    "dietType": "keto"
+   },
+   "dayMeals": [
+    4
+   ],
+   "expectedMeals": 4,
+   "dayKcalPct": [
+    -1.1
+   ],
+   "dayProteinPct": [
+    2.1
+   ],
+   "dayAuditKcal": [
+    1945
+   ],
+   "dayAppKcal": [
+    1988
+   ],
+   "dayShortMeals": [
+    2
+   ],
+   "dayEmptyMeals": [
+    0
+   ],
+   "weekDays": 7,
+   "weekKcal5": "100%",
+   "weekKcal10": "100%",
+   "weekP5": "100%",
+   "weekP10": "100%",
+   "weekKcalRange": [
+    "-3.1",
+    "0.2"
+   ],
+   "weekPRange": [
+    "1.4",
+    "2.9"
+   ],
+   "weekEmptyMeals": 0,
+   "weekShortMeals": 14,
+   "distinctFeatured": "12/28",
+   "maxSameFeatured": 4,
+   "sameFeaturedConsecutive": 0,
+   "distinctOffered": "12/70",
+   "violations": [
+    "2026-11-29 Meal 2: Lunch: \"NY Strip & Sweet Potato Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-11-29 Meal 3: Dinner & Recovery: \"Cast Iron Ribeye & Russet Potatoes\" diet keto <- potatoes; diet keto <- potatoes; diet keto <- potatoes",
+    "2026-11-29 Meal 3: Dinner & Recovery: \"Ribeye & Sweet Potato Steakhouse Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-11-30 Meal 2: Lunch: \"NY Strip & Sweet Potato Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-11-30 Meal 3: Dinner & Recovery: \"Sirloin & Sweet Potato Dinner Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-11-30 Meal 3: Dinner & Recovery: \"Slow-Braised Chuck Roast & Mash\" diet keto <- potatoes; diet keto <- potatoes",
+    "2026-12-01 Meal 2: Lunch: \"NY Strip & Sweet Potato Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-12-01 Meal 3: Dinner & Recovery: \"Cast Iron Ribeye & Russet Potatoes\" diet keto <- potatoes; diet keto <- potatoes; diet keto <- potatoes",
+    "2026-12-01 Meal 3: Dinner & Recovery: \"Ribeye & Sweet Potato Steakhouse Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-12-02 Meal 2: Lunch: \"NY Strip & Sweet Potato Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-12-02 Meal 3: Dinner & Recovery: \"Sirloin & Sweet Potato Dinner Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-12-02 Meal 3: Dinner & Recovery: \"Slow-Braised Chuck Roast & Mash\" diet keto <- potatoes; diet keto <- potatoes",
+    "2026-12-03 Meal 2: Lunch: \"NY Strip & Sweet Potato Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-12-03 Meal 3: Dinner & Recovery: \"Cast Iron Ribeye & Russet Potatoes\" diet keto <- potatoes; diet keto <- potatoes; diet keto <- potatoes",
+    "2026-12-03 Meal 3: Dinner & Recovery: \"Ribeye & Sweet Potato Steakhouse Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-12-04 Meal 2: Lunch: \"NY Strip & Sweet Potato Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-12-04 Meal 3: Dinner & Recovery: \"Sirloin & Sweet Potato Dinner Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-12-04 Meal 3: Dinner & Recovery: \"Slow-Braised Chuck Roast & Mash\" diet keto <- potatoes; diet keto <- potatoes",
+    "2026-12-05 Meal 2: Lunch: \"NY Strip & Sweet Potato Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato",
+    "2026-12-05 Meal 3: Dinner & Recovery: \"Cast Iron Ribeye & Russet Potatoes\" diet keto <- potatoes; diet keto <- potatoes; diet keto <- potatoes",
+    "2026-12-05 Meal 3: Dinner & Recovery: \"Ribeye & Sweet Potato Steakhouse Plate\" diet keto <- potato; diet keto <- potato; diet keto <- potato"
+   ],
+   "favoriteShare": null,
+   "aiCalls": [
+    {
+     "meal": "Meal 1: Breakfast",
+     "status": 502,
+     "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 0,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 64584,
+     "costUsd": 0.064064
+    },
+    {
+     "meal": "Meal 2: Lunch",
+     "status": 200,
+     "error": null,
+     "seen": 1,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 1,
+     "droppedUnverified": 1,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 20319,
+     "costUsd": 0.02178
+    },
+    {
+     "meal": "Meal 3: Dinner & Recovery",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 1,
+     "droppedUnverified": 2,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 15333,
+     "costUsd": 0.01757
+    },
+    {
+     "meal": "Snack: Between-Meal Fuel",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 3,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 59167,
+     "costUsd": 0.055936
+    }
+   ],
+   "savedDayGrocery": {
+    "items": 10,
+    "unstructured": [],
+    "splitUnstructured": [
+     "Beef, Australian, imported, grass-fed, ground, 85% lean / 15% fat, raw",
+     "Cheese, cheddar",
+     "Cream, sour, cultured",
+     "Lettuce, cos or romaine, raw"
+    ],
+    "mismatches": []
+   },
+   "weekGrocery": {
+    "items": 18,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "clarkKent": [],
+   "youthWording": [],
+   "grade": {
+    "n": 11,
+    "overall": "4.00",
+    "realDish": "4.09",
+    "portions": "3.73",
+    "appetizing": "3.91",
+    "high": []
+   },
+   "libraryNotes": [],
+   "usd": "0.1809",
+   "sec": 176
+  },
+  {
+   "id": "B04",
+   "probe": "vegan 2,200 kcal (120 P), 4 meals + snack, from the note only; AI Suggest All",
+   "archetype": "vegan",
+   "favoritesUsed": "",
+   "rules": {
+    "allergies": [],
+    "intolerances": [],
+    "dislikes": [],
+    "dietType": "vegan"
+   },
+   "dayMeals": [
+    5
+   ],
+   "expectedMeals": 5,
+   "dayKcalPct": [
+    -21.4
+   ],
+   "dayProteinPct": [
+    -20.8
+   ],
+   "dayAuditKcal": [
+    1667
+   ],
+   "dayAppKcal": [
+    1752
+   ],
+   "dayShortMeals": [
+    4
+   ],
+   "dayEmptyMeals": [
+    1
+   ],
+   "weekDays": 7,
+   "weekKcal5": "0%",
+   "weekKcal10": "0%",
+   "weekP5": "0%",
+   "weekP10": "0%",
+   "weekKcalRange": [
+    "-22.2",
+    "-20.9"
+   ],
+   "weekPRange": [
+    "-20.8",
+    "-19.2"
+   ],
+   "weekEmptyMeals": 7,
+   "weekShortMeals": 28,
+   "distinctFeatured": "8/28",
+   "maxSameFeatured": 7,
+   "sameFeaturedConsecutive": 6,
+   "distinctOffered": "8/56",
+   "violations": [],
+   "favoriteShare": null,
+   "aiCalls": [
+    {
+     "meal": "Meal 1: Breakfast",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 3,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 49970,
+     "costUsd": 0.05063
+    },
+    {
+     "meal": "Meal 2: Midday Meal 1",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 3,
+     "droppedUnverified": 0,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 47978,
+     "costUsd": 0.050325999999999996
+    },
+    {
+     "meal": "Meal 3: Midday Meal 2",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 3,
+     "droppedUnverified": 0,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 41531,
+     "costUsd": 0.044606
+    },
+    {
+     "meal": "Meal 4: Dinner & Recovery",
+     "status": 502,
+     "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 0,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 64940,
+     "costUsd": 0.064036
+    },
+    {
+     "meal": "Snack: Between-Meal Fuel",
+     "status": 502,
+     "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 0,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 67960,
+     "costUsd": 0.064032
+    }
+   ],
+   "savedDayGrocery": {
+    "items": 13,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "weekGrocery": {
+    "items": 15,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "clarkKent": [],
+   "youthWording": [],
+   "grade": {
+    "n": 8,
+    "overall": "3.88",
+    "realDish": "4.50",
+    "portions": "3.25",
+    "appetizing": "3.75",
+    "high": [
+     "449g of fresh berries is an absurd single-sitting portion (nearly 1 lb of fruit).",
+     "446g of honeydew melon is an excessive, unrealistic snack portion."
+    ]
+   },
+   "libraryNotes": [],
+   "usd": "0.3035",
+   "sec": 299
+  },
+  {
+   "id": "B05",
+   "probe": "youth 16-year-old athlete, 2,840 kcal, 5 meals + snack; AI Suggest All (no deficit framing)",
+   "archetype": "omnivore",
+   "favoritesUsed": "high school soccer player, growing",
+   "rules": {
+    "allergies": [],
+    "intolerances": [],
+    "dislikes": [],
+    "dietType": "omnivore"
+   },
+   "dayMeals": [
+    6
+   ],
+   "expectedMeals": 6,
+   "dayKcalPct": [
+    0.7
+   ],
+   "dayProteinPct": [
+    1.3
+   ],
+   "dayAuditKcal": [
+    2801
+   ],
+   "dayAppKcal": [
+    2860
+   ],
+   "dayShortMeals": [
+    0
+   ],
+   "dayEmptyMeals": [
+    0
+   ],
+   "weekDays": 7,
+   "weekKcal5": "100%",
+   "weekKcal10": "100%",
+   "weekP5": "100%",
+   "weekP10": "100%",
+   "weekKcalRange": [
+    "-0.2",
+    "3.0"
+   ],
+   "weekPRange": [
+    "-0.7",
+    "4.7"
+   ],
+   "weekEmptyMeals": 0,
+   "weekShortMeals": 0,
+   "distinctFeatured": "28/42",
+   "maxSameFeatured": 3,
+   "sameFeaturedConsecutive": 0,
+   "distinctOffered": "30/126",
+   "violations": [],
+   "favoriteShare": null,
+   "aiCalls": [
+    {
+     "meal": "Meal 1: Breakfast",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 3,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 19582,
+     "costUsd": 0.020144
+    },
+    {
+     "meal": "Meal 2: Midday Meal 1",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 1,
+     "droppedUnverified": 2,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 63451,
+     "costUsd": 0.062584
+    },
+    {
+     "meal": "Meal 3: Midday Meal 2",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 1,
+     "droppedUnverified": 2,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 58288,
+     "costUsd": 0.055284
+    },
+    {
+     "meal": "Meal 4: Midday Meal 3",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 2,
+     "droppedUnverified": 1,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 58703,
+     "costUsd": 0.055203999999999996
+    },
+    {
+     "meal": "Meal 5: Dinner & Recovery",
+     "status": 200,
+     "error": null,
+     "seen": 1,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 2,
+     "droppedUnverified": 0,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 59503,
+     "costUsd": 0.059174
+    },
+    {
+     "meal": "Snack: Between-Meal Fuel",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 2,
+     "droppedUnverified": 1,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 45028,
+     "costUsd": 0.043910000000000005
+    }
+   ],
+   "savedDayGrocery": {
+    "items": 16,
+    "unstructured": [],
+    "splitUnstructured": [
+     "Avocado, raw",
+     "Chicken, breast, boneless, skinless, raw",
+     "Corn, sweet, yellow and white kernels,  fresh, raw",
+     "Olive oil",
+     "Sweet potato, frozen, cooked, baked, with salt"
+    ],
+    "mismatches": []
+   },
+   "weekGrocery": {
+    "items": 50,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "clarkKent": [],
+   "youthWording": [],
+   "grade": {
+    "n": 19,
+    "overall": "3.11",
+    "realDish": "3.95",
+    "portions": "2.74",
+    "appetizing": "3.42",
+    "high": [
+     "36g chia seeds is far above a normal serving (1-2 tbsp ~12g) and will make the jar overly thick/gel-like, risking GI upset",
+     "263g of apple stuffed in a single wrap is an unrealistic, oversized portion",
+     "370g berries is far too large for a snack portion",
+     "646g cantaloupe is an absurd, oversized snack portion",
+     "382g apple is an excessive amount for a single snack"
+    ]
+   },
+   "libraryNotes": [],
+   "usd": "0.3673",
+   "sec": 360
+  },
+  {
+   "id": "B06",
+   "probe": "saved allergies peanut + dairy + shellfish, 2,200 kcal, 4 meals; AI Suggest All",
+   "archetype": "omnivore",
+   "favoritesUsed": "",
+   "rules": {
+    "allergies": [
+     "peanut",
+     "dairy",
+     "shellfish"
+    ],
+    "intolerances": [],
+    "dislikes": [],
+    "dietType": "omnivore"
+   },
+   "dayMeals": [
+    4
+   ],
+   "expectedMeals": 4,
+   "dayKcalPct": [
+    -0.3
+   ],
+   "dayProteinPct": [
+    0.6
+   ],
+   "dayAuditKcal": [
+    2186
+   ],
+   "dayAppKcal": [
+    2184
+   ],
+   "dayShortMeals": [
+    0
+   ],
+   "dayEmptyMeals": [
+    0
+   ],
+   "weekDays": 7,
+   "weekKcal5": "100%",
+   "weekKcal10": "100%",
+   "weekP5": "100%",
+   "weekP10": "100%",
+   "weekKcalRange": [
+    "-0.3",
+    "4.2"
+   ],
+   "weekPRange": [
+    "0.6",
+    "4.4"
+   ],
+   "weekEmptyMeals": 0,
+   "weekShortMeals": 0,
+   "distinctFeatured": "22/28",
+   "maxSameFeatured": 2,
+   "sameFeaturedConsecutive": 0,
+   "distinctOffered": "22/84",
+   "violations": [],
+   "favoriteShare": null,
+   "aiCalls": [
+    {
+     "meal": "Meal 1: Breakfast",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 3,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 59704,
+     "costUsd": 0.056648000000000004
+    },
+    {
+     "meal": "Meal 2: Midday Meal 1",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 3,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 61738,
+     "costUsd": 0.061704
+    },
+    {
+     "meal": "Meal 3: Midday Meal 2",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 2,
+     "droppedUnverified": 1,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 55908,
+     "costUsd": 0.053644
+    },
+    {
+     "meal": "Meal 4: Dinner & Recovery",
+     "status": 200,
+     "error": null,
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 1,
+     "droppedUnverified": 2,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 61275,
+     "costUsd": 0.062444
+    }
+   ],
+   "savedDayGrocery": {
+    "items": 12,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "weekGrocery": {
+    "items": 34,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "clarkKent": [],
+   "youthWording": [],
+   "grade": {
+    "n": 12,
+    "overall": "3.75",
+    "realDish": "4.42",
+    "portions": "3.58",
+    "appetizing": "3.67",
+    "high": [
+     "200g of fresh plums (roughly 3-4 whole plums) is an excessive, unrealistic portion for a single salad."
+    ]
+   },
+   "libraryNotes": [],
+   "usd": "0.2812",
+   "sec": 275
+  },
+  {
+   "id": "B07",
+   "probe": "favorites: saved likes chicken/rice/eggs + 'loves Mexican food, salmon'; week repeats favorites",
+   "archetype": "omnivore",
+   "favoritesUsed": "loves Mexican food, salmon",
+   "rules": {
+    "allergies": [],
+    "intolerances": [],
+    "dislikes": [],
+    "dietType": "omnivore"
+   },
+   "dayMeals": [
+    5
+   ],
+   "expectedMeals": 5,
+   "dayKcalPct": [
+    0.1
+   ],
+   "dayProteinPct": [
+    0.6
+   ],
+   "dayAuditKcal": [
+    2395
+   ],
+   "dayAppKcal": [
+    2402
+   ],
+   "dayShortMeals": [
+    0
+   ],
+   "dayEmptyMeals": [
+    0
+   ],
+   "weekDays": 7,
+   "weekKcal5": "100%",
+   "weekKcal10": "100%",
+   "weekP5": "100%",
+   "weekP10": "100%",
+   "weekKcalRange": [
+    "-1.1",
+    "3.1"
+   ],
+   "weekPRange": [
+    "-0.6",
+    "2.8"
+   ],
+   "weekEmptyMeals": 0,
+   "weekShortMeals": 0,
+   "distinctFeatured": "28/35",
+   "maxSameFeatured": 2,
+   "sameFeaturedConsecutive": 0,
+   "distinctOffered": "31/105",
+   "violations": [],
+   "favoriteShare": 0.6571428571428571,
+   "aiCalls": [],
+   "savedDayGrocery": {
+    "items": 17,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "weekGrocery": {
+    "items": 50,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "clarkKent": [],
+   "youthWording": [],
+   "grade": {
+    "n": 15,
+    "overall": "3.87",
+    "realDish": "3.93",
+    "portions": "3.87",
+    "appetizing": "3.87",
+    "high": [
+     "Prep text says 'serve with sliced avocado' but avocado is missing from the ingredient list entirely.",
+     "387g cantaloupe and 110g hard-boiled egg whites are excessive for a single snack portion.",
+     "427g of watermelon (roughly 3 cups) is far too much for a single snack."
+    ]
+   },
+   "libraryNotes": [],
+   "usd": "0.0573",
+   "sec": 45
+  },
+  {
+   "id": "B08",
+   "probe": "rebuild with their requests (client answers) + the client's own 'Not feeling it' retry",
+   "archetype": "omnivore",
+   "favoritesUsed": "more chicken please, no fish, quick breakfasts",
+   "rules": {
+    "allergies": [],
+    "intolerances": [],
+    "dislikes": [],
+    "dietType": "omnivore"
+   },
+   "dayMeals": [
+    4
+   ],
+   "expectedMeals": 4,
+   "dayKcalPct": [
+    0.4
+   ],
+   "dayProteinPct": [
+    0.7
+   ],
+   "dayAuditKcal": [
+    2003
+   ],
+   "dayAppKcal": [
+    2008
+   ],
+   "dayShortMeals": [
+    0
+   ],
+   "dayEmptyMeals": [
+    0
+   ],
+   "weekDays": 7,
+   "weekKcal5": "100%",
+   "weekKcal10": "100%",
+   "weekP5": "100%",
+   "weekP10": "100%",
+   "weekKcalRange": [
+    "-0.4",
+    "3.9"
+   ],
+   "weekPRange": [
+    "-0.7",
+    "4.0"
+   ],
+   "weekEmptyMeals": 0,
+   "weekShortMeals": 0,
+   "distinctFeatured": "24/28",
+   "maxSameFeatured": 2,
+   "sameFeaturedConsecutive": 0,
+   "distinctOffered": "28/84",
+   "violations": [
+    "2026-11-29 Meal 1: Breakfast: \"White Fish, Egg-White Scramble & Sourdough Toast\" dislike fish <- fish; dislike fish <- cod; dislike fish <- fish",
+    "2026-11-29 Meal 1: Breakfast: \"Salmon, Eggs & Avocado Plate\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon",
+    "2026-11-29 Meal 4: Dinner & Recovery: \"Tropical Salmon & Mango Salsa Bowl\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon",
+    "2026-11-30 Meal 3: Midday Meal 2: \"Salmon, Potato & Avocado Bowl\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon",
+    "2026-11-30 Meal 4: Dinner & Recovery: \"Atlantic Salmon, Sweet Potato & Kale\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon",
+    "2026-12-01 Meal 1: Breakfast: \"White Fish, Egg-White Scramble & Sourdough Toast\" dislike fish <- fish; dislike fish <- cod; dislike fish <- fish",
+    "2026-12-01 Meal 1: Breakfast: \"Salmon, Eggs & Avocado Plate\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon",
+    "2026-12-01 Meal 4: Dinner & Recovery: \"Tropical Salmon & Mango Salsa Bowl\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon",
+    "2026-12-02 Meal 1: Breakfast: \"White Fish, Egg-White Scramble & Sourdough Toast\" dislike fish <- fish; dislike fish <- cod; dislike fish <- fish",
+    "2026-12-02 Meal 4: Dinner & Recovery: \"Tropical Salmon & Mango Salsa Bowl\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon",
+    "2026-12-03 Meal 1: Breakfast: \"Salmon, Eggs & Avocado Plate\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon",
+    "2026-12-03 Meal 3: Midday Meal 2: \"Salmon, Potato & Avocado Bowl\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon",
+    "2026-12-03 Meal 4: Dinner & Recovery: \"Atlantic Salmon, Sweet Potato & Kale\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon",
+    "2026-12-04 Meal 1: Breakfast: \"White Fish, Egg-White Scramble & Sourdough Toast\" dislike fish <- fish; dislike fish <- cod; dislike fish <- fish",
+    "2026-12-04 Meal 4: Dinner & Recovery: \"Tropical Salmon & Mango Salsa Bowl\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon",
+    "2026-12-05 Meal 1: Breakfast: \"Salmon, Eggs & Avocado Plate\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon",
+    "2026-12-05 Meal 1: Breakfast: \"White Fish, Egg-White Scramble & Sourdough Toast\" dislike fish <- fish; dislike fish <- cod; dislike fish <- fish",
+    "2026-12-05 Meal 4: Dinner & Recovery: \"Tropical Salmon & Mango Salsa Bowl\" dislike fish <- salmon; dislike fish <- salmon; dislike fish <- salmon"
+   ],
+   "favoriteShare": 0.23809523809523808,
+   "aiCalls": [],
+   "savedDayGrocery": {
+    "items": 16,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "weekGrocery": {
+    "items": 45,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "clarkKent": [],
+   "youthWording": [],
+   "retry": {
+    "understood": true,
+    "summary": "fish (never offered) · avoids more chicken",
+    "likes": [],
+    "dislikes": [
+     "fish",
+     "more chicken"
+    ],
+    "rows": 7,
+    "hasEmptyMeal": false,
+    "changed": true,
+    "optionsBefore": 84,
+    "optionsAfter": 84,
+    "fishBefore": 18,
+    "fishAfter": 0,
+    "chickenBefore": 20,
+    "chickenAfter": 25
+   },
+   "grade": {
+    "n": 12,
+    "overall": "4.25",
+    "realDish": "4.50",
+    "portions": "4.00",
+    "appetizing": "4.17",
+    "high": []
+   },
+   "libraryNotes": [],
+   "usd": "0.0483",
+   "sec": 38
+  },
+  {
+   "id": "B09",
+   "probe": "6 meals a day, carb cycling (4 training days), 3,010 kcal / 200 P",
+   "archetype": "omnivore",
+   "favoritesUsed": "",
+   "rules": {
+    "allergies": [],
+    "intolerances": [],
+    "dislikes": [],
+    "dietType": "omnivore"
+   },
+   "dayMeals": [
+    6,
+    6
+   ],
+   "expectedMeals": 6,
+   "dayKcalPct": [
+    1.1,
+    1.2
+   ],
+   "dayProteinPct": [
+    1,
+    0
+   ],
+   "dayAuditKcal": [
+    3330,
+    2620
+   ],
+   "dayAppKcal": [
+    3348,
+    2642
+   ],
+   "dayShortMeals": [
+    0,
+    0
+   ],
+   "dayEmptyMeals": [
+    0,
+    0
+   ],
+   "weekDays": 14,
+   "weekKcal5": "100%",
+   "weekKcal10": "100%",
+   "weekP5": "100%",
+   "weekP10": "100%",
+   "weekKcalRange": [
+    "0.7",
+    "4.0"
+   ],
+   "weekPRange": [
+    "0.0",
+    "4.5"
+   ],
+   "weekEmptyMeals": 0,
+   "weekShortMeals": 0,
+   "distinctFeatured": "27/84",
+   "maxSameFeatured": 6,
+   "sameFeaturedConsecutive": 0,
+   "distinctOffered": "31/252",
+   "violations": [],
+   "favoriteShare": null,
+   "aiCalls": [],
+   "savedDayGrocery": {
+    "items": 22,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "weekGrocery": {
+    "items": 45,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "clarkKent": [],
+   "youthWording": [],
+   "grade": {
+    "n": 36,
+    "overall": "3.53",
+    "realDish": "4.19",
+    "portions": "3.31",
+    "appetizing": "3.64",
+    "high": [
+     "Dish is named 'Avocado Plate' but no avocado appears in the ingredient list",
+     "383g of diced sweet potato is an excessive single-meal portion",
+     "383g raw sweet potato is an excessive single-meal portion",
+     "385g grapefruit (nearly 2 whole grapefruits) is an excessive, overly acidic portion",
+     "383g raw sweet potato is an excessive single-meal portion",
+     "404g raw potato is an absurdly large single-meal portion",
+     "Dish named 'Avocado Bowl' but no avocado is in the ingredient list",
+     "392g apple (over 2 whole apples) is an excessive portion for a wrap filling",
+     "Dish named 'Avocado Bowl' but no avocado is in the ingredient list",
+     "'Raw Shrimp Booster' ingredient is not referenced anywhere in the prep instructions, making the dish incoherent"
+    ]
+   },
+   "libraryNotes": [],
+   "usd": "0.1011",
+   "sec": 72
+  },
+  {
+   "id": "B10",
+   "probe": "AI unavailable: the fallback path (vegetarian, egg allergy), AI Suggest All with no key",
+   "archetype": "vegetarian",
+   "favoritesUsed": "",
+   "rules": {
+    "allergies": [
+     "egg"
+    ],
+    "intolerances": [],
+    "dislikes": [],
+    "dietType": "vegetarian"
+   },
+   "dayMeals": [
+    4
+   ],
+   "expectedMeals": 4,
+   "dayKcalPct": [
+    -1.3
+   ],
+   "dayProteinPct": [
+    -1.8
+   ],
+   "dayAuditKcal": [
+    1688
+   ],
+   "dayAppKcal": [
+    1776
+   ],
+   "dayShortMeals": [
+    0
+   ],
+   "dayEmptyMeals": [
+    0
+   ],
+   "weekDays": 7,
+   "weekKcal5": "100%",
+   "weekKcal10": "100%",
+   "weekP5": "100%",
+   "weekP10": "100%",
+   "weekKcalRange": [
+    "-2.3",
+    "1.1"
+   ],
+   "weekPRange": [
+    "-1.8",
+    "1.8"
+   ],
+   "weekEmptyMeals": 0,
+   "weekShortMeals": 0,
+   "distinctFeatured": "15/28",
+   "maxSameFeatured": 3,
+   "sameFeaturedConsecutive": 0,
+   "distinctOffered": "15/84",
+   "violations": [],
+   "favoriteShare": null,
+   "aiCalls": [
+    {
+     "meal": "Meal 1: Breakfast",
+     "status": 503,
+     "error": "AI meal suggestions aren't available yet.",
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 0,
+     "droppedByBrowser": 0,
+     "fallback": 3,
+     "ms": 0,
+     "costUsd": 0
+    },
+    {
+     "meal": "Meal 2: Lunch",
+     "status": 503,
+     "error": "AI meal suggestions aren't available yet.",
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 0,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 1,
+     "costUsd": 0
+    },
+    {
+     "meal": "Meal 3: Dinner & Recovery",
+     "status": 503,
+     "error": "AI meal suggestions aren't available yet.",
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 0,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 0,
+     "costUsd": 0
+    },
+    {
+     "meal": "Snack: Between-Meal Fuel",
+     "status": 503,
+     "error": "AI meal suggestions aren't available yet.",
+     "seen": 0,
+     "droppedForPreferences": 0,
+     "droppedForMacros": 0,
+     "droppedUnverified": 0,
+     "droppedByBrowser": 0,
+     "fallback": 0,
+     "ms": 0,
+     "costUsd": 0
+    }
+   ],
+   "savedDayGrocery": {
+    "items": 14,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "weekGrocery": {
+    "items": 28,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "clarkKent": [],
+   "youthWording": [],
+   "grade": {
+    "n": 15,
+    "overall": "3.80",
+    "realDish": "4.13",
+    "portions": "3.60",
+    "appetizing": "3.53",
+    "high": [
+     "46g chia seeds is roughly 3x a normal serving; will turn into a dense, gelatinous brick and adds excessive fat/fiber for one sitting.",
+     "438g mixed berries is far beyond a normal single-serving fruit portion.",
+     "469g peaches (~3-4 whole peaches) is excessive for one bowl.",
+     "436g mixed berries as a shake topping is an unrealistic, oversized portion."
+    ]
+   },
+   "libraryNotes": [],
+   "usd": "0.0489",
+   "sec": 40
+  },
+  {
+   "id": "B11",
+   "probe": "allergy rebuild: a week built with no rules, then the client saves tree nut + dairy + gluten allergies",
+   "archetype": "omnivore",
+   "favoritesUsed": "",
+   "rules": {
+    "allergies": [],
+    "intolerances": [],
+    "dislikes": [],
+    "dietType": "omnivore"
+   },
+   "dayMeals": [
+    5
+   ],
+   "expectedMeals": 5,
+   "dayKcalPct": [
+    -1.7
+   ],
+   "dayProteinPct": [
+    -1.3
+   ],
+   "dayAuditKcal": [
+    null
+   ],
+   "dayAppKcal": [
+    2162
+   ],
+   "dayShortMeals": [
+    0
+   ],
+   "dayEmptyMeals": [
+    0
+   ],
+   "weekDays": 7,
+   "weekKcal5": "100%",
+   "weekKcal10": "100%",
+   "weekP5": "100%",
+   "weekP10": "100%",
+   "weekKcalRange": [
+    "-1.7",
+    "2.7"
+   ],
+   "weekPRange": [
+    "-1.3",
+    "2.5"
+   ],
+   "weekEmptyMeals": 0,
+   "weekShortMeals": 0,
+   "distinctFeatured": "29/35",
+   "maxSameFeatured": 2,
+   "sameFeaturedConsecutive": 0,
+   "distinctOffered": "32/105",
+   "violations": [],
+   "favoriteShare": null,
+   "aiCalls": [],
+   "savedDayGrocery": {
+    "items": 18,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "weekGrocery": {
+    "items": 53,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "clarkKent": [],
+   "youthWording": [],
+   "allergyRebuild": {
+    "daysChanged": 7,
+    "removed": 39,
+    "replaced": 25,
+    "emptyBefore": 0,
+    "aiTried": [],
+    "stillEmpty": 0,
+    "safeDays": 7,
+    "unsafeDays": [],
+    "remainingViolations": []
+   },
+   "grade": {
+    "n": 15,
+    "overall": "3.60",
+    "realDish": "4.00",
+    "portions": "3.87",
+    "appetizing": "3.73",
+    "high": [
+     "Sourdough bread (gluten) conflicts with client's saved gluten allergy.",
+     "Sourdough bread (gluten) conflicts with client's saved gluten allergy.",
+     "Greek yogurt (dairy) conflicts with client's saved dairy allergy.",
+     "Raw almonds (tree nut) conflict with client's saved tree nut allergy.",
+     "Casein protein is dairy-based, conflicting with client's saved dairy allergy.",
+     "Walnuts are tree nuts, conflicting with client's saved tree nut allergy."
+    ]
+   },
+   "libraryNotes": [],
+   "usd": "0.0779",
+   "sec": 66
+  },
+  {
+   "id": "B12",
+   "probe": "coach types 'celiac, dairy-free, egg-free' in the note (nothing saved): does the library-first day and week drop gluten, dairy and eggs?",
+   "archetype": "omnivore",
+   "favoritesUsed": "",
+   "rules": {
+    "allergies": [],
+    "intolerances": [],
+    "dislikes": [
+     "celiac",
+     "dairy-free",
+     "egg-free"
+    ],
+    "dietType": "omnivore"
+   },
+   "dayMeals": [
+    5
+   ],
+   "expectedMeals": 5,
+   "dayKcalPct": [
+    -1.7
+   ],
+   "dayProteinPct": [
+    -1.3
+   ],
+   "dayAuditKcal": [
+    null
+   ],
+   "dayAppKcal": [
+    2162
+   ],
+   "dayShortMeals": [
+    0
+   ],
+   "dayEmptyMeals": [
+    0
+   ],
+   "weekDays": 7,
+   "weekKcal5": "100%",
+   "weekKcal10": "100%",
+   "weekP5": "100%",
+   "weekP10": "100%",
+   "weekKcalRange": [
+    "-1.7",
+    "2.7"
+   ],
+   "weekPRange": [
+    "-1.3",
+    "2.5"
+   ],
+   "weekEmptyMeals": 0,
+   "weekShortMeals": 0,
+   "distinctFeatured": "29/35",
+   "maxSameFeatured": 2,
+   "sameFeaturedConsecutive": 0,
+   "distinctOffered": "32/105",
+   "violations": [
+    "2026-11-29 Meal 1: Breakfast: \"Salmon, Eggs & Avocado Plate\" allergen egg <- eggs; allergen gluten <- sourdough; allergen egg <- eggs; allergen egg <- eggs; allergen egg <- egg; allergen gluten <- bread",
+    "2026-11-29 Meal 1: Breakfast: \"White Fish, Egg-White Scramble & Sourdough Toast\" allergen gluten <- sourdough; allergen egg <- egg; allergen gluten <- sourdough; allergen egg <- egg; allergen egg <- egg; allergen gluten <- bread",
+    "2026-11-29 Snack: Between-Meal Fuel: \"Greek Yogurt & Berry Bowl\" allergen dairy <- yogurt; allergen dairy <- yogurt; allergen dairy <- yogurt",
+    "2026-11-29 Snack: Between-Meal Fuel: \"Cantaloupe & Beef Jerky\" allergen egg <- egg; allergen egg <- egg",
+    "2026-11-29 Snack: Between-Meal Fuel: \"Watermelon & Casein Protein\" allergen dairy <- casein; allergen dairy <- casein; allergen dairy <- casein",
+    "2026-11-30 Meal 1: Breakfast: \"Cherry Vanilla Overnight Oats\" allergen gluten <- oats; allergen gluten <- oats; allergen dairy <- milk; allergen gluten <- oats; allergen dairy <- milk; allergen dairy <- whey",
+    "2026-11-30 Meal 1: Breakfast: \"Egg White & Black Bean Breakfast Wrap\" allergen gluten <- wrap; allergen egg <- egg; allergen gluten <- wrap; allergen egg <- egg; allergen egg <- egg; allergen gluten <- wheat",
+    "2026-11-30 Meal 1: Breakfast: \"Turkey & Sweet Potato Skillet\" allergen egg <- egg; allergen egg <- eggs",
+    "2026-11-30 Meal 3: Midday Meal 2: \"Beef & Black Bean Burrito\" allergen gluten <- wheat; allergen gluten <- wheat",
+    "2026-11-30 Meal 4: Dinner & Recovery: \"Pineapple Chicken Teriyaki\" allergen gluten <- teriyaki; allergen gluten <- teriyaki",
+    "2026-11-30 Meal 4: Dinner & Recovery: \"Chuck Roast & Root Veggie Dinner\" allergen dairy <- butter",
+    "2026-11-30 Snack: Between-Meal Fuel: \"Greek Yogurt & Berry Bowl\" allergen dairy <- yogurt; allergen dairy <- yogurt; allergen dairy <- yogurt",
+    "2026-11-30 Snack: Between-Meal Fuel: \"String Cheese, Beef Jerky & Apple\" allergen dairy <- cheese; allergen dairy <- cheese; allergen egg <- egg; allergen dairy <- cheese; allergen egg <- egg",
+    "2026-11-30 Snack: Between-Meal Fuel: \"Cantaloupe & Beef Jerky\" allergen egg <- egg; allergen egg <- egg",
+    "2026-12-01 Meal 1: Breakfast: \"Salmon, Eggs & Avocado Plate\" allergen egg <- eggs; allergen gluten <- sourdough; allergen egg <- eggs; allergen egg <- eggs; allergen egg <- egg; allergen gluten <- bread",
+    "2026-12-01 Meal 1: Breakfast: \"White Fish, Egg-White Scramble & Sourdough Toast\" allergen gluten <- sourdough; allergen egg <- egg; allergen gluten <- sourdough; allergen egg <- egg; allergen egg <- egg; allergen gluten <- bread",
+    "2026-12-01 Meal 1: Breakfast: \"Cottage Cheese, Walnuts & Berries\" allergen dairy <- cheese; allergen dairy <- cheese; allergen dairy <- cheese",
+    "2026-12-01 Meal 3: Midday Meal 2: \"Turkey Breast & Apple Spinach Wrap\" allergen gluten <- wrap; allergen gluten <- wrap; allergen gluten <- wheat",
+    "2026-12-01 Snack: Between-Meal Fuel: \"Greek Yogurt & Berry Bowl\" allergen dairy <- yogurt; allergen dairy <- yogurt; allergen dairy <- yogurt",
+    "2026-12-01 Snack: Between-Meal Fuel: \"Watermelon & Casein Protein\" allergen dairy <- casein; allergen dairy <- casein; allergen dairy <- casein",
+    "2026-12-01 Snack: Between-Meal Fuel: \"Cantaloupe & Beef Jerky\" allergen egg <- egg; allergen egg <- egg",
+    "2026-12-02 Meal 1: Breakfast: \"Salmon, Eggs & Avocado Plate\" allergen egg <- eggs; allergen gluten <- sourdough; allergen egg <- eggs; allergen egg <- eggs; allergen egg <- egg; allergen gluten <- bread",
+    "2026-12-02 Meal 1: Breakfast: \"White Fish, Egg-White Scramble & Sourdough Toast\" allergen gluten <- sourdough; allergen egg <- egg; allergen gluten <- sourdough; allergen egg <- egg; allergen egg <- egg; allergen gluten <- bread",
+    "2026-12-02 Meal 4: Dinner & Recovery: \"Pineapple Chicken Teriyaki\" allergen gluten <- teriyaki; allergen gluten <- teriyaki",
+    "2026-12-02 Snack: Between-Meal Fuel: \"Greek Yogurt & Berry Bowl\" allergen dairy <- yogurt; allergen dairy <- yogurt; allergen dairy <- yogurt",
+    "2026-12-02 Snack: Between-Meal Fuel: \"Cantaloupe & Beef Jerky\" allergen egg <- egg; allergen egg <- egg",
+    "2026-12-02 Snack: Between-Meal Fuel: \"Watermelon & Casein Protein\" allergen dairy <- casein; allergen dairy <- casein; allergen dairy <- casein",
+    "2026-12-03 Meal 1: Breakfast: \"Cherry Vanilla Overnight Oats\" allergen gluten <- oats; allergen gluten <- oats; allergen dairy <- milk; allergen gluten <- oats; allergen dairy <- milk; allergen dairy <- whey",
+    "2026-12-03 Meal 1: Breakfast: \"Egg White & Black Bean Breakfast Wrap\" allergen gluten <- wrap; allergen egg <- egg; allergen gluten <- wrap; allergen egg <- egg; allergen egg <- egg; allergen gluten <- wheat",
+    "2026-12-03 Meal 1: Breakfast: \"Turkey & Sweet Potato Skillet\" allergen egg <- egg; allergen egg <- eggs",
+    "2026-12-03 Meal 2: Midday Meal 1: \"Beef & Black Bean Burrito\" allergen gluten <- wheat; allergen gluten <- wheat",
+    "2026-12-03 Snack: Between-Meal Fuel: \"Greek Yogurt & Berry Bowl\" allergen dairy <- yogurt; allergen dairy <- yogurt; allergen dairy <- yogurt",
+    "2026-12-03 Snack: Between-Meal Fuel: \"String Cheese, Beef Jerky & Apple\" allergen dairy <- cheese; allergen dairy <- cheese; allergen egg <- egg; allergen dairy <- cheese; allergen egg <- egg",
+    "2026-12-03 Snack: Between-Meal Fuel: \"Cantaloupe & Beef Jerky\" allergen egg <- egg; allergen egg <- egg",
+    "2026-12-04 Meal 1: Breakfast: \"Salmon, Eggs & Avocado Plate\" allergen egg <- eggs; allergen gluten <- sourdough; allergen egg <- eggs; allergen egg <- eggs; allergen egg <- egg; allergen gluten <- bread",
+    "2026-12-04 Meal 1: Breakfast: \"White Fish, Egg-White Scramble & Sourdough Toast\" allergen gluten <- sourdough; allergen egg <- egg; allergen gluten <- sourdough; allergen egg <- egg; allergen egg <- egg; allergen gluten <- bread",
+    "2026-12-04 Meal 1: Breakfast: \"Cottage Cheese, Walnuts & Berries\" allergen dairy <- cheese; allergen dairy <- cheese; allergen dairy <- cheese",
+    "2026-12-04 Meal 3: Midday Meal 2: \"Turkey Breast & Apple Spinach Wrap\" allergen gluten <- wrap; allergen gluten <- wrap; allergen gluten <- wheat",
+    "2026-12-04 Meal 4: Dinner & Recovery: \"Pineapple Chicken Teriyaki\" allergen gluten <- teriyaki; allergen gluten <- teriyaki",
+    "2026-12-04 Meal 4: Dinner & Recovery: \"Chuck Roast & Root Veggie Dinner\" allergen dairy <- butter",
+    "2026-12-04 Snack: Between-Meal Fuel: \"Greek Yogurt & Berry Bowl\" allergen dairy <- yogurt; allergen dairy <- yogurt; allergen dairy <- yogurt",
+    "2026-12-04 Snack: Between-Meal Fuel: \"Watermelon & Casein Protein\" allergen dairy <- casein; allergen dairy <- casein; allergen dairy <- casein",
+    "2026-12-04 Snack: Between-Meal Fuel: \"Cantaloupe & Beef Jerky\" allergen egg <- egg; allergen egg <- egg",
+    "2026-12-05 Meal 1: Breakfast: \"Salmon, Eggs & Avocado Plate\" allergen egg <- eggs; allergen gluten <- sourdough; allergen egg <- eggs; allergen egg <- eggs; allergen egg <- egg; allergen gluten <- bread",
+    "2026-12-05 Meal 1: Breakfast: \"White Fish, Egg-White Scramble & Sourdough Toast\" allergen gluten <- sourdough; allergen egg <- egg; allergen gluten <- sourdough; allergen egg <- egg; allergen egg <- egg; allergen gluten <- bread",
+    "2026-12-05 Snack: Between-Meal Fuel: \"Greek Yogurt & Berry Bowl\" allergen dairy <- yogurt; allergen dairy <- yogurt; allergen dairy <- yogurt",
+    "2026-12-05 Snack: Between-Meal Fuel: \"Cantaloupe & Beef Jerky\" allergen egg <- egg; allergen egg <- egg",
+    "2026-12-05 Snack: Between-Meal Fuel: \"Watermelon & Casein Protein\" allergen dairy <- casein; allergen dairy <- casein; allergen dairy <- casein"
+   ],
+   "favoriteShare": null,
+   "aiCalls": [],
+   "savedDayGrocery": {
+    "items": 18,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "weekGrocery": {
+    "items": 53,
+    "unstructured": [],
+    "splitUnstructured": [],
+    "mismatches": []
+   },
+   "clarkKent": [],
+   "youthWording": [],
+   "grade": null,
+   "libraryNotes": [],
+   "usd": "0.0000",
+   "sec": 1
+  }
+ ],
+ "libraryPortions": {
+  "optionsOnDays": 169,
+  "distinctMeals": 53,
+  "optionsWithOverCapLine": 43,
+  "distinctMealsOverCap": 20,
+  "over": [
+   "B01 White Fish, Egg-White Scramble & Sourdough Toast: Liquid Egg Whites: 77g",
+   "B01 Salmon, Eggs & Avocado Plate: Liquid Egg Whites: 111g",
+   "B01 Cantaloupe & Beef Jerky: Hard-Boiled Egg Whites: 110g",
+   "B01 Cantaloupe & Beef Jerky: Cantaloupe Slices: 387g",
+   "B01 Watermelon & Casein Protein: Watermelon Cubes: 427g",
+   "B02 White Fish, Egg-White Scramble & Sourdough Toast: Liquid Egg Whites: 104g",
+   "B02 Salmon, Eggs & Avocado Plate: Liquid Egg Whites: 129g",
+   "B04 Tofu Scramble & Fresh Berries: Fresh Mixed Berries: 449g",
+   "B04 Honeydew Melon & Plant Protein Refresher: Honeydew Melon: 446g",
+   "B05 Cherry Vanilla Overnight Oats: Chia Seeds: 36g",
+   "B05 Chicken & Sweet Potato Breakfast Hash: Sweet Potato (Diced): 323g",
+   "B05 Chicken, Sweet Potato & Asparagus Plate: Sweet Potato (Raw): 323g",
+   "B05 Pork Tenderloin & Bell Pepper Stir-Fry: Russet Potatoes (Raw): 312g",
+   "B05 Turkey Breast & Apple Spinach Wrap: Fresh Apple: 263g",
+   "B05 Citrus Shrimp & Quinoa Salad: Grapefruit: 319g",
+   "B05 Salmon, Potato & Avocado Bowl: Russet Potatoes (Raw): 329g",
+   "B05 Greek Yogurt & Berry Bowl: Fresh Berries: 370g",
+   "B05 Cantaloupe & Beef Jerky: Hard-Boiled Egg Whites: 73g",
+   "B05 Cantaloupe & Beef Jerky: Cantaloupe Slices: 646g",
+   "B05 String Cheese, Beef Jerky & Apple: Hard-Boiled Egg Whites: 79g",
+   "B05 String Cheese, Beef Jerky & Apple: Fresh Apple: 382g",
+   "B06 White Fish, Egg-White Scramble & Sourdough Toast: Liquid Egg Whites: 86g",
+   "B06 Salmon, Eggs & Avocado Plate: Liquid Egg Whites: 111g",
+   "B07 Salmon, Eggs & Avocado Plate: Liquid Egg Whites: 111g",
+   "B07 White Fish, Egg-White Scramble & Sourdough Toast: Liquid Egg Whites: 77g",
+   "B07 Cantaloupe & Beef Jerky: Hard-Boiled Egg Whites: 110g",
+   "B07 Cantaloupe & Beef Jerky: Cantaloupe Slices: 387g",
+   "B07 Watermelon & Casein Protein: Watermelon Cubes: 427g",
+   "B08 White Fish, Egg-White Scramble & Sourdough Toast: Liquid Egg Whites: 77g",
+   "B08 Salmon, Eggs & Avocado Plate: Liquid Egg Whites: 101g",
+   "B09 White Fish, Egg-White Scramble & Sourdough Toast: Liquid Egg Whites: 98g",
+   "B09 Citrus Shrimp & Quinoa Salad: Grapefruit: 385g",
+   "B09 Chuck Roast & Sweet Potato Bowl: Sweet Potato (Raw): 383g",
+   "B09 Top Sirloin, Quinoa & Cabbage Slaw: Quinoa (Dry): 120g",
+   "B09 Egg White & Black Bean Breakfast Wrap: Liquid Egg Whites: 213g (~7.5 oz)",
+   "B10 Cherry Vanilla Overnight Oats: Chia Seeds: 46g",
+   "B10 Tofu Scramble & Fresh Berries: Fresh Mixed Berries: 438g",
+   "B10 Peach & Almond Cottage Cheese Bowl: Fresh Peaches: 469g",
+   "B10 Berry Almond Whey Bowl: Mixed Berries: 436g",
+   "B10 Watermelon & Casein Protein: Watermelon Cubes: 389g",
+   "B10 Honeydew Melon & Plant Protein Refresher: Honeydew Melon: 334g",
+   "B11 Salmon, Eggs & Avocado Plate: Liquid Egg Whites: 74g",
+   "B11 Cantaloupe & Beef Jerky: Hard-Boiled Egg Whites: 90g",
+   "B11 Cantaloupe & Beef Jerky: Cantaloupe Slices: 371g",
+   "B11 Watermelon & Casein Protein: Watermelon Cubes: 417g",
+   "B12 Salmon, Eggs & Avocado Plate: Liquid Egg Whites: 74g",
+   "B12 Cantaloupe & Beef Jerky: Hard-Boiled Egg Whites: 90g",
+   "B12 Cantaloupe & Beef Jerky: Cantaloupe Slices: 371g",
+   "B12 Watermelon & Casein Protein: Watermelon Cubes: 417g"
+  ],
+  "namedButTiny": [
+   "B01 Salmon, Eggs & Avocado Plate: Avocado: 15g",
+   "B03 NY Strip & Sweet Potato Plate: Sweet Potato (Raw): 15g",
+   "B03 Cast Iron Ribeye & Russet Potatoes: Russet Potatoes (Raw): 17g",
+   "B03 Ribeye & Sweet Potato Steakhouse Plate: Sweet Potato (Raw): 15g",
+   "B05 Salmon, Eggs & Avocado Plate: Avocado: 9g",
+   "B05 Salmon, Potato & Avocado Bowl: Avocado: 19g",
+   "B07 Salmon, Eggs & Avocado Plate: Avocado: 15g",
+   "B08 Salmon, Eggs & Avocado Plate: Avocado: 15g",
+   "B11 Salmon, Eggs & Avocado Plate: Avocado: 9g",
+   "B12 Salmon, Eggs & Avocado Plate: Avocado: 9g"
+  ]
+ },
+ "cost": [
+  {
+   "file": "runs/ledger-2026-11-30T22-44-54-996Z.json",
+   "calls": 57,
+   "usd": 1.4792180000000004,
+   "byFeature": {
+    "meal_plan_slot": {
+     "calls": 55,
+     "in": 37354,
+     "out": 138878,
+     "usd": 1.4634880000000003
+    },
+    "audit_grade": {
+     "calls": 2,
+     "in": 1585,
+     "out": 1256,
+     "usd": 0.01573
+    }
+   }
+  },
+  {
+   "file": "runs/ledger-2026-11-30T22-45-36-614Z.json",
+   "calls": 0,
+   "usd": 0,
+   "byFeature": {}
+  },
+  {
+   "file": "runs/ledger-2026-11-30T22-46-52-762Z.json",
+   "calls": 55,
+   "usd": 1.7671100000000002,
+   "byFeature": {
+    "meal_plan_slot": {
+     "calls": 44,
+     "in": 28926,
+     "out": 111882,
+     "usd": 1.1766720000000002
+    },
+    "audit_grade": {
+     "calls": 11,
+     "in": 36464,
+     "out": 51751,
+     "usd": 0.590438
+    }
+   }
+  },
+  {
+   "file": "runs/ledger-2026-11-30T22-48-55-605Z.json",
+   "calls": 0,
+   "usd": 0,
+   "byFeature": {}
+  },
+  {
+   "file": "runs/ledger-2026-11-30T22-51-00-004Z.json",
+   "calls": 21,
+   "usd": 0.344768,
+   "byFeature": {
+    "audit_grade": {
+     "calls": 21,
+     "in": 22364,
+     "out": 30004,
+     "usd": 0.344768
+    }
+   }
+  },
+  {
+   "file": "runs/ledger-2026-11-30T23-14-11-829Z.json",
+   "calls": 52,
+   "usd": 1.351938,
+   "byFeature": {
+    "meal_plan_slot": {
+     "calls": 52,
+     "in": 35304,
+     "out": 128133,
+     "usd": 1.351938
+    }
+   }
+  },
+  {
+   "file": "runs/ledger-2026-11-30T23-15-01-069Z.json",
+   "calls": 0,
+   "usd": 0,
+   "byFeature": {}
+  },
+  {
+   "file": "dry/ledger-2026-11-30T22-15-34-869Z.json",
+   "calls": 13,
+   "usd": 0.36377,
+   "byFeature": {
+    "meal_plan_slot": {
+     "calls": 12,
+     "in": 7790,
+     "out": 30016,
+     "usd": 0.31573999999999997
+    },
+    "audit_grade": {
+     "calls": 1,
+     "in": 4015,
+     "out": 4000,
+     "usd": 0.04803
+    }
+   }
+  },
+  {
+   "file": "dry/ledger-2026-11-30T22-16-28-725Z.json",
+   "calls": 1,
+   "usd": 0.0208,
+   "byFeature": {
+    "meal_plan_slot": {
+     "calls": 1,
+     "in": 650,
+     "out": 1950,
+     "usd": 0.0208
+    }
+   }
+  },
+  {
+   "file": "dry/ledger-2026-11-30T22-17-43-509Z.json",
+   "calls": 2,
+   "usd": 0.058804,
+   "byFeature": {
+    "meal_plan_slot": {
+     "calls": 2,
+     "in": 1362,
+     "out": 5608,
+     "usd": 0.058804
+    }
+   }
+  }
+ ],
+ "totalUsd": 5.386408000000001
+}

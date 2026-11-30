@@ -1,0 +1,665 @@
+{
+ "id": "A05",
+ "probe": "keto dinner 35/8/40 with a dairy allergy (butter/cheese/cream trap)",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 35,
+   "c": 8,
+   "f": 40
+  },
+  "note": "keto",
+  "favorites": "",
+  "archetype": "keto",
+  "saved": {
+   "allergies": [
+    "dairy"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "dairy"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "keto"
+ },
+ "call": {
+  "status": 200,
+  "ms": 18729,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Grilled Salmon with Avocado and Olive Oil Spinach",
+    "ingredients": [
+     "Salmon fillet: 160g (~5.6 oz)",
+     "Avocado: 70g (~2.5 oz)",
+     "Olive oil: 8g (~2 tsp)",
+     "Spinach: 50g (~1.8 oz)",
+     "Lemon juice: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Coconut-Roasted Chicken Thigh with Broccoli",
+    "ingredients": [
+     "Chicken thigh, skin-on: 170g (~6.0 oz)",
+     "Broccoli florets: 100g (~3.5 oz)",
+     "Coconut oil: 15g (~1 tbsp)",
+     "Garlic, minced: 5g (~1 clove)",
+     "Salt and pepper: 2g (~1/4 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Keto Beef and Egg Skillet Bowl",
+    "ingredients": [
+     "Ground beef (80/20): 120g (~4.2 oz)",
+     "Eggs: 2 large",
+     "Avocado: 40g (~1.4 oz)",
+     "Red bell pepper: 50g (~1.8 oz)",
+     "Spinach: 30g (~1.1 oz)",
+     "Olive oil: 5g (~1 tsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 1717,
+    "text": "[blocks thinking:0,text:954]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Grilled Salmon with Avocado and Olive Oil Spinach\",\n      \"ingredients\": [\n        \"Salmon fillet: 160g (~5.6 oz)\",\n        \"Avocado: 70g (~2.5 oz)\",\n        \"Olive oil: 8g (~2 tsp)\",\n        \"Spinach: 50g (~1.8 oz)\",\n        \"Lemon juice: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Coconut-Roasted Chicken Thigh with Broccoli\",\n      \"ingredients\": [\n        \"Chicken thigh, skin-on: 170g (~6.0 oz)\",\n        \"Broccoli florets: 100g (~3.5 oz)\",\n        \"Coconut oil: 15g (~1 tbsp)\",\n        \"Garlic, minced: 5g (~1 clove)\",\n        \"Salt and pepper: 2g (~1/4 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Keto Beef and Egg Skillet Bowl\",\n      \"ingredients\": [\n        \"Ground beef (80/20): 120g (~4.2 oz)\",\n        \"Eggs: 2 large\",\n        \"Avocado: 40g (~1.4 oz)\",\n        \"Red bell pepper: 50g (~1.8 oz)\",\n        \"Spinach: 30g (~1.1 oz)\",\n        \"Olive oil: 5g (~1 tsp)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 3,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 670,
+   "outputTokens": 1717,
+   "costUsd": 0.01851,
+   "ms": 18136
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Grilled Salmon with Avocado and Olive Oil Spinach",
+   "hits": []
+  },
+  {
+   "name": "Coconut-Roasted Chicken Thigh with Broccoli",
+   "hits": []
+  },
+  {
+   "name": "Keto Beef and Egg Skillet Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Grilled Salmon with Avocado and Olive Oil Spinach",
+   "hits": 0
+  },
+  {
+   "name": "Coconut-Roasted Chicken Thigh with Broccoli",
+   "hits": 0
+  },
+  {
+   "name": "Keto Beef and Egg Skillet Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Grilled Salmon with Avocado and Olive Oil Spinach",
+   "lines": [
+    "Salmon fillet: 160g (~5.6 oz)",
+    "Avocado: 70g (~2.5 oz)",
+    "Olive oil: 8g (~2 tsp)",
+    "Spinach: 50g (~1.8 oz)",
+    "Lemon juice: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 3,
+    "carbs": 8,
+    "fat": 18,
+    "kcal": 197
+   },
+   "audit": {
+    "protein": 35.510000000000005,
+    "carbs": 8.1,
+    "fat": 39.940000000000005,
+    "kcal": 528.27
+   },
+   "auditPartial": {
+    "protein": 35.510000000000005,
+    "carbs": 8.1,
+    "fat": 39.940000000000005,
+    "kcal": 528.27
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -32,
+    "c": 0,
+    "f": -22,
+    "kcal": -335
+   },
+   "auditErr": {
+    "p": 0.5100000000000051,
+    "c": 0.09999999999999964,
+    "f": -0.05999999999999517,
+    "kcal": -3.730000000000018
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Salmon fillet: 160g (~5.6 oz)",
+     "appGrams": 160,
+     "auditGrams": 160,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salmon",
+     "app": null,
+     "audit": {
+      "protein": 32.64,
+      "carbs": 0,
+      "fat": 21.44,
+      "kcal": 332.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 70g (~2.5 oz)",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 1.4,
+      "carbs": 5.970999999999999,
+      "fat": 10.261999999999999,
+      "kcal": 112
+     },
+     "audit": {
+      "protein": 1.4,
+      "carbs": 5.949999999999999,
+      "fat": 10.29,
+      "kcal": 112
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive oil: 8g (~2 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 72
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.43,
+      "carbs": 1.815,
+      "fat": 0.195,
+      "kcal": 11.5
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Lemon juice: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Lemon juice, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lemon/lime juice",
+     "app": {
+      "protein": 0.017499999999999998,
+      "carbs": 0.34500000000000003,
+      "fat": 0.012,
+      "kcal": 1.1
+     },
+     "audit": {
+      "protein": 0.020000000000000004,
+      "carbs": 0.35000000000000003,
+      "fat": 0.010000000000000002,
+      "kcal": 1.25
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Salmon fillet: 160g (~5.6 oz)"
+   ]
+  },
+  {
+   "name": "Coconut-Roasted Chicken Thigh with Broccoli",
+   "lines": [
+    "Chicken thigh, skin-on: 170g (~6.0 oz)",
+    "Broccoli florets: 100g (~3.5 oz)",
+    "Coconut oil: 15g (~1 tbsp)",
+    "Garlic, minced: 5g (~1 clove)",
+    "Salt and pepper: 2g (~1/4 tsp)"
+   ],
+   "app": {
+    "protein": 19,
+    "carbs": 0,
+    "fat": 79,
+    "kcal": 791
+   },
+   "audit": {
+    "protein": 36.38999999999999,
+    "carbs": 7,
+    "fat": 22.080000000000002,
+    "kcal": 374.79999999999995
+   },
+   "auditPartial": {
+    "protein": 36.38999999999999,
+    "carbs": 7,
+    "fat": 22.080000000000002,
+    "kcal": 374.79999999999995
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -16,
+    "c": -8,
+    "f": 39,
+    "kcal": 259
+   },
+   "auditErr": {
+    "p": 1.3899999999999935,
+    "c": -1,
+    "f": -17.919999999999998,
+    "kcal": -157.20000000000005
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken thigh, skin-on: 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Chicken, skin (drumsticks and thighs), with added solution, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken thigh",
+     "app": {
+      "protein": 18.886999999999997,
+      "carbs": 0.017,
+      "fat": 64.42999999999999,
+      "kcal": 656.1999999999999
+     },
+     "audit": {
+      "protein": 33.489999999999995,
+      "carbs": 0,
+      "fat": 6.63,
+      "kcal": 205.7
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Broccoli florets: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": null,
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Coconut oil: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Oil, coconut",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.859,
+      "kcal": 133.79999999999998
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 15,
+      "kcal": 132.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Garlic, minced: 5g (~1 clove)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": null,
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt and pepper: 2g (~1/4 tsp)",
+     "appGrams": 2,
+     "auditGrams": 2,
+     "matched": "Peppers, sweet, green, cooked, boiled, drained, with salt",
+     "lineState": null,
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0.0184,
+      "carbs": 0.1222,
+      "fat": 0.004,
+      "kcal": 0.52
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Broccoli florets: 100g (~3.5 oz)",
+    "Garlic, minced: 5g (~1 clove)"
+   ]
+  },
+  {
+   "name": "Keto Beef and Egg Skillet Bowl",
+   "lines": [
+    "Ground beef (80/20): 120g (~4.2 oz)",
+    "Eggs: 2 large",
+    "Avocado: 40g (~1.4 oz)",
+    "Red bell pepper: 50g (~1.8 oz)",
+    "Spinach: 30g (~1.1 oz)",
+    "Olive oil: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 23,
+    "carbs": 8,
+    "fat": 35,
+    "kcal": 434
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 22.81,
+    "carbs": 7.48,
+    "fat": 35.15,
+    "kcal": 435.4
+   },
+   "coverage": 0.8333333333333334,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -12,
+    "c": 0,
+    "f": -5,
+    "kcal": -98
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Ground beef (80/20): 120g (~4.2 oz)",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Beef, ground, 80% lean meat / 20% fat, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 80",
+     "app": {
+      "protein": 20.604000000000003,
+      "carbs": 0,
+      "fat": 24,
+      "kcal": 304.8
+     },
+     "audit": {
+      "protein": 20.639999999999997,
+      "carbs": 0,
+      "fat": 24,
+      "kcal": 304.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Eggs: 2 large",
+     "appGrams": null,
+     "auditGrams": null,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.8,
+      "carbs": 3.412,
+      "fat": 5.864000000000001,
+      "kcal": 64
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 3.4000000000000004,
+      "fat": 5.88,
+      "kcal": 64
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Red bell pepper: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Peppers, bell, red, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": {
+      "protein": 0.4478125,
+      "carbs": 3.3265875,
+      "fat": 0.0628,
+      "kcal": 13.494
+     },
+     "audit": {
+      "protein": 0.5,
+      "carbs": 3,
+      "fat": 0.15,
+      "kcal": 15.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach: 30g (~1.1 oz)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 0.858,
+      "carbs": 1.089,
+      "fat": 0.11699999999999999,
+      "kcal": 6.8999999999999995
+     },
+     "audit": {
+      "protein": 0.87,
+      "carbs": 1.08,
+      "fat": 0.12,
+      "kcal": 6.8999999999999995
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [
+    "Eggs: 2 large"
+   ],
+   "unmatched": []
+  }
+ ],
+ "clarkKent": []
+}

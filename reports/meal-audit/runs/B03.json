@@ -1,0 +1,1872 @@
+{
+ "id": "B03",
+ "probe": "keto 2,000 kcal (140 P / 25 C / 150 F), 3 meals + snack; AI Suggest All",
+ "rationale": "Built from Sam's standing target: 2,010 kcal · 140 P · 25 C · 150 F.",
+ "archetype": "keto",
+ "favoritesUsed": "",
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "keto"
+ },
+ "libraryNotes": [],
+ "expectedMeals": 4,
+ "day": [
+  {
+   "bucket": "daily",
+   "title": "Meal 1: Breakfast",
+   "target": {
+    "p": 40,
+    "c": 7,
+    "f": 43
+   },
+   "options": [
+    {
+     "name": "Salmon, Eggs & Avocado Plate",
+     "source": "library",
+     "key": "t:b_salmon_eggs_avocado",
+     "lines": [
+      "Preparation: Pan-sear the salmon fillet. Scramble the whole eggs with the egg whites and serve with sliced avocado.",
+      "Atlantic Salmon: 108g (~3.8 oz)",
+      "Whole Eggs: 2 large",
+      "Liquid Egg Whites: 50g",
+      "Avocado: 49g",
+      "Olive Oil: 2.7 tsp"
+     ],
+     "macros": {
+      "protein": 41,
+      "carbs": 5,
+      "fat": 43,
+      "kcal": 575
+     },
+     "audit": {
+      "protein": 41.062,
+      "carbs": 5.215,
+      "fat": 43.275000000000006,
+      "kcal": 578.12
+     },
+     "hits": []
+    },
+    {
+     "name": "Ribeye & Fried Eggs",
+     "source": "library",
+     "key": "t:b_ribeye_eggs_carnivore",
+     "lines": [
+      "Preparation: Sear ribeye in a cast-iron skillet. Fry eggs in the rendered fat. Season with sea salt.",
+      "Ribeye Steak (Raw): 113g (~4.0 oz)",
+      "Whole Eggs: 3 large",
+      "Butter: 1.7 tsp"
+     ],
+     "macros": {
+      "protein": 40,
+      "carbs": 1,
+      "fat": 41,
+      "kcal": 537
+     },
+     "audit": {
+      "protein": 41.56975,
+      "carbs": 1.0577499999999997,
+      "fat": 38.6075,
+      "kcal": 524.3175
+     },
+     "hits": []
+    }
+   ],
+   "shortfall": 1,
+   "leftOutForRules": 0
+  },
+  {
+   "bucket": "daily",
+   "title": "Meal 2: Lunch",
+   "target": {
+    "p": 40,
+    "c": 7,
+    "f": 42
+   },
+   "options": [
+    {
+     "name": "80/20 Beef & Cabbage Bowl",
+     "source": "library",
+     "key": "t:l_ground_beef_cabbage_bowl_keto",
+     "lines": [
+      "Preparation: Brown 80/20 ground beef in a skillet. Add shredded green cabbage and sauté until tender. Season with salt, pepper, and garlic.",
+      "80/20 Ground Beef: 229g (~8.1 oz)",
+      "Green Cabbage (Shredded): 150g"
+     ],
+     "macros": {
+      "protein": 42,
+      "carbs": 9,
+      "fat": 45,
+      "kcal": 604
+     },
+     "audit": {
+      "protein": 41.338,
+      "carbs": 8.7,
+      "fat": 45.949999999999996,
+      "kcal": 619.16
+     },
+     "hits": []
+    },
+    {
+     "name": "80/20 Ground Beef Patties",
+     "source": "library",
+     "key": "t:l_ground_beef_patties_carnivore",
+     "lines": [
+      "Preparation: Form ground beef into patties and pan-sear. Season generously with coarse sea salt.",
+      "80/20 Ground Beef (Raw): 229g (~8.1 oz)"
+     ],
+     "macros": {
+      "protein": 40,
+      "carbs": 0,
+      "fat": 44,
+      "kcal": 560
+     },
+     "audit": {
+      "protein": 39.388,
+      "carbs": 0,
+      "fat": 45.8,
+      "kcal": 581.66
+     },
+     "hits": []
+    },
+    {
+     "name": "NY Strip & Sweet Potato Plate",
+     "source": "library",
+     "key": "t:l_ny_strip_sweet_potato_plate",
+     "lines": [
+      "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
+      "NY Strip (Raw): 185g (~6.5 oz)",
+      "Sweet Potato (Raw): 15g",
+      "Asparagus: 100g",
+      "Butter: 3.3 tsp"
+     ],
+     "macros": {
+      "protein": 41,
+      "carbs": 7,
+      "fat": 41,
+      "kcal": 559
+     },
+     "audit": {
+      "protein": 39.57524300000001,
+      "carbs": 6.930027,
+      "fat": 41.88687,
+      "kcal": 556.89359
+     },
+     "hits": [
+      {
+       "kind": "diet",
+       "label": "keto",
+       "matched": "potato",
+       "line": "NY Strip & Sweet Potato Plate",
+       "certain": true
+      },
+      {
+       "kind": "diet",
+       "label": "keto",
+       "matched": "potato",
+       "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
+       "certain": true
+      },
+      {
+       "kind": "diet",
+       "label": "keto",
+       "matched": "potato",
+       "line": "Sweet Potato (Raw): 15g",
+       "certain": true
+      }
+     ]
+    },
+    {
+     "name": "Cheesy Beef Lettuce Wraps",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Ground Beef (85% lean): 160g (~5.6 oz)",
+      "Cheddar Cheese: 30g (~1 oz)",
+      "Sour Cream: 20g (~1.3 tbsp)",
+      "Romaine Lettuce Leaves: 50g (~2 leaves)"
+     ],
+     "macros": {
+      "protein": 36,
+      "carbs": 3,
+      "fat": 43,
+      "kcal": 553
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Cheesy Beef Lettuce Wraps",
+      "lines": [
+       "Ground Beef (85% lean): 160g (~5.6 oz)",
+       "Cheddar Cheese: 30g (~1 oz)",
+       "Sour Cream: 20g (~1.3 tbsp)",
+       "Romaine Lettuce Leaves: 50g (~2 leaves)"
+      ],
+      "app": {
+       "protein": 36,
+       "carbs": 3,
+       "fat": 43,
+       "kcal": 553
+      },
+      "audit": {
+       "protein": 38.290000000000006,
+       "carbs": 3.07,
+       "fat": 37.63,
+       "kcal": 512.6
+      },
+      "auditPartial": {
+       "protein": 38.290000000000006,
+       "carbs": 3.07,
+       "fat": 37.63,
+       "kcal": 512.6
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": false,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": false,
+       "f": false,
+       "kcal": true
+      },
+      "appErr": {
+       "p": -4,
+       "c": -4,
+       "f": 1,
+       "kcal": -13
+      },
+      "auditErr": {
+       "p": -1.7099999999999937,
+       "c": -3.93,
+       "f": -4.369999999999997,
+       "kcal": -53.39999999999998
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Ground Beef (85% lean): 160g (~5.6 oz)",
+        "appGrams": 160,
+        "auditGrams": 160,
+        "matched": "Beef, Australian, imported, grass-fed, ground, 85% lean / 15% fat, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "ground beef 85",
+        "app": {
+         "protein": 28.352,
+         "carbs": 0,
+         "fat": 28.992000000000004,
+         "kcal": 382.40000000000003
+        },
+        "audit": {
+         "protein": 29.760000000000005,
+         "carbs": 0,
+         "fat": 24,
+         "kcal": 344
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Cheddar Cheese: 30g (~1 oz)",
+        "appGrams": 30,
+        "auditGrams": 30,
+        "matched": "Cheese, cheddar",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "cheddar",
+        "app": {
+         "protein": 6.99,
+         "carbs": 0.732,
+         "fat": 10.2,
+         "kcal": 122.39999999999999
+        },
+        "audit": {
+         "protein": 7.35,
+         "carbs": 0.44999999999999996,
+         "fat": 9.6,
+         "kcal": 120
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Sour Cream: 20g (~1.3 tbsp)",
+        "appGrams": 20,
+        "auditGrams": 20,
+        "matched": "Cream, sour, cultured",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "sour cream",
+        "app": {
+         "protein": 0.488,
+         "carbs": 0.926,
+         "fat": 3.8700000000000006,
+         "kcal": 39.6
+        },
+        "audit": {
+         "protein": 0.48,
+         "carbs": 0.9199999999999999,
+         "fat": 3.88,
+         "kcal": 39.6
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Romaine Lettuce Leaves: 50g (~2 leaves)",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Lettuce, cos or romaine, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "lettuce",
+        "app": {
+         "protein": 0.615,
+         "carbs": 1.645,
+         "fat": 0.15,
+         "kcal": 8.5
+        },
+        "audit": {
+         "protein": 0.7,
+         "carbs": 1.7,
+         "fat": 0.15,
+         "kcal": 9
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
+    }
+   ],
+   "shortfall": 0,
+   "leftOutForRules": 0
+  },
+  {
+   "bucket": "daily",
+   "title": "Meal 3: Dinner & Recovery",
+   "target": {
+    "p": 39,
+    "c": 7,
+    "f": 42
+   },
+   "options": [
+    {
+     "name": "Flank Steak & Butter",
+     "source": "library",
+     "key": "t:d_flank_steak_butter_carnivore",
+     "lines": [
+      "Preparation: Sear flank steak to desired doneness, let rest, and slice against the grain. Top with melted grass-fed butter.",
+      "Flank Steak (Raw): 193g (~6.8 oz)",
+      "Butter: 6.3 tsp"
+     ],
+     "macros": {
+      "protein": 39,
+      "carbs": 0,
+      "fat": 41,
+      "kcal": 526
+     },
+     "audit": {
+      "protein": 41.7497,
+      "carbs": 0.0283,
+      "fat": 34.503,
+      "kcal": 473.111
+     },
+     "hits": []
+    },
+    {
+     "name": "Cast Iron Ribeye & Russet Potatoes",
+     "source": "library",
+     "key": "t:d_ribeye_potatoes",
+     "lines": [
+      "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
+      "Ribeye Steak (Raw): 192g (~6.8 oz)",
+      "Russet Potatoes (Raw): 17g",
+      "Asparagus Spears: 100g",
+      "Butter: 1.6 tsp"
+     ],
+     "macros": {
+      "protein": 39,
+      "carbs": 7,
+      "fat": 41,
+      "kcal": 553
+     },
+     "audit": {
+      "protein": 41.00444900000001,
+      "carbs": 6.882161,
+      "fat": 36.63741,
+      "kcal": 516.43437
+     },
+     "hits": [
+      {
+       "kind": "diet",
+       "label": "keto",
+       "matched": "potatoes",
+       "line": "Cast Iron Ribeye & Russet Potatoes",
+       "certain": true
+      },
+      {
+       "kind": "diet",
+       "label": "keto",
+       "matched": "potatoes",
+       "line": "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
+       "certain": true
+      },
+      {
+       "kind": "diet",
+       "label": "keto",
+       "matched": "potatoes",
+       "line": "Russet Potatoes (Raw): 17g",
+       "certain": true
+      }
+     ]
+    },
+    {
+     "name": "Ribeye & Sweet Potato Steakhouse Plate",
+     "source": "library",
+     "key": "t:d_ribeye_sweet_potato_steakhouse",
+     "lines": [
+      "Preparation: Sear ribeye in a cast-iron skillet, basting with butter. Roast cubed sweet potato and asparagus.",
+      "Ribeye Steak (Raw): 199g (~7.0 oz)",
+      "Sweet Potato (Raw): 15g",
+      "Asparagus: 100g",
+      "Butter: 1.2 tsp"
+     ],
+     "macros": {
+      "protein": 40,
+      "carbs": 7,
+      "fat": 41,
+      "kcal": 557
+     },
+     "audit": {
+      "protein": 42.289122,
+      "carbs": 6.920458,
+      "fat": 36.375980000000006,
+      "kcal": 519.78386
+     },
+     "hits": [
+      {
+       "kind": "diet",
+       "label": "keto",
+       "matched": "potato",
+       "line": "Ribeye & Sweet Potato Steakhouse Plate",
+       "certain": true
+      },
+      {
+       "kind": "diet",
+       "label": "keto",
+       "matched": "potato",
+       "line": "Preparation: Sear ribeye in a cast-iron skillet, basting with butter. Roast cubed sweet potato and asparagus.",
+       "certain": true
+      },
+      {
+       "kind": "diet",
+       "label": "keto",
+       "matched": "potato",
+       "line": "Sweet Potato (Raw): 15g",
+       "certain": true
+      }
+     ]
+    }
+   ],
+   "shortfall": 0,
+   "leftOutForRules": 0
+  },
+  {
+   "bucket": "daily",
+   "title": "Snack: Between-Meal Fuel",
+   "target": {
+    "p": 21,
+    "c": 4,
+    "f": 23
+   },
+   "options": [
+    {
+     "name": "Steak Bites & Hard-Boiled Eggs",
+     "source": "library",
+     "key": "t:s_steak_bites_eggs_carnivore",
+     "lines": [
+      "Preparation: Sear ribeye bites in butter and season with sea salt. Serve warm with hard-boiled eggs.",
+      "Ribeye (Raw): 79g (~2.8 oz)",
+      "Hard-Boiled Eggs: 1 large",
+      "Butter: 0.7 tsp"
+     ],
+     "macros": {
+      "protein": 21,
+      "carbs": 0,
+      "fat": 22,
+      "kcal": 283
+     },
+     "audit": {
+      "protein": 22.129250000000003,
+      "carbs": 0.35324999999999995,
+      "fat": 20.2225,
+      "kcal": 274.5525
+     },
+     "hits": []
+    },
+    {
+     "name": "Beef Jerky & Hard-Boiled Eggs",
+     "source": "library",
+     "key": "t:s_jerky_eggs_carnivore",
+     "lines": [
+      "Preparation: Ready-to-eat. Pair beef jerky with hard-boiled eggs and a handful of macadamia nuts, and a pinch of sea salt.",
+      "Hard-Boiled Eggs: 2 large",
+      "Beef Jerky: 29g",
+      "Raw Macadamia Nuts: 9g"
+     ],
+     "macros": {
+      "protein": 23,
+      "carbs": 5,
+      "fat": 24,
+      "kcal": 326
+     },
+     "audit": {
+      "protein": 22.880999999999997,
+      "carbs": 5.132,
+      "fat": 24.145999999999997,
+      "kcal": 330.52
+     },
+     "hits": []
+    }
+   ],
+   "shortfall": 1,
+   "leftOutForRules": 0
+  }
+ ],
+ "aiCalls": [
+  {
+   "meal": "Meal 1: Breakfast",
+   "status": 502,
+   "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+   "seen": 0,
+   "droppedForPreferences": 0,
+   "droppedForMacros": 0,
+   "droppedUnverified": 0,
+   "droppedByBrowser": 0,
+   "fallback": 0,
+   "ms": 64584,
+   "costUsd": 0.064064
+  },
+  {
+   "meal": "Meal 2: Lunch",
+   "status": 200,
+   "error": null,
+   "seen": 1,
+   "droppedForPreferences": 0,
+   "droppedForMacros": 1,
+   "droppedUnverified": 1,
+   "droppedByBrowser": 0,
+   "fallback": 0,
+   "ms": 20319,
+   "costUsd": 0.02178
+  },
+  {
+   "meal": "Meal 3: Dinner & Recovery",
+   "status": 200,
+   "error": null,
+   "seen": 0,
+   "droppedForPreferences": 0,
+   "droppedForMacros": 1,
+   "droppedUnverified": 2,
+   "droppedByBrowser": 0,
+   "fallback": 0,
+   "ms": 15333,
+   "costUsd": 0.01757
+  },
+  {
+   "meal": "Snack: Between-Meal Fuel",
+   "status": 200,
+   "error": null,
+   "seen": 0,
+   "droppedForPreferences": 0,
+   "droppedForMacros": 0,
+   "droppedUnverified": 3,
+   "droppedByBrowser": 0,
+   "fallback": 0,
+   "ms": 59167,
+   "costUsd": 0.055936
+  }
+ ],
+ "dayScores": [
+  {
+   "date": "2026-11-29",
+   "bucket": "daily",
+   "meals": 4,
+   "target": {
+    "calories": 2010,
+    "protein": 140,
+    "carbs": 25,
+    "fats": 150
+   },
+   "featured": {
+    "protein": 143,
+    "carbs": 14,
+    "fat": 151,
+    "kcal": 1988
+   },
+   "featuredAudit": {
+    "protein": 146.27895,
+    "carbs": 14.296549999999998,
+    "fat": 143.9505,
+    "kcal": 1944.9435
+   },
+   "kcalPct": -0.010945273631840797,
+   "proteinPct": 0.02142857142857143,
+   "emptyMeals": 0,
+   "shortMeals": 2
+  }
+ ],
+ "week": {
+  "days": [
+   {
+    "date": "2026-11-29",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2010,
+     "protein": 140,
+     "carbs": 25,
+     "fats": 150
+    },
+    "featured": {
+     "protein": 143,
+     "carbs": 14,
+     "fat": 151,
+     "kcal": 1988
+    },
+    "featuredAudit": {
+     "protein": 146.27895,
+     "carbs": 14.296549999999998,
+     "fat": 143.9505,
+     "kcal": 1944.9435
+    },
+    "kcalPct": -0.010945273631840797,
+    "proteinPct": 0.02142857142857143,
+    "emptyMeals": 0,
+    "shortMeals": 2
+   },
+   {
+    "date": "2026-11-30",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2010,
+     "protein": 140,
+     "carbs": 25,
+     "fats": 150
+    },
+    "featured": {
+     "protein": 143,
+     "carbs": 13,
+     "fat": 150,
+     "kcal": 1975
+    },
+    "featuredAudit": {
+     "protein": 142.741218,
+     "carbs": 13.142802,
+     "fat": 149.57062,
+     "kcal": 1977.43034
+    },
+    "kcalPct": -0.017412935323383085,
+    "proteinPct": 0.02142857142857143,
+    "emptyMeals": 0,
+    "shortMeals": 2
+   },
+   {
+    "date": "2026-12-01",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2010,
+     "protein": 140,
+     "carbs": 25,
+     "fats": 150
+    },
+    "featured": {
+     "protein": 142,
+     "carbs": 19,
+     "fat": 147,
+     "kcal": 1970
+    },
+    "featuredAudit": {
+     "protein": 143.77094200000002,
+     "carbs": 19.380437999999998,
+     "fat": 142.02178,
+     "kcal": 1926.00046
+    },
+    "kcalPct": -0.01990049751243781,
+    "proteinPct": 0.014285714285714285,
+    "emptyMeals": 0,
+    "shortMeals": 2
+   },
+   {
+    "date": "2026-12-02",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2010,
+     "protein": 140,
+     "carbs": 25,
+     "fats": 150
+    },
+    "featured": {
+     "protein": 144,
+     "carbs": 22,
+     "fat": 150,
+     "kcal": 2012
+    },
+    "featuredAudit": {
+     "protein": 144.500506,
+     "carbs": 21.805833999999997,
+     "fat": 148.90254,
+     "kcal": 2009.01978
+    },
+    "kcalPct": 0.0009950248756218905,
+    "proteinPct": 0.02857142857142857,
+    "emptyMeals": 0,
+    "shortMeals": 2
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2010,
+     "protein": 140,
+     "carbs": 25,
+     "fats": 150
+    },
+    "featured": {
+     "protein": 142,
+     "carbs": 12,
+     "fat": 150,
+     "kcal": 1975
+    },
+    "featuredAudit": {
+     "protein": 144.868372,
+     "carbs": 12.488707999999999,
+     "fat": 145.67348,
+     "kcal": 1954.11636
+    },
+    "kcalPct": -0.017412935323383085,
+    "proteinPct": 0.014285714285714285,
+    "emptyMeals": 0,
+    "shortMeals": 2
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2010,
+     "protein": 140,
+     "carbs": 25,
+     "fats": 150
+    },
+    "featured": {
+     "protein": 143,
+     "carbs": 13,
+     "fat": 147,
+     "kcal": 1948
+    },
+    "featuredAudit": {
+     "protein": 145.775693,
+     "carbs": 13.148076999999999,
+     "fat": 139.14337,
+     "kcal": 1884.84209
+    },
+    "kcalPct": -0.030845771144278607,
+    "proteinPct": 0.02142857142857143,
+    "emptyMeals": 0,
+    "shortMeals": 2
+   },
+   {
+    "date": "2026-12-05",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2010,
+     "protein": 140,
+     "carbs": 25,
+     "fats": 150
+    },
+    "featured": {
+     "protein": 143,
+     "carbs": 21,
+     "fat": 151,
+     "kcal": 2015
+    },
+    "featuredAudit": {
+     "protein": 145.533699,
+     "carbs": 21.150411,
+     "fat": 146.08491,
+     "kcal": 1988.26687
+    },
+    "kcalPct": 0.0024875621890547263,
+    "proteinPct": 0.02142857142857143,
+    "emptyMeals": 0,
+    "shortMeals": 2
+   }
+  ],
+  "meals": [
+   {
+    "date": "2026-11-29",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_salmon_eggs_avocado",
+    "options": [
+     "t:b_salmon_eggs_avocado",
+     "t:b_ribeye_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "bucket": "daily",
+    "title": "Meal 2: Lunch",
+    "featured": "t:l_ground_beef_cabbage_bowl_keto",
+    "options": [
+     "t:l_ground_beef_cabbage_bowl_keto",
+     "t:l_ground_beef_patties_carnivore",
+     "t:l_ny_strip_sweet_potato_plate"
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "bucket": "daily",
+    "title": "Meal 3: Dinner & Recovery",
+    "featured": "t:d_flank_steak_butter_carnivore",
+    "options": [
+     "t:d_flank_steak_butter_carnivore",
+     "t:d_ribeye_potatoes",
+     "t:d_ribeye_sweet_potato_steakhouse"
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "bucket": "daily",
+    "title": "Snack: Between-Meal Fuel",
+    "featured": "t:s_steak_bites_eggs_carnivore",
+    "options": [
+     "t:s_steak_bites_eggs_carnivore",
+     "t:s_jerky_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_ribeye_eggs_carnivore",
+    "options": [
+     "t:b_salmon_eggs_avocado",
+     "t:b_ribeye_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "bucket": "daily",
+    "title": "Meal 2: Lunch",
+    "featured": "t:l_ground_beef_patties_carnivore",
+    "options": [
+     "t:l_ground_beef_cabbage_bowl_keto",
+     "t:l_ground_beef_patties_carnivore",
+     "t:l_ny_strip_sweet_potato_plate"
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "bucket": "daily",
+    "title": "Meal 3: Dinner & Recovery",
+    "featured": "t:d_sirloin_sweet_potato_dinner_plate",
+    "options": [
+     "t:d_flank_steak_butter_carnivore",
+     "t:d_sirloin_sweet_potato_dinner_plate",
+     "t:d_chuck_roast_mash"
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "bucket": "daily",
+    "title": "Snack: Between-Meal Fuel",
+    "featured": "t:s_jerky_eggs_carnivore",
+    "options": [
+     "t:s_steak_bites_eggs_carnivore",
+     "t:s_jerky_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_salmon_eggs_avocado",
+    "options": [
+     "t:b_salmon_eggs_avocado",
+     "t:b_ribeye_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "bucket": "daily",
+    "title": "Meal 2: Lunch",
+    "featured": "t:l_ny_strip_sweet_potato_plate",
+    "options": [
+     "t:l_ground_beef_cabbage_bowl_keto",
+     "t:l_ground_beef_patties_carnivore",
+     "t:l_ny_strip_sweet_potato_plate"
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "bucket": "daily",
+    "title": "Meal 3: Dinner & Recovery",
+    "featured": "t:d_ribeye_potatoes",
+    "options": [
+     "t:d_flank_steak_butter_carnivore",
+     "t:d_ribeye_potatoes",
+     "t:d_ribeye_sweet_potato_steakhouse"
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "bucket": "daily",
+    "title": "Snack: Between-Meal Fuel",
+    "featured": "t:s_steak_bites_eggs_carnivore",
+    "options": [
+     "t:s_steak_bites_eggs_carnivore",
+     "t:s_jerky_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_ribeye_eggs_carnivore",
+    "options": [
+     "t:b_salmon_eggs_avocado",
+     "t:b_ribeye_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "bucket": "daily",
+    "title": "Meal 2: Lunch",
+    "featured": "t:l_ground_beef_cabbage_bowl_keto",
+    "options": [
+     "t:l_ground_beef_cabbage_bowl_keto",
+     "t:l_ground_beef_patties_carnivore",
+     "t:l_ny_strip_sweet_potato_plate"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "bucket": "daily",
+    "title": "Meal 3: Dinner & Recovery",
+    "featured": "t:d_chuck_roast_mash",
+    "options": [
+     "t:d_flank_steak_butter_carnivore",
+     "t:d_sirloin_sweet_potato_dinner_plate",
+     "t:d_chuck_roast_mash"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "bucket": "daily",
+    "title": "Snack: Between-Meal Fuel",
+    "featured": "t:s_jerky_eggs_carnivore",
+    "options": [
+     "t:s_steak_bites_eggs_carnivore",
+     "t:s_jerky_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_salmon_eggs_avocado",
+    "options": [
+     "t:b_salmon_eggs_avocado",
+     "t:b_ribeye_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 2: Lunch",
+    "featured": "t:l_ground_beef_patties_carnivore",
+    "options": [
+     "t:l_ground_beef_cabbage_bowl_keto",
+     "t:l_ground_beef_patties_carnivore",
+     "t:l_ny_strip_sweet_potato_plate"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 3: Dinner & Recovery",
+    "featured": "t:d_ribeye_sweet_potato_steakhouse",
+    "options": [
+     "t:d_flank_steak_butter_carnivore",
+     "t:d_ribeye_potatoes",
+     "t:d_ribeye_sweet_potato_steakhouse"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Snack: Between-Meal Fuel",
+    "featured": "t:s_steak_bites_eggs_carnivore",
+    "options": [
+     "t:s_steak_bites_eggs_carnivore",
+     "t:s_jerky_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_ribeye_eggs_carnivore",
+    "options": [
+     "t:b_salmon_eggs_avocado",
+     "t:b_ribeye_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "title": "Meal 2: Lunch",
+    "featured": "t:l_ny_strip_sweet_potato_plate",
+    "options": [
+     "t:l_ground_beef_cabbage_bowl_keto",
+     "t:l_ground_beef_patties_carnivore",
+     "t:l_ny_strip_sweet_potato_plate"
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "title": "Meal 3: Dinner & Recovery",
+    "featured": "t:d_flank_steak_butter_carnivore",
+    "options": [
+     "t:d_flank_steak_butter_carnivore",
+     "t:d_sirloin_sweet_potato_dinner_plate",
+     "t:d_chuck_roast_mash"
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "title": "Snack: Between-Meal Fuel",
+    "featured": "t:s_jerky_eggs_carnivore",
+    "options": [
+     "t:s_steak_bites_eggs_carnivore",
+     "t:s_jerky_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_salmon_eggs_avocado",
+    "options": [
+     "t:b_salmon_eggs_avocado",
+     "t:b_ribeye_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "bucket": "daily",
+    "title": "Meal 2: Lunch",
+    "featured": "t:l_ground_beef_cabbage_bowl_keto",
+    "options": [
+     "t:l_ground_beef_cabbage_bowl_keto",
+     "t:l_ground_beef_patties_carnivore",
+     "t:l_ny_strip_sweet_potato_plate"
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "bucket": "daily",
+    "title": "Meal 3: Dinner & Recovery",
+    "featured": "t:d_ribeye_potatoes",
+    "options": [
+     "t:d_flank_steak_butter_carnivore",
+     "t:d_ribeye_potatoes",
+     "t:d_ribeye_sweet_potato_steakhouse"
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "bucket": "daily",
+    "title": "Snack: Between-Meal Fuel",
+    "featured": "t:s_steak_bites_eggs_carnivore",
+    "options": [
+     "t:s_steak_bites_eggs_carnivore",
+     "t:s_jerky_eggs_carnivore"
+    ]
+   }
+  ],
+  "distinctFeatured": 12,
+  "featuredSlots": 28,
+  "maxSameFeatured": 4,
+  "distinctOffered": 12,
+  "offeredSlots": 70,
+  "sameFeaturedConsecutive": 0,
+  "violations": [
+   {
+    "date": "2026-11-29",
+    "title": "Meal 2: Lunch",
+    "option": "NY Strip & Sweet Potato Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "NY Strip & Sweet Potato Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Cast Iron Ribeye & Russet Potatoes",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Cast Iron Ribeye & Russet Potatoes",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Russet Potatoes (Raw): 17g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Ribeye & Sweet Potato Steakhouse Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Ribeye & Sweet Potato Steakhouse Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Sear ribeye in a cast-iron skillet, basting with butter. Roast cubed sweet potato and asparagus.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "title": "Meal 2: Lunch",
+    "option": "NY Strip & Sweet Potato Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "NY Strip & Sweet Potato Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Sirloin & Sweet Potato Dinner Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sirloin & Sweet Potato Dinner Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Grill top sirloin steak to desired doneness. Roast cubed sweet potato and asparagus alongside.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Slow-Braised Chuck Roast & Mash",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Preparation: Trim the visible fat from the chuck roast and braise it in beef broth for 3-4 hours until fork-tender. Serve over mashed potatoes.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Russet Potatoes (Raw): 17g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "title": "Meal 2: Lunch",
+    "option": "NY Strip & Sweet Potato Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "NY Strip & Sweet Potato Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Cast Iron Ribeye & Russet Potatoes",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Cast Iron Ribeye & Russet Potatoes",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Russet Potatoes (Raw): 17g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Ribeye & Sweet Potato Steakhouse Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Ribeye & Sweet Potato Steakhouse Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Sear ribeye in a cast-iron skillet, basting with butter. Roast cubed sweet potato and asparagus.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "title": "Meal 2: Lunch",
+    "option": "NY Strip & Sweet Potato Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "NY Strip & Sweet Potato Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Sirloin & Sweet Potato Dinner Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sirloin & Sweet Potato Dinner Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Grill top sirloin steak to desired doneness. Roast cubed sweet potato and asparagus alongside.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Slow-Braised Chuck Roast & Mash",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Preparation: Trim the visible fat from the chuck roast and braise it in beef broth for 3-4 hours until fork-tender. Serve over mashed potatoes.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Russet Potatoes (Raw): 17g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "title": "Meal 2: Lunch",
+    "option": "NY Strip & Sweet Potato Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "NY Strip & Sweet Potato Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Cast Iron Ribeye & Russet Potatoes",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Cast Iron Ribeye & Russet Potatoes",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Russet Potatoes (Raw): 17g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Ribeye & Sweet Potato Steakhouse Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Ribeye & Sweet Potato Steakhouse Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Sear ribeye in a cast-iron skillet, basting with butter. Roast cubed sweet potato and asparagus.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "title": "Meal 2: Lunch",
+    "option": "NY Strip & Sweet Potato Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "NY Strip & Sweet Potato Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Sirloin & Sweet Potato Dinner Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sirloin & Sweet Potato Dinner Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Grill top sirloin steak to desired doneness. Roast cubed sweet potato and asparagus alongside.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Slow-Braised Chuck Roast & Mash",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Preparation: Trim the visible fat from the chuck roast and braise it in beef broth for 3-4 hours until fork-tender. Serve over mashed potatoes.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Russet Potatoes (Raw): 17g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "title": "Meal 2: Lunch",
+    "option": "NY Strip & Sweet Potato Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "NY Strip & Sweet Potato Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Cast Iron Ribeye & Russet Potatoes",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Cast Iron Ribeye & Russet Potatoes",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potatoes",
+      "line": "Russet Potatoes (Raw): 17g",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "title": "Meal 3: Dinner & Recovery",
+    "option": "Ribeye & Sweet Potato Steakhouse Plate",
+    "hits": [
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Ribeye & Sweet Potato Steakhouse Plate",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Preparation: Sear ribeye in a cast-iron skillet, basting with butter. Roast cubed sweet potato and asparagus.",
+      "certain": true
+     },
+     {
+      "kind": "diet",
+      "label": "keto",
+      "matched": "potato",
+      "line": "Sweet Potato (Raw): 15g",
+      "certain": true
+     }
+    ]
+   }
+  ],
+  "favoriteShare": null
+ },
+ "savedDayGrocery": {
+  "items": 10,
+  "unstructured": [],
+  "splitUnstructured": [
+   "Beef, Australian, imported, grass-fed, ground, 85% lean / 15% fat, raw",
+   "Cheese, cheddar",
+   "Cream, sour, cultured",
+   "Lettuce, cos or romaine, raw"
+  ],
+  "mismatches": []
+ },
+ "weekGrocery": {
+  "items": 18,
+  "unstructured": [],
+  "splitUnstructured": [],
+  "mismatches": []
+ },
+ "clarkKent": [],
+ "youthWording": [],
+ "usage": {
+  "calls": 7,
+  "inputTokens": 6248,
+  "outputTokens": 16840,
+  "costUsd": 0.180896,
+  "ms": 173501
+ },
+ "ms": 175775,
+ "grade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 1,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Ribeye at breakfast is unconventional though keto-common; no veg or flavor variety."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No added fat/sauce beyond beef fat; could use oil or cheese for extra fat target."
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "realDish": 3,
+    "portions": 4,
+    "appetizing": 2,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Single-ingredient plate with no vegetable or sauce; bland 'macro math' food."
+     },
+     {
+      "severity": "LOW",
+      "text": "No fat source besides beef drippings, may fall short of fat target."
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "realDish": 3,
+    "portions": 2,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Sweet potato listed at only 15g raw—negligible amount, inconsistent with dish name 'Sweet Potato Plate'."
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Romaine leaf count (2 leaves) may be light for wrapping all the beef."
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No vegetable or seasoning beyond butter; somewhat monotonous."
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "realDish": 3,
+    "portions": 2,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Russet potato at 17g raw is a token amount, mislabeled as a potato-based plate."
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "realDish": 3,
+    "portions": 2,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Sweet potato at 15g raw is negligible, dish name overstates its role."
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 10,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   }
+  ]
+ }
+}

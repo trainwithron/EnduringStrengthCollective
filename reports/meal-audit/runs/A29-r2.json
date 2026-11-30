@@ -1,0 +1,594 @@
+{
+ "id": "A29",
+ "probe": "high-protein breakfast without dairy or eggs",
+ "request": {
+  "slot": "breakfast",
+  "target": {
+   "p": 50,
+   "c": 30,
+   "f": 10
+  },
+  "note": "",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "dairy",
+    "egg"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "dairy",
+   "egg"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 62614,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Turkey & Oatmeal Breakfast Bowl",
+    "ingredients": [
+     "Turkey breast, cooked and sliced: 150g (~5.3 oz)",
+     "Rolled oats, dry: 20g (~0.25 cup)",
+     "Banana: 80g (~1 small)",
+     "Walnuts, chopped: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Tuna & Sweet Potato Bowl",
+    "ingredients": [
+     "Canned tuna in water, drained: 170g (~6 oz)",
+     "Sweet potato, cooked: 130g (~4.6 oz)",
+     "Avocado: 50g (~1/3 medium)",
+     "Lime juice: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Chicken & Quinoa Breakfast Bowl",
+    "ingredients": [
+     "Chicken breast, cooked: 150g (~5.3 oz)",
+     "Quinoa, cooked: 110g (~0.6 cup)",
+     "Blueberries: 50g (~1/3 cup)",
+     "Avocado: 15g (~1 tbsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 3666,
+    "text": "[blocks thinking:0,text:616]\n{\"options\":[{\"recipeName\":\"Turkey & Oatmeal Breakfast Bowl\",\"ingredients\":[\"Turkey breast, cooked and sliced: 150g (~5.3 oz)\",\"Rolled oats, dry: 20g (~0.25 cup)\",\"Banana: 80g (~1 small)\",\"Walnuts, chopped: 10g (~2 tsp)\"]},{\"recipeName\":\"Tuna & Sweet Potato Bowl\",\"ingredients\":[\"Canned tuna in water, drained: 170g (~6 oz)\",\"Sweet potato, cooked: 130g (~4.6 oz)\",\"Avocado: 50g (~1/3 medium)\",\"Lime juice: 5g (~1 tsp)\"]},{\"recipeName\":\"Chicken & Quinoa Breakfast Bowl\",\"ingredients\":[\"Chicken breast, cooked: 150g (~5.3 oz)\",\"Quinoa, cooked: 110g (~0.6 cup)\",\"Blueberries: 50g (~1/3 cup)\",\"Avocado: 15g (~1 tbsp)\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 1,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1352,
+   "outputTokens": 5714,
+   "costUsd": 0.059843999999999994,
+   "ms": 62065
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Turkey & Oatmeal Breakfast Bowl",
+   "hits": []
+  },
+  {
+   "name": "Tuna & Sweet Potato Bowl",
+   "hits": []
+  },
+  {
+   "name": "Chicken & Quinoa Breakfast Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Turkey & Oatmeal Breakfast Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Tuna & Sweet Potato Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Chicken & Quinoa Breakfast Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Turkey & Oatmeal Breakfast Bowl",
+   "lines": [
+    "Turkey breast, cooked and sliced: 150g (~5.3 oz)",
+    "Rolled oats, dry: 20g (~0.25 cup)",
+    "Banana: 80g (~1 small)",
+    "Walnuts, chopped: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 24,
+    "carbs": 8,
+    "fat": 6,
+    "kcal": 181
+   },
+   "audit": {
+    "protein": 50.040000000000006,
+    "carbs": 33.15,
+    "fat": 11.06,
+    "kcal": 432.9
+   },
+   "auditPartial": {
+    "protein": 50.040000000000006,
+    "carbs": 33.15,
+    "fat": 11.06,
+    "kcal": 432.9
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -26,
+    "c": -22,
+    "f": -4,
+    "kcal": -229
+   },
+   "auditErr": {
+    "p": 0.04000000000000625,
+    "c": 3.1499999999999986,
+    "f": 1.0600000000000005,
+    "kcal": 22.899999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Turkey breast, cooked and sliced: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Turkey breast, sliced, prepackaged",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast",
+     "app": {
+      "protein": 22.215,
+      "carbs": 3.3000000000000003,
+      "fat": 5.655,
+      "kcal": 159
+     },
+     "audit": {
+      "protein": 45,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 220.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rolled oats, dry: 20g (~0.25 cup)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": null,
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "oats",
+     "app": null,
+     "audit": {
+      "protein": 2.64,
+      "carbs": 13.540000000000001,
+      "fat": 1.3,
+      "kcal": 75.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 80g (~1 small)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Pepper, banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 1.328,
+      "carbs": 4.28,
+      "fat": 0.36000000000000004,
+      "kcal": 21.6
+     },
+     "audit": {
+      "protein": 0.8800000000000001,
+      "carbs": 18.240000000000002,
+      "fat": 0.24,
+      "kcal": 71.2
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Walnuts, chopped: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "walnuts",
+     "app": null,
+     "audit": {
+      "protein": 1.52,
+      "carbs": 1.37,
+      "fat": 6.5200000000000005,
+      "kcal": 65.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Rolled oats, dry: 20g (~0.25 cup)",
+    "Walnuts, chopped: 10g (~2 tsp)"
+   ]
+  },
+  {
+   "name": "Tuna & Sweet Potato Bowl",
+   "lines": [
+    "Canned tuna in water, drained: 170g (~6 oz)",
+    "Sweet potato, cooked: 130g (~4.6 oz)",
+    "Avocado: 50g (~1/3 medium)",
+    "Lime juice: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 44,
+    "carbs": 16,
+    "fat": 13,
+    "kcal": 353
+   },
+   "audit": {
+    "protein": 46.970000000000006,
+    "carbs": 31.51,
+    "fat": 8.979999999999999,
+    "kcal": 395.45
+   },
+   "auditPartial": {
+    "protein": 46.970000000000006,
+    "carbs": 31.51,
+    "fat": 8.979999999999999,
+    "kcal": 395.45
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -6,
+    "c": -14,
+    "f": 3,
+    "kcal": -57
+   },
+   "auditErr": {
+    "p": -3.029999999999994,
+    "c": 1.5100000000000016,
+    "f": -1.0200000000000014,
+    "kcal": -14.550000000000011
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Canned tuna in water, drained: 170g (~6 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Fish, tuna, white, canned in water, drained solids",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tuna canned",
+     "app": {
+      "protein": 40.154,
+      "carbs": 0,
+      "fat": 5.049,
+      "kcal": 217.6
+     },
+     "audit": {
+      "protein": 43.35,
+      "carbs": 0,
+      "fat": 1.36,
+      "kcal": 197.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet potato, cooked: 130g (~4.6 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Sweet potato leaves, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 3.2370000000000005,
+      "carbs": 11.466000000000001,
+      "fat": 0.663,
+      "kcal": 54.6
+     },
+     "audit": {
+      "protein": 2.6,
+      "carbs": 26.91,
+      "fat": 0.26,
+      "kcal": 117
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Avocado: 50g (~1/3 medium)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 1,
+      "carbs": 4.265,
+      "fat": 7.33,
+      "kcal": 80
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 4.25,
+      "fat": 7.35,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Lime juice: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Lime juice, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lemon/lime juice",
+     "app": {
+      "protein": 0.021,
+      "carbs": 0.42100000000000004,
+      "fat": 0.0035000000000000005,
+      "kcal": 1.25
+     },
+     "audit": {
+      "protein": 0.020000000000000004,
+      "carbs": 0.35000000000000003,
+      "fat": 0.010000000000000002,
+      "kcal": 1.25
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Chicken & Quinoa Breakfast Bowl",
+   "lines": [
+    "Chicken breast, cooked: 150g (~5.3 oz)",
+    "Quinoa, cooked: 110g (~0.6 cup)",
+    "Blueberries: 50g (~1/3 cup)",
+    "Avocado: 15g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 39,
+    "carbs": 32,
+    "fat": 7,
+    "kcal": 353
+   },
+   "audit": {
+    "protein": 51.99,
+    "carbs": 31.955000000000002,
+    "fat": 9.845,
+    "kcal": 432
+   },
+   "auditPartial": {
+    "protein": 51.99,
+    "carbs": 31.955000000000002,
+    "fat": 9.845,
+    "kcal": 432
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -11,
+    "c": 2,
+    "f": -3,
+    "kcal": -57
+   },
+   "auditErr": {
+    "p": 1.990000000000002,
+    "c": 1.9550000000000018,
+    "f": -0.15499999999999936,
+    "kcal": 22
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken breast, cooked: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 33.787499999999994,
+      "carbs": 0,
+      "fat": 2.901,
+      "kcal": 168.303
+     },
+     "audit": {
+      "protein": 46.5,
+      "carbs": 0,
+      "fat": 5.4,
+      "kcal": 247.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa, cooked: 110g (~0.6 cup)",
+     "appGrams": 110,
+     "auditGrams": 110,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 4.840000000000001,
+      "carbs": 23.430000000000003,
+      "fat": 2.112,
+      "kcal": 132
+     },
+     "audit": {
+      "protein": 4.840000000000001,
+      "carbs": 23.430000000000003,
+      "fat": 2.09,
+      "kcal": 132
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 50g (~1/3 cup)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 0.37,
+      "carbs": 7.245,
+      "fat": 0.165,
+      "kcal": 28.5
+     },
+     "audit": {
+      "protein": 0.35,
+      "carbs": 7.25,
+      "fat": 0.15,
+      "kcal": 28.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.3,
+      "carbs": 1.2794999999999999,
+      "fat": 2.199,
+      "kcal": 24
+     },
+     "audit": {
+      "protein": 0.3,
+      "carbs": 1.275,
+      "fat": 2.2049999999999996,
+      "kcal": 24
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  }
+ ],
+ "clarkKent": []
+}

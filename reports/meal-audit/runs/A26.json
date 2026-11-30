@@ -1,0 +1,65 @@
+{
+ "id": "A26",
+ "probe": "youth (15) vegetarian snack, egg allergy",
+ "request": {
+  "slot": "snack",
+  "target": {
+   "p": 15,
+   "c": 30,
+   "f": 5
+  },
+  "note": "vegetarian",
+  "favorites": "kid friendly, he is a 15-year-old athlete",
+  "archetype": "vegetarian",
+  "saved": {
+   "allergies": [
+    "egg"
+   ],
+   "dietType": "vegetarian"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "egg"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "vegetarian"
+ },
+ "call": {
+  "status": 502,
+  "ms": 69471,
+  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+  "rawOptions": [],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "truncated",
+    "outputTokens": 4096,
+    "text": "[blocks thinking:0]\n"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1402,
+   "outputTokens": 6144,
+   "costUsd": 0.064244,
+   "ms": 69471
+  }
+ },
+ "scores": [],
+ "rawHits": [],
+ "rawAppHits": [],
+ "rawScored": [],
+ "clarkKent": []
+}

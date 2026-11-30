@@ -1,0 +1,50 @@
+{
+ "summary": {
+  "dry": true,
+  "at": "2026-11-30T22:17:43.508Z",
+  "models": [
+   "claude-sonnet-5"
+  ],
+  "capUsd": 10,
+  "totalUsd": 0.058804,
+  "calls": 2,
+  "byFeature": {
+   "meal_plan_slot": {
+    "calls": 2,
+    "in": 1362,
+    "out": 5608,
+    "usd": 0.058804
+   }
+  },
+  "slots": [
+   "A02"
+  ],
+  "plans": []
+ },
+ "calls": [
+  {
+   "feature": "meal_plan_slot",
+   "tag": "A02",
+   "model": "claude-sonnet-5",
+   "inputTokens": 681,
+   "outputTokens": 2048,
+   "status": "truncated",
+   "costUsd": 0.021842,
+   "ms": 21942,
+   "requestChars": 1845,
+   "maxTokens": 2048
+  },
+  {
+   "feature": "meal_plan_slot",
+   "tag": "A02",
+   "model": "claude-sonnet-5",
+   "inputTokens": 681,
+   "outputTokens": 3560,
+   "status": "ok",
+   "costUsd": 0.036962,
+   "ms": 35378,
+   "requestChars": 1845,
+   "maxTokens": 4096
+  }
+ ]
+}
