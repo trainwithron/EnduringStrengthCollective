@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DRAG_START_PX, canDragSession, dragTargetMinute, isDrag, moveBody, moveQuestion } from "@/lib/session-drag";
+import { DRAG_START_PX, canDragSession, dragTargetMinute, endOnDay, isDrag, isPastDrop, moveBody, moveQuestion } from "@/lib/session-drag";
+import { planBookingMove } from "@/lib/booking-move";
 import { PX_PER_MINUTE, isHardClash } from "@/lib/day-time-grid";
 
 // Drag a session to a new time on the coach calendar (reports/calendar-drag-to-move-ORDER.md, Ron Nov 30: "I should be able to click it and drag it").
@@ -41,7 +42,7 @@ describe("where it lands", () => {
     expect(dragTargetMinute({ pointerOffsetPx: -500, grabOffsetPx: 0, range, step: 15, lengthMin: 60 })).toBe(6 * 60);
   });
   it("the same request the menu's Reschedule sends: the day and time on the coach's clock, and the client is told", () => {
-    expect(moveBody("b1", "2026-12-01", 16 * 60)).toEqual({ bookingId: "b1", newDateKey: "2026-12-01", newTime: "16:00", notify: true });
+    expect(moveBody("b1", "2026-12-01", 16 * 60)).toEqual({ bookingId: "b1", newDateKey: "2026-12-01", newTime: "16:00", notify: true, futureOnly: true });
     expect(moveBody("b1", "2026-12-01", 9 * 60 + 5).newTime).toBe("09:05");
   });
   it("one plain question on drop; dropped where it was, nothing to ask", () => {
@@ -62,19 +63,76 @@ describe("the shared drag (use-session-drag.tsx)", () => {
   it("a click without movement stays a click: nothing swallowed, no question", () => {
     const up = startDrag.slice(startDrag.indexOf("const onUp = () => {"), startDrag.indexOf("const onKey = "));
     expect(up.indexOf("if (!moved) return;")).toBeLessThan(up.indexOf("swallowNextClick();"));
-    expect(up).toContain("if (toMin !== s.startMin) setMoveAsk(");
+    expect(up).toContain("if (toMin !== s.startMin && !isPast(toMin)) setMoveAsk(");
     expect(hook).toContain('window.addEventListener("click", swallow, { capture: true, once: true });');
   });
   it("Escape mid-drag puts it back, and the click that comes at the release is still swallowed (review of c1244bbb)", () => {
-    const key = startDrag.slice(startDrag.indexOf("const onKey = "), startDrag.indexOf('window.addEventListener("pointermove", onMove);'));
-    expect(key).toContain('if (ev.key !== "Escape") return;');
+    const key = startDrag.slice(startDrag.indexOf("const onKey = "), startDrag.indexOf("const armReleaseSwallow = "));
+    // only a press that has become a drag takes Escape (review of 6b62d526)
+    expect(key).toContain('if (ev.key !== "Escape" || !moved) return;');
+    expect(key.indexOf("|| !moved) return;")).toBeLessThan(key.indexOf("ev.preventDefault();"));
     expect(key).toContain("stopListening();");
     expect(key).toContain("setDragging(null);");
     // the button is still held: the swallow is set up at the release, not now (a 0 ms swallow set now would be gone before the click)
-    expect(key).toContain('window.addEventListener("pointerup", swallowNextClick, { capture: true, once: true });');
+    expect(key).toContain("armReleaseSwallow();");
     expect(key).not.toContain("swallowNextClick();");
     expect(key).not.toContain("setMoveAsk(");
+    const arm = startDrag.slice(startDrag.indexOf("const armReleaseSwallow = "), startDrag.indexOf('window.addEventListener("pointermove", onMove);'));
+    expect(arm).toContain('window.addEventListener("pointerup", atRelease, { capture: true, once: true });');
+    expect(arm).toContain("disarm();\n        swallowNextClick();");
   });
+  it("a release that never comes here does not leave a drag running or a click waiting to be eaten (review of 6b62d526)", () => {
+    // while dragging: a move with the button already up, a pointercancel or the window losing focus ends it quietly
+    expect(startDrag).toContain("if ((ev.buttons & 1) === 0) {\n        cancel();\n        return;\n      }");
+    expect(startDrag).toContain('window.addEventListener("pointercancel", cancel);');
+    expect(startDrag).toContain('window.addEventListener("blur", cancel);');
+    const stop = startDrag.slice(startDrag.indexOf("const stopListening = () => {"), startDrag.indexOf("const cancel = () => {"));
+    expect(stop).toContain('window.removeEventListener("pointercancel", cancel);');
+    expect(stop).toContain('window.removeEventListener("blur", cancel);');
+    const cancel = startDrag.slice(startDrag.indexOf("const cancel = () => {"), startDrag.indexOf("const onUp = () => {"));
+    expect(cancel).toContain("stopListening();\n      setDragging(null);");
+    expect(cancel).not.toContain("swallowNextClick");
+    expect(cancel).not.toContain("setMoveAsk");
+    // after Escape: the waiting swallow is taken away the same three ways
+    const arm = startDrag.slice(startDrag.indexOf("const armReleaseSwallow = "), startDrag.indexOf('window.addEventListener("pointermove", onMove);'));
+    expect(arm).toContain('window.addEventListener("pointercancel", disarm, { once: true });');
+    expect(arm).toContain('window.addEventListener("blur", disarm, { once: true });');
+    expect(arm).toContain("if ((ev.buttons & 1) === 0) disarm();");
+    const disarm = arm.slice(arm.indexOf("const disarm = () => {"));
+    for (const l of ['removeEventListener("pointerup", atRelease, true)', 'removeEventListener("pointercancel", disarm)', 'removeEventListener("blur", disarm)', 'removeEventListener("pointermove", onArmedMove)']) expect(disarm).toContain(l);
+  });
+  it("a drop on a time that has already passed: a red ghost and no question; the route refuses it too", () => {
+    const tz = "America/Los_Angeles";
+    const now = Date.UTC(2026, 10, 30, 20, 0); // 12:00 PM in Los Angeles
+    expect(isPastDrop("2026-11-30", 11 * 60, tz, now)).toBe(true);
+    expect(isPastDrop("2026-11-30", 12 * 60, tz, now)).toBe(true);
+    expect(isPastDrop("2026-11-30", 12 * 60 + 15, tz, now)).toBe(false);
+    expect(isPastDrop("2026-12-01", 6 * 60, tz, now)).toBe(false);
+    const up = startDrag.slice(startDrag.indexOf("const onUp = () => {"), startDrag.indexOf("const onKey = "));
+    expect(up).toContain("if (toMin !== s.startMin && !isPast(toMin)) setMoveAsk(");
+    expect(grid).toContain("const dragGhostClass = (dragging && drag.isPast(dragging.toMin)) || (dragProblem && isHardClash(dragProblem))");
+    expect(hourGrid).toContain("const dragGhostClass = (dragging && drag.isPast(dragging.toMin)) || (dragProblem && isHardClash(dragProblem))");
+  });
+});
+
+describe("the move route refuses a time already past for the calendar's drag and Reschedule, not for the session list's date control (review of 6b62d526)", () => {
+  const booking = { startAt: "2026-12-02T17:00:00.000Z", endAt: "2026-12-02T18:00:00.000Z", status: "confirmed", attendedAt: null, creditState: "unsettled" };
+  const now = new Date("2026-11-30T20:00:00Z");
+  it("futureOnly: a time already past is refused with a plain message; a time to come moves", () => {
+    expect(planBookingMove({ booking, newDateKey: "2026-11-30", newTime: "09:00", timezone: "America/Los_Angeles", now, futureOnly: true })).toEqual({ ok: false, message: "That time has already passed." });
+    expect(planBookingMove({ booking, newDateKey: "2026-11-30", newTime: "15:00", timezone: "America/Los_Angeles", now, futureOnly: true }).ok).toBe(true);
+  });
+  it("without it, the date control still moves a session into the past (it is then still waiting to be marked)", () => {
+    expect(planBookingMove({ booking, newDateKey: "2026-11-28", newTime: "09:00", timezone: "America/Los_Angeles", now }).ok).toBe(true);
+    expect(read("components/coach/booking-date-control.tsx")).not.toContain("futureOnly");
+  });
+  it("the route reads it from the request; the drag and the menu's Reschedule send it", () => {
+    expect(read("app/api/bookings/move/route.ts")).toContain("futureOnly: body?.futureOnly === true");
+    expect(read("components/coach/session-menu.tsx")).toContain("newTime: time, notify: true, futureOnly: true");
+  });
+});
+
+describe("the remaining shared-drag checks", () => {
   it("Move goes through /api/bookings/move with the Reschedule body; a refusal shows the route's message and nothing moves", () => {
     const confirm = hook.slice(hook.indexOf("async function confirmMove()"), hook.indexOf("  useEffect(() => {\n    if (!moveAsk) return;"));
     expect(confirm).toContain('fetch("/api/bookings/move", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(moveBody(moveAsk.bookingId, opts.dateKey, moveAsk.toMin)) })');
@@ -116,14 +174,34 @@ describe("the calendar's day grid", () => {
     expect(isHardClash("taken")).toBe(true);
     expect(isHardClash("buffer")).toBe(true);
     expect(grid).toContain('const ghostClass = problem && isHardClash(problem) ? "border-rust bg-rust/25"');
-    expect(grid).toContain('const dragGhostClass = dragProblem && isHardClash(dragProblem) ? "border-rust bg-rust/25"');
+    expect(grid).toContain('const dragGhostClass = (dragging && drag.isPast(dragging.toMin)) || (dragProblem && isHardClash(dragProblem)) ? "border-rust bg-rust/25"');
     expect(grid).not.toContain('problem === "taken" ? "border-rust');
+  });
+});
+
+describe("the day page's grid: its ghost colour and the end of the day (review of 6b62d526)", () => {
+  it("the ghost is coloured by the same rule as the calendar's day grid, with the coach's gap between sessions handed down from the page", () => {
+    expect(hourGrid).toContain("sessions: bookings.filter((b) => b.id !== dragging.bookingId).map(span),");
+    expect(hourGrid).toContain("bufferMin: bufferMinutes,");
+    expect(hourGrid).toContain("${dragGhostClass}");
+    expect(hourGrid).not.toContain("border-dashed border-positive bg-positive/20 pointer-events-none");
+    expect(read("components/coach/desktop/day-calendar.tsx")).toContain("bufferMinutes={bufferMinutes} />");
+    const page = read("app/(coach)/groups/[groupId]/calendar/[date]/page.tsx");
+    expect(page).toContain('supabase.from("coach_booking_policies").select("buffer_minutes").eq("coach_id", user.id).maybeSingle()');
+    expect(page).toContain("bufferMinutes={await bufferRead}");
+  });
+  it("a session that ends at midnight ends at the end of the day (1440), never at minute 0", () => {
+    const start = Date.UTC(2026, 11, 1, 6, 0); // 11:00 PM on the coach's clock
+    expect(endOnDay(23 * 60, 0, start, start + 3600000)).toBe(24 * 60);
+    expect(endOnDay(9 * 60, 10 * 60, start, start + 3600000)).toBe(10 * 60);
+    expect(hourGrid).toContain("return { startMin, endMin: endOnDay(startMin, dateToMinutes(b.end, timeZone), b.start.getTime(), b.end.getTime()) };");
+    expect(hourGrid).not.toContain("const end = dateToMinutes(b.end, timeZone);");
   });
 });
 
 describe("the day page's grid (/calendar/[date]) drags the same way", () => {
   it("the same shared drag, its 1 px a minute and 15-minute step; only with the day and a redraw handed in", () => {
-    expect(hourGrid).toContain("const drag = useSessionDrag({ trackRef, range: { startMin: rangeStart, endMin: rangeEnd }, step: 15, pxPerMinute: PX_PER_MIN, dateKey: dateKey ?? \"\", weekday, onMoved: () => onMoved?.() });");
+    expect(hourGrid).toContain("const drag = useSessionDrag({ trackRef, range: { startMin: rangeStart, endMin: rangeEnd }, step: 15, pxPerMinute: PX_PER_MIN, dateKey: dateKey ?? \"\", weekday, timezone: timeZone ?? DEFAULT_COACH_TIMEZONE, onMoved: () => onMoved?.() });");
     expect(hourGrid).toContain("const canDrag = !!dateKey && !!onMoved;");
     expect(hourGrid).toContain("if (canDrag) drag.startDrag(e, { bookingId: b.id, name: b.label, startMin: start, endMin: end, startMs: b.start.getTime() });");
     // the menu's own press handling first; a tap still opens the menu

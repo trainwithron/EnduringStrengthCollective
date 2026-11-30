@@ -327,7 +327,7 @@ function RescheduleDialog({ session, timezone, onClose, onDone }: { session: Men
       const res = await fetch("/api/bookings/move", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ bookingId: session.bookingId, newDateKey: dateKey, newTime: time, notify: true }),
+        body: JSON.stringify({ bookingId: session.bookingId, newDateKey: dateKey, newTime: time, notify: true, futureOnly: true }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {

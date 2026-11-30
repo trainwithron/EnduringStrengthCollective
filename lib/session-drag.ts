@@ -1,6 +1,7 @@
 // Drag a session to a new time on the coach calendar's day grid (Ron, Nov 30: "I should be able to click it and drag it"). A computer only (a mouse); on a phone, press and hold
 // still opens the session's menu, whose Reschedule moves it. Pure, so it is tested; the grid (components/coach/desktop/day-time-grid.tsx) does the pointer work.
 import { clockLabel, clockLabel12, minuteFromOffset, type Span } from "@/lib/day-time-grid";
+import { zonedTimeToUtc } from "@/lib/timezone";
 
 // A press that moves less than this is a click (it opens the session's menu); past it, it is a drag.
 export const DRAG_START_PX = 4;
@@ -21,8 +22,19 @@ export function dragTargetMinute(input: { pointerOffsetPx: number; grabOffsetPx:
 }
 
 // What the Reschedule menu already sends (/api/bookings/move): the day and time on the coach's own clock, and the client is told.
-export function moveBody(bookingId: string, dateKey: string, minute: number): { bookingId: string; newDateKey: string; newTime: string; notify: true } {
-  return { bookingId, newDateKey: dateKey, newTime: clockLabel(minute), notify: true };
+// futureOnly: a time already past is refused by the route (review of 6b62d526).
+export function moveBody(bookingId: string, dateKey: string, minute: number): { bookingId: string; newDateKey: string; newTime: string; notify: true; futureOnly: true } {
+  return { bookingId, newDateKey: dateKey, newTime: clockLabel(minute), notify: true, futureOnly: true };
+}
+
+// A drop on a time that has already passed (the coach's clock): the ghost is red and no question is asked.
+export function isPastDrop(dateKey: string, minute: number, timezone: string, now: number): boolean {
+  return zonedTimeToUtc(dateKey, clockLabel(minute), timezone).getTime() <= now;
+}
+
+// The end of a span on the day's own axis: an end at or past the next midnight (a session that ends at 12:00 AM) is the end of the day, never minute 0.
+export function endOnDay(startMin: number, endMin: number, startMs: number, endMs: number): number {
+  return endMs > startMs && endMin <= startMin ? 24 * 60 : endMin;
 }
 
 // "Move Oliver Bourne from Tue 3:00 PM to Tue 4:00 PM?" Null when it lands where it was (no move to confirm: that was a click).

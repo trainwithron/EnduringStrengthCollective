@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import { useSessionMenu } from "@/components/coach/session-menu";
 import { useSessionDrag } from "./use-session-drag";
+import { endOnDay } from "@/lib/session-drag";
+import { isHardClash, placementProblem } from "@/lib/day-time-grid";
 import { DEFAULT_COACH_TIMEZONE } from "@/lib/timezone";
 
 // Real hour-by-hour visual overview of one day — availability windows as
@@ -106,6 +108,7 @@ export function DayHourGrid({
   onPickTime,
   dateKey,
   onMoved,
+  bufferMinutes = 0,
 }: {
   windows: GridWindow[];
   bookings: GridBooking[];
@@ -117,17 +120,24 @@ export function DayHourGrid({
   // the day ("YYYY-MM-DD", the coach's clock) and a redraw: with both, a session still to come can be dragged to another time on a computer (Ron, Nov 30), as on the calendar's own day grid
   dateKey?: string;
   onMoved?: () => void;
+  // the coach's gap between sessions (their booking policy): a drop inside it is refused, so its ghost is red
+  bufferMinutes?: number;
 }) {
   const timedEvents = events.filter((e): e is GridEvent & { time: string } => e.time != null);
   // Right-click (or press and hold) a session for Reschedule, Duplicate and Remove (Ron, Nov 2).
   const sessionMenu = useSessionMenu(timeZone ?? DEFAULT_COACH_TIMEZONE);
 
+  // A span on this day's axis: an end at the next midnight (a session ending at 12:00 AM) is the day's end (1440), never 0 (review of 6b62d526).
+  const span = (b: { start: Date; end: Date }) => {
+    const startMin = dateToMinutes(b.start, timeZone);
+    return { startMin, endMin: endOnDay(startMin, dateToMinutes(b.end, timeZone), b.start.getTime(), b.end.getTime()) };
+  };
   const allMinutes = [
     ...windows.flatMap((w) => [timeStrToMinutes(w.startTime), timeStrToMinutes(w.endTime)]),
-    ...bookings.flatMap((b) => [dateToMinutes(b.start, timeZone), dateToMinutes(b.end, timeZone)]),
+    ...bookings.flatMap((b) => [span(b).startMin, span(b).endMin]),
     ...timedEvents.map((e) => timeStrToMinutes(e.time)),
-    ...blocked.flatMap((b) => [dateToMinutes(b.start, timeZone), dateToMinutes(b.end, timeZone)]),
-    ...canceled.flatMap((b) => [dateToMinutes(b.start, timeZone), dateToMinutes(b.end, timeZone)]),
+    ...blocked.flatMap((b) => [span(b).startMin, span(b).endMin]),
+    ...canceled.flatMap((b) => [span(b).startMin, span(b).endMin]),
   ];
 
   const rangeStart =
@@ -154,8 +164,22 @@ export function DayHourGrid({
   // ---- drag a session to another time: the same drag, question and move as the calendar's day grid (use-session-drag.tsx), on this grid's scale and 15-minute step ----
   const trackRef = useRef<HTMLDivElement>(null);
   const weekday = dateKey ? new Date(`${dateKey}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }) : "";
-  const drag = useSessionDrag({ trackRef, range: { startMin: rangeStart, endMin: rangeEnd }, step: 15, pxPerMinute: PX_PER_MIN, dateKey: dateKey ?? "", weekday, onMoved: () => onMoved?.() });
+  const drag = useSessionDrag({ trackRef, range: { startMin: rangeStart, endMin: rangeEnd }, step: 15, pxPerMinute: PX_PER_MIN, dateKey: dateKey ?? "", weekday, timezone: timeZone ?? DEFAULT_COACH_TIMEZONE, onMoved: () => onMoved?.() });
   const canDrag = !!dateKey && !!onMoved;
+  // The drag ghost's colour, the same rule as the calendar's day grid: red for what would be refused (taken, inside the gap around a session, or a time already past), yellow for
+  // a soft warning (outside the open hours or in time off), green for fine (review of 6b62d526).
+  const dragging = drag.dragging;
+  const dragProblem = dragging
+    ? placementProblem({
+        startMin: dragging.toMin,
+        endMin: dragging.toMin + dragging.lengthMin,
+        sessions: bookings.filter((b) => b.id !== dragging.bookingId).map(span),
+        windows: windows.map((w) => ({ startMin: timeStrToMinutes(w.startTime), endMin: timeStrToMinutes(w.endTime) })),
+        blocked: blocked.map(span),
+        bufferMin: bufferMinutes,
+      })
+    : null;
+  const dragGhostClass = (dragging && drag.isPast(dragging.toMin)) || (dragProblem && isHardClash(dragProblem)) ? "border-rust bg-rust/25" : dragProblem ? "border-yellow-500 bg-yellow-500/15" : "border-positive bg-positive/20";
 
   return (
     <div className="flex border border-steel/20 mb-6 max-w-2xl" style={{ paddingTop: GRID_EDGE_PX, paddingBottom: GRID_EDGE_PX }}>
@@ -209,8 +233,7 @@ export function DayHourGrid({
         })}
 
         {blocked.map((b) => {
-          const start = dateToMinutes(b.start, timeZone);
-          const end = dateToMinutes(b.end, timeZone);
+          const { startMin: start, endMin: end } = span(b);
           return (
             <div
               key={b.id}
@@ -225,8 +248,7 @@ export function DayHourGrid({
         })}
 
         {canceled.map((b) => {
-          const start = dateToMinutes(b.start, timeZone);
-          const end = dateToMinutes(b.end, timeZone);
+          const { startMin: start, endMin: end } = span(b);
           return (
             <div
               key={`canceled-${b.id}`}
@@ -242,8 +264,7 @@ export function DayHourGrid({
         })}
 
         {bookings.map((b) => {
-          const start = dateToMinutes(b.start, timeZone);
-          const end = dateToMinutes(b.end, timeZone);
+          const { startMin: start, endMin: end } = span(b);
           const session = { bookingId: b.id, seriesId: b.seriesId ?? null, name: b.label, startMs: b.start.getTime(), endMs: b.end.getTime(), athleteId: b.athleteId ?? null, groupId: b.groupId ?? null };
           return (
             <button
@@ -270,7 +291,7 @@ export function DayHourGrid({
         })}
 
         {drag.dragging && drag.dragging.toMin !== drag.dragging.fromMin && (
-          <div className="absolute left-1 right-1 border-2 border-dashed border-positive bg-positive/20 pointer-events-none px-2 py-0.5" style={blockBox(drag.dragging.toMin, drag.dragging.toMin + drag.dragging.lengthMin, rangeStart)} data-drag-ghost>
+          <div className={`absolute left-1 right-1 border-2 border-dashed pointer-events-none px-2 py-0.5 ${dragGhostClass}`} style={blockBox(drag.dragging.toMin, drag.dragging.toMin + drag.dragging.lengthMin, rangeStart)} data-drag-ghost>
             <p className="font-body text-xs leading-tight truncate text-chalk">
               {formatMinutes(drag.dragging.toMin)} · {drag.dragging.name}
             </p>

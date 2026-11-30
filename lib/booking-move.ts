@@ -72,6 +72,9 @@ export function planBookingMove(input: {
   newTime?: unknown;
   timezone: string;
   now?: Date;
+  // The calendar's drag and Reschedule (review of 6b62d526): a time that has already passed is refused. The session list's date control leaves it out on purpose: a session moved
+  // there into the past is still waiting to be marked.
+  futureOnly?: boolean;
 }): MovePlan {
   const { booking, newDateKey, timezone } = input;
   if (!isDateKey(newDateKey)) return { ok: false, message: "That is not a real date." };
@@ -80,6 +83,7 @@ export function planBookingMove(input: {
   if (booking.status !== "confirmed") return { ok: false, message: "That session is not on the calendar any more." };
   if (booking.attendedAt || booking.creditState === "settled" || booking.creditState === "waived") return { ok: false, message: "That session was already marked." };
   const startIso = isClockTime(input.newTime) ? zonedTimeToUtc(newDateKey, input.newTime, timezone).toISOString() : startOnDateKeepingTime(booking.startAt, newDateKey, timezone);
+  if (input.futureOnly && new Date(startIso).getTime() <= (input.now ?? new Date()).getTime()) return { ok: false, message: "That time has already passed." };
   const duration = new Date(booking.endAt).getTime() - new Date(booking.startAt).getTime();
   return { ok: true, startIso, endIso: new Date(new Date(startIso).getTime() + duration).toISOString() };
 }

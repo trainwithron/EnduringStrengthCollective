@@ -35,6 +35,7 @@ export function DayCalendar({
   canceled = [],
   openRanges,
   busyRanges,
+  bufferMinutes = 0,
 }: {
   coachId: string;
   groupId: string;
@@ -52,6 +53,8 @@ export function DayCalendar({
   canceled?: GridCanceled[];
   openRanges: { startMs: number; endMs: number }[];
   busyRanges: { startMs: number; endMs: number }[];
+  // the coach's gap between sessions (their booking policy), for the drag ghost
+  bufferMinutes?: number;
 }) {
   const router = useRouter();
   const [pickedTime, setPickedTime] = useState<string | null>(null);
@@ -167,7 +170,7 @@ export function DayCalendar({
   return (
     <>
       <p className="font-body text-xs text-steel mb-2">Tap a time to add a session, an event or time off.</p>
-      <DayHourGrid windows={windows} bookings={bookings} events={events} blocked={blocked} canceled={canceled} timeZone={timezone} onPickTime={openAt} dateKey={dateKey} onMoved={() => router.refresh()} />
+      <DayHourGrid windows={windows} bookings={bookings} events={events} blocked={blocked} canceled={canceled} timeZone={timezone} onPickTime={openAt} dateKey={dateKey} onMoved={() => router.refresh()} bufferMinutes={bufferMinutes} />
 
       {pickedTime !== null && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60" onClick={close}>

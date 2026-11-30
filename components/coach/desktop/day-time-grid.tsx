@@ -213,6 +213,7 @@ export function DayTimeGrid({
     pxPerMinute: PX_PER_MINUTE,
     dateKey,
     weekday: date.toLocaleDateString("en-US", { weekday: "short" }),
+    timezone,
     onDragStart: () => {
       onClearClient?.();
       setHoverMin(null);
@@ -224,7 +225,7 @@ export function DayTimeGrid({
     ? placementProblem({ startMin: dragging.toMin, endMin: dragging.toMin + dragging.lengthMin, sessions: sessionSpans.filter((s) => s.bookingId !== dragging.bookingId), windows: windowSpans, blocked: blockedSpans, bufferMin: bufferMinutes })
     : null;
   // red is what the app would refuse (taken, or inside the gap around a session), yellow a soft warning (outside the open hours), green fine; the same as the Book ghost
-  const dragGhostClass = dragProblem && isHardClash(dragProblem) ? "border-rust bg-rust/25" : dragProblem ? "border-yellow-500 bg-yellow-500/15" : "border-positive bg-positive/20";
+  const dragGhostClass = (dragging && drag.isPast(dragging.toMin)) || (dragProblem && isHardClash(dragProblem)) ? "border-rust bg-rust/25" : dragProblem ? "border-yellow-500 bg-yellow-500/15" : "border-positive bg-positive/20";
   function startSessionDrag(e: React.PointerEvent<HTMLElement>, item: (typeof sessionSpans)[number]) {
     // the session menu's own press handling (a hold that opened the menu must not also click)
     sessionMenu.handlersFor({ bookingId: item.bookingId ?? "", seriesId: item.seriesId, name: item.name, startMs: item.startMs, endMs: item.startMs }).onPointerDown();

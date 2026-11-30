@@ -28,7 +28,7 @@ export async function POST(request: Request) {
 
   const b = booking as { id: string; coach_id: string; athlete_id: string; group_id: string; start_at: string; end_at: string; status: string; attended_at: string | null; credit_state: string; no_show: boolean | null; recurring_series_id: string | null };
   const context = await call.store.coachContext(b.coach_id);
-  const plan = planBookingMove({ booking: { startAt: b.start_at, endAt: b.end_at, status: b.status, attendedAt: b.attended_at, creditState: b.credit_state, noShow: b.no_show }, newDateKey: body?.newDateKey, newTime: body?.newTime, timezone: context.timezone });
+  const plan = planBookingMove({ booking: { startAt: b.start_at, endAt: b.end_at, status: b.status, attendedAt: b.attended_at, creditState: b.credit_state, noShow: b.no_show }, newDateKey: body?.newDateKey, newTime: body?.newTime, timezone: context.timezone, futureOnly: body?.futureOnly === true });
   if (!plan.ok || !plan.startIso || !plan.endIso) return NextResponse.json({ error: plan.message ?? "That day can't be used." }, { status: 422 });
   if (plan.startIso === new Date(b.start_at).toISOString()) return NextResponse.json({ ok: true, unchanged: true, startIso: plan.startIso });
 

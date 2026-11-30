@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
-import { canDragSession, dragTargetMinute, isDrag, moveBody, moveQuestion } from "@/lib/session-drag";
+import { canDragSession, dragTargetMinute, isDrag, isPastDrop, moveBody, moveQuestion } from "@/lib/session-drag";
 import type { Span } from "@/lib/day-time-grid";
 
 // Drag a session to another time on a coach calendar time grid (Ron, Nov 30), shared by the calendar's in-place day grid (day-time-grid.tsx) and the day page's grid
@@ -25,7 +25,7 @@ export interface Dragging {
 }
 
 // The click the browser sends after a drag is not a click on the session (its menu) or on the time behind it (a booking): swallowed once, at the release.
-function swallowNextClick() {
+export function swallowNextClick() {
   const swallow = (ev: MouseEvent) => {
     ev.stopPropagation();
     ev.preventDefault();
@@ -42,12 +42,16 @@ export function useSessionDrag(opts: {
   pxPerMinute: number;
   dateKey: string;
   weekday: string;
+  // the coach's clock, for "that time has already passed"
+  timezone: string;
   // the coach has started another job: a picked client is put down
   onDragStart?: () => void;
   onMoved: () => void;
-}): { dragging: Dragging | null; startDrag: (e: React.PointerEvent<HTMLElement>, s: DragSession) => void; confirm: ReactNode } {
+}): { dragging: Dragging | null; startDrag: (e: React.PointerEvent<HTMLElement>, s: DragSession) => void; confirm: ReactNode; isPast: (minute: number) => boolean } {
   const [dragging, setDragging] = useState<Dragging | null>(null);
   const [moveAsk, setMoveAsk] = useState<(Dragging & { busy: boolean; error: string | null }) | null>(null);
+
+  const isPast = (minute: number) => !!opts.dateKey && isPastDrop(opts.dateKey, minute, opts.timezone, Date.now());
 
   function startDrag(e: React.PointerEvent<HTMLElement>, s: DragSession) {
     const track = opts.trackRef.current;
@@ -61,6 +65,11 @@ export function useSessionDrag(opts: {
     let moved = false;
     let toMin = s.startMin;
     const onMove = (ev: PointerEvent) => {
+      // the release was lost (it happened outside the window, or the browser took the pointer): end the drag quietly, nothing asked, nothing swallowed (review of 6b62d526)
+      if ((ev.buttons & 1) === 0) {
+        cancel();
+        return;
+      }
       if (!moved) {
         if (!isDrag(ev.clientX - x0, ev.clientY - y0)) return;
         moved = true;
@@ -73,29 +82,59 @@ export function useSessionDrag(opts: {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("pointercancel", cancel);
+      window.removeEventListener("blur", cancel);
+    };
+    // a drag that ends without a release we can see (pointercancel, the window losing focus, a move with the button already up): put it back, ask nothing
+    const cancel = () => {
+      stopListening();
+      setDragging(null);
     };
     const onUp = () => {
       stopListening();
       if (!moved) return;
       swallowNextClick();
       setDragging(null);
-      // dropped where it was: nothing to ask
-      if (toMin !== s.startMin) setMoveAsk({ bookingId, name: s.name, fromMin: s.startMin, toMin, lengthMin, busy: false, error: null });
+      // dropped where it was, or on a time that has already passed: nothing to ask (the ghost was red)
+      if (toMin !== s.startMin && !isPast(toMin)) setMoveAsk({ bookingId, name: s.name, fromMin: s.startMin, toMin, lengthMin, busy: false, error: null });
     };
     // Escape puts it back. The button is still held, so the click comes later, at the release: the swallow is set up then (review of c1244bbb), else it would land on the track
     // ("Pick a client first") or on the session it came back over (its Cancel).
+    // Only a press that has become a drag takes Escape (a press still a click leaves it to the page).
     const onKey = (ev: KeyboardEvent) => {
-      if (ev.key !== "Escape") return;
+      if (ev.key !== "Escape" || !moved) return;
       ev.preventDefault();
       ev.stopPropagation();
       stopListening();
-      if (!moved) return;
       setDragging(null);
-      window.addEventListener("pointerup", swallowNextClick, { capture: true, once: true });
+      armReleaseSwallow();
+    };
+    // After Escape the button is still held: the click comes at the release, so the swallow is set up then. A release that never comes here (pointercancel, the window losing
+    // focus, a move with the button already up) takes the waiting swallow away, so a later real click is never eaten.
+    const armReleaseSwallow = () => {
+      const atRelease = () => {
+        disarm();
+        swallowNextClick();
+      };
+      const onArmedMove = (ev: PointerEvent) => {
+        if ((ev.buttons & 1) === 0) disarm();
+      };
+      const disarm = () => {
+        window.removeEventListener("pointerup", atRelease, true);
+        window.removeEventListener("pointercancel", disarm);
+        window.removeEventListener("blur", disarm);
+        window.removeEventListener("pointermove", onArmedMove);
+      };
+      window.addEventListener("pointerup", atRelease, { capture: true, once: true });
+      window.addEventListener("pointercancel", disarm, { once: true });
+      window.addEventListener("blur", disarm, { once: true });
+      window.addEventListener("pointermove", onArmedMove);
     };
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("keydown", onKey, true);
+    window.addEventListener("pointercancel", cancel);
+    window.addEventListener("blur", cancel);
   }
 
   async function confirmMove() {
@@ -146,5 +185,5 @@ export function useSessionDrag(opts: {
     </div>
   ) : null;
 
-  return { dragging, startDrag, confirm };
+  return { dragging, startDrag, confirm, isPast };
 }

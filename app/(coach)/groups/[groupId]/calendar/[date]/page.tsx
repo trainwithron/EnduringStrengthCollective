@@ -786,6 +786,8 @@ export default async function CoachDayDetailPage(
   // Sessions the client cancelled stay on the day, marked, with Charge or Waive where it waits for the coach (Ron, Nov 21). Read on their own: never among the sessions that
   // block times or count (lib/canceled-sessions.ts).
   const canceledRead = readCanceledSessions(supabase, user.id, dayOrgGroupIds, zonedDayStart.toISOString(), zonedDayEnd.toISOString());
+  // The coach's gap between sessions (their booking policy), for the drag ghost on the day's grid: read alongside, and none if it cannot be read.
+  const bufferRead = supabase.from("coach_booking_policies").select("buffer_minutes").eq("coach_id", user.id).maybeSingle().then((r) => (r.data?.buffer_minutes as number | null | undefined) ?? 0, () => 0);
   const [blockedRanges, { data: bookingRows }, { data: creditsForClient }, activeProgram] = await Promise.all([
     getBlockedRangesForDate(supabase, user.id, date, timezone),
     readRowsByIds(dayOrgGroupIds, (g) => (from, to) =>
@@ -1030,6 +1032,7 @@ export default async function CoachDayDetailPage(
           .filter((w) => w.weekday === date.getDay())
           .map((w) => ({ startMs: zonedTimeToUtc(params.date, w.startTime, timezone).getTime(), endMs: zonedTimeToUtc(params.date, w.endTime, timezone).getTime() }))}
         busyRanges={(bookingRows ?? []).map((b: any) => ({ startMs: new Date(b.start_at).getTime(), endMs: new Date(b.end_at).getTime() }))}
+        bufferMinutes={await bufferRead}
       />
       </div>
 
