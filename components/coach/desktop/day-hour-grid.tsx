@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import { useSessionMenu } from "@/components/coach/session-menu";
+import { useSessionDrag } from "./use-session-drag";
 import { DEFAULT_COACH_TIMEZONE } from "@/lib/timezone";
 
 // Real hour-by-hour visual overview of one day — availability windows as
@@ -102,6 +104,8 @@ export function DayHourGrid({
   canceled = [],
   timeZone,
   onPickTime,
+  dateKey,
+  onMoved,
 }: {
   windows: GridWindow[];
   bookings: GridBooking[];
@@ -110,6 +114,9 @@ export function DayHourGrid({
   canceled?: GridCanceled[];
   timeZone?: string;
   onPickTime?: (time: string) => void;
+  // the day ("YYYY-MM-DD", the coach's clock) and a redraw: with both, a session still to come can be dragged to another time on a computer (Ron, Nov 30), as on the calendar's own day grid
+  dateKey?: string;
+  onMoved?: () => void;
 }) {
   const timedEvents = events.filter((e): e is GridEvent & { time: string } => e.time != null);
   // Right-click (or press and hold) a session for Reschedule, Duplicate and Remove (Ron, Nov 2).
@@ -144,9 +151,16 @@ export function DayHourGrid({
     return (minutes - rangeStart) * PX_PER_MIN;
   }
 
+  // ---- drag a session to another time: the same drag, question and move as the calendar's day grid (use-session-drag.tsx), on this grid's scale and 15-minute step ----
+  const trackRef = useRef<HTMLDivElement>(null);
+  const weekday = dateKey ? new Date(`${dateKey}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }) : "";
+  const drag = useSessionDrag({ trackRef, range: { startMin: rangeStart, endMin: rangeEnd }, step: 15, pxPerMinute: PX_PER_MIN, dateKey: dateKey ?? "", weekday, onMoved: () => onMoved?.() });
+  const canDrag = !!dateKey && !!onMoved;
+
   return (
     <div className="flex border border-steel/20 mb-6 max-w-2xl" style={{ paddingTop: GRID_EDGE_PX, paddingBottom: GRID_EDGE_PX }}>
       {sessionMenu.node}
+      {drag.confirm}
       <div className="w-14 shrink-0 border-r border-steel/20 relative" style={{ height: gridHeight }}>
         {hourMarks.map((min) => (
           <div
@@ -160,6 +174,7 @@ export function DayHourGrid({
       </div>
 
       <div
+        ref={trackRef}
         className={`flex-1 relative ${onPickTime ? "cursor-pointer" : ""}`}
         style={{ height: gridHeight }}
         role={onPickTime ? "button" : undefined}
@@ -236,8 +251,13 @@ export function DayHourGrid({
               key={b.id}
               aria-haspopup="menu"
               aria-label={`${b.label}, ${formatMinutes(start)}. Open the session's menu`}
-              className="absolute left-1 right-1 bg-rust/80 text-graphite px-2 py-0.5 overflow-hidden text-left cursor-pointer"
+              className={`absolute left-1 right-1 bg-rust/80 text-graphite px-2 py-0.5 overflow-hidden text-left cursor-pointer ${drag.dragging?.bookingId === b.id ? "opacity-40" : ""}`}
               {...sessionMenu.handlersFor(session)}
+              // a press that moves past a few pixels drags it (a mouse, a session still to come); anything less stays the tap that opens its menu
+              onPointerDown={(e) => {
+                sessionMenu.handlersFor(session).onPointerDown();
+                if (canDrag) drag.startDrag(e, { bookingId: b.id, name: b.label, startMin: start, endMin: end, startMs: b.start.getTime() });
+              }}
               style={{ ...blockBox(start, end, rangeStart), WebkitTouchCallout: "none", userSelect: "none" }}
               // a plain tap opens the same menu as press and hold (Nov 21: a tap did nothing); it never reaches the grid behind (which would start a new session there)
               onClick={sessionMenu.tapOpens(session)}
@@ -248,6 +268,14 @@ export function DayHourGrid({
             </button>
           );
         })}
+
+        {drag.dragging && drag.dragging.toMin !== drag.dragging.fromMin && (
+          <div className="absolute left-1 right-1 border-2 border-dashed border-positive bg-positive/20 pointer-events-none px-2 py-0.5" style={blockBox(drag.dragging.toMin, drag.dragging.toMin + drag.dragging.lengthMin, rangeStart)} data-drag-ghost>
+            <p className="font-body text-xs leading-tight truncate text-chalk">
+              {formatMinutes(drag.dragging.toMin)} · {drag.dragging.name}
+            </p>
+          </div>
+        )}
 
         {timedEvents.map((e) => {
           const start = timeStrToMinutes(e.time);

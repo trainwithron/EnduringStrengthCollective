@@ -15,8 +15,9 @@ export function canDragSession(input: { pointerType: string; button: number; boo
 }
 
 // Where the session's top lands while dragging: the pointer's place on the track minus where on the session it was grabbed, snapped to the grid's step and kept inside the day.
-export function dragTargetMinute(input: { pointerOffsetPx: number; grabOffsetPx: number; range: Span; step: number; lengthMin: number }): number {
-  return minuteFromOffset(input.pointerOffsetPx - input.grabOffsetPx, input.range, input.step, input.lengthMin);
+// `pxPerMinute`: the grid's own scale (the calendar's day grid is 1.1, the day page's grid 1).
+export function dragTargetMinute(input: { pointerOffsetPx: number; grabOffsetPx: number; range: Span; step: number; lengthMin: number; pxPerMinute?: number }): number {
+  return minuteFromOffset(input.pointerOffsetPx - input.grabOffsetPx, input.range, input.step, input.lengthMin, input.pxPerMinute);
 }
 
 // What the Reschedule menu already sends (/api/bookings/move): the day and time on the coach's own clock, and the client is told.

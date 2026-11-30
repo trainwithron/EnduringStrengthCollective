@@ -33,7 +33,7 @@ import { addPending, removePending } from "@/lib/pending-booking-notices";
 import { CLIENT_DRAG_MIME, type DraggedClient } from "./draggable-client-name";
 import { useSessionMenu } from "@/components/coach/session-menu";
 import type { CalendarEventEntry } from "./calendar-grid";
-import { canDragSession, dragTargetMinute, isDrag, moveBody, moveQuestion } from "@/lib/session-drag";
+import { useSessionDrag } from "./use-session-drag";
 
 const UNDO_SECONDS = 8;
 // How tall a calendar event is drawn: it has a start time but no end.
@@ -192,7 +192,8 @@ export function DayTimeGrid({
       : null;
   const windowHere = activeStart != null ? windowSpans.find((w) => activeStart >= w.startMin && activeStart < w.endMin) : undefined;
   const mismatch = typeMismatchWarning({ windowTypeId: windowHere?.typeId, chosenTypeId: typeId || null, types: sessionTypes });
-  const ghostClass = problem === "taken" ? "border-rust bg-rust/25" : problem ? "border-yellow-500 bg-yellow-500/15" : "border-positive bg-positive/20";
+  // red: the app would refuse it (taken, or inside the gap around a session: Book is off); yellow: a soft warning; green: fine (review of c1244bbb)
+  const ghostClass = problem && isHardClash(problem) ? "border-rust bg-rust/25" : problem ? "border-yellow-500 bg-yellow-500/15" : "border-positive bg-positive/20";
 
   function startOffset(e: { clientY: number; currentTarget: HTMLElement }): number {
     return e.clientY - e.currentTarget.getBoundingClientRect().top;
@@ -204,93 +205,31 @@ export function DayTimeGrid({
     setPendingMin(minute);
   }
 
-  // ---- drag a session to another time (a computer only; Ron, Nov 30) ----
-  // While dragging, a ghost at the snapped time and the session itself faint; on drop, one question, and the move goes through the same route as the menu's Reschedule
-  // (its clash, notice and late-change rules, the client told). A refusal shows that route's own message and the session stays where it was.
-  const [dragging, setDragging] = useState<{ bookingId: string; name: string; fromMin: number; toMin: number; lengthMin: number } | null>(null);
-  const [moveAsk, setMoveAsk] = useState<{ bookingId: string; name: string; fromMin: number; toMin: number; lengthMin: number; busy: boolean; error: string | null } | null>(null);
-  const weekdayShort = date.toLocaleDateString("en-US", { weekday: "short" });
+  // ---- drag a session to another time (a computer only; Ron, Nov 30): the shared drag (use-session-drag.tsx), on this grid's scale and step ----
+  const drag = useSessionDrag({
+    trackRef,
+    range,
+    step,
+    pxPerMinute: PX_PER_MINUTE,
+    dateKey,
+    weekday: date.toLocaleDateString("en-US", { weekday: "short" }),
+    onDragStart: () => {
+      onClearClient?.();
+      setHoverMin(null);
+    },
+    onMoved: onChanged,
+  });
+  const dragging = drag.dragging;
   const dragProblem = dragging
     ? placementProblem({ startMin: dragging.toMin, endMin: dragging.toMin + dragging.lengthMin, sessions: sessionSpans.filter((s) => s.bookingId !== dragging.bookingId), windows: windowSpans, blocked: blockedSpans, bufferMin: bufferMinutes })
     : null;
-  const dragGhostClass = dragProblem === "taken" ? "border-rust bg-rust/25" : dragProblem ? "border-yellow-500 bg-yellow-500/15" : "border-positive bg-positive/20";
-
+  // red is what the app would refuse (taken, or inside the gap around a session), yellow a soft warning (outside the open hours), green fine; the same as the Book ghost
+  const dragGhostClass = dragProblem && isHardClash(dragProblem) ? "border-rust bg-rust/25" : dragProblem ? "border-yellow-500 bg-yellow-500/15" : "border-positive bg-positive/20";
   function startSessionDrag(e: React.PointerEvent<HTMLElement>, item: (typeof sessionSpans)[number]) {
     // the session menu's own press handling (a hold that opened the menu must not also click)
     sessionMenu.handlersFor({ bookingId: item.bookingId ?? "", seriesId: item.seriesId, name: item.name, startMs: item.startMs, endMs: item.startMs }).onPointerDown();
-    const track = trackRef.current;
-    if (!track || !item.bookingId || !canDragSession({ pointerType: e.pointerType, button: e.button, bookingId: item.bookingId, startMs: item.startMs, now: Date.now() })) return;
-    const bookingId = item.bookingId;
-    const itemLength = item.endMin - item.startMin;
-    const x0 = e.clientX;
-    const y0 = e.clientY;
-    const grabOffsetPx = y0 - track.getBoundingClientRect().top - offsetFromMinute(item.startMin, range);
-    let moved = false;
-    let toMin = item.startMin;
-    const onMove = (ev: PointerEvent) => {
-      if (!moved) {
-        if (!isDrag(ev.clientX - x0, ev.clientY - y0)) return;
-        moved = true;
-        // the coach has moved on to another job: the picked client is put down (Ron, Nov 30)
-        onClearClient?.();
-        setHoverMin(null);
-      }
-      toMin = dragTargetMinute({ pointerOffsetPx: ev.clientY - track.getBoundingClientRect().top, grabOffsetPx, range, step, lengthMin: itemLength });
-      setDragging({ bookingId, name: item.name, fromMin: item.startMin, toMin, lengthMin: itemLength });
-    };
-    const end = (drop: boolean) => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("keydown", onKey, true);
-      if (!moved) return;
-      // the click the browser sends after a drag is not a click on the session (its menu) or on the time behind it (a booking)
-      const swallow = (ev: MouseEvent) => {
-        ev.stopPropagation();
-        ev.preventDefault();
-      };
-      window.addEventListener("click", swallow, { capture: true, once: true });
-      setTimeout(() => window.removeEventListener("click", swallow, true), 0);
-      setDragging(null);
-      // dropped where it was: nothing to ask
-      if (drop && toMin !== item.startMin) setMoveAsk({ bookingId, name: item.name, fromMin: item.startMin, toMin, lengthMin: itemLength, busy: false, error: null });
-    };
-    const onUp = () => end(true);
-    const onKey = (ev: KeyboardEvent) => {
-      if (ev.key !== "Escape") return;
-      ev.preventDefault();
-      ev.stopPropagation();
-      end(false);
-    };
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", onUp);
-    window.addEventListener("keydown", onKey, true);
+    drag.startDrag(e, { bookingId: item.bookingId, name: item.name, startMin: item.startMin, endMin: item.endMin, startMs: item.startMs });
   }
-
-  async function confirmMove() {
-    if (!moveAsk || moveAsk.busy) return;
-    setMoveAsk({ ...moveAsk, busy: true, error: null });
-    try {
-      const res = await fetch("/api/bookings/move", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(moveBody(moveAsk.bookingId, dateKey, moveAsk.toMin)) });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setMoveAsk({ ...moveAsk, busy: false, error: (data as { error?: string }).error ?? "That didn't move. Nothing was changed." });
-        return;
-      }
-    } catch {
-      setMoveAsk({ ...moveAsk, busy: false, error: "That didn't move. Check your connection and try again." });
-      return;
-    }
-    setMoveAsk(null);
-    onChanged();
-  }
-  useEffect(() => {
-    if (!moveAsk) return;
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape" && !moveAsk?.busy) setMoveAsk(null);
-    }
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [moveAsk]);
 
   function readDrag(e: React.DragEvent): DraggedClient | null {
     const raw = e.dataTransfer.getData(CLIENT_DRAG_MIME);
@@ -676,26 +615,7 @@ export function DayTimeGrid({
       )}
 
       {/* A session dropped at another time: one question before anything changes (Ron, Nov 30). Move sends it through the Reschedule route; Cancel leaves it where it was. */}
-      {moveAsk && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-graphite/70 sm:px-4" role="presentation" onClick={() => !moveAsk.busy && setMoveAsk(null)}>
-          <div role="dialog" aria-modal="true" aria-label="Move this session" className="w-full sm:max-w-sm bg-graphite border-t sm:border border-steel/30 p-5" onClick={(e) => e.stopPropagation()} data-move-confirm>
-            <p className="font-body text-base text-chalk">{moveQuestion({ name: moveAsk.name, weekday: weekdayShort, fromMin: moveAsk.fromMin, toMin: moveAsk.toMin })}</p>
-            {moveAsk.error && (
-              <p className="font-body text-sm text-rust-ink mt-2" role="alert">
-                {moveAsk.error}
-              </p>
-            )}
-            <div className="mt-4 flex gap-2">
-              <button type="button" disabled={moveAsk.busy} onClick={() => void confirmMove()} className="min-h-11 bg-rust text-graphite font-display font-bold uppercase tracking-wide px-4 py-2 disabled:opacity-40">
-                {moveAsk.busy ? "Moving…" : "Move"}
-              </button>
-              <button type="button" disabled={moveAsk.busy} onClick={() => setMoveAsk(null)} className="min-h-11 font-body text-sm text-steel px-3">
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {drag.confirm}
 
       {/* The moment a time is picked, a pop-up right there says exactly what will happen and has the Book button (a bottom sheet on a phone). It books ONE session and changes nothing else. It is green, so it is never mistaken for the red cancel dialog. */}
       {pendingMin != null && client && (

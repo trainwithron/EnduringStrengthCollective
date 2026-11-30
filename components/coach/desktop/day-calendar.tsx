@@ -167,7 +167,7 @@ export function DayCalendar({
   return (
     <>
       <p className="font-body text-xs text-steel mb-2">Tap a time to add a session, an event or time off.</p>
-      <DayHourGrid windows={windows} bookings={bookings} events={events} blocked={blocked} canceled={canceled} timeZone={timezone} onPickTime={openAt} />
+      <DayHourGrid windows={windows} bookings={bookings} events={events} blocked={blocked} canceled={canceled} timeZone={timezone} onPickTime={openAt} dateKey={dateKey} onMoved={() => router.refresh()} />
 
       {pickedTime !== null && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60" onClick={close}>
