@@ -84,6 +84,15 @@ describe("cause 3 (a gap, not a rule): 'Ask for a different time' was off while 
     expect(day).toContain("bookings: bufferBlockingBookings.filter((b) => b.id !== reschedulingBooking?.id),");
     expect(read("app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx")).toContain("moveBookingId={reschedulingBooking?.id ?? null}");
   });
+  it("on the program calendar's day page too: the session being moved is read before the times are worked out, and does not count as busy (Commander, Nov 30)", () => {
+    const program = read("app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx");
+    const declared = program.indexOf("let reschedulingBooking: { id: string; start_at: string } | null = null;");
+    const custom = program.indexOf("customStarts = customStartOptions({");
+    expect(declared).toBeGreaterThan(-1);
+    expect(declared).toBeLessThan(custom);
+    expect(program.split("let reschedulingBooking:")).toHaveLength(2);
+    expect(program.slice(custom, custom + 400)).toContain("bookings: bufferBlockingBookings.filter((b) => b.id !== reschedulingBooking?.id),");
+  });
 });
 
 describe("cause 4: the line over the times named the wrong day for a late-afternoon session", () => {

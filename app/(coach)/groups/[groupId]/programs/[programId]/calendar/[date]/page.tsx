@@ -243,6 +243,22 @@ export default async function DayDetailPage(
     .map((p: any) => (p.pro_shop_links ? { id: p.pro_shop_links.id as string, title: p.pro_shop_links.title as string, url: p.pro_shop_links.url as string } : null))
     .filter((l): l is { id: string; title: string; url: string } => l != null);
 
+  // A ?reschedule=<bookingId> in the URL means the athlete is moving an
+  // existing booking here rather than spending a new credit — validated
+  // server-side (must be their own, still confirmed) before any slot is
+  // offered as a destination. Read before the times are worked out, so the session being moved never counts as busy in the "Ask for a different time" list (Nov 30).
+  let reschedulingBooking: { id: string; start_at: string } | null = null;
+  if (viewingAsAthlete && searchParams.reschedule) {
+    const { data: rb } = await supabase
+      .from("bookings")
+      .select("id, start_at")
+      .eq("id", searchParams.reschedule)
+      .eq("athlete_id", athleteId)
+      .eq("status", "confirmed")
+      .maybeSingle();
+    reschedulingBooking = rb;
+  }
+
   let slots: { start: Date; durationMinutes: number }[] = [];
   let bookingsForDay: any[] = [];
   let creditBalance = 0;
@@ -343,7 +359,8 @@ export default async function DayDetailPage(
       date,
       windows,
       blockedRanges,
-      bookings: bufferBlockingBookings,
+      // the session being moved does not narrow the times it can move to (the server ignores it too)
+      bookings: bufferBlockingBookings.filter((b) => b.id !== reschedulingBooking?.id),
       bufferMinutes: resolvedBufferMinutes,
       timezone,
       excludeStarts: new Set(slots.map((s) => s.start.getTime())),
@@ -460,21 +477,6 @@ export default async function DayDetailPage(
     }
   }
 
-  // A ?reschedule=<bookingId> in the URL means the athlete is moving an
-  // existing booking here rather than spending a new credit — validated
-  // server-side (must be their own, still confirmed) before any slot is
-  // offered as a destination.
-  let reschedulingBooking: { id: string; start_at: string } | null = null;
-  if (viewingAsAthlete && searchParams.reschedule) {
-    const { data: rb } = await supabase
-      .from("bookings")
-      .select("id, start_at")
-      .eq("id", searchParams.reschedule)
-      .eq("athlete_id", athleteId)
-      .eq("status", "confirmed")
-      .maybeSingle();
-    reschedulingBooking = rb;
-  }
 
   // Only the open times, as on the Calendar's day page (Ron, Nov 3): a taken time is left off; the client's own sessions stay.
   if (viewingAsAthlete) {
