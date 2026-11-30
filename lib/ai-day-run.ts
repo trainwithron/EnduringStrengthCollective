@@ -205,9 +205,13 @@ export interface DayResult {
 
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
-// A carry, walk, hold or hang that came back with neither reps nor a time gets a plain 30 seconds (the coach changes it), never a row with nothing to do (AI audit, Nov 30: "Farmers Carry 3 x ?").
-export const TIMED_NAME = /\b(carry|carries|walk|walks|hold|holds|plank|hang|hangs|wall sit)\b/i;
-export const DEFAULT_TIMED_SECONDS = 30;
+// A carry that came back with neither reps nor a time (AI audit, Nov 30: "Farmers Carry 3 x ?") gets the time that carry already has in this program, else 30 seconds: never a row with
+// nothing to do. Carries only (review of ee32d2c1: "Hang Clean", "Plank Row", "Treadmill Walk" are not carries); holds are left to the timed-hold rule. Run after the program's own times are applied.
+export const CARRY_NAME = /\b(carry|carries|farmer'?s?\s+walks?|suitcase\s+walks?|waiter'?s?\s+walks?|overhead\s+walks?|yoke\s+walks?)\b/i;
+export const DEFAULT_CARRY_SECONDS = 30;
+export function fillCarryTimes<T extends { exerciseName: string; reps: string | null; timeSeconds: number | null }>(rows: T[], knownSeconds: (name: string) => number | undefined): T[] {
+  return rows.map((r) => (!r.reps && r.timeSeconds == null && CARRY_NAME.test(r.exerciseName) ? { ...r, timeSeconds: knownSeconds(r.exerciseName) ?? DEFAULT_CARRY_SECONDS } : r));
+}
 
 // Checks the model's day: at least one exercise, at most 14, each with a name and a whole number of sets. Returns null when it is not usable.
 export function readDayResult(parsed: unknown, fallbackTitle: string): DayResult | null {
@@ -226,13 +230,11 @@ export function readDayResult(parsed: unknown, fallbackTitle: string): DayResult
       reps: typeof r.reps === "string" && r.reps.trim() ? r.reps.trim().slice(0, 40) : typeof r.reps === "number" ? String(r.reps) : null,
       weight: num(r.weight),
       rpe: num(r.rpe),
-      rest: typeof r.rest === "string" && r.rest.trim() ? r.rest.trim().slice(0, 40) : null,
+      // a rest written as a number (90) is that many seconds, like reps (review of ee32d2c1)
+      rest: typeof r.rest === "string" && r.rest.trim() ? r.rest.trim().slice(0, 40) : typeof r.rest === "number" && Number.isFinite(r.rest) && r.rest >= 0 ? String(r.rest) : null,
       timeSeconds: num(r.timeSeconds),
       coachNamed: r.coachNamed === true,
     }));
-  }
-  for (const e of exercises) {
-    if (!e.reps && e.timeSeconds == null && TIMED_NAME.test(e.exerciseName)) e.timeSeconds = DEFAULT_TIMED_SECONDS;
   }
   const title = typeof p.title === "string" && p.title.trim() ? p.title.trim().slice(0, 60) : fallbackTitle;
   // after the Spotter's repair note (lib/builder-spotter.ts): why the day keeps stacked work on purpose, in a few words
@@ -248,7 +250,7 @@ export const DAY_MAX_TOKENS = 8000;
 export const TRUNCATED_RETRY_NOTE = "Your last answer for this day was too long and was cut off. Write the day again SHORTER: at most 8 exercises, only the JSON object, nothing else.";
 export const TOO_LONG_MESSAGE = "That day was too long to write. Try Resume, or ask for fewer exercises in a day.";
 // An answer that could not be used (not valid JSON, no exercises, or more than 14) is written ONCE more with this note, in the time left (AI audit, Nov 30: a youth build stopped there).
-export const UNUSABLE_RETRY_NOTE = "Your last answer for this day could not be read. Write the day again as valid JSON only, exactly the shape above, with 5 to 8 exercises.";
+export const UNUSABLE_RETRY_NOTE = "Your last answer for this day could not be read. Write the day again as valid JSON only, exactly the shape above, with the number of exercises asked above.";
 
 // Reads the model's answer text into a day, or null when it is not usable (never throws): the route's one retry decides what to do with a null.
 export function parseDayAnswer(text: string, fallbackTitle: string, extract: (t: string) => string): DayResult | null {

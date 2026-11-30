@@ -21,7 +21,7 @@ import { learnedBlock, linesFor, loadApplicableRules, toApplied } from "@/lib/le
 import { loadNotesBlock } from "@/lib/client-notes-server";
 import { loadReferenceBlock } from "@/lib/reference-context";
 import { resolveAiExerciseName, exercisesWanted, allowsRepeats, applyTimedConsistency, dedupeDay, isMobilityTitle, longDayFlag, mobilityDayPlan, mobilityDaysWanted, mobilityInstruction, mobilityRole, namedMobilityDays, planRole, plainLibraryName, ruleKey } from "@/lib/ai-day-rules";
-import { DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NOTE, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, buildDayUserText, checkRunToken, issueRunToken, parseDayAnswer, runTokenIsStale, truncatedRetryTimeoutMs, type BuiltDay } from "@/lib/ai-day-run";
+import { DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NOTE, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, fillCarryTimes, buildDayUserText, checkRunToken, issueRunToken, parseDayAnswer, runTokenIsStale, truncatedRetryTimeoutMs, type BuiltDay } from "@/lib/ai-day-run";
 import { FOLLOWED_PROGRAM_MESSAGE, readProgramIsFollowed } from "@/lib/ai-live-program";
 import { dayNotes, keptLine, repairNote, takeRetry, type DayLookups } from "@/lib/builder-spotter";
 import type { SpotterCategory, SpotterTier } from "@/lib/programming-spotter";
@@ -121,9 +121,9 @@ export async function POST(request: Request) {
     }
     if (exs.length > 0 && !(w.week_number === week && w.day_index === day)) built.push(entry);
   }
-  // Week 2 on: the same day of the week before, in full, to progress rather than replace (AI audit, Nov 30: week 2 swapped every lift instead of progressing them).
+  // Week 2 on: the same day of the week before (its role and the week's size are checked below, once they are known).
   const dayBefore = week > 1 ? ((workoutRows ?? []) as any[]).find((w) => w.week_number === week - 1 && w.day_index === day && (w.group_workout_exercises ?? []).length > 0) : null;
-  const progressFrom: string | null = dayBefore
+  const dayBeforeLine: string | null = dayBefore
     ? `Week ${week - 1}, Day ${day} (${dayBefore.title}): ${((dayBefore.group_workout_exercises ?? []) as any[])
         .slice()
         .sort((a, b) => a.exercise_order - b.exercise_order)
@@ -167,6 +167,12 @@ export async function POST(request: Request) {
   const sessionMinutes = sessionMinutesFrom(sayings);
   const fits = exerciseRangeForMinutes(sessionMinutes);
   const sessionNote = fits && role !== "must" ? `Session length: ${sessionMinutes} minutes, so about ${fits.min} to ${fits.max} exercises in this day.` : null;
+  // Week 2 on: the same day of the week before, in full, to progress rather than replace (AI audit, Nov 30: week 2 swapped every lift instead of progressing them). Only when it is the same
+  // kind of day (a mobility day for a mobility day, a lifting day for a lifting day) in a week of the same size: a different shape is a different plan (review of ee32d2c1).
+  const daysWeekBefore = ((workoutRows ?? []) as any[]).filter((w) => w.week_number === week - 1 && (w.group_workout_exercises ?? []).length > 0).length;
+  const sameRole = dayBefore ? (role === "must") === isMobilityTitle(dayBefore.title ?? "") : false;
+  const sameWeekSize = daysInWeek == null || daysWeekBefore === daysInWeek;
+  const progressFrom: string | null = dayBeforeLine && sameRole && sameWeekSize ? dayBeforeLine : null;
 
   // The client's injury and age context, the same rules the whole-program builder follows.
   let injuryContext: string | null = null;
@@ -256,10 +262,12 @@ export async function POST(request: Request) {
         return { ...e, exerciseName: cleanExerciseName(r.name.replace(/[\u0000-\u001f\u007f]/g, " ")), coachNamed: r.coachNamed };
       })
       .filter((e) => !exerciseNameProblem(e.exerciseName));
-    const timed = applyTimedConsistency(dedupeDay(snapped, allowRepeat).rows, knownTimes);
+    // a carry with no reps and no time takes the time it has elsewhere in the program, else 30 s; after the program's own times, so a known time is never overwritten
+    const timed = fillCarryTimes(applyTimedConsistency(dedupeDay(snapped, allowRepeat).rows, knownTimes), (name) => knownTimes.get(ruleKey(name)));
     // A young client (or one with no birthdate on file) never gets more than RPE 8 whatever the model wrote; reps outside the moderate range are noted for the coach.
     const youthPass = youthBlock ? clampYouthRows(timed) : { rows: timed, flags: [] as string[] };
     const tidy = youthPass.rows;
+    if (tidy.length === 0) return null;
     // The coach's own named exercises are never flagged or replaced by the "worth a look" checks.
     const scan = scanConstraints(sayings, tidy.filter((r) => !r.coachNamed).map((r) => ({ week: `Week ${week}`, day: `Day ${day}`, exerciseName: r.exerciseName, sets: r.sets, reps: r.reps, weight: r.weight, rpe: r.rpe, rest: r.rest, timeSeconds: r.timeSeconds }) as never), { weekCount: false });
     // The Spotter's checks on this day as written (never on a mobility day: several drills for one joint are the point of it).
@@ -267,6 +275,9 @@ export async function POST(request: Request) {
     const spotter = mobilityDay ? [] : dayNotes(tidy, await lookups([...new Set(tidy.map((r) => r.exerciseName))]).catch(() => ({ patternByName: new Map(), tagsByName: new Map(), categoryByName })), skipNotes);
     return { result: { ...parsed, exercises: tidy }, rows: tidy, scan, youthFlags: youthPass.flags, spotter };
   }
+  // A day that fails after AI calls were logged under a run that was already charged: the answer still carries a token that counts those calls, so Resume carries on the same run and is not
+  // charged again (review of ee32d2c1). A run not charged yet gets none: its first day that is written is the one that charges it.
+  const failToken = () => (run.ok && calls > 0 ? { runToken: issueRunToken(user!.id, programId, run.days, Date.now(), run.issuedAt, run.calls + calls) } : {});
   // A flag that says a chosen exercise breaks something the coach said to leave out (not the softer "check this" notes).
   const isHard = (flag: string) => /conflicts with "no |which your description said to leave out/.test(flag);
 
@@ -278,7 +289,7 @@ export async function POST(request: Request) {
       // Cut off at the length limit: write the day once more, shorter (never charged; the coach is charged only after a day really comes back).
       if (!(err instanceof AiTruncatedError)) throw err;
       const retryTimeout = truncatedRetryTimeoutMs(Date.now() - startedAt);
-      if (retryTimeout === null) return NextResponse.json({ error: TOO_LONG_MESSAGE }, { status: 502 });
+      if (retryTimeout === null) return NextResponse.json({ error: TOO_LONG_MESSAGE, ...failToken() }, { status: 502 });
       first = await attempt(TRUNCATED_RETRY_NOTE, retryTimeout);
     }
     // An answer that could not be used (not JSON, no exercises, more than 14): written ONCE more with a short note, in the time left. It is the same run, so it is not charged again; the
@@ -293,7 +304,7 @@ export async function POST(request: Request) {
         }
       }
     }
-    if (!first) return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change." }, { status: 502 });
+    if (!first) return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change.", ...failToken() }, { status: 502 });
     // One automatic retry when the day breaks something the coach said to leave out, or stacks work the Spotter would question (the one repair try), if there is time left in this request.
     const hard = first.scan.filter(isHard);
     const elapsed = Date.now() - startedAt;
@@ -319,7 +330,7 @@ export async function POST(request: Request) {
         .insert({ program_id: programId, group_id: groupId, title: dayTitle, week_number: week, day_index: day })
         .select("id")
         .single();
-      if (createError || !created) return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change." }, { status: 500 });
+      if (createError || !created) return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change.", ...failToken() }, { status: 500 });
       workoutId = created.id as string;
       madeWorkout = true;
     }
@@ -376,7 +387,7 @@ export async function POST(request: Request) {
     };
     if (failed > 0) {
       await undoWrite();
-      return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change." }, { status: 500 });
+      return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change.", ...failToken() }, { status: 500 });
     }
     // The credit is spent once per run, only now that the whole day is really written.
     if (!run.ok) {
@@ -412,10 +423,10 @@ export async function POST(request: Request) {
       runToken: issueRunToken(user.id, programId, (run.ok ? run.days : 0) + 1, Date.now(), run.ok ? run.issuedAt : startedAt, (run.ok ? run.calls : 0) + calls),
     });
   } catch (err) {
-    if (err instanceof AiRateLimitedError) return NextResponse.json({ error: err.message }, { status: 429 });
-    if (err instanceof AiNotConfiguredError) return NextResponse.json({ error: err.message }, { status: 503 });
-    if (err instanceof AiTimeoutError) return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change." }, { status: 504 });
-    if (err instanceof AiTruncatedError) return NextResponse.json({ error: TOO_LONG_MESSAGE }, { status: 502 });
-    return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change." }, { status: 502 });
+    if (err instanceof AiRateLimitedError) return NextResponse.json({ error: err.message, ...failToken() }, { status: 429 });
+    if (err instanceof AiNotConfiguredError) return NextResponse.json({ error: err.message, ...failToken() }, { status: 503 });
+    if (err instanceof AiTimeoutError) return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change.", ...failToken() }, { status: 504 });
+    if (err instanceof AiTruncatedError) return NextResponse.json({ error: TOO_LONG_MESSAGE, ...failToken() }, { status: 502 });
+    return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change.", ...failToken() }, { status: 502 });
   }
 }

@@ -2,7 +2,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { exerciseRangeForMinutes, parseBuildRequest, sessionMinutesFrom } from "@/lib/ai-day-request";
-import { DEFAULT_TIMED_SECONDS, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, buildDayUserText, parseDayAnswer, readDayResult } from "@/lib/ai-day-run";
+import { DEFAULT_CARRY_SECONDS, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, buildDayUserText, checkRunToken, fillCarryTimes, issueRunToken, parseDayAnswer, readDayResult } from "@/lib/ai-day-run";
+import { isNewRequest } from "@/lib/ai-day-request";
 import { extractJson } from "@/lib/anthropic-client";
 import { withAnswers } from "@/lib/builder-chat";
 
@@ -60,6 +61,26 @@ describe("fix 1: 'N day <anything> program' is N days a week", () => {
     // a program's length in days over 7 is never a week
     expect(parseBuildRequest("a 28 day strength program").daysPerWeek).toBeNull();
   });
+  it("a correction or a time is never read as the week (review of ee32d2c1), so it never replaces the request", () => {
+    for (const said of [
+      "less volume on the first 2 days of the program",
+      "redo the last two days of the block",
+      "3 days off the program",
+      "only 2 days for this program",
+      "in 4 days I want a program",
+      "swap the squats on 2 days in the plan",
+      "move 3 days to the next program",
+    ]) {
+      expect(parseBuildRequest(said).daysPerWeek, said).toBeNull();
+      expect(isNewRequest(said), said).toBe(false);
+    }
+  });
+  it("a number is never the tail of a longer one, and a match that is not a week is passed over", () => {
+    expect(parseBuildRequest("a 104 day block").daysPerWeek).toBeNull();
+    expect(parseBuildRequest("a 14 day plan").daysPerWeek).toBeNull();
+    expect(parseBuildRequest("a 28 day program built as a 4 day routine").daysPerWeek).toBe(4);
+    expect(parseBuildRequest("a 30-day program, 4 day strength split").daysPerWeek).toBe(4);
+  });
 });
 
 describe("fix 11: the exercise count fits the session length", () => {
@@ -70,6 +91,19 @@ describe("fix 11: the exercise count fits the session length", () => {
     expect(sessionMinutesFrom("about an hour")).toBe(60);
     expect(sessionMinutesFrom("1.5 hours")).toBe(90);
     expect(sessionMinutesFrom("3 days a week")).toBeNull();
+  });
+  it("half an hour, an hour and a half, hours and minutes; a warm-up, cardio or rest figure is not the session (review of ee32d2c1)", () => {
+    expect(sessionMinutesFrom("half an hour each")).toBe(30);
+    expect(sessionMinutesFrom("an hour and a half")).toBe(90);
+    expect(sessionMinutesFrom("1 hour 15 minute sessions")).toBe(75);
+    expect(sessionMinutesFrom("1 hour and 30 minutes max")).toBe(90);
+    expect(sessionMinutesFrom("10 minute warm-up then 60 minute sessions")).toBe(60);
+    expect(sessionMinutesFrom("15 minutes of cardio after, 45 minute sessions")).toBe(45);
+    expect(sessionMinutesFrom("15 minutes of cardio after each workout")).toBeNull();
+    expect(sessionMinutesFrom("5 minute rest between rounds")).toBeNull();
+    // the figure said next to session / max / workout wins over another one
+    expect(sessionMinutesFrom("a 90 minute window but 45 minute workouts")).toBe(45);
+    expect(sessionMinutesFrom("2 hours")).toBe(120);
   });
   it("30 minutes is 4-5 exercises, 45 is 5-6, an hour or more 5-8", () => {
     expect(exerciseRangeForMinutes(30)).toEqual({ min: 4, max: 5 });
@@ -147,7 +181,6 @@ describe("fix 8: an answer that cannot be read is written once more", () => {
     expect(retry).toContain("first = await attempt(UNUSABLE_RETRY_NOTE, retryTimeout);");
     expect(retry).toContain("if (!(err instanceof AiTruncatedError) && !(err instanceof AiTimeoutError)) throw err;");
     expect(UNUSABLE_RETRY_NOTE).toContain("valid JSON only");
-    expect(UNUSABLE_RETRY_NOTE).toContain("5 to 8 exercises");
   });
   it("not charged again: the credit is spent once per run, after the day is written; the retry's call is counted on the token like any other", () => {
     expect(route).toContain("if (!run.ok) {\n      const spend = await checkAndSpendCoachCredits(createServiceRoleClient(), user.id, \"program_generation\");");
@@ -160,20 +193,73 @@ describe("fix 12: a carry always has something to do", () => {
     expect(prompt).toContain("carries and walks such as a farmer's, suitcase or overhead carry");
     expect(prompt).toContain("Every row has either reps or a time, never neither.");
   });
-  it("a carry, walk or hold that still comes back with neither gets 30 seconds; a lift with no reps is left alone", () => {
-    const day = readDayResult(
-      {
-        title: "Full",
-        exercises: [
-          { exerciseName: "Suitcase Carry", sets: 3, reps: null, timeSeconds: null },
-          { exerciseName: "Overhead Carry Walks", sets: 3 },
-          { exerciseName: "Farmers Carry", sets: 3, timeSeconds: 40 },
-          { exerciseName: "Plank", sets: 3 },
-          { exerciseName: "Goblet Squat", sets: 3, reps: null },
-        ],
-      },
-      "Day 1"
-    )!;
-    expect(day.exercises.map((e) => e.timeSeconds)).toEqual([DEFAULT_TIMED_SECONDS, DEFAULT_TIMED_SECONDS, 40, DEFAULT_TIMED_SECONDS, null]);
+  it("only a carry with neither reps nor a time gets one: the time it already has in the program, else 30 s (review of ee32d2c1)", () => {
+    const row = (exerciseName: string, reps: string | null, timeSeconds: number | null) => ({ exerciseName, reps, timeSeconds });
+    const known = new Map([["suitcase carry", 45]]);
+    const out = fillCarryTimes(
+      [
+        row("Suitcase Carry", null, null),
+        row("Overhead Carry Walks", null, null),
+        row("Farmer's Walk", null, null),
+        row("Farmers Carry", null, 40),
+        // not carries: never given a time here
+        row("Hang Clean", "3", null),
+        row("Hang Power Snatch", null, null),
+        row("Plank Row", "10", null),
+        row("Plank Jacks", null, null),
+        row("Pause Squat (2s hold)", "5", null),
+        row("Treadmill Walk", null, null),
+        row("Plank", null, null),
+      ],
+      (name) => known.get(name.toLowerCase())
+    );
+    expect(out.map((r) => r.timeSeconds)).toEqual([45, DEFAULT_CARRY_SECONDS, DEFAULT_CARRY_SECONDS, 40, null, null, null, null, null, null, null]);
+    expect(out[4].reps).toBe("3");
+    expect(out[6].reps).toBe("10");
+  });
+  it("the model's day is read as written: no generic time is put on a hang clean, a plank row or a plank", () => {
+    const day = readDayResult({ title: "Full", exercises: [{ exerciseName: "Hang Clean", sets: 3, reps: "3" }, { exerciseName: "Plank Row", sets: 3, reps: "10" }, { exerciseName: "Plank", sets: 3 }] }, "Day 1")!;
+    expect(day.exercises.map((e) => [e.reps, e.timeSeconds])).toEqual([["3", null], ["10", null], [null, null]]);
+  });
+  it("in the route, after the program's own times (a known 45 s is never turned into 30 s)", () => {
+    expect(route).toContain("const timed = fillCarryTimes(applyTimedConsistency(dedupeDay(snapped, allowRepeat).rows, knownTimes), (name) => knownTimes.get(ruleKey(name)));");
+  });
+});
+
+describe("review of ee32d2c1: the remaining items", () => {
+  it("L1: a rest written as a number is kept, like reps", () => {
+    const day = readDayResult({ title: "Upper", exercises: [{ exerciseName: "Bench Press", sets: 3, reps: "8", rpe: 7, rest: 90 }, { exerciseName: "Row", sets: 3, reps: "10", rest: "1:30" }] }, "Day 1")!;
+    expect(day.exercises.map((e) => e.rest)).toEqual(["90", "1:30"]);
+  });
+  it("L2: the day before is sent to progress only when it is the same kind of day in a week of the same size", () => {
+    expect(route).toContain('const sameRole = dayBefore ? (role === "must") === isMobilityTitle(dayBefore.title ?? "") : false;');
+    expect(route).toContain("const sameWeekSize = daysInWeek == null || daysWeekBefore === daysInWeek;");
+    expect(route).toContain("const progressFrom: string | null = dayBeforeLine && sameRole && sameWeekSize ? dayBeforeLine : null;");
+    // decided after the day's role is known
+    expect(route.indexOf("const progressFrom: string | null")).toBeGreaterThan(route.indexOf("const role = mobilityPlan ? planRole("));
+  });
+  it("L3: a day with nothing left after the filters is an unusable answer (the retry), never an empty day written and charged", () => {
+    expect(route).toContain("    const tidy = youthPass.rows;\n    if (tidy.length === 0) return null;");
+  });
+  it("M4: a failure after logged calls under a charged run hands back a token counting them, so Resume is not charged again; a run not charged yet gets none", () => {
+    expect(route).toContain("const failToken = () => (run.ok && calls > 0 ? { runToken: issueRunToken(user!.id, programId, run.days, Date.now(), run.issuedAt, run.calls + calls) } : {});");
+    for (const status of ["{ status: 502 }", "{ status: 500 }", "{ status: 504 }"]) {
+      const lines = route.split("\n").filter((l) => l.includes("NextResponse.json(") && l.includes(status) && l.includes("Couldn't build that day"));
+      expect(lines.length, status).toBeGreaterThan(0);
+      for (const l of lines) expect(l, status).toContain("...failToken()");
+    }
+    expect(route).toContain("NextResponse.json({ error: TOO_LONG_MESSAGE, ...failToken() }, { status: 502 })");
+    // the token it hands back is the same run: same start, the days so far, the calls so far plus this request's
+    const issuedAt = Date.now() - 60_000;
+    const t = issueRunToken("u1", "p1", 2, Date.now(), issuedAt, 2 + 3);
+    expect(checkRunToken(t, "u1", "p1")).toEqual({ ok: true, days: 2, calls: 5, issuedAt });
+    // the chat keeps it even when the day failed
+    const chat = read("components/coach/desktop/program-builder-chat.tsx");
+    const call = chat.slice(chat.indexOf("const data = await readAiJson(res);"), chat.indexOf("for (const k of Array.isArray(data.kept)"));
+    expect(call.indexOf('if (typeof data.runToken === "string") token.current = data.runToken;')).toBeLessThan(call.indexOf("if (!res.ok || !data.workoutId) return { ok: false"));
+  });
+  it("NIT: the retry note asks for the number of exercises asked above", () => {
+    expect(UNUSABLE_RETRY_NOTE).toContain("with the number of exercises asked above");
+    expect(UNUSABLE_RETRY_NOTE).not.toContain("5 to 8");
   });
 });

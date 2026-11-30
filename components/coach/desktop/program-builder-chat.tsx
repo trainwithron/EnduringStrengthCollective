@@ -264,8 +264,9 @@ export function ProgramBuilderChat({
         body: JSON.stringify({ programId, week: slot.week, day: slot.day, daysInWeek: runPlan.current?.daysPerWeek, mode, instruction: request.current, corrections: corrections.current, runToken: token.current ?? undefined, referenceClientId: referenceId.current, keptKeys: keptKeys.current }),
       });
       const data = await readAiJson(res);
-      if (!res.ok || !data.workoutId) return { ok: false, message: (data.error as string | undefined) ?? COULDNT };
+      // a day that failed after the run's AI calls hands back a token counting them: kept, so Resume is the same run and is not charged again (review of ee32d2c1)
       if (typeof data.runToken === "string") token.current = data.runToken;
+      if (!res.ok || !data.workoutId) return { ok: false, message: (data.error as string | undefined) ?? COULDNT };
       for (const k of Array.isArray(data.kept) ? (data.kept as { key?: unknown; line?: unknown; onPurpose?: unknown }[]) : []) {
         if (typeof k?.key !== "string" || typeof k.line !== "string") continue;
         // only what was kept on purpose is left alone on later days; every note is said once
