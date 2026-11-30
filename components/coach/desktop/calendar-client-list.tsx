@@ -22,7 +22,7 @@ export interface CalendarClientRow {
 // A small marker shows when more are booked than the client has (coach only). Everything else about a client (the full sentence, session credits, their sessions
 // and their calendar) is one tap away in the panel that opens under the list. Drag a name onto a day, or tap it, then a day, then a time.
 export function CalendarClientList({ clients, selectedClientId }: { clients: CalendarClientRow[]; selectedClientId?: string }) {
-  const { client: picked, setClient } = useCalendarScheduling();
+  const { client: picked, choose } = useCalendarScheduling();
 
   if (clients.length === 0) {
     return <p className="font-body text-sm text-steel">No one to show.</p>;
@@ -39,7 +39,8 @@ export function CalendarClientList({ clients, selectedClientId }: { clients: Cal
               <button
                 type="button"
                 aria-pressed={isSelected}
-                onClick={() => setClient(isSelected ? null : { athleteId: c.profileId, fullName: c.fullName, balance: c.balance, groupId: c.groupId })}
+                // the same name again puts the pick down (and takes ?client= off the address)
+                onClick={() => choose({ athleteId: c.profileId, fullName: c.fullName, balance: c.balance, groupId: c.groupId })}
                 className={`font-body text-sm text-left min-h-[32px] w-full truncate ${isSelected ? "text-rust-ink font-medium" : "text-chalk"}`}
               >
                 {c.fullName}

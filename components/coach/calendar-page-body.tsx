@@ -11,6 +11,7 @@ import { CalendarGrid, type CalendarEventEntry, type CanceledEntry } from "@/com
 import { CalendarClientRail } from "@/components/coach/desktop/calendar-client-rail";
 import { CalendarAttentionChip } from "@/components/coach/desktop/calendar-attention-chip";
 import { CalendarSchedulingProvider } from "@/components/coach/desktop/calendar-scheduling-context";
+import { PickedClientChip } from "@/components/coach/desktop/picked-client-chip";
 import { buildAttentionItems } from "@/lib/calendar-attention";
 import { dateFromKey, monthCellKeys, weekKeys } from "@/lib/date-key";
 import { chunk } from "@/lib/chunk";
@@ -1285,6 +1286,8 @@ export async function CoachCalendarPageBody(
       {/* The rail sits beside the grid only when the page itself is wide enough (1024px), so the split panel never squeezes the month to 32px a day. */}
       <div className="grid grid-cols-1 @5xl:grid-cols-[minmax(0,1fr)_320px] gap-8 items-start">
         <div className="min-w-0">
+          {/* "Booking for <name> ✕" while a client is picked (Ron, Nov 30): the X or Escape puts the pick down. */}
+          <PickedClientChip />
           <div className="flex items-center gap-1 mb-4">
             <Link
               href={monthViewHref}

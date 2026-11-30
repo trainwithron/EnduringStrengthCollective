@@ -308,7 +308,11 @@ export function CalendarGrid({
                     key={`b-${row.idx}`}
                     className="font-body text-xs text-chalk leading-tight"
                     {...(row.b.bookingId && row.b.startMs != null && row.b.endMs != null
-                      ? sessionMenu.handlersFor({ bookingId: row.b.bookingId, seriesId: row.b.seriesId ?? null, name: row.b.name, startMs: row.b.startMs, endMs: row.b.endMs })
+                      ? {
+                          ...sessionMenu.handlersFor({ bookingId: row.b.bookingId, seriesId: row.b.seriesId ?? null, name: row.b.name, startMs: row.b.startMs, endMs: row.b.endMs }),
+                          // with a client picked, a click on a session opens that session (its menu), never the day in booking mode (Ron, Nov 30)
+                          ...(client ? { onClick: sessionMenu.tapOpens({ bookingId: row.b.bookingId, seriesId: row.b.seriesId ?? null, name: row.b.name, startMs: row.b.startMs, endMs: row.b.endMs }), "data-session-picked-mode": "" } : {}),
+                        }
                       : {})}
                   >
                     {row.b.time} &middot; {row.b.name}
