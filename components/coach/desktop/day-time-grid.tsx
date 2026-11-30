@@ -498,8 +498,25 @@ export function DayTimeGrid({
               return (
                 <div key={`s${i}`} className="absolute" style={{ top: top - halo, height: height + halo * 2, left: `${(lane / count) * 100}%`, width: `${100 / count}%` }}>
                   {bufferMinutes > 0 && <div className="absolute inset-0 border border-dashed border-blue-400/40" aria-hidden="true" />}
-                  {/* While a client is picked for scheduling, a booked session is NOT a button: a tap next to it (the usual way to miss a slot) must never open a cancel for someone else's session. Cancel is for when no client is picked. */}
-                  {item.bookingId && item.startMs > Date.now() && !client ? (
+                  {/* While a client is picked, a session answers to its own click with its menu (Reschedule, Duplicate, Remove, Open profile) and never books the picked client over it
+                  (Ron, Nov 30); it still never opens the cancel box straight away (a tap next to it is the usual way to miss a slot). Cancel on a tap is for when no client is picked. */}
+                  {item.bookingId && client ? (
+                    <button
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-label={`${item.name}, ${item.time}. Open the session's menu`}
+                      className="absolute left-0.5 right-0.5 bg-blue-500/35 border border-blue-400 px-1 overflow-hidden text-left cursor-pointer hover:bg-blue-500/50 focus-visible:outline focus-visible:outline-1 focus-visible:outline-rust"
+                      {...sessionMenu.handlersFor({ bookingId: item.bookingId, seriesId: item.seriesId, name: item.name, startMs: item.startMs, endMs: item.startMs + (item.endMin - item.startMin) * 60000 })}
+                      onClick={sessionMenu.tapOpens({ bookingId: item.bookingId, seriesId: item.seriesId, name: item.name, startMs: item.startMs, endMs: item.startMs + (item.endMin - item.startMin) * 60000 })}
+                      onPointerMove={(e) => e.stopPropagation()}
+                      style={{ top: halo, height, WebkitTouchCallout: "none", userSelect: "none" }}
+                      data-session-picked-mode
+                    >
+                      <span className="font-body text-[11px] leading-tight text-chalk block truncate">
+                        {item.time} {item.name}
+                      </span>
+                    </button>
+                  ) : item.bookingId && item.startMs > Date.now() ? (
                     <button
                       type="button"
                       aria-label={`${item.name}, ${item.time}. Cancel this session`}
@@ -520,7 +537,6 @@ export function DayTimeGrid({
                       className="absolute left-0.5 right-0.5 bg-blue-500/35 border border-blue-400 px-1 overflow-hidden"
                       {...(item.bookingId ? sessionMenu.handlersFor({ bookingId: item.bookingId, seriesId: item.seriesId, name: item.name, startMs: item.startMs, endMs: item.startMs + (item.endMin - item.startMin) * 60000 }) : {})}
                       style={{ top: halo, height, WebkitTouchCallout: "none", userSelect: "none" }}
-                      title={item.bookingId && client ? "To cancel this session, clear the picked client first." : undefined}
                     >
                       <span className="font-body text-[11px] leading-tight text-chalk block truncate">
                         {item.time} {item.name}
