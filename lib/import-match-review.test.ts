@@ -27,7 +27,9 @@ describe("turning a remembered match down forgets it", () => {
     expect(wizard).toContain("if (f.fromAlias && f.aliasRawName) aliasesToForget.push(f.aliasRawName);");
     expect(wizard).toContain('supabase.from("exercise_aliases").delete().eq("coach_id", coachId).in("raw_name", aliasesToForget)');
     // a match the coach keeps is saved as before
-    expect(wizard).toContain("newAliases.push({ rawName: f.key, exerciseName: f.matchedTo });");
+    // (Nov 30: the choice is worked out in lib/import-match-review.ts reviewedChoice; the match saves the alias, as before)
+    expect(wizard).toContain("if (choice.alias) newAliases.push(choice.alias);");
+    expect(read("lib/import-match-review.ts")).toContain("return { exerciseName: row.matchedTo, isNew: false, alias: { rawName: row.key, exerciseName: row.matchedTo } };");
   });
 });
 
@@ -78,7 +80,9 @@ describe("an exercise already in the library always wins over an old remembered 
     expect(libraryTwin("barbell bench presses", ["Barbell Bench Press"])).toBe("Barbell Bench Press");
     expect(libraryTwin("Zercher Squat", ["Barbell Bench Press"])).toBeNull();
     expect(wizard).toContain("{f.twin ? <>Use your {f.twin}</> : <>Add &ldquo;{f.rawName}&rdquo; as its own new exercise instead</>}");
-    expect(wizard).toContain("resolutions.set(f.key, { exerciseName: f.twin ?? trimmed, trackedFields: f.trackedFields });");
-    expect(wizard).toContain("if (!f.twin) createdExercises.push(trimmed);");
+    // (Nov 30: in lib/import-match-review.ts reviewedChoice) the library one is used, nothing new is made
+    expect(read("lib/import-match-review.ts")).toContain("return { exerciseName: row.twin ?? trimmed, isNew: !row.twin, alias: null };");
+    expect(wizard).toContain("resolutions.set(f.key, { exerciseName: choice.exerciseName, trackedFields: f.trackedFields });");
+    expect(wizard).toContain("if (choice.isNew && !createdExercises.includes(choice.exerciseName)) createdExercises.push(choice.exerciseName);");
   });
 });

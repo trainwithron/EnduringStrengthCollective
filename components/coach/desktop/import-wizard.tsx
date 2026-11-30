@@ -48,7 +48,8 @@ import {
   type LibraryExercise,
   type AliasEntry,
 } from "@/lib/exercise-matching";
-import { aliasRawNameFor, allMatchesChosen, libraryTwin, matchLabel, preselectUseRaw } from "@/lib/import-match-review";
+import { aliasRawNameFor, allMatchesChosen, libraryTwin, matchLabel, preselectUseRaw, reviewedChoice, type CustomName } from "@/lib/import-match-review";
+import { ImportCustomName } from "@/components/coach/desktop/import-custom-name";
 import { DEFAULT_TRACKED_FIELDS, type TrackedField } from "@/lib/exercise-fields";
 import { defaultTrainingDaysForCount } from "@/lib/program-schedule";
 import { dateKeyInZone, getGroupCoachTimezone } from "@/lib/timezone";
@@ -96,6 +97,8 @@ interface PendingFuzzyMatch {
   aliasRawName: string | null;
   // The library exercise this typed name already IS, when there is one: turning the guess down then uses it ("Use your Barbell Bench Press"), never a second copy.
   twin: string | null;
+  // A name of the coach's own (Nov 30): an exercise of their library or a new one; it counts as the row's choice and is saved as their match for the name.
+  custom: CustomName | null;
 }
 
 interface ImportSummary {
@@ -430,7 +433,8 @@ export function ImportWizard({
     }
 
     for (const [key, rawDisplay] of uniqueExercises) {
-      const match = matchExercise(rawDisplay, initialLibrary, initialAliases);
+      // every guess here is shown to the coach to confirm, so one that only fits once an implement or a plain extra is left out is offered too (lib/exercise-matching.ts)
+      const match = matchExercise(rawDisplay, initialLibrary, initialAliases, { acceptOnFit: true });
       const usesTime = parsed.some(
         (r) => normalizeName(r.exerciseName) === key && r.timeSeconds != null
       );
@@ -459,6 +463,7 @@ export function ImportWizard({
             fromAlias,
             aliasRawName: fromAlias ? aliasRawNameFor(rawDisplay, initialAliases) : null,
             twin: libraryTwin(rawDisplay, initialLibrary.map((l) => l.name).filter((n) => n !== match.exerciseName)),
+            custom: null,
           });
         }
         continue;
@@ -512,8 +517,15 @@ export function ImportWizard({
   function toggleFuzzyOverride(key: string, useRaw: boolean) {
     setPending((prev) =>
       prev
-        ? { ...prev, fuzzyMatches: prev.fuzzyMatches.map((f) => (f.key === key ? { ...f, useRaw } : f)) }
+        ? { ...prev, fuzzyMatches: prev.fuzzyMatches.map((f) => (f.key === key ? { ...f, useRaw, custom: null } : f)) }
         : prev
+    );
+  }
+
+  // The coach's own name for a suggestion: it replaces the other two choices for that row.
+  function chooseCustomName(key: string, custom: CustomName) {
+    setPending((prev) =>
+      prev ? { ...prev, fuzzyMatches: prev.fuzzyMatches.map((f) => (f.key === key ? { ...f, useRaw: null, custom } : f)) } : prev
     );
   }
 
@@ -547,15 +559,13 @@ export function ImportWizard({
     // The rows the coach turned down that came from their own earlier match: that alias is removed so the wrong match never comes back.
     const aliasesToForget: string[] = [];
     for (const f of fuzzyMatches) {
-      if (f.useRaw) {
-        const trimmed = f.rawName.trim();
-        // The library already has it: that exercise is used, nothing new is made.
-        resolutions.set(f.key, { exerciseName: f.twin ?? trimmed, trackedFields: f.trackedFields });
-        if (!f.twin) createdExercises.push(trimmed);
-        if (f.fromAlias && f.aliasRawName) aliasesToForget.push(f.aliasRawName);
-      } else {
-        newAliases.push({ rawName: f.key, exerciseName: f.matchedTo });
-      }
+      // The match, their own new exercise (or the library one it already is: never a second copy), or a name of the coach's own (lib/import-match-review.ts reviewedChoice).
+      const choice = reviewedChoice(f);
+      resolutions.set(f.key, { exerciseName: choice.exerciseName, trackedFields: f.trackedFields });
+      if (choice.isNew && !createdExercises.includes(choice.exerciseName)) createdExercises.push(choice.exerciseName);
+      if (choice.alias) newAliases.push(choice.alias);
+      // turned down an earlier match of their own, with nothing in its place: that alias is removed (a custom name replaces it instead)
+      else if (f.fromAlias && f.aliasRawName) aliasesToForget.push(f.aliasRawName);
     }
 
     for (const name of createdExercises) {
@@ -637,7 +647,7 @@ export function ImportWizard({
       // know" summary — an overridden one is now just a plain new
       // exercise, same as anything else that matched nothing.
       fuzzyMatches: fuzzyMatches
-        .filter((f) => !f.useRaw)
+        .filter((f) => !f.useRaw && !f.custom)
         .map((f) => ({ rawName: f.rawName, matchedTo: f.matchedTo, score: f.score, fromAlias: f.fromAlias })),
       injuryConsiderations,
       isAiSourced: importData.isAiSourced,
@@ -1107,6 +1117,14 @@ export function ImportWizard({
                 />
                 {f.twin ? <>Use your {f.twin}</> : <>Add &ldquo;{f.rawName}&rdquo; as its own new exercise instead</>}
               </label>
+              <ImportCustomName
+                rowKey={f.key}
+                suggested={f.matchedTo}
+                libraryNames={initialLibrary.map((l) => l.name)}
+                aliases={initialAliases}
+                value={f.custom}
+                onChoose={(choice) => chooseCustomName(f.key, choice)}
+              />
             </div>
           ))}
         </div>
