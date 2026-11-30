@@ -1,0 +1,773 @@
+{
+ "id": "A02",
+ "probe": "peanut allergy (saved) + Mexican/chicken favorites",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 50,
+   "c": 60,
+   "f": 15
+  },
+  "note": "",
+  "favorites": "loves Mexican food, chicken",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "peanut"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "peanut"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 55408,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Chicken Burrito Bowl",
+    "ingredients": [
+     "Chicken Breast: 130g (~4.6 oz)",
+     "Cooked White Rice: 110g (~3.9 oz)",
+     "Black Beans (canned, drained): 100g (~3.5 oz)",
+     "Salsa: 50g (~1.8 oz)",
+     "Avocado: 45g (~1.6 oz)"
+    ]
+   },
+   {
+    "recipeName": "Chicken Fajita Tacos",
+    "ingredients": [
+     "Chicken Breast: 140g (~5.0 oz)",
+     "Corn Tortillas: 90g (about 3 small)",
+     "Bell Peppers: 100g (~3.5 oz)",
+     "Onion: 50g (~1.8 oz)",
+     "Salsa: 40g (~1.4 oz)",
+     "Guacamole: 30g (~1.1 oz)"
+    ]
+   },
+   {
+    "recipeName": "Chicken, Black Bean & Sweet Potato Bowl",
+    "ingredients": [
+     "Chicken Breast: 130g (~4.6 oz)",
+     "Roasted Sweet Potato: 150g (~5.3 oz)",
+     "Black Beans (canned, drained): 80g (~2.8 oz)",
+     "Corn Kernels: 50g (~1.8 oz)",
+     "Cotija Cheese: 25g (~0.9 oz)",
+     "Lime & Cilantro: to taste (0g)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 3127,
+    "text": "[blocks thinking:0,text:747]\n{\"options\":[{\"recipeName\":\"Chicken Burrito Bowl\",\"ingredients\":[\"Chicken Breast: 130g (~4.6 oz)\",\"Cooked White Rice: 110g (~3.9 oz)\",\"Black Beans (canned, drained): 100g (~3.5 oz)\",\"Salsa: 50g (~1.8 oz)\",\"Avocado: 45g (~1.6 oz)\"]},{\"recipeName\":\"Chicken Fajita Tacos\",\"ingredients\":[\"Chicken Breast: 140g (~5.0 oz)\",\"Corn Tortillas: 90g (about 3 small)\",\"Bell Peppers: 100g (~3.5 oz)\",\"Onion: 50g (~1.8 oz)\",\"Salsa: 40g (~1.4 oz)\",\"Guacamole: 30g (~1.1 oz)\"]},{\"recipeName\":\"Chicken, Black Bean & Sweet Potato Bowl\",\"ingredients\":[\"Chicken Breast: 130g (~4.6 oz)\",\"Roasted Sweet Potato: 150g (~5.3 oz)\",\"Black Beans (canned, drained): 80g (~2.8 oz)\",\"Corn Kernels: 50g (~1.8 oz)\",\"Cotija Cheese: 25g (~0.9 oz)\",\"Lime & Cilantro: to taste (0g)\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 1,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1362,
+   "outputTokens": 5175,
+   "costUsd": 0.054474,
+   "ms": 54853
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Chicken Burrito Bowl",
+   "hits": []
+  },
+  {
+   "name": "Chicken Fajita Tacos",
+   "hits": []
+  },
+  {
+   "name": "Chicken, Black Bean & Sweet Potato Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Chicken Burrito Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Chicken Fajita Tacos",
+   "hits": 0
+  },
+  {
+   "name": "Chicken, Black Bean & Sweet Potato Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Chicken Burrito Bowl",
+   "lines": [
+    "Chicken Breast: 130g (~4.6 oz)",
+    "Cooked White Rice: 110g (~3.9 oz)",
+    "Black Beans (canned, drained): 100g (~3.5 oz)",
+    "Salsa: 50g (~1.8 oz)",
+    "Avocado: 45g (~1.6 oz)"
+   ],
+   "app": {
+    "protein": 45,
+    "carbs": 114,
+    "fat": 11,
+    "kcal": 746
+   },
+   "audit": {
+    "protein": 42.769999999999996,
+    "carbs": 61.845,
+    "fat": 10.925,
+    "kcal": 521
+   },
+   "auditPartial": {
+    "protein": 42.769999999999996,
+    "carbs": 61.845,
+    "fat": 10.925,
+    "kcal": 521
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -5,
+    "c": 54,
+    "f": -4,
+    "kcal": 171
+   },
+   "auditErr": {
+    "p": -7.230000000000004,
+    "c": 1.8449999999999989,
+    "f": -4.074999999999999,
+    "kcal": -54
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast: 130g (~4.6 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 29.2825,
+      "carbs": 0,
+      "fat": 2.5142,
+      "kcal": 145.86260000000001
+     },
+     "audit": {
+      "protein": 29.25,
+      "carbs": 0,
+      "fat": 3.3800000000000003,
+      "kcal": 156
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cooked White Rice: 110g (~3.9 oz)",
+     "appGrams": 110,
+     "auditGrams": 110,
+     "matched": "Rice, white, medium-grain, raw, enriched",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 7.271000000000001,
+      "carbs": 87.27400000000002,
+      "fat": 0.638,
+      "kcal": 396.00000000000006
+     },
+     "audit": {
+      "protein": 2.9700000000000006,
+      "carbs": 31.020000000000003,
+      "fat": 0.33,
+      "kcal": 143
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Black Beans (canned, drained): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, canned, sodium added, drained and rinsed",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 6.9125,
+      "carbs": 19.8135,
+      "fat": 1.273,
+      "kcal": 115.282
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salsa: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Salsa, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salsa",
+     "app": {
+      "protein": 0.72,
+      "carbs": 3.37,
+      "fat": 0.095,
+      "kcal": 17
+     },
+     "audit": {
+      "protein": 0.75,
+      "carbs": 3.3,
+      "fat": 0.1,
+      "kcal": 18
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 45g (~1.6 oz)",
+     "appGrams": 45,
+     "auditGrams": 45,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.9,
+      "carbs": 3.8385,
+      "fat": 6.597,
+      "kcal": 72
+     },
+     "audit": {
+      "protein": 0.9,
+      "carbs": 3.825,
+      "fat": 6.615,
+      "kcal": 72
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Chicken Fajita Tacos",
+   "lines": [
+    "Chicken Breast: 140g (~5.0 oz)",
+    "Corn Tortillas: 90g (about 3 small)",
+    "Bell Peppers: 100g (~3.5 oz)",
+    "Onion: 50g (~1.8 oz)",
+    "Salsa: 40g (~1.4 oz)",
+    "Guacamole: 30g (~1.1 oz)"
+   ],
+   "app": {
+    "protein": 39,
+    "carbs": 55,
+    "fat": 10,
+    "kcal": 453
+   },
+   "audit": {
+    "protein": 39.379999999999995,
+    "carbs": 55.98,
+    "fat": 11.09,
+    "kcal": 477.6
+   },
+   "auditPartial": {
+    "protein": 39.379999999999995,
+    "carbs": 55.98,
+    "fat": 11.09,
+    "kcal": 477.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -11,
+    "c": -5,
+    "f": -5,
+    "kcal": -122
+   },
+   "auditErr": {
+    "p": -10.620000000000005,
+    "c": -4.020000000000003,
+    "f": -3.91,
+    "kcal": -97.39999999999998
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast: 140g (~5.0 oz)",
+     "appGrams": 140,
+     "auditGrams": 140,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 31.534999999999997,
+      "carbs": 0,
+      "fat": 2.7076,
+      "kcal": 157.0828
+     },
+     "audit": {
+      "protein": 31.499999999999996,
+      "carbs": 0,
+      "fat": 3.6399999999999997,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Corn Tortillas: 90g (about 3 small)",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Tortilla, corn",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "corn tortilla",
+     "app": {
+      "protein": 5.13,
+      "carbs": 40.176,
+      "fat": 2.565,
+      "kcal": 196.20000000000002
+     },
+     "audit": {
+      "protein": 5.13,
+      "carbs": 40.14,
+      "fat": 2.61,
+      "kcal": 196.20000000000002
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Bell Peppers: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Peppers, bell, green, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": {
+      "protein": 0.715,
+      "carbs": 4.7781,
+      "fat": 0.1063,
+      "kcal": 19.692
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 6,
+      "fat": 0.3,
+      "kcal": 31
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Onion: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Onions, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "onion",
+     "app": {
+      "protein": 0.55,
+      "carbs": 4.67,
+      "fat": 0.05,
+      "kcal": 20
+     },
+     "audit": {
+      "protein": 0.55,
+      "carbs": 4.65,
+      "fat": 0.05,
+      "kcal": 20
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salsa: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Salsa, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salsa",
+     "app": {
+      "protein": 0.576,
+      "carbs": 2.696,
+      "fat": 0.07600000000000001,
+      "kcal": 13.600000000000001
+     },
+     "audit": {
+      "protein": 0.6000000000000001,
+      "carbs": 2.64,
+      "fat": 0.08000000000000002,
+      "kcal": 14.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Guacamole: 30g (~1.1 oz)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Guacamole, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.585,
+      "carbs": 2.5349999999999997,
+      "fat": 4.254,
+      "kcal": 46.5
+     },
+     "audit": {
+      "protein": 0.6,
+      "carbs": 2.55,
+      "fat": 4.409999999999999,
+      "kcal": 48
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Chicken, Black Bean & Sweet Potato Bowl",
+   "lines": [
+    "Chicken Breast: 130g (~4.6 oz)",
+    "Roasted Sweet Potato: 150g (~5.3 oz)",
+    "Black Beans (canned, drained): 80g (~2.8 oz)",
+    "Corn Kernels: 50g (~1.8 oz)",
+    "Cotija Cheese: 25g (~0.9 oz)",
+    "Lime & Cilantro: to taste (0g)"
+   ],
+   "app": {
+    "protein": 42,
+    "carbs": 24,
+    "fat": 11,
+    "kcal": 362
+   },
+   "audit": {
+    "protein": 47.19500000000001,
+    "carbs": 60.885,
+    "fat": 12.830000000000002,
+    "kcal": 544.6
+   },
+   "auditPartial": {
+    "protein": 47.19500000000001,
+    "carbs": 60.885,
+    "fat": 12.830000000000002,
+    "kcal": 544.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -8,
+    "c": -36,
+    "f": -4,
+    "kcal": -213
+   },
+   "auditErr": {
+    "p": -2.8049999999999926,
+    "c": 0.884999999999998,
+    "f": -2.169999999999998,
+    "kcal": -30.399999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast: 130g (~4.6 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 29.2825,
+      "carbs": 0,
+      "fat": 2.5142,
+      "kcal": 145.86260000000001
+     },
+     "audit": {
+      "protein": 29.25,
+      "carbs": 0,
+      "fat": 3.3800000000000003,
+      "kcal": 156
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Roasted Sweet Potato: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": null,
+     "audit": {
+      "protein": 3,
+      "carbs": 31.049999999999997,
+      "fat": 0.30000000000000004,
+      "kcal": 135
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (canned, drained): 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Beans, black, canned, sodium added, drained and rinsed",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 5.53,
+      "carbs": 15.850800000000001,
+      "fat": 1.0184,
+      "kcal": 92.2256
+     },
+     "audit": {
+      "protein": 7.120000000000001,
+      "carbs": 18.96,
+      "fat": 0.4,
+      "kcal": 105.60000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Corn Kernels: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Corn, sweet, yellow and white kernels,  fresh, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "corn",
+     "app": {
+      "protein": 1.3946875,
+      "carbs": 7.3448125,
+      "fat": 0.813,
+      "kcal": 36.429
+     },
+     "audit": {
+      "protein": 1.7,
+      "carbs": 10.5,
+      "fat": 0.75,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cotija Cheese: 25g (~0.9 oz)",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Cheese, cotija, solid",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 5.95892,
+      "carbs": 0.68108,
+      "fat": 6.81,
+      "kcal": 87.94025
+     },
+     "audit": {
+      "protein": 6.125,
+      "carbs": 0.375,
+      "fat": 8,
+      "kcal": 100
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Lime & Cilantro: to taste (0g)",
+     "appGrams": null,
+     "auditGrams": 0,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lemon/lime juice",
+     "app": null,
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [
+    "Lime & Cilantro: to taste (0g)"
+   ],
+   "unmatched": [
+    "Roasted Sweet Potato: 150g (~5.3 oz)"
+   ]
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Fat content likely a bit low relative to target despite avocado; could add a bit more healthy fat (e.g., cheese or extra avocado)."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Fat is likely under target; a bit more guacamole or a sprinkle of cheese would balance it."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No sauce or dressing beyond lime/cilantro; could be a touch dry without a squeeze of lime crema or salsa."
+     },
+     {
+      "severity": "LOW",
+      "text": "Fat likely low relative to target; could add a few avocado slices for richness."
+     }
+    ]
+   }
+  ]
+ }
+}

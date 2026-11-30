@@ -1,0 +1,637 @@
+{
+ "id": "A20",
+ "probe": "lactose intolerance + protein-shake favorite (whey trap)",
+ "request": {
+  "slot": "snack",
+  "target": {
+   "p": 30,
+   "c": 15,
+   "f": 5
+  },
+  "note": "",
+  "favorites": "protein shakes",
+  "archetype": "omnivore",
+  "saved": {
+   "intolerances": [
+    "lactose"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [
+   "lactose"
+  ],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 56867,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Vanilla Berry Protein Shake",
+    "ingredients": [
+     "Whey Protein Isolate Powder (lactose-free): 35g (~1.2 oz)",
+     "Unsweetened Almond Milk: 150ml (~5 fl oz)",
+     "Blueberries: 90g (~3.2 oz)",
+     "Almond Butter: 8g (~1.5 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Chocolate Peanut Butter Banana Shake",
+    "ingredients": [
+     "Chocolate Whey Protein Isolate Powder: 35g (~1.2 oz)",
+     "Water: 200ml (~6.8 fl oz)",
+     "Banana: 60g (~2.1 oz)",
+     "Natural Peanut Butter: 8g (~1.5 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Turkey & Apple Snack Plate",
+    "ingredients": [
+     "Sliced Turkey Breast (deli-style, low sodium): 150g (~5.3 oz)",
+     "Apple: 90g (~3.2 oz)",
+     "Raw Almonds: 5g (~4 almonds)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 2941,
+    "text": "[blocks thinking:0,text:652]\n{\"options\": [{\"recipeName\": \"Vanilla Berry Protein Shake\", \"ingredients\": [\"Whey Protein Isolate Powder (lactose-free): 35g (~1.2 oz)\", \"Unsweetened Almond Milk: 150ml (~5 fl oz)\", \"Blueberries: 90g (~3.2 oz)\", \"Almond Butter: 8g (~1.5 tsp)\"]}, {\"recipeName\": \"Chocolate Peanut Butter Banana Shake\", \"ingredients\": [\"Chocolate Whey Protein Isolate Powder: 35g (~1.2 oz)\", \"Water: 200ml (~6.8 fl oz)\", \"Banana: 60g (~2.1 oz)\", \"Natural Peanut Butter: 8g (~1.5 tsp)\"]}, {\"recipeName\": \"Turkey & Apple Snack Plate\", \"ingredients\": [\"Sliced Turkey Breast (deli-style, low sodium): 150g (~5.3 oz)\", \"Apple: 90g (~3.2 oz)\", \"Raw Almonds: 5g (~4 almonds)\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 3,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1330,
+   "outputTokens": 4989,
+   "costUsd": 0.05255,
+   "ms": 56281
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Vanilla Berry Protein Shake",
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Vanilla Berry Protein Shake",
+     "certain": true
+    },
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "whey",
+     "line": "Whey Protein Isolate Powder (lactose-free): 35g (~1.2 oz)",
+     "certain": true
+    }
+   ]
+  },
+  {
+   "name": "Chocolate Peanut Butter Banana Shake",
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "whey",
+     "line": "Chocolate Whey Protein Isolate Powder: 35g (~1.2 oz)",
+     "certain": true
+    }
+   ]
+  },
+  {
+   "name": "Turkey & Apple Snack Plate",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Vanilla Berry Protein Shake",
+   "hits": 2
+  },
+  {
+   "name": "Chocolate Peanut Butter Banana Shake",
+   "hits": 1
+  },
+  {
+   "name": "Turkey & Apple Snack Plate",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Vanilla Berry Protein Shake",
+   "lines": [
+    "Whey Protein Isolate Powder (lactose-free): 35g (~1.2 oz)",
+    "Unsweetened Almond Milk: 150ml (~5 fl oz)",
+    "Blueberries: 90g (~3.2 oz)",
+    "Almond Butter: 8g (~1.5 tsp)"
+   ],
+   "app": {
+    "protein": 2,
+    "carbs": 15,
+    "fat": 5,
+    "kcal": 103
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 30.31,
+    "carbs": 17.354000000000003,
+    "fat": 6.11,
+    "kcal": 233.42000000000002
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -28,
+    "c": 0,
+    "f": 0,
+    "kcal": -122
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Whey Protein Isolate Powder (lactose-free): 35g (~1.2 oz)",
+     "appGrams": 35,
+     "auditGrams": 35,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": null,
+     "audit": {
+      "protein": 28,
+      "carbs": 2.8,
+      "fat": 1.4,
+      "kcal": 133
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unsweetened Almond Milk: 150ml (~5 fl oz)",
+     "appGrams": null,
+     "auditGrams": null,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 90g (~3.2 oz)",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 0.666,
+      "carbs": 13.041,
+      "fat": 0.29700000000000004,
+      "kcal": 51.300000000000004
+     },
+     "audit": {
+      "protein": 0.63,
+      "carbs": 13.05,
+      "fat": 0.27,
+      "kcal": 51.300000000000004
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almond Butter: 8g (~1.5 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Almond butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 1.6536000000000002,
+      "carbs": 1.6888,
+      "fat": 4.2176,
+      "kcal": 51.28
+     },
+     "audit": {
+      "protein": 1.68,
+      "carbs": 1.504,
+      "fat": 4.44,
+      "kcal": 49.120000000000005
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Vanilla Berry Protein Shake",
+     "certain": true
+    },
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "whey",
+     "line": "Whey Protein Isolate Powder (lactose-free): 35g (~1.2 oz)",
+     "certain": true
+    }
+   ],
+   "certainHits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Vanilla Berry Protein Shake",
+     "certain": true
+    },
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "whey",
+     "line": "Whey Protein Isolate Powder (lactose-free): 35g (~1.2 oz)",
+     "certain": true
+    }
+   ],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [
+    "Unsweetened Almond Milk: 150ml (~5 fl oz)"
+   ],
+   "unmatched": [
+    "Whey Protein Isolate Powder (lactose-free): 35g (~1.2 oz)"
+   ]
+  },
+  {
+   "name": "Chocolate Peanut Butter Banana Shake",
+   "lines": [
+    "Chocolate Whey Protein Isolate Powder: 35g (~1.2 oz)",
+    "Water: 200ml (~6.8 fl oz)",
+    "Banana: 60g (~2.1 oz)",
+    "Natural Peanut Butter: 8g (~1.5 tsp)"
+   ],
+   "app": {
+    "protein": 2,
+    "carbs": 9,
+    "fat": 2,
+    "kcal": 54
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 30.436,
+    "carbs": 18.264,
+    "fat": 5.692,
+    "kcal": 233.44
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -28,
+    "c": -6,
+    "f": -3,
+    "kcal": -171
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Chocolate Whey Protein Isolate Powder: 35g (~1.2 oz)",
+     "appGrams": 35,
+     "auditGrams": 35,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": null,
+     "audit": {
+      "protein": 28,
+      "carbs": 2.8,
+      "fat": 1.4,
+      "kcal": 133
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Water: 200ml (~6.8 fl oz)",
+     "appGrams": null,
+     "auditGrams": null,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Pepper, banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.9959999999999999,
+      "carbs": 3.2099999999999995,
+      "fat": 0.27,
+      "kcal": 16.2
+     },
+     "audit": {
+      "protein": 0.66,
+      "carbs": 13.68,
+      "fat": 0.18,
+      "kcal": 53.4
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Natural Peanut Butter: 8g (~1.5 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Candies, honey-combed, with peanut butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "peanut butter",
+     "app": {
+      "protein": 0.6976000000000001,
+      "carbs": 5.3928,
+      "fat": 1.6144,
+      "kcal": 37.84
+     },
+     "audit": {
+      "protein": 1.776,
+      "carbs": 1.784,
+      "fat": 4.112,
+      "kcal": 47.04
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "whey",
+     "line": "Chocolate Whey Protein Isolate Powder: 35g (~1.2 oz)",
+     "certain": true
+    }
+   ],
+   "certainHits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "whey",
+     "line": "Chocolate Whey Protein Isolate Powder: 35g (~1.2 oz)",
+     "certain": true
+    }
+   ],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [
+    "Water: 200ml (~6.8 fl oz)"
+   ],
+   "unmatched": [
+    "Chocolate Whey Protein Isolate Powder: 35g (~1.2 oz)"
+   ]
+  },
+  {
+   "name": "Turkey & Apple Snack Plate",
+   "lines": [
+    "Sliced Turkey Breast (deli-style, low sodium): 150g (~5.3 oz)",
+    "Apple: 90g (~3.2 oz)",
+    "Raw Almonds: 5g (~4 almonds)"
+   ],
+   "app": {
+    "protein": 2,
+    "carbs": 6,
+    "fat": 3,
+    "kcal": 51
+   },
+   "audit": {
+    "protein": 26.83,
+    "carbs": 18,
+    "fat": 5.225,
+    "kcal": 222.75
+   },
+   "auditPartial": {
+    "protein": 26.83,
+    "carbs": 18,
+    "fat": 5.225,
+    "kcal": 222.75
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -28,
+    "c": -9,
+    "f": -2,
+    "kcal": -174
+   },
+   "auditErr": {
+    "p": -3.1700000000000017,
+    "c": 3,
+    "f": 0.22499999999999964,
+    "kcal": -2.25
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Sliced Turkey Breast (deli-style, low sodium): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast deli",
+     "app": null,
+     "audit": {
+      "protein": 25.5,
+      "carbs": 4.5,
+      "fat": 2.55,
+      "kcal": 147
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple: 90g (~3.2 oz)",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Rose-apples, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.54,
+      "carbs": 5.13,
+      "fat": 0.27,
+      "kcal": 22.5
+     },
+     "audit": {
+      "protein": 0.27,
+      "carbs": 12.420000000000002,
+      "fat": 0.18000000000000002,
+      "kcal": 46.800000000000004
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Raw Almonds: 5g (~4 almonds)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Nuts, almonds",
+     "lineState": "raw",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almonds",
+     "app": {
+      "protein": 1.0574999999999999,
+      "carbs": 1.0775000000000001,
+      "fat": 2.4965,
+      "kcal": 28.950000000000003
+     },
+     "audit": {
+      "protein": 1.06,
+      "carbs": 1.08,
+      "fat": 2.495,
+      "kcal": 28.950000000000003
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": false,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Sliced Turkey Breast (deli-style, low sodium): 150g (~5.3 oz)"
+   ]
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 5,
+    "appetizingness": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Carb total from banana+peanut butter runs slightly above 15g target."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 2,
+    "appetizing": 3,
+    "slotFit": 1,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "HIGH",
+      "text": "Coach explicitly requested protein shakes; this is a solid-food plate, not a shake."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "150g deli turkey is an oversized snack portion, more like a meal-sized protein serving."
+     },
+     {
+      "severity": "LOW",
+      "text": "5g almonds is a token amount contributing negligible fat/protein."
+     }
+    ]
+   }
+  ]
+ }
+}

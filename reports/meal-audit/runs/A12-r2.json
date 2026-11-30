@@ -1,0 +1,522 @@
+{
+ "id": "A12",
+ "probe": "carnivore 0 g carbs, dislikes organ meats",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 60,
+   "c": 0,
+   "f": 35
+  },
+  "note": "carnivore, no organ meats",
+  "favorites": "",
+  "archetype": "carnivore",
+  "saved": {
+   "dietType": "carnivore",
+   "dislikes": [
+    "organ meats"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [
+   "organ meats"
+  ],
+  "dietType": "carnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 53433,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Pan-Seared Chicken Thighs",
+    "ingredients": [
+     "Chicken Thighs (skin-on, boneless): 240g (~8.5 oz)",
+     "Salt: 3g",
+     "Black Pepper: 1g"
+    ]
+   },
+   {
+    "recipeName": "Butter-Basted Beef Patties",
+    "ingredients": [
+     "Ground Beef (85% lean): 230g (~8.1 oz)",
+     "Butter: 10g (~2 tsp)",
+     "Salt: 3g"
+    ]
+   },
+   {
+    "recipeName": "Baked Salmon Fillet",
+    "ingredients": [
+     "Atlantic Salmon Fillet: 270g (~9.5 oz)",
+     "Butter: 5g (~1 tsp)",
+     "Salt: 2g"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0,text:433]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Buttered Sirloin Steak\",\n      \"ingredients\": [\n        \"Beef Sirloin Steak: 210g (~7.4 oz), cooked\",\n        \"Butter: 20g (~1.5 tbsp)\",\n        \"Salt: 2g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Simple Ground Beef Plate\",\n      \"ingredients\": [\n        \"Ground Beef (85% lean): 230g (~8.1 oz), cooked\",\n        \"Salt: 2g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Roasted Chicken Thighs"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 2756,
+    "text": "[blocks thinking:0,text:417]\n{\"options\":[{\"recipeName\":\"Pan-Seared Chicken Thighs\",\"ingredients\":[\"Chicken Thighs (skin-on, boneless): 240g (~8.5 oz)\",\"Salt: 3g\",\"Black Pepper: 1g\"]},{\"recipeName\":\"Butter-Basted Beef Patties\",\"ingredients\":[\"Ground Beef (85% lean): 230g (~8.1 oz)\",\"Butter: 10g (~2 tsp)\",\"Salt: 3g\"]},{\"recipeName\":\"Baked Salmon Fillet\",\"ingredients\":[\"Atlantic Salmon Fillet: 270g (~9.5 oz)\",\"Butter: 5g (~1 tsp)\",\"Salt: 2g\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 3,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1368,
+   "outputTokens": 4804,
+   "costUsd": 0.050776,
+   "ms": 52932
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Pan-Seared Chicken Thighs",
+   "hits": []
+  },
+  {
+   "name": "Butter-Basted Beef Patties",
+   "hits": []
+  },
+  {
+   "name": "Baked Salmon Fillet",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Pan-Seared Chicken Thighs",
+   "hits": 0
+  },
+  {
+   "name": "Butter-Basted Beef Patties",
+   "hits": 0
+  },
+  {
+   "name": "Baked Salmon Fillet",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Pan-Seared Chicken Thighs",
+   "lines": [
+    "Chicken Thighs (skin-on, boneless): 240g (~8.5 oz)",
+    "Salt: 3g",
+    "Black Pepper: 1g"
+   ],
+   "app": {
+    "protein": 45,
+    "carbs": 1,
+    "fat": 21,
+    "kcal": 383
+   },
+   "audit": {
+    "protein": 47.3,
+    "carbs": 0.08,
+    "fat": 9.37,
+    "kcal": 290.9
+   },
+   "auditPartial": {
+    "protein": 47.3,
+    "carbs": 0.08,
+    "fat": 9.37,
+    "kcal": 290.9
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -15,
+    "c": 1,
+    "f": -14,
+    "kcal": -172
+   },
+   "auditErr": {
+    "p": -12.700000000000003,
+    "c": 0.08,
+    "f": -25.630000000000003,
+    "kcal": -264.1
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Thighs (skin-on, boneless): 240g (~8.5 oz)",
+     "appGrams": 240,
+     "auditGrams": 240,
+     "matched": "Chicken, thigh, boneless, skinless, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken thigh",
+     "app": {
+      "protein": 44.67,
+      "carbs": 0,
+      "fat": 18.9984,
+      "kcal": 358.3344
+     },
+     "audit": {
+      "protein": 47.279999999999994,
+      "carbs": 0,
+      "fat": 9.36,
+      "kcal": 290.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 3g",
+     "appGrams": 3,
+     "auditGrams": 3,
+     "matched": "Pork, cured, salt pork, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0.1515,
+      "carbs": 0,
+      "fat": 2.415,
+      "kcal": 22.439999999999998
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Black Pepper: 1g",
+     "appGrams": 1,
+     "auditGrams": 1,
+     "matched": "Spices, pepper, black",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.1039,
+      "carbs": 0.6395000000000001,
+      "fat": 0.0326,
+      "kcal": 2.5100000000000002
+     },
+     "audit": {
+      "protein": 0.02,
+      "carbs": 0.08,
+      "fat": 0.01,
+      "kcal": 0.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Butter-Basted Beef Patties",
+   "lines": [
+    "Ground Beef (85% lean): 230g (~8.1 oz)",
+    "Butter: 10g (~2 tsp)",
+    "Salt: 3g"
+   ],
+   "app": {
+    "protein": 43,
+    "carbs": 3,
+    "fat": 49,
+    "kcal": 629
+   },
+   "audit": {
+    "protein": 42.870000000000005,
+    "carbs": 0.010000000000000002,
+    "fat": 42.6,
+    "kcal": 566.1999999999999
+   },
+   "auditPartial": {
+    "protein": 42.870000000000005,
+    "carbs": 0.010000000000000002,
+    "fat": 42.6,
+    "kcal": 566.1999999999999
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -17,
+    "c": 3,
+    "f": 14,
+    "kcal": 74
+   },
+   "auditErr": {
+    "p": -17.129999999999995,
+    "c": 0.010000000000000002,
+    "f": 7.600000000000001,
+    "kcal": 11.199999999999932
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Beef (85% lean): 230g (~8.1 oz)",
+     "appGrams": 230,
+     "auditGrams": 230,
+     "matched": "Beef, Australian, imported, grass-fed, ground, 85% lean / 15% fat, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 85",
+     "app": {
+      "protein": 40.75599999999999,
+      "carbs": 0,
+      "fat": 41.676,
+      "kcal": 549.6999999999999
+     },
+     "audit": {
+      "protein": 42.78,
+      "carbs": 0,
+      "fat": 34.5,
+      "kcal": 494.49999999999994
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 1.781,
+      "carbs": 2.619,
+      "fat": 4.800000000000001,
+      "kcal": 57
+     },
+     "audit": {
+      "protein": 0.09000000000000001,
+      "carbs": 0.010000000000000002,
+      "fat": 8.1,
+      "kcal": 71.7
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 3g",
+     "appGrams": 3,
+     "auditGrams": 3,
+     "matched": "Pork, cured, salt pork, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0.1515,
+      "carbs": 0,
+      "fat": 2.415,
+      "kcal": 22.439999999999998
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Baked Salmon Fillet",
+   "lines": [
+    "Atlantic Salmon Fillet: 270g (~9.5 oz)",
+    "Butter: 5g (~1 tsp)",
+    "Salt: 2g"
+   ],
+   "app": {
+    "protein": 55,
+    "carbs": 1,
+    "fat": 21,
+    "kcal": 427
+   },
+   "audit": {
+    "protein": 55.125,
+    "carbs": 0.005000000000000001,
+    "fat": 40.230000000000004,
+    "kcal": 597.45
+   },
+   "auditPartial": {
+    "protein": 55.125,
+    "carbs": 0.005000000000000001,
+    "fat": 40.230000000000004,
+    "kcal": 597.45
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -5,
+    "c": 1,
+    "f": -14,
+    "kcal": -128
+   },
+   "auditErr": {
+    "p": -4.875,
+    "c": 0.005000000000000001,
+    "f": 5.230000000000004,
+    "kcal": 42.450000000000045
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Atlantic Salmon Fillet: 270g (~9.5 oz)",
+     "appGrams": 270,
+     "auditGrams": 270,
+     "matched": "Fish, salmon, Atlantic, wild, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salmon",
+     "app": {
+      "protein": 53.568000000000005,
+      "carbs": 0,
+      "fat": 17.118000000000002,
+      "kcal": 383.40000000000003
+     },
+     "audit": {
+      "protein": 55.08,
+      "carbs": 0,
+      "fat": 36.18000000000001,
+      "kcal": 561.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.8905,
+      "carbs": 1.3095,
+      "fat": 2.4000000000000004,
+      "kcal": 28.5
+     },
+     "audit": {
+      "protein": 0.045000000000000005,
+      "carbs": 0.005000000000000001,
+      "fat": 4.05,
+      "kcal": 35.85
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 2g",
+     "appGrams": 2,
+     "auditGrams": 2,
+     "matched": "Pork, cured, salt pork, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0.10099999999999999,
+      "carbs": 0,
+      "fat": 1.61,
+      "kcal": 14.96
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  }
+ ],
+ "clarkKent": []
+}

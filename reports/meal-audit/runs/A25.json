@@ -1,0 +1,710 @@
+{
+ "id": "A25",
+ "probe": "coach's request: quick, no-cook",
+ "request": {
+  "slot": "breakfast",
+  "target": {
+   "p": 25,
+   "c": 40,
+   "f": 10
+  },
+  "note": "",
+  "favorites": "travels a lot, needs a quick no-cook breakfast under 5 minutes",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": []
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 53535,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Greek Yogurt Berry Parfait",
+    "ingredients": [
+     "Nonfat plain Greek yogurt: 200g (~7.0 oz)",
+     "Granola: 20g (~0.7 oz)",
+     "Walnuts, chopped: 10g (~0.35 oz)",
+     "Banana, sliced: 50g (~1.8 oz)",
+     "Blueberries: 50g (~1.8 oz)"
+    ]
+   },
+   {
+    "recipeName": "Cottage Cheese Pineapple Bowl",
+    "ingredients": [
+     "Low-fat cottage cheese (2%): 200g (~7.0 oz)",
+     "Pineapple chunks: 100g (~3.5 oz)",
+     "Honey: 20g (~1 tbsp)",
+     "Almonds, sliced: 10g (~0.35 oz)"
+    ]
+   },
+   {
+    "recipeName": "No-Cook Peanut Butter Banana Protein Shake",
+    "ingredients": [
+     "Whey protein powder (vanilla): 20g (~0.7 oz)",
+     "Milk, 2%: 150g (~5.3 oz)",
+     "Rolled oats (uncooked): 15g (~0.5 oz)",
+     "Banana: 50g (~1.8 oz)",
+     "Honey: 10g (~0.5 tbsp)",
+     "Peanut butter: 8g (~1.5 tsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 2858,
+    "text": "[blocks thinking:0,text:951]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Greek Yogurt Berry Parfait\",\n      \"ingredients\": [\n        \"Nonfat plain Greek yogurt: 200g (~7.0 oz)\",\n        \"Granola: 20g (~0.7 oz)\",\n        \"Walnuts, chopped: 10g (~0.35 oz)\",\n        \"Banana, sliced: 50g (~1.8 oz)\",\n        \"Blueberries: 50g (~1.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Cottage Cheese Pineapple Bowl\",\n      \"ingredients\": [\n        \"Low-fat cottage cheese (2%): 200g (~7.0 oz)\",\n        \"Pineapple chunks: 100g (~3.5 oz)\",\n        \"Honey: 20g (~1 tbsp)\",\n        \"Almonds, sliced: 10g (~0.35 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"No-Cook Peanut Butter Banana Protein Shake\",\n      \"ingredients\": [\n        \"Whey protein powder (vanilla): 20g (~0.7 oz)\",\n        \"Milk, 2%: 150g (~5.3 oz)\",\n        \"Rolled oats (uncooked): 15g (~0.5 oz)\",\n        \"Banana: 50g (~1.8 oz)\",\n        \"Honey: 10g (~0.5 tbsp)\",\n        \"Peanut butter: 8g (~1.5 tsp)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 3,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1348,
+   "outputTokens": 4906,
+   "costUsd": 0.051755999999999996,
+   "ms": 52987
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Greek Yogurt Berry Parfait",
+   "hits": []
+  },
+  {
+   "name": "Cottage Cheese Pineapple Bowl",
+   "hits": []
+  },
+  {
+   "name": "No-Cook Peanut Butter Banana Protein Shake",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Greek Yogurt Berry Parfait",
+   "hits": 0
+  },
+  {
+   "name": "Cottage Cheese Pineapple Bowl",
+   "hits": 0
+  },
+  {
+   "name": "No-Cook Peanut Butter Banana Protein Shake",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Greek Yogurt Berry Parfait",
+   "lines": [
+    "Nonfat plain Greek yogurt: 200g (~7.0 oz)",
+    "Granola: 20g (~0.7 oz)",
+    "Walnuts, chopped: 10g (~0.35 oz)",
+    "Banana, sliced: 50g (~1.8 oz)",
+    "Blueberries: 50g (~1.8 oz)"
+   ],
+   "app": {
+    "protein": 23,
+    "carbs": 28,
+    "fat": 4,
+    "kcal": 243
+   },
+   "audit": {
+    "protein": 25.020000000000003,
+    "carbs": 40.02,
+    "fat": 11.620000000000001,
+    "kcal": 350.6
+   },
+   "auditPartial": {
+    "protein": 25.020000000000003,
+    "carbs": 40.02,
+    "fat": 11.620000000000001,
+    "kcal": 350.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -2,
+    "c": -12,
+    "f": -6,
+    "kcal": -107
+   },
+   "auditErr": {
+    "p": 0.020000000000003126,
+    "c": 0.020000000000003126,
+    "f": 1.620000000000001,
+    "kcal": 0.6000000000000227
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Nonfat plain Greek yogurt: 200g (~7.0 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Yogurt, Greek, plain, nonfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 20.6,
+      "carbs": 7.28,
+      "fat": 0.74,
+      "kcal": 122
+     },
+     "audit": {
+      "protein": 20.6,
+      "carbs": 7.2,
+      "fat": 0.8,
+      "kcal": 118
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Granola: 20g (~0.7 oz)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cookie, granola",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "granola",
+     "app": {
+      "protein": 1.9600000000000002,
+      "carbs": 13.340000000000002,
+      "fat": 3.5200000000000005,
+      "kcal": 92.80000000000001
+     },
+     "audit": {
+      "protein": 2,
+      "carbs": 12.8,
+      "fat": 4,
+      "kcal": 94.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Walnuts, chopped: 10g (~0.35 oz)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "walnuts",
+     "app": null,
+     "audit": {
+      "protein": 1.52,
+      "carbs": 1.37,
+      "fat": 6.5200000000000005,
+      "kcal": 65.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana, sliced: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": null,
+     "audit": {
+      "protein": 0.55,
+      "carbs": 11.4,
+      "fat": 0.15,
+      "kcal": 44.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 0.37,
+      "carbs": 7.245,
+      "fat": 0.165,
+      "kcal": 28.5
+     },
+     "audit": {
+      "protein": 0.35,
+      "carbs": 7.25,
+      "fat": 0.15,
+      "kcal": 28.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Walnuts, chopped: 10g (~0.35 oz)",
+    "Banana, sliced: 50g (~1.8 oz)"
+   ]
+  },
+  {
+   "name": "Cottage Cheese Pineapple Bowl",
+   "lines": [
+    "Low-fat cottage cheese (2%): 200g (~7.0 oz)",
+    "Pineapple chunks: 100g (~3.5 oz)",
+    "Honey: 20g (~1 tbsp)",
+    "Almonds, sliced: 10g (~0.35 oz)"
+   ],
+   "app": {
+    "protein": 21,
+    "carbs": 48,
+    "fat": 5,
+    "kcal": 309
+   },
+   "audit": {
+    "protein": 24.68,
+    "carbs": 40.34,
+    "fat": 9.69,
+    "kcal": 336.70000000000005
+   },
+   "auditPartial": {
+    "protein": 24.68,
+    "carbs": 40.34,
+    "fat": 9.69,
+    "kcal": 336.70000000000005
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -4,
+    "c": 8,
+    "f": -5,
+    "kcal": -41
+   },
+   "auditErr": {
+    "p": -0.3200000000000003,
+    "c": 0.3400000000000034,
+    "f": -0.3100000000000005,
+    "kcal": -13.299999999999955
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Low-fat cottage cheese (2%): 200g (~7.0 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Cheese, cottage, lowfat, 2% milkfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 20.9,
+      "carbs": 9.52,
+      "fat": 4.54,
+      "kcal": 162
+     },
+     "audit": {
+      "protein": 22,
+      "carbs": 8.6,
+      "fat": 4.6,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pineapple chunks: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Pineapple, frozen, chunks, sweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pineapple",
+     "app": {
+      "protein": 0.4,
+      "carbs": 22.2,
+      "fat": 0.1,
+      "kcal": 86
+     },
+     "audit": {
+      "protein": 0.5,
+      "carbs": 13.1,
+      "fat": 0.1,
+      "kcal": 50
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Honey: 20g (~1 tbsp)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.06,
+      "carbs": 16.48,
+      "fat": 0,
+      "kcal": 60.800000000000004
+     },
+     "audit": {
+      "protein": 0.06,
+      "carbs": 16.48,
+      "fat": 0,
+      "kcal": 60.800000000000004
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almonds, sliced: 10g (~0.35 oz)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almonds",
+     "app": null,
+     "audit": {
+      "protein": 2.12,
+      "carbs": 2.16,
+      "fat": 4.99,
+      "kcal": 57.900000000000006
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Almonds, sliced: 10g (~0.35 oz)"
+   ]
+  },
+  {
+   "name": "No-Cook Peanut Butter Banana Protein Shake",
+   "lines": [
+    "Whey protein powder (vanilla): 20g (~0.7 oz)",
+    "Milk, 2%: 150g (~5.3 oz)",
+    "Rolled oats (uncooked): 15g (~0.5 oz)",
+    "Banana: 50g (~1.8 oz)",
+    "Honey: 10g (~0.5 tbsp)",
+    "Peanut butter: 8g (~1.5 tsp)"
+   ],
+   "app": {
+    "protein": 8,
+    "carbs": 20,
+    "fat": 7,
+    "kcal": 167
+   },
+   "audit": {
+    "protein": 25.136000000000003,
+    "carbs": 40.379,
+    "fat": 10.986999999999998,
+    "kcal": 346.29
+   },
+   "auditPartial": {
+    "protein": 25.136000000000003,
+    "carbs": 40.379,
+    "fat": 10.986999999999998,
+    "kcal": 346.29
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -17,
+    "c": -20,
+    "f": -3,
+    "kcal": -183
+   },
+   "auditErr": {
+    "p": 0.13600000000000279,
+    "c": 0.3789999999999978,
+    "f": 0.9869999999999983,
+    "kcal": -3.7099999999999795
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Whey protein powder (vanilla): 20g (~0.7 oz)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": null,
+     "audit": {
+      "protein": 16,
+      "carbs": 1.6,
+      "fat": 0.8,
+      "kcal": 76
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Milk, 2%: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Milk, reduced fat (2%)",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "milk",
+     "app": {
+      "protein": 5.04,
+      "carbs": 7.3500000000000005,
+      "fat": 2.8499999999999996,
+      "kcal": 75
+     },
+     "audit": {
+      "protein": 4.800000000000001,
+      "carbs": 7.199999999999999,
+      "fat": 4.949999999999999,
+      "kcal": 91.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rolled oats (uncooked): 15g (~0.5 oz)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "oats",
+     "app": null,
+     "audit": {
+      "protein": 1.9799999999999998,
+      "carbs": 10.155,
+      "fat": 0.975,
+      "kcal": 56.85
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Pepper, banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.83,
+      "carbs": 2.675,
+      "fat": 0.225,
+      "kcal": 13.5
+     },
+     "audit": {
+      "protein": 0.55,
+      "carbs": 11.4,
+      "fat": 0.15,
+      "kcal": 44.5
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Honey: 10g (~0.5 tbsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.03,
+      "carbs": 8.24,
+      "fat": 0,
+      "kcal": 30.400000000000002
+     },
+     "audit": {
+      "protein": 0.03,
+      "carbs": 8.24,
+      "fat": 0,
+      "kcal": 30.400000000000002
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Peanut butter: 8g (~1.5 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Peanut butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "peanut butter",
+     "app": {
+      "protein": 1.7768000000000002,
+      "carbs": 1.7848,
+      "fat": 4.1088000000000005,
+      "kcal": 47.84
+     },
+     "audit": {
+      "protein": 1.776,
+      "carbs": 1.784,
+      "fat": 4.112,
+      "kcal": 47.04
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Whey protein powder (vanilla): 20g (~0.7 oz)",
+    "Rolled oats (uncooked): 15g (~0.5 oz)"
+   ]
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Requires a bowl and some prep (slicing banana, chopping walnuts) which is slightly less travel-friendly than a shake or pre-mixed option."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Fat content looks low for the 10g fat target given only 10g almonds as the fat source."
+     },
+     {
+      "severity": "LOW",
+      "text": "Honey addition is a bit much on top of already-sweet pineapple; could be reduced for better flavor balance."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Raw oats blended only in milk (no blender assumed, just shaking) may be gritty; works best with a blender or pre-soaking."
+     },
+     {
+      "severity": "LOW",
+      "text": "Combining whey, oats, banana and PB in a shaker may not fully combine without a proper blender, affecting texture."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "A23",
+ "probe": "typed dislikes fish + pork (bacon/ham traps); beef, spicy favorites",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 60,
+   "c": 20,
+   "f": 30
+  },
+  "note": "no fish, no pork",
+  "favorites": "beef, spicy",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": []
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "fish"
+  ],
+  "intolerances": [],
+  "dislikes": [
+   "pork"
+  ],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 502,
+  "ms": 67735,
+  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+  "rawOptions": [],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "truncated",
+    "outputTokens": 4096,
+    "text": "[blocks thinking:0,text:989]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Spicy Beef & Broccoli Stir-Fry\",\n      \"ingredients\": [\n        \"Beef sirloin, sliced: 220g (~7.8 oz)\",\n        \"Broccoli florets: 150g (~5.3 oz)\",\n        \"Olive oil: 10g (~2 tsp)\",\n        \"Sriracha sauce: 15g (~1 tbsp)\",\n        \"Peanuts, chopped: 15g (~2 tbsp)\",\n        \"Honey: 7g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Spicy Beef Taco Bowl\",\n      \"ingredients\": [\n        \"Ground beef (93% lean): 200g (~7.1 oz)\",\n        \"Black beans, cooked: 40g (~1.4 oz)\",\n        \"Shredded cheddar cheese: 30g (~1.1 oz)\",\n        \"Salsa (spicy): 30g (~2 tbsp)\",\n        \"Corn kernels: 30g (~2 tbsp)\",\n        \"Sour cream: 15g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Spicy Beef & Egg Lettuce Wraps with Black Beans\",\n      \"ingredients\": [\n        \"Ground beef (90% lean): 230g (~8.1 oz)\",\n        \"Egg: 1 large (50g)\",\n        \"Avocado: 30g (~2 tbsp)\",\n        \"Black beans, cooked: 60g (~2.1 oz)\",\n        \"Hot sauce: 10g ("
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1390,
+   "outputTokens": 6144,
+   "costUsd": 0.06422,
+   "ms": 67735
+  }
+ },
+ "scores": [],
+ "rawHits": [],
+ "rawAppHits": [],
+ "rawScored": [],
+ "clarkKent": []
+}

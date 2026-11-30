@@ -1,0 +1,38 @@
+{
+ "summary": {
+  "dry": true,
+  "at": "2026-11-30T22:16:28.723Z",
+  "models": [
+   "claude-sonnet-5"
+  ],
+  "capUsd": 10,
+  "totalUsd": 0.0208,
+  "calls": 1,
+  "byFeature": {
+   "meal_plan_slot": {
+    "calls": 1,
+    "in": 650,
+    "out": 1950,
+    "usd": 0.0208
+   }
+  },
+  "slots": [
+   "A01"
+  ],
+  "plans": []
+ },
+ "calls": [
+  {
+   "feature": "meal_plan_slot",
+   "tag": "A01",
+   "model": "claude-sonnet-5",
+   "inputTokens": 650,
+   "outputTokens": 1950,
+   "status": "ok",
+   "costUsd": 0.0208,
+   "ms": 19836,
+   "requestChars": 1766,
+   "maxTokens": 2048
+  }
+ ]
+}

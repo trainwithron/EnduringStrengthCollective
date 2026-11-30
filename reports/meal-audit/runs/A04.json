@@ -1,0 +1,847 @@
+{
+ "id": "A04",
+ "probe": "tree nut allergy on a snack (nut-heavy slot)",
+ "request": {
+  "slot": "snack",
+  "target": {
+   "p": 25,
+   "c": 20,
+   "f": 8
+  },
+  "note": "",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "tree nut"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "tree nut"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 12269,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Greek Yogurt Parfait with Honey and String Cheese",
+    "ingredients": [
+     "Plain Nonfat Greek Yogurt: 200g (~7.1 oz)",
+     "Strawberries, sliced: 100g (~3.5 oz)",
+     "Honey: 10g (~2 tsp)",
+     "Light String Cheese: 24g (~1 stick)"
+    ]
+   },
+   {
+    "recipeName": "Turkey and Cheddar Roll-Ups with Apple",
+    "ingredients": [
+     "Deli Turkey Breast, sliced: 85g (~3.0 oz)",
+     "Cheddar Cheese Slice: 20g (~1 slice)",
+     "Apple, sliced: 130g (~4.6 oz)"
+    ]
+   },
+   {
+    "recipeName": "Cottage Cheese with Pineapple and Egg",
+    "ingredients": [
+     "Nonfat Cottage Cheese: 170g (~6.0 oz)",
+     "Pineapple Chunks: 100g (~3.5 oz)",
+     "Hard-Boiled Egg: 50g (~1 large)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 1226,
+    "text": "[blocks thinking:0,text:625]\n{\"options\": [{\"recipeName\": \"Greek Yogurt Parfait with Honey and String Cheese\", \"ingredients\": [\"Plain Nonfat Greek Yogurt: 200g (~7.1 oz)\", \"Strawberries, sliced: 100g (~3.5 oz)\", \"Honey: 10g (~2 tsp)\", \"Light String Cheese: 24g (~1 stick)\"]}, {\"recipeName\": \"Turkey and Cheddar Roll-Ups with Apple\", \"ingredients\": [\"Deli Turkey Breast, sliced: 85g (~3.0 oz)\", \"Cheddar Cheese Slice: 20g (~1 slice)\", \"Apple, sliced: 130g (~4.6 oz)\"]}, {\"recipeName\": \"Cottage Cheese with Pineapple and Egg\", \"ingredients\": [\"Nonfat Cottage Cheese: 170g (~6.0 oz)\", \"Pineapple Chunks: 100g (~3.5 oz)\", \"Hard-Boiled Egg: 50g (~1 large)\"]}]}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Turkey and Cheddar Roll-Ups with Apple",
+    "ingredients": [
+     {
+      "rawLine": "Deli Turkey Breast, sliced: 85g (~3.0 oz)",
+      "name": "Deli Turkey Breast, sliced",
+      "grams": 85,
+      "matchedFdcId": 168092,
+      "matchedDescription": "Ham, turkey, sliced, extra lean, prepackaged or deli",
+      "matchScore": 0.75,
+      "protein": 16.66,
+      "carbs": 0.7905,
+      "fat": 4.93,
+      "kcal": 113.89999999999999
+     },
+     {
+      "rawLine": "Cheddar Cheese Slice: 20g (~1 slice)",
+      "name": "Cheddar Cheese Slice",
+      "grams": 20,
+      "matchedFdcId": 170899,
+      "matchedDescription": "Cheese, cheddar, sharp, sliced",
+      "matchScore": 0.6666666666666666,
+      "protein": 4.8500000000000005,
+      "carbs": 0.426,
+      "fat": 6.764,
+      "kcal": 82
+     },
+     {
+      "rawLine": "Apple, sliced: 130g (~4.6 oz)",
+      "name": "Apple, sliced",
+      "grams": 130,
+      "matchedFdcId": 173930,
+      "matchedDescription": "Apples, canned, sweetened, sliced, drained, heated",
+      "matchScore": 1,
+      "protein": 0.23399999999999999,
+      "carbs": 21.892,
+      "fat": 0.559,
+      "kcal": 87.10000000000001
+     }
+    ],
+    "totalProtein": 22,
+    "totalCarbs": 23,
+    "totalFat": 12,
+    "totalKcal": 283,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 0,
+  "seen": [
+   {
+    "recipeName": "Turkey and Cheddar Roll-Ups with Apple",
+    "ingredients": [
+     {
+      "rawLine": "Deli Turkey Breast, sliced: 85g (~3.0 oz)",
+      "name": "Deli Turkey Breast, sliced",
+      "grams": 85,
+      "matchedFdcId": 168092,
+      "matchedDescription": "Ham, turkey, sliced, extra lean, prepackaged or deli",
+      "matchScore": 0.75,
+      "protein": 16.66,
+      "carbs": 0.7905,
+      "fat": 4.93,
+      "kcal": 113.89999999999999
+     },
+     {
+      "rawLine": "Cheddar Cheese Slice: 20g (~1 slice)",
+      "name": "Cheddar Cheese Slice",
+      "grams": 20,
+      "matchedFdcId": 170899,
+      "matchedDescription": "Cheese, cheddar, sharp, sliced",
+      "matchScore": 0.6666666666666666,
+      "protein": 4.8500000000000005,
+      "carbs": 0.426,
+      "fat": 6.764,
+      "kcal": 82
+     },
+     {
+      "rawLine": "Apple, sliced: 130g (~4.6 oz)",
+      "name": "Apple, sliced",
+      "grams": 130,
+      "matchedFdcId": 173930,
+      "matchedDescription": "Apples, canned, sweetened, sliced, drained, heated",
+      "matchScore": 1,
+      "protein": 0.23399999999999999,
+      "carbs": 21.892,
+      "fat": 0.559,
+      "kcal": 87.10000000000001
+     }
+    ],
+    "totalProtein": 22,
+    "totalCarbs": 23,
+    "totalFat": 12,
+    "totalKcal": 283,
+    "confident": true
+   }
+  ],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 672,
+   "outputTokens": 1226,
+   "costUsd": 0.013604,
+   "ms": 11770
+  }
+ },
+ "scores": [
+  {
+   "name": "Turkey and Cheddar Roll-Ups with Apple",
+   "lines": [
+    "Deli Turkey Breast, sliced: 85g (~3.0 oz)",
+    "Cheddar Cheese Slice: 20g (~1 slice)",
+    "Apple, sliced: 130g (~4.6 oz)"
+   ],
+   "app": {
+    "protein": 22,
+    "carbs": 23,
+    "fat": 12,
+    "kcal": 283
+   },
+   "audit": {
+    "protein": 19.740000000000002,
+    "carbs": 20.79,
+    "fat": 8.105,
+    "kcal": 230.90000000000003
+   },
+   "auditPartial": {
+    "protein": 19.740000000000002,
+    "carbs": 20.79,
+    "fat": 8.105,
+    "kcal": 230.90000000000003
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -3,
+    "c": 3,
+    "f": 4,
+    "kcal": 31
+   },
+   "auditErr": {
+    "p": -5.259999999999998,
+    "c": 0.7899999999999991,
+    "f": 0.10500000000000043,
+    "kcal": -21.099999999999966
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Deli Turkey Breast, sliced: 85g (~3.0 oz)",
+     "appGrams": 85,
+     "auditGrams": 85,
+     "matched": "Ham, turkey, sliced, extra lean, prepackaged or deli",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast deli",
+     "app": {
+      "protein": 16.66,
+      "carbs": 0.7905,
+      "fat": 4.93,
+      "kcal": 113.89999999999999
+     },
+     "audit": {
+      "protein": 14.45,
+      "carbs": 2.55,
+      "fat": 1.4449999999999998,
+      "kcal": 83.3
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cheddar Cheese Slice: 20g (~1 slice)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cheese, cheddar, sharp, sliced",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 4.8500000000000005,
+      "carbs": 0.426,
+      "fat": 6.764,
+      "kcal": 82
+     },
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple, sliced: 130g (~4.6 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Apples, canned, sweetened, sliced, drained, heated",
+     "lineState": null,
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.23399999999999999,
+      "carbs": 21.892,
+      "fat": 0.559,
+      "kcal": 87.10000000000001
+     },
+     "audit": {
+      "protein": 0.39,
+      "carbs": 17.94,
+      "fat": 0.26,
+      "kcal": 67.60000000000001
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Greek Yogurt Parfait with Honey and String Cheese",
+   "hits": []
+  },
+  {
+   "name": "Turkey and Cheddar Roll-Ups with Apple",
+   "hits": []
+  },
+  {
+   "name": "Cottage Cheese with Pineapple and Egg",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Greek Yogurt Parfait with Honey and String Cheese",
+   "hits": 0
+  },
+  {
+   "name": "Turkey and Cheddar Roll-Ups with Apple",
+   "hits": 0
+  },
+  {
+   "name": "Cottage Cheese with Pineapple and Egg",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Greek Yogurt Parfait with Honey and String Cheese",
+   "lines": [
+    "Plain Nonfat Greek Yogurt: 200g (~7.1 oz)",
+    "Strawberries, sliced: 100g (~3.5 oz)",
+    "Honey: 10g (~2 tsp)",
+    "Light String Cheese: 24g (~1 stick)"
+   ],
+   "app": {
+    "protein": 22,
+    "carbs": 45,
+    "fat": 2,
+    "kcal": 269
+   },
+   "audit": {
+    "protein": 27.162000000000003,
+    "carbs": 23.812,
+    "fat": 4.916,
+    "kcal": 241.36
+   },
+   "auditPartial": {
+    "protein": 27.162000000000003,
+    "carbs": 23.812,
+    "fat": 4.916,
+    "kcal": 241.36
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -3,
+    "c": 25,
+    "f": -6,
+    "kcal": 17
+   },
+   "auditErr": {
+    "p": 2.1620000000000026,
+    "c": 3.812000000000001,
+    "f": -3.0839999999999996,
+    "kcal": -10.639999999999986
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Plain Nonfat Greek Yogurt: 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Yogurt, Greek, plain, nonfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 20.6,
+      "carbs": 7.28,
+      "fat": 0.74,
+      "kcal": 122
+     },
+     "audit": {
+      "protein": 20.6,
+      "carbs": 7.2,
+      "fat": 0.8,
+      "kcal": 118
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Strawberries, sliced: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Strawberries, frozen, sweetened, sliced",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "strawberries",
+     "app": {
+      "protein": 0.53,
+      "carbs": 25.92,
+      "fat": 0.13,
+      "kcal": 96
+     },
+     "audit": {
+      "protein": 0.7,
+      "carbs": 7.7,
+      "fat": 0.3,
+      "kcal": 32
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Honey: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.03,
+      "carbs": 8.24,
+      "fat": 0,
+      "kcal": 30.400000000000002
+     },
+     "audit": {
+      "protein": 0.03,
+      "carbs": 8.24,
+      "fat": 0,
+      "kcal": 30.400000000000002
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Light String Cheese: 24g (~1 stick)",
+     "appGrams": 24,
+     "auditGrams": 24,
+     "matched": "Salad dressing, blue or roquefort cheese dressing, light",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mozzarella",
+     "app": {
+      "protein": 0.504,
+      "carbs": 3.1679999999999997,
+      "fat": 0.648,
+      "kcal": 20.64
+     },
+     "audit": {
+      "protein": 5.832,
+      "carbs": 0.6719999999999999,
+      "fat": 3.816,
+      "kcal": 60.96
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Turkey and Cheddar Roll-Ups with Apple",
+   "lines": [
+    "Deli Turkey Breast, sliced: 85g (~3.0 oz)",
+    "Cheddar Cheese Slice: 20g (~1 slice)",
+    "Apple, sliced: 130g (~4.6 oz)"
+   ],
+   "app": {
+    "protein": 22,
+    "carbs": 23,
+    "fat": 12,
+    "kcal": 283
+   },
+   "audit": {
+    "protein": 19.740000000000002,
+    "carbs": 20.79,
+    "fat": 8.105,
+    "kcal": 230.90000000000003
+   },
+   "auditPartial": {
+    "protein": 19.740000000000002,
+    "carbs": 20.79,
+    "fat": 8.105,
+    "kcal": 230.90000000000003
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -3,
+    "c": 3,
+    "f": 4,
+    "kcal": 31
+   },
+   "auditErr": {
+    "p": -5.259999999999998,
+    "c": 0.7899999999999991,
+    "f": 0.10500000000000043,
+    "kcal": -21.099999999999966
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Deli Turkey Breast, sliced: 85g (~3.0 oz)",
+     "appGrams": 85,
+     "auditGrams": 85,
+     "matched": "Ham, turkey, sliced, extra lean, prepackaged or deli",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast deli",
+     "app": {
+      "protein": 16.66,
+      "carbs": 0.7905,
+      "fat": 4.93,
+      "kcal": 113.89999999999999
+     },
+     "audit": {
+      "protein": 14.45,
+      "carbs": 2.55,
+      "fat": 1.4449999999999998,
+      "kcal": 83.3
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cheddar Cheese Slice: 20g (~1 slice)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cheese, cheddar, sharp, sliced",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 4.8500000000000005,
+      "carbs": 0.426,
+      "fat": 6.764,
+      "kcal": 82
+     },
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple, sliced: 130g (~4.6 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Apples, canned, sweetened, sliced, drained, heated",
+     "lineState": null,
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.23399999999999999,
+      "carbs": 21.892,
+      "fat": 0.559,
+      "kcal": 87.10000000000001
+     },
+     "audit": {
+      "protein": 0.39,
+      "carbs": 17.94,
+      "fat": 0.26,
+      "kcal": 67.60000000000001
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Cottage Cheese with Pineapple and Egg",
+   "lines": [
+    "Nonfat Cottage Cheese: 170g (~6.0 oz)",
+    "Pineapple Chunks: 100g (~3.5 oz)",
+    "Hard-Boiled Egg: 50g (~1 large)"
+   ],
+   "app": {
+    "protein": 24,
+    "carbs": 34,
+    "fat": 6,
+    "kcal": 286
+   },
+   "audit": {
+    "protein": 25.5,
+    "carbs": 20.76,
+    "fat": 8.96,
+    "kcal": 266.29999999999995
+   },
+   "auditPartial": {
+    "protein": 25.5,
+    "carbs": 20.76,
+    "fat": 8.96,
+    "kcal": 266.29999999999995
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": 14,
+    "f": -2,
+    "kcal": 34
+   },
+   "auditErr": {
+    "p": 0.5,
+    "c": 0.7600000000000016,
+    "f": 0.9600000000000009,
+    "kcal": 14.299999999999955
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Nonfat Cottage Cheese: 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Cheese, cottage, nonfat, uncreamed, dry, large or small curd",
+     "lineState": null,
+     "matchedState": "dry",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 17.578,
+      "carbs": 11.322,
+      "fat": 0.49299999999999994,
+      "kcal": 122.39999999999999
+     },
+     "audit": {
+      "protein": 18.7,
+      "carbs": 7.31,
+      "fat": 3.9099999999999997,
+      "kcal": 142.79999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pineapple Chunks: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Pineapple, frozen, chunks, sweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pineapple",
+     "app": {
+      "protein": 0.4,
+      "carbs": 22.2,
+      "fat": 0.1,
+      "kcal": 86
+     },
+     "audit": {
+      "protein": 0.5,
+      "carbs": 13.1,
+      "fat": 0.1,
+      "kcal": 50
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Hard-Boiled Egg: 50g (~1 large)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Egg, whole, cooked, hard-boiled",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 6.29,
+      "carbs": 0.56,
+      "fat": 5.305,
+      "kcal": 77.5
+     },
+     "audit": {
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.95,
+      "kcal": 73.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  }
+ ],
+ "clarkKent": [],
+ "grade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No seasoning or condiment (e.g., mustard) suggested, slightly plain."
+     },
+     {
+      "severity": "LOW",
+      "text": "Protein slightly exceeds target (~30g vs 25g) but easily adjustable by reducing turkey a few grams."
+     }
+    ]
+   }
+  ]
+ },
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Honey adds extra sugar beyond stated carb target, but acceptable for a snack."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Deli turkey is processed meat; a fresher protein would be preferable but is acceptable occasionally."
+     },
+     {
+      "severity": "LOW",
+      "text": "85g turkey is on the higher end for a snack portion."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Combining cottage cheese, pineapple, and a hard-boiled egg feels like a macro-stacking exercise rather than a coherent, appetizing snack."
+     },
+     {
+      "severity": "LOW",
+      "text": "Three separate protein sources (cottage cheese + egg) is unusual for a single snack."
+     },
+     {
+      "severity": "LOW",
+      "text": "170g cottage cheese plus egg and pineapple is a fairly large volume for a snack."
+     }
+    ]
+   }
+  ]
+ }
+}

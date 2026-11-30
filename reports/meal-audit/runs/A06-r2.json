@@ -1,0 +1,502 @@
+{
+ "id": "A06",
+ "probe": "keto breakfast without eggs",
+ "request": {
+  "slot": "breakfast",
+  "target": {
+   "p": 30,
+   "c": 10,
+   "f": 25
+  },
+  "note": "keto",
+  "favorites": "",
+  "archetype": "keto",
+  "saved": {
+   "allergies": [
+    "egg"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "egg"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "keto"
+ },
+ "call": {
+  "status": 200,
+  "ms": 67824,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Chicken Sausage & Spinach Skillet",
+    "ingredients": [
+     "Chicken breakfast sausage, cooked: 130g (~4.6 oz)",
+     "Baby spinach, sautéed: 60g (~2.1 oz)",
+     "Shredded cheddar cheese: 20g (~0.7 oz)"
+    ]
+   },
+   {
+    "recipeName": "Greek Yogurt Protein Bowl",
+    "ingredients": [
+     "Plain full-fat Greek yogurt: 200g (~7.1 oz)",
+     "Chopped pecans: 15g (~0.5 oz)",
+     "Unflavored collagen peptides: 15g (~0.5 oz)",
+     "MCT oil: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Beef & Avocado Breakfast Bowl",
+    "ingredients": [
+     "Ground beef (90% lean), cooked: 150g (~5.3 oz)",
+     "Avocado, sliced: 60g (~2.1 oz)",
+     "Shredded Monterey Jack cheese: 10g (~0.35 oz)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 4095,
+    "text": "[blocks thinking:0,text:808]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Chicken Sausage & Spinach Skillet\",\n      \"ingredients\": [\n        \"Chicken breakfast sausage, cooked: 130g (~4.6 oz)\",\n        \"Baby spinach, sautéed: 60g (~2.1 oz)\",\n        \"Shredded cheddar cheese: 20g (~0.7 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Greek Yogurt Protein Bowl\",\n      \"ingredients\": [\n        \"Plain full-fat Greek yogurt: 200g (~7.1 oz)\",\n        \"Chopped pecans: 15g (~0.5 oz)\",\n        \"Unflavored collagen peptides: 15g (~0.5 oz)\",\n        \"MCT oil: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Beef & Avocado Breakfast Bowl\",\n      \"ingredients\": [\n        \"Ground beef (90% lean), cooked: 150g (~5.3 oz)\",\n        \"Avocado, sliced: 60g (~2.1 oz)\",\n        \"Shredded Monterey Jack cheese: 10g (~0.35 oz)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 3,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1340,
+   "outputTokens": 6143,
+   "costUsd": 0.06411,
+   "ms": 67202
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Chicken Sausage & Spinach Skillet",
+   "hits": []
+  },
+  {
+   "name": "Greek Yogurt Protein Bowl",
+   "hits": []
+  },
+  {
+   "name": "Beef & Avocado Breakfast Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Chicken Sausage & Spinach Skillet",
+   "hits": 0
+  },
+  {
+   "name": "Greek Yogurt Protein Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Beef & Avocado Breakfast Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Chicken Sausage & Spinach Skillet",
+   "lines": [
+    "Chicken breakfast sausage, cooked: 130g (~4.6 oz)",
+    "Baby spinach, sautéed: 60g (~2.1 oz)",
+    "Shredded cheddar cheese: 20g (~0.7 oz)"
+   ],
+   "app": {
+    "protein": 17,
+    "carbs": 28,
+    "fat": 35,
+    "kcal": 499
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 6.7,
+    "carbs": 2.58,
+    "fat": 6.58,
+    "kcal": 93.8
+   },
+   "coverage": 0.6666666666666666,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -13,
+    "c": 18,
+    "f": 10,
+    "kcal": 114
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Chicken breakfast sausage, cooked: 130g (~4.6 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Sausage, egg and cheese breakfast biscuit",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 12.402,
+      "carbs": 28.041,
+      "fat": 28.769,
+      "kcal": 421.2
+     },
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Baby spinach, sautéed: 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": null,
+     "audit": {
+      "protein": 1.7999999999999998,
+      "carbs": 2.28,
+      "fat": 0.18,
+      "kcal": 13.799999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Shredded cheddar cheese: 20g (~0.7 oz)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Imitation cheese, american or cheddar, low cholesterol",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 5,
+      "carbs": 0.2,
+      "fat": 6.4,
+      "kcal": 78
+     },
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [
+    "Baby spinach, sautéed: 60g (~2.1 oz)"
+   ]
+  },
+  {
+   "name": "Greek Yogurt Protein Bowl",
+   "lines": [
+    "Plain full-fat Greek yogurt: 200g (~7.1 oz)",
+    "Chopped pecans: 15g (~0.5 oz)",
+    "Unflavored collagen peptides: 15g (~0.5 oz)",
+    "MCT oil: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 0,
+    "carbs": 0,
+    "fat": 0,
+    "kcal": 0
+   },
+   "audit": {
+    "protein": 33.78,
+    "carbs": 10.055,
+    "fat": 24.78,
+    "kcal": 390.3
+   },
+   "auditPartial": {
+    "protein": 33.78,
+    "carbs": 10.055,
+    "fat": 24.78,
+    "kcal": 390.3
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -30,
+    "c": -10,
+    "f": -25,
+    "kcal": -385
+   },
+   "auditErr": {
+    "p": 3.780000000000001,
+    "c": 0.054999999999999716,
+    "f": -0.21999999999999886,
+    "kcal": 5.300000000000011
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Plain full-fat Greek yogurt: 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt whole",
+     "app": null,
+     "audit": {
+      "protein": 18,
+      "carbs": 8,
+      "fat": 10,
+      "kcal": 194
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chopped pecans: 15g (~0.5 oz)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "walnuts",
+     "app": null,
+     "audit": {
+      "protein": 2.28,
+      "carbs": 2.0549999999999997,
+      "fat": 9.78,
+      "kcal": 98.1
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unflavored collagen peptides: 15g (~0.5 oz)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "collagen",
+     "app": null,
+     "audit": {
+      "protein": 13.5,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 54
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "MCT oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": null,
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Plain full-fat Greek yogurt: 200g (~7.1 oz)",
+    "Chopped pecans: 15g (~0.5 oz)",
+    "Unflavored collagen peptides: 15g (~0.5 oz)",
+    "MCT oil: 5g (~1 tsp)"
+   ]
+  },
+  {
+   "name": "Beef & Avocado Breakfast Bowl",
+   "lines": [
+    "Ground beef (90% lean), cooked: 150g (~5.3 oz)",
+    "Avocado, sliced: 60g (~2.1 oz)",
+    "Shredded Monterey Jack cheese: 10g (~0.35 oz)"
+   ],
+   "app": {
+    "protein": 30,
+    "carbs": 0,
+    "fat": 15,
+    "kcal": 264
+   },
+   "audit": {
+    "protein": 42.80000000000001,
+    "carbs": 5.25,
+    "fat": 29.569999999999997,
+    "kcal": 461.5
+   },
+   "auditPartial": {
+    "protein": 42.80000000000001,
+    "carbs": 5.25,
+    "fat": 29.569999999999997,
+    "kcal": 461.5
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 0,
+    "c": -10,
+    "f": -10,
+    "kcal": -121
+   },
+   "auditErr": {
+    "p": 12.800000000000011,
+    "c": -4.75,
+    "f": 4.569999999999997,
+    "kcal": 76.5
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground beef (90% lean), cooked: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Beef, ground, 90% lean meat / 10% fat, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "ground beef 90",
+     "app": {
+      "protein": 30,
+      "carbs": 0,
+      "fat": 15,
+      "kcal": 264
+     },
+     "audit": {
+      "protein": 39.150000000000006,
+      "carbs": 0,
+      "fat": 17.549999999999997,
+      "kcal": 325.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado, sliced: 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": null,
+     "audit": {
+      "protein": 1.2,
+      "carbs": 5.1,
+      "fat": 8.819999999999999,
+      "kcal": 96
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Shredded Monterey Jack cheese: 10g (~0.35 oz)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": null,
+     "audit": {
+      "protein": 2.45,
+      "carbs": 0.15000000000000002,
+      "fat": 3.2,
+      "kcal": 40
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Avocado, sliced: 60g (~2.1 oz)",
+    "Shredded Monterey Jack cheese: 10g (~0.35 oz)"
+   ]
+  }
+ ],
+ "clarkKent": []
+}

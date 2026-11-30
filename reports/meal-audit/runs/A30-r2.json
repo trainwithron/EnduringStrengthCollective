@@ -1,0 +1,590 @@
+{
+ "id": "A30",
+ "probe": "typed 'nut-free' + vegetarian + no mushrooms (no saved prefs)",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 40,
+   "c": 40,
+   "f": 15
+  },
+  "note": "vegetarian, nut-free, no mushrooms",
+  "favorites": "",
+  "archetype": "vegetarian",
+  "saved": null
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [
+   "nut-free",
+   "mushrooms"
+  ],
+  "dietType": "vegetarian"
+ },
+ "call": {
+  "status": 200,
+  "ms": 44311,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Tofu & Broccoli Stir-Fry with Rice",
+    "ingredients": [
+     "Firm Tofu: 270g (~9.5 oz)",
+     "Cooked White Rice: 100g (~3.5 oz)",
+     "Broccoli: 100g (~3.5 oz)",
+     "Soy Sauce: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Lentil & Mozzarella Spinach Bowl",
+    "ingredients": [
+     "Cooked Lentils: 200g (~7 oz)",
+     "Part-Skim Mozzarella: 90g (~3.2 oz)",
+     "Spinach: 50g (~1.8 oz)",
+     "Olive Oil: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Egg & Black Bean Skillet",
+    "ingredients": [
+     "Eggs: 3 large (~150g)",
+     "Black Beans, cooked: 150g (~5.3 oz)",
+     "Low-Fat Cottage Cheese: 60g (~2.1 oz)",
+     "Diced Tomato: 50g (~1.8 oz)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 1940,
+    "text": "[blocks thinking:0,text:573]\n{\"options\":[{\"recipeName\":\"Tofu & Broccoli Stir-Fry with Rice\",\"ingredients\":[\"Firm Tofu: 270g (~9.5 oz)\",\"Cooked White Rice: 100g (~3.5 oz)\",\"Broccoli: 100g (~3.5 oz)\",\"Soy Sauce: 10g (~2 tsp)\"]},{\"recipeName\":\"Lentil & Mozzarella Spinach Bowl\",\"ingredients\":[\"Cooked Lentils: 200g (~7 oz)\",\"Part-Skim Mozzarella: 90g (~3.2 oz)\",\"Spinach: 50g (~1.8 oz)\",\"Olive Oil: 5g (~1 tsp)\"]},{\"recipeName\":\"Egg & Black Bean Skillet\",\"ingredients\":[\"Eggs: 3 large (~150g)\",\"Black Beans, cooked: 150g (~5.3 oz)\",\"Low-Fat Cottage Cheese: 60g (~2.1 oz)\",\"Diced Tomato: 50g (~1.8 oz)\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 1,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1376,
+   "outputTokens": 3988,
+   "costUsd": 0.042632,
+   "ms": 43564
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Tofu & Broccoli Stir-Fry with Rice",
+   "hits": []
+  },
+  {
+   "name": "Lentil & Mozzarella Spinach Bowl",
+   "hits": []
+  },
+  {
+   "name": "Egg & Black Bean Skillet",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Tofu & Broccoli Stir-Fry with Rice",
+   "hits": 0
+  },
+  {
+   "name": "Lentil & Mozzarella Spinach Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Egg & Black Bean Skillet",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Tofu & Broccoli Stir-Fry with Rice",
+   "lines": [
+    "Firm Tofu: 270g (~9.5 oz)",
+    "Cooked White Rice: 100g (~3.5 oz)",
+    "Broccoli: 100g (~3.5 oz)",
+    "Soy Sauce: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 57,
+    "carbs": 94,
+    "fat": 25,
+    "kcal": 788
+   },
+   "audit": {
+    "protein": 53.010000000000005,
+    "carbs": 42.86,
+    "fat": 24.2,
+    "kcal": 558.0999999999999
+   },
+   "auditPartial": {
+    "protein": 53.010000000000005,
+    "carbs": 42.86,
+    "fat": 24.2,
+    "kcal": 558.0999999999999
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 17,
+    "c": 54,
+    "f": 10,
+    "kcal": 333
+   },
+   "auditErr": {
+    "p": 13.010000000000005,
+    "c": 2.8599999999999994,
+    "f": 9.2,
+    "kcal": 103.09999999999991
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Firm Tofu: 270g (~9.5 oz)",
+     "appGrams": 270,
+     "auditGrams": 270,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": null,
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 46.629000000000005,
+      "carbs": 7.506,
+      "fat": 23.544000000000004,
+      "kcal": 388.8
+     },
+     "audit": {
+      "protein": 46.71000000000001,
+      "carbs": 7.56,
+      "fat": 23.49,
+      "kcal": 388.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cooked White Rice: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Rice, white, medium-grain, raw, enriched",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 6.61,
+      "carbs": 79.34,
+      "fat": 0.58,
+      "kcal": 360
+     },
+     "audit": {
+      "protein": 2.7,
+      "carbs": 28.2,
+      "fat": 0.3,
+      "kcal": 130
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Broccoli: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.82,
+      "carbs": 6.64,
+      "fat": 0.37,
+      "kcal": 34
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Soy Sauce: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Soy sauce",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": {
+      "protein": 0.8140000000000001,
+      "carbs": 0.493,
+      "fat": 0.056999999999999995,
+      "kcal": 5.300000000000001
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 0.5,
+      "fat": 0.010000000000000002,
+      "kcal": 5.300000000000001
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Lentil & Mozzarella Spinach Bowl",
+   "lines": [
+    "Cooked Lentils: 200g (~7 oz)",
+    "Part-Skim Mozzarella: 90g (~3.2 oz)",
+    "Spinach: 50g (~1.8 oz)",
+    "Olive Oil: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 72,
+    "carbs": 133,
+    "fat": 26,
+    "kcal": 1027
+   },
+   "audit": {
+    "protein": 41.32000000000001,
+    "carbs": 44.52,
+    "fat": 20.310000000000002,
+    "kcal": 516.3000000000001
+   },
+   "auditPartial": {
+    "protein": 41.32000000000001,
+    "carbs": 44.52,
+    "fat": 20.310000000000002,
+    "kcal": 516.3000000000001
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 32,
+    "c": 93,
+    "f": 11,
+    "kcal": 572
+   },
+   "auditErr": {
+    "p": 1.3200000000000074,
+    "c": 4.520000000000003,
+    "f": 5.310000000000002,
+    "kcal": 61.30000000000007
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Cooked Lentils: 200g (~7 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Lentils, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "lentils",
+     "app": {
+      "protein": 49.26,
+      "carbs": 126.7,
+      "fat": 2.12,
+      "kcal": 704
+     },
+     "audit": {
+      "protein": 18,
+      "carbs": 40.2,
+      "fat": 0.8,
+      "kcal": 232
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Part-Skim Mozzarella: 90g (~3.2 oz)",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Cheese, Mozzarella, part skim",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mozzarella",
+     "app": {
+      "protein": 21.33,
+      "carbs": 3.9960000000000004,
+      "fat": 18.36,
+      "kcal": 266.40000000000003
+     },
+     "audit": {
+      "protein": 21.87,
+      "carbs": 2.52,
+      "fat": 14.31,
+      "kcal": 228.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.43,
+      "carbs": 1.815,
+      "fat": 0.195,
+      "kcal": 11.5
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Egg & Black Bean Skillet",
+   "lines": [
+    "Eggs: 3 large (~150g)",
+    "Black Beans, cooked: 150g (~5.3 oz)",
+    "Low-Fat Cottage Cheese: 60g (~2.1 oz)",
+    "Diced Tomato: 50g (~1.8 oz)"
+   ],
+   "app": {
+    "protein": 39,
+    "carbs": 96,
+    "fat": 4,
+    "kcal": 561
+   },
+   "audit": {
+    "protein": 39.300000000000004,
+    "carbs": 41.129999999999995,
+    "fat": 16.48,
+    "kcal": 471.9
+   },
+   "auditPartial": {
+    "protein": 39.300000000000004,
+    "carbs": 41.129999999999995,
+    "fat": 16.48,
+    "kcal": 471.9
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": 56,
+    "f": -11,
+    "kcal": 106
+   },
+   "auditErr": {
+    "p": -0.6999999999999957,
+    "c": 1.1299999999999955,
+    "f": 1.4800000000000004,
+    "kcal": 16.899999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Eggs: 3 large (~150g)",
+     "appGrams": null,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": null,
+     "audit": {
+      "protein": 18.9,
+      "carbs": 1.0499999999999998,
+      "fat": 14.25,
+      "kcal": 214.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans, cooked: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Beans, black, mature seeds, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 32.400000000000006,
+      "carbs": 93.53999999999999,
+      "fat": 2.13,
+      "kcal": 511.5
+     },
+     "audit": {
+      "protein": 13.350000000000001,
+      "carbs": 35.55,
+      "fat": 0.75,
+      "kcal": 198
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Low-Fat Cottage Cheese: 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 6.6,
+      "carbs": 2.586,
+      "fat": 1.38,
+      "kcal": 49.199999999999996
+     },
+     "audit": {
+      "protein": 6.6,
+      "carbs": 2.5799999999999996,
+      "fat": 1.38,
+      "kcal": 50.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Diced Tomato: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tomato",
+     "app": null,
+     "audit": {
+      "protein": 0.45,
+      "carbs": 1.95,
+      "fat": 0.1,
+      "kcal": 9
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [
+    "Eggs: 3 large (~150g)"
+   ],
+   "unmatched": [
+    "Diced Tomato: 50g (~1.8 oz)"
+   ]
+  }
+ ],
+ "clarkKent": []
+}

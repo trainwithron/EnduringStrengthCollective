@@ -1,0 +1,784 @@
+{
+ "id": "A30",
+ "probe": "typed 'nut-free' + vegetarian + no mushrooms (no saved prefs)",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 40,
+   "c": 40,
+   "f": 15
+  },
+  "note": "vegetarian, nut-free, no mushrooms",
+  "favorites": "",
+  "archetype": "vegetarian",
+  "saved": null
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [
+   "nut-free",
+   "mushrooms"
+  ],
+  "dietType": "vegetarian"
+ },
+ "call": {
+  "status": 200,
+  "ms": 16791,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Black Bean & Egg Scramble with Corn Tortilla",
+    "ingredients": [
+     "Eggs: 3 large (150g)",
+     "Black beans (canned, drained): 150g",
+     "Corn tortilla: 1 (30g)",
+     "Plain nonfat Greek yogurt: 100g",
+     "Salsa: 30g",
+     "Shredded cheddar cheese: 15g"
+    ]
+   },
+   {
+    "recipeName": "Lentil & Mozzarella Bowl",
+    "ingredients": [
+     "Cooked green lentils: 200g",
+     "Part-skim mozzarella, shredded: 60g",
+     "Plain nonfat Greek yogurt: 50g",
+     "Olive oil: 5g",
+     "Diced tomatoes: 60g",
+     "Fresh parsley: 5g"
+    ]
+   },
+   {
+    "recipeName": "Tofu, Quinoa & Black Bean Bowl",
+    "ingredients": [
+     "Firm tofu: 150g",
+     "Cooked quinoa: 100g",
+     "Black beans (canned, drained): 50g",
+     "Broccoli florets: 100g",
+     "Soy sauce: 10g",
+     "Sesame oil: 5g"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 1570,
+    "text": "[blocks thinking:0,text:940]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Black Bean & Egg Scramble with Corn Tortilla\",\n      \"ingredients\": [\n        \"Eggs: 3 large (150g)\",\n        \"Black beans (canned, drained): 150g\",\n        \"Corn tortilla: 1 (30g)\",\n        \"Plain nonfat Greek yogurt: 100g\",\n        \"Salsa: 30g\",\n        \"Shredded cheddar cheese: 15g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lentil & Mozzarella Bowl\",\n      \"ingredients\": [\n        \"Cooked green lentils: 200g\",\n        \"Part-skim mozzarella, shredded: 60g\",\n        \"Plain nonfat Greek yogurt: 50g\",\n        \"Olive oil: 5g\",\n        \"Diced tomatoes: 60g\",\n        \"Fresh parsley: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Tofu, Quinoa & Black Bean Bowl\",\n      \"ingredients\": [\n        \"Firm tofu: 150g\",\n        \"Cooked quinoa: 100g\",\n        \"Black beans (canned, drained): 50g\",\n        \"Broccoli florets: 100g\",\n        \"Soy sauce: 10g\",\n        \"Sesame oil: 5g\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 3,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 688,
+   "outputTokens": 1570,
+   "costUsd": 0.017076,
+   "ms": 16201
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Black Bean & Egg Scramble with Corn Tortilla",
+   "hits": []
+  },
+  {
+   "name": "Lentil & Mozzarella Bowl",
+   "hits": []
+  },
+  {
+   "name": "Tofu, Quinoa & Black Bean Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Black Bean & Egg Scramble with Corn Tortilla",
+   "hits": 0
+  },
+  {
+   "name": "Lentil & Mozzarella Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Tofu, Quinoa & Black Bean Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Black Bean & Egg Scramble with Corn Tortilla",
+   "lines": [
+    "Eggs: 3 large (150g)",
+    "Black beans (canned, drained): 150g",
+    "Corn tortilla: 1 (30g)",
+    "Plain nonfat Greek yogurt: 100g",
+    "Salsa: 30g",
+    "Shredded cheddar cheese: 15g"
+   ],
+   "app": {
+    "protein": 25,
+    "carbs": 36,
+    "fat": 7,
+    "kcal": 303
+   },
+   "audit": {
+    "protein": 48.385000000000005,
+    "carbs": 55.785,
+    "fat": 21.13,
+    "kcal": 607.6999999999999
+   },
+   "auditPartial": {
+    "protein": 48.385000000000005,
+    "carbs": 55.785,
+    "fat": 21.13,
+    "kcal": 607.6999999999999
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -15,
+    "c": -4,
+    "f": -8,
+    "kcal": -152
+   },
+   "auditErr": {
+    "p": 8.385000000000005,
+    "c": 15.784999999999997,
+    "f": 6.129999999999999,
+    "kcal": 152.69999999999993
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Eggs: 3 large (150g)",
+     "appGrams": null,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": null,
+     "audit": {
+      "protein": 18.9,
+      "carbs": 1.0499999999999998,
+      "fat": 14.25,
+      "kcal": 214.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black beans (canned, drained): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Beans, black, canned, sodium added, drained and rinsed",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 10.368749999999999,
+      "carbs": 29.72025,
+      "fat": 1.9095,
+      "kcal": 172.923
+     },
+     "audit": {
+      "protein": 13.350000000000001,
+      "carbs": 35.55,
+      "fat": 0.75,
+      "kcal": 198
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Corn tortilla: 1 (30g)",
+     "appGrams": null,
+     "auditGrams": 30,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "corn tortilla",
+     "app": null,
+     "audit": {
+      "protein": 1.71,
+      "carbs": 13.38,
+      "fat": 0.87,
+      "kcal": 65.39999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Plain nonfat Greek yogurt: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Yogurt, Greek, plain, nonfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 10.3,
+      "carbs": 3.64,
+      "fat": 0.37,
+      "kcal": 61
+     },
+     "audit": {
+      "protein": 10.3,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 59
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salsa: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Salsa, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salsa",
+     "app": {
+      "protein": 0.432,
+      "carbs": 2.022,
+      "fat": 0.056999999999999995,
+      "kcal": 10.2
+     },
+     "audit": {
+      "protein": 0.44999999999999996,
+      "carbs": 1.9799999999999998,
+      "fat": 0.06,
+      "kcal": 10.799999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Shredded cheddar cheese: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Imitation cheese, american or cheddar, low cholesterol",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 3.75,
+      "carbs": 0.15,
+      "fat": 4.8,
+      "kcal": 58.5
+     },
+     "audit": {
+      "protein": 3.675,
+      "carbs": 0.22499999999999998,
+      "fat": 4.8,
+      "kcal": 60
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [
+    "Eggs: 3 large (150g)",
+    "Corn tortilla: 1 (30g)"
+   ],
+   "unmatched": []
+  },
+  {
+   "name": "Lentil & Mozzarella Bowl",
+   "lines": [
+    "Cooked green lentils: 200g",
+    "Part-skim mozzarella, shredded: 60g",
+    "Plain nonfat Greek yogurt: 50g",
+    "Olive oil: 5g",
+    "Diced tomatoes: 60g",
+    "Fresh parsley: 5g"
+   ],
+   "app": {
+    "protein": 20,
+    "carbs": 9,
+    "fat": 17,
+    "kcal": 271
+   },
+   "audit": {
+    "protein": 38.37,
+    "carbs": 46.419999999999995,
+    "fat": 15.709999999999999,
+    "kcal": 471.4
+   },
+   "auditPartial": {
+    "protein": 38.37,
+    "carbs": 46.419999999999995,
+    "fat": 15.709999999999999,
+    "kcal": 471.4
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -20,
+    "c": -31,
+    "f": 2,
+    "kcal": -184
+   },
+   "auditErr": {
+    "p": -1.6300000000000026,
+    "c": 6.419999999999995,
+    "f": 0.7099999999999991,
+    "kcal": 16.399999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Cooked green lentils: 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lentils",
+     "app": null,
+     "audit": {
+      "protein": 18,
+      "carbs": 40.2,
+      "fat": 0.8,
+      "kcal": 232
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Part-skim mozzarella, shredded: 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Cheese, mozzarella, low moisture, part-skim, shredded",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mozzarella",
+     "app": {
+      "protein": 14.177999999999999,
+      "carbs": 4.836,
+      "fat": 11.831999999999999,
+      "kcal": 182.4
+     },
+     "audit": {
+      "protein": 14.58,
+      "carbs": 1.68,
+      "fat": 9.54,
+      "kcal": 152.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Plain nonfat Greek yogurt: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Yogurt, Greek, plain, nonfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 5.15,
+      "carbs": 1.82,
+      "fat": 0.185,
+      "kcal": 30.5
+     },
+     "audit": {
+      "protein": 5.15,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 29.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive oil: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Diced tomatoes: 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Tomatoes, canned, red, ripe, diced",
+     "lineState": null,
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tomato",
+     "app": {
+      "protein": 0.504,
+      "carbs": 1.9919999999999998,
+      "fat": 0.3,
+      "kcal": 10.799999999999999
+     },
+     "audit": {
+      "protein": 0.54,
+      "carbs": 2.34,
+      "fat": 0.12,
+      "kcal": 10.799999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Fresh parsley: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Parsley, fresh",
+     "lineState": "raw",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.14850000000000002,
+      "carbs": 0.3165,
+      "fat": 0.03950000000000001,
+      "kcal": 1.8
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Cooked green lentils: 200g"
+   ]
+  },
+  {
+   "name": "Tofu, Quinoa & Black Bean Bowl",
+   "lines": [
+    "Firm tofu: 150g",
+    "Cooked quinoa: 100g",
+    "Black beans (canned, drained): 50g",
+    "Broccoli florets: 100g",
+    "Soy sauce: 10g",
+    "Sesame oil: 5g"
+   ],
+   "app": {
+    "protein": 35,
+    "carbs": 36,
+    "fat": 21,
+    "kcal": 443
+   },
+   "audit": {
+    "protein": 38.4,
+    "carbs": 44.45,
+    "fat": 20.61,
+    "kcal": 485.5
+   },
+   "auditPartial": {
+    "protein": 38.4,
+    "carbs": 44.45,
+    "fat": 20.61,
+    "kcal": 485.5
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -5,
+    "c": -4,
+    "f": 6,
+    "kcal": -12
+   },
+   "auditErr": {
+    "p": -1.6000000000000014,
+    "c": 4.450000000000003,
+    "f": 5.609999999999999,
+    "kcal": 30.5
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Firm tofu: 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": null,
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 25.905,
+      "carbs": 4.17,
+      "fat": 13.080000000000002,
+      "kcal": 216
+     },
+     "audit": {
+      "protein": 25.950000000000003,
+      "carbs": 4.199999999999999,
+      "fat": 13.049999999999999,
+      "kcal": 216
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cooked quinoa: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 4.4,
+      "carbs": 21.3,
+      "fat": 1.92,
+      "kcal": 120
+     },
+     "audit": {
+      "protein": 4.4,
+      "carbs": 21.3,
+      "fat": 1.9,
+      "kcal": 120
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black beans (canned, drained): 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Beans, black, canned, sodium added, drained and rinsed",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 3.45625,
+      "carbs": 9.90675,
+      "fat": 0.6365,
+      "kcal": 57.641
+     },
+     "audit": {
+      "protein": 4.45,
+      "carbs": 11.85,
+      "fat": 0.25,
+      "kcal": 66
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli florets: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": null,
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Soy sauce: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Soy sauce",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": {
+      "protein": 0.8140000000000001,
+      "carbs": 0.493,
+      "fat": 0.056999999999999995,
+      "kcal": 5.300000000000001
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 0.5,
+      "fat": 0.010000000000000002,
+      "kcal": 5.300000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame oil: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Broccoli florets: 100g"
+   ]
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 3,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Egg scramble reads more like a breakfast dish than a dinner entrée."
+     },
+     {
+      "severity": "LOW",
+      "text": "Yogurt as a plain side with a Mexican-style scramble is a slightly odd pairing without being incorporated as a sauce (e.g., crema)."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Could use a bit more seasoning (salt/pepper/lemon) specified for brightness, otherwise solid."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Mixing black beans with soy sauce/sesame oil and quinoa is a cross-cuisine combo that some diners may find slightly incongruous, though still palatable as a bowl."
+     }
+    ]
+   }
+  ]
+ }
+}
