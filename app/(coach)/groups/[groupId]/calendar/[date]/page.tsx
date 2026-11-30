@@ -462,7 +462,7 @@ export default async function CoachDayDetailPage(
         {/* While moving a session, the phone back arrow goes where this page's own back went: the month, with the move kept (Commander, Nov 30) */}
         {reschedulingBooking && <PhoneBackParent href={backHref} />}
         <header className="px-5 pt-8 pb-6 border-b border-steel/20">
-          <Link href={backHref} className="max-lg:hidden inline-flex items-center min-h-11 -mt-3 font-body text-xs text-steel uppercase tracking-wide">
+          <Link href={backHref} data-old-back className="inline-flex items-center min-h-11 -mt-3 font-body text-xs text-steel uppercase tracking-wide">
             &larr; Back to calendar
           </Link>
           <h1 className="font-display font-bold text-3xl leading-none mt-3 uppercase">
@@ -973,7 +973,7 @@ export default async function CoachDayDetailPage(
     <CoachDesktopShell groupId={params.groupId} groupName={group?.name ?? "Coaching"} active="calendar">
       <DaySwipeNav prevHref={swipe.prev} nextHref={swipe.next} />
       <div className="pb-6 border-b border-steel/20 mb-6">
-        <Link href={backHref} className="max-lg:hidden inline-flex items-center min-h-11 -mt-3 font-body text-xs text-steel uppercase tracking-wide">
+        <Link href={backHref} data-old-back className="inline-flex items-center min-h-11 -mt-3 font-body text-xs text-steel uppercase tracking-wide">
           &larr; Back to calendar
         </Link>
         <h1 className="font-display font-bold text-3xl uppercase leading-none mt-3">

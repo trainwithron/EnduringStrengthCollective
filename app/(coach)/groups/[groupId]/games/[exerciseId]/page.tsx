@@ -72,7 +72,7 @@ export default async function GameLeaderboardPage(
 
   const content = (
     <div className="max-w-2xl @4xl:max-w-4xl">
-      <Link href={backHref} className="max-lg:hidden font-body text-xs text-steel uppercase tracking-wide">
+      <Link href={backHref} data-old-back className="font-body text-xs text-steel uppercase tracking-wide">
         &larr; Back to Exercise Library
       </Link>
       <div className="pb-6 border-b border-steel/20 mb-6 mt-3">

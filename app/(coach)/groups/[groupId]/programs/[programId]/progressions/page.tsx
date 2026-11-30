@@ -89,7 +89,7 @@ export default async function ProgressionsPage(
       <header className="pb-6 border-b border-steel/20">
         <Link
           href={`/groups/${params.groupId}/programs/${params.programId}?edit=1`}
-          className="max-lg:hidden font-body text-xs text-steel uppercase tracking-wide"
+          data-old-back className="font-body text-xs text-steel uppercase tracking-wide"
         >
           &larr; Back to {program.name}
         </Link>

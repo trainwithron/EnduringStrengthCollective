@@ -242,7 +242,7 @@ describe("one way back on a phone, at the very top (Commander's live look, Nov 3
     walk("app");
     return out;
   };
-  it("a page that gets the arrow shows no text back link on a phone (the old ones are kept on a computer only: max-lg:hidden)", () => {
+  it("a page that gets the arrow shows no text back link beside it: each old one is marked data-old-back, which gives way only where the arrow is on the page", () => {
     const offenders: string[] = [];
     for (const [pattern, file] of pagesOfKind("app")) {
       const src = read(file);
@@ -254,7 +254,7 @@ describe("one way back on a phone, at the very top (Commander's live look, Nov 3
         if (/^\s*(Prev|Newer|All clients)/.test(src.slice(at + m[0].length, at + m[0].length + 20))) continue;
         const tagStart = Math.max(src.lastIndexOf("<Link", at), src.lastIndexOf("<BackLink", at), src.lastIndexOf("<a ", at));
         const tag = tagStart >= 0 ? src.slice(tagStart, src.indexOf(">", tagStart)) : "";
-        if (!tag.includes("max-lg:hidden")) offenders.push(`${pattern}: ${line.trim().slice(0, 80)}`);
+        if (!tag.includes("data-old-back")) offenders.push(`${pattern}: ${line.trim().slice(0, 80)}`);
       }
     }
     expect(offenders).toEqual([]);
@@ -284,5 +284,27 @@ describe("one way back on a phone, at the very top (Commander's live look, Nov 3
     expect(hub).toContain('"top-[calc(env(safe-area-inset-top)+0.75rem)] h-10 w-10"');
     expect(hub).toContain("fixed top-[calc(env(safe-area-inset-top)+10px)] left-[calc(50%+28px)]");
     expect(hub).toContain("fixed top-[calc(env(safe-area-inset-top)+4rem)] left-1/2");
+  });
+});
+
+describe("review of dec7ef90: an old back link hides only where the arrow is", () => {
+  it("not by width alone: a workspace pane on a computer is narrow and has no arrow, so its old link stays the way back", () => {
+    const css = read("app/globals.css");
+    expect(css).toContain("@media (max-width: 1023.98px) {\n  body:has([data-phone-back]) [data-old-back] {\n    display: none;\n  }\n}");
+    // nothing hides them by width any more
+    const hits: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(join(ROOT, dir))) {
+        const rel = `${dir}/${name}`;
+        if (statSync(join(ROOT, rel)).isDirectory()) walk(rel);
+        else if (/\.tsx$/.test(name) && !/\.test\./.test(name) && readFileSync(join(ROOT, rel), "utf8").includes("max-lg:hidden")) hits.push(rel);
+      }
+    };
+    walk("app");
+    walk("components");
+    expect(hits).toEqual([]);
+    // the arrow (data-phone-back) is never drawn in a pane: no root bar there, and the shell draws only the page
+    expect(read("app/layout.tsx")).toContain("{!embedded && <PhoneBackBar />}");
+    expect(read("components/coach/back-link.tsx")).toContain("data-back-link data-old-back>");
   });
 });

@@ -47,7 +47,7 @@ export default async function TeamActivityPage(props: { params: Promise<{ groupI
           What each coach has done in the period. A session counts when it was confirmed, its time has passed and it was not a no-show. Clients who keep their records private from the organization are not counted.
         </p>
         <p className="font-body text-xs mt-2">
-          <Link href={`/groups/${params.groupId}/branding?tab=team`} className="max-lg:hidden text-rust-ink">
+          <Link href={`/groups/${params.groupId}/branding?tab=team`} data-old-back className="text-rust-ink">
             &larr; Back to the team
           </Link>
         </p>

@@ -62,7 +62,7 @@ export default async function TrainingPartnersPage() {
         <div className="flex items-center justify-between mb-4">
           <Link
             href={myGroup ? `/groups/${myGroup.group_id}/settings` : "/login"}
-            className="max-lg:hidden font-body text-xs text-steel uppercase tracking-wide"
+            data-old-back className="font-body text-xs text-steel uppercase tracking-wide"
           >
             &larr; Back to settings
           </Link>

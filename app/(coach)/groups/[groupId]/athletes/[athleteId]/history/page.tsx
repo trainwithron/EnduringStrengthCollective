@@ -68,7 +68,7 @@ export default async function ClientHistoryPage(
       <div className="p-8">
         <Link
           href={`/groups/${params.groupId}/athletes/${params.athleteId}`}
-          className="max-lg:hidden font-body text-xs text-steel mb-4 inline-block"
+          data-old-back className="font-body text-xs text-steel mb-4 inline-block"
         >
           ← Back to {athleteName}
         </Link>

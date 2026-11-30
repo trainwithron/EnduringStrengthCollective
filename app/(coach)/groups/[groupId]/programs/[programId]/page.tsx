@@ -199,7 +199,7 @@ export default async function ProgramDetailPage(
       <header className="px-5 pt-8 pb-6 border-b border-steel/20">
         <Link
           href={`/groups/${params.groupId}`}
-          className="max-lg:hidden inline-flex items-center min-h-11 font-body text-[13px] font-semibold text-steel"
+          data-old-back className="inline-flex items-center min-h-11 font-body text-[13px] font-semibold text-steel"
         >
           &larr; Home
         </Link>

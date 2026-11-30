@@ -50,7 +50,7 @@ export default async function InvitePage(
 
   return (
     <main className="min-h-screen flex items-center justify-center px-6 relative">
-      <Link href="/" className="max-lg:hidden absolute top-5 left-5 font-body text-xs text-steel uppercase tracking-wide">
+      <Link href="/" data-old-back className="absolute top-5 left-5 font-body text-xs text-steel uppercase tracking-wide">
         &larr; Home
       </Link>
       <InviteJoinFlow

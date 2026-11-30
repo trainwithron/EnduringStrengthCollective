@@ -44,7 +44,7 @@ export default async function TrainingPartnerRequestsPage() {
     <main className="min-h-screen bg-graphite text-chalk font-body px-5 py-10 pb-24">
       <div className="max-w-lg mx-auto">
         <div className="flex items-center justify-between mb-4">
-          <Link href="/partners" className="max-lg:hidden font-body text-xs text-steel uppercase tracking-wide">
+          <Link href="/partners" data-old-back className="font-body text-xs text-steel uppercase tracking-wide">
             &larr; Back to training partners
           </Link>
           <SignOutButton />

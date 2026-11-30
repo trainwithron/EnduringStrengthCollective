@@ -41,7 +41,7 @@ export default async function WeeklyCheckinPage(props: { params: Promise<{ group
   return (
     <main className="min-h-screen bg-graphite text-chalk font-body pb-28">
       <header className="px-5 pt-6">
-        <Link href={`/groups/${params.groupId}`} className="max-lg:hidden inline-flex items-center min-h-11 font-body text-sm text-steel">
+        <Link href={`/groups/${params.groupId}`} data-old-back className="inline-flex items-center min-h-11 font-body text-sm text-steel">
           &larr; Home
         </Link>
         <h1 className="font-display font-bold text-[28px] leading-tight mt-1">Weekly check-in</h1>

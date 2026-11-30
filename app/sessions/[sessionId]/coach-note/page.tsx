@@ -77,7 +77,7 @@ export default async function SessionPatternNotePage(props: { params: Promise<{ 
     </div>
   );
   const back = (
-    <Link href={profileHref} className="max-lg:hidden inline-flex items-center min-h-11 mb-2 font-body text-sm text-steel active:text-rust-ink">
+    <Link href={profileHref} data-old-back className="inline-flex items-center min-h-11 mb-2 font-body text-sm text-steel active:text-rust-ink">
       &larr; {athleteName}
     </Link>
   );
