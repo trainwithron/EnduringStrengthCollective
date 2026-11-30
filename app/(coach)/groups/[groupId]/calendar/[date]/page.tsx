@@ -35,6 +35,7 @@ import { WithdrawRequestButton } from "@/components/athlete/withdraw-request-but
 import { MarkAttendedControl, type CreditState } from "@/components/coach/mark-attended-control";
 import { RescheduleSlotButton } from "@/components/athlete/reschedule-slot-button";
 import { MoveSessionPicker } from "@/components/athlete/move-session-picker";
+import { PhoneBackParent } from "@/components/shared/phone-back";
 import { loadOpenMoveDays } from "@/lib/move-picker-server";
 import { moveChoices, moveLandingDay } from "@/lib/move-picker";
 import { findNextOpenDay } from "@/lib/next-open-day-server";
@@ -458,8 +459,10 @@ export default async function CoachDayDetailPage(
           <ActingAsBanner athleteFullName={actingAsFullName ?? "Client"} groupId={params.groupId} />
         )}
         <DaySwipeNav prevHref={swipe.prev} nextHref={swipe.next} />
+        {/* While moving a session, the phone back arrow goes where this page's own back went: the month, with the move kept (Commander, Nov 30) */}
+        {reschedulingBooking && <PhoneBackParent href={backHref} />}
         <header className="px-5 pt-8 pb-6 border-b border-steel/20">
-          <Link href={backHref} className="inline-flex items-center min-h-11 -mt-3 font-body text-xs text-steel uppercase tracking-wide">
+          <Link href={backHref} data-old-back className="inline-flex items-center min-h-11 -mt-3 font-body text-xs text-steel uppercase tracking-wide">
             &larr; Back to calendar
           </Link>
           <h1 className="font-display font-bold text-3xl leading-none mt-3 uppercase">
@@ -970,7 +973,7 @@ export default async function CoachDayDetailPage(
     <CoachDesktopShell groupId={params.groupId} groupName={group?.name ?? "Coaching"} active="calendar">
       <DaySwipeNav prevHref={swipe.prev} nextHref={swipe.next} />
       <div className="pb-6 border-b border-steel/20 mb-6">
-        <Link href={backHref} className="inline-flex items-center min-h-11 -mt-3 font-body text-xs text-steel uppercase tracking-wide">
+        <Link href={backHref} data-old-back className="inline-flex items-center min-h-11 -mt-3 font-body text-xs text-steel uppercase tracking-wide">
           &larr; Back to calendar
         </Link>
         <h1 className="font-display font-bold text-3xl uppercase leading-none mt-3">

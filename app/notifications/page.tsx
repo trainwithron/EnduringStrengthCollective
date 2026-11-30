@@ -100,7 +100,7 @@ export default async function NotificationsPage() {
     <main className="min-h-screen bg-graphite text-chalk font-body px-5 py-8">
       <PendingEmailChangeBanner userId={user.id} />
       <div className="max-w-2xl mx-auto">
-        <Link href={homeGroupId ? `/groups/${homeGroupId}` : "/"} className="font-body text-xs text-steel uppercase tracking-wide">
+        <Link href={homeGroupId ? `/groups/${homeGroupId}` : "/"} data-old-back className="font-body text-xs text-steel uppercase tracking-wide">
           &larr; Home
         </Link>
         <div className="mt-4">{content}</div>

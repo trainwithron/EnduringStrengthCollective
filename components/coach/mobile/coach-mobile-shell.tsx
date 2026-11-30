@@ -37,6 +37,7 @@ export function CoachMobileShell({
       {/* the waiting-requests number on the installed app's icon (wave 3 C10); draws nothing */}
       <AppBadgeSync />
       <CoachSpotHub
+        backArrow
         key={spotBuilderAthleteId ?? "none"}
         groupId={groupId}
         initialAthleteId={spotBuilderAthleteId}

@@ -55,7 +55,7 @@ export default async function NutrientDetailPage(props: { params: Promise<{ grou
   const body = (
     <div className="space-y-6 max-w-[760px]">
       <div>
-        <Link href={backHref} className="font-body text-xs text-steel underline underline-offset-2">
+        <Link href={backHref} data-old-back className="font-body text-xs text-steel underline underline-offset-2">
           ← Back to Nutrition
         </Link>
         <h1 className="font-display font-bold text-3xl uppercase leading-none mt-3">{n.label}</h1>

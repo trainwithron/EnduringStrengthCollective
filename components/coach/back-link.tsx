@@ -35,7 +35,7 @@ export function BackLink({ fallbackHref, className, children }: { fallbackHref: 
     router.back();
   }
   return (
-    <Link href={fallbackHref} onClick={onClick} className={className} data-back-link>
+    <Link href={fallbackHref} onClick={onClick} className={className} data-back-link data-old-back>
       {children}
     </Link>
   );

@@ -17,7 +17,7 @@ export default async function ReportsPage() {
   return (
     <main className="min-h-screen bg-graphite text-chalk font-body px-6 py-8 md:px-10">
       <div className="max-w-3xl mx-auto">
-        <Link href="/" className="font-body text-xs text-steel uppercase tracking-wide">
+        <Link href="/" data-old-back className="font-body text-xs text-steel uppercase tracking-wide">
           &larr; Home
         </Link>
         <h1 className="font-display font-bold text-3xl uppercase leading-none mt-3">Reported posts</h1>

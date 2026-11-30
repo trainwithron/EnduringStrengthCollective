@@ -29,6 +29,32 @@ function subscribe(l: () => void) {
 }
 const useShellInfo = () => useSyncExternalStore(subscribe, () => info, () => SERVER_INFO);
 
+// A page whose own back carries something the address does not (the client's day page while moving a session goes back to the month with the move kept): it says where the arrow
+// goes instead (PhoneBackParent below). Only for the page that set it; gone when it unmounts.
+let parentOverride: string | null = null;
+const overrideListeners = new Set<() => void>();
+function setPhoneBackParent(href: string | null) {
+  if (parentOverride === href) return;
+  parentOverride = href;
+  for (const l of overrideListeners) l();
+}
+const useParentOverride = () =>
+  useSyncExternalStore(
+    (l) => {
+      overrideListeners.add(l);
+      return () => overrideListeners.delete(l);
+    },
+    () => parentOverride,
+    () => null
+  );
+export function PhoneBackParent({ href }: { href: string }) {
+  useEffect(() => {
+    setPhoneBackParent(href);
+    return () => setPhoneBackParent(null);
+  }, [href]);
+  return null;
+}
+
 // Opened as the installed app (no browser bar, so no browser back).
 function readStandalone(): boolean {
   try {
@@ -66,9 +92,10 @@ export function PhoneBackButton({ className = "", onAccent = false }: { classNam
   const router = useRouter();
   const shell = useShellInfo();
   const standalone = useStandalone();
+  const override = useParentOverride();
   useEffect(() => installHistoryIndex(), []);
   if (!showsBackArrow(pathname, { standalone, noTabLit: shell.noTabLit })) return null;
-  const parent = parentOf(pathname, shell.home);
+  const parent = override ?? parentOf(pathname, shell.home);
 
   function onClick(e: MouseEvent<HTMLAnchorElement>) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -126,8 +153,18 @@ function PhoneBackRow() {
   const standalone = useStandalone();
   if (!showsBackArrow(pathname, { standalone, noTabLit: shell.noTabLit })) return null;
   return (
-    <div className="h-11 px-2 flex items-center">
+    <div data-phone-back-row className="h-11 px-2 flex items-center">
       <PhoneBackButton />
+    </div>
+  );
+}
+
+// The coach's own phone app (CoachMobileShell): the arrow sits in the Spotlight row at the very top, left of the Spotlight button and the bell (Commander's live look, Nov 30: it was
+// a row of its own under them and the install banner). Fixed like them, so it stays while scrolling; the root bar then keeps only the notch's safe area (app/globals.css).
+export function PhoneBackHubButton() {
+  return (
+    <div data-phone-back-hub className="lg:hidden fixed left-2 top-[calc(env(safe-area-inset-top)+10px)] z-40">
+      <PhoneBackButton className="bg-graphite/90 border border-steel/30 shadow-lg" />
     </div>
   );
 }

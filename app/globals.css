@@ -480,3 +480,16 @@ textarea[class*="border-steel"] {
 body:has([data-phone-back-host]) [data-phone-back-bar] {
   display: none;
 }
+
+/* The coach's own phone app shows the arrow in the Spotlight row (PhoneBackHubButton): the root bar keeps the notch's safe area but not its arrow row. */
+body:has([data-phone-back-hub]) [data-phone-back-row] {
+  display: none;
+}
+
+/* A page's old text back link ("← Back", data-old-back) gives way to the phone back arrow only where the arrow is on the page (review of dec7ef90): never by width alone, since a
+   workspace pane on a computer is narrow and has no arrow, and there the old link is the way back. */
+@media (max-width: 1023.98px) {
+  body:has([data-phone-back]) [data-old-back] {
+    display: none;
+  }
+}

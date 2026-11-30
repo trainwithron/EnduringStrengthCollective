@@ -71,7 +71,7 @@ export default async function LogForClientPage(
       <main className="min-h-screen bg-graphite text-chalk font-body pb-24">
         <CoachModeBar groupId={params.groupId} clientName={clientName} homeHref={COACH_HOME_HREF} />
         <header className="px-5 pt-4 pb-4 border-b border-steel/20">
-          <Link href={`/groups/${params.groupId}/athletes/${params.athleteId}`} className="font-body text-xs text-steel uppercase tracking-wide">
+          <Link href={`/groups/${params.groupId}/athletes/${params.athleteId}`} data-old-back className="font-body text-xs text-steel uppercase tracking-wide">
             &larr; Back to profile
           </Link>
           <h1 className="font-display font-bold text-3xl leading-tight mt-3 uppercase">No program yet</h1>
@@ -131,7 +131,7 @@ export default async function LogForClientPage(
     <main className="min-h-screen bg-graphite text-chalk font-body pb-24">
       <CoachModeBar groupId={params.groupId} clientName={clientName} homeHref={COACH_HOME_HREF} />
       <header className="px-5 pt-2 pb-1">
-        <Link href={`/groups/${params.groupId}/athletes/${params.athleteId}`} className="font-body text-xs text-steel uppercase tracking-wide min-h-11 inline-flex items-center">
+        <Link href={`/groups/${params.groupId}/athletes/${params.athleteId}`} data-old-back className="font-body text-xs text-steel uppercase tracking-wide min-h-11 inline-flex items-center">
           &larr; Back to profile
         </Link>
       </header>

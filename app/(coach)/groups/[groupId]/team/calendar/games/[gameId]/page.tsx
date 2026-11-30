@@ -89,7 +89,7 @@ export default async function GameDetailPage(
   // On a coach's wide page area the stat table uses the full width (no sideways scroll in 768px); the score and the stat fields stay a readable width (layout audit #19).
   const content = (
     <div className="max-w-3xl @3xl:max-w-none">
-      <Link href={backHref} className="font-body text-xs text-steel uppercase tracking-wide">
+      <Link href={backHref} data-old-back className="font-body text-xs text-steel uppercase tracking-wide">
         &larr; Back to calendar
       </Link>
       <div className="pb-6 border-b border-steel/20 mb-6 mt-3">

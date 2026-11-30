@@ -89,7 +89,7 @@ export default async function NewTransformationCardPage(
       <header className="px-5 pt-8 pb-6 border-b border-steel/20">
         <Link
           href={`/groups/${params.groupId}`}
-          className="font-body text-xs text-steel uppercase tracking-wide"
+          data-old-back className="font-body text-xs text-steel uppercase tracking-wide"
         >
           &larr; Back
         </Link>

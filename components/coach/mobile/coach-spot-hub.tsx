@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { PhoneBackHubButton } from "@/components/shared/phone-back";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ChevronDown, Dumbbell, Mail, MessageCircle, Sparkles, TrendingUp, Users, X } from "lucide-react";
@@ -64,6 +65,7 @@ export function CoachSpotHub({
   homeHref,
   compact = false,
   bell = true,
+  backArrow = false,
 }: {
   groupId: string;
   // Deep link from a client's own row/profile (?spotBuilder=...): opens
@@ -72,6 +74,8 @@ export function CoachSpotHub({
   initialAthleteName?: string | null;
   // When set (the slim Coach mode bar while logging), the hub's grid starts with a Home link, so the bar needs no Home button of its own.
   homeHref?: string;
+  // The coach's own phone app (CoachMobileShell): the phone back arrow in this top row, left of Spotlight and the bell (Nov 30).
+  backArrow?: boolean;
   // A smaller sparkle that fits the slim bar.
   compact?: boolean;
   // The notification bell beside the button (Ron, Nov 19). Left out where a bar already fills the top (viewing a client, the slim Coach mode bar).
@@ -435,7 +439,7 @@ export function CoachSpotHub({
         aria-label="Spotlight"
         aria-describedby={needs && needs.count > 0 ? `${panelId}-count` : undefined}
         className={`fixed left-1/2 -translate-x-1/2 z-40 rounded-token-circle bg-graphite/90 border border-rust/50 flex items-center justify-center active:border-rust transition-colors shadow-lg ${
-          compact ? "top-[calc(env(safe-area-inset-top)+1px)] h-[30px] w-[30px]" : "top-3 h-10 w-10"
+          compact ? "top-[calc(env(safe-area-inset-top)+1px)] h-[30px] w-[30px]" : "top-[calc(env(safe-area-inset-top)+0.75rem)] h-10 w-10"
         }`}
       >
         <Sparkles className={compact ? "w-4 h-4 text-rust-ink" : "w-5 h-5 text-rust-ink"} strokeWidth={2.25} />
@@ -454,9 +458,10 @@ export function CoachSpotHub({
           </>
         )}
       </button>
+      {backArrow && !compact && !embedded && <PhoneBackHubButton />}
       {/* The bell beside Spotlight (Ron, Nov 19): the unread count on it, the latest notices under it, and "See all" to the notifications page. The open organization's notices only. */}
       {bell && !compact && !embedded && profileId && (
-        <div className="fixed top-[10px] left-[calc(50%+28px)] z-40 lg:hidden rounded-token-circle bg-graphite/90 border border-steel/30 shadow-lg" data-phone-bell>
+        <div className="fixed top-[calc(env(safe-area-inset-top)+10px)] left-[calc(50%+28px)] z-40 lg:hidden rounded-token-circle bg-graphite/90 border border-steel/30 shadow-lg" data-phone-bell>
           <NotificationBell viewerId={profileId} scopeGroupId={null} />
         </div>
       )}
@@ -469,7 +474,7 @@ export function CoachSpotHub({
             id={panelId}
             role="dialog"
             aria-label="Spotlight"
-            className={`fixed top-16 left-1/2 -translate-x-1/2 z-40 w-[92vw] max-w-md bg-graphite/95 backdrop-blur border border-steel/30 rounded-token-lg shadow-2xl flex flex-col ${
+            className={`fixed top-[calc(env(safe-area-inset-top)+4rem)] left-1/2 -translate-x-1/2 z-40 w-[92vw] max-w-md bg-graphite/95 backdrop-blur border border-steel/30 rounded-token-lg shadow-2xl flex flex-col ${
               view === "grid" ? "max-h-[78vh]" : "h-[78vh] max-h-[640px]"
             }`}
           >

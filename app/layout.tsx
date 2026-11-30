@@ -103,11 +103,12 @@ export default async function RootLayout({
         <Suspense fallback={null}>
           <NavProgress />
         </Suspense>
+        {/* A way back on every phone page that is not a main tab (Ron, Nov 30: an iPhone home-screen app has no back button), and the iPhone's top safe area. Not in a
+            workspace pane (it is a page inside a page there). The coach shell hosts the same arrow in its own top bar, which hides this one (app/globals.css). First on the
+            page, above the install banner, so the arrow is at the very top. */}
+        {!embedded && <PhoneBackBar />}
         <AddToHomeScreenPrompt />
         <LoadingWatchdog />
-        {/* A way back on every phone page that is not a main tab (Ron, Nov 30: an iPhone home-screen app has no back button), and the iPhone's top safe area. Not in a
-            workspace pane (it is a page inside a page there). The coach shell hosts the same arrow in its own top bar, which hides this one (app/globals.css). */}
-        {!embedded && <PhoneBackBar />}
         <TeamWordsHintProvider hint={teamWordsHint}>{children}</TeamWordsHintProvider>
         <LegalReacceptGate />
         <TimezoneCapture />

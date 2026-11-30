@@ -159,7 +159,7 @@ export default async function ChallengeDetailPage(
       <CoachDesktopShell groupId={params.groupId} groupName={group?.name ?? "Coaching"} active="challenges">
         <Link
           href={`/groups/${params.groupId}/challenges`}
-          className="font-body text-xs text-steel uppercase tracking-wide"
+          data-old-back className="font-body text-xs text-steel uppercase tracking-wide"
         >
           &larr; Back to challenges
         </Link>
@@ -258,7 +258,7 @@ export default async function ChallengeDetailPage(
       <header className="px-5 pt-8 pb-6 border-b border-steel/20">
         <Link
           href={`/groups/${params.groupId}/challenges`}
-          className="font-body text-xs text-steel uppercase tracking-wide"
+          data-old-back className="font-body text-xs text-steel uppercase tracking-wide"
         >
           &larr; Back to challenges
         </Link>

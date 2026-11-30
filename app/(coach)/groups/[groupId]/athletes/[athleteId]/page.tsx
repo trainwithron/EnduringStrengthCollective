@@ -1014,7 +1014,7 @@ export default async function AthleteProfilePage(
     <CoachDesktopShell groupId={shellGroupId} groupName={shellGroupName} active="clients">
       <div className="pb-6 border-b border-steel/20 mb-6">
         {/* Back to where the coach came from (Spotlight, the calendar, the Clients page); opened straight from a link, the Clients page, or Spotlight's list on a phone. */}
-        <BackLink fallbackHref={backFallback} className="inline-flex items-center min-h-11 -mt-3 font-body text-xs text-steel uppercase tracking-wide">
+        <BackLink fallbackHref={backFallback} data-old-back className="inline-flex items-center min-h-11 -mt-3 font-body text-xs text-steel uppercase tracking-wide">
           &larr; Back
         </BackLink>
         <div className="flex items-center gap-3 mt-3">
