@@ -24,6 +24,9 @@ export interface MatchResult {
 // (abbreviations) — see normalizeName.
 const PHRASE_SYNONYMS: Record<string, string> = {
   "bulgarian split squat": "rear foot elevated split squat",
+  // "Copenhagen" on its own is the Copenhagen plank (audit round 2, Nov 30: it was saved as a new exercise beside the library's own)
+  copenhagen: "copenhagen plank",
+  copenhagens: "copenhagen plank",
 };
 
 const TOKEN_SYNONYMS: Record<string, string> = {

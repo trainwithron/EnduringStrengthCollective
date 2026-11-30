@@ -189,10 +189,12 @@ export function sessionMinutesFrom(text: string): number | null {
   return (strong ?? weak ?? usable[0]).min;
 }
 
-// About how many exercises a session of that length holds: 30 minutes 4-5, 45 minutes 5-6, an hour or more 5-8 (Ron's order, Nov 30). A mobility day is not counted here.
+// About how many exercises a session of that length holds: 30 minutes 4-5, 45 minutes 5-6, an hour 5-7, 75 minutes or more 6-8 (Ron's order, Nov 30; audit round 2: an hour held 8 lifts and
+// about 25 sets, too long). A mobility day is not counted here.
 export function exerciseRangeForMinutes(minutes: number | null): { min: number; max: number } | null {
   if (minutes == null) return null;
   if (minutes <= 35) return { min: 4, max: 5 };
   if (minutes <= 50) return { min: 5, max: 6 };
-  return { min: 5, max: 8 };
+  if (minutes < 75) return { min: 5, max: 7 };
+  return { min: 6, max: 8 };
 }

@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { exerciseRangeForMinutes, parseBuildRequest, sessionMinutesFrom } from "@/lib/ai-day-request";
 import { DEFAULT_CARRY_SECONDS, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, buildDayUserText, checkRunToken, fillCarryTimes, issueRunToken, parseDayAnswer, readDayResult } from "@/lib/ai-day-run";
 import { isNewRequest } from "@/lib/ai-day-request";
+import { clientProfileLine } from "@/lib/ai-day-run";
+import { matchExercise } from "@/lib/exercise-matching";
 import { extractJson } from "@/lib/anthropic-client";
 import { withAnswers } from "@/lib/builder-chat";
 
@@ -105,16 +107,18 @@ describe("fix 11: the exercise count fits the session length", () => {
     expect(sessionMinutesFrom("a 90 minute window but 45 minute workouts")).toBe(45);
     expect(sessionMinutesFrom("2 hours")).toBe(120);
   });
-  it("30 minutes is 4-5 exercises, 45 is 5-6, an hour or more 5-8", () => {
+  it("30 minutes is 4-5 exercises, 45 is 5-6, an hour 5-7, 75 minutes or more 6-8 (audit round 2)", () => {
     expect(exerciseRangeForMinutes(30)).toEqual({ min: 4, max: 5 });
     expect(exerciseRangeForMinutes(45)).toEqual({ min: 5, max: 6 });
-    expect(exerciseRangeForMinutes(60)).toEqual({ min: 5, max: 8 });
-    expect(exerciseRangeForMinutes(75)).toEqual({ min: 5, max: 8 });
+    expect(exerciseRangeForMinutes(60)).toEqual({ min: 5, max: 7 });
+    expect(exerciseRangeForMinutes(70)).toEqual({ min: 5, max: 7 });
+    expect(exerciseRangeForMinutes(75)).toEqual({ min: 6, max: 8 });
+    expect(exerciseRangeForMinutes(90)).toEqual({ min: 6, max: 8 });
     expect(exerciseRangeForMinutes(null)).toBeNull();
   });
   it("the day is told (never a mobility day), and the prompt follows it", () => {
     expect(route).toContain("const sessionNote = fits && role !== \"must\" ? `Session length: ${sessionMinutes} minutes, so about ${fits.min} to ${fits.max} exercises in this day.` : null;");
-    expect(prompt).toContain("about 4 to 5 exercises for 30 minutes, 5 to 6 for 45 minutes, 5 to 8 for an hour or more");
+    expect(prompt).toContain("about 4 to 5 exercises for 30 minutes, 5 to 6 for 45 minutes, 5 to 7 for an hour, 6 to 8 for 75 minutes or more");
     const text = buildDayUserText({ slot: { week: 1, day: 1 }, instruction: "x", corrections: [], built: [], fixing: null, youthBlock: null, injuryContext: null, libraryText: "", sessionNote: "Session length: 30 minutes, so about 4 to 5 exercises in this day." });
     expect(text).toContain("Session length: 30 minutes, so about 4 to 5 exercises in this day.");
   });
@@ -122,9 +126,9 @@ describe("fix 11: the exercise count fits the session length", () => {
 
 describe("fix 4: bodyweight only and home have a meaning; a beginner gets regressions", () => {
   it("bodyweight only rules out bars, dip stations, rings, machines, cables, bands and weights unless named", () => {
-    expect(prompt).toContain('"Bodyweight only" means no equipment at all: no bars (pull-up, chin-up or dip), dip stations, rings, benches or boxes, machines, cables, bands or weights, unless the coach names one.');
-    expect(prompt).toContain('"At home" means only the equipment the coach names');
-    expect(prompt).toContain("incline or knee push-ups");
+    expect(prompt).toContain('"Bodyweight only" means no equipment at all: no bars (pull-up, chin-up or dip), dip stations, rings, benches, boxes or steps (no step-ups onto a box: a step-back lunge on the floor), machines, cables, bands or weights, unless the coach names one.');
+    expect(prompt).toContain('"At home" or "dumbbells only" means only the equipment the coach names');
+    expect(prompt).toContain("knee push-ups or push-ups against a wall or kitchen counter");
     expect(prompt).toContain("an inverted row only from a sturdy table, and only when the coach allows one");
   });
 });
@@ -152,13 +156,13 @@ describe("fix 6: a later week progresses the week before", () => {
   it("the vary rule is within one week only; a later week keeps the lifts and progresses them", () => {
     expect(prompt).toContain("- Within one week, do not repeat a day that is already built");
     expect(prompt).not.toContain("Do not repeat a day that is already built; vary the focus");
-    expect(prompt).toContain('In a later week (week 2 on), the same day of the week before is given below as "Progress this day". Keep the same exercises in the same order and progress them');
-    expect(prompt).toContain("Change an exercise only when the coach's words ask for variety or a change, or for a deload week");
+    expect(prompt).toContain('In a later week (week 2 on), the same day of the week before is given below as "Progress this day". Keep the same exercises in the same order and progress EVERY lift by double progression');
+    expect(prompt).toContain("Change an exercise only when the coach's words ask for variety or a change.");
   });
   it("the route sends that day in full (sets, reps, RPE, rest, load); a day being fixed is not told to progress", () => {
     expect(route).toContain("group_workout_exercise_sets ( target_reps, target_time_seconds, target_rpe, target_rest_seconds, target_weight )");
     expect(route).toContain("const dayBefore = week > 1 ? ((workoutRows ?? []) as any[]).find((w) => w.week_number === week - 1 && w.day_index === day && (w.group_workout_exercises ?? []).length > 0) : null;");
-    expect(route).toContain("progressFrom, sessionNote }),");
+    expect(route).toContain("progressFrom, sessionNote, clientLine }),");
     const base = { slot: { week: 2, day: 1 }, instruction: "x", corrections: [], built: [], youthBlock: null, injuryContext: null, libraryText: "" };
     const line = "Week 1, Day 1 (Upper): Barbell Bench Press 4x6, RPE 7, rest 180s";
     expect(buildDayUserText({ ...base, fixing: null, progressFrom: line })).toContain(`Progress this day (the same day of the week before; keep its exercises and progress them):\n${line}`);
@@ -326,5 +330,44 @@ describe("review of bf338e1a", () => {
     expect(final).toBeLessThan(route.indexOf("if (oldIds.length > 0) await supabase.from(\"group_workout_exercises\").delete()"));
     // and a throw after it reaches the catch with freeUseId already null
     expect(final).toBeLessThan(route.lastIndexOf("  } catch (err) {"));
+  });
+});
+
+describe("audit round 2 (Nov 30): the program builder, fixes A-E", () => {
+  it("A: a bench, a box or step and a bar are equipment; dumbbells with no bench named press on the floor; bodyweight never steps onto a box", () => {
+    expect(prompt).toContain("- A bench, a box or step, and a pull-up or dip bar are equipment, the same as weights.");
+    expect(prompt).toContain("With dumbbells and no bench named, every press is on the floor (Dumbbell Floor Press, never a bench press or an incline press)");
+    expect(prompt).toContain("step-ups, Bulgarian split squats and hip thrusts off a bench are left out (a split squat or a glute bridge on the floor instead)");
+    expect(prompt).toContain("(no step-ups onto a box: a step-back lunge on the floor)");
+    expect(prompt).toContain('"At home" or "dumbbells only" means only the equipment the coach names; with nothing named, bodyweight.');
+  });
+  it("B: an older beginner gets stable, supported, low-skill lifts; no renegade row or Turkish get-up in a first program", () => {
+    expect(prompt).toContain("- A beginner aged 60 or over (the coach's request says the age), or anyone older who is new to lifting, gets stable, supported, low-skill lifts:");
+    expect(prompt).toContain("never a renegade row, a Turkish get-up, a single-leg Romanian deadlift without support, a jump, or an Olympic lift in a first program.");
+  });
+  it("B: the client's training level reaches the day, never an age or a date of birth (the privacy notice)", () => {
+    expect(clientProfileLine("beginner")).toBe("The client's training level: beginner.");
+    expect(clientProfileLine("advanced")).toBe("The client's training level: advanced.");
+    expect(clientProfileLine(null)).toBeNull();
+    expect(clientProfileLine("unknown")).toBeNull();
+    const base = { slot: { week: 1, day: 1 }, instruction: "x", corrections: [], built: [], fixing: null, youthBlock: null, injuryContext: null, libraryText: "" };
+    expect(buildDayUserText({ ...base, clientLine: "The client's training level: beginner." })).toContain("The client's training level: beginner.");
+    expect(route).toContain('supabase.from("group_memberships").select("training_level").eq("profile_id", athleteId).eq("group_id", groupId).maybeSingle()');
+    expect(route).not.toMatch(/date_of_birth|\bbirthday\b/);
+  });
+  it("C: double progression: a rep within the range first, then load at the top of the range, RPE only last; a deload drops a set", () => {
+    expect(prompt).toContain("first add a rep within its range (8-10 becomes 9-10, or 8 becomes 9 when the coach wrote a range for it)");
+    expect(prompt).toContain("once the top of the range was reached, go back to the bottom of the range and add load (about 2.5 to 5%, written in the weight only when a weight is known)");
+    expect(prompt).toContain("Raise the RPE only as a last step, by about half a point");
+    expect(prompt).toContain("A deload week (when the coach asks for one) drops a set from each lift and lowers the RPE by about one point.");
+    expect(prompt).not.toContain("add a little load, a rep, a set, or about half to one point of RPE");
+  });
+  it("E: 'Copenhagen' on its own is the Copenhagen plank", () => {
+    const lib = [{ name: "Copenhagen Plank" }, { name: "Bent Knee Copenhagen Side Plank" }, { name: "Adductor Side Planks (Copenhagen Plank)" }, { name: "Plank" }];
+    expect(matchExercise("Copenhagen", lib, []).exerciseName).toBe("Copenhagen Plank");
+    expect(matchExercise("Copenhagens", lib, []).exerciseName).toBe("Copenhagen Plank");
+    expect(matchExercise("copenhagen", lib, [], { acceptOnFit: true }).exerciseName).toBe("Copenhagen Plank");
+    // the longer names stay themselves
+    expect(matchExercise("Bent Knee Copenhagen Side Plank", lib, []).exerciseName).toBe("Bent Knee Copenhagen Side Plank");
   });
 });

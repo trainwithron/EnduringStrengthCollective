@@ -97,6 +97,9 @@ export interface DayPromptInput {
   fixing: BuiltDay | null;
   youthBlock: string | null;
   injuryContext: string | null;
+  // "The client's training level: beginner." (clientProfileLine), so a beginner, older ones above all, gets stable, low-skill lifts (audit round 2, Nov 30). Never an age or a date of
+  // birth: the privacy notice promises a date of birth is not sent to the AI; an age the coach typed in the request is read from the request itself.
+  clientLine?: string | null;
   libraryText: string;
   // Extra, per-day instructions the server works out: how many mobility days this week, and (on a retry) what the first try got wrong.
   mobilityNote?: string | null;
@@ -132,12 +135,13 @@ export function buildDaySystemPrompt(input: { youthBlock: string | null; hasInju
 }
 
 Rules:
-- Build ONE coherent day of 5 to 8 exercises (a mobility day can be a few more short items, but never more than 10) that fits the program so far and what the coach described. When a session length is given below, fit the day to it: about 4 to 5 exercises for 30 minutes, 5 to 6 for 45 minutes, 5 to 8 for an hour or more. If the coach says how many exercises a day should have, follow that instead. Never write the same exercise twice in one day unless the coach asked for that.
+- Build ONE coherent day of 5 to 8 exercises (a mobility day can be a few more short items, but never more than 10) that fits the program so far and what the coach described. When a session length is given below, fit the day to it: about 4 to 5 exercises for 30 minutes, 5 to 6 for 45 minutes, 5 to 7 for an hour, 6 to 8 for 75 minutes or more. If the coach says how many exercises a day should have, follow that instead. Never write the same exercise twice in one day unless the coach asked for that.
 - Within one week, do not repeat a day that is already built: vary the focus or the exercises sensibly, keeping the program's style (sets x reps, order of movement patterns, number of exercises).
-- In a later week (week 2 on), the same day of the week before is given below as "Progress this day". Keep the same exercises in the same order and progress them: add a little load, a rep, a set, or about half to one point of RPE (never past the limits in these rules). Change an exercise only when the coach's words ask for variety or a change, or for a deload week (then fewer sets and lower RPE).
+- In a later week (week 2 on), the same day of the week before is given below as "Progress this day". Keep the same exercises in the same order and progress EVERY lift by double progression: first add a rep within its range (8-10 becomes 9-10, or 8 becomes 9 when the coach wrote a range for it); once the top of the range was reached, go back to the bottom of the range and add load (about 2.5 to 5%, written in the weight only when a weight is known); a timed item adds about 5 seconds. Raise the RPE only as a last step, by about half a point, and never past the limits in these rules. Change an exercise only when the coach's words ask for variety or a change. A deload week (when the coach asks for one) drops a set from each lift and lowers the RPE by about one point.
 - Every lifting row has an RPE and a rest. RPE 6 to 9 (a beginner mostly 6 to 7, never above 8 for a client under 18). Rest that fits the lift: 2 to 3 minutes for heavy compound lifts, 60 to 120 seconds for accessories, 30 to 60 seconds for core and small isolation work.
 - When the goal is strength, the day's main lifts (the first one or two) are 3 to 6 reps at RPE 7 to 9 with 2 to 3 minutes of rest; accessories stay moderate (6 to 12 reps, 60 to 120 seconds).
-- "Bodyweight only" means no equipment at all: no bars (pull-up, chin-up or dip), dip stations, rings, benches or boxes, machines, cables, bands or weights, unless the coach names one. "At home" means only the equipment the coach names (dumbbells, bands, a bench ...); with nothing named, bodyweight. For a beginner choose the regression a beginner can do: incline or knee push-ups, glute bridges, split squats, a plank on the knees; an inverted row only from a sturdy table, and only when the coach allows one.
+- A bench, a box or step, and a pull-up or dip bar are equipment, the same as weights. "Bodyweight only" means no equipment at all: no bars (pull-up, chin-up or dip), dip stations, rings, benches, boxes or steps (no step-ups onto a box: a step-back lunge on the floor), machines, cables, bands or weights, unless the coach names one. "At home" or "dumbbells only" means only the equipment the coach names; with nothing named, bodyweight. With dumbbells and no bench named, every press is on the floor (Dumbbell Floor Press, never a bench press or an incline press) and step-ups, Bulgarian split squats and hip thrusts off a bench are left out (a split squat or a glute bridge on the floor instead). For a beginner choose the regression a beginner can do: knee push-ups or push-ups against a wall or kitchen counter, glute bridges, split squats, a plank on the knees; an inverted row only from a sturdy table, and only when the coach allows one.
+- A beginner aged 60 or over (the coach's request says the age), or anyone older who is new to lifting, gets stable, supported, low-skill lifts: machines, supported rows (chest supported or one-arm with a hand on a bench or chair), goblet squats or box squats to a seat, step-back lunges with a hand on support, glute bridges, carries; never a renegade row, a Turkish get-up, a single-leg Romanian deadlift without support, a jump, or an Olympic lift in a first program.
 - Everything the coach has said (the request and every correction) is a HARD requirement. A correction such as "no barbell squats, his back" means no barbell squats in this day or any later day.
 - When the coach NAMES a specific exercise (even a very specific or unusual one, such as a postural-restoration or rehab move), include it in the day EXACTLY as the coach wrote it: do not rename it, shorten it, swap it for a similar library exercise, or ask whether it exists. If the coach is vague ("a hip mobility drill"), choose from the library instead.
 - Exercises you choose yourself must come only from the library below, using the exact names.
@@ -167,6 +171,7 @@ function dayLine(d: BuiltDay): string {
 export function buildDayUserText(input: DayPromptInput): string {
   const parts: string[] = [];
   parts.push(`Coach's exercise library:\n${input.libraryText}`);
+  if (input.clientLine) parts.push(input.clientLine);
   if (input.injuryContext) parts.push(`Client injury or health context:\n${input.injuryContext}`);
   if (input.notesBlock) parts.push(input.notesBlock);
   if (input.learnedBlock) parts.push(input.learnedBlock);
@@ -265,4 +270,11 @@ export function parseDayAnswer(text: string, fallbackTitle: string, extract: (t:
 export function truncatedRetryTimeoutMs(elapsedMs: number): number | null {
   const left = 55_000 - elapsedMs - 4_000;
   return left >= 15_000 ? left : null;
+}
+
+// ---- who the day is for ----------------------------------------------------------------------
+// The client's training level as one plain line for the prompt ("The client's training level: beginner."), null when it is not set. Never an age: the privacy notice promises a date of birth
+// is not sent to the AI, so the older-beginner rule reads an age the coach wrote in the request (audit round 2, Nov 30: a renegade row for a 62-year-old beginner).
+export function clientProfileLine(level: string | null | undefined): string | null {
+  return level === "beginner" || level === "intermediate" || level === "advanced" ? `The client's training level: ${level}.` : null;
 }

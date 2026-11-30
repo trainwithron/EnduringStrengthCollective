@@ -21,7 +21,7 @@ import { learnedBlock, linesFor, loadApplicableRules, toApplied } from "@/lib/le
 import { loadNotesBlock } from "@/lib/client-notes-server";
 import { loadReferenceBlock } from "@/lib/reference-context";
 import { resolveAiExerciseName, exercisesWanted, allowsRepeats, applyTimedConsistency, dedupeDay, isMobilityTitle, longDayFlag, mobilityDayPlan, mobilityDaysWanted, mobilityInstruction, mobilityRole, namedMobilityDays, planRole, plainLibraryName, ruleKey } from "@/lib/ai-day-rules";
-import { DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NOTE, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, fillCarryTimes, buildDayUserText, checkRunToken, issueRunToken, parseDayAnswer, runTokenIsStale, truncatedRetryTimeoutMs, type BuiltDay } from "@/lib/ai-day-run";
+import { clientProfileLine, DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NOTE, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, fillCarryTimes, buildDayUserText, checkRunToken, issueRunToken, parseDayAnswer, runTokenIsStale, truncatedRetryTimeoutMs, type BuiltDay } from "@/lib/ai-day-run";
 import { FOLLOWED_PROGRAM_MESSAGE, readProgramIsFollowed } from "@/lib/ai-live-program";
 import { dayNotes, keptLine, repairNote, takeRetry, type DayLookups } from "@/lib/builder-spotter";
 import type { SpotterCategory, SpotterTier } from "@/lib/programming-spotter";
@@ -175,6 +175,7 @@ export async function POST(request: Request) {
   let injuryContext: string | null = null;
   let youthBlock: string | null = null;
   let youthUnknownAge = false;
+  let clientLine: string | null = null;
   const athleteId = program.athlete_id as string | null;
   if (athleteId) {
     const [parQ, { data: noteRow }] = await Promise.all([
@@ -192,6 +193,9 @@ export async function POST(request: Request) {
     const ageStatus = effectiveAgeStatus(await athleteAgeStatus(supabase, athleteId), athleteId === user.id);
     if (ageStatus !== "adult") youthBlock = YOUTH_PROMPT_BLOCK;
     if (ageStatus === "unknown") youthUnknownAge = true;
+    // The client's training level for the day (a beginner gets stable, low-skill lifts). Never their age or date of birth (the privacy notice). A failed read just leaves the line out.
+    const { data: seatRow } = await supabase.from("group_memberships").select("training_level").eq("profile_id", athleteId).eq("group_id", groupId).maybeSingle();
+    clientLine = clientProfileLine((seatRow as { training_level?: string | null } | null)?.training_level);
   }
 
   // What the coach has taught the AI that fits THIS client (the client's notes, level and age band decide which rules reach it).
@@ -247,7 +251,7 @@ export async function POST(request: Request) {
       text = await callClaude({ retryOnTruncation: false,
       meta: { feature: "program_day", userId: user!.id },
       system: buildDaySystemPrompt({ youthBlock, hasInjury: injuryContext !== null }),
-      userText: buildDayUserText({ slot: { week, day }, instruction, corrections, built, fixing: mode === "fix" ? targetBuilt : null, youthBlock, injuryContext, libraryText, mobilityNote, retryNote, learnedBlock: taught, notesBlock: notes, referenceBlock: reference, progressFrom, sessionNote }),
+      userText: buildDayUserText({ slot: { week, day }, instruction, corrections, built, fixing: mode === "fix" ? targetBuilt : null, youthBlock, injuryContext, libraryText, mobilityNote, retryNote, learnedBlock: taught, notesBlock: notes, referenceBlock: reference, progressFrom, sessionNote, clientLine }),
       maxTokens: DAY_MAX_TOKENS,
       timeoutMs,
       });
