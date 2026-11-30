@@ -111,7 +111,7 @@ describe("which copies are templates (Commander, Nov 30)", () => {
     expect(updates).toEqual(['copy1:{"is_template":true}']);
   });
   it("step 232 is in the plan and the rehearsal", () => {
-    expect(read("scripts/sql-tests/harness.mjs")).toContain('"0474", "0476",');
+    expect(read("scripts/sql-tests/harness.mjs")).toContain('"0475", "0476",');
     expect(read("supabase/REHEARSAL.md")).toContain("| 0476 | yes | applies only | 0 | - |");
     expect(JSON.parse(read("package.json")).scripts["test:sql"]).toContain("node scripts/sql-tests/program-is-template.test.mjs");
     expect(read("supabase/apply/apply-step232-0476.sql")).toContain(read("supabase/migrations/0476_program_is_template.sql").trimEnd());
