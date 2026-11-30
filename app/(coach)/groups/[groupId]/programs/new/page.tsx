@@ -16,7 +16,7 @@ export const metadata = { title: "New" };
 export default async function NewProgramPage(
   props: {
     params: Promise<{ groupId: string }>;
-    searchParams: Promise<{ method?: string; athleteId?: string; library?: string; fresh?: string }>;
+    searchParams: Promise<{ method?: string; athleteId?: string; library?: string; fresh?: string; template?: string }>;
   }
 ) {
   const params = await props.params;
@@ -99,6 +99,7 @@ export default async function NewProgramPage(
         athleteFirstName={athleteFirstName}
         forClient={forClient}
         orgProgram={newProgramIsOrgProgram({ athleteId: forClient ? null : athleteId, fromLibrary: searchParams.library === "1" || forClient !== null })}
+        template={searchParams.template === "1" && !athleteId}
       />
     </CoachDesktopShell>
   );

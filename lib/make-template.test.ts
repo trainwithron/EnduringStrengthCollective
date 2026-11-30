@@ -96,6 +96,7 @@ describe("the library's two tabs", () => {
     expect(list).toContain('role="tablist"');
     expect(list).toContain("applyProgramsFilter(programsForTab(programs, tab), mode, value || null)");
     expect(list).not.toContain('<option value="templates">');
-    expect(list).toContain("No templates yet. Open a program and choose Make a template.");
+    // Nov 30: the empty Templates tab offers New template right there (lib/new-template.test.ts)
+    expect(list).toContain('<p className="font-body text-sm text-steel">No templates yet.</p>');
   });
 });

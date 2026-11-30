@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { clampedLeft, clampedWidth } from "@/lib/viewport-clamp";
 import { duplicateProgram } from "@/lib/program-duplication";
-import { keepOrgProgramMark } from "@/lib/org-programs";
+import { keepOrgProgramMark, keepTemplateMark } from "@/lib/org-programs";
 import { makeTemplate } from "@/lib/make-template";
 import { ProgramAssignPanel } from "@/components/coach/desktop/program-assign-panel";
 import { UseTemplatePanel } from "@/components/coach/desktop/use-template-panel";
@@ -46,6 +46,7 @@ export function ProgramCardMenu({
   canHide = false,
   onRename,
   slotCount = 0,
+  startedAsTemplate = false,
   assignOnPage = false,
   printHref,
 }: {
@@ -69,6 +70,8 @@ export function ProgramCardMenu({
   onRename?: () => void;
   // A template (a program with slots) is made into a real program with "Use this template…"; it is never assigned as it is.
   slotCount?: number;
+  // Started as a template (programs.is_template, Nov 30): a template before its first slot, so an empty "New template" gets the template menu too and is never handed to a client by accident.
+  startedAsTemplate?: boolean;
   // The builder has its own filled Assign button, so its menu does not offer Assign… a second time (clutter audit DK21, Nov 21).
   assignOnPage?: boolean;
   // The builder's "Print or PDF", kept in this menu rather than first in its toolbar (DK21).
@@ -83,7 +86,8 @@ export function ProgramCardMenu({
   const [orgGroups, setOrgGroups] = useState<GroupOption[] | null>(null);
   const [assignOpen, setAssignOpen] = useState(false);
   const [templateOpen, setTemplateOpen] = useState(false);
-  const isTemplate = slotCount > 0;
+  // the same rule as the Programs page's Templates tab (lib/programs-filter.ts isTemplateProgram, for a program with no client)
+  const isTemplate = startedAsTemplate || slotCount > 0;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -198,7 +202,10 @@ export function ProgramCardMenu({
       createdBy: user.id,
     });
 
-    if (!("error" in result)) await keepOrgProgramMark(supabase, programId, result.programId);
+    if (!("error" in result)) {
+      await keepOrgProgramMark(supabase, programId, result.programId);
+      await keepTemplateMark(supabase, programId, result.programId);
+    }
     setBusy(false);
     if ("error" in result) {
       setError(result.error);
@@ -270,6 +277,7 @@ export function ProgramCardMenu({
       destinationGroupId,
       createdBy: user.id,
     });
+    if (!("error" in result)) await keepTemplateMark(supabase, programId, result.programId);
 
     setBusy(false);
     if ("error" in result) {

@@ -8,7 +8,8 @@ const read = (p: string) => readFileSync(join(__dirname, "..", p), "utf8").repla
 describe("1-3 /programs", () => {
   const page = read("app/(coach)/programs/page.tsx");
   it("reads the list, the removed programs, the slots, the copies and the phone check in ONE batch", () => {
-    expect(page).toContain("const [{ data: programsUnsorted, error: programsError }, { data: hiddenRows }, { data: slotRows }, { data: copyRows }, onPhone] = await Promise.all([");
+    // (Nov 30: the template marks are read in the same batch)
+    expect(page).toContain("const [{ data: programsUnsorted, error: programsError }, { data: hiddenRows }, { data: slotRows }, { data: copyRows }, onPhone, { data: templateMarkRows }] = await Promise.all([");
     // nothing reads one thing after another before the batch
     const before = page.slice(page.indexOf("const groupIds = inOrg.map"), page.indexOf("] = await Promise.all(["));
     // (the sweep's client is made from the request's cookies there: no database read)
