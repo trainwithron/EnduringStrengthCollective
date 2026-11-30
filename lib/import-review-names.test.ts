@@ -105,10 +105,10 @@ describe("an added word is a different lift unless it is an implement or a plain
   });
   it("Squat is never Sissy (or any other squat it does not say); Shoulder Press is never Z Press; CARs is not Hip CARs unless typed", () => {
     for (const t of ["Squat", "Squats", "CARs"]) expect(paths(t), t).toEqual([null, null, null]);
-    // "Bench" alone: no guess; the AI program route's flagged stand-in is the bench press ("press" completes a typed "bench"), never Bench Dips
-    expect(paths("Bench")).toEqual([null, null, "Barbell Bench Press"]);
-    // Shoulder Press: no guess; the AI program route's flagged stand-in is the plain alternating one ("alternating" is a plain extra), never the Z Press
-    expect(paths("Shoulder Press")).toEqual([null, null, "Alternating Dumbbell Shoulder Press"]);
+    // "Bench" alone: the bench press for the coach to confirm (import review) and the AI route's flagged stand-in ("press" completes a typed "bench"); never Bench Dips; the plain 60% bar stays none
+    expect(paths("Bench")).toEqual(["Barbell Bench Press", null, "Barbell Bench Press"]);
+    // Shoulder Press: the plain alternating dumbbell one for the coach to confirm and as the flagged stand-in (an implement and "alternating" are harmless), never the Z Press
+    expect(paths("Shoulder Press")).toEqual(["Alternating Dumbbell Shoulder Press", null, "Alternating Dumbbell Shoulder Press"]);
     expect(paths("Hip CARs")).toEqual(["Hip CARs", "Hip CARs", "Hip CARs"]);
     expect(paths("Back Squat")).toEqual(["Barbell Back Squat", "Barbell Back Squat", "Barbell Back Squat"]);
   });
@@ -133,7 +133,10 @@ describe("an added word is a different lift unless it is an implement or a plain
     for (const t of ["Leg", "Push", "Shoulder", "Military"]) expect(paths(t), t).toEqual([null, null, null]);
     // and none of the wrong lifts come back
     for (const t of ["Push-ups", "Squat"]) expect(paths(t), t).toEqual([null, null, null]);
-    expect([guess("Shoulder Press"), matchExercise("Shoulder Press", ron, []).exerciseName]).toEqual([null, null]);
+    expect([guess("Shoulder Press"), matchExercise("Shoulder Press", ron, []).exerciseName]).toEqual(["Alternating Dumbbell Shoulder Press", null]);
+    // a typed name with no implement: a library name that only adds an implement before one that adds a completion (Commander, Nov 30)
+    expect(paths("Hamstring Curls")).toEqual(["Hamstring Curl Machine", "Hamstring Curl Machine", "Hamstring Curl Machine"]);
+    expect(paths("Reverse Lunges")).toEqual(["Barbell Reverse Lunge", "Barbell Reverse Lunge", "Barbell Reverse Lunge"]);
     expect(guess("Deadlift")).toBe("Conventional Deadlift");
   });
   it("the earlier cases still hold", () => {

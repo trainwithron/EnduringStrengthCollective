@@ -129,7 +129,7 @@ export function matchExercise(
   // different lift and is never the guess, on every path ("Push-ups" stays as typed, flagged, when the library only has Plyo Push-Up). An equipment word only the typed name has
   // ("Barbell" against "Deadlift") and a plain extra only the candidate has ("One Arm", "Conventional") do not count against a match. The score the coach sees stays the plain
   // overlap of the words (plurals aside), so a guess like that is never picked for them; it is only ranked better.
-  let best: { name: string; score: number; fit: number; implementRank: number } | null = null;
+  let best: { name: string; score: number; fit: number; implementRank: number; addedKind: number } | null = null;
   for (const l of library) {
     const c = guessFit(normalizedRaw, normalizeName(l.name));
     if ((opts.acceptOnFit ? c.fit : c.score) < FUZZY_THRESHOLD) continue;
@@ -138,8 +138,11 @@ export function matchExercise(
       !best ||
       c.fit > best.fit ||
       (c.fit === best.fit &&
-        (c.score > best.score || (c.score === best.score && (c.implementRank < best.implementRank || (c.implementRank === best.implementRank && l.name < best.name)))));
-    if (better) best = { name: l.name, score: c.score, fit: c.fit, implementRank: c.implementRank };
+        (c.score > best.score ||
+          (c.score === best.score &&
+            (c.addedKind < best.addedKind ||
+              (c.addedKind === best.addedKind && (c.implementRank < best.implementRank || (c.implementRank === best.implementRank && l.name < best.name)))))));
+    if (better) best = { name: l.name, score: c.score, fit: c.fit, implementRank: c.implementRank, addedKind: c.addedKind };
   }
 
   if (best) {
@@ -175,6 +178,8 @@ const isCompletion = (t: string, raw: Set<string>, cand: Set<string>) =>
   (t === "bench" && cand.has("press") && (cand.has("incline") || cand.has("decline") || cand.has("flat")));
 // A word on the TYPED name that says nothing about the lift ("Plank Hold" is Plank).
 const TYPED_FILLER_WORDS = new Set(["hold"]);
+// The implement words a library name may add (left out of the fit like a plain extra: "Hamstring Curls" fits Hamstring Curl Machine as well as Standing Hamstring Curl).
+const IMPLEMENT_EXTRA_WORDS = new Set(["barbell", "dumbbell", "kettlebell", "kb", "cable", "machine", "band", "banded", "ez", "bar"]);
 // One implement, two spellings (an implement swap is judged on these).
 const IMPLEMENT_SPELLING: Record<string, string> = { kb: "kettlebell", banded: "band" };
 // The typed side: a word on the TYPED name that makes it a different lift when the library name leaves it out ("Incline Dumbbell Bench Press" is not Dumbbell Bench Press,
@@ -202,13 +207,13 @@ const overlap = (a: Set<string>, b: Set<string>) => {
 export function guessFit(
   normalizedRaw: string,
   normalizedCandidate: string
-): { score: number; fit: number; addsVariation: boolean; dropsVariation: boolean; dropsWord: boolean; implementRank: number } {
+): { score: number; fit: number; addsVariation: boolean; dropsVariation: boolean; dropsWord: boolean; implementRank: number; addedKind: number } {
   const raw = wordSet(normalizedRaw);
   const cand = wordSet(normalizedCandidate);
   const score = overlap(raw, cand);
   const rawKept = new Set([...raw].filter((t) => cand.has(t) || !(EQUIPMENT_WORDS.has(t) || TYPED_FILLER_WORDS.has(t))));
   const oneArm = (cand.has("one") || cand.has("single")) && !raw.has("one") && !raw.has("single");
-  const candKept = new Set([...cand].filter((t) => raw.has(t) || !(PLAIN_EXTRA_WORDS.has(t) || (t === "arm" && oneArm) || isCompletion(t, raw, cand))));
+  const candKept = new Set([...cand].filter((t) => raw.has(t) || !(PLAIN_EXTRA_WORDS.has(t) || IMPLEMENT_EXTRA_WORDS.has(t) || (t === "arm" && oneArm) || isCompletion(t, raw, cand))));
   const fit = Math.max(score, overlap(rawKept, candKept));
   // Another implement in place of the typed one ("Barbell Row" -> Dumbbell One Arm Row, "Barbell Bench Press" -> Dumbbell Bench Press) is a different lift as well.
   const implementsOf = (s: Set<string>) => new Set([...s].map((t) => IMPLEMENT_SPELLING[t] ?? t).filter((t) => EQUIPMENT_WORDS.has(t) || t === "bar"));
@@ -220,7 +225,11 @@ export function guessFit(
   const dropsVariation = dropped.some((t) => VARIATION_WORDS.has(t));
   const dropsWord = dropped.some((t) => !HARMLESS_EXTRA_WORDS.has(t) && !EQUIPMENT_WORDS.has(t) && !TYPED_FILLER_WORDS.has(t) && t !== "arm");
   const implementRank = addedImplementRank([...candImpl].filter((t) => !rawImpl.has(t)));
-  return { score, fit, addsVariation, dropsVariation, dropsWord, implementRank };
+  // What the library name adds, best first (Commander, Nov 30): 0 nothing, 1 only an implement or a plain extra, 2 a completion or another harmless word ("standing", "seated").
+  // So "Hamstring Curls" is Hamstring Curl Machine before Standing Hamstring Curl.
+  const added = [...cand].filter((t) => !raw.has(t));
+  const addedKind = added.length === 0 ? 0 : added.every((t) => IMPLEMENT_EXTRA_WORDS.has(t) || PLAIN_EXTRA_WORDS.has(t) || (t === "arm" && oneArm)) ? 1 : 2;
+  return { score, fit, addsVariation, dropsVariation, dropsWord, implementRank, addedKind };
 }
 
 export interface RankedMatch {
@@ -250,11 +259,11 @@ const CANDIDATE_THRESHOLD = 0.15;
 // `minScore` or more (fit, as in the import review: plurals, an implement only the typed name has and a plain extra aside) that adds no word but an implement or a plain extra, so "Barbell Deadlift" never becomes Barbell Romanian Deadlift, "Deadlift" Cossack
 // Deadlift, "Squat" Sissy Squat or "Push-ups" Plyo Push-Up, and that keeps every typed word but an implement or a plain extra, so "Side Plank" never becomes Plank or "Farmers
 // Walk" Walk. Null when there is none: the AI's own name stays, flagged as not in the library. Ranked like the import review: the
-// better fit ("Deadlift" -> Conventional Deadlift), then the plain overlap, then Cable, Machine, any other added implement, then the shorter, then the A to Z first name.
+// better fit ("Deadlift" -> Conventional Deadlift), then the plain overlap, then what it adds (nothing, an implement or plain extra, anything else harmless), then Cable, Machine, any other added implement, then the shorter, then the A to Z first name.
 export function nearestPlainSubstitute(rawName: string, library: LibraryExercise[], minScore = 0.4): string | null {
   const raw = normalizeName(rawName);
   if (!raw) return null;
-  let best: { name: string; score: number; fit: number; implementRank: number } | null = null;
+  let best: { name: string; score: number; fit: number; implementRank: number; addedKind: number } | null = null;
   for (const l of library) {
     const c = guessFit(raw, normalizeName(l.name));
     if (c.addsVariation || c.dropsWord || c.fit < minScore) continue;
@@ -264,9 +273,11 @@ export function nearestPlainSubstitute(rawName: string, library: LibraryExercise
       (c.fit === best.fit &&
         (c.score > best.score ||
           (c.score === best.score &&
-            (c.implementRank < best.implementRank ||
-              (c.implementRank === best.implementRank && (l.name.length < best.name.length || (l.name.length === best.name.length && l.name < best.name)))))));
-    if (better) best = { name: l.name, score: c.score, fit: c.fit, implementRank: c.implementRank };
+            (c.addedKind < best.addedKind ||
+              (c.addedKind === best.addedKind &&
+                (c.implementRank < best.implementRank ||
+                  (c.implementRank === best.implementRank && (l.name.length < best.name.length || (l.name.length === best.name.length && l.name < best.name)))))))));
+    if (better) best = { name: l.name, score: c.score, fit: c.fit, implementRank: c.implementRank, addedKind: c.addedKind };
   }
   return best?.name ?? null;
 }
