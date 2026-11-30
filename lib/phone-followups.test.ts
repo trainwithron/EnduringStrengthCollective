@@ -37,7 +37,8 @@ describe("the install banner never covers the Spotlight button", () => {
     expect(banner).toContain("setSpotlightOn(!!document.querySelector(SPOTLIGHT_SELECTOR))");
     expect(banner).toContain('${spotlightOn ? "mt-14 border-t" : ""}');
     expect(read("components/coach/mobile/coach-spot-hub.tsx")).toContain('aria-label="Spotlight"');
-    expect(read("components/coach/mobile/coach-spot-hub.tsx")).toContain('"top-3 h-10 w-10"');
+    // (Nov 30: 12px below the iPhone notch now; the banner comes after the root bar, which holds the notch's safe area, so it still starts below the button)
+    expect(read("components/coach/mobile/coach-spot-hub.tsx")).toContain('"top-[calc(env(safe-area-inset-top)+0.75rem)] h-10 w-10"');
   });
   it("keeps its close button", () => {
     expect(banner).toContain('aria-label="Dismiss"');

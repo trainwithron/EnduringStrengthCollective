@@ -480,3 +480,8 @@ textarea[class*="border-steel"] {
 body:has([data-phone-back-host]) [data-phone-back-bar] {
   display: none;
 }
+
+/* The coach's own phone app shows the arrow in the Spotlight row (PhoneBackHubButton): the root bar keeps the notch's safe area but not its arrow row. */
+body:has([data-phone-back-hub]) [data-phone-back-row] {
+  display: none;
+}

@@ -127,7 +127,7 @@ export default async function TodayPage(
         <p className="font-body text-steel text-center max-w-[40ch]">{message}</p>
         {/* Never a dead end: the next step is a tap away. */}
         {isCoach && !effective.isActingAsOther ? (
-          <Link href={`/groups/${params.groupId}`} className="mt-3 inline-flex items-center min-h-11 font-body text-sm text-rust-ink">
+          <Link href={`/groups/${params.groupId}`} className="max-lg:hidden mt-3 inline-flex items-center min-h-11 font-body text-sm text-rust-ink">
             &larr; Home
           </Link>
         ) : (

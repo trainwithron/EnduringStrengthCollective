@@ -169,7 +169,7 @@ export default async function WorkoutClientsPage(
       <header className="pb-6 border-b border-steel/20">
         <Link
           href={`/groups/${params.groupId}/workouts/${params.workoutId}`}
-          className="font-body text-xs text-steel uppercase tracking-wide"
+          className="max-lg:hidden font-body text-xs text-steel uppercase tracking-wide"
         >
           &larr; Back to {workout.title}
         </Link>

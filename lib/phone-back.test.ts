@@ -223,3 +223,66 @@ describe("one component, in both shells, clear of the notch", () => {
     expect(read("components/coach/mobile/spot-builder-panel.tsx")).toContain("pt-[calc(0.75rem+env(safe-area-inset-top))]");
   });
 });
+
+describe("one way back on a phone, at the very top (Commander's live look, Nov 30)", () => {
+  // every page.tsx of the given kind, as [pattern, file]
+  const pagesOfKind = (kind: string): [string, string][] => {
+    const out: [string, string][] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(join(ROOT, dir))) {
+        const rel = `${dir}/${name}`;
+        if (statSync(join(ROOT, rel)).isDirectory()) {
+          if (name !== "api") walk(rel);
+        } else if (name === "page.tsx") {
+          const pattern = dir.replace(/^app/, "").replace(/\/\([^)]+\)/g, "") || "/";
+          if (PHONE_PAGES[pattern]?.kind === kind) out.push([pattern, rel]);
+        }
+      }
+    };
+    walk("app");
+    return out;
+  };
+  it("a page that gets the arrow shows no text back link on a phone (the old ones are kept on a computer only: max-lg:hidden)", () => {
+    const offenders: string[] = [];
+    for (const [pattern, file] of pagesOfKind("app")) {
+      const src = read(file);
+      for (const m of src.matchAll(/&larr;|←/g)) {
+        const at = m.index!;
+        const line = src.slice(src.lastIndexOf("\n", at) + 1, src.indexOf("\n", at));
+        if (/^\s*(\/\/|\{\/\*|\*)/.test(line)) continue;
+        // a page's own Prev / Newer / All clients are not ways back
+        if (/^\s*(Prev|Newer|All clients)/.test(src.slice(at + m[0].length, at + m[0].length + 20))) continue;
+        const tagStart = Math.max(src.lastIndexOf("<Link", at), src.lastIndexOf("<BackLink", at), src.lastIndexOf("<a ", at));
+        const tag = tagStart >= 0 ? src.slice(tagStart, src.indexOf(">", tagStart)) : "";
+        if (!tag.includes("max-lg:hidden")) offenders.push(`${pattern}: ${line.trim().slice(0, 80)}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+  it("where the old back kept something the address does not (moving a session), the arrow goes there too", () => {
+    const day = read("app/(coach)/groups/[groupId]/calendar/[date]/page.tsx");
+    expect(day).toContain("{reschedulingBooking && <PhoneBackParent href={backHref} />}");
+    const comp = read("components/shared/phone-back.tsx");
+    expect(comp).toContain("const parent = override ?? parentOf(pathname, shell.home);");
+    expect(comp).toContain("return () => setPhoneBackParent(null);");
+  });
+  it("the bar is the first thing on the page, above the install banner", () => {
+    const layout = read("app/layout.tsx");
+    expect(layout.indexOf("{!embedded && <PhoneBackBar />}")).toBeLessThan(layout.indexOf("<AddToHomeScreenPrompt />"));
+  });
+  it("the coach's own phone app shows the arrow in the Spotlight row (fixed, so it stays while scrolling); the root bar keeps only the notch's safe area there", () => {
+    expect(read("components/coach/mobile/coach-mobile-shell.tsx")).toContain("<CoachSpotHub\n        backArrow");
+    const hub = read("components/coach/mobile/coach-spot-hub.tsx");
+    expect(hub).toContain("{backArrow && !compact && !embedded && <PhoneBackHubButton />}");
+    expect(read("components/shared/phone-back.tsx")).toContain('<div data-phone-back-hub className="lg:hidden fixed left-2 top-[calc(env(safe-area-inset-top)+10px)] z-40">');
+    expect(read("app/globals.css")).toContain("body:has([data-phone-back-hub]) [data-phone-back-row] {\n  display: none;\n}");
+    // the desktop shell hosts the arrow in its header, so its Spotlight never adds a second one
+    expect(read("components/coach/coach-desktop-shell.tsx")).toContain("<CoachSpotHub groupId={groupId} />");
+  });
+  it("Spotlight, the bell and the Spotlight panel keep clear of the iPhone notch (viewport-fit=cover)", () => {
+    const hub = read("components/coach/mobile/coach-spot-hub.tsx");
+    expect(hub).toContain('"top-[calc(env(safe-area-inset-top)+0.75rem)] h-10 w-10"');
+    expect(hub).toContain("fixed top-[calc(env(safe-area-inset-top)+10px)] left-[calc(50%+28px)]");
+    expect(hub).toContain("fixed top-[calc(env(safe-area-inset-top)+4rem)] left-1/2");
+  });
+});

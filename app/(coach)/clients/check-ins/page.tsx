@@ -70,7 +70,7 @@ export default async function CheckinsPage(props: { searchParams?: Promise<{ foc
   return (
     <CoachDesktopShell groupId={anchor.id} groupName={anchor.name} active="clients" coachLevel>
       <div className="max-w-2xl">
-        <Link href="/clients" className="inline-flex items-center min-h-11 mb-2 font-body text-sm text-steel">
+        <Link href="/clients" className="max-lg:hidden inline-flex items-center min-h-11 mb-2 font-body text-sm text-steel">
           &larr; Clients
         </Link>
         {body}

@@ -78,7 +78,7 @@ export default async function MacroCalculatorPage(
       <header className="px-5 pt-8 pb-6 border-b border-steel/20">
         <Link
           href={`/groups/${params.groupId}/more`}
-          className="min-h-11 inline-flex items-center font-body text-xs text-steel uppercase tracking-wide"
+          className="max-lg:hidden min-h-11 inline-flex items-center font-body text-xs text-steel uppercase tracking-wide"
         >
           &larr; More
         </Link>

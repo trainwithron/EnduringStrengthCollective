@@ -67,7 +67,7 @@ export default async function ClientCalendarPage(
 
   return (
     <CoachDesktopShell groupId={params.groupId} groupName={group?.name ?? "Coaching"} active="clients">
-      <Link href={backHref} className="font-body text-xs text-steel uppercase tracking-wide">
+      <Link href={backHref} className="max-lg:hidden font-body text-xs text-steel uppercase tracking-wide">
         &larr; Back to {athleteName}
       </Link>
       <h1 className="font-display font-bold text-2xl uppercase leading-tight mt-3 mb-6">
