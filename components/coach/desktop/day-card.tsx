@@ -52,6 +52,7 @@ export function DayCard({
   restSuggestions,
   athleteId = null,
   canAddSlot = false,
+  openSlotFormOnMount = false,
   condensed = false,
   onToggleCondensed,
   onCompactEditorChange,
@@ -80,6 +81,8 @@ export function DayCard({
   athleteId?: string | null;
   // + Slot is offered only in a library program nobody follows (no client, not active).
   canAddSlot?: boolean;
+  // A new template (Nov 30): this day opens with the slot adder ready.
+  openSlotFormOnMount?: boolean;
   // The compact view: each exercise is ONE line (name, sets x reps, weight when there is one); tapping a line opens its normal editor in place. Switched per day (the small
   // button in the day's header) or for the whole week (the week's "Compact view"). Distinct from the day's own header chevron below, which hides the exercise list entirely.
   condensed?: boolean;
@@ -242,6 +245,15 @@ export function DayCard({
     setSlotPatterns(result.patterns);
     setShowSlotForm(true);
   }
+
+  // A new template opens with the slot adder ready on its first day (once).
+  const openedSlotForm = useRef(false);
+  useEffect(() => {
+    if (!openSlotFormOnMount || !canAddSlot || openedSlotForm.current) return;
+    openedSlotForm.current = true;
+    void openSlotForm();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openSlotFormOnMount, canAddSlot]);
 
   async function handleAddExercise() {
     if (addItemBusy) return;

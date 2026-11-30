@@ -55,6 +55,13 @@ export async function assignProgramToGroup(
 }
 
 // "Duplicate" inside the same library: the copy of an organization program is an organization program too (a plain copy would otherwise become the anchor group's own program).
+// A plain Duplicate (or a copy to another group) of a template is a template too (Nov 30, 0476). Never called by Use this template, assigning, or the AI builder, whose copies are
+// normal programs (duplicate_program and assign_program_to_client leave is_template at its default, false). Before step 232 the read fails and nothing is marked.
+export async function keepTemplateMark(supabase: SupabaseClient, sourceProgramId: string, copyId: string): Promise<void> {
+  const { data, error } = await supabase.from("programs").select("is_template").eq("id", sourceProgramId).maybeSingle();
+  if (!error && (data as { is_template?: boolean | null } | null)?.is_template === true) await supabase.from("programs").update({ is_template: true }).eq("id", copyId);
+}
+
 export async function keepOrgProgramMark(supabase: SupabaseClient, sourceProgramId: string, copyId: string): Promise<void> {
   const { data } = await supabase.from("programs").select("org_program").eq("id", sourceProgramId).maybeSingle();
   if ((data as { org_program?: boolean | null } | null)?.org_program === true) await supabase.from("programs").update({ org_program: true }).eq("id", copyId);

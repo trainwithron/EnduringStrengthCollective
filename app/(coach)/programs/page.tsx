@@ -98,6 +98,10 @@ export default async function CoachProgramsPage(props: { searchParams: Promise<{
   const slotsRead = readRowsByIds(groupIds, (g) => (from, to) =>
     supabase.from("group_workout_exercises").select("id, workouts!inner ( program_id )").eq("is_slot", true).in("group_id", g).order("id").range(from, to)
   );
+  // The programs started as templates (0476; before that update the read fails and none is, so the list is as before).
+  const templateMarksRead = readRowsByIds(groupIds, (g) => (from, to) =>
+    supabase.from("programs").select("id").eq("is_template", true).in("group_id", g).is("archived_at", null).order("id").range(from, to)
+  ).catch(() => ({ data: [] as { id: string }[] }));
   // "Assigned to": the people holding a copy of a program (the copies in this organization's groups, read by group, not by a long list of program ids).
   const copiesRead = clientId
     ? Promise.resolve({ data: [] as any[] })
@@ -105,13 +109,15 @@ export default async function CoachProgramsPage(props: { searchParams: Promise<{
         supabase.from("programs").select("id, source_program_id").in("group_id", g).not("source_program_id", "is", null).not("athlete_id", "is", null).is("archived_at", null).order("id").range(from, to)
       );
 
-  const [{ data: programsUnsorted, error: programsError }, { data: hiddenRows }, { data: slotRows }, { data: copyRows }, onPhone] = await Promise.all([
+  const [{ data: programsUnsorted, error: programsError }, { data: hiddenRows }, { data: slotRows }, { data: copyRows }, onPhone, { data: templateMarkRows }] = await Promise.all([
     programsRead,
     hiddenRead,
     slotsRead,
     copiesRead,
     prefersAthleteStyleView(),
+    templateMarksRead,
   ]);
+  const templateIds = new Set(((templateMarkRows ?? []) as { id: string }[]).map((r) => r.id));
   const programs = programsUnsorted.sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at)));
   const removed: RemovedProgram[] = ((hiddenRows ?? []) as any[]).map((r) => ({ id: r.id, name: r.name, groupId: r.group_id, athleteId: r.athlete_id ?? null, athleteName: r.profiles?.full_name ?? null }));
   const assignedCounts = new Map<string, number>();
@@ -136,6 +142,7 @@ export default async function CoachProgramsPage(props: { searchParams: Promise<{
     updatedAt: p.updated_at ?? null,
     groupId: p.group_id,
     slotCount: slotCountByProgram.get(p.id) ?? 0,
+    isTemplate: templateIds.has(p.id),
   }));
 
   // The scoped client's name (for the label) and the place a new program for them goes.
@@ -244,7 +251,7 @@ export default async function CoachProgramsPage(props: { searchParams: Promise<{
         clientId ? (
           <ProgramCardGrid groupId={anchor.id} programs={cards} visualsByProgramId={{}} chartProgramIds={uncoveredProgramIds} />
         ) : (
-          <ProgramsList groupId={anchor.id} programs={scoped} removed={removed} visualsByProgramId={{}} chartProgramIds={uncoveredProgramIds} />
+          <ProgramsList groupId={anchor.id} programs={scoped} removed={removed} visualsByProgramId={{}} chartProgramIds={uncoveredProgramIds} newTemplateHref={`/groups/${anchor.id}/programs/new?library=1&template=1`} />
         )
       )}
 

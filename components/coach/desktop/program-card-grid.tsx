@@ -34,6 +34,8 @@ export interface ProgramCardData {
   assignedCount?: number;
   // Template slots in the program (library programs): shows the "Template" mark.
   slotCount?: number;
+  // started as a template (programs.is_template, 0476): a template before its first slot
+  isTemplate?: boolean;
   // The program's training type (Hypertrophy, Mobility/Flow ...) and when it was last changed, for the Programs page's filter and its newest-first order.
   trainingIntent?: string | null;
   updatedAt?: string | null;
@@ -218,9 +220,9 @@ function ProgramCard({
             <p className="font-body text-xs text-steel mt-0.5">
               {program.workoutCount} {program.workoutCount === 1 ? "workout" : "workouts"}
             </p>
-            {!program.athleteId && (program.slotCount ?? 0) > 0 && (
+            {!program.athleteId && ((program.slotCount ?? 0) > 0 || program.isTemplate === true) && (
               <p className="font-body text-xs text-chalk mt-0.5">
-                Template, {program.slotCount} {program.slotCount === 1 ? "slot" : "slots"}
+                {(program.slotCount ?? 0) > 0 ? `Template, ${program.slotCount} ${program.slotCount === 1 ? "slot" : "slots"}` : "Template, no slots yet"}
               </p>
             )}
             {!program.sourceProgramId && <p className="font-body text-xs text-steel mt-0.5">Assigned to ({program.assignedCount ?? 0})</p>}

@@ -119,6 +119,8 @@ export async function makeTemplate(
     await undo();
     return { error: "Couldn't make the template. Try again." };
   }
+  // marked a template (0476), so it stays one even if every slot is later taken out; never fails the make (before step 232 the column is not there)
+  await supabase.from("programs").update({ is_template: true }).eq("id", copy.programId);
 
   // The same plan, on the template's own rows.
   const { data: rows, error: rowsError } = await supabase.from("group_workout_exercises").select("id, exercise_name, is_slot, workouts!inner ( program_id )").eq("workouts.program_id", copy.programId);

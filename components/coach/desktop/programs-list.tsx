@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { ProgramCardGrid, type ProgramCardData } from "@/components/coach/desktop/program-card-grid";
 import { confirmDialog } from "@/components/shared/confirm-dialog";
 import { createBrowserClient } from "@/lib/supabase/client";
@@ -17,12 +18,16 @@ export function ProgramsList({
   removed,
   visualsByProgramId,
   chartProgramIds = [],
+  newTemplateHref = null,
 }: {
   groupId: string;
   programs: ProgramCardData[];
   removed: RemovedProgram[];
   visualsByProgramId: Record<string, ProgramCardVisualData>;
   chartProgramIds?: string[];
+  // "New template" (Ron, Nov 30: "i also need to be able to build from the template page not just start from a program"): a new empty template in the organization's library, opened in the
+  // builder with the slot adder ready. Templates are built on a computer (Ron, Oct 27), so not on a phone.
+  newTemplateHref?: string | null;
 }) {
   const [tab, setTab] = useState<ProgramsTab>("programs");
   const [mode, setMode] = useState<ProgramsFilterMode>("all");
@@ -54,6 +59,11 @@ export function ProgramsList({
             {t === "programs" ? "Programs" : "Templates"} <span className="font-body text-xs text-steel">{counts[t]}</span>
           </button>
         ))}
+        {tab === "templates" && newTemplateHref && (
+          <Link href={newTemplateHref} prefetch={false} className="ml-auto mb-1 hidden md:inline-flex items-center h-11 px-5 bg-rust text-graphite font-body text-sm font-semibold" data-new-template>
+            New template
+          </Link>
+        )}
       </div>
       <div className="flex flex-wrap items-center gap-3 mb-4">
         <label className="font-body text-sm text-steel flex items-center gap-2">
@@ -97,7 +107,16 @@ export function ProgramsList({
       {mode !== "removed" && <ProgramCardGrid groupId={groupId} programs={shown} visualsByProgramId={visualsByProgramId} chartProgramIds={chartProgramIds} />}
       {removedShown.length > 0 && <RemovedRows rows={removedShown} />}
       {mode === "removed" && removedShown.length === 0 && <p className="font-body text-sm text-steel">Nothing removed.</p>}
-      {tab === "templates" && mode !== "removed" && shown.length === 0 && <p className="font-body text-sm text-steel">No templates yet. Open a program and choose Make a template.</p>}
+      {tab === "templates" && mode !== "removed" && shown.length === 0 && (
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="font-body text-sm text-steel">No templates yet.</p>
+          {newTemplateHref && (
+            <Link href={newTemplateHref} prefetch={false} className="hidden md:inline-flex items-center h-11 px-5 bg-rust text-graphite font-body text-sm font-semibold" data-new-template-empty>
+              New template
+            </Link>
+          )}
+        </div>
+      )}
     </div>
   );
 }

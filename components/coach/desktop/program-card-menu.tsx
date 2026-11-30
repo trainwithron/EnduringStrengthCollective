@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { clampedLeft, clampedWidth } from "@/lib/viewport-clamp";
 import { duplicateProgram } from "@/lib/program-duplication";
-import { keepOrgProgramMark } from "@/lib/org-programs";
+import { keepOrgProgramMark, keepTemplateMark } from "@/lib/org-programs";
 import { makeTemplate } from "@/lib/make-template";
 import { ProgramAssignPanel } from "@/components/coach/desktop/program-assign-panel";
 import { UseTemplatePanel } from "@/components/coach/desktop/use-template-panel";
@@ -198,7 +198,10 @@ export function ProgramCardMenu({
       createdBy: user.id,
     });
 
-    if (!("error" in result)) await keepOrgProgramMark(supabase, programId, result.programId);
+    if (!("error" in result)) {
+      await keepOrgProgramMark(supabase, programId, result.programId);
+      await keepTemplateMark(supabase, programId, result.programId);
+    }
     setBusy(false);
     if ("error" in result) {
       setError(result.error);
@@ -270,6 +273,7 @@ export function ProgramCardMenu({
       destinationGroupId,
       createdBy: user.id,
     });
+    if (!("error" in result)) await keepTemplateMark(supabase, programId, result.programId);
 
     setBusy(false);
     if ("error" in result) {

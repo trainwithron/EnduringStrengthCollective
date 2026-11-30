@@ -36,6 +36,7 @@ export function ProgramBuilderDesktop({
   groupId,
   athleteId,
   canAddSlot = false,
+  openSlotOnFirstDay = false,
   programName,
   programDescription,
   initialDays,
@@ -66,6 +67,8 @@ export function ProgramBuilderDesktop({
   // athlete_training_maxes row instead of having no athlete context.
   athleteId: string | null;
   canAddSlot?: boolean;
+  // A new template (Nov 30): the slot adder opens on Week 1 Day 1.
+  openSlotOnFirstDay?: boolean;
   programName: string;
   programDescription: string | null;
   // Still passed by the page; the separate "Ask the AI" program chat it gated is now part of the builder chat (Nov 24), which explain-program grounds in these notes itself.
@@ -430,6 +433,7 @@ export function ProgramBuilderDesktop({
                 groupId={groupId}
                 athleteId={athleteId}
                 canAddSlot={canAddSlot}
+                openSlotOnFirstDay={openSlotOnFirstDay}
                 exerciseLibrary={exerciseLibrary}
                 exerciseAliases={exerciseAliases}
                 exerciseTierByName={exerciseTierByName}
