@@ -1,0 +1,23 @@
+{
+ "summary": {
+  "dry": true,
+  "at": "2026-11-30T18:29:29.788Z",
+  "models": [],
+  "capUsd": 15,
+  "totalUsd": 0,
+  "calls": 0,
+  "byFeature": {},
+  "imports": [
+   "A06",
+   "A07",
+   "A08",
+   "A09",
+   "A10",
+   "A11",
+   "A14",
+   "A15"
+  ],
+  "builds": []
+ },
+ "calls": []
+}
