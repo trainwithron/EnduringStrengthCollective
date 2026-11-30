@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { spawn } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -103,9 +103,35 @@ describe("products USDA dropped", () => {
   });
 });
 
+describe("the batch plan and the sanity stop (Code Chat's review of 9054cf8b)", () => {
+  it("a part-loaded release keeps the plan that named its batches; --restart plans again under new names", () => {
+    const started = ["branded-2026-11-27-0001", "branded-2026-11-27-0002-1"];
+    const markers = ["branded-2026-10-0001", ...started];
+    expect(lib.startedMarkers("2026-11-27", [...markers, "branded-2026-11-27-done"])).toEqual(started);
+    expect(lib.planProblem({ release: "2026-11-27", plan: null, requestedMaxBytes: null, started: [], restart: false })).toBeNull();
+    expect(lib.planProblem({ release: "2026-11-27", plan: null, requestedMaxBytes: null, started, restart: false })).toMatch(/batch plan .* is missing.*--restart/);
+    expect(lib.planProblem({ release: "2026-11-27", plan: { maxBytes: 250000 }, requestedMaxBytes: 150000, started, restart: false })).toMatch(/started with --max-bytes 250000/);
+    expect(lib.planProblem({ release: "2026-11-27", plan: { maxBytes: 250000 }, requestedMaxBytes: 250000, started, restart: false })).toBeNull();
+    expect(lib.planProblem({ release: "2026-11-27", plan: null, requestedMaxBytes: null, started, restart: true })).toBeNull();
+    expect(lib.planPrefix("2026-11-27", markers, false)).toBe("2026-11-27");
+    expect(lib.planPrefix("2026-11-27", markers, true)).toBe("2026-11-27-r2");
+    expect(lib.planPrefix("2026-11-27", [...markers, "branded-2026-11-27-r2-0001"], true)).toBe("2026-11-27-r3");
+    // a restarted release is still "started" until it is done
+    expect(lib.loadedReleases(["branded-2026-10-0001", "branded-2026-11-27-r2-0001"])).toEqual({ complete: ["2026-10"], started: ["2026-11-27"] });
+  });
+  it("stops on any read warning, a release under 90% of what is loaded, or removing over 10% of it", () => {
+    expect(lib.shrinkProblems({ warnings: [], releaseCount: 950, beforeCount: 1000, removeCount: 50 })).toEqual([]);
+    expect(lib.shrinkProblems({ warnings: [], releaseCount: 899, beforeCount: 1000, removeCount: 0 })[0]).toMatch(/899 products, under 90% of the 1,000/);
+    expect(lib.shrinkProblems({ warnings: [], releaseCount: 1000, beforeCount: 1000, removeCount: 101 })[0]).toMatch(/remove 101 of the 1,000/);
+    expect(lib.shrinkProblems({ warnings: ["food.csv: the last record was never closed"], releaseCount: 1000, beforeCount: 1000, removeCount: 0 })[0]).toMatch(/1 warning \(first: food\.csv/);
+    expect(lib.shrinkProblems({ warnings: [], releaseCount: 10, beforeCount: 0, removeCount: 0 })).toEqual([]);
+    expect(lib.shrinkStopMessage(["x"], "before loading")).toBe("Stopped before loading, nothing more was changed: x. If USDA really dropped that much, run again with --allow-shrink.");
+  });
+});
+
 // ---- the whole command against a stand-in database --------------------------------------------------------------------------------------------------------------------------
 type Product = { fdc_id: number; gtin: string | null; description: string };
-function fakeDb(opts: { timeoutOver: number; failOnceAt: string }) {
+function fakeDb(opts: { timeoutOver: number; failOnceAt: string; wordsMissing?: boolean }) {
   const products = new Map<number, Product>();
   const markers = new Set<string>(["branded-2026-10-0001", "branded-2026-10-0002"]);
   const logs = [{ id: "a1", fdc_id: 900002, barcode: null }, { id: "a2", fdc_id: null, barcode: "0000900003" }];
@@ -114,6 +140,8 @@ function fakeDb(opts: { timeoutOver: number; failOnceAt: string }) {
   const recipe = [{ id: "r1", usda_fdc_id: 900005 }];
   const builtin = [{ ingredient_key: "oats", usda_fdc_id: 900006 }];
   const succeeded: string[] = [];
+  // the word list: which products the stepped rebuild went through, and how many swaps
+  const words = { missing: !!opts.wordsMissing, started: 0, seen: [] as number[], swaps: 0, building: false };
   let failed = false;
   const send = (res: ServerResponse, status: number, body: unknown, headers: Record<string, string> = {}) => {
     res.writeHead(status, { "content-type": "application/json", ...headers });
@@ -154,6 +182,28 @@ function fakeDb(opts: { timeoutOver: number; failOnceAt: string }) {
       succeeded.push(p_name);
       return send(res, 200, p_rows.length);
     }
+    if (req.method === "POST" && path.startsWith("/rest/v1/rpc/food_search_words_build_")) {
+      if (words.missing) return send(res, 404, { code: "PGRST202", message: "Could not find the function" });
+      const step = path.slice("/rest/v1/rpc/food_search_words_build_".length);
+      if (step === "start") {
+        words.started++;
+        words.seen = [];
+        words.building = true;
+        return send(res, 200, 1);
+      }
+      if (step === "branded") {
+        const { p_after, p_limit } = JSON.parse(body) as { p_after: number | null; p_limit: number };
+        const next = [...products.keys()].sort((a, b) => a - b).filter((id) => p_after === null || id > p_after).slice(0, p_limit);
+        words.seen.push(...next);
+        return send(res, 200, next.length > 0 ? next[next.length - 1] : null);
+      }
+      if (step === "finish") {
+        if (!words.building) return send(res, 400, { message: "nothing was built" });
+        words.building = false;
+        words.swaps++;
+        return send(res, 200, 1);
+      }
+    }
     if (req.method === "DELETE" && path === "/rest/v1/usda_branded_foods") {
       const ids = (q.get("fdc_id") ?? "").replace(/^in\.\(|\)$/g, "").split(",").map(Number);
       let n = 0;
@@ -166,15 +216,20 @@ function fakeDb(opts: { timeoutOver: number; failOnceAt: string }) {
     }
     send(res, 404, { message: `no ${req.method} ${path}` });
   });
-  return { server, products, markers, succeeded };
+  return { server, products, markers, succeeded, words };
 }
 
-// A release folder of n products (fdc_id 900001 ...), each with a barcode, kcal and the three macros.
-function writeRelease(dir: string, ids: number[]) {
+// A release folder of n products (fdc_id 900001 ...), each with a barcode, kcal and the three macros. `broken`: a last record that is never closed (a cut-off file).
+function writeRelease(dir: string, ids: number[], broken = false) {
   mkdirSync(dir, { recursive: true });
   const q = (v: unknown) => `"${String(v)}"`;
   const line = (cells: unknown[]) => cells.map(q).join(",");
-  writeFileSync(join(dir, "branded_food.csv"), [line(["fdc_id", "brand_owner", "brand_name", "gtin_upc", "serving_size", "serving_size_unit", "household_serving_fulltext", "branded_food_category", "discontinued_date"]), ...ids.map((id) => line([id, "Test Foods Inc.", "Testy", String(id).padStart(12, "0"), "30", "g", "1 bar", "Snacks", ""]))].join("\n") + "\n");
+  writeFileSync(
+    join(dir, "branded_food.csv"),
+    [line(["fdc_id", "brand_owner", "brand_name", "gtin_upc", "serving_size", "serving_size_unit", "household_serving_fulltext", "branded_food_category", "discontinued_date"]), ...ids.map((id) => line([id, "Test Foods Inc.", "Testy", String(id).padStart(12, "0"), "30", "g", "1 bar", "Snacks", ""]))].join("\n") +
+      "\n" +
+      (broken ? `"999999","Cut Off Foods\n` : "")
+  );
   writeFileSync(join(dir, "food.csv"), [line(["fdc_id", "data_type", "description", "food_category_id", "publication_date"]), ...ids.map((id) => line([id, "branded_food", `TEST BAR NUMBER ${id} WITH A LONGER NAME FOR SIZE`, "", "2026-11-01"]))].join("\n") + "\n");
   writeFileSync(join(dir, "nutrient.csv"), [line(["id", "name", "unit_name", "nutrient_nbr", "rank"]), line(["1003", "Protein", "G", "203", "600"]), line(["1004", "Total lipid (fat)", "G", "204", "800"]), line(["1005", "Carbohydrate, by difference", "G", "205", "1110"]), line(["1008", "Energy", "KCAL", "208", "300"])].join("\n") + "\n");
   let n = 0;
@@ -182,11 +237,12 @@ function writeRelease(dir: string, ids: number[]) {
   writeFileSync(join(dir, "food_nutrient.csv"), [line(["id", "fdc_id", "nutrient_id", "amount", "data_points", "derivation_id", "min", "max", "median", "footnote", "min_year_acquired"]), ...fn].join("\n") + "\n");
 }
 
-function run(cwd: string, dbUrl: string, extra: string[]): Promise<{ code: number; out: string }> {
+// `maxBytes`: the --max-bytes given (null: none, the plan's own or the default).
+function run(cwd: string, dbUrl: string, extra: string[], maxBytes: string | null = "50000"): Promise<{ code: number; out: string }> {
   return new Promise((resolve) => {
     // (the stand-in's address and a made-up key: never the real ones, and the run's folder has no .env.local)
     const env: NodeJS.ProcessEnv = { ...process.env, NEXT_PUBLIC_SUPABASE_URL: dbUrl, SUPABASE_SERVICE_ROLE_KEY: "test-key" };
-    const child = spawn(process.execPath, [join(ROOT, "scripts/usda-branded-refresh.mjs"), "--page", PAGE, "--max-bytes", "50000", ...extra], { cwd, env, stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(process.execPath, [join(ROOT, "scripts/usda-branded-refresh.mjs"), "--page", PAGE, ...(maxBytes ? ["--max-bytes", maxBytes] : []), ...extra], { cwd, env, stdio: ["ignore", "pipe", "pipe"] });
     let out = "";
     child.stdout.on("data", (d) => (out += d));
     child.stderr.on("data", (d) => (out += d));
@@ -194,23 +250,28 @@ function run(cwd: string, dbUrl: string, extra: string[]): Promise<{ code: numbe
   });
 }
 
+async function started(db: ReturnType<typeof fakeDb>) {
+  await new Promise<void>((r) => db.server.listen(0, "127.0.0.1", () => r()));
+  return `http://127.0.0.1:${(db.server.address() as { port: number }).port}`;
+}
+const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
 describe("the whole refresh, against a stand-in database", () => {
-  it("stops part-way, carries on with nothing loaded twice, removes the unused dropped products, keeps the logged ones, logs one line; then 'up to date'", async () => {
+  it("stops part-way, carries on with nothing loaded twice, removes the unused dropped products, keeps the used ones, rebuilds the word list, logs one line; then 'up to date'", async () => {
     const work = mkdtempSync(join(tmpdir(), "usda-refresh-"));
-    const releaseIds = Array.from({ length: 300 }, (_, i) => 900001 + i).filter((id) => ![900002, 900003, 900004, 900005, 900006].includes(id));
+    const releaseIds = range(900001, 900300).filter((id) => ![900002, 900003, 900004, 900005, 900006].includes(id));
     writeRelease(join(work, "release"), releaseIds);
     const db = fakeDb({ timeoutOver: 60, failOnceAt: "branded-2026-11-27-0002-1-2" });
-    // in the table before: 900002 (logged by fdc_id), 900003 (logged by barcode) and 900004 (nobody's): all three dropped from the release; and 900010 (still in it).
-    // 900005 (in a recipe) and 900006 (a built-in ingredient mapping): dropped too, and kept.
-    for (const id of [900002, 900003, 900004, 900005, 900006, 900010]) db.products.set(id, { fdc_id: id, gtin: String(id), description: "old" });
-    await new Promise<void>((r) => db.server.listen(0, "127.0.0.1", () => r()));
-    const port = (db.server.address() as { port: number }).port;
-    const dbUrl = `http://127.0.0.1:${port}`;
+    // in the table before: 900002 (logged by fdc_id), 900003 (logged by barcode), 900005 (in a recipe), 900006 (a built-in ingredient mapping) and 900004 (nobody's), all five
+    // dropped from the release; and 900010 to 900100 (91 products), still in it.
+    for (const id of [900002, 900003, 900004, 900005, 900006, ...range(900010, 900100)]) db.products.set(id, { fdc_id: id, gtin: String(id), description: "old" });
+    const dbUrl = await started(db);
     const args = ["--csv", join(work, "release"), "--data", join(work, "data")];
     try {
       const dry = await run(work, dbUrl, ["--dry-run", ...args]);
       expect(dry.code, dry.out).toBe(0);
-      expect(dry.out).toContain("Would add 294, update 1, remove 1 (keep 4 dropped ones a client used).");
+      expect(dry.out).toContain("Would add 204, update 91, remove 1 (keep 4 dropped ones a client used).");
+      expect(dry.out).not.toContain("would stop");
       expect(db.succeeded).toEqual([]);
 
       const first = await run(work, dbUrl, args);
@@ -218,26 +279,124 @@ describe("the whole refresh, against a stand-in database", () => {
       expect(first.out).toContain("Stopped at batch-0002.json");
       expect(first.out).toContain("run the same command again to carry on");
       expect(db.markers.has("branded-2026-11-27-done")).toBe(false);
+      expect(db.words.swaps).toBe(0);
 
       const second = await run(work, dbUrl, args);
       expect(second.code, second.out).toBe(0);
-      expect(second.out).toContain("USDA packaged foods 2026-11-27: 294 added, 1 updated, 1 removed (4 kept: logged)");
+      expect(second.out).toContain("USDA packaged foods 2026-11-27: 204 added, 91 updated, 1 removed (4 kept: logged)");
       // nothing loaded twice: every batch name succeeded exactly once
       expect(new Set(db.succeeded).size).toBe(db.succeeded.length);
-      // the table: the release, plus the two a client used; the unused dropped one is gone
+      // the table: the release, plus the four used ones; the unused dropped one is gone
       expect(db.products.size).toBe(releaseIds.length + 4);
       expect(db.products.has(900004)).toBe(false);
-      expect(db.products.has(900002) && db.products.has(900003)).toBe(true);
-      // the recipe's and the built-in mapping's products are kept too
-      expect(db.products.has(900005) && db.products.has(900006)).toBe(true);
+      expect([900002, 900003, 900005, 900006].every((id) => db.products.has(id))).toBe(true);
+      // the word list: rebuilt once, over every product in the table, after the removals
+      expect(db.words.swaps).toBe(1);
+      expect(db.words.seen.length).toBe(db.products.size);
       expect(db.markers.has("branded-2026-11-27-done")).toBe(true);
       const log = readFileSync(join(work, "reports", "usda-refresh-log.md"), "utf8");
-      expect(log).toMatch(/^- \d{4}-\d{2}-\d{2} \d{2}:\d{2}: USDA packaged foods 2026-11-27: 294 added, 1 updated, 1 removed \(4 kept: logged\), \d+ minutes?\.$/m);
+      expect(log).toMatch(/^- \d{4}-\d{2}-\d{2} \d{2}:\d{2}: USDA packaged foods 2026-11-27: 204 added, 91 updated, 1 removed \(4 kept: logged\), \d+ minutes?\.$/m);
+      expect(log).not.toMatch(/SQL editor|refresh_food_search_words/);
 
       const third = await run(work, dbUrl, args);
       expect(third.code).toBe(0);
       expect(third.out).toContain("USDA packaged foods: up to date (newest release 2026-11-27; loaded 2026-11-27).");
       expect(existsSync(join(work, "data", "2026-11-27", "before.json"))).toBe(true);
+    } finally {
+      db.server.close();
+    }
+  }, 60_000);
+
+  it("a half-size release (a cut-off download) stops before anything is loaded or deleted; --allow-shrink lets a real one through", async () => {
+    const work = mkdtempSync(join(tmpdir(), "usda-refresh-"));
+    writeRelease(join(work, "release"), range(900001, 900100));
+    const db = fakeDb({ timeoutOver: 1000, failOnceAt: "none" });
+    for (const id of range(900001, 900200)) db.products.set(id, { fdc_id: id, gtin: String(id), description: "old" });
+    const dbUrl = await started(db);
+    const args = ["--csv", join(work, "release"), "--data", join(work, "data")];
+    try {
+      const dry = await run(work, dbUrl, ["--dry-run", ...args]);
+      expect(dry.out).toContain("A real run would stop: the release has 100 products, under 90% of the 200 already loaded; it would remove 100 of the 200 products already loaded (over 10%).");
+      const stopped = await run(work, dbUrl, args);
+      expect(stopped.code, stopped.out).toBe(1);
+      expect(stopped.out).toContain("Stopped before loading, nothing more was changed: the release has 100 products, under 90% of the 200 already loaded");
+      expect(stopped.out).toContain("--allow-shrink");
+      expect(db.succeeded).toEqual([]);
+      expect(db.products.size).toBe(200);
+      expect(db.markers.has("branded-2026-11-27-done")).toBe(false);
+      const allowed = await run(work, dbUrl, ["--allow-shrink", ...args]);
+      expect(allowed.code, allowed.out).toBe(0);
+      expect(allowed.out).toContain("USDA packaged foods 2026-11-27: 0 added, 100 updated, 100 removed");
+      expect(db.products.size).toBe(100);
+    } finally {
+      db.server.close();
+    }
+  }, 60_000);
+
+  it("a read warning (a cut-off file) stops it too", async () => {
+    const work = mkdtempSync(join(tmpdir(), "usda-refresh-"));
+    writeRelease(join(work, "release"), range(900001, 900100), true);
+    const db = fakeDb({ timeoutOver: 1000, failOnceAt: "none" });
+    for (const id of range(900001, 900100)) db.products.set(id, { fdc_id: id, gtin: String(id), description: "old" });
+    const dbUrl = await started(db);
+    try {
+      const stopped = await run(work, dbUrl, ["--csv", join(work, "release"), "--data", join(work, "data")]);
+      expect(stopped.code, stopped.out).toBe(1);
+      expect(stopped.out).toMatch(/Stopped before loading, nothing more was changed: reading the release gave 1 warning/);
+      expect(db.succeeded).toEqual([]);
+    } finally {
+      db.server.close();
+    }
+  }, 60_000);
+
+  it("a part-loaded release whose batch plan is gone, or other batch sizes, stops; --restart loads it again under new names", async () => {
+    const work = mkdtempSync(join(tmpdir(), "usda-refresh-"));
+    writeRelease(join(work, "release"), range(900001, 900300));
+    const db = fakeDb({ timeoutOver: 1000, failOnceAt: "branded-2026-11-27-0002" });
+    for (const id of range(900001, 900290)) db.products.set(id, { fdc_id: id, gtin: String(id), description: "old" });
+    const dbUrl = await started(db);
+    const args = ["--csv", join(work, "release"), "--data", join(work, "data")];
+    try {
+      const first = await run(work, dbUrl, args);
+      expect(first.code, first.out).toBe(1);
+      expect(db.succeeded).toEqual(["branded-2026-11-27-0001"]);
+      // other batch sizes for the same release
+      const otherSize = await run(work, dbUrl, args, "60000");
+      expect(otherSize.code).toBe(1);
+      expect(otherSize.out).toContain("was started with --max-bytes 50000");
+      // the plan is gone
+      rmSync(join(work, "data", "2026-11-27", "json-batches"), { recursive: true, force: true });
+      const noPlan = await run(work, dbUrl, args, null);
+      expect(noPlan.code).toBe(1);
+      expect(noPlan.out).toContain("its batch plan (json-batches/index.json beside the download) is missing");
+      expect(db.succeeded).toEqual(["branded-2026-11-27-0001"]);
+      const restarted = await run(work, dbUrl, ["--restart", ...args], null);
+      expect(restarted.code, restarted.out).toBe(0);
+      expect(db.succeeded.slice(1).every((n) => n.startsWith("branded-2026-11-27-r2-"))).toBe(true);
+      expect(db.products.size).toBe(300);
+      expect(db.markers.has("branded-2026-11-27-done")).toBe(true);
+    } finally {
+      db.server.close();
+    }
+  }, 60_000);
+
+  it("before step 231 is applied, everything else is done and it stops plainly (no done marker); once it is, the next run finishes", async () => {
+    const work = mkdtempSync(join(tmpdir(), "usda-refresh-"));
+    writeRelease(join(work, "release"), range(900001, 900100));
+    const db = fakeDb({ timeoutOver: 1000, failOnceAt: "none", wordsMissing: true });
+    for (const id of range(900001, 900100)) db.products.set(id, { fdc_id: id, gtin: String(id), description: "old" });
+    const dbUrl = await started(db);
+    const args = ["--csv", join(work, "release"), "--data", join(work, "data")];
+    try {
+      const first = await run(work, dbUrl, args);
+      expect(first.code, first.out).toBe(1);
+      expect(first.out).toContain("database step 231 is not applied yet");
+      expect(db.markers.has("branded-2026-11-27-done")).toBe(false);
+      db.words.missing = false;
+      const second = await run(work, dbUrl, args);
+      expect(second.code, second.out).toBe(0);
+      expect(db.words.swaps).toBe(1);
+      expect(db.markers.has("branded-2026-11-27-done")).toBe(true);
     } finally {
       db.server.close();
     }
@@ -249,5 +408,6 @@ describe("the whole refresh, against a stand-in database", () => {
     expect(src).toContain('if (!haveDb && !dryRun) stop("NEXT_PUBLIC_SUPABASE_URL (https) and SUPABASE_SERVICE_ROLE_KEY are needed');
     expect(src).toContain("if (!isUsdaUrl(url)) throw new Error");
     expect(readFileSync(join(ROOT, "package.json"), "utf8")).toContain('"usda:branded-refresh": "node --max-old-space-size=8192 scripts/usda-branded-refresh.mjs"');
+    expect(readFileSync(join(ROOT, "package.json"), "utf8")).toContain("node scripts/sql-tests/food-search-words-steps.test.mjs");
   });
 });

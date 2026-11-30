@@ -42,11 +42,12 @@ export const batchName = (release, i) => `branded-${release}-${String(i).padStar
 export const doneMarker = (release) => `branded-${release}-done`;
 
 // { complete: ["2026-10", "2026-11-27", ...] (release dates, or a month for the first load), started: ["2026-12-26"] (batches loaded, not done) }
+// A release started over with --restart loads under branded-<date>-r2-0001 ... (still "started" until its done marker).
 export function loadedReleases(markerNames) {
   const complete = new Set();
   const started = new Set();
   for (const name of markerNames) {
-    const full = /^branded-(\d{4}-\d{2}-\d{2})-(done|\d{4})/.exec(name);
+    const full = /^branded-(\d{4}-\d{2}-\d{2})-(done|\d{4}|r\d+-\d{4})/.exec(name);
     if (full) {
       if (full[2] === "done") complete.add(full[1]);
       else started.add(full[1]);
@@ -62,6 +63,55 @@ export function loadedReleases(markerNames) {
 // Is this release newer than everything loaded? A first-load month counts as that whole month (a release dated in the same month is not newer).
 export function isNewerRelease(release, loaded) {
   return loaded.complete.every((k) => (k.length === 7 ? release.slice(0, 7) > k : release > k));
+}
+
+// ---- the batch plan ----------------------------------------------------------------------------------------------------------------------------------------------------------
+// The plan (which products go in which named batch) is written once, beside the release, and every later run of that release uses it as it is: a batch's marker only means
+// "these products are loaded" for the plan that named it. Planning again (the folder is gone, or other batch sizes) under the same names could skip products, so it is refused
+// while any batch of the release is loaded; --restart plans again under NEW names (branded-<date>-r2-0001 ...), which is safe: loading a product again just updates it.
+export function startedMarkers(release, markerNames) {
+  return markerNames.filter((n) => n.startsWith(`branded-${release}-`) && n !== doneMarker(release));
+}
+
+// The name prefix for a fresh plan: the release date, or, with --restart, the next r<N> after any restart already used.
+export function planPrefix(release, markerNames, restart) {
+  if (!restart) return release;
+  let n = 1;
+  for (const name of markerNames) {
+    const m = new RegExp(`^branded-${release}-r(\\d+)-`).exec(name);
+    if (m) n = Math.max(n, Number(m[1]));
+  }
+  return `${release}-r${n + 1}`;
+}
+
+// Why a run must not go on with the plan it has (null when it may). `plan`: the one on disk for this release (or null); `requestedMaxBytes`: --max-bytes when given.
+export function planProblem({ release, plan, requestedMaxBytes, started, restart }) {
+  if (restart) return null;
+  if (started.length === 0) return null;
+  if (!plan)
+    return `The ${release} release is part loaded (${started.length} batches), but its batch plan (json-batches/index.json beside the download) is missing. Planning again under the same names could skip products. Put that folder back, or run again with --restart to load the release again under new batch names (safe: loaded products are just updated).`;
+  if (requestedMaxBytes != null && requestedMaxBytes !== plan.maxBytes)
+    return `The ${release} release was started with --max-bytes ${plan.maxBytes}. Run it again without --max-bytes (or with ${plan.maxBytes}) to carry on, or with --restart to plan it again at ${requestedMaxBytes}.`;
+  return null;
+}
+
+// ---- the sanity stop ---------------------------------------------------------------------------------------------------------------------------------------------------------
+// A broken download (a cut-off zip), a renamed USDA column or a changed header reads as far fewer products: loading that and deleting what is "missing" would empty the search.
+// So the run stops, before it loads and again before it deletes, when reading gave any warning, when the release has under 90% of the products already in the table, or when it
+// would remove more than 10% of them. --allow-shrink lets a real, known shrink through.
+export const MIN_RELEASE_SHARE = 0.9;
+export const MAX_REMOVE_SHARE = 0.1;
+export function shrinkProblems({ warnings, releaseCount, beforeCount, removeCount }) {
+  const n = (x) => Number(x).toLocaleString("en-US");
+  const out = [];
+  if (warnings.length > 0) out.push(`reading the release gave ${warnings.length} warning${warnings.length === 1 ? "" : "s"} (first: ${warnings[0]})`);
+  if (beforeCount > 0 && releaseCount < beforeCount * MIN_RELEASE_SHARE)
+    out.push(`the release has ${n(releaseCount)} products, under 90% of the ${n(beforeCount)} already loaded`);
+  if (beforeCount > 0 && removeCount > beforeCount * MAX_REMOVE_SHARE) out.push(`it would remove ${n(removeCount)} of the ${n(beforeCount)} products already loaded (over 10%)`);
+  return out;
+}
+export function shrinkStopMessage(problems, stage) {
+  return `Stopped ${stage}, nothing more was changed: ${problems.join("; ")}. If USDA really dropped that much, run again with --allow-shrink.`;
 }
 
 // ---- loading, resumable ------------------------------------------------------------------------------------------------------------------------------------------------------

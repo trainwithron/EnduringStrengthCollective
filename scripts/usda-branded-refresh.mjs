@@ -9,9 +9,14 @@
 // 3. Loads it in small batches (about 250 KB a call, the Nov 23 size) through public.load_usda_branded_batch, each recorded in usda_load_batches. Safe to run again: what is loaded is
 //    skipped, so a run that stopped carries on where it stopped and nothing is loaded twice. A batch that runs past the database's time limit is split in two and tried again.
 // 4. New products are added and the rest updated in place. A product USDA dropped is deleted unless a client used it (scripts/usda-refresh-lib.mjs droppedProducts).
-// 5. Prints one line (release, added, updated, removed, minutes) and adds it to reports/usda-refresh-log.md, then marks the release done (branded-<date>-done).
+// 5. Rebuilds the food search's word list (the spelling help) from the tables, in steps that each fit the database's 8-second limit (database step 231).
+// 6. Prints one line (release, added, updated, removed, minutes) and adds it to reports/usda-refresh-log.md, then marks the release done (branded-<date>-done).
 //
-// Options: --data <folder> (default Desktop\usda-data\branded), --page <html file> and --zip <file> or --csv <folder> (use local files instead of USDA's, for a test), --max-bytes N.
+// It stops, before loading and again before deleting, when the release looks broken: any warning while reading it, under 90% of the products already loaded, or more than 10% of
+// them to remove (a cut-off download or a renamed USDA column would otherwise empty the search). --allow-shrink lets a real, known shrink through.
+//
+// Options: --data <folder> (default Desktop\usda-data\branded), --page <html file> and --zip <file> or --csv <folder> (use local files instead of USDA's, for a test), --max-bytes N,
+// --allow-shrink, --restart (plan a part-loaded release again under new batch names, when its batch plan is gone or other batch sizes are wanted).
 // It reads NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY from .env.local in the folder it is run from (or the environment). The key is sent only to that database and is
 // never printed. A person (or the monthly task) runs this on purpose; never the app or a deploy.
 import { appendFileSync, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -34,6 +39,11 @@ import {
   loadWithSplit,
   loadedReleases,
   logEntry,
+  planPrefix,
+  planProblem,
+  shrinkProblems,
+  shrinkStopMessage,
+  startedMarkers,
   summaryLine,
   upToDateLine,
 } from "./usda-refresh-lib.mjs";
@@ -51,7 +61,10 @@ const dataDir = valueOf("--data") ?? join(homedir(), "Desktop", "usda-data", "br
 const pageFile = valueOf("--page");
 const localZip = valueOf("--zip");
 const localCsv = valueOf("--csv");
-const maxBytes = Number(valueOf("--max-bytes") ?? 250_000);
+const requestedMaxBytes = valueOf("--max-bytes") != null ? Number(valueOf("--max-bytes")) : null;
+const maxBytes = requestedMaxBytes ?? 250_000;
+const allowShrink = has("--allow-shrink");
+const restart = has("--restart");
 const LOG_FILE = join("reports", "usda-refresh-log.md");
 
 function stop(message) {
@@ -164,7 +177,8 @@ function findCsvFolder(dir) {
 
 // ---- the run ---------------------------------------------------------------------------------------------------------------------------------------------------------
 const release = await newestRelease();
-const loaded = haveDb ? loadedReleases(await markerNames()) : null;
+const allMarkers = haveDb ? await markerNames() : [];
+const loaded = haveDb ? loadedReleases(allMarkers) : null;
 if (loaded && !isNewerRelease(release.date, loaded)) {
   console.log(upToDateLine(release.date, loaded));
   process.exit(0);
@@ -202,17 +216,23 @@ const releaseIds = rows.map((r) => r.fdc_id);
 const batchDir = join(releaseDir, "json-batches");
 const indexFile = join(batchDir, "index.json");
 let plan = existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, "utf8")) : null;
-if (!plan || plan.release !== release.date || plan.products !== rows.length) {
+// a plan made from other files is not this release's plan
+if (plan && (plan.release !== release.date || plan.products !== rows.length)) plan = null;
+// A part-loaded release keeps the plan that named its batches (lib: planProblem). A dry run says so and writes nothing either.
+const problem = planProblem({ release: release.date, plan, requestedMaxBytes, started: startedMarkers(release.date, allMarkers), restart });
+if (problem) stop(problem);
+if (!plan || restart || (requestedMaxBytes != null && requestedMaxBytes !== plan.maxBytes)) {
+  const prefix = planPrefix(release.date, allMarkers, restart);
   rmSync(batchDir, { recursive: true, force: true });
   mkdirSync(batchDir, { recursive: true });
   const groups = planBrandedJsonBatches(rows, maxBytes);
   const batches = groups.map((group, i) => {
     const file = `batch-${String(i + 1).padStart(4, "0")}.json`;
-    const name = batchName(release.date, i + 1);
+    const name = batchName(prefix, i + 1);
     writeFileSync(join(batchDir, file), toBrandedJsonBatch(name, group));
     return { file, name };
   });
-  plan = { release: release.date, format: "json", maxBytes, products: rows.length, skipped, batches };
+  plan = { release: release.date, prefix, format: "json", maxBytes, products: rows.length, skipped, batches };
   writeFileSync(indexFile, JSON.stringify(plan, null, 1));
 }
 console.log(`${rows.length.toLocaleString("en-US")} products in ${plan.batches.length} batches (skipped: ${Object.entries(skipped).map(([k, v]) => `${k} ${v}`).join(", ")}).`);
@@ -226,15 +246,30 @@ if (!before && haveDb) {
   if (!dryRun) writeFileSync(beforeFile, JSON.stringify(before));
 }
 
+// The sanity stop (lib: shrinkProblems): before anything is loaded.
+function sanity(removeCount) {
+  return shrinkProblems({ warnings, releaseCount: rows.length, beforeCount: before ? before.length : 0, removeCount });
+}
+
 if (dryRun) {
   if (before) {
     const used = await usedByClients();
     const { added, updated } = addedAndUpdated(before.map((p) => p.fdc_id), releaseIds);
     const { remove, keep } = droppedProducts(before, releaseIds, used);
     console.log(`Would add ${added.toLocaleString("en-US")}, update ${updated.toLocaleString("en-US")}, remove ${remove.length.toLocaleString("en-US")} (keep ${keep.length} dropped ones a client used).`);
-  } else console.log("No database settings: the add / update / remove counts are not worked out.");
+    const problems = sanity(remove.length);
+    if (problems.length > 0) console.log(`A real run would stop: ${problems.join("; ")}${allowShrink ? " (but --allow-shrink lets it through)" : ""}.`);
+  } else {
+    console.log("No database settings: the add / update / remove counts are not worked out.");
+    if (warnings.length > 0) console.log(`A real run would stop: reading the release gave ${warnings.length} warning(s).`);
+  }
   console.log("Dry run: nothing was written to the database.");
   process.exit(0);
+}
+
+{
+  const problems = sanity(droppedProducts(before, releaseIds, await usedByClients()).remove.length);
+  if (problems.length > 0 && !allowShrink) stop(shrinkStopMessage(problems, "before loading"));
 }
 
 // ---- 3. load ---------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -260,6 +295,11 @@ for (const [i, b] of plan.batches.entries()) {
 // ---- 4. products USDA dropped --------------------------------------------------------------------------------------------------------------------------------------------
 const { added, updated } = addedAndUpdated(before.map((p) => p.fdc_id), releaseIds);
 const { remove, keep } = droppedProducts(before, releaseIds, await usedByClients());
+// the sanity stop again, just before anything is deleted (what a client used is read again here)
+{
+  const problems = sanity(remove.length);
+  if (problems.length > 0 && !allowShrink) stop(shrinkStopMessage(problems, "before removing dropped products (everything is loaded)"));
+}
 let removed = 0;
 for (let i = 0; i < remove.length; i += 200) {
   const ids = remove.slice(i, i + 200);
@@ -268,7 +308,44 @@ for (let i = 0; i < remove.length; i += 200) {
   removed += Number((res.headers.get("content-range") ?? "").split("/")[1]) || 0;
 }
 
-// ---- 5. done -----------------------------------------------------------------------------------------------------------------------------------------------------------
+// ---- 5. the food search's word list ---------------------------------------------------------------------------------------------------------------------------------------
+// Rebuilt exactly as public.refresh_food_search_words() would (about 20 s as one statement: too long for the server key's 8 s), in steps (database step 231): the everyday foods'
+// and synonyms' words, then the packaged foods' words a slice at a time, then one swap. A run that stops part-way starts the list again next time (it is quick, and the live list
+// is untouched until the swap). Without step 231 the refresh stops here, everything else done and the release not marked done, so the next run finishes it.
+const WORD_STEP_START = 40_000;
+async function rpc(name, body) {
+  const res = await request(`/rest/v1/rpc/${name}`, { method: "POST", body: JSON.stringify(body) });
+  const text = await res.text();
+  return { ok: res.ok, status: res.status, text, value: res.ok ? JSON.parse(text || "null") : null };
+}
+const missingFunction = (r) => r.status === 404 || /PGRST202|42883|could not find the function/i.test(r.text);
+{
+  const begin = await rpc("food_search_words_build_start", {});
+  if (!begin.ok)
+    stop(
+      missingFunction(begin)
+        ? "Everything is loaded, but the food search's word list could not be rebuilt: database step 231 is not applied yet. Apply it, then run the same command again (it finishes the job)."
+        : `Rebuilding the food search's word list failed: ${begin.status} ${begin.text.slice(0, 300)}\nRun the same command again to finish.`
+    );
+  let after = null;
+  let step = WORD_STEP_START;
+  for (;;) {
+    const r = await rpc("food_search_words_build_branded", { p_after: after, p_limit: step });
+    if (!r.ok) {
+      if (isStatementTimeout(r.text) && step > 2_500) {
+        step = Math.floor(step / 2);
+        continue;
+      }
+      stop(`Rebuilding the food search's word list failed: ${r.status} ${r.text.slice(0, 300)}\nRun the same command again to finish.`);
+    }
+    if (r.value === null) break;
+    after = Number(r.value);
+  }
+  const done = await rpc("food_search_words_build_finish", {});
+  if (!done.ok) stop(`Swapping in the food search's new word list failed: ${done.status} ${done.text.slice(0, 300)}\nRun the same command again to finish.`);
+}
+
+// ---- 6. done -----------------------------------------------------------------------------------------------------------------------------------------------------------
 const line = summaryLine({ release: release.date, added, updated, removed: remove.length, kept: keep.length, minutes: Math.max(1, Math.round((Date.now() - started) / 60000)) });
 const marker = await request("/rest/v1/usda_load_batches?on_conflict=name", {
   method: "POST",
