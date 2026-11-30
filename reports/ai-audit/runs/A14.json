@@ -180,11 +180,11 @@
  "resolutions": [
   {
    "raw": "Squat (Barbell)",
-   "final": "Barbell Back Squat",
-   "confidence": "fuzzy",
+   "final": "Squat (Barbell)",
+   "confidence": "none",
    "score": 0.6666666666666666,
-   "asksCoach": true,
-   "inLibrary": true
+   "asksCoach": false,
+   "inLibrary": false
   },
   {
    "raw": "Bench Press (Barbell)",
@@ -320,9 +320,9 @@
    "truth": "Barbell Back Squat",
    "written": "Squat (Barbell)",
    "read": "Squat (Barbell)",
-   "final": "Barbell Back Squat",
-   "verdict": "right_match",
-   "asksCoach": true,
+   "final": "Squat (Barbell)",
+   "verdict": "new_but_existed",
+   "asksCoach": false,
    "sets": true,
    "reps": true,
    "rest": null,
@@ -703,5 +703,5 @@
   "costUsd": 0,
   "ms": 0
  },
- "ms": 1
+ "ms": 5
 }

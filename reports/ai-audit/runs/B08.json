@@ -1,0 +1,403 @@
+{
+ "id": "B08",
+ "request": "bodyweight only, 3 days a week, general fitness, 30 minute sessions, 1 week",
+ "answers": [],
+ "asked": [],
+ "said": "bodyweight only, 3 days a week, general fitness, 30 minute sessions, 1 week",
+ "client": {
+  "age": 27,
+  "sex": "female",
+  "level": "beginner"
+ },
+ "expect": {
+  "days": 3,
+  "weeks": 1,
+  "maxMinutes": 30,
+  "equipment": "bodyweight",
+  "goal": "general"
+ },
+ "plan": {
+  "slots": 3,
+  "daysPerWeek": 3,
+  "weeks": 1
+ },
+ "athleteId": "a0d17000-0000-4000-8000-00000000039e",
+ "stopped": null,
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 200,
+   "ms": 9577,
+   "title": "Full Body"
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "status": 200,
+   "ms": 4336,
+   "title": "Full Body"
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "status": 200,
+   "ms": 12683,
+   "title": "Full Body"
+  }
+ ],
+ "kept": [],
+ "program": [
+  {
+   "week": 1,
+   "day": 1,
+   "title": "Full Body",
+   "exercises": [
+    {
+     "name": "Bodyweight Squat Holds",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Hand Release Push-Up",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Inverted Row",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Glute Bridge (Single Leg)",
+     "sets": 3,
+     "reps": "12",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Burpee",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Full Body",
+   "exercises": [
+    {
+     "name": "Dip",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chin-Up",
+     "sets": 3,
+     "reps": "6-8",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cossack Squats",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Glute Bridge",
+     "sets": 3,
+     "reps": "15",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hollow Body Hold",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Jump Rope (Single Unders)",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": 45,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Full Body",
+   "exercises": [
+    {
+     "name": "Pull-Up",
+     "sets": 3,
+     "reps": "6-8",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Deficit Push Ups",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Step Up",
+     "sets": 3,
+     "reps": "12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Sit-Up",
+     "sets": 3,
+     "reps": "15",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Superman Back Extensions",
+     "sets": 3,
+     "reps": "12",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hollow Body Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  }
+ ],
+ "programText": "Week 1, Day 1: Full Body\n- Bodyweight Squat Holds: 3 x 30s, rest 45s\n- Hand Release Push-Up: 3 x 10-12, rest 60s\n- Inverted Row: 3 x 10-12, rest 60s\n- Glute Bridge (Single Leg): 3 x 12, rest 45s\n- Plank: 3 x 30s, rest 45s\n- Burpee: 3 x 10, rest 60s\n\nWeek 1, Day 2: Full Body\n- Dip: 3 x 8-10, rest 60s\n- Chin-Up: 3 x 6-8, rest 60s\n- Cossack Squats: 3 x 10, rest 60s\n- Glute Bridge: 3 x 15, rest 45s\n- Hollow Body Hold: 3 x 30s, rest 45s\n- Jump Rope (Single Unders): 3 x 45s, rest 30s\n\nWeek 1, Day 3: Full Body\n- Pull-Up: 3 x 6-8, rest 60s\n- Deficit Push Ups: 3 x 10-12, rest 60s\n- Step Up: 3 x 12, rest 60s\n- Sit-Up: 3 x 15, rest 45s\n- Superman Back Extensions: 3 x 12, rest 45s\n- Hollow Body Plank: 3 x 30s, rest 45s",
+ "auto": {
+  "daysWanted": 3,
+  "daysBuilt": 3,
+  "week1Days": 3,
+  "mobilityWanted": 0,
+  "mobilityBuilt": 0,
+  "mobilityDayNumbers": [],
+  "exercises": 18,
+  "notInLibrary": [],
+  "equipmentViolations": [
+   "Dip (pullupBar)",
+   "Chin-Up (pullupBar)",
+   "Pull-Up (pullupBar)",
+   "Step Up (bench)"
+  ],
+  "forbidHits": [],
+  "youthRpeOver8": null,
+  "rpeOutOfRange": 0,
+  "noRest": 0,
+  "minutes": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 35
+   },
+   {
+    "week": 1,
+    "day": 2,
+    "minutes": 34
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 36
+   }
+  ],
+  "overTime": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 35
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 36
+   }
+  ],
+  "setsByCategory": {
+   "Legs": 15,
+   "Push": 12,
+   "Pull": 9,
+   "Core": 12,
+   "Other/Custom": 3,
+   "Cardio/Mobility": 3
+  },
+  "patternsByDay": [
+   {
+    "day": 1,
+    "title": "Full Body",
+    "patterns": [
+     "?",
+     "Horizontal Press",
+     "Horizontal Pull",
+     "?",
+     "Core: Stability",
+     "?"
+    ]
+   },
+   {
+    "day": 2,
+    "title": "Full Body",
+    "patterns": [
+     "Horizontal Press",
+     "Vertical Pull",
+     "?",
+     "Hinge",
+     "Core: Stability",
+     "?"
+    ]
+   },
+   {
+    "day": 3,
+    "title": "Full Body",
+    "patterns": [
+     "Vertical Pull",
+     "?",
+     "Lunge",
+     "Core: Flexion",
+     "Core: Extension",
+     "?"
+    ]
+   }
+  ],
+  "progression": null,
+  "flags": []
+ },
+ "usage": {
+  "calls": 3,
+  "inputTokens": 13227,
+  "outputTokens": 2884,
+  "costUsd": 0.055293999999999996,
+  "ms": 25356
+ },
+ "ms": 26596,
+ "dbWrites": 39,
+ "libraryReads": 15,
+ "grade": {
+  "requestKept": 4,
+  "constraintsKept": 2,
+  "exerciseChoice": 2,
+  "volumeIntensity": 2,
+  "progression": null,
+  "overall": 2,
+  "issues": [
+   {
+    "severity": "HIGH",
+    "text": "Pull-Up, Chin-Up and Dip are prescribed for a 27yo beginner who almost certainly cannot perform these at 3x6-10 reps; unsafe/unrealistic for a true beginner and violates 'technique/ability-appropriate' programming."
+   },
+   {
+    "severity": "HIGH",
+    "text": "Equipment mismatch: Pull-Up, Chin-Up, Dip and Inverted Row all require a bar/rings/dip station, contradicting the stated 'bodyweight only' constraint (no equipment specified as available)."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "18 working sets plus 45-60s rests per day likely exceeds the 30-minute session cap once transitions are included, especially for a deconditioned beginner."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "Heavy redundancy in core work across the week (Plank, Hollow Body Hold, Hollow Body Plank, Sit-Up, Superman) with no regression/variation suited to a beginner."
+   },
+   {
+    "severity": "LOW",
+    "text": "No RPE or effort guidance given anywhere, making it hard for a beginner to self-regulate intensity on unfamiliar movements."
+   },
+   {
+    "severity": "LOW",
+    "text": "Burpees included as a conditioning filler for a general-fitness beginner adds unnecessary high-impact fatigue without a lower-impact regression offered."
+   }
+  ],
+  "summary": "The split and weekly structure fit the brief, but prescribing pull-ups, chin-ups and dips to a true beginner breaches both the bodyweight-only equipment rule and basic exercise-selection judgment, making this program unsafe and impractical as written.",
+  "usage": {
+   "calls": 1,
+   "inputTokens": 1304,
+   "outputTokens": 3205,
+   "costUsd": 0.034658,
+   "ms": 34969
+  }
+ }
+}

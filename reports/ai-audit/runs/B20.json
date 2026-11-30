@@ -1,0 +1,525 @@
+{
+ "id": "B20",
+ "request": "build me a 4 day program for Oliver, he wants to get stronger and lose some weight",
+ "answers": [
+  "1 week",
+  "60 minute sessions",
+  "full gym"
+ ],
+ "asked": [
+  "weeks",
+  "session",
+  "equipment"
+ ],
+ "said": "build me a 4 day program for Oliver, he wants to get stronger and lose some weight. 1 week. 60 minute sessions. full gym.",
+ "client": {
+  "age": 37,
+  "sex": "male",
+  "level": "intermediate"
+ },
+ "expect": {
+  "days": 4,
+  "weeks": 1,
+  "maxMinutes": 60,
+  "equipment": "full",
+  "goal": "strength"
+ },
+ "plan": {
+  "slots": 4,
+  "daysPerWeek": 4,
+  "weeks": 1
+ },
+ "athleteId": "a0d17000-0000-4000-8000-0000000008f5",
+ "stopped": null,
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 200,
+   "ms": 6320,
+   "title": "Full Body Strength A"
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "status": 200,
+   "ms": 13292,
+   "title": "Full Body Strength B"
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "status": 200,
+   "ms": 9414,
+   "title": "Full Body Strength C"
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "status": 200,
+   "ms": 12726,
+   "title": "Full Body Strength D"
+  }
+ ],
+ "kept": [],
+ "program": [
+  {
+   "week": 1,
+   "day": 1,
+   "title": "Full Body Strength A",
+   "exercises": [
+    {
+     "name": "Barbell Back Squat",
+     "sets": 4,
+     "reps": "6",
+     "rpe": 7,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Bench Press",
+     "sets": 4,
+     "reps": "6-8",
+     "rpe": 7,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bent Over Barbell Row",
+     "sets": 4,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Overhead Press",
+     "sets": 3,
+     "reps": "8",
+     "rpe": 7,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 40,
+     "weight": null
+    },
+    {
+     "name": "Assault Bike",
+     "sets": 1,
+     "reps": null,
+     "rpe": 7,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 600,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Full Body Strength B",
+   "exercises": [
+    {
+     "name": "Barbell Front Squat",
+     "sets": 4,
+     "reps": "6",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 4,
+     "reps": "6-8",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Pull-Up",
+     "sets": 4,
+     "reps": "8",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Seated Arnold Press",
+     "sets": 3,
+     "reps": "8",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hanging Leg Raise",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Rowing Machine",
+     "sets": 1,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 600,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Full Body Strength C",
+   "exercises": [
+    {
+     "name": "Trap Bar Deadlift",
+     "sets": 4,
+     "reps": "6",
+     "rpe": null,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Bench Press",
+     "sets": 4,
+     "reps": "8",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 4,
+     "reps": "8",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bulgarian Split Squat",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Dumbbell Press",
+     "sets": 3,
+     "reps": "8",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hollow Body Hold",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "SkiErg",
+     "sets": 1,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 600,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "title": "Full Body Strength D",
+   "exercises": [
+    {
+     "name": "Conventional Deadlift",
+     "sets": 4,
+     "reps": "6",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Incline Barbell Bench Press",
+     "sets": 4,
+     "reps": "6-8",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell One Arm Row",
+     "sets": 4,
+     "reps": "8",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Romanian Deadlift",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Arsenal Military Press",
+     "sets": 3,
+     "reps": "8",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Russian Twists",
+     "sets": 3,
+     "reps": "15",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Incline Walking",
+     "sets": 1,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 600,
+     "weight": null
+    }
+   ]
+  }
+ ],
+ "programText": "Week 1, Day 1: Full Body Strength A\n- Barbell Back Squat: 4 x 6, RPE 7, rest 120s\n- Barbell Bench Press: 4 x 6-8, RPE 7, rest 120s\n- Bent Over Barbell Row: 4 x 8, RPE 7, rest 90s\n- Dumbbell Romanian Deadlift: 3 x 10, RPE 7, rest 90s\n- Barbell Overhead Press: 3 x 8, RPE 7, rest 90s\n- Plank: 3 x 40s, rest 45s\n- Assault Bike: 1 x 600s, RPE 7\n\nWeek 1, Day 2: Full Body Strength B\n- Barbell Front Squat: 4 x 6\n- Incline Dumbbell Bench Press: 4 x 6-8\n- Pull-Up: 4 x 8\n- Barbell Romanian Deadlift: 3 x 10\n- Dumbbell Seated Arnold Press: 3 x 8\n- Hanging Leg Raise: 3 x 10-12\n- Rowing Machine: 1 x 600s\n\nWeek 1, Day 3: Full Body Strength C\n- Trap Bar Deadlift: 4 x 6, rest 120s\n- Dumbbell Bench Press: 4 x 8, rest 90s\n- Chest Supported Row: 4 x 8, rest 90s\n- Bulgarian Split Squat: 3 x 10, rest 90s\n- Standing Dumbbell Press: 3 x 8, rest 90s\n- Hollow Body Hold: 3 x 30s, rest 60s\n- SkiErg: 1 x 600s\n\nWeek 1, Day 4: Full Body Strength D\n- Conventional Deadlift: 4 x 6\n- Incline Barbell Bench Press: 4 x 6-8\n- Dumbbell One Arm Row: 4 x 8\n- Single Leg Romanian Deadlift: 3 x 10\n- Arsenal Military Press: 3 x 8\n- Russian Twists: 3 x 15\n- Incline Walking: 1 x 600s",
+ "auto": {
+  "daysWanted": 4,
+  "daysBuilt": 4,
+  "week1Days": 4,
+  "mobilityWanted": 0,
+  "mobilityBuilt": 0,
+  "mobilityDayNumbers": [],
+  "exercises": 28,
+  "notInLibrary": [],
+  "equipmentViolations": [],
+  "forbidHits": [],
+  "youthRpeOver8": null,
+  "rpeOutOfRange": 0,
+  "noRest": 12,
+  "minutes": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 59
+   },
+   {
+    "week": 1,
+    "day": 2,
+    "minutes": 51
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 58
+   },
+   {
+    "week": 1,
+    "day": 4,
+    "minutes": 51
+   }
+  ],
+  "overTime": [],
+  "setsByCategory": {
+   "Legs": 28,
+   "Push": 28,
+   "Pull": 16,
+   "Core": 12,
+   "Cardio/Mobility": 4
+  },
+  "patternsByDay": [
+   {
+    "day": 1,
+    "title": "Full Body Strength A",
+    "patterns": [
+     "Squat",
+     "Horizontal Press",
+     "Horizontal Pull",
+     "Hinge",
+     "Vertical Press",
+     "Core: Stability",
+     "?"
+    ]
+   },
+   {
+    "day": 2,
+    "title": "Full Body Strength B",
+    "patterns": [
+     "Squat",
+     "Horizontal Press",
+     "Vertical Pull",
+     "Hinge",
+     "?",
+     "Core: Flexion",
+     "?"
+    ]
+   },
+   {
+    "day": 3,
+    "title": "Full Body Strength C",
+    "patterns": [
+     "Hinge",
+     "Horizontal Press",
+     "Horizontal Pull",
+     "Lunge",
+     "Vertical Press",
+     "Core: Stability",
+     "?"
+    ]
+   },
+   {
+    "day": 4,
+    "title": "Full Body Strength D",
+    "patterns": [
+     "Hinge",
+     "Horizontal Press",
+     "Horizontal Pull",
+     "Hinge",
+     "?",
+     "?",
+     "?"
+    ]
+   }
+  ],
+  "progression": null,
+  "flags": []
+ },
+ "usage": {
+  "calls": 4,
+  "inputTokens": 18051,
+  "outputTokens": 4471,
+  "costUsd": 0.080812,
+  "ms": 39860
+ },
+ "ms": 41752,
+ "dbWrites": 60,
+ "libraryReads": 20,
+ "grade": {
+  "requestKept": 5,
+  "constraintsKept": 5,
+  "exerciseChoice": 4,
+  "volumeIntensity": 4,
+  "progression": null,
+  "overall": 4,
+  "issues": [
+   {
+    "severity": "MEDIUM",
+    "text": "Day 4 pairs a heavy conventional deadlift with a single-leg RDL, both hip-hinge dominant, risking excess fatigue/redundancy after a max-effort pull."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "Cumulative lower-body (squat/hinge) volume across all 4 days is quite high (~28 sets/week) for a single week without a deload, borderline for recovery even for an intermediate."
+   },
+   {
+    "severity": "LOW",
+    "text": "'Arsenal Military Press' is a non-standard/unclear exercise name that would need clarification before use."
+   },
+   {
+    "severity": "LOW",
+    "text": "Session time estimates (main lifts + 10-min finisher) are near or slightly over the 60-minute cap once warm-up and transitions are included."
+   },
+   {
+    "severity": "LOW",
+    "text": "No deload or lighter day despite 4 consecutive heavy full-body sessions in one week."
+   }
+  ],
+  "summary": "A well-balanced, goal-appropriate 4-day full-body strength program with sensible RPE/rest and good conditioning finishers, but slightly high cumulative lower-body volume and a couple of redundant/ambiguous exercise choices.",
+  "usage": {
+   "calls": 1,
+   "inputTokens": 1573,
+   "outputTokens": 2391,
+   "costUsd": 0.027056,
+   "ms": 27409
+  }
+ }
+}

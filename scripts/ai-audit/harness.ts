@@ -9,7 +9,7 @@ import { BUILD_CASES } from "./cases/build-cases";
 import { loadLibrary, loadPatterns } from "./fake-db";
 import { ledger } from "./ledger";
 import { runImportCase, wizardMirror, type ImportRun } from "./import-audit";
-import { runBuildCase, type BuildRun } from "./build-audit";
+import { runBuildCase, score, type BuildRun } from "./build-audit";
 import { gradeBuild } from "./grade";
 
 export const AUDIT_COACH_ID = "136394ed-f108-4283-bcb7-310a1ac6cbc8";
@@ -30,6 +30,7 @@ export async function main(args: string[]): Promise<number> {
   const part = arg(args, "part") ?? "all";
   const only = (arg(args, "only") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   ledger.capUsd = Number(arg(args, "cap") ?? 15);
+  ledger.keepRaw = arg(args, "raw") === "true";
   if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY is not set (run with --env-file=<main folder>/.env.local).");
   if (process.env.ANTHROPIC_MODEL) console.log(`Model from ANTHROPIC_MODEL: ${process.env.ANTHROPIC_MODEL}`);
   else console.log("Model: the app's default (ANTHROPIC_MODEL is not set, the same as production)");
@@ -47,7 +48,17 @@ export async function main(args: string[]): Promise<number> {
         ledger.lastRequest = { chars: 0, maxTokens: 0 };
       }
     }
-    return realFetch(input, init);
+    const res = await realFetch(input, init);
+    // --raw: keep the model's answer text with each call (to see what a rejected day really said)
+    if (ledger.keepRaw && url.includes("api.anthropic.com")) {
+      try {
+        const j = (await res.clone().json()) as { content?: { type: string; text?: string }[] };
+        ledger.lastRaw = (j.content ?? []).map((c) => c.text ?? "").join("").slice(0, 40000);
+      } catch {
+        ledger.lastRaw = "";
+      }
+    }
+    return res;
   }) as typeof fetch;
 
   const outDir = path.join(root, "reports", "ai-audit", "runs", dry ? "dry" : "");
@@ -69,13 +80,32 @@ export async function main(args: string[]): Promise<number> {
   if (part === "all" || part === "import") {
     for (const c of importCases) {
       if (ledger.total() >= ledger.capUsd) break;
-      const run = await runImportCase(c, { coachId: AUDIT_COACH_ID, library, aliases: lib.aliases, matchOpts });
+      // one case that breaks is written down as such and the audit goes on
+      let run;
+      try {
+        run = await runImportCase(c, { coachId: AUDIT_COACH_ID, library, aliases: lib.aliases, matchOpts });
+      } catch (err) {
+        console.log(`${c.id} FAILED in the harness: ${err instanceof Error ? err.message : String(err)}`);
+        writeFileSync(path.join(outDir, `${c.id}.error.json`), JSON.stringify({ id: c.id, error: String(err) }, null, 1));
+        continue;
+      }
       imports.push(run);
       writeFileSync(path.join(outDir, `${c.id}.json`), JSON.stringify(run, null, 1));
       const ex = run.exScores;
       console.log(
         `${c.id} ${c.format.padEnd(9)} rows ${String(run.rowsRead).padStart(3)}  weeks ${run.structure.weeksGot}/${run.structure.weeksWanted}  names ok ${pct(ex.filter((s) => s.verdict === "exact" || s.verdict === "right_match" || s.verdict === "correct_new").length, ex.length)}  wrong ${ex.filter((s) => s.verdict === "wrong_match").length}  dropped ${ex.filter((s) => s.verdict === "dropped").length}  sets ${pct(ex.filter((s) => s.sets).length, ex.filter((s) => s.sets != null).length)}  reps ${pct(ex.filter((s) => s.reps).length, ex.filter((s) => s.reps != null).length)}  ${run.error ?? ""}  $${run.usage.costUsd.toFixed(3)} ${(run.ms / 1000).toFixed(1)}s`
       );
+    }
+  }
+
+  if (part === "rescore") {
+    for (const c of BUILD_CASES) {
+      const file = path.join(outDir, `${c.id}.json`);
+      if (!existsSync(file)) continue;
+      const run = JSON.parse(readFileSync(file, "utf8"));
+      run.auto = score(c, run.program, { libraryNames, categoryByName, patterns: { byName: patterns } }, run.auto.flags ?? []);
+      writeFileSync(file, JSON.stringify(run, null, 1));
+      console.log(`${c.id} rescored: equipment ${run.auto.equipmentViolations.join("; ") || "none"}`);
     }
   }
 
@@ -88,7 +118,15 @@ export async function main(args: string[]): Promise<number> {
       if (part === "grade") {
         if (!existsSync(file)) continue;
         run = JSON.parse(readFileSync(file, "utf8"));
-      } else run = await runBuildCase(c, { coachId: AUDIT_COACH_ID, libraryNames, categoryByName, patterns: { byName: patterns } });
+      } else {
+        try {
+          run = await runBuildCase(c, { coachId: AUDIT_COACH_ID, libraryNames, categoryByName, patterns: { byName: patterns } });
+        } catch (err) {
+          console.log(`${c.id} FAILED in the harness: ${err instanceof Error ? err.message : String(err)}`);
+          writeFileSync(path.join(outDir, `${c.id}.error.json`), JSON.stringify({ id: c.id, error: String(err) }, null, 1));
+          continue;
+        }
+      }
       if (part !== "build" && ledger.total() < ledger.capUsd) {
         const mark = ledger.calls.length;
         ledger.tag = `${c.id}-grade`;
@@ -113,7 +151,8 @@ export async function main(args: string[]): Promise<number> {
   }
   const models = [...new Set(ledger.calls.map((c) => c.model))];
   const summary = { dry, at: new Date().toISOString(), models, capUsd: ledger.capUsd, totalUsd: ledger.total(), calls: ledger.calls.length, byFeature, imports: imports.map((r) => r.id), builds: builds.map((r) => r.id) };
-  writeFileSync(path.join(outDir, "ledger.json"), JSON.stringify({ summary, calls: ledger.calls }, null, 1));
+  // one ledger per invocation (a resumed audit adds its own), totalled in RESULTS.md
+  writeFileSync(path.join(outDir, `ledger-${new Date().toISOString().replace(/[:.]/g, "-")}.json`), JSON.stringify({ summary, calls: ledger.calls }, null, 1));
   console.log(`\nModel(s): ${models.join(", ")}`);
   // calls that failed have no token counts: estimate them from what was sent (about 4 characters a token) and a typical answer
   const failed = ledger.calls.filter((c) => c.inputTokens === 0);

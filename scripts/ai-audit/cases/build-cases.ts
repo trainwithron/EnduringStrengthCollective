@@ -46,7 +46,26 @@ export const BUILD_CASES: BuildCase[] = [
   { id: "B20", request: "build me a 4 day program for Oliver, he wants to get stronger and lose some weight", answers: ["1 week", "60 minute sessions", "full gym"], client: { age: 37, sex: "male", level: "intermediate" }, expect: { days: 4, weeks: 1, maxMinutes: 60, equipment: "full", goal: "strength" } },
 ];
 
-// Names the equipment rules read. A name with any of these words needs that equipment.
+// The equipment a name needs, read from its words. A band version is a band (never a cable); a dumbbell or kettlebell version of a barbell lift is that implement.
+export function equipmentClasses(name: string): string[] {
+  const n = name.toLowerCase();
+  const out = new Set<string>();
+  const band = /\b(band|banded)\b/.test(n);
+  const db = /\b(dumbbell|db|goblet|renegade)\b/.test(n);
+  const kb = /\b(kettlebell|kb)\b/.test(n);
+  if (band) out.add("band");
+  if (db) out.add("dumbbell");
+  if (kb) out.add("kettlebell");
+  if (/\b(barbell|bb|ez bar|trap bar|hex bar|zercher|safety bar|landmine|smith|military press|clean and jerk|snatch|push press|good ?morning|viking press)\b/.test(n)) out.add("barbell");
+  if (!db && !kb && !band && /\b(back squat|front squat|box squat|bench press|deadlift|hip thrust|overhead press|strict press)\b/.test(n) && !/\b(single leg|bodyweight|cossack|b stance)\b/.test(n)) out.add("barbell");
+  if (!band && /\b(cable|lat pulldown|pushdown|woodchop|pallof|face pull|pulldown)\b/.test(n)) out.add("cable");
+  if (/\b(machine|leg press|leg extension|leg curl|hamstring curl|hammer strength|pec deck|pec fly|chest press|belt squat|hack squat|megamass|iso lateral|assault bike|rower|rowing machine|skierg|treadmill|glute-ham|ghd|reverse hyper|sled)\b/.test(n)) out.add("machine");
+  if (/\b(pull-?ups?|chin-?ups?|hanging|toes to bar|muscle-?up)\b/.test(n) || (/\bdips?\b/.test(n) && !/\bbench dips?\b/.test(n))) out.add("pullupBar");
+  if (/\b(bench|incline|step up|step-up|box)\b/.test(n)) out.add("bench");
+  return [...out];
+}
+
+// (kept for reference: the first run's patterns, replaced by equipmentClasses above)
 export const EQUIPMENT_WORDS: Record<string, RegExp> = {
   barbell: /\b(barbell|bb|ez bar|trap bar|hex bar|zercher|safety bar|landmine|smith|front squat|back squat|bench press(?! \(dumbbell)|deadlift(?!.*dumbbell)|military press|clean|snatch|push press|good ?morning|hip thrust(?!.*(dumbbell|bodyweight)))\b/i,
   cable: /\b(cable|pulldown|pull-down|face pull|pushdown|woodchop|pallof|rope)\b/i,
@@ -60,7 +79,7 @@ export const EQUIPMENT_WORDS: Record<string, RegExp> = {
 
 // What each equipment setting allows.
 export const ALLOWED: Record<Equipment, string[]> = {
-  full: Object.keys(EQUIPMENT_WORDS),
+  full: ["barbell", "cable", "machine", "pullupBar", "kettlebell", "band", "dumbbell", "bench"],
   dumbbells: ["dumbbell", "bench"],
   "home-db-bands": ["dumbbell", "band", "bench"],
   bodyweight: [],

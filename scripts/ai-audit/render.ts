@@ -155,7 +155,8 @@ export function makePdf(text: string): Buffer {
   };
   const font = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
   const pageIds: number[] = [];
-  const pagesId = 2 + pages.length * 2 + 1;
+  // the font is object 1, each page two more (its content and the page), then the page list
+  const pagesId = 1 + pages.length * 2 + 1;
   for (const pg of pages) {
     const stream = ["BT", "/F1 10 Tf", "13 TL", "50 790 Td", ...pg.map((l) => `(${esc(l)}) Tj T*`), "ET"].join("\n");
     const content = add(`<< /Length ${Buffer.byteLength(stream)} >>\nstream\n${stream}\nendstream`);

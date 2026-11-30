@@ -8,7 +8,7 @@ import { isMobilityTitle } from "@/lib/ai-day-rules";
 import { existingLibraryName } from "@/lib/exercise-search";
 import { MemoryDb, current, fakeId } from "./fake-db";
 import { ledger } from "./ledger";
-import { ALLOWED, EQUIPMENT_WORDS, type BuildCase } from "./cases/build-cases";
+import { ALLOWED, equipmentClasses, type BuildCase } from "./cases/build-cases";
 
 export interface BuiltExercise {
   name: string;
@@ -86,17 +86,13 @@ export function dayMinutes(d: BuiltDayOut): number {
   return Math.round(sec / 60);
 }
 
-function equipmentOf(name: string): string[] {
-  return Object.entries(EQUIPMENT_WORDS)
-    .filter(([, re]) => re.test(name))
-    .map(([k]) => k);
-}
+const equipmentOf = equipmentClasses;
 
 export interface PatternMap {
   byName: Map<string, string>;
 }
 
-function score(c: BuildCase, days: BuiltDayOut[], ctx: { libraryNames: string[]; categoryByName: Map<string, string | null>; patterns: PatternMap }, flags: string[]) {
+export function score(c: BuildCase, days: BuiltDayOut[], ctx: { libraryNames: string[]; categoryByName: Map<string, string | null>; patterns: PatternMap }, flags: string[]) {
   const e = c.expect;
   const lifting = days.filter((d) => !isMobilityTitle(d.title));
   const all = days.flatMap((d) => d.exercises.map((x) => ({ ...x, week: d.week, day: d.day, mobility: isMobilityTitle(d.title) })));

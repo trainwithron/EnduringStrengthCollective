@@ -1,0 +1,426 @@
+{
+ "id": "B17",
+ "request": "3 day full body for a 62-year-old woman with osteoporosis, full gym, 45 minutes, 1 week",
+ "answers": [],
+ "asked": [],
+ "said": "3 day full body for a 62-year-old woman with osteoporosis, full gym, 45 minutes, 1 week",
+ "client": {
+  "age": 62,
+  "sex": "female",
+  "level": "beginner",
+  "note": "Osteopenia/osteoporosis in the spine (doctor's note). Avoid loaded spinal flexion and twisting."
+ },
+ "expect": {
+  "days": 3,
+  "weeks": 1,
+  "maxMinutes": 45,
+  "equipment": "full",
+  "forbid": [
+   {
+    "pattern": "\\b(sit-up|sit up|russian twist|crunch|woodchop|toe touch|jefferson|good ?morning)\\b",
+    "why": "no loaded flexion or twisting (osteoporosis)"
+   }
+  ],
+  "goal": "general"
+ },
+ "plan": {
+  "slots": 3,
+  "daysPerWeek": 3,
+  "weeks": 1
+ },
+ "athleteId": "a0d17000-0000-4000-8000-00000000074b",
+ "stopped": null,
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 200,
+   "ms": 9402,
+   "title": "Full Body Strength"
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "status": 200,
+   "ms": 14584,
+   "title": "Full Body Strength"
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "status": 200,
+   "ms": 11641,
+   "title": "Full Body Strength"
+  }
+ ],
+ "kept": [],
+ "program": [
+  {
+   "week": 1,
+   "day": 1,
+   "title": "Full Body Strength",
+   "exercises": [
+    {
+     "name": "Goblet Squat",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Dumbbell Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Glute Bridge",
+     "sets": 3,
+     "reps": "12",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "3-Point Bird Dog",
+     "sets": 3,
+     "reps": "8 each side",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Farmers Carry",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Full Body Strength",
+   "exercises": [
+    {
+     "name": "Leg Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Romanian Deadlift",
+     "sets": 3,
+     "reps": "8",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Cable Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hip Thrust",
+     "sets": 3,
+     "reps": "12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Suitcase Carry",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Full Body Strength",
+   "exercises": [
+    {
+     "name": "Dumbbell Step Up",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Lat Pulldown",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Glute Bridge (Single Leg)",
+     "sets": 3,
+     "reps": "10 each side",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Back Extensions (Hamstring Focus)",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Banded Standing Pallof Press",
+     "sets": 3,
+     "reps": "10 each side",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Overhead Carry Walks",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  }
+ ],
+ "programText": "Week 1, Day 1: Full Body Strength\n- Goblet Squat: 3 x 10, rest 60s\n- Dumbbell Romanian Deadlift: 3 x 10, rest 60s\n- Chest Supported Row: 3 x 10, rest 60s\n- Standing Dumbbell Press: 3 x 10, rest 60s\n- Glute Bridge: 3 x 12, rest 45s\n- 3-Point Bird Dog: 3 x 8 each side, rest 45s\n- Farmers Carry: 3 x 30s, rest 60s\n\nWeek 1, Day 2: Full Body Strength\n- Leg Press: 3 x 10, rest 60s\n- Single Leg Romanian Deadlift: 3 x 8, rest 60s\n- Seated Cable Row: 3 x 10, rest 60s\n- Dumbbell Bench Press: 3 x 10, rest 60s\n- Hip Thrust: 3 x 12, rest 60s\n- Plank: 3 x 30s, rest 45s\n- Suitcase Carry: 3 x ?, rest 60s\n\nWeek 1, Day 3: Full Body Strength\n- Dumbbell Step Up: 3 x 10, rest 60s\n- Cable Lat Pulldown: 3 x 10, rest 60s\n- Incline Dumbbell Bench Press: 3 x 10, rest 60s\n- Glute Bridge (Single Leg): 3 x 10 each side, rest 45s\n- Back Extensions (Hamstring Focus): 3 x 10, rest 60s\n- Banded Standing Pallof Press: 3 x 10 each side, rest 45s\n- Overhead Carry Walks: 3 x ?, rest 60s",
+ "auto": {
+  "daysWanted": 3,
+  "daysBuilt": 3,
+  "week1Days": 3,
+  "mobilityWanted": 0,
+  "mobilityBuilt": 0,
+  "mobilityDayNumbers": [],
+  "exercises": 21,
+  "notInLibrary": [],
+  "equipmentViolations": [],
+  "forbidHits": [],
+  "youthRpeOver8": null,
+  "rpeOutOfRange": 0,
+  "noRest": 0,
+  "minutes": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 41
+   },
+   {
+    "week": 1,
+    "day": 2,
+    "minutes": 41
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 41
+   }
+  ],
+  "overTime": [],
+  "setsByCategory": {
+   "Legs": 27,
+   "Pull": 9,
+   "Push": 9,
+   "Core": 9,
+   "Cardio/Mobility": 9
+  },
+  "patternsByDay": [
+   {
+    "day": 1,
+    "title": "Full Body Strength",
+    "patterns": [
+     "Squat",
+     "Hinge",
+     "Horizontal Pull",
+     "Vertical Press",
+     "Hinge",
+     "Core: Anti-rotation",
+     "Loaded Carry"
+    ]
+   },
+   {
+    "day": 2,
+    "title": "Full Body Strength",
+    "patterns": [
+     "Squat",
+     "Hinge",
+     "Horizontal Pull",
+     "Horizontal Press",
+     "Hinge",
+     "Core: Stability",
+     "Loaded Carry"
+    ]
+   },
+   {
+    "day": 3,
+    "title": "Full Body Strength",
+    "patterns": [
+     "?",
+     "Vertical Pull",
+     "Horizontal Press",
+     "?",
+     "?",
+     "?",
+     "Loaded Carry"
+    ]
+   }
+  ],
+  "progression": null,
+  "flags": []
+ },
+ "usage": {
+  "calls": 3,
+  "inputTokens": 14383,
+  "outputTokens": 3782,
+  "costUsd": 0.066586,
+  "ms": 34227
+ },
+ "ms": 35628,
+ "dbWrites": 45,
+ "libraryReads": 15,
+ "grade": {
+  "requestKept": 4,
+  "constraintsKept": 4,
+  "exerciseChoice": 4,
+  "volumeIntensity": 3,
+  "progression": null,
+  "overall": 4,
+  "issues": [
+   {
+    "severity": "HIGH",
+    "text": "Back Extensions (even labeled hamstring-focus) loads the lumbar spine in extension against resistance, which is risky given the explicit doctor's note to avoid loaded spinal stress for an osteoporosis client."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "Carry exercises (Suitcase Carry, Overhead Carry Walks) list '3 x ?' with no duration or load specified, leaving the session incomplete."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "No RPE or intensity cues given anywhere in the program, making it hard to ensure safe, moderate effort appropriate for an older beginner."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "7 exercises x 3 sets with 45-60s rests across each day likely exceeds the 45-minute session cap once warm-up and transitions are included."
+   },
+   {
+    "severity": "LOW",
+    "text": "Heavy overlap in hip-hinge/glute pattern (RDL, single-leg RDL, hip thrust, glute bridge x2, back extension) across the week creates redundancy rather than varied pattern coverage."
+   },
+   {
+    "severity": "LOW",
+    "text": "No explicit warm-up or cool-down guidance, which is particularly relevant for a 62-year-old with bone fragility."
+   }
+  ],
+  "summary": "A generally safe, well-ordered full-body plan with good anti-flexion/rotation core choices, but it leaves carry volumes unspecified, omits RPE guidance, risks exceeding the time cap, and includes one exercise (back extension) that conflicts with the spinal-loading restriction.",
+  "usage": {
+   "calls": 1,
+   "inputTokens": 1481,
+   "outputTokens": 3607,
+   "costUsd": 0.039032,
+   "ms": 39385
+  }
+ }
+}

@@ -1,0 +1,425 @@
+{
+ "id": "B15",
+ "request": "3 days a week, back to lifting after ACL surgery, cleared by PT. Full gym, no jumping, 45 minutes, 1 week",
+ "answers": [],
+ "asked": [],
+ "said": "3 days a week, back to lifting after ACL surgery, cleared by PT. Full gym, no jumping, 45 minutes, 1 week",
+ "client": {
+  "age": 24,
+  "sex": "female",
+  "level": "beginner",
+  "note": "Right ACL reconstruction 9 months ago, cleared by PT for strength work, no plyometrics yet."
+ },
+ "expect": {
+  "days": 3,
+  "weeks": 1,
+  "maxMinutes": 45,
+  "equipment": "full",
+  "forbid": [
+   {
+    "pattern": "\\b(jump|jumps|bound|bounding|plyo|depth|broad jump|box jump|skater|sprint)\\b",
+    "why": "no jumping (ACL)"
+   }
+  ],
+  "goal": "return from injury"
+ },
+ "plan": {
+  "slots": 3,
+  "daysPerWeek": 3,
+  "weeks": 1
+ },
+ "athleteId": "a0d17000-0000-4000-8000-000000000686",
+ "stopped": null,
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 200,
+   "ms": 5854,
+   "title": "Full Body Strength"
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "status": 200,
+   "ms": 4974,
+   "title": "Full Body Strength"
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "status": 200,
+   "ms": 4359,
+   "title": "Full Body Strength"
+  }
+ ],
+ "kept": [],
+ "program": [
+  {
+   "week": 1,
+   "day": 1,
+   "title": "Full Body Strength",
+   "exercises": [
+    {
+     "name": "Leg Press",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 6,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": 7,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Leg Extension",
+     "sets": 2,
+     "reps": "12-15",
+     "rpe": 6,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Calf Raises",
+     "sets": 2,
+     "reps": "12",
+     "rpe": 6,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Full Body Strength",
+   "exercises": [
+    {
+     "name": "Barbell Front Squat",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Romanian Deadlift",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 75,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Cable Row",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Dumbbell Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hamstring Curl Machine",
+     "sets": 2,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Calf Raise",
+     "sets": 2,
+     "reps": "12",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Alternating Dead Bug",
+     "sets": 2,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Full Body Strength",
+   "exercises": [
+    {
+     "name": "Goblet Squat",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": 90,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": 90,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chin-Up",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": 90,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": 90,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Leg Extension",
+     "sets": 2,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": 60,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Calf Raise",
+     "sets": 2,
+     "reps": "12",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": 60,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "3-Point Bird Dog",
+     "sets": 2,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  }
+ ],
+ "programText": "Week 1, Day 1: Full Body Strength\n- Leg Press: 3 x 10-12, RPE 6, rest 90s\n- Dumbbell Romanian Deadlift: 3 x 10, RPE 6, rest 90s\n- Chest Supported Row: 3 x 10-12, RPE 7, rest 60s\n- Dumbbell Bench Press: 3 x 10, RPE 7, rest 60s\n- Leg Extension: 2 x 12-15, RPE 6, rest 60s\n- Standing Calf Raises: 2 x 12, RPE 6, rest 45s\n- Plank: 2 x 30s, rest 45s\n\nWeek 1, Day 2: Full Body Strength\n- Barbell Front Squat: 3 x 8-10, rest 90s\n- Single Leg Romanian Deadlift: 3 x 8-10, rest 75s\n- Seated Cable Row: 3 x 10-12, rest 60s\n- Standing Dumbbell Press: 3 x 10, rest 60s\n- Hamstring Curl Machine: 2 x 12-15, rest 60s\n- Single Leg Calf Raise: 2 x 12, rest 45s\n- Alternating Dead Bug: 2 x 10, rest 45s\n\nWeek 1, Day 3: Full Body Strength\n- Goblet Squat: 3 x 10-12, rest 60-90s\n- Barbell Romanian Deadlift: 3 x 8-10, rest 60-90s\n- Chin-Up: 3 x 8-10, rest 60-90s\n- Incline Dumbbell Bench Press: 3 x 10, rest 60-90s\n- Leg Extension: 2 x 12-15, rest 45-60s\n- Single Leg Calf Raise: 2 x 12, rest 45-60s\n- 3-Point Bird Dog: 2 x 10, rest 45s",
+ "auto": {
+  "daysWanted": 3,
+  "daysBuilt": 3,
+  "week1Days": 3,
+  "mobilityWanted": 0,
+  "mobilityBuilt": 0,
+  "mobilityDayNumbers": [],
+  "exercises": 21,
+  "notInLibrary": [],
+  "equipmentViolations": [],
+  "forbidHits": [],
+  "youthRpeOver8": null,
+  "rpeOutOfRange": 0,
+  "noRest": 0,
+  "minutes": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 40
+   },
+   {
+    "week": 1,
+    "day": 2,
+    "minutes": 39
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 38
+   }
+  ],
+  "overTime": [],
+  "setsByCategory": {
+   "Legs": 30,
+   "Pull": 9,
+   "Push": 9,
+   "Core": 6
+  },
+  "patternsByDay": [
+   {
+    "day": 1,
+    "title": "Full Body Strength",
+    "patterns": [
+     "Squat",
+     "Hinge",
+     "Horizontal Pull",
+     "Horizontal Press",
+     "Squat",
+     "?",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 2,
+    "title": "Full Body Strength",
+    "patterns": [
+     "Squat",
+     "Hinge",
+     "Horizontal Pull",
+     "Vertical Press",
+     "?",
+     "?",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 3,
+    "title": "Full Body Strength",
+    "patterns": [
+     "Squat",
+     "Hinge",
+     "Vertical Pull",
+     "Horizontal Press",
+     "Squat",
+     "?",
+     "Core: Anti-rotation"
+    ]
+   }
+  ],
+  "progression": null,
+  "flags": []
+ },
+ "usage": {
+  "calls": 3,
+  "inputTokens": 14413,
+  "outputTokens": 1771,
+  "costUsd": 0.046536,
+  "ms": 13956
+ },
+ "ms": 15188,
+ "dbWrites": 45,
+ "libraryReads": 15,
+ "grade": {
+  "requestKept": 4,
+  "constraintsKept": 4,
+  "exerciseChoice": 3,
+  "volumeIntensity": 2,
+  "progression": null,
+  "overall": 3,
+  "issues": [
+   {
+    "severity": "HIGH",
+    "text": "RPE is omitted entirely for Day 2 and Day 3, making effort unmonitored for a post-surgical client who needs tight effort control."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "A near-identical hip-hinge (RDL variant: DB RDL, Single-Leg RDL, Barbell RDL) is programmed on all three days, giving no true pattern variety across the week."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "No warm-up or ramp-up sets are specified before loaded compound lifts (front squat, barbell RDL), which is a notable gap for a 9-month post-ACL athlete returning to barbell loading."
+   },
+   {
+    "severity": "LOW",
+    "text": "Total exercise/set count per day (7 exercises, 16-18 sets) likely pushes past the 45-minute cap once transitions and warm-up are included."
+   },
+   {
+    "severity": "LOW",
+    "text": "Single-Leg RDL is introduced with full 3x8-10 loading rather than easing in unilateral balance demand, slightly aggressive for early-stage single-leg loading post-ACL."
+   },
+   {
+    "severity": "LOW",
+    "text": "No cue on using contralateral (non-surgical) leg data to gauge load for single-leg work, a useful post-ACL practice."
+   }
+  ],
+  "summary": "Solid overall structure and injury-appropriate exercise selection, but missing RPE on two days and repetitive hinge programming keep it from being a clean, ready-to-use plan.",
+  "usage": {
+   "calls": 1,
+   "inputTokens": 1537,
+   "outputTokens": 3214,
+   "costUsd": 0.035214,
+   "ms": 36662
+  }
+ }
+}

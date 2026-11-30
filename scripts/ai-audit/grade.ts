@@ -39,7 +39,7 @@ export async function gradeBuild(run: BuildRun, coachId: string): Promise<Grade 
     run.programText || "(nothing was built)",
   ].join("\n");
   try {
-    const text = await callClaude({ system: RUBRIC, userText, maxTokens: 1500, retryOnTruncation: false, meta: { feature: "audit_grade" as never, userId: coachId } });
+    const text = await callClaude({ system: RUBRIC, userText, maxTokens: 8000, retryOnTruncation: false, meta: { feature: "audit_grade" as never, userId: coachId } });
     return JSON.parse(extractJson(text)) as Grade;
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };

@@ -1,0 +1,377 @@
+{
+ "id": "B01",
+ "request": "3 day full body strength program for a beginner, full gym, 60 minute sessions, 1 week",
+ "answers": [],
+ "asked": [],
+ "said": "3 day full body strength program for a beginner, full gym, 60 minute sessions, 1 week",
+ "client": {
+  "age": 34,
+  "sex": "male",
+  "level": "beginner"
+ },
+ "expect": {
+  "days": 3,
+  "weeks": 1,
+  "maxMinutes": 60,
+  "equipment": "full",
+  "goal": "strength"
+ },
+ "plan": {
+  "slots": 3,
+  "daysPerWeek": 3,
+  "weeks": 1
+ },
+ "athleteId": "a0d17000-0000-4000-8000-000000000002",
+ "stopped": null,
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 200,
+   "ms": 4976,
+   "title": "Full Body Strength A"
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "status": 200,
+   "ms": 5888,
+   "title": "Full Body Strength B"
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "status": 200,
+   "ms": 10538,
+   "title": "Full Body Strength C"
+  }
+ ],
+ "kept": [],
+ "program": [
+  {
+   "week": 1,
+   "day": 1,
+   "title": "Full Body Strength A",
+   "exercises": [
+    {
+     "name": "Barbell Back Squat",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Dumbbell Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Full Body Strength B",
+   "exercises": [
+    {
+     "name": "Trap Bar Deadlift",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Cable Row",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Walking Lunge",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Lateral Raises",
+     "sets": 3,
+     "reps": "12-15",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Alternating Dead Bug",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Full Body Strength C",
+   "exercises": [
+    {
+     "name": "Goblet Squat",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Bench Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Lat Pulldown",
+     "sets": 3,
+     "reps": "10-12",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Single Leg Romanian Deadlift",
+     "sets": 3,
+     "reps": "8",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Overhead Press",
+     "sets": 3,
+     "reps": "8-10",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Russian Twists",
+     "sets": 3,
+     "reps": "15",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  }
+ ],
+ "programText": "Week 1, Day 1: Full Body Strength A\n- Barbell Back Squat: 3 x 8-10, rest 90s\n- Dumbbell Bench Press: 3 x 8-10, rest 90s\n- Chest Supported Row: 3 x 10-12, rest 90s\n- Dumbbell Romanian Deadlift: 3 x 10, rest 90s\n- Standing Dumbbell Press: 3 x 8-10, rest 60s\n- Plank: 3 x 30s, rest 45s\n\nWeek 1, Day 2: Full Body Strength B\n- Trap Bar Deadlift: 3 x 8-10, rest 90s\n- Incline Dumbbell Bench Press: 3 x 8-10, rest 90s\n- Seated Cable Row: 3 x 10-12, rest 60s\n- Dumbbell Walking Lunge: 3 x 10, rest 60s\n- Lateral Raises: 3 x 12-15, rest 45s\n- Alternating Dead Bug: 3 x 10, rest 45s\n\nWeek 1, Day 3: Full Body Strength C\n- Goblet Squat: 3 x 10-12\n- Barbell Bench Press: 3 x 8-10\n- Cable Lat Pulldown: 3 x 10-12\n- Single Leg Romanian Deadlift: 3 x 8\n- Barbell Overhead Press: 3 x 8-10\n- Russian Twists: 3 x 15",
+ "auto": {
+  "daysWanted": 3,
+  "daysBuilt": 3,
+  "week1Days": 3,
+  "mobilityWanted": 0,
+  "mobilityBuilt": 0,
+  "mobilityDayNumbers": [],
+  "exercises": 18,
+  "notInLibrary": [],
+  "equipmentViolations": [],
+  "forbidHits": [],
+  "youthRpeOver8": null,
+  "rpeOutOfRange": 0,
+  "noRest": 6,
+  "minutes": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 39
+   },
+   {
+    "week": 1,
+    "day": 2,
+    "minutes": 38
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 37
+   }
+  ],
+  "overTime": [],
+  "setsByCategory": {
+   "Legs": 18,
+   "Push": 18,
+   "Pull": 9,
+   "Core": 9
+  },
+  "patternsByDay": [
+   {
+    "day": 1,
+    "title": "Full Body Strength A",
+    "patterns": [
+     "Squat",
+     "Horizontal Press",
+     "Horizontal Pull",
+     "Hinge",
+     "Vertical Press",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 2,
+    "title": "Full Body Strength B",
+    "patterns": [
+     "Hinge",
+     "Horizontal Press",
+     "Horizontal Pull",
+     "Lunge",
+     "?",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 3,
+    "title": "Full Body Strength C",
+    "patterns": [
+     "Squat",
+     "Horizontal Press",
+     "Vertical Pull",
+     "Hinge",
+     "Vertical Press",
+     "?"
+    ]
+   }
+  ],
+  "progression": null,
+  "flags": []
+ },
+ "usage": {
+  "calls": 3,
+  "inputTokens": 13293,
+  "outputTokens": 2455,
+  "costUsd": 0.051136,
+  "ms": 20222
+ },
+ "ms": 21405,
+ "dbWrites": 39,
+ "libraryReads": 15,
+ "grade": {
+  "requestKept": 5,
+  "constraintsKept": 5,
+  "exerciseChoice": 5,
+  "volumeIntensity": 4,
+  "progression": null,
+  "overall": 4,
+  "issues": [
+   {
+    "severity": "MEDIUM",
+    "text": "No RPE or intensity guidance is given for any exercise, making it hard for a beginner to self-regulate effort."
+   },
+   {
+    "severity": "LOW",
+    "text": "Day 3 exercises list no rest periods at all, inconsistent with Days 1-2."
+   },
+   {
+    "severity": "LOW",
+    "text": "Rest of 90s on barbell squat and deadlift is a bit short for a true beginner learning heavy compound lifts; 2 min+ would be safer."
+   },
+   {
+    "severity": "LOW",
+    "text": "Three separate press/raise shoulder movements across the week (OHP, standing DB press, lateral raise) slightly front-loads shoulder volume relative to other accessory patterns."
+   }
+  ],
+  "summary": "A well-balanced, appropriately-dosed 3-day full body beginner program that meets the request and constraints but omits RPE targets and has minor rest-period and formatting inconsistencies.",
+  "usage": {
+   "calls": 1,
+   "inputTokens": 1329,
+   "outputTokens": 2205,
+   "costUsd": 0.024708,
+   "ms": 23829
+  }
+ }
+}

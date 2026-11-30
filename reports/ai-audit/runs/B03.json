@@ -1,0 +1,620 @@
+{
+ "id": "B03",
+ "request": "I want a 5 day split, 3 days a week full body and on the days in between core, cardio and mobility. Full gym, 60 minutes, 1 week",
+ "answers": [],
+ "asked": [],
+ "said": "I want a 5 day split, 3 days a week full body and on the days in between core, cardio and mobility. Full gym, 60 minutes, 1 week",
+ "client": {
+  "age": 41,
+  "sex": "male",
+  "level": "intermediate"
+ },
+ "expect": {
+  "days": 5,
+  "weeks": 1,
+  "mobilityDays": 2,
+  "maxMinutes": 60,
+  "equipment": "full",
+  "goal": "general"
+ },
+ "plan": {
+  "slots": 5,
+  "daysPerWeek": 5,
+  "weeks": 1
+ },
+ "athleteId": "a0d17000-0000-4000-8000-000000000153",
+ "stopped": null,
+ "dayLog": [
+  {
+   "week": 1,
+   "day": 1,
+   "status": 200,
+   "ms": 8621,
+   "title": "Full Body"
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "status": 200,
+   "ms": 5881,
+   "title": "Core, Cardio & Mobility"
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "status": 200,
+   "ms": 8482,
+   "title": "Full Body"
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "status": 200,
+   "ms": 6916,
+   "title": "Core, Cardio & Mobility"
+  },
+  {
+   "week": 1,
+   "day": 5,
+   "status": 200,
+   "ms": 7684,
+   "title": "Full Body"
+  }
+ ],
+ "kept": [],
+ "program": [
+  {
+   "week": 1,
+   "day": 1,
+   "title": "Full Body",
+   "exercises": [
+    {
+     "name": "Barbell Back Squat",
+     "sets": 4,
+     "reps": "6",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Bench Press",
+     "sets": 4,
+     "reps": "8",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Bent Over Barbell Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Overhead Press",
+     "sets": 3,
+     "reps": "8",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chin-Up",
+     "sets": 3,
+     "reps": "8",
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 45,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "title": "Core, Cardio & Mobility",
+   "exercises": [
+    {
+     "name": "Rowing Machine",
+     "sets": 1,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 600,
+     "weight": null
+    },
+    {
+     "name": "Cat Cow",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Thoracic Extension (Quadruped)",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 45,
+     "weight": null
+    },
+    {
+     "name": "Alternating Dead Bug",
+     "sets": 3,
+     "reps": "12",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Cable Standing Pallof Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hip CARs",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": 30,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Foam Rolling",
+     "sets": 1,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 300,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 3,
+   "title": "Full Body",
+   "exercises": [
+    {
+     "name": "Trap Bar Deadlift",
+     "sets": 4,
+     "reps": "6",
+     "rpe": null,
+     "restSec": 120,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Incline Dumbbell Bench Press",
+     "sets": 4,
+     "reps": "8",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Seated Cable Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Walking Lunge",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Standing Dumbbell Press",
+     "sets": 3,
+     "reps": "8",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Pull-Up",
+     "sets": 3,
+     "reps": "8",
+     "rpe": null,
+     "restSec": 90,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hollow Body Hold",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 60,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 4,
+   "title": "Core, Cardio & Mobility",
+   "exercises": [
+    {
+     "name": "Assault Bike",
+     "sets": 1,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 600,
+     "weight": null
+    },
+    {
+     "name": "Cat Camel",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Thoracic Rotation Stretch (Lunge)",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "3-Point Bird Dog",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Banded Standing Pallof Press",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hollow Body Hold",
+     "sets": 3,
+     "reps": null,
+     "rpe": null,
+     "restSec": 45,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Hip CARs",
+     "sets": 2,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 30,
+     "weight": null
+    },
+    {
+     "name": "Foam Rolling",
+     "sets": 1,
+     "reps": null,
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": 300,
+     "weight": null
+    }
+   ]
+  },
+  {
+   "week": 1,
+   "day": 5,
+   "title": "Full Body",
+   "exercises": [
+    {
+     "name": "Barbell Front Squat",
+     "sets": 4,
+     "reps": "6",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Dumbbell Bench Press",
+     "sets": 4,
+     "reps": "8",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Chest Supported Row",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Barbell Romanian Deadlift",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Push Press",
+     "sets": 3,
+     "reps": "8",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Weighted Pull Ups",
+     "sets": 3,
+     "reps": "8",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    },
+    {
+     "name": "Hanging Leg Raise",
+     "sets": 3,
+     "reps": "10",
+     "rpe": null,
+     "restSec": null,
+     "restMaxSec": null,
+     "timeSec": null,
+     "weight": null
+    }
+   ]
+  }
+ ],
+ "programText": "Week 1, Day 1: Full Body\n- Barbell Back Squat: 4 x 6, rest 90s\n- Barbell Bench Press: 4 x 8, rest 90s\n- Bent Over Barbell Row: 3 x 10, rest 60s\n- Dumbbell Romanian Deadlift: 3 x 10, rest 60s\n- Barbell Overhead Press: 3 x 8, rest 60s\n- Chin-Up: 3 x 8, rest 60s\n- Plank: 3 x 45s, rest 45s\n\nWeek 1, Day 2: Core, Cardio & Mobility\n- Rowing Machine: 1 x 600s\n- Cat Cow: 2 x 30s, rest 30s\n- Thoracic Extension (Quadruped): 2 x 30s, rest 30s\n- Plank: 3 x 45s, rest 45s\n- Alternating Dead Bug: 3 x 12, rest 45s\n- Cable Standing Pallof Press: 3 x 10, rest 45s\n- Hip CARs: 2 x 30s, rest 30s\n- Foam Rolling: 1 x 300s\n\nWeek 1, Day 3: Full Body\n- Trap Bar Deadlift: 4 x 6, rest 120s\n- Incline Dumbbell Bench Press: 4 x 8, rest 90s\n- Seated Cable Row: 3 x 10, rest 90s\n- Dumbbell Walking Lunge: 3 x 10, rest 90s\n- Standing Dumbbell Press: 3 x 8, rest 90s\n- Pull-Up: 3 x 8, rest 90s\n- Hollow Body Hold: 3 x 30s, rest 60s\n\nWeek 1, Day 4: Core, Cardio & Mobility\n- Assault Bike: 1 x 600s\n- Cat Camel: 2 x 30s\n- Thoracic Rotation Stretch (Lunge): 2 x 30s\n- 3-Point Bird Dog: 3 x 10, rest 45s\n- Banded Standing Pallof Press: 3 x 10, rest 45s\n- Hollow Body Hold: 3 x 30s, rest 45s\n- Hip CARs: 2 x 30s\n- Foam Rolling: 1 x 300s\n\nWeek 1, Day 5: Full Body\n- Barbell Front Squat: 4 x 6\n- Dumbbell Bench Press: 4 x 8\n- Chest Supported Row: 3 x 10\n- Barbell Romanian Deadlift: 3 x 10\n- Push Press: 3 x 8\n- Weighted Pull Ups: 3 x 8\n- Hanging Leg Raise: 3 x 10",
+ "auto": {
+  "daysWanted": 5,
+  "daysBuilt": 5,
+  "week1Days": 5,
+  "mobilityWanted": 2,
+  "mobilityBuilt": 2,
+  "mobilityDayNumbers": [
+   2,
+   4
+  ],
+  "exercises": 37,
+  "notInLibrary": [],
+  "equipmentViolations": [],
+  "forbidHits": [],
+  "youthRpeOver8": null,
+  "rpeOutOfRange": 0,
+  "noRest": 7,
+  "minutes": [
+   {
+    "week": 1,
+    "day": 1,
+    "minutes": 46
+   },
+   {
+    "week": 1,
+    "day": 2,
+    "minutes": 47
+   },
+   {
+    "week": 1,
+    "day": 3,
+    "minutes": 51
+   },
+   {
+    "week": 1,
+    "day": 4,
+    "minutes": 47
+   },
+   {
+    "week": 1,
+    "day": 5,
+    "minutes": 43
+   }
+  ],
+  "overTime": [],
+  "setsByCategory": {
+   "Legs": 21,
+   "Push": 21,
+   "Pull": 18,
+   "Core": 9
+  },
+  "patternsByDay": [
+   {
+    "day": 1,
+    "title": "Full Body",
+    "patterns": [
+     "Squat",
+     "Horizontal Press",
+     "Horizontal Pull",
+     "Hinge",
+     "Vertical Press",
+     "Vertical Pull",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 3,
+    "title": "Full Body",
+    "patterns": [
+     "Hinge",
+     "Horizontal Press",
+     "Horizontal Pull",
+     "Lunge",
+     "Vertical Press",
+     "Vertical Pull",
+     "Core: Stability"
+    ]
+   },
+   {
+    "day": 5,
+    "title": "Full Body",
+    "patterns": [
+     "Squat",
+     "Horizontal Press",
+     "Horizontal Pull",
+     "Hinge",
+     "Vertical Press",
+     "?",
+     "Core: Flexion"
+    ]
+   }
+  ],
+  "progression": null,
+  "flags": []
+ },
+ "usage": {
+  "calls": 5,
+  "inputTokens": 22839,
+  "outputTokens": 4321,
+  "costUsd": 0.088888,
+  "ms": 35436
+ },
+ "ms": 37585,
+ "dbWrites": 79,
+ "libraryReads": 21,
+ "grade": {
+  "requestKept": 5,
+  "constraintsKept": 5,
+  "exerciseChoice": 5,
+  "volumeIntensity": 3,
+  "progression": null,
+  "overall": 4,
+  "issues": [
+   {
+    "severity": "MEDIUM",
+    "text": "No RPE or effort target is specified for any exercise, leaving intensity undefined for an intermediate lifter."
+   },
+   {
+    "severity": "MEDIUM",
+    "text": "Day 3 and Day 5 have 6-7 exercises with 90-120s rests, which may exceed the 60-minute cap once warm-up and transitions are counted."
+   },
+   {
+    "severity": "LOW",
+    "text": "Back/horizontal-pull volume (~9 sets/week) sits at the low end for an intermediate hypertrophy-style full body program."
+   },
+   {
+    "severity": "LOW",
+    "text": "RDL appears in two of three full-body days (Day1 DB RDL, Day5 Barbell RDL), slightly redundant hinge pattern repetition."
+   },
+   {
+    "severity": "LOW",
+    "text": "Heavy squat/bench pressed at only 90s rest is a bit short for true strength-focused 4x6-8 compound work (2-3min typical)."
+   },
+   {
+    "severity": "LOW",
+    "text": "No explicit warm-up sets or ramp-up prescribed before heavy compound lifts."
+   }
+  ],
+  "summary": "A well-structured, balanced 5-day split that hits the requested format and equipment, but omits RPE targets and runs tight on time/volume precision for an intermediate lifter.",
+  "usage": {
+   "calls": 1,
+   "inputTokens": 1771,
+   "outputTokens": 2961,
+   "costUsd": 0.033152,
+   "ms": 32437
+  }
+ }
+}

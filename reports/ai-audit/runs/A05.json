@@ -1,0 +1,1035 @@
+{
+ "id": "A05",
+ "title": "Messy text: 2 weeks, exercises not in the library",
+ "format": "messy",
+ "path": "/api/ai/parse-workout",
+ "input": "WK 1\nD1 STRENGTH\nA) SSB Squat 4x6 @RPE7 r:3m\nB) Pendlay Row 3x8-10 @RPE7 r:2m\nC) Sumo DL 3x10-12 @RPE8 r:90s\nD) Reverse Hypers 3x10-12 @RPE8 r:90s\nE) Sled Push 3x40s r:1m\n\nD2 ATHLETIC\nA) Box Jumps 4x6 @RPE7 r:3m\nB) Trap Bar DL 3x8-10 @RPE7 r:2m\nC) DB Bench Press 3x10-12 @RPE8 r:90s\nD) Chest Sup. Row 3x10-12 @RPE8 r:90s\nE) Copenhagen 3x20s r:1m\nF) KB Swings 3x10-12 @RPE8 r:90s\n\nWK 2\nD1 STRENGTH\nA) SSB Squat 4x6 @RPE7 r:3m\nB) Pendlay Row 3x8-10 @RPE7 r:2m\nC) Sumo DL 3x10-12 @RPE8 r:90s\nD) Reverse Hypers 3x10-12 @RPE8 r:90s\nE) Sled Push 3x40s r:1m\n\nD2 ATHLETIC\nA) Box Jumps 4x6 @RPE7 r:3m\nB) Trap Bar DL 3x8-10 @RPE7 r:2m\nC) DB Bench Press 3x10-12 @RPE8 r:90s\nD) Chest Sup. Row 3x10-12 @RPE8 r:90s\nE) Copenhagen 3x20s r:1m\nF) KB Swings 3x10-12 @RPE8 r:90s\n",
+ "fileName": "messy_text_2_weeks_exercises_not_in_the_.txt",
+ "error": null,
+ "neededColumnPick": false,
+ "parts": 1,
+ "warnings": [],
+ "rowsRead": 22,
+ "rows": [
+  {
+   "week": "Week 1",
+   "day": "D1",
+   "exerciseName": "SSB Squat",
+   "sets": 4,
+   "reps": "6",
+   "weight": null,
+   "rpe": 7,
+   "rest": "3m",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "D1",
+   "exerciseName": "Pendlay Row",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 7,
+   "rest": "2m",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "D1",
+   "exerciseName": "Sumo DL",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90s",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "D1",
+   "exerciseName": "Reverse Hypers",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90s",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "D1",
+   "exerciseName": "Sled Push",
+   "sets": 3,
+   "reps": null,
+   "weight": null,
+   "rpe": null,
+   "rest": "1m",
+   "timeSeconds": 40
+  },
+  {
+   "week": "Week 1",
+   "day": "D2",
+   "exerciseName": "Box Jumps",
+   "sets": 4,
+   "reps": "6",
+   "weight": null,
+   "rpe": 7,
+   "rest": "3m",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "D2",
+   "exerciseName": "Trap Bar DL",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 7,
+   "rest": "2m",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "D2",
+   "exerciseName": "DB Bench Press",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90s",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "D2",
+   "exerciseName": "Chest Sup. Row",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90s",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 1",
+   "day": "D2",
+   "exerciseName": "Copenhagen",
+   "sets": 3,
+   "reps": null,
+   "weight": null,
+   "rpe": null,
+   "rest": "1m",
+   "timeSeconds": 20
+  },
+  {
+   "week": "Week 1",
+   "day": "D2",
+   "exerciseName": "KB Swings",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90s",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "D1",
+   "exerciseName": "SSB Squat",
+   "sets": 4,
+   "reps": "6",
+   "weight": null,
+   "rpe": 7,
+   "rest": "3m",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "D1",
+   "exerciseName": "Pendlay Row",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 7,
+   "rest": "2m",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "D1",
+   "exerciseName": "Sumo DL",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90s",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "D1",
+   "exerciseName": "Reverse Hypers",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90s",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "D1",
+   "exerciseName": "Sled Push",
+   "sets": 3,
+   "reps": null,
+   "weight": null,
+   "rpe": null,
+   "rest": "1m",
+   "timeSeconds": 40
+  },
+  {
+   "week": "Week 2",
+   "day": "D2",
+   "exerciseName": "Box Jumps",
+   "sets": 4,
+   "reps": "6",
+   "weight": null,
+   "rpe": 7,
+   "rest": "3m",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "D2",
+   "exerciseName": "Trap Bar DL",
+   "sets": 3,
+   "reps": "8-10",
+   "weight": null,
+   "rpe": 7,
+   "rest": "2m",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "D2",
+   "exerciseName": "DB Bench Press",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90s",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "D2",
+   "exerciseName": "Chest Sup. Row",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90s",
+   "timeSeconds": null
+  },
+  {
+   "week": "Week 2",
+   "day": "D2",
+   "exerciseName": "Copenhagen",
+   "sets": 3,
+   "reps": null,
+   "weight": null,
+   "rpe": null,
+   "rest": "1m",
+   "timeSeconds": 20
+  },
+  {
+   "week": "Week 2",
+   "day": "D2",
+   "exerciseName": "KB Swings",
+   "sets": 3,
+   "reps": "10-12",
+   "weight": null,
+   "rpe": 8,
+   "rest": "90s",
+   "timeSeconds": null
+  }
+ ],
+ "resolutions": [
+  {
+   "raw": "SSB Squat",
+   "final": "SSB Squat",
+   "confidence": "none",
+   "score": 0.3333333333333333,
+   "asksCoach": false,
+   "inLibrary": false
+  },
+  {
+   "raw": "Pendlay Row",
+   "final": "Pendlay Row",
+   "confidence": "none",
+   "score": 0.3333333333333333,
+   "asksCoach": false,
+   "inLibrary": false
+  },
+  {
+   "raw": "Sumo DL",
+   "final": "Sumo DL",
+   "confidence": "none",
+   "score": 0.3333333333333333,
+   "asksCoach": false,
+   "inLibrary": false
+  },
+  {
+   "raw": "Reverse Hypers",
+   "final": "Reverse Hypers",
+   "confidence": "none",
+   "score": 0.25,
+   "asksCoach": false,
+   "inLibrary": false
+  },
+  {
+   "raw": "Sled Push",
+   "final": "Sled Push",
+   "confidence": "none",
+   "score": 0.3333333333333333,
+   "asksCoach": false,
+   "inLibrary": false
+  },
+  {
+   "raw": "Box Jumps",
+   "final": "Box Jump",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Trap Bar DL",
+   "final": "Trap Bar DL",
+   "confidence": "none",
+   "score": 0.5,
+   "asksCoach": false,
+   "inLibrary": false
+  },
+  {
+   "raw": "DB Bench Press",
+   "final": "Dumbbell Bench Press",
+   "confidence": "exact",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  },
+  {
+   "raw": "Chest Sup. Row",
+   "final": "Chest Sup. Row",
+   "confidence": "none",
+   "score": 0.5,
+   "asksCoach": false,
+   "inLibrary": false
+  },
+  {
+   "raw": "Copenhagen",
+   "final": "Copenhagen",
+   "confidence": "none",
+   "score": 0.5,
+   "asksCoach": false,
+   "inLibrary": false
+  },
+  {
+   "raw": "KB Swings",
+   "final": "Kettlebell Swing",
+   "confidence": "fuzzy",
+   "score": 1,
+   "asksCoach": false,
+   "inLibrary": true
+  }
+ ],
+ "structure": {
+  "weeksWanted": 2,
+  "weeksGot": 2,
+  "daysWanted": [
+   2,
+   2
+  ],
+  "daysGot": [
+   2,
+   2
+  ]
+ },
+ "weekOk": true,
+ "dayOk": [
+  true,
+  true
+ ],
+ "exScores": [
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "SSB Squat",
+   "written": "SSB Squat",
+   "read": "SSB Squat",
+   "final": "SSB Squat",
+   "verdict": "correct_new",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Pendlay Row",
+   "written": "Pendlay Row",
+   "read": "Pendlay Row",
+   "final": "Pendlay Row",
+   "verdict": "correct_new",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Sumo DL",
+   "written": "Sumo DL",
+   "read": "Sumo DL",
+   "final": "Sumo DL",
+   "verdict": "correct_new",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Reverse Hypers",
+   "written": "Reverse Hypers",
+   "read": "Reverse Hypers",
+   "final": "Reverse Hypers",
+   "verdict": "correct_new",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 1,
+   "truth": "Sled Push",
+   "written": "Sled Push",
+   "read": "Sled Push",
+   "final": "Sled Push",
+   "verdict": "correct_new",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": null,
+    "time": 40,
+    "rest": 60,
+    "rpe": null
+   },
+   "want": {
+    "sets": 3,
+    "reps": null,
+    "time": 40,
+    "rest": 60,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Box Jump",
+   "written": "Box Jumps",
+   "read": "Box Jumps",
+   "final": "Box Jump",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Trap Bar Deadlift",
+   "written": "Trap Bar DL",
+   "read": "Trap Bar DL",
+   "final": "Trap Bar DL",
+   "verdict": "new_but_existed",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Dumbbell Bench Press",
+   "written": "DB Bench Press",
+   "read": "DB Bench Press",
+   "final": "Dumbbell Bench Press",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Chest Supported Row",
+   "written": "Chest Sup. Row",
+   "read": "Chest Sup. Row",
+   "final": "Chest Sup. Row",
+   "verdict": "new_but_existed",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Copenhagen Plank",
+   "written": "Copenhagen",
+   "read": "Copenhagen",
+   "final": "Copenhagen",
+   "verdict": "new_but_existed",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": null,
+    "time": 20,
+    "rest": 60,
+    "rpe": null
+   },
+   "want": {
+    "sets": 3,
+    "reps": null,
+    "time": 20,
+    "rest": 60,
+    "rpe": null
+   }
+  },
+  {
+   "week": 1,
+   "day": 2,
+   "truth": "Kettlebell Swing",
+   "written": "KB Swings",
+   "read": "KB Swings",
+   "final": "Kettlebell Swing",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "truth": "SSB Squat",
+   "written": "SSB Squat",
+   "read": "SSB Squat",
+   "final": "SSB Squat",
+   "verdict": "correct_new",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "truth": "Pendlay Row",
+   "written": "Pendlay Row",
+   "read": "Pendlay Row",
+   "final": "Pendlay Row",
+   "verdict": "correct_new",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "truth": "Sumo DL",
+   "written": "Sumo DL",
+   "read": "Sumo DL",
+   "final": "Sumo DL",
+   "verdict": "correct_new",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "truth": "Reverse Hypers",
+   "written": "Reverse Hypers",
+   "read": "Reverse Hypers",
+   "final": "Reverse Hypers",
+   "verdict": "correct_new",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 1,
+   "truth": "Sled Push",
+   "written": "Sled Push",
+   "read": "Sled Push",
+   "final": "Sled Push",
+   "verdict": "correct_new",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": null,
+    "time": 40,
+    "rest": 60,
+    "rpe": null
+   },
+   "want": {
+    "sets": 3,
+    "reps": null,
+    "time": 40,
+    "rest": 60,
+    "rpe": null
+   }
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "truth": "Box Jump",
+   "written": "Box Jumps",
+   "read": "Box Jumps",
+   "final": "Box Jump",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 4,
+    "reps": "6",
+    "time": null,
+    "rest": 180,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "truth": "Trap Bar Deadlift",
+   "written": "Trap Bar DL",
+   "read": "Trap Bar DL",
+   "final": "Trap Bar DL",
+   "verdict": "new_but_existed",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   },
+   "want": {
+    "sets": 3,
+    "reps": "8-10",
+    "time": null,
+    "rest": 120,
+    "rpe": 7
+   }
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "truth": "Dumbbell Bench Press",
+   "written": "DB Bench Press",
+   "read": "DB Bench Press",
+   "final": "Dumbbell Bench Press",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "truth": "Chest Supported Row",
+   "written": "Chest Sup. Row",
+   "read": "Chest Sup. Row",
+   "final": "Chest Sup. Row",
+   "verdict": "new_but_existed",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "truth": "Copenhagen Plank",
+   "written": "Copenhagen",
+   "read": "Copenhagen",
+   "final": "Copenhagen",
+   "verdict": "new_but_existed",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": null,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": null,
+    "time": 20,
+    "rest": 60,
+    "rpe": null
+   },
+   "want": {
+    "sets": 3,
+    "reps": null,
+    "time": 20,
+    "rest": 60,
+    "rpe": null
+   }
+  },
+  {
+   "week": 2,
+   "day": 2,
+   "truth": "Kettlebell Swing",
+   "written": "KB Swings",
+   "read": "KB Swings",
+   "final": "Kettlebell Swing",
+   "verdict": "right_match",
+   "asksCoach": false,
+   "sets": true,
+   "reps": true,
+   "rest": true,
+   "rpe": true,
+   "note": null,
+   "supersetAdjacent": null,
+   "got": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   },
+   "want": {
+    "sets": 3,
+    "reps": "10-12",
+    "time": null,
+    "rest": 90,
+    "rpe": 8
+   }
+  }
+ ],
+ "extraRows": 0,
+ "usage": {
+  "calls": 1,
+  "inputTokens": 1362,
+  "outputTokens": 2073,
+  "costUsd": 0.023454,
+  "ms": 14109
+ },
+ "ms": 14109
+}
