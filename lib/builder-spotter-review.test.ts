@@ -37,7 +37,7 @@ describe("MEDIUM: a day written twice (the one retry) is still one run", () => {
   it("the route counts the calls that came back, checks them, and carries them on the next token; a new run still pays once", () => {
     const route = read("app/api/ai/build-day/route.ts");
     expect(route).toContain("if (runTokenIsStale(count ?? 0, run.calls)) run = { ok: false };");
-    expect(route).toContain("    calls++;\n    const parsed = readDayResult(");
+    expect(route).toContain("    calls++;\n    const parsed = parseDayAnswer(");
     expect(route).toContain("run.ok ? run.issuedAt : startedAt, (run.ok ? run.calls : 0) + calls),");
     // the free-tier use and the allowance check are only for a new run
     const charge = route.slice(route.indexOf("if (!run.ok) {\n    const canRun"), route.indexOf("// The days already in the program"));

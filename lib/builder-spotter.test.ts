@@ -100,7 +100,8 @@ describe("the day route runs it", () => {
     expect(route).toContain("repairNote(first.spotter)].filter(Boolean)");
     expect(route).toContain("if (retryNote && elapsed <= 28_000) {");
     expect(route).toContain("takeRetry({ hard: hard.length, notes: first.spotter.length }, { hard: second.scan.filter(isHard).length, notes: second.spotter.length })");
-    expect(route.match(/await attempt\(/g)).toHaveLength(3);
+    // the first try, the cut-off retry, the unreadable-answer retry (AI audit, Nov 30), the repair retry
+    expect(route.match(/await attempt\(/g)).toHaveLength(4);
   });
   it("sends back one line per note left, with its key", () => {
     expect(route).toContain("kept: first.spotter.map((n) => ({ key: n.key, line: keptLine(n, { week, day }, result.kept ?? null), onPurpose: !!result.kept })),");

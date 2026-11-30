@@ -13,7 +13,7 @@ import { hasFlaggedMusculoskeletalConcern } from "@/lib/athlete-injury-flag";
 import { athleteAgeStatus, clampYouthRows, effectiveAgeStatus, UNKNOWN_AGE_BANNER_TEXT, YOUTH_PROMPT_BLOCK } from "@/lib/youth-block";
 import { libraryContext, rankLibrary, type LibraryItem } from "@/lib/builder-context";
 import { scanConstraints } from "@/lib/constraint-scan";
-import { parseBuildRequest } from "@/lib/ai-day-request";
+import { exerciseRangeForMinutes, parseBuildRequest, sessionMinutesFrom } from "@/lib/ai-day-request";
 import { parseRestSpan } from "@/lib/rest-time";
 import { DEFAULT_TRACKED_FIELDS } from "@/lib/exercise-fields";
 import type { TrackedField } from "@/lib/exercise-fields";
@@ -21,7 +21,7 @@ import { learnedBlock, linesFor, loadApplicableRules, toApplied } from "@/lib/le
 import { loadNotesBlock } from "@/lib/client-notes-server";
 import { loadReferenceBlock } from "@/lib/reference-context";
 import { resolveAiExerciseName, exercisesWanted, allowsRepeats, applyTimedConsistency, dedupeDay, isMobilityTitle, longDayFlag, mobilityDayPlan, mobilityDaysWanted, mobilityInstruction, mobilityRole, namedMobilityDays, planRole, plainLibraryName, ruleKey } from "@/lib/ai-day-rules";
-import { DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NOTE, buildDaySystemPrompt, buildDayUserText, checkRunToken, issueRunToken, readDayResult, runTokenIsStale, truncatedRetryTimeoutMs, type BuiltDay } from "@/lib/ai-day-run";
+import { DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NOTE, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, buildDayUserText, checkRunToken, issueRunToken, parseDayAnswer, runTokenIsStale, truncatedRetryTimeoutMs, type BuiltDay } from "@/lib/ai-day-run";
 import { FOLLOWED_PROGRAM_MESSAGE, readProgramIsFollowed } from "@/lib/ai-live-program";
 import { dayNotes, keptLine, repairNote, takeRetry, type DayLookups } from "@/lib/builder-spotter";
 import type { SpotterCategory, SpotterTier } from "@/lib/programming-spotter";
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
   // The days already in the program (so a new day knows them and does not repeat them).
   const { data: workoutRows } = await supabase
     .from("workouts")
-    .select("id, title, week_number, day_index, group_workout_exercises ( id, exercise_name, exercise_order, group_workout_exercise_sets ( target_reps, target_time_seconds ) )")
+    .select("id, title, week_number, day_index, group_workout_exercises ( id, exercise_name, exercise_order, group_workout_exercise_sets ( target_reps, target_time_seconds, target_rpe, target_rest_seconds, target_weight ) )")
     .eq("program_id", programId)
     .order("week_number", { ascending: true })
     .order("day_index", { ascending: true });
@@ -121,6 +121,20 @@ export async function POST(request: Request) {
     }
     if (exs.length > 0 && !(w.week_number === week && w.day_index === day)) built.push(entry);
   }
+  // Week 2 on: the same day of the week before, in full, to progress rather than replace (AI audit, Nov 30: week 2 swapped every lift instead of progressing them).
+  const dayBefore = week > 1 ? ((workoutRows ?? []) as any[]).find((w) => w.week_number === week - 1 && w.day_index === day && (w.group_workout_exercises ?? []).length > 0) : null;
+  const progressFrom: string | null = dayBefore
+    ? `Week ${week - 1}, Day ${day} (${dayBefore.title}): ${((dayBefore.group_workout_exercises ?? []) as any[])
+        .slice()
+        .sort((a, b) => a.exercise_order - b.exercise_order)
+        .map((e) => {
+          const sets = (e.group_workout_exercise_sets ?? []) as any[];
+          const s0 = sets[0] ?? {};
+          const dose = s0.target_time_seconds ? `${s0.target_time_seconds}s` : s0.target_reps ?? "";
+          return [`${e.exercise_name} ${sets.length || 1}x${dose}`, s0.target_rpe != null ? `RPE ${s0.target_rpe}` : null, s0.target_rest_seconds != null ? `rest ${s0.target_rest_seconds}s` : null, s0.target_weight != null ? `${s0.target_weight} lb` : null].filter(Boolean).join(", ");
+        })
+        .join("; ")}`
+    : null;
   if (mode === "build" && target?.hasExercises) {
     return NextResponse.json({ error: "That day already has exercises, so it was left as it is." }, { status: 409 });
   }
@@ -149,6 +163,10 @@ export async function POST(request: Request) {
   const daysLeft = weekRowsAll.filter((w) => w.day_index !== day && (w.group_workout_exercises ?? []).length === 0).length + 1;
   const role = mobilityPlan ? planRole(day, mobilityPlan) : mobilityRole({ wanted: wantedMobility, builtMobility, daysLeft });
   const mobilityNote = mobilityInstruction(role, mobilityPlan ? mobilityPlan.length : wantedMobility, mobilityPlan);
+  // The session length the coach gave, and how many exercises fit it (a mobility day is not held to it).
+  const sessionMinutes = sessionMinutesFrom(sayings);
+  const fits = exerciseRangeForMinutes(sessionMinutes);
+  const sessionNote = fits && role !== "must" ? `Session length: ${sessionMinutes} minutes, so about ${fits.min} to ${fits.max} exercises in this day.` : null;
 
   // The client's injury and age context, the same rules the whole-program builder follows.
   let injuryContext: string | null = null;
@@ -222,13 +240,13 @@ export async function POST(request: Request) {
     const text = await callClaude({ retryOnTruncation: false,
       meta: { feature: "program_day", userId: user!.id },
       system: buildDaySystemPrompt({ youthBlock, hasInjury: injuryContext !== null }),
-      userText: buildDayUserText({ slot: { week, day }, instruction, corrections, built, fixing: mode === "fix" ? targetBuilt : null, youthBlock, injuryContext, libraryText, mobilityNote, retryNote, learnedBlock: taught, notesBlock: notes, referenceBlock: reference }),
+      userText: buildDayUserText({ slot: { week, day }, instruction, corrections, built, fixing: mode === "fix" ? targetBuilt : null, youthBlock, injuryContext, libraryText, mobilityNote, retryNote, learnedBlock: taught, notesBlock: notes, referenceBlock: reference, progressFrom, sessionNote }),
       maxTokens: DAY_MAX_TOKENS,
       timeoutMs,
     });
     // the call came back (logged "ok"), whatever is done with its answer
     calls++;
-    const parsed = readDayResult(JSON.parse(extractJson(text)), `Day ${day}`);
+    const parsed = parseDayAnswer(text, `Day ${day}`, extractJson);
     if (!parsed) return null;
     // An exercise the coach named stays exactly as named (the library never renames it); only the ones the AI chose are snapped to the library, and only on a confident match.
     const snapped = parsed.exercises
@@ -262,6 +280,18 @@ export async function POST(request: Request) {
       const retryTimeout = truncatedRetryTimeoutMs(Date.now() - startedAt);
       if (retryTimeout === null) return NextResponse.json({ error: TOO_LONG_MESSAGE }, { status: 502 });
       first = await attempt(TRUNCATED_RETRY_NOTE, retryTimeout);
+    }
+    // An answer that could not be used (not JSON, no exercises, more than 14): written ONCE more with a short note, in the time left. It is the same run, so it is not charged again; the
+    // run token counts the call like any other (AI audit, Nov 30: a youth build stopped on this and the coach had to press Resume).
+    if (!first) {
+      const retryTimeout = truncatedRetryTimeoutMs(Date.now() - startedAt);
+      if (retryTimeout !== null) {
+        try {
+          first = await attempt(UNUSABLE_RETRY_NOTE, retryTimeout);
+        } catch (err) {
+          if (!(err instanceof AiTruncatedError) && !(err instanceof AiTimeoutError)) throw err;
+        }
+      }
     }
     if (!first) return NextResponse.json({ error: "Couldn't build that day. Try Resume, or tell it what to change." }, { status: 502 });
     // One automatic retry when the day breaks something the coach said to leave out, or stacks work the Spotter would question (the one repair try), if there is time left in this request.

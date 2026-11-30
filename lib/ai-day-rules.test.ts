@@ -125,7 +125,7 @@ describe("the day route applies the rules", () => {
     // the one retry also carries the Spotter's repair note (spotter-builder cross-check, Nov 24); still only when there is time
     expect(route).toContain("hard.length > 0 ? `Your last try for this day broke what the coach said to leave out:");
     expect(route).toContain("if (retryNote && elapsed <= 28_000) {");
-    expect(route.match(/await attempt\(/g)?.length).toBe(3); // the first try, the shorter retry after a cut-off, and the retry for a broken rule
+    expect(route.match(/await attempt\(/g)?.length).toBe(4); // the first try, the shorter retry after a cut-off, the retry for an answer that could not be read (AI audit, Nov 30), and the retry for a broken rule
     expect(route).toContain("isHard");
   });
   it("removes repeats, keeps timed items consistent, snaps to plain names, names the day by its purpose", () => {

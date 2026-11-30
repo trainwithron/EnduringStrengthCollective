@@ -106,6 +106,10 @@ export interface DayPromptInput {
   // Past AI build notes for this client, and (when the coach said "like Rob") how they program for Rob; both under the safety rules.
   notesBlock?: string | null;
   referenceBlock?: string | null;
+  // Week 2 on: the same day of the week before, written out in full (sets, reps, RPE, rest, load), to progress rather than replace (AI audit, Nov 30: week 2 swapped every lift).
+  progressFrom?: string | null;
+  // The session length the coach gave and how many exercises fit it (lib/ai-day-request.ts sessionMinutesFrom / exerciseRangeForMinutes).
+  sessionNote?: string | null;
 }
 
 export function buildDaySystemPrompt(input: { youthBlock: string | null; hasInjury: boolean }): string {
@@ -120,20 +124,25 @@ export function buildDaySystemPrompt(input: { youthBlock: string | null; hasInju
       "sets": number,         // integer, at least 1
       "reps": string | null,  // e.g. "8", "8-10", "AMRAP"; null only for pure time-based work
       "weight": number | null,// null unless the coach gave a real number
-      "rpe": number | null,
-      "rest": string | null,   // one time such as "90" or "1:30"; for a range the coach gave write the range as given, "60-90"
+      "rpe": number | null,   // REQUIRED on every lifting row: the effort, 6 to 9 (never above 8 for a client under 18); null only for timed work, warm-up and mobility items
+      "rest": string | null,   // REQUIRED on every lifting row: seconds such as "90", or "1:30"; for a range the coach gave write the range as given, "60-90"; null only for warm-up and mobility items
       "timeSeconds": number | null
     }
   ]
 }
 
 Rules:
-- Build ONE coherent day of 5 to 8 exercises (a mobility day can be a few more short items, but never more than 10) that fits the program so far and what the coach described. If the coach says how many exercises a day should have, or asks for short or long sessions, follow that instead of this number. Never write the same exercise twice in one day unless the coach asked for that. Do not repeat a day that is already built; vary the focus or the exercises sensibly, keeping the program's style (sets x reps, order of movement patterns, number of exercises).
+- Build ONE coherent day of 5 to 8 exercises (a mobility day can be a few more short items, but never more than 10) that fits the program so far and what the coach described. When a session length is given below, fit the day to it: about 4 to 5 exercises for 30 minutes, 5 to 6 for 45 minutes, 5 to 8 for an hour or more. If the coach says how many exercises a day should have, follow that instead. Never write the same exercise twice in one day unless the coach asked for that.
+- Within one week, do not repeat a day that is already built: vary the focus or the exercises sensibly, keeping the program's style (sets x reps, order of movement patterns, number of exercises).
+- In a later week (week 2 on), the same day of the week before is given below as "Progress this day". Keep the same exercises in the same order and progress them: add a little load, a rep, a set, or about half to one point of RPE (never past the limits in these rules). Change an exercise only when the coach's words ask for variety or a change, or for a deload week (then fewer sets and lower RPE).
+- Every lifting row has an RPE and a rest. RPE 6 to 9 (a beginner mostly 6 to 7, never above 8 for a client under 18). Rest that fits the lift: 2 to 3 minutes for heavy compound lifts, 60 to 120 seconds for accessories, 30 to 60 seconds for core and small isolation work.
+- When the goal is strength, the day's main lifts (the first one or two) are 3 to 6 reps at RPE 7 to 9 with 2 to 3 minutes of rest; accessories stay moderate (6 to 12 reps, 60 to 120 seconds).
+- "Bodyweight only" means no equipment at all: no bars (pull-up, chin-up or dip), dip stations, rings, benches or boxes, machines, cables, bands or weights, unless the coach names one. "At home" means only the equipment the coach names (dumbbells, bands, a bench ...); with nothing named, bodyweight. For a beginner choose the regression a beginner can do: incline or knee push-ups, glute bridges, split squats, a plank on the knees; an inverted row only from a sturdy table, and only when the coach allows one.
 - Everything the coach has said (the request and every correction) is a HARD requirement. A correction such as "no barbell squats, his back" means no barbell squats in this day or any later day.
 - When the coach NAMES a specific exercise (even a very specific or unusual one, such as a postural-restoration or rehab move), include it in the day EXACTLY as the coach wrote it: do not rename it, shorten it, swap it for a similar library exercise, or ask whether it exists. If the coach is vague ("a hip mobility drill"), choose from the library instead.
 - Exercises you choose yourself must come only from the library below, using the exact names.
 - One row per exercise, not one row per set (3x8 is ONE row with sets=3, reps="8").
-- Timed work (foam rolling, stretches, holds, planks, breathing) is a time: put it in timeSeconds, set reps to null, and use the same time every time that item appears in the program.
+- Timed work (foam rolling, stretches, holds, planks, carries and walks such as a farmer's, suitcase or overhead carry, breathing) is a time: put it in timeSeconds (a carry 30 to 45 seconds), set reps to null, and use the same time every time that item appears in the program. Every row has either reps or a time, never neither.
 - Prefer the library's plainest name for a movement (singular, no grip in brackets), for example "Dumbbell Curl" rather than "Dumbbell Bicep Curls (Supinated Grip)", when the library has it.
 - Where the coach has named equipment or machines as allowed, they are allowed; where the coach has said to leave something out, leave it out.${
     input.hasInjury
@@ -162,7 +171,9 @@ export function buildDayUserText(input: DayPromptInput): string {
   if (input.notesBlock) parts.push(input.notesBlock);
   if (input.learnedBlock) parts.push(input.learnedBlock);
   if (input.referenceBlock) parts.push(input.referenceBlock);
-  parts.push(input.built.length > 0 ? `Days already built in this program (do not repeat them):\n${input.built.map(dayLine).join("\n")}` : "No days are built yet.");
+  parts.push(input.built.length > 0 ? `Days already built in this program (do not repeat a day within its own week):\n${input.built.map(dayLine).join("\n")}` : "No days are built yet.");
+  if (input.progressFrom && !input.fixing) parts.push(`Progress this day (the same day of the week before; keep its exercises and progress them):\n${input.progressFrom}`);
+  if (input.sessionNote) parts.push(input.sessionNote);
   if (input.corrections.length > 0) parts.push(`Corrections the coach has given so far (all still apply):\n${input.corrections.map((c) => `- ${c}`).join("\n")}`);
   if (input.fixing) parts.push(`Fix this day, changing only what the correction asks and keeping the rest as it is:\n${dayLine(input.fixing)}`);
   if (input.mobilityNote) parts.push(input.mobilityNote);
@@ -194,6 +205,10 @@ export interface DayResult {
 
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
+// A carry, walk, hold or hang that came back with neither reps nor a time gets a plain 30 seconds (the coach changes it), never a row with nothing to do (AI audit, Nov 30: "Farmers Carry 3 x ?").
+export const TIMED_NAME = /\b(carry|carries|walk|walks|hold|holds|plank|hang|hangs|wall sit)\b/i;
+export const DEFAULT_TIMED_SECONDS = 30;
+
 // Checks the model's day: at least one exercise, at most 14, each with a name and a whole number of sets. Returns null when it is not usable.
 export function readDayResult(parsed: unknown, fallbackTitle: string): DayResult | null {
   if (!parsed || typeof parsed !== "object") return null;
@@ -216,6 +231,9 @@ export function readDayResult(parsed: unknown, fallbackTitle: string): DayResult
       coachNamed: r.coachNamed === true,
     }));
   }
+  for (const e of exercises) {
+    if (!e.reps && e.timeSeconds == null && TIMED_NAME.test(e.exerciseName)) e.timeSeconds = DEFAULT_TIMED_SECONDS;
+  }
   const title = typeof p.title === "string" && p.title.trim() ? p.title.trim().slice(0, 60) : fallbackTitle;
   // after the Spotter's repair note (lib/builder-spotter.ts): why the day keeps stacked work on purpose, in a few words
   const kept = readKept((parsed as { kept?: unknown }).kept);
@@ -229,6 +247,17 @@ export function readDayResult(parsed: unknown, fallbackTitle: string): DayResult
 export const DAY_MAX_TOKENS = 8000;
 export const TRUNCATED_RETRY_NOTE = "Your last answer for this day was too long and was cut off. Write the day again SHORTER: at most 8 exercises, only the JSON object, nothing else.";
 export const TOO_LONG_MESSAGE = "That day was too long to write. Try Resume, or ask for fewer exercises in a day.";
+// An answer that could not be used (not valid JSON, no exercises, or more than 14) is written ONCE more with this note, in the time left (AI audit, Nov 30: a youth build stopped there).
+export const UNUSABLE_RETRY_NOTE = "Your last answer for this day could not be read. Write the day again as valid JSON only, exactly the shape above, with 5 to 8 exercises.";
+
+// Reads the model's answer text into a day, or null when it is not usable (never throws): the route's one retry decides what to do with a null.
+export function parseDayAnswer(text: string, fallbackTitle: string, extract: (t: string) => string): DayResult | null {
+  try {
+    return readDayResult(JSON.parse(extract(text)), fallbackTitle);
+  } catch {
+    return null;
+  }
+}
 
 // Time left in the 60 second request for the shorter second try (null = not enough time, so show the plain message instead).
 export function truncatedRetryTimeoutMs(elapsedMs: number): number | null {

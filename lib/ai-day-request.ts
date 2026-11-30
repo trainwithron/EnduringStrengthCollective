@@ -31,12 +31,15 @@ export function parseBuildRequest(text: string): BuildRequest {
   // A named "N-day split / program / week" is the week's shape and wins over an "N days a week" said about part of it (Ron, Nov 23: "5-day split ... 3 days a week full body ...
   // on the days in between ... core, cardio and mobility" is 5 days, not 3).
   // A named "N-day" over 7 is the program's LENGTH ("a 28-day program, 4 days a week"), not its week: then the "N days a week" wording decides.
-  // Last, "N day" followed by a split's name ("4 day upper lower", "4 day upper/lower", "3 day full body", "6 day PPL", "5 day bro split"): that many days a week (Commander, Nov 24).
+  // Then "N day" followed by a split's name ("4 day upper lower", "4 day upper/lower", "3 day full body", "6 day PPL", "5 day bro split"): that many days a week (Commander, Nov 24).
   // It comes after "N days a week", so "5 days a week, a 3 day full body block and 2 mobility days" is still 5.
+  // Last, "N day" with a few words before a program, plan, block, split or routine ("4 day strength program", "3 day beginner plan", "5-day hypertrophy block"): the AI audit, Nov 30,
+  // found "4 day strength program" built as 3 days a week. Last of all, so every more specific wording above still decides first.
   for (const re of [
     new RegExp(`${word}\\s*[- ]?\\s*days?\\s*(?:program|split|week)\\b`),
     new RegExp(`${word}\\s*(?:days?|x|sessions?|workouts?)\\s*(?:a|per|/|each|every)\\s*(?:week|wk)`),
     new RegExp(`${word}\\s*[- ]?\\s*days?\\s*(?:upper\\s*(?:/|-|&|and)?\\s*lower|full[\\s-]*body|ppl|push\\s*(?:/|-|,)?\\s*pull\\s*(?:/|-|,)?\\s*(?:and\\s*|&\\s*)?legs?|bro\\s*split)\\b`),
+    new RegExp(`${word}\\s*[- ]?\\s*days?\\s+(?:[a-z/&+-]+\\s+){0,3}(?:program|programme|plan|block|split|routine)\\b`),
   ]) {
     const d = re.exec(t);
     const n = d ? numberFrom(d[1]) : null;
@@ -137,4 +140,27 @@ export function scopeLimitFrom(text: string): { weeks: number; phrase: string } 
     if (n != null && n >= 1 && n <= 24) return { weeks: n, phrase: m[0] };
   }
   return null;
+}
+
+// The session length the coach gave ("45 minute sessions", "30 min", "an hour", "1.5 hours"), in minutes; null when none is said. The AI audit (Nov 30) found 30- and 45-minute caps
+// given 6 to 8 exercises.
+export function sessionMinutesFrom(text: string): number | null {
+  const t = text.toLowerCase();
+  const m = /\b(\d{2,3})\s*-?\s*(?:min|mins|minutes?)\b/.exec(t);
+  if (m) {
+    const n = Number(m[1]);
+    return n >= 10 && n <= 240 ? n : null;
+  }
+  if (/\b(?:1\.5|one and a half)\s*(?:hours?|hrs?)\b/.test(t)) return 90;
+  if (/\b(?:2|two)\s*(?:hours?|hrs?)\b/.test(t)) return 120;
+  if (/\b(?:an?|one|1)\s*(?:hour|hr)\b/.test(t)) return 60;
+  return null;
+}
+
+// About how many exercises a session of that length holds: 30 minutes 4-5, 45 minutes 5-6, an hour or more 5-8 (Ron's order, Nov 30). A mobility day is not counted here.
+export function exerciseRangeForMinutes(minutes: number | null): { min: number; max: number } | null {
+  if (minutes == null) return null;
+  if (minutes <= 35) return { min: 4, max: 5 };
+  if (minutes <= 50) return { min: 5, max: 6 };
+  return { min: 5, max: 8 };
 }

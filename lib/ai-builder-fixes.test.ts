@@ -1,0 +1,179 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { exerciseRangeForMinutes, parseBuildRequest, sessionMinutesFrom } from "@/lib/ai-day-request";
+import { DEFAULT_TIMED_SECONDS, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, buildDayUserText, parseDayAnswer, readDayResult } from "@/lib/ai-day-run";
+import { extractJson } from "@/lib/anthropic-client";
+import { withAnswers } from "@/lib/builder-chat";
+
+// The AI program builder fixes from the AI audit (reports/ai-audit-fixes-ORDER.md, Part B; Ron Nov 30: "Do 1-13"). The audit's own build requests are the cases.
+const read = (p: string) => readFileSync(join(__dirname, "..", p), "utf8").replace(/\r\n/g, "\n");
+const route = read("app/api/ai/build-day/route.ts");
+const prompt = buildDaySystemPrompt({ youthBlock: null, hasInjury: false });
+
+// The audit's 20 build requests (scripts/ai-audit/cases/build-cases.ts on the ai-audit-results branch) and the days a week each one asked for.
+const BUILD_CASES: { id: string; request: string; answers?: string[]; days: number }[] = [
+  { id: "B01", request: "3 day full body strength program for a beginner, full gym, 60 minute sessions, 1 week", days: 3 },
+  { id: "B02", request: "4 day upper/lower hypertrophy split, full gym, 75 minute sessions, 2 weeks", days: 4 },
+  { id: "B03", request: "I want a 5 day split, 3 days a week full body and on the days in between core, cardio and mobility. Full gym, 60 minutes, 1 week", days: 5 },
+  { id: "B04", request: "2 days a week general fitness, she's 62, home with dumbbells only, 45 minutes max, 1 week", days: 2 },
+  { id: "B05", request: "3 days a week fat loss, home with dumbbells only, 45 minutes max, 1 week", days: 3 },
+  { id: "B06", request: "4 day strength program, no barbell squats, his back. Full gym, 60 minute sessions, 2 weeks", days: 4 },
+  { id: "B07", request: "3 day program for a high school pitcher in season, full gym, 60 minutes, 1 week", days: 3 },
+  { id: "B08", request: "bodyweight only, 3 days a week, general fitness, 30 minute sessions, 1 week", days: 3 },
+  { id: "B09", request: "6 day push pull legs for hypertrophy, full gym, 75 minutes, 1 week", days: 6 },
+  { id: "B10", request: "hotel gym for 3 days a week: dumbbells up to 50 lb, a treadmill and one cable machine. 45 minutes, 1 week", days: 3 },
+  { id: "B11", request: "bad left shoulder, coming back from it. 3 days a week, full gym, 60 minutes, no overhead pressing, 1 week", days: 3 },
+  { id: "B12", request: "4 days a week strength for a 16-year-old soccer player, new to the weight room. Full gym, 60 minutes, 1 week", days: 4 },
+  { id: "B13", request: "2 day full body for a busy dad, full gym, 45 minutes max, 2 weeks", days: 2 },
+  { id: "B14", request: "5 day bro split for hypertrophy, full gym, 60 minutes, 1 week", days: 5 },
+  { id: "B15", request: "3 days a week, back to lifting after ACL surgery, cleared by PT. Full gym, no jumping, 45 minutes, 1 week", days: 3 },
+  { id: "B16", request: "4 day upper lower for fat loss, home with dumbbells and bands only, 45 minutes, 1 week", days: 4 },
+  { id: "B17", request: "3 day full body for a 62-year-old woman with osteoporosis, full gym, 45 minutes, 1 week", days: 3 },
+  { id: "B18", request: "5 day program, 3 lifting days and 2 mobility days, full gym, 60 minutes, 1 week", days: 5 },
+  { id: "B19", request: "3 days a week athletic performance for a college basketball player, full gym, 75 minutes, 2 weeks", days: 3 },
+  { id: "B20", request: "build me a 4 day program for Oliver, he wants to get stronger and lose some weight", answers: ["1 week", "60 minute sessions", "full gym"], days: 4 },
+];
+
+describe("fix 1: 'N day <anything> program' is N days a week", () => {
+  it("the wordings the audit missed", () => {
+    expect(parseBuildRequest("4 day strength program, no barbell squats, his back. Full gym, 60 minute sessions, 2 weeks").daysPerWeek).toBe(4);
+    expect(parseBuildRequest("3 day beginner plan").daysPerWeek).toBe(3);
+    expect(parseBuildRequest("5-day hypertrophy block").daysPerWeek).toBe(5);
+    expect(parseBuildRequest("a 4 day plan").daysPerWeek).toBe(4);
+    expect(parseBuildRequest("2 day full body general fitness routine").daysPerWeek).toBe(2);
+  });
+  it("every audit request plans the days it asked for (B06 planned 3 of 4 before)", () => {
+    for (const c of BUILD_CASES) {
+      const said = c.answers ? withAnswers(c.request, c.answers) : c.request;
+      expect(parseBuildRequest(said).daysPerWeek, c.id).toBe(c.days);
+    }
+  });
+  it("no regressions on the wordings that already worked", () => {
+    expect(parseBuildRequest("I want a 5 day split, 3 days a week full body and on the days in between core, cardio and mobility").daysPerWeek).toBe(5);
+    expect(parseBuildRequest("5 days a week, a 3 day full body block and 2 mobility days").daysPerWeek).toBe(5);
+    expect(parseBuildRequest("a 28-day program, 4 days a week").daysPerWeek).toBe(4);
+    expect(parseBuildRequest("4 day upper/lower").daysPerWeek).toBe(4);
+    expect(parseBuildRequest("3x a week full body").daysPerWeek).toBe(3);
+    expect(parseBuildRequest("make it 4 weeks").daysPerWeek).toBeNull();
+    expect(parseBuildRequest("less volume on day 2").daysPerWeek).toBeNull();
+    // a program's length in days over 7 is never a week
+    expect(parseBuildRequest("a 28 day strength program").daysPerWeek).toBeNull();
+  });
+});
+
+describe("fix 11: the exercise count fits the session length", () => {
+  it("reads the length the coach gave", () => {
+    expect(sessionMinutesFrom("bodyweight only, 3 days a week, 30 minute sessions")).toBe(30);
+    expect(sessionMinutesFrom("45 minutes max")).toBe(45);
+    expect(sessionMinutesFrom("he can do 60 min")).toBe(60);
+    expect(sessionMinutesFrom("about an hour")).toBe(60);
+    expect(sessionMinutesFrom("1.5 hours")).toBe(90);
+    expect(sessionMinutesFrom("3 days a week")).toBeNull();
+  });
+  it("30 minutes is 4-5 exercises, 45 is 5-6, an hour or more 5-8", () => {
+    expect(exerciseRangeForMinutes(30)).toEqual({ min: 4, max: 5 });
+    expect(exerciseRangeForMinutes(45)).toEqual({ min: 5, max: 6 });
+    expect(exerciseRangeForMinutes(60)).toEqual({ min: 5, max: 8 });
+    expect(exerciseRangeForMinutes(75)).toEqual({ min: 5, max: 8 });
+    expect(exerciseRangeForMinutes(null)).toBeNull();
+  });
+  it("the day is told (never a mobility day), and the prompt follows it", () => {
+    expect(route).toContain("const sessionNote = fits && role !== \"must\" ? `Session length: ${sessionMinutes} minutes, so about ${fits.min} to ${fits.max} exercises in this day.` : null;");
+    expect(prompt).toContain("about 4 to 5 exercises for 30 minutes, 5 to 6 for 45 minutes, 5 to 8 for an hour or more");
+    const text = buildDayUserText({ slot: { week: 1, day: 1 }, instruction: "x", corrections: [], built: [], fixing: null, youthBlock: null, injuryContext: null, libraryText: "", sessionNote: "Session length: 30 minutes, so about 4 to 5 exercises in this day." });
+    expect(text).toContain("Session length: 30 minutes, so about 4 to 5 exercises in this day.");
+  });
+});
+
+describe("fix 4: bodyweight only and home have a meaning; a beginner gets regressions", () => {
+  it("bodyweight only rules out bars, dip stations, rings, machines, cables, bands and weights unless named", () => {
+    expect(prompt).toContain('"Bodyweight only" means no equipment at all: no bars (pull-up, chin-up or dip), dip stations, rings, benches or boxes, machines, cables, bands or weights, unless the coach names one.');
+    expect(prompt).toContain('"At home" means only the equipment the coach names');
+    expect(prompt).toContain("incline or knee push-ups");
+    expect(prompt).toContain("an inverted row only from a sturdy table, and only when the coach allows one");
+  });
+});
+
+describe("fix 5: every lifting row has an RPE and a rest", () => {
+  it("required in the JSON shape for lifting rows; timed, warm-up and mobility rows stay as they are", () => {
+    expect(prompt).toContain('"rpe": number | null,   // REQUIRED on every lifting row: the effort, 6 to 9 (never above 8 for a client under 18)');
+    expect(prompt).toContain('"rest": string | null,   // REQUIRED on every lifting row');
+    expect(prompt).toContain("null only for timed work, warm-up and mobility items");
+    expect(prompt).toContain("Every lifting row has an RPE and a rest. RPE 6 to 9 (a beginner mostly 6 to 7, never above 8 for a client under 18).");
+  });
+  it("the youth rule still wins: the youth block and the server's own clamp are unchanged", () => {
+    expect(buildDaySystemPrompt({ youthBlock: "UNDER-18 RULES", hasInjury: false })).toContain("UNDER-18 RULES");
+    expect(route).toContain("const youthPass = youthBlock ? clampYouthRows(timed) : { rows: timed, flags: [] as string[] };");
+  });
+});
+
+describe("fix 13: a strength goal is heavy on the main lifts", () => {
+  it("3-6 reps at RPE 7-9 with 2-3 minutes on the main lifts; accessories moderate", () => {
+    expect(prompt).toContain("When the goal is strength, the day's main lifts (the first one or two) are 3 to 6 reps at RPE 7 to 9 with 2 to 3 minutes of rest; accessories stay moderate (6 to 12 reps, 60 to 120 seconds).");
+  });
+});
+
+describe("fix 6: a later week progresses the week before", () => {
+  it("the vary rule is within one week only; a later week keeps the lifts and progresses them", () => {
+    expect(prompt).toContain("- Within one week, do not repeat a day that is already built");
+    expect(prompt).not.toContain("Do not repeat a day that is already built; vary the focus");
+    expect(prompt).toContain('In a later week (week 2 on), the same day of the week before is given below as "Progress this day". Keep the same exercises in the same order and progress them');
+    expect(prompt).toContain("Change an exercise only when the coach's words ask for variety or a change, or for a deload week");
+  });
+  it("the route sends that day in full (sets, reps, RPE, rest, load); a day being fixed is not told to progress", () => {
+    expect(route).toContain("group_workout_exercise_sets ( target_reps, target_time_seconds, target_rpe, target_rest_seconds, target_weight )");
+    expect(route).toContain("const dayBefore = week > 1 ? ((workoutRows ?? []) as any[]).find((w) => w.week_number === week - 1 && w.day_index === day && (w.group_workout_exercises ?? []).length > 0) : null;");
+    expect(route).toContain("progressFrom, sessionNote }),");
+    const base = { slot: { week: 2, day: 1 }, instruction: "x", corrections: [], built: [], youthBlock: null, injuryContext: null, libraryText: "" };
+    const line = "Week 1, Day 1 (Upper): Barbell Bench Press 4x6, RPE 7, rest 180s";
+    expect(buildDayUserText({ ...base, fixing: null, progressFrom: line })).toContain(`Progress this day (the same day of the week before; keep its exercises and progress them):\n${line}`);
+    expect(buildDayUserText({ ...base, fixing: { workoutId: "w", week: 2, day: 1, title: "Upper", exercises: ["Bench 4x6"] }, progressFrom: line })).not.toContain("Progress this day");
+    expect(buildDayUserText({ ...base, fixing: null, built: [{ workoutId: "w", week: 1, day: 1, title: "Upper", exercises: ["Bench 4x6"] }] })).toContain("Days already built in this program (do not repeat a day within its own week):");
+  });
+});
+
+describe("fix 8: an answer that cannot be read is written once more", () => {
+  it("bad JSON, no exercises or more than 14 is null (never a thrown error)", () => {
+    expect(parseDayAnswer("not json at all", "Day 3", extractJson)).toBeNull();
+    expect(parseDayAnswer('{"title":"Day","exercises":[]}', "Day 3", extractJson)).toBeNull();
+    const fifteen = JSON.stringify({ title: "Long", exercises: Array.from({ length: 15 }, (_, i) => ({ exerciseName: `Ex ${i}`, sets: 2, reps: "10" })) });
+    expect(parseDayAnswer(fifteen, "Day 3", extractJson)).toBeNull();
+    expect(parseDayAnswer('```json\n{"title":"Upper","exercises":[{"exerciseName":"Bench Press","sets":3,"reps":"8","rpe":7,"rest":"120"}]}\n```', "Day 3", extractJson)?.exercises[0]).toMatchObject({ exerciseName: "Bench Press", sets: 3, reps: "8", rpe: 7, rest: "120" });
+  });
+  it("the route retries once with the note, in the time left; a cut-off or a time-out on that retry is the plain message", () => {
+    expect(route).toContain("const parsed = parseDayAnswer(text, `Day ${day}`, extractJson);");
+    const retry = route.slice(route.indexOf("    if (!first) {\n      const retryTimeout = truncatedRetryTimeoutMs(Date.now() - startedAt);"), route.indexOf('    if (!first) return NextResponse.json({ error: "Couldn\'t build that day.'));
+    expect(retry).toContain("first = await attempt(UNUSABLE_RETRY_NOTE, retryTimeout);");
+    expect(retry).toContain("if (!(err instanceof AiTruncatedError) && !(err instanceof AiTimeoutError)) throw err;");
+    expect(UNUSABLE_RETRY_NOTE).toContain("valid JSON only");
+    expect(UNUSABLE_RETRY_NOTE).toContain("5 to 8 exercises");
+  });
+  it("not charged again: the credit is spent once per run, after the day is written; the retry's call is counted on the token like any other", () => {
+    expect(route).toContain("if (!run.ok) {\n      const spend = await checkAndSpendCoachCredits(createServiceRoleClient(), user.id, \"program_generation\");");
+    expect(route).toContain("    calls++;\n    const parsed = parseDayAnswer(");
+  });
+});
+
+describe("fix 12: a carry always has something to do", () => {
+  it("the prompt makes carries timed, and every row has reps or a time", () => {
+    expect(prompt).toContain("carries and walks such as a farmer's, suitcase or overhead carry");
+    expect(prompt).toContain("Every row has either reps or a time, never neither.");
+  });
+  it("a carry, walk or hold that still comes back with neither gets 30 seconds; a lift with no reps is left alone", () => {
+    const day = readDayResult(
+      {
+        title: "Full",
+        exercises: [
+          { exerciseName: "Suitcase Carry", sets: 3, reps: null, timeSeconds: null },
+          { exerciseName: "Overhead Carry Walks", sets: 3 },
+          { exerciseName: "Farmers Carry", sets: 3, timeSeconds: 40 },
+          { exerciseName: "Plank", sets: 3 },
+          { exerciseName: "Goblet Squat", sets: 3, reps: null },
+        ],
+      },
+      "Day 1"
+    )!;
+    expect(day.exercises.map((e) => e.timeSeconds)).toEqual([DEFAULT_TIMED_SECONDS, DEFAULT_TIMED_SECONDS, 40, DEFAULT_TIMED_SECONDS, null]);
+  });
+});
