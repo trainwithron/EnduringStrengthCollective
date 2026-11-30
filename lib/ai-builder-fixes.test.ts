@@ -336,13 +336,16 @@ describe("review of bf338e1a", () => {
 describe("audit round 2 (Nov 30): the program builder, fixes A-E", () => {
   it("A: a bench, a box or step and a bar are equipment; dumbbells with no bench named press on the floor; bodyweight never steps onto a box", () => {
     expect(prompt).toContain("- A bench, a box or step, and a pull-up or dip bar are equipment, the same as weights.");
-    expect(prompt).toContain("With dumbbells and no bench named, every press is on the floor (Dumbbell Floor Press, never a bench press or an incline press)");
+    expect(prompt).toContain("When the coach limits the equipment (at home, dumbbells only, or a list of what they have) and names dumbbells but no bench, every press is on the floor (Dumbbell Floor Press, never a bench press or an incline press)");
+    // never in a gym (review of 26b5c324: "full gym, barbells and dumbbells" names no bench)
+    expect(prompt).toContain("In a gym (a full gym, a gym, a hotel or school gym the coach does not limit), a bench, a box and bars are there.");
     expect(prompt).toContain("step-ups, Bulgarian split squats and hip thrusts off a bench are left out (a split squat or a glute bridge on the floor instead)");
     expect(prompt).toContain("(no step-ups onto a box: a step-back lunge on the floor)");
     expect(prompt).toContain('"At home" or "dumbbells only" means only the equipment the coach names; with nothing named, bodyweight.');
   });
   it("B: an older beginner gets stable, supported, low-skill lifts; no renegade row or Turkish get-up in a first program", () => {
-    expect(prompt).toContain("- A beginner aged 60 or over (the coach's request says the age), or anyone older who is new to lifting, gets stable, supported, low-skill lifts:");
+    expect(prompt).toContain("- A beginner aged 60 or over (the coach's request says the age) gets stable, supported, low-skill lifts, using only the equipment allowed (at home a chair or a wall for support):");
+    expect(prompt).not.toContain("anyone older who is new to lifting");
     expect(prompt).toContain("never a renegade row, a Turkish get-up, a single-leg Romanian deadlift without support, a jump, or an Olympic lift in a first program.");
   });
   it("B: the client's training level reaches the day, never an age or a date of birth (the privacy notice)", () => {
@@ -356,11 +359,27 @@ describe("audit round 2 (Nov 30): the program builder, fixes A-E", () => {
     expect(route).not.toMatch(/date_of_birth|\bbirthday\b/);
   });
   it("C: double progression: a rep within the range first, then load at the top of the range, RPE only last; a deload drops a set", () => {
-    expect(prompt).toContain("first add a rep within its range (8-10 becomes 9-10, or 8 becomes 9 when the coach wrote a range for it)");
-    expect(prompt).toContain("once the top of the range was reached, go back to the bottom of the range and add load (about 2.5 to 5%, written in the weight only when a weight is known)");
-    expect(prompt).toContain("Raise the RPE only as a last step, by about half a point");
-    expect(prompt).toContain("A deload week (when the coach asks for one) drops a set from each lift and lowers the RPE by about one point.");
+    expect(prompt).toContain("first add a rep within its range (8-10 becomes 9-10; a single number such as 8 becomes 9 while it stays inside the rep range the coach or the goal gives)");
+    expect(prompt).toContain("when a weight is known, go back to the bottom of the range and add about 2.5 to 5% to the weight;");
+    // with no weight known (the usual case) the progression still shows: the reps stay at the top and the RPE goes up about half a point (review of 26b5c324)
+    expect(prompt).toContain("when no weight is known, keep the reps there and raise the RPE about half a point (never past the limits in these rules): the load is the client's to add.");
+    expect(prompt).toContain("A deload week (when the coach asks for one), instead of progressing, drops one set from each lift (never below 1) and lowers the RPE about a point (not below 6).");
     expect(prompt).not.toContain("add a little load, a rep, a set, or about half to one point of RPE");
+  });
+  it("timed work: the same time within a week; a later week may add about 5 s to a hold or carry; a mobility day keeps its times", () => {
+    expect(prompt).toContain("use the same time every time that item appears within a week; a later week may add about 5 seconds to a hold or carry (a mobility day keeps its times).");
+    expect(prompt).toContain("A timed hold or carry may add about 5 seconds.");
+    expect(prompt).not.toContain("use the same time every time that item appears in the program");
+  });
+  it("E: against Ron's library, 'Copenhagen' alone is Copenhagen Plank and the longer Copenhagen names stay themselves", () => {
+    const ron = ["Copenhagen Plank", "Adductor Side Planks (Copenhagen Plank)", "Bent Knee Copenhagen Side Plank", "Plank", "Extended Side Plank", "Front Plank to Side Plank", "Hip Adductor Machine", "Adductor Rock Backs"].map((name) => ({ name }));
+    expect(matchExercise("Copenhagen", ron, []).exerciseName).toBe("Copenhagen Plank");
+    expect(matchExercise("Copenhagen", ron, [], { acceptOnFit: true }).exerciseName).toBe("Copenhagen Plank");
+    expect(matchExercise("Bent Knee Copenhagen Side Plank", ron, []).exerciseName).toBe("Bent Knee Copenhagen Side Plank");
+    expect(matchExercise("Adductor Side Planks (Copenhagen Plank)", ron, []).exerciseName).toBe("Adductor Side Planks (Copenhagen Plank)");
+    // a different Copenhagen movement is never made the plank
+    expect(matchExercise("Copenhagen Adductor", ron, []).exerciseName).not.toBe("Copenhagen Plank");
+    expect(matchExercise("Copenhagen Side Plank", ron, []).exerciseName).not.toBe("Copenhagen Plank");
   });
   it("E: 'Copenhagen' on its own is the Copenhagen plank", () => {
     const lib = [{ name: "Copenhagen Plank" }, { name: "Bent Knee Copenhagen Side Plank" }, { name: "Adductor Side Planks (Copenhagen Plank)" }, { name: "Plank" }];
