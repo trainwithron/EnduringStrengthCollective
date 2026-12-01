@@ -201,6 +201,14 @@ const LABEL_PHRASES = /\b(?:gluten|dairy|lactose|grain|soy|nut|egg|sugar|added s
 
 // Foods USDA names differently from how a line usually writes them. Only names the food search does not already find.
 const NAME_ALIASES: [RegExp, string][] = [
+  // FIRST, before any single food: a whole vegetable mix with its vegetables listed in brackets ("Vegetable mix (broccoli, carrots, snap peas)") is the mix, never
+  // the one vegetable in the list that has an alias of its own (food-match order, Dec 1: it was priced as snap peas only).
+  // Vegetables with no vegetable named ("Roasted vegetables", "Veggies", "Vegetable medley") are USDA's mixed vegetables; stir-fry ones are its stir-fry mix.
+  // (The whole name only, with a list of its vegetables in brackets at most: "Chicken stir-fry vegetables" and "Rice and veggie mix" are dishes.)
+  [/^\s*(?:(?:frozen|fresh|cooked|steamed|sauteed|sautéed|asian|mixed)\s+)*stir[- ]?fry (?:vegetables|veggies|vegetable mix|veggie mix)\s*(?:\([^)]*\))?\s*(?:,\s*(?:cooked|frozen|steamed|sauteed|sautéed))?\s*$/i, "asian stir fry vegetables"],
+  // A vegetable mix by its use ("Fajita veggie mix (bell peppers, onion, corn)", "Frozen veggie mix") is mixed vegetables.
+  [/^\s*(?:(?:roasted|grilled|steamed|sauteed|sautéed|frozen|fresh|mixed|cooked|seasoned|fajita)\s+)*(?:(?:veggie|vegetable) mix|fajita (?:veggies|vegetables))\s*(?:\([^)]*\))?\s*(?:,\s*(?:cooked|raw|frozen|steamed|roasted|grilled|sauteed|sautéed))?\s*$/i, "mixed vegetables"],
+  [/^\s*(?:(?:roasted|grilled|steamed|sauteed|sautéed|frozen|fresh|mixed|assorted|seasonal|chopped|cooked|seasoned)\s+)*(?:veggies|vegetables|vegetable medley|vegetable mix)\s*$/i, "mixed vegetables"],
   [/\b(?:cherry|grape|roma|plum|heirloom) tomato(?:es)?\b/i, "tomatoes"],
   // A plant protein powder has no USDA record of its own; the plain "protein powder mix" record carries the same numbers (about 78 g protein
   // per 100 g) and, unlike a whey record, does not read as dairy to the food-rule check.
@@ -226,16 +234,11 @@ const NAME_ALIASES: [RegExp, string][] = [
   [/^\s*(?:(?:jarred|store[- ]bought|homemade|low[- ]sodium|no[- ]sugar[- ]added|classic|tomato basil|marinara)\s+)*(?:marinara(?: sauce)?|(?:pasta|spaghetti|tomato basil|arrabbiata) sauce)\s*(?:\([^)]*\))?\s*$/i, "spaghetti sauce"],
   // A salsa however it is described ("Spicy salsa", "Chunky salsa") is red salsa.
   [/^\s*(?:(?:spicy|hot|mild|medium|chunky|jarred|fresh|restaurant[- ]style|red|tomato)\s+)+salsa\s*$/i, "salsa red"],
-  // Vegetables with no vegetable named ("Roasted vegetables", "Veggies", "Vegetable medley") are USDA's mixed vegetables; stir-fry ones are its stir-fry mix.
-  // (The whole name only, with a list of its vegetables in brackets at most: "Chicken stir-fry vegetables" and "Rice and veggie mix" are dishes.)
-  [/^\s*(?:(?:frozen|fresh|cooked|steamed|sauteed|sautéed|asian|mixed)\s+)*stir[- ]?fry (?:vegetables|veggies|vegetable mix|veggie mix)\s*(?:\([^)]*\))?\s*(?:,\s*(?:cooked|frozen|steamed|sauteed|sautéed))?\s*$/i, "asian stir fry vegetables"],
-  // A vegetable mix by its use ("Fajita veggie mix (bell peppers, onion, corn)", "Frozen veggie mix") is mixed vegetables.
-  [/^\s*(?:(?:roasted|grilled|steamed|sauteed|sautéed|frozen|fresh|mixed|cooked|seasoned|fajita)\s+)*(?:(?:veggie|vegetable) mix|fajita (?:veggies|vegetables))\s*(?:\([^)]*\))?\s*(?:,\s*(?:cooked|raw|frozen|steamed|roasted|grilled|sauteed|sautéed))?\s*$/i, "mixed vegetables"],
-  [/^\s*(?:(?:roasted|grilled|steamed|sauteed|sautéed|frozen|fresh|mixed|assorted|seasonal|chopped|cooked|seasoned)\s+)*(?:veggies|vegetables|vegetable medley|vegetable mix)\s*$/i, "mixed vegetables"],
   // Cooked turkey breakfast sausage is "Sausage, turkey, fresh, cooked" (USDA's breakfast links are raw only); raw, it stays the breakfast links.
   // Chicken (breakfast) sausage is USDA's "Turkey or chicken sausage" (the FNDDS record, as eaten); there is no chicken-only breakfast link.
-  // (The whole name only: links, patties and how it was cooked, nothing else; "Chicken sausage pasta" is a dish.)
-  [/^\s*(?:(?:cooked|grilled|baked|browned|pan[- ]fried|seared)\s+)?(?:chicken breakfast|breakfast chicken|chicken) sausages?(?:\s+(?:links?|patties))?\s*(?:\((?:cooked|grilled|baked|browned|pan[- ]fried)\)|,\s*(?:cooked|grilled|baked|browned|pan[- ]fried))?\s*$/i, "turkey or chicken sausage"],
+  // (The whole name only: links, patties, how it was cooked and how it was cut ("Chicken sausage, sliced", "Grilled chicken sausage (diced)"), nothing else;
+  // "Chicken sausage pasta" and "Chicken sausage and rice" are dishes.)
+  [/^\s*(?:(?:cooked|grilled|baked|browned|pan[- ]fried|seared|sliced|diced|chopped|crumbled)\s+)*(?:chicken breakfast|breakfast chicken|chicken) sausages?(?:\s+(?:links?|patties))?(?:\s*[,(]\s*(?:cooked|grilled|baked|browned|pan[- ]fried|seared|sliced|diced|chopped|crumbled)(?:\s*(?:,|and|&)?\s*(?:cooked|grilled|baked|browned|pan[- ]fried|seared|sliced|diced|chopped|crumbled))*\s*\)?)?\s*$/i, "turkey or chicken sausage"],
   [/^\s*(?:cooked|grilled|baked|browned|pan[- ]fried|seared)\s+(?:turkey breakfast|breakfast turkey) sausages?(?:\s+(?:links?|patties))?\s*$|^\s*(?:turkey breakfast|breakfast turkey) sausages?(?:\s+(?:links?|patties))?\s*(?:\((?:cooked|grilled|baked|browned|pan[- ]fried)\)|,\s*(?:cooked|grilled|baked|browned|pan[- ]fried))\s*$/i, "turkey sausage"],
   // Breadcrumbs are USDA's dry grated bread crumbs (panko is the same food); seasoned ones are their own record.
   // (The whole name only: "Panko-crusted chicken" is a dish.)
@@ -756,6 +759,8 @@ const ZERO_CALORIE = new Set([
   "tea", "green tea", "herbal tea", "black tea", "decaf tea", "brewed tea", "hot tea", "unsweetened tea", "iced tea", "unsweetened iced tea",
   "iced unsweetened tea", "iced black tea", "iced green tea", "unsweetened green tea", "brewed iced tea",
 ]);
+// Words that say a drink has no sugar in it.
+const NO_SUGAR = /\b(?:sugar[- ]free|zero[- ]sugar|no[- ](?:added[- ])?sugars?(?:[- ]added)?|unsweetened|diet)\b/i;
 // Words that make a line a food, whatever seasoning word it also has.
 const NOT_A_SEASONING =
   /\b(?:powder|protein|milk|yogurt|butter|oil|nuts?|seeds?|cheese|flour|chestnuts?|chicken|beef|pork|turkey|salmon|tuna|cod|shrimp|fish|steak|tofu|tempeh|rice|pasta|bread|potato(?:es)?|beans?|oats?|eggs?|yeast)\b/;
@@ -800,6 +805,16 @@ export function isZeroCalorie(name: string): boolean {
   const unsweetened = plainDrink.replace(/\s*[,(]?\s*(?:sweetened\s+)?(?:with\s+)?(?:stevia|splenda|monk ?fruit|sucralose|(?:zero[- ]calorie |sugar[- ]free )?sweetener)\s*\)?\s*$/i, "");
   const phrase = seasoningWords(unsweetened).join(" ");
   if (ZERO_CALORIE.has(phrase)) return true;
+  // "Sugar-free iced tea", "Iced tea, zero sugar", "Diet iced tea", "Unsweetened black coffee": a plain tea or coffee that says it has no sugar
+  // (food-match order, Dec 1: "Sugar-free iced tea" was priced as a sweetened bottled tea, 135 kcal). Only a tea or coffee already in the zero list once
+  // those words are taken out: "Sugar-free iced tea mix" and "Diet peach iced tea" are still searched.
+  if (NO_SUGAR.test(unsweetened)) {
+    const bare = seasoningWords(unsweetened.replace(new RegExp(NO_SUGAR.source, "gi"), " ")).join(" ");
+    if (ZERO_CALORIE.has(bare) && /\b(?:tea|coffee|americano|coldbrew|decaf)\b/.test(bare)) return true;
+    // A sugar-free lemonade or syrup ("Sugar-free lemonade", "Sugar-free maple syrup", "Sugar-free vanilla syrup"): the food tables have no sugar-free
+    // record of either (the lightest are a "light" pancake syrup at 165 kcal per 100 g and a "light" lemonade drink), so it is counted as none.
+    if (/^(?:[a-z]+ )?(?:lemonade|syrup)$/.test(bare)) return true;
+  }
   // A seltzer or sparkling water, plain or flavoured ("Lime seltzer", "Flavored sparkling water"), never a hard seltzer or a juice spritzer.
   return /(?:^| )(?:seltzer|sparkling water|mineral water|soda water|club soda)$/.test(phrase) && !/\b(?:hard|juice|spiked|sweetened|tonic)\b/.test(phrase);
 }

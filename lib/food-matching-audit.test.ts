@@ -639,3 +639,57 @@ describe("more common foods, review fixes (Code Chat on 7f6704b6)", () => {
     for (const name of ["Hard seltzer", "Juice spritzer", "Tonic water"]) expect(isZeroCalorie(name), name).toBe(false);
   });
 });
+
+// Food-match order (Ron, Dec 1): three wrong picks from Code Chat's 1,014-line probe, and the neighbours that must not move.
+describe("three small food matches (Dec 1)", () => {
+  it("a tea or coffee that says it has no sugar has no calories; a sugared one keeps its calories", () => {
+    for (const name of [
+      "Sugar-free iced tea", "Iced tea, zero sugar", "Iced tea (no sugar)", "Iced tea, no sugar added", "Diet iced tea", "Unsweetened iced tea",
+      "Iced tea, sweetened with stevia", "Iced tea, sweetened with monk fruit", "Iced tea (sweetened with sucralose)", "Sugar-free black coffee", "Iced tea",
+      "Zero sugar iced tea", "No sugar iced tea", "Sugar-free green tea",
+    ]) {
+      expect(isZeroCalorie(name), name).toBe(true);
+    }
+    for (const name of ["Sweet tea", "Iced tea, sweetened with honey", "Sweetened iced tea", "Sugar-free iced tea mix", "Diet peach iced tea", "Hard seltzer", "Sugar-free coffee creamer", "Unsweetened almond milk"]) {
+      expect(isZeroCalorie(name), name).toBe(false);
+    }
+    expect(searchWordsOf("Sweet tea")).toContain("sugar");
+    expect(searchWordsOf("Iced tea, sweetened with honey")).toContain("sugar");
+    expect(searchWordsOf("Diet peach iced tea")).toEqual(["tea", "iced", "bottled", "black", "diet"]);
+  });
+  it("a sugar-free lemonade or syrup has no calories (the tables have no sugar-free record of either); a sugared one keeps its calories", () => {
+    for (const name of ["Sugar-free lemonade", "Diet lemonade", "Zero sugar lemonade", "Sugar-free syrup", "Sugar-free maple syrup", "Sugar-free pancake syrup", "Sugar-free vanilla syrup"]) {
+      expect(isZeroCalorie(name), name).toBe(true);
+    }
+    for (const name of ["Lemonade", "Pink lemonade", "Maple syrup", "Pancake syrup", "Light pancake syrup", "Sugar-free lemonade mix powder", "Sugar-free syrup cake"]) {
+      expect(isZeroCalorie(name), name).toBe(false);
+    }
+  });
+  it("a chicken sausage that is only cut or cooked is turkey or chicken sausage; a dish is not", () => {
+    for (const name of [
+      "Chicken sausage, sliced", "Chicken sausage (diced)", "Grilled chicken sausage, sliced", "Sliced chicken sausage", "Chicken sausage, chopped and browned",
+      "Chicken sausage, crumbled", "Chicken sausage, pan-fried", "Chicken sausage, cooked", "Chicken sausage links, grilled", "Crumbled chicken sausage",
+      "Diced cooked chicken sausage",
+    ]) {
+      expect(searchWordsOf(name), name).toEqual(["turkey", "chicken", "sausage"]);
+    }
+    for (const name of ["Chicken sausage pasta", "Chicken sausage and rice", "Chicken sausage skillet", "Chicken sausage and peppers", "Chicken sausage, sliced, with rice"]) {
+      expect(searchWordsOf(name), name).not.toEqual(["turkey", "chicken", "sausage"]);
+    }
+    const list = cands("Vienna sausage, canned", "Turkey or chicken sausage", "Turkey or chicken and pork sausage");
+    expect(pick("Chicken sausage, sliced", list, "Chicken sausage, sliced: 85g")).toBe("Turkey or chicken sausage");
+  });
+  it("a vegetable mix with its vegetables listed is mixed vegetables, never the one vegetable in the list that has an alias", () => {
+    expect(searchWordsOf("Vegetable mix (broccoli, carrots, snap peas)")).toEqual(["mixed", "vegetables"]);
+    expect(searchWordsOf("Vegetable mix (cherry tomatoes, zucchini)")).toEqual(["mixed", "vegetables"]);
+    expect(searchWordsOf("Stir fry veggie mix (snap peas, water chestnuts, carrots)")).toEqual(["asian", "fry", "vegetables"]);
+    expect(searchWordsOf("Stir-fry vegetable mix (broccoli, snap peas, carrots)")).toEqual(["asian", "fry", "vegetables"]);
+    expect(searchWordsOf("Stir-fry vegetables (snap peas, baby corn)")).toEqual(["asian", "fry", "vegetables"]);
+    expect(searchWordsOf("Fajita veggie mix (bell peppers, onion, corn)")).toEqual(["mixed", "vegetables"]);
+    expect(searchWordsOf("Vegetable mix")).toEqual(["mixed", "vegetables"]);
+    // The single vegetable still reads as itself, and a dish stays a dish.
+    expect(searchWordsOf("Snap peas")).toEqual(["peas", "edible", "podded"]);
+    expect(searchWordsOf("Cherry tomatoes")).toEqual(searchWordsOf("Tomatoes"));
+    for (const name of ["Quinoa and vegetable mix", "Rice and veggie mix"]) expect(searchWordsOf(name), name).not.toEqual(["mixed", "vegetables"]);
+  });
+});
