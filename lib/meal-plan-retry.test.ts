@@ -117,10 +117,10 @@ describe("reading what the client typed (no AI)", () => {
     expect(mergeTastes(DEFAULT_PREFERENCES, r).dietType).toBe("omnivore");
   });
   it("says what to type when nothing could be understood, and never reads past the length limit", () => {
-    for (const t of ["", "   ", "none", "asdf qwerty"]) {
+    // Words with nothing around them ("asdf qwerty", "rice") are not understood either: they used to be saved as foods the client avoids (Code Chat review, Nov 30).
+    for (const t of ["", "   ", "none", "asdf qwerty", "rice"]) {
       const r = readRetryNote(t);
-      if (t === "asdf qwerty") expect(r.ok).toBe(true);
-      else expect(r).toEqual({ ok: false, message: NOTHING_UNDERSTOOD });
+      expect(r).toEqual({ ok: false, message: NOTHING_UNDERSTOOD });
     }
     const long = readRetryNote("no fish " + "x".repeat(1000));
     expect(long.ok && long.text.length <= MAX_RETRY_NOTE).toBe(true);

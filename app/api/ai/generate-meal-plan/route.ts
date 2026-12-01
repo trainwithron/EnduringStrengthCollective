@@ -7,6 +7,8 @@ import { MEAL_SLOT_DELIVERED_FEATURE } from "@/lib/ai-refund-decision";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { rowToPreferences } from "@/lib/nutrition-preferences";
 import { AiMealShapeError, suggestMealSlotOptions } from "@/lib/ai-meal-slot";
+import { rulesFromTypedText, stricterDiet } from "@/lib/typed-restrictions";
+import { athleteIsMinor } from "@/lib/youth-block";
 
 // "The Nutrition Spot" (nutrition_spot_revamp_scoping_sept19.md,
 // retiring the old "Mix & Macros" name — AI is now the primary meal-
@@ -111,16 +113,24 @@ export async function POST(request: Request) {
           .filter((x) => /^[a-z][a-z -]{1,39}$/.test(x))
           .slice(0, 20)
       : [];
-  const extraA = cleanExtra(extraAllergies);
-  const extraD = cleanExtra(extraDislikes);
-  if (extraA.length > 0 || extraD.length > 0) {
+  // The note itself is read here too, with the planner's own reader (lib/typed-restrictions.ts), so "celiac, dairy-free" is enforced by the server's checks even if the browser sent
+  // no structured items. Like the items above it can only add: allergies and dislikes are unioned in, and a diet only ever tightens.
+  const typed = typeof dietaryRestrictions === "string" ? rulesFromTypedText(dietaryRestrictions) : null;
+  const extraA = [...new Set([...cleanExtra(extraAllergies), ...cleanExtra(typed?.allergies)])];
+  const extraD = [...new Set([...cleanExtra(extraDislikes), ...cleanExtra(typed?.dislikes)])];
+  // The diet the planner built with (its archetype) and the one the note names become a rule even when the client has no saved preferences, so a vegan request is checked as
+  // vegan on the server, not only in the browser (meal audit Nov 30, item 11). The stricter diet wins; a saved meat-free diet is never relaxed.
+  const dietType = stricterDiet(stricterDiet(rules?.dietType ?? null, archetype), typed?.dietType ?? null);
+  if (extraA.length > 0 || extraD.length > 0 || dietType !== (rules?.dietType ?? null)) {
     rules = {
       allergies: [...new Set([...(rules?.allergies ?? []), ...extraA])],
       intolerances: rules?.intolerances ?? [],
       dislikes: [...new Set([...(rules?.dislikes ?? []), ...extraD])],
-      dietType: rules?.dietType ?? "omnivore",
+      dietType: dietType ?? rules?.dietType ?? "omnivore",
     };
   }
+  // Under 18 by the date of birth on file: the model is told the age band (never the date). An unknown or unreadable date adds nothing, as in the program builder.
+  const youth = typeof athleteId === "string" ? await athleteIsMinor(supabase, athleteId).catch(() => false) : false;
   try {
     const { options: verifiedOptions, droppedForPreferences, droppedForMacros } = await suggestMealSlotOptions(supabase, {
       meta: { feature: "meal_plan_slot", userId: user.id },
@@ -132,6 +142,7 @@ export async function POST(request: Request) {
       dietaryRestrictions,
       favoriteFoods,
       rules,
+      youth,
     });
 
     // The server's own record that the AI delivered something usable, so a later "the generation failed" refund can be checked against it instead of

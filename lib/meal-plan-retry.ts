@@ -13,7 +13,7 @@ import { entriesFromMeals, generateLibraryWeek } from "@/lib/library-meal-plan";
 import type { SelectionContext } from "@/lib/library-selection";
 import type { MacroTargets } from "@/lib/meal-engine";
 import { addItem, type NutritionPreferences } from "@/lib/nutrition-preferences";
-import { describeTypedRules, mergeRules, rulesFromTypedText, type TypedRules } from "@/lib/typed-restrictions";
+import { describeTypedRules, isBareAllergenWord, isRestrictionFragment, mergeRules, rulesFromTypedText, type TypedRules } from "@/lib/typed-restrictions";
 import { clientTryNumber, isLibraryRationale } from "@/lib/week-replace";
 
 export const MAX_PLAN_TRIES = 3;
@@ -82,7 +82,12 @@ export type ReadNote =
 export function readRetryNote(raw: string | null | undefined): ReadNote {
   const text = (raw ?? "").replace(/\s+/g, " ").trim().slice(0, MAX_RETRY_NOTE);
   if (!text) return { ok: false, message: NOTHING_UNDERSTOOD };
-  const typed = rulesFromTypedText(text);
+  // A food named with no word around it ("rice") is not understood here, never saved as a food they avoid.
+  const read = rulesFromTypedText(text, { bareFoods: "ignore" });
+  // A like is SAVED on the client's preferences, so one that still has any word saying a food is out ("to avoid shellfish") is never kept as a like (Code Chat review, Nov 30). The
+  // reader already reads those as restrictions; this is the second lock.
+  // (An allergen group named in a list of liked foods, "more chicken, nuts", is a like the reader chose on purpose: only restriction WORDING is dropped here.)
+  const typed: TypedRules = { ...read, likes: read.likes.filter((l) => !isRestrictionFragment(l) || isBareAllergenWord(l)) };
   const dislikes = [...new Set([...typed.allergies, ...typed.dislikes])];
   const understood = dislikes.length > 0 || typed.likes.length > 0 || !!typed.dietType;
   if (!understood) return { ok: false, message: NOTHING_UNDERSTOOD };

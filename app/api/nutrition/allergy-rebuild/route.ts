@@ -13,6 +13,7 @@ import { emptyMealKey, fillEmptyMeals, planAllergySwaps, rebuildNotice, safeDays
 import { choiceFromVerified, suggestMealSlotOptions } from "@/lib/ai-meal-slot";
 import { AiRateLimitedError } from "@/lib/ai-usage";
 import { AiNotConfiguredError } from "@/lib/anthropic-client";
+import { athleteIsMinor } from "@/lib/youth-block";
 import type { MealRecipeChoice } from "@/lib/meal-plan-assignment";
 import type { FoodRules } from "@/lib/allergen-check";
 
@@ -73,6 +74,9 @@ export async function POST() {
   let mealsNeedingCoach = 0;
   let aiLeft = MAX_AI_MEALS;
   let aiStopped = false;
+  // Under 18 by what is on file (the youth helper's yes or no, read once and only if a meal goes to the AI): the model is told the age band, never the date. Unknown or unreadable is no.
+  let youth: boolean | null = null;
+  const isYouth = async () => (youth ??= await athleteIsMinor(supabase, user.id).catch(() => false));
   const byGroup = new Map<string, { log_date: string; group_id: string; archetype: string; meals: unknown; created_by: string }[]>();
   for (const r of planRows as { log_date: string; group_id: string; archetype: string; meals: unknown; created_by: string }[]) byGroup.set(r.group_id, [...(byGroup.get(r.group_id) ?? []), r]);
 
@@ -108,6 +112,7 @@ export async function POST() {
           fatTarget: e.target.fatG,
           archetype,
           rules,
+          youth: await isYouth(),
         });
         const choices = res.options.map(choiceFromVerified);
         if (choices.length > 0) filled.set(emptyMealKey(e), choices);

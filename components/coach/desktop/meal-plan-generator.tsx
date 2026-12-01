@@ -41,9 +41,14 @@ import { caloriesProteinLine, starFromChoice } from "@/lib/starred-meals";
 import { AiOutputWrongButton } from "@/components/coach/ai-output-wrong-button";
 import { AiUsageMeter } from "@/components/coach/ai-usage-meter";
 import { readAiJson } from "@/lib/ai-fetch";
-import { REBUILD_WITH_REQUESTS_EVENT, type RebuildWithRequests } from "@/lib/meal-plan-rebuild";
+import { runWithConcurrency } from "@/lib/run-with-concurrency";
+import { emptyMealMessage, mealsWithNothing, weekMealsWithNothing } from "@/lib/empty-meal-guard";
+import { noteWithRestrictions, REBUILD_WITH_REQUESTS_EVENT, splitRequests, type RebuildWithRequests } from "@/lib/meal-plan-rebuild";
 
 type DayView = "daily" | "train" | "rest";
+
+// "AI Suggest All": meal slots asked at once. Three keeps a 6-meal day well inside the per-coach burst limit for meal suggestions (lib/ai-usage.ts) while cutting the wait.
+const AI_SUGGEST_ALL_CONCURRENCY = 3;
 
 const WEEKDAY_LABELS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
@@ -193,12 +198,14 @@ export function MealPlanGenerator({
     return libraryDietFor(effectiveRules.dietType, recipeArchetype);
   }
 
-  function selectionCtx(recipeArchetype: string, excludeKeys?: Set<string>, favorites: string = favoriteFoods): SelectionContext {
+  // `note`: the restrictions note to build with when it changes in the same moment (a client's "no fish" added to it by "Rebuild with their requests"), so the rules are never a render behind.
+  function selectionCtx(recipeArchetype: string, excludeKeys?: Set<string>, favorites: string = favoriteFoods, note?: string): SelectionContext {
+    const typed = note === undefined ? typedRules : rulesFromTypedText(note);
     return buildSelectionContext({
       libraryData,
-      rules: effectiveRules,
+      rules: note === undefined ? effectiveRules : mergeRules(foodRules, typed),
       archetype: recipeArchetype,
-      extraLikes: [...typedRules.likes, ...favorites.split(/[,/]/).map((x) => x.trim()).filter(Boolean)],
+      extraLikes: [...typed.likes, ...favorites.split(/[,/]/).map((x) => x.trim()).filter(Boolean)],
       excludeKeys,
     });
   }
@@ -217,8 +224,9 @@ export function MealPlanGenerator({
     return Object.fromEntries([...most].map(([id, n]) => [id, Array.from({ length: n }, (_, i) => i)]));
   };
 
-  // `favorites`: the requests to build with when they come from outside the box (the client's answers' "Rebuild with their requests"), since the box's own value is set in the same moment.
-  function handleGenerate(favorites: string = favoriteFoods) {
+  // `favorites` and `note`: the requests and the restrictions note to build with when they come from outside the boxes (the client's answers' "Rebuild with their requests"), since
+  // the boxes' own values are set in the same moment.
+  function handleGenerate(favorites: string = favoriteFoods, note: string = dietaryRestrictions) {
     setError(null);
     if (!rulesReadable) {
       setError(RULES_UNREADABLE);
@@ -228,12 +236,12 @@ export function MealPlanGenerator({
       setError("Still loading this client's history and your recipes. Try again in a moment.");
       return;
     }
-    const dailyBaseline = targetMacros();
+    const dailyBaseline = targetMacros(note);
     if (!dailyBaseline) {
       setError(NO_TARGET);
       return;
     }
-    const recipeArchetype = detectDietArchetype(dietaryRestrictions);
+    const recipeArchetype = detectDietArchetype(note);
     setRationale(`Built from ${clientName ? clientName.split(" ")[0] + "'s" : "the"} standing target: ${dailyBaseline.calories.toLocaleString("en-US")} kcal · ${dailyBaseline.protein} P · ${dailyBaseline.carbs} C · ${dailyBaseline.fats} F.`);
     setArchetype(recipeArchetype);
     setDailyMacros(dailyBaseline);
@@ -241,7 +249,7 @@ export function MealPlanGenerator({
     setLeftOutForRules(0);
     const nMeals = parseInt(mealCount, 10) || 4;
     const isCycling = carbCycling && recipeArchetype !== "carnivore";
-    const ctx = selectionCtx(recipeArchetype, undefined, favorites);
+    const ctx = selectionCtx(recipeArchetype, undefined, favorites, note);
 
     let views: Record<DayView, GeneratedMeal[]>;
     if (isCycling) {
@@ -267,15 +275,22 @@ export function MealPlanGenerator({
     setSelections(allOptionsSelected(views.daily, views.train, views.rest));
   }
 
-  // "Rebuild with their requests" in the client's answers (audit, Nov 21): their requests go into Favorite foods / specific requests and the plan is built again at once, the same build as
-  // Generate meal plan (from the library, no AI). Nothing is saved until the coach saves it. The latest handleGenerate is kept in a ref so the listener never builds from old values.
+  // "Rebuild with their requests" in the client's answers (audit, Nov 21): the plan is built again at once, the same build as Generate meal plan (from the library, no AI). What the
+  // client asked to leave out ("no fish", "allergic to shellfish") is added to the restrictions note, so it is a rule (meal audit Nov 30: it went in as a favorite and fish stayed);
+  // only the foods they asked for go into Favorite foods / specific requests. Nothing is saved until the coach saves it. The latest handleGenerate and note are kept in refs so the
+  // listener never builds from old values.
   const generateRef = useRef(handleGenerate);
   generateRef.current = handleGenerate;
+  const noteRef = useRef(dietaryRestrictions);
+  noteRef.current = dietaryRestrictions;
   useEffect(() => {
     const onRebuild = (e: Event) => {
       const requests = ((e as CustomEvent<RebuildWithRequests>).detail?.requests ?? "").trim();
-      if (requests) setFavoriteFoods(requests);
-      generateRef.current(requests || undefined);
+      const split = splitRequests(requests);
+      const note = split.restrictions ? noteWithRestrictions(noteRef.current, split.restrictions) : undefined;
+      if (note !== undefined) setDietaryRestrictions(note);
+      if (split.favorites) setFavoriteFoods(split.favorites);
+      generateRef.current(split.favorites || undefined, note);
       // the results show on the next render
       setTimeout(() => resultsRef.current?.scrollIntoView({ block: "start" }), 80);
     };
@@ -284,11 +299,11 @@ export function MealPlanGenerator({
   }, []);
 
   // The standing target as whole numbers for the plan: protein, carbs and fat as set, or (calories only) split from the latest weight and the diet, as the check-in splits them.
-  function targetMacros(): MacroTargets | null {
+  function targetMacros(note: string = dietaryRestrictions): MacroTargets | null {
     if (!target?.calories) return null;
     if (target.protein != null && target.carbs != null && target.fats != null) return { calories: Math.round(target.calories), protein: Math.round(target.protein), carbs: Math.round(target.carbs), fats: Math.round(target.fats) };
     if (!latestBodyWeight) return null;
-    const split = computeArchetypeMacros(target.calories, latestBodyWeight, detectMacroArchetype(dietaryRestrictions), proteinGPerLb);
+    const split = computeArchetypeMacros(target.calories, latestBodyWeight, detectMacroArchetype(note), proteinGPerLb);
     return { calories: split.resolvedCalories, protein: split.proteinG, carbs: split.carbsG, fats: split.fatG };
   }
 
@@ -299,6 +314,12 @@ export function MealPlanGenerator({
   }
 
   async function handleSave() {
+    // Never save a day with a meal that has nothing in it.
+    const emptyOnSave = trainMacros != null && restMacros != null ? [...new Set([...mealsWithNothing(mealsByView.train), ...mealsWithNothing(mealsByView.rest)])] : mealsWithNothing(mealsByView.daily);
+    if (emptyOnSave.length > 0) {
+      setError(emptyMealMessage(emptyOnSave));
+      return;
+    }
     setSaving(true);
     const supabase = createBrowserClient();
     const {
@@ -515,6 +536,12 @@ export function MealPlanGenerator({
         );
         return;
       }
+      // Never save a week with a meal that has nothing in it, on any day being written.
+      const emptyInWeek = weekMealsWithNothing([dailyWeek, trainWeek, restWeek], replacement.write);
+      if (emptyInWeek.length > 0) {
+        setError(emptyMealMessage(emptyInWeek));
+        return;
+      }
       const replaced = [...replacement.replacingLibrary, ...replacement.replacingHand].sort();
       const confirmText =
         `Build ${dayList(replacement.write)}.` +
@@ -729,18 +756,18 @@ export function MealPlanGenerator({
         totalKcal: number;
       }[] = data.options ?? [];
 
+      // Nothing usable came back (a 200 with zero options, the common case in the Nov 30 audit): the same library fallback as an error, never a dead end.
       if (verifiedOptions.length === 0) {
-        setAiError((prev) => ({
-          ...prev,
-          [meal.spec.id]:
-            (data.droppedForPreferences ?? 0) > 0 && (data.droppedForMacros ?? 0) > 0
-              ? "Some suggestions broke this client's food preferences and the rest didn't land close enough to this meal's macros, so none is shown. Try again."
-              : (data.droppedForPreferences ?? 0) > 0
-                ? "Every suggestion broke this client's food preferences, so none is shown. Try again."
-                : (data.droppedForMacros ?? 0) > 0
-                  ? "None of the suggestions landed close enough to this meal's macros, so none is shown. Try again."
-                  : "Couldn't verify any of this suggestion's ingredients against real food data — try again.",
-        }));
+        if ((data.droppedForPreferences ?? 0) > 0) setLeftOutForRules((n) => n + (data.droppedForPreferences as number));
+        runFallback(
+          (data.droppedForPreferences ?? 0) > 0 && (data.droppedForMacros ?? 0) > 0
+            ? "Some suggestions broke this client's food preferences and the rest didn't land close enough to this meal's macros. Here are more library options instead."
+            : (data.droppedForPreferences ?? 0) > 0
+              ? "Every suggestion broke this client's food preferences. Here are more library options instead."
+              : (data.droppedForMacros ?? 0) > 0
+                ? "None of the suggestions landed close enough to this meal's macros. Here are more library options instead."
+                : "Couldn't verify the suggestions' ingredients against real food data. Here are more library options instead."
+        );
         return false;
       }
       if ((data.droppedForPreferences ?? 0) > 0) setLeftOutForRules((n) => n + (data.droppedForPreferences as number));
@@ -805,11 +832,10 @@ export function MealPlanGenerator({
         setAiSuggestAllError(data.error || "Couldn't process credits.");
         return;
       }
-      let anySucceeded = false;
-      for (const meal of currentMeals) {
-        const ok = await handleAiSuggest(meal);
-        if (ok) anySucceeded = true;
-      }
+      // The meals run AI_SUGGEST_ALL_CONCURRENCY at a time (one after another took 4 to 6 minutes for a 5-meal day). Each meal keeps its own result: one that fails falls back
+      // to the library on its own and never stops the others. The server's per-coach burst limit still applies to every call, and a refused call falls back the same way.
+      const results = await runWithConcurrency(currentMeals, AI_SUGGEST_ALL_CONCURRENCY, (meal) => handleAiSuggest(meal).catch(() => false));
+      const anySucceeded = results.some(Boolean);
       if (anySucceeded) {
         // Only offer the manual flag when the batch wasn't already
         // auto-refunded below — no reason to show a redundant "This was

@@ -23,13 +23,16 @@ this, no other text and no markdown code fence:
 }
 
 Each option's "ingredients" is 3-6 lines, each "Ingredient: amount" as plain text, e.g.
-"Chicken Breast: 170g (~6.0 oz)".
+"Chicken Breast (raw): 170g (~6.0 oz)".
 
 Rules:
 - Use real, common grocery-store ingredients and realistic gram amounts — round to numbers a coach would
   actually tell a client (nearest 5g for most things, nearest whole unit for eggs/slices/scoops).
 - Every ingredient line MUST include an explicit gram amount ("Xg") — this is checked against real food
   data afterward, so an amount given in only ounces/cups/servings with no gram figure cannot be verified.
+- For every grain, pasta, rice, oat, bean, lentil or other legume line, always say whether the grams are
+  cooked or dry, e.g. "Brown Rice (cooked): 180g" or "Rolled Oats (dry): 50g". For meat and fish, say raw
+  or cooked the same way, e.g. "Chicken Breast (raw): 170g".
 - The ingredients together should land close to the given protein/carbs/fat targets (within about 10%).
 - Respect the given diet archetype and any dietary restrictions or disliked foods exactly — never include
   a restricted or disliked ingredient.
@@ -50,22 +53,37 @@ export interface MealSlotRequest {
   dietaryRestrictions?: string | null;
   favoriteFoods?: string | null;
   rules: FoodRules | null;
+  // True only when the client's date of birth on file says under 18. The age band is told to the model (never the date); nothing else about the request changes.
+  youth?: boolean;
+}
+
+export const MEAL_SLOT_MAX_TOKENS = 8000;
+
+// The age band line for a client under 18 (meal audit Nov 30, item 13). It asks for ordinary, filling meals for a growing athlete and rules out any diet or deficit framing; the
+// macro target itself is the coach's and is not changed here (the youth calorie rules live in lib/minor-safety.ts).
+export const YOUTH_MEAL_LINE =
+  "Client age band: under 18 (a growing young athlete). Build ordinary, filling meals that fuel growth and training. Never name a meal or an ingredient as diet, low-calorie, light, skinny, cutting, fat-burning or for weight loss.";
+
+export function mealSlotUserText(req: Omit<MealSlotRequest, "meta">): string {
+  const rulesText = req.rules ? rulesForPrompt(req.rules) : "";
+  return `Meal slot: ${req.mealSlot}
+Diet archetype: ${req.archetype}
+Target protein: ${req.proteinTarget}g
+Target carbs: ${req.carbsTarget}g
+Target fat: ${req.fatTarget}g
+Dietary restrictions / dislikes: ${req.dietaryRestrictions || "none given"}
+Favorite foods / requests: ${req.favoriteFoods || "none given"}${rulesText ? `\n${rulesText}` : ""}${req.youth ? `\n${YOUTH_MEAL_LINE}` : ""}`;
 }
 
 export async function suggestMealSlotOptions(
   supabase: SupabaseClient,
   req: MealSlotRequest
 ): Promise<{ options: VerifiedMealOption[]; droppedForPreferences: number; droppedForMacros: number }> {
-  const rulesText = req.rules ? rulesForPrompt(req.rules) : "";
-  const userText = `Meal slot: ${req.mealSlot}
-Diet archetype: ${req.archetype}
-Target protein: ${req.proteinTarget}g
-Target carbs: ${req.carbsTarget}g
-Target fat: ${req.fatTarget}g
-Dietary restrictions / dislikes: ${req.dietaryRestrictions || "none given"}
-Favorite foods / requests: ${req.favoriteFoods || "none given"}${rulesText ? `\n${rulesText}` : ""}`;
+  const userText = mealSlotUserText(req);
 
-  const text = await callClaude({ meta: req.meta, system: MEAL_SLOT_SYSTEM_PROMPT, userText, maxTokens: 2048 });
+  // Room for the model's hidden thinking as well as the ~400-token answer (meal audit Nov 30: at 2,048 tokens 80% of first calls were cut off before any text, and every request
+  // paid for a second call; a finished answer used 1,700 to 2,900). One call, no doubling retry: an answer cut off at this size is a runaway, and a retry would only double its cost.
+  const text = await callClaude({ meta: req.meta, system: MEAL_SLOT_SYSTEM_PROMPT, userText, maxTokens: MEAL_SLOT_MAX_TOKENS, retryOnTruncation: false });
   const parsed = JSON.parse(extractJson(text));
   const isValidOption = (o: unknown): o is RawMealOption => {
     const r = o as Record<string, unknown>;
