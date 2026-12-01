@@ -132,7 +132,12 @@ export function requestPieces(text: string | null | undefined): RequestPiece[] {
       if (!piece) continue;
       const frags = pieceFragments(piece);
       const first = frags[0] ?? "";
-      if (frags.some(restricts)) {
+      // A list of liked foods carries on through bare words, an allergen group named on its own included ("more chicken, nuts").
+      if (carry === "like" && frags.every(isBareWords)) {
+        out.push({ text: piece, carried: false, carriedLike: true, restricts: false });
+        continue;
+      }
+      if (frags.some((f, idx) => restricts(f) && !(BARE_ALLERGEN.test(f) && frags.slice(0, idx).some(isLikeFrag)))) {
         out.push({ text: piece, carried: false, carriedLike: false, restricts: true });
         // a piece that STARTS with a restricting lead starts (or keeps) a list; one that only ends saying so ("dairy makes her sick") does not
         carry = LIST_LABEL.test(first) || LEAD.test(first) ? "out" : null;
@@ -152,6 +157,11 @@ export function requestPieces(text: string | null | undefined): RequestPiece[] {
 // A fragment with no word of its own: no lead, no like-word, no word saying a food is out or fine, and not a group-only answer ("tree nuts only").
 const isBareWords = (f: string) =>
   !LEAD.test(f) && !LIKE_LEAD.test(f) && !NEG_CUE.test(f) && !isTolerance(f) && !GOAL.test(f) && !/\s(?:is|are) out$|\sis a no$/.test(f) && !groupOnly(f);
+// An allergen GROUP named on its own ("shellfish", "Peanuts!", "nuts", "dairy"): a restriction in every reader, unless it sits in a list of liked foods. Everyday foods ("eggs", "fish",
+// "salmon", "milk", "cheese", "shrimp") named on their own keep their bare meaning.
+const BARE_ALLERGEN = /^(?:dairy|lactose|gluten|wheat|peanuts?|nuts?|tree nuts?|shellfish|crustaceans?|soy|soya|sesame)$/;
+export const isBareAllergenWord = (text: string) => BARE_ALLERGEN.test(text.toLowerCase().replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim());
+const isLikeFrag = (f: string) => LIKE_LEAD.test(f) && !restrictionInLike(f.replace(LIKE_LEAD, "").trim());
 // "tree nuts only", "just peanuts": an answer naming which allergen group (the allergy question's answer).
 const groupOnly = (f: string) => /\b(?:only|just)\b/.test(f) && groupWordsIn(f.replace(/\b(?:only|just)\b/g, " ").replace(/\s+/g, " ").trim()).length > 0;
 
@@ -169,7 +179,8 @@ function fragmentsOf(text: string | null | undefined): Fragment[] {
       if (isBareWords(text)) {
         if (inherit === "out") out.push({ text, exception: true, chunk: i, bare: false });
         else if (inherit === "like") out.push({ text: `likes ${text}`, exception: false, chunk: i, bare: false });
-        else out.push({ text, exception: false, chunk: i, bare: true });
+        // an allergen group named on its own is a restriction in every reader, the retry included
+        else out.push({ text, exception: false, chunk: i, bare: !BARE_ALLERGEN.test(text) });
         continue;
       }
       out.push({ text, exception: false, chunk: i, bare: false });
@@ -222,7 +233,7 @@ function restricts(frag: string): boolean {
   if (isTolerance(frag) || GOAL.test(frag)) return false;
   if (LEAD.test(frag) || NEG_CUE.test(frag)) return true;
   // "tree nuts only", "just peanuts": an answer naming which allergen group (the allergy question's answer)
-  if (groupOnly(frag)) return true;
+  if (groupOnly(frag) || BARE_ALLERGEN.test(frag)) return true;
   if (DIET_WORDS.some(([re]) => re.test(frag)) || /^animal products?$/.test(frag)) return true;
   return CONDITIONS.some((c) => c.re.test(frag.replace(TRAIL, "").trim()));
 }
@@ -231,6 +242,7 @@ function restricts(frag: string): boolean {
 function groupsNamed(text: string): string[] {
   const keys = new Set<string>([...allergyKeysOf([text]), ...ALLERGEN_KEYS.filter((k) => textHasAllergen(text, k) !== null)]);
   if (/\bsea ?foods?\b/.test(text)) ["fish", "shellfish"].forEach((k) => keys.add(k));
+  if (/\bcrustaceans?\b/.test(text)) keys.add("shellfish");
   return [...keys];
 }
 

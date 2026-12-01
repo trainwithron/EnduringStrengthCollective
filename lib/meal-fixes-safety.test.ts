@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isRestrictionFragment, mergeRules, rulesFromTypedText, stricterDiet, describeTypedRules } from "./typed-restrictions";
+import { isBareAllergenWord, isRestrictionFragment, mergeRules, rulesFromTypedText, stricterDiet, describeTypedRules } from "./typed-restrictions";
 import { noteWithRestrictions, requestsFromAnswers, splitRequests } from "./meal-plan-rebuild";
 import { readRetryNote, rulesForRetry } from "./meal-plan-retry";
 import { buildSelectionContext, generateLibraryWeek } from "./library-meal-plan";
@@ -317,6 +317,22 @@ const PHRASES: Row[] = [
   F("salmon", { a: ["fish"], retry: { ok: false } }),
   F("steak and sweet potato", { d: ["steak", "sweet potato"], retry: { ok: false } }),
   F("more chicken, fine with eggs, rice", { d: ["rice"], l: ["chicken"], retry: { d: [], l: ["chicken"] } }),
+  // an allergen GROUP named on its own is a restriction on every path (the retry included); everyday foods keep their bare meaning
+  R("shellfish", { a: ["shellfish"] }),
+  { ...R("Peanuts!", { a: ["peanut"] }), splitAs: "Peanuts" },
+  R("nuts", { a: ["peanut", "tree nut"] }),
+  R("gluten free", { a: ["wheat or gluten"] }),
+  R("dairy", { a: ["dairy"] }),
+  R("crustaceans", { a: ["shellfish"] }),
+  R("Soy", { a: ["soy"] }),
+  R("nuts and dairy", { a: ["dairy", "peanut", "tree nut"] }),
+  F("eggs", { a: ["egg"], retry: { ok: false } }),
+  F("chicken, rice, eggs", { a: ["egg"], d: ["chicken", "rice"], retry: { ok: false } }),
+  F("peanut butter", { a: ["peanut"], retry: { ok: false } }),
+  F("loves peanut butter", { l: ["peanut butter"] }),
+  // in a list of liked foods it stays a like
+  F("more chicken, nuts", { l: ["chicken", "nuts"] }),
+  F("more chicken and nuts", { l: ["chicken", "nuts"] }),
   // shellfish names
   R("no prawns", { a: ["shellfish"] }),
   R("likes seafood but not crab", { d: ["crab"], l: ["seafood"] }),
@@ -340,7 +356,8 @@ describe("Code Chat review: every phrasing through the note, the client retry an
       expect(retry.ok).toBe(!("ok" in wantRetry));
       if (retry.ok && !("ok" in wantRetry)) {
         expect(retry.likes).toEqual(wantRetry.l);
-        for (const l of retry.likes) expect(isRestrictionFragment(l), `like "${l}"`).toBe(false);
+        // no saved like has restriction WORDING (an allergen group named in a list of liked foods, "more chicken, nuts", is a like on purpose)
+        for (const l of retry.likes) expect(isRestrictionFragment(l) && !isBareAllergenWord(l), `like "${l}"`).toBe(false);
         expect([...retry.dislikes].sort()).toEqual([...wantRetry.d].sort());
       }
       // 3. "Rebuild with their requests": a restriction goes into the note whole, never into favorites
@@ -362,6 +379,12 @@ describe("Code Chat review: every phrasing through the note, the client retry an
     // a restricting list ends at the sentence, and a like piece ends it too
     expect(splitRequests("avoid: dairy, eggs. more chicken")).toEqual({ restrictions: "avoid: dairy, eggs", favorites: "chicken" });
     expect(splitRequests("no dairy, more chicken")).toEqual({ restrictions: "no dairy", favorites: "chicken" });
+  });
+  it("the retry's summary shows an allergen group named on its own, with the existing wording", () => {
+    for (const [t, s] of [["shellfish", "shellfish (never offered)"], ["Peanuts!", "peanut (never offered)"], ["dairy", "dairy (never offered)"]] as const) {
+      const r = readRetryNote(t);
+      expect(r.ok && r.summary, t).toBe(s);
+    }
   });
   it("bare foods and cuisines asked for stay favorites", () => {
     for (const t of ["salmon", "Mexican", "quick breakfasts", "free range eggs", "steak and sweet potato"]) expect(splitRequests(t).restrictions, t).toBe("");
