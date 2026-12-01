@@ -28,7 +28,7 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
     "egg", "albumin", "ovalbumin", "mayonnaise", "mayo", "aioli", "hollandaise", "meringue", "eggnog", "omelet", "omelette", "frittata", "quiche", "souffle", "shakshuka",
     "carbonara", "challah", "french toast", "benedict",
   ],
-  soy: ["soy", "soya", "soybean", "tofu", "tempeh", "edamame", "miso", "tamari", "teriyaki", "hoisin", "natto"],
+  soy: ["soy", "soya", "soybean", "tofu", "tempeh", "edamame", "miso", "tamari", "shoyu", "teriyaki", "hoisin", "natto"],
   "wheat or gluten": [
     "wheat", "gluten", "flour", "bread", "breadcrumb", "pasta", "spaghetti", "macaroni", "noodle", "couscous", "semolina", "bulgur", "farro", "orzo", "panko", "tortilla",
     "barley", "rye", "seitan", "bagel", "pita", "naan", "cracker", "pretzel", "croissant", "udon", "ramen", "spelt", "kamut", "durum", "malt", "soy sauce",
@@ -58,6 +58,8 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
     "pig in a blanket", "pigs in a blanket", "pigs in blanket",
     // wheat and rye breads by name, and couscous as also written (Dec 1: "Gluten-free bagel (matched: Bagel, pumpernickel)" passed)
     "pumpernickel", "challah", "matzo", "matzoh", "matzah", "matza", "panettone", "lavash", "paratha", "bialy", "stollen", "cous cous", "ptitim", "fregola",
+    // shoyu is soy sauce brewed with wheat; meatballs are bound with breadcrumbs; "sourdough bread" is one food, so a label in front covers the whole name
+    "shoyu", "meatball", "sourdough bread",
     // cereals and crispbreads made with wheat, barley or malt, and a sandwich (it has bread)
     "shreddies", "ryvita", "wheaties", "grape nuts", "special k", "corn flake", "rice krispie", "weetabix", "sandwich", "sandwich bread",
     // crumbles, crisps and cobblers are made with flour or oats ("crumble the tofu" and feta crumbles are safe phrases). The longer terms let a label cover the whole dish name.
@@ -194,7 +196,7 @@ function firstMatch(normalized: string, terms: string[]): string | null {
 // (Oatly too: its oat drink is not sold gluten-free everywhere. Couscous is wheat semolina, so "Gluten-free couscous" is still wheat, and pumpernickel is rye bread, Dec 1.)
 const HARD_GLUTEN = [
   "wheat", "gluten", "barley", "rye", "spelt", "kamut", "durum", "semolina", "bulgur", "farro", "freekeh", "einkorn", "emmer", "triticale", "seitan", "malt", "malted", "cheerio", "oatly",
-  "couscous", "cous cous", "ptitim", "fregola", "pumpernickel",
+  "couscous", "cous cous", "ptitim", "fregola", "pumpernickel", "shoyu",
 ];
 const GLUTEN_DISH_WORDS = new Set([
   "pancake", "waffle", "muffin", "bread", "wrap", "cake", "cookie", "brownie", "pizza", "pie crust", "toast", "bun", "biscuit", "cracker", "batter", "breaded", "tempura",
@@ -552,7 +554,14 @@ const PASTA_SHAPE = /^(?:spaghetti|penne|fusilli|rotini|macaroni|elbow|elbow mac
 const NAMED_WHEAT_BREAD =
   /(?:^| )(?:sourdough|challah|brioche|matz(?:o|oh|ah|a)|panettone|focaccia|ciabatta|naan|pita|baguette|croissant|pumpernickel|lavash|paratha|bialy|stollen|chapati|roti)(?:s|es)?(?: |$)/;
 // The line names a corn tortilla (after rewriteGluten), and not a mix or blend of corn and something else.
-const namesCornTortilla = (own: string) => / corn tortillas? /.test(normalizeText(own)) && !/ (?:mix|mixed|blend|blended|hybrid) /.test(normalizeText(own));
+// A mix word counts only in the same food as the tortilla ("Mixed corn tortillas", "Corn tortilla blend", "Corn tortillas (blend)"); "Corn tortillas with mixed greens" is two foods.
+const namesCornTortilla = (own: string) => {
+  const n = normalizeText(own.replace(/[;.!\n]/g, " zzsepzz "));
+  if (!/ corn tortillas? /.test(n)) return false;
+  return !n
+    .split(/ (?:with|and|or|plus|on|over|topped|served|alongside|zzsepzz)(?= )/)
+    .some((seg) => / tortillas? /.test(` ${seg} `) && / (?:mix|mixed|mixture|blend|blended|hybrid|combo) /.test(` ${seg} `));
+};
 function matchedForGluten(matched: string, covered: string[], own = ""): string {
   let text = normalizeText(matched.replace(/\(\s*matched\s*:/i, " "));
   // the corn tortilla the line names, matched to USDA's corn tortilla (labelled or not)
@@ -580,6 +589,10 @@ function matchedForGluten(matched: string, covered: string[], own = ""): string 
   if (crumbRecord && covered.some((w) => /^(?:breadcrumbs?|panko|crumbs?|pankostyle)$/.test(w))) text = text.replace(/ (?:breadcrumbs?|bread|crumbs?|panko)(?= )/g, " ");
   // a labelled pasta shape matched to a gluten-free pasta record: the record's "pasta" is that shape. A regular pasta record ("Pasta, cooked") is read in full.
   if (covered.some((w) => PASTA_SHAPE.test(w)) && / (?:pasta gluten free|gluten free pasta) /.test(text)) text = text.replace(/ pasta(?= )/g, " ");
+  // the same for a labelled sourdough bread and a bread record that reads gluten-free ("Bread, gluten free"); a plain sourdough record is read in full
+  if (covered.some((w) => /^sourdough breads?$/.test(w)) && / (?:bread gluten free|gluten free bread) /.test(text) && !/ (?:not|non|no|without) gluten free /.test(text)) {
+    text = text.replace(/ bread(?= )/g, " ");
+  }
   return text.replace(/ cereals? /g, " ").replace(/\s+/g, " ");
 }
 

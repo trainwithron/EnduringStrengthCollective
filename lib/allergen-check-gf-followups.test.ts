@@ -245,6 +245,63 @@ describe("7. wheat and rye breads named in the matched record", () => {
   });
 });
 
+describe("8. shoyu and meatballs are gluten", () => {
+  it("shoyu is soy sauce brewed with wheat: never covered, and it is soy", () => {
+    expectBlocked(["Shoyu: 15g", "Gluten-free shoyu: 15g", "Shoyu (gluten-free): 15g", "Gluten-free sauce (matched: Shoyu)", "Tamari or shoyu: 15g"]);
+    expect(checkLines(["Shoyu: 15g"], { allergies: ["soy"] }).length).toBeGreaterThan(0);
+  });
+  it("meatballs are bound with breadcrumbs: blocked unless the label is on the meatballs", () => {
+    expectBlocked([
+      "Meatballs: 150g",
+      "Turkey meatballs: 150g",
+      "Gluten-free spaghetti and meatballs (matched: Pasta, gluten free)",
+      "Gluten-free spaghetti with meatballs",
+      "Gluten-free pasta and meatballs (matched: Pasta, gluten free)",
+      "Gluten-free meatballs (if available): 150g",
+      "Gluten-free meatballs: 150g (matched: Meatballs, with breadcrumbs)",
+    ]);
+    expectPass(["Gluten-free meatballs: 150g", "Meatballs (gluten-free): 150g", "Gluten-free spaghetti and gluten-free meatballs (matched: Pasta, gluten free)"]);
+  });
+});
+
+describe("9. corn tortillas beside other mixed foods, and gluten-free sourdough bread", () => {
+  it("a mix word on another food does not void the corn tortilla", () => {
+    expectPass([
+      "Corn tortillas with mixed greens (matched: Tortilla, corn)",
+      "Corn tortillas: 2. Mixed berries on the side (matched: Tortilla, corn)",
+      "Corn tortillas and a mixed salad (matched: Tortillas, ready-to-bake or -fry, corn)",
+    ]);
+    expectBlocked([
+      "Mixed corn tortillas: 2 (matched: Tortilla, corn)",
+      "Corn tortilla blend: 2 (matched: Tortilla, corn)",
+      "Corn tortillas (blend): 2 (matched: Tortilla, corn)",
+      "Corn tortillas (mixed): 2 (matched: Tortilla, corn)",
+      "Corn tortillas, corn/wheat blend (matched: Tortilla, corn)",
+      "Mixed tortillas: 2 (matched: Tortilla, corn)",
+      "Corn and flour tortillas: 2 (matched: Tortilla, corn)",
+    ]);
+  });
+  it("a labelled sourdough bread matched to a gluten-free bread record passes; unlabelled, hedged or a plain sourdough record blocks", () => {
+    expectPass([
+      "Gluten-free sourdough bread (matched: Bread, gluten free)",
+      "Gluten-free sourdough bread: 60g (2 slices) (matched: Bread, gluten free)",
+      "Sourdough bread (gluten-free): 60g (matched: Bread, gluten free)",
+      "Gluten-free sourdough bread: 60g",
+    ]);
+    expectBlocked([
+      "Sourdough bread: 60g",
+      "Sourdough bread: 60g (matched: Bread, gluten free)",
+      "Gluten-free sourdough bread (matched: Bread, sourdough)",
+      "Gluten-free sourdough bread (matched: Sourdough bread)",
+      "Gluten-free sourdough bread (matched: Bread, wheat)",
+      "Gluten-free sourdough bread (matched: Bread, not gluten free)",
+      "Gluten-free sourdough bread (if available) (matched: Bread, gluten free)",
+      "Gluten-free or regular sourdough bread (matched: Bread, gluten free)",
+      "Gluten-free sourdough rye bread (matched: Bread, gluten free)",
+    ]);
+  });
+});
+
 describe("the must-still-block twins of every relaxation", () => {
   it("tortillas", () => {
     expectBlocked([
