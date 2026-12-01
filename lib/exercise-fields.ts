@@ -50,24 +50,26 @@ const W = String.raw`[\p{L}\p{N}_]`;
 const B = `(?<!${W})`;
 const E = `(?!${W})`;
 const APOS = "['\\u2019]";
+// The spaces both rules read as one plain space (the same list in step 233's public.is_carry_name).
+const SPACES = new RegExp(String.raw`[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+`, "gu");
 const CARRY_NAME = new RegExp(
   [
     `${B}carr(?:y|ies|ying)${E}(?![- ]?over${E})`,
-    `${B}(?:farmer${APOS}?s?|farmers${APOS}|suitcase|overhead|front[- ]rack|rack|yoke|waiter${APOS}?s?|bear[- ]hug|sandbag|zercher|keg|stone|kettlebell|dumbbell|trap[- ]bar|loaded)\\s+walks?${E}(?![- ]?outs?${E})`,
-    `${B}sled\\s+(?:push|pull|drag)(?:es|s|ing)?${E}`,
-    `${B}(?:push|pull|drag)(?:es|s|ing)?\\s+(?:the\\s+)?sled${E}`,
-    `${B}prowler(?:\\s+push(?:es)?)?${E}`,
+    `${B}(?:farmer${APOS}?s?|farmers${APOS}|suitcase|overhead|front[- ]rack|rack|yoke|waiter${APOS}?s?|bear[- ]hug|sandbag|zercher|keg|stone|kettlebell|dumbbell|trap[- ]bar|loaded) walks?${E}(?![- ]?outs?${E})`,
+    `${B}sled (?:push|pull|drag)(?:es|s|ing)?${E}`,
+    `${B}(?:push|pull|drag)(?:es|s|ing)? (?:the )?sled${E}`,
+    `${B}prowler(?: push(?:es)?)?${E}`,
   ].join("|"),
   "iu"
 );
-const SLED_PUSH_PULL = new RegExp(`${B}sled\\s+(?:push|pull)(?:es|s|ing)?${E}|${B}(?:push|pull)(?:es|s|ing)?\\s+(?:the\\s+)?sled${E}|${B}prowler\\s+push(?:es)?${E}`, "giu");
+const SLED_PUSH_PULL = new RegExp(`${B}sled (?:push|pull)(?:es|s|ing)?${E}|${B}(?:push|pull)(?:es|s|ing)? (?:the )?sled${E}|${B}prowler push(?:es)?${E}`, "giu");
 const NOT_A_CARRY = new RegExp(
   `${B}(?:shrugs?|deadlifts?|lunges?|squats?|press(?:es)?|rows?|curls?|raises?|swings?|cleans?|snatch(?:es)?|thrusters?|step[- ]?ups?|pull[- ]?ups?|push[- ]?ups?|sprints?)${E}`,
   "iu"
 );
 export function isCarryName(name: string | null | undefined): boolean {
-  // any run of spaces (a non-breaking one too) is one space, as in Postgres
-  const n = (name ?? "").replace(/[\s\u00a0]+/g, " ").trim();
+  // any run of the same listed spaces (thin, no-break, byte-order mark ...) is one plain space, as in Postgres; the patterns then match a plain space
+  const n = (name ?? "").replace(SPACES, " ").trim();
   return n !== "" && CARRY_NAME.test(n) && !NOT_A_CARRY.test(n.replace(SLED_PUSH_PULL, " "));
 }
 

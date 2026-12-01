@@ -165,7 +165,10 @@ assert.deepEqual([await fields(w2), await fields(w3)], ["reps,weight", "weight,t
 await as(null);
 
 // ---- re-running changes nothing ----
+// a coach set a converted carry back to reps since the paste: running it again never converts that row again (and its undo leaves it as the coach set it)
+await db.query(`update public.group_workout_exercises set tracked_fields = array['reps', 'weight'] where id = $1`, [byName["Suitcase carry"]]);
 await db.exec(migration);
+assert.equal(await fields(byName["Suitcase carry"]), "reps,weight", "a re-run never converts a row the first run converted");
 await db.exec(apply);
 c = await checkRow();
 assert.equal(c.program_rows_changed, 0, JSON.stringify(c));
@@ -188,7 +191,9 @@ await db.query(`update public.group_workout_exercises set tracked_fields = array
 await db.exec(undo);
 const ur = (await db.query(undo.slice(undo.indexOf("-- Check: one row. The count, then all true.")))).rows[0];
 // every row the first paste changed but the coach-changed Yoke carry, and the two Sled push rows the bare migration re-run above changed (chosen reps + weight + RPE, but a carry with reps)
-assert.equal(ur.program_rows_put_back, expectedChanged - 1 + 2, JSON.stringify(ur));
+// (and not the Suitcase carry the coach set back to reps: it stays as the coach set it)
+assert.equal(ur.program_rows_put_back, expectedChanged - 1 + 2 - 1, JSON.stringify(ur));
+assert.equal(await fields(byName["Suitcase carry"]), "reps,weight");
 assert.ok(ur.every_week_swap_as_before && ur.swap_undo_as_before && ur.carry_rule_and_copy_gone, JSON.stringify(ur));
 assert.equal(await body(SWAP), before.swap, "every week from here on is exactly as it was, byte for byte");
 assert.equal(await body(UNDO_SWAP), before.undo, "its undo is exactly as it was, byte for byte");
@@ -204,7 +209,8 @@ await db.exec(undo); // a second undo is safe
 await db.exec(apply);
 c = await checkRow();
 // exactly the rows the undo put back (each a carry with reps again)
-assert.equal(c.program_rows_changed, ur.program_rows_put_back, JSON.stringify(c));
+// (and the Suitcase carry the coach had set back: its copy went with the undo, so it is a fresh carry with reps again)
+assert.equal(c.program_rows_changed, ur.program_rows_put_back + 1, JSON.stringify(c));
 assert.equal(c.every_week_swap_gives_carries_distance && c.swap_undo_puts_fields_back && c.carry_rule_there && c.undo_copy_private, true);
 await db.exec(undo);
 

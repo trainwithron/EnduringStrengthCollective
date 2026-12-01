@@ -47,7 +47,14 @@
     "Carry overhead",
     "Single arm carry overhead",
     "Farmer\u2019s\u00a0walk",
-    "Suitcase\u00a0\u00a0carry"
+    "Suitcase\u00a0\u00a0carry",
+    "Farmer's\u2009walk",
+    "Suitcase\u202fcarry",
+    "\ufeffSled push",
+    "Yoke\u3000carry",
+    "Sled\u2028drag",
+    "\u200bFarmer's walk",
+    "Overhead\t\u00a0carry"
   ],
   "notCarry": [
     "Carry-over squat",
@@ -71,6 +78,8 @@
     "Kettlebell walkout",
     "Carry\u00e9",
     "Carry over squat",
-    "Farmer\u2019s walk shrug"
+    "Farmer\u2019s walk shrug",
+    "Farmer's\u0085walk",
+    "Sled\u200bpush"
   ]
 }

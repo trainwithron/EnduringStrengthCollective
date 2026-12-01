@@ -142,6 +142,10 @@ describe("every place a new exercise gets its fields uses the name", () => {
     expect(card).toContain("onRenamedInLaterWeeks?.(done.result.ids, trimmed, display, done.result.fields as Record<string, TrackedField[]>);");
     expect(card).toContain("...(mine.trackedFields ? { trackedFields: mine.trackedFields as TrackedField[] } : {})");
     expect(src("components/coach/desktop/week-grid.tsx")).toContain("...(fieldsById?.[i.id] ? { trackedFields: fieldsById[i.id] } : {})");
+    // the coach undoing a client's every-week swap from the notice: each restored row takes its fields too, so a field added next starts from what is saved
+    expect(src("components/coach/desktop/client-swaps-notice.tsx")).toContain(
+      "? { ...i, exerciseName: r.exerciseName, displayName: r.displayName, ...(r.trackedFields ? { trackedFields: r.trackedFields as TrackedField[] } : {}) }"
+    );
     // a client's own swap before starting (athlete_exercise_overrides): the overview's fields are what start_workout_session copies into the session
     expect(src("lib/workout-overview-data.ts")).toContain("? (trackedFieldsAfterRename(ex.exercise_name, resolvedName, ex.tracked_fields ?? defaultTrackedFieldsFor(ex.exercise_name)) ??");
     expect(src("components/logging/workout-overview-view.tsx")).toContain("trackedFields: ex.trackedFields,");

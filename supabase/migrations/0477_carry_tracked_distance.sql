@@ -1,6 +1,7 @@
 -- Step 233 (Ron, Dec 1: "switch the existing carries to distance"; carries start with weight + distance). Three parts, re-running is safe:
 --   1. The app's carry rule in SQL (lib/exercise-fields.ts isCarryName, defaultTrackedFieldsFor, trackedFieldsAfterRename; the same words, tested on the same names,
---      scripts/sql-tests/fixtures/carry-names.json). Curly apostrophes count (an iPhone types them), any run of spaces counts as one.
+--      scripts/sql-tests/fixtures/carry-names.json). Curly apostrophes count (an iPhone types them); any run of the same listed spaces (thin, no-break, byte-order mark ...)
+--      counts as one plain space, as in the app.
 --   2. A carry or loaded walk in a program (Suitcase Carry, Farmers Carry, Overhead Carry Walks, sled push / pull / drag ...) logs distance instead of reps: in
 --      group_workout_exercises.tracked_fields "reps" becomes "distance" (dropped instead when "distance" is already there) and every other field stays. A row without "reps" is left
 --      alone (the coach chose its fields, e.g. weight + time + rest), and target_reps is not touched (nothing is lost; it is only no longer shown). Each changed row's old fields are
@@ -17,10 +18,10 @@ language sql
 immutable
 set search_path = public
 as $$
-  select n ~* '\ycarr(y|ies|ying)\y(?![- ]?over\y)|\y(farmer[''\u2019]?s?|farmers[''\u2019]|suitcase|overhead|front[- ]rack|rack|yoke|waiter[''\u2019]?s?|bear[- ]hug|sandbag|zercher|keg|stone|kettlebell|dumbbell|trap[- ]bar|loaded)\s+walks?\y(?![- ]?outs?\y)|\ysled\s+(push|pull|drag)(es|s|ing)?\y|\y(push|pull|drag)(es|s|ing)?\s+(the\s+)?sled\y|\yprowler(\s+push(es)?)?\y'
-    and regexp_replace(n, '\ysled\s+(push|pull)(es|s|ing)?\y|\y(push|pull)(es|s|ing)?\s+(the\s+)?sled\y|\yprowler\s+push(es)?\y', ' ', 'gi')
+  select n ~* '\ycarr(y|ies|ying)\y(?![- ]?over\y)|\y(farmer[''\u2019]?s?|farmers[''\u2019]|suitcase|overhead|front[- ]rack|rack|yoke|waiter[''\u2019]?s?|bear[- ]hug|sandbag|zercher|keg|stone|kettlebell|dumbbell|trap[- ]bar|loaded) walks?\y(?![- ]?outs?\y)|\ysled (push|pull|drag)(es|s|ing)?\y|\y(push|pull|drag)(es|s|ing)? (the )?sled\y|\yprowler( push(es)?)?\y'
+    and regexp_replace(n, '\ysled (push|pull)(es|s|ing)?\y|\y(push|pull)(es|s|ing)? (the )?sled\y|\yprowler push(es)?\y', ' ', 'gi')
       !~* '\y(shrugs?|deadlifts?|lunges?|squats?|press(es)?|rows?|curls?|raises?|swings?|cleans?|snatch(es)?|thrusters?|step[- ]?ups?|pull[- ]?ups?|push[- ]?ups?|sprints?)\y'
-  from (select btrim(regexp_replace(coalesce(p_name, ''), '[[:space:]\u00a0]+', ' ', 'g')) as n) x
+  from (select btrim(regexp_replace(coalesce(p_name, ''), '[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+', ' ', 'g')) as n) x
 $$;
 revoke all on function public.is_carry_name(text) from public, anon;
 grant execute on function public.is_carry_name(text) to authenticated;
@@ -60,18 +61,22 @@ create table if not exists public._undo_0477_tracked_fields (id uuid primary key
 alter table public._undo_0477_tracked_fields enable row level security;
 revoke all on public._undo_0477_tracked_fields from public, anon, authenticated;
 
-insert into public._undo_0477_tracked_fields (id, tracked_fields)
-select id, tracked_fields from public.group_workout_exercises
-where 'reps' = any (tracked_fields) and public.is_carry_name(exercise_name)
-on conflict (id) do nothing;
-
-update public.group_workout_exercises
+-- Only rows not converted before: a re-run never touches a row the first run converted (a coach who set one back to reps since keeps it).
+with fresh as (
+  insert into public._undo_0477_tracked_fields (id, tracked_fields)
+  select g.id, g.tracked_fields from public.group_workout_exercises g
+  where 'reps' = any (g.tracked_fields) and public.is_carry_name(g.exercise_name)
+    and not exists (select 1 from public._undo_0477_tracked_fields u where u.id = g.id)
+  on conflict (id) do nothing
+  returning id
+)
+update public.group_workout_exercises g
 set tracked_fields = case
-  when 'distance' = any (tracked_fields) then array_remove(tracked_fields, 'reps')
-  else array_replace(tracked_fields, 'reps', 'distance')
+  when 'distance' = any (g.tracked_fields) then array_remove(g.tracked_fields, 'reps')
+  else array_replace(g.tracked_fields, 'reps', 'distance')
 end
-where 'reps' = any (tracked_fields)
-  and public.is_carry_name(exercise_name);
+from fresh
+where g.id = fresh.id;
 
 -- ---- 3. "every week from here on" and its undo ---------------------------------------------------------------------------------------------------------------------------------
 do $swap$

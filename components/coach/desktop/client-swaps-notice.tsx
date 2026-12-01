@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { undoEveryWeekSwap } from "@/lib/every-week-swap";
 import type { BuilderDay } from "@/lib/types";
+import type { TrackedField } from "@/lib/exercise-fields";
 
 interface Swap {
   id: string;
@@ -58,14 +59,17 @@ export function ClientSwapsNotice({ programId, onDaysChange }: { programId: stri
       setNote("Couldn't undo that. Try again.");
       return;
     }
-    // the builder shows only what the database put back, each with its own name again
+    // the builder shows only what the database put back, each with its own name again, and its fields (step 233: a carry's weight + distance back to what it was), so a field
+    // added next starts from what is saved
     const restored = new Map(back.map((r) => [r.id, r]));
     onDaysChange((prev) =>
       prev.map((d) => ({
         ...d,
         items: d.items.map((i) => {
           const r = i.kind === "exercise" ? restored.get(i.id) : undefined;
-          return r && i.kind === "exercise" ? { ...i, exerciseName: r.exerciseName, displayName: r.displayName } : i;
+          return r && i.kind === "exercise"
+            ? { ...i, exerciseName: r.exerciseName, displayName: r.displayName, ...(r.trackedFields ? { trackedFields: r.trackedFields as TrackedField[] } : {}) }
+            : i;
         }),
       }))
     );
