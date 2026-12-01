@@ -159,3 +159,39 @@ describe("gluten-free labelled lines are priced (meal audit v3, N1)", () => {
     expect(definedFoodOf("Farro (dry)")).toBeNull();
   });
 });
+
+describe("review fixes (Assistant on 3f26619c)", () => {
+  it("tamari is the sauce only when it is the whole name; a tamari glaze or roast is the food it is on", () => {
+    for (const name of ["Tamari", "GF tamari", "Low sodium tamari", "Gluten-free tamari sauce", "Tamari (gluten-free soy sauce)", "Organic tamari soy sauce"]) {
+      expect(searchWordsOf(name), name).toEqual(["tamari", "soy", "sauce"]);
+    }
+    expect(searchWordsOf("Tamari almonds")).toEqual(["almonds"]);
+    expect(searchWordsOf("Tamari-roasted almonds")).toEqual(["almonds"]);
+    expect(searchWordsOf("Tamari baked tofu")).toEqual(["tofu"]);
+    expect(searchWordsOf("Tamari glazed salmon")).toEqual(["glazed", "salmon"]);
+    expect(searchWordsOf("Tamari chicken thighs")).toEqual(["chicken", "thighs"]);
+    const pick = (line: string, list: { fdcId: number; description: string; searchScore: number }[]) => {
+      const r = readIngredientLine(line)!;
+      return pickBestFoodMatch(r.name, list)?.description ?? null;
+    };
+    const almonds = [{ fdcId: 1, description: "Nuts, almonds", searchScore: 1 }];
+    const tofu = [{ fdcId: 2, description: "Tofu, firm, prepared with calcium sulfate", searchScore: 1 }];
+    const salmon = [{ fdcId: 3, description: "Fish, salmon, Atlantic, farmed, cooked, dry heat", searchScore: 1 }];
+    expect(pick("Tamari almonds: 30g", almonds)).toBe("Nuts, almonds");
+    expect(pick("Tamari baked tofu: 150g", tofu)).toBe("Tofu, firm, prepared with calcium sulfate");
+    expect(pick("Tamari glazed salmon: 150g", salmon)).toBe("Fish, salmon, Atlantic, farmed, cooked, dry heat");
+    const sauces = [
+      { fdcId: 4, description: "Soy sauce", searchScore: 1 },
+      { fdcId: 5, description: "Soy sauce made from soy (tamari)", searchScore: 1 },
+    ];
+    for (const line of ["Tamari: 15g", "GF tamari: 15g", "Low sodium tamari: 15g"]) expect(pick(line, sauces), line).toBe("Soy sauce made from soy (tamari)");
+  });
+
+  it("a bare bun (burger, hot dog) is the white hamburger roll, a gluten-free one the gluten-free roll; bao, cinnamon and hot cross buns keep their own records", () => {
+    for (const name of ["Bun", "Hamburger bun", "Burger bun", "Hot dog bun", "White bun"]) expect(searchWordsOf(name), name).toEqual(["roll", "white", "hamburger", "bun"]);
+    for (const name of ["Gluten-free bun", "GF hamburger bun", "Gluten-free burger buns"]) expect(searchWordsOf(name), name).toEqual(["roll", "gluten", "free"]);
+    expect(searchWordsOf("Bao bun")).toEqual(["bao", "bun"]);
+    expect(searchWordsOf("Cinnamon bun")).toEqual(["cinnamon", "bun"]);
+    expect(searchWordsOf("Hot cross bun")).toEqual(["hot", "cross", "bun"]);
+  });
+});

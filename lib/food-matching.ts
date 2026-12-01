@@ -200,6 +200,9 @@ const FILLER = new Set([
 const LABEL_PHRASES = /\b(?:gluten|dairy|lactose|grain|soy|nut|egg|sugar|added sugar|refined sugar)[- ]free\b|\blow[- ]sodium\b|\breduced[- ]sodium\b|\bno[- ]salt[- ]added\b|\bno[- ]added[- ]sugars?\b|\bno[- ]sugar[- ]added\b|\bvegan\b|\bplant[- ]based\b|\bkosher\b|\bhalal\b|\bpasture[- ]raised\b|\bgrass[- ]fed\b|\bfree[- ]range\b|\bwild[- ]caught\b|\bskin[- ]?on\b|\bbone[- ]in\b/gi;
 
 // Foods USDA names differently from how a line usually writes them. Only names the food search does not already find.
+// Tamari on its own (the sauce), with a label, "sauce" or a note in brackets at most.
+const TAMARI_LINE = /^\s*(?:(?:gluten[- ]free|gf|certified|low[- ]sodium|reduced[- ]sodium|organic)\s+)*tamari(?:\s+(?:sauce|soy sauce))?\s*(?:\([^)]*\))?\s*$/i;
+
 const NAME_ALIASES: [RegExp, string][] = [
   // FIRST, before any single food: a whole vegetable mix with its vegetables listed in brackets ("Vegetable mix (broccoli, carrots, snap peas)") is the mix, never
   // the one vegetable in the list that has an alias of its own (food-match order, Dec 1: it was priced as snap peas only).
@@ -251,7 +254,12 @@ const NAME_ALIASES: [RegExp, string][] = [
   // Plain rice (white, jasmine, basmati, long grain) is white rice; "Rice (cooked)" was priced as wild rice.
   [/^\s*(?:(?:gluten[- ]free|gf|certified|steamed|cooked|boiled|plain|white|jasmine|basmati|long[- ]grain|enriched)\s+)*rice\s*(?:\((?:cooked|steamed|boiled|dry|uncooked|raw)\)|,\s*(?:cooked|steamed|boiled|dry|uncooked|raw))?\s*$/i, "rice white"],
   // Tamari is soy sauce made from soy (USDA's wheat-free record), never the regular wheat soy sauce.
-  [/\btamari\b/i, "tamari soy sauce"],
+  // (The whole name only: "Tamari almonds", "Tamari baked tofu" and "Tamari glazed salmon" are the almonds, the tofu and the salmon.)
+  [TAMARI_LINE, "tamari soy sauce"],
+  // A bun on its own (a burger or hot dog bun) is USDA's white hamburger roll, never a bao; a gluten-free one is first searched as USDA's
+  // gluten-free roll. "Bao bun", "Cinnamon bun" and "Hot cross bun" keep their own records.
+  [/^\s*(?:(?:gluten[- ]free|gf|certified)\s+)+(?:(?:white|plain|soft|toasted|hamburger|burger|hot ?dog|sandwich)\s+)*buns?\s*(?:\([^)]*\))?\s*$/i, "roll gluten free"],
+  [/^\s*(?:(?:white|plain|soft|toasted|hamburger|burger|hot ?dog|sandwich)\s+)*buns?\s*(?:\([^)]*\))?\s*$/i, "roll white hamburger bun"],
   // Gluten-free flour is priced as white rice flour, the base of most gluten-free flour blends (USDA has no gluten-free flour record; the
   // labelled search finds only gluten-free pastas).
   [/\b(?:gluten[- ]free|gf)\b(?:\s+(?:all[- ]purpose|baking|1[- ]to[- ]1|cup[- ]for[- ]cup))*\s+flour\b/i, "rice flour white"],
@@ -322,6 +330,8 @@ export const DROPPABLE_WORDS = new Set([
   "red", "green", "yellow", "orange", "purple", "golden", "white", "skinless", "boneless", "lean", "extra", "plain", "unsweetened", "sweetened",
   "bell", "lightly", "salted", "unsalted", "roasted", "grilled", "baked", "toasted", "steamed", "sauteed", "seared", "shredded", "sliced", "diced",
   "chopped", "cubed", "crumbled", "wild", "farmed", "atlantic", "pacific", "homemade", "classic", "regular", "pure", "raw", "cooked", "dry",
+  // A glaze describes the food ("Glazed salmon" is salmon).
+  "glazed",
 ]);
 
 // The words of a search that may be dropped (in the order written), for the fallback search.
@@ -355,6 +365,9 @@ export function searchWordsOf(name: string): string[] {
     // A fish steak is the fish ("Tuna steak" is fresh tuna, never beef); USDA's fresh tuna is yellowfin.
     .replace(/\btuna steaks?\b/gi, "tuna yellowfin")
     .replace(/\b(salmon|swordfish|halibut|cod|mahi[- ]?mahi|mahi|marlin|shark|grouper|snapper|trout) steaks?\b/gi, "$1")
+    // A tamari glaze or roast on a food describes it ("Tamari almonds" are almonds, "Tamari glazed salmon" is salmon); tamari on its own is the
+    // sauce (TAMARI_LINE), and a tamari dressing or rice bowl keeps the word (no USDA record: the option goes to the library).
+    .replace(/\btamari[- ](?=(?:roasted |glazed |baked |marinated |seared )?(?:almonds?|cashews?|nuts|peanuts|seeds|pumpkin seeds|sunflower seeds|tofu|tempeh|salmon|tuna|chicken|turkey|beef|pork|shrimp|steak|edamame|green beans|broccoli|mushrooms?|eggs?)\b)/gi, " ")
     // USDA names albacore tuna "white".
     .replace(/\balbacore\b/gi, "white")
     // "Air fryer" is how it was cooked, never a word to search ("fryer" finds "Chicken, broilers or fryers").
@@ -383,7 +396,7 @@ export function searchWordsOf(name: string): string[] {
 }
 
 const PASTA_SHAPES = new Set(["penne", "rigatoni", "fusilli", "rotini", "farfalle", "macaroni", "linguine", "fettuccine", "fettucine", "ziti", "orzo", "shells", "elbows", "spaghetti", "angel", "capellini", "bucatini", "tagliatelle", "pappardelle", "campanelle", "gemelli"]);
-const GLUTEN_FREE_KIND = /\b(?:bread|pasta|wrap|tortilla|crackers?|bagel|bun|roll|penne|spaghetti|noodles?|pizza crust|flour)\b/i;
+const GLUTEN_FREE_KIND = /\b(?:breads?|pastas?|wraps?|tortillas?|crackers?|bagels?|buns?|rolls?|penne|spaghetti|noodles?|pizza crusts?|flour)\b/i;
 
 // The grain variants a pasta, bread, wrap or rice line never takes unless it asks for them ("Spaghetti (cooked)" is not spinach spaghetti;
 // "Bread" is not Challah): read the same way from the line and the record, and they must agree.
@@ -666,7 +679,7 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   // An ice cream line is an ice cream ("Coffee ice cream" is never a frozen coffee drink).
   const iceCreamConflict = /\bice cream\b/.test(queryText) && !/\bice cream\b/.test(recordLower);
   // Tamari is the wheat-free soy sauce: only a tamari record ("Soy sauce made from soy (tamari)"), never the regular wheat soy sauce.
-  const tamariConflict = q.has("tamari") && !/\btamari\b/.test(recordLower);
+  const tamariConflict = TAMARI_LINE.test(queryName) && !/\btamari\b/.test(recordLower);
   // An air-fried food is never a fried, breaded or battered record (nor a "broilers or fryers" chicken for the word "fryer").
   const airFriedConflict =
     /\bair[- ]?fr(?:ied|ier|yer)\b/.test(queryName.toLowerCase()) &&
