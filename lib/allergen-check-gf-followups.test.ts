@@ -338,6 +338,94 @@ describe("10. gluten-free buns and rolls matched to a gluten-free roll record", 
   });
 });
 
+describe("11. verifier review (Dec 1): gochujang, Thai pastes, bao, wheat noodles", () => {
+  const hitsFor = (line: string, allergy: string) => checkLines([line], { allergies: [allergy] }).filter((h) => h.kind === "allergy").length > 0;
+  it("gochujang is gluten unless labelled right in front, and is always soy", () => {
+    expectBlocked([
+      "Gochujang: 15g",
+      "Gochujang (gluten-free): 15g",
+      "Gochujang, gluten-free: 15g",
+      "Gluten-free Korean gochujang: 15g",
+      "Gluten-free sauce: 15g (matched: Gochujang)",
+      "Gluten-free gochujang (if available): 15g",
+      "Gluten-free gochujang: 15g (matched: Gochujang, wheat)",
+    ]);
+    expectPass(["Gluten-free gochujang: 15g", "Certified gluten-free gochujang: 1 tbsp"]);
+    for (const l of ["Gochujang: 15g", "Gluten-free gochujang: 15g"]) expect(hitsFor(l, "soy"), l).toBe(true);
+  });
+  it("Thai curry pastes, shrimp paste, belacan, terasi, sambal and fish sauce are fish and shellfish", () => {
+    const lines = [
+      "Red curry paste: 15g",
+      "Green curry paste: 1 tbsp",
+      "Yellow curry paste: 15g",
+      "Thai curry paste: 15g",
+      "Massaman curry paste: 20g",
+      "Panang curry paste: 20g",
+      "Massaman paste: 20g",
+      "Shrimp paste: 5g",
+      "Belacan: 5g",
+      "Terasi: 5g",
+      "Sambal oelek: 10g",
+      "Sambal terasi: 10g",
+      "Fish sauce: 10ml",
+    ];
+    for (const l of lines) {
+      expect(hitsFor(l, "fish"), `fish: ${l}`).toBe(true);
+      expect(hitsFor(l, "shellfish"), `shellfish: ${l}`).toBe(true);
+    }
+    for (const l of ["Chili garlic sauce: 10g", "Harissa: 10g", "Vegan red curry paste: 15g", "Curry powder: 1 tsp"]) {
+      expect(hitsFor(l, "fish"), `fish: ${l}`).toBe(false);
+      expect(hitsFor(l, "shellfish"), `shellfish: ${l}`).toBe(false);
+    }
+  });
+  it("bao is gluten and never covered", () => {
+    expectBlocked([
+      "Bao bun: 1",
+      "Gluten-free bao bun: 1",
+      "Gluten-free bao: 2",
+      "Gluten-free bun (matched: Bao bun)",
+      "Gluten-free bun: 1 (matched: Bao, steamed bun)",
+      "Steamed baozi: 2",
+    ]);
+  });
+  it("a wheat noodle named in the record blocks a labelled line unless the record reads gluten-free; bare udon, ramen and soba are blocked", () => {
+    expectBlocked([
+      "Gluten-free noodles (matched: Noodles, japanese, soba, cooked)",
+      "Gluten-free noodles: 150g (matched: Noodles, japanese, udon, cooked)",
+      "Gluten-free noodles (matched: Ramen noodles, cooked)",
+      "Gluten-free noodles (matched: Noodles, japanese, somen, cooked)",
+      "Gluten-free noodles (matched: Lo mein noodles)",
+      "Gluten-free noodles (matched: Noodles, chinese, chow mein)",
+      "Gluten-free noodles (matched: Noodles, egg, cooked, enriched)",
+      "Gluten-free noodles (matched: Egg noodles, cooked)",
+      "Gluten-free soba noodles (matched: Noodles, japanese, soba, cooked)",
+      "Gluten-free udon (matched: Udon noodles)",
+      "Gluten-free ramen (matched: Ramen, instant)",
+      "Udon: 200g",
+      "Ramen: 1 pack",
+      "Soba: 150g",
+      "Soba noodles (cooked): 150g",
+      "Somen: 100g",
+      "Lo mein: 1 cup",
+      "Chicken chow mein: 1 cup",
+      "Egg noodles: 150g",
+    ]);
+    expectPass([
+      "Gluten-free noodles (matched: Rice noodles, cooked)",
+      "Gluten-free noodles: 150g (matched: Rice noodles, cooked)",
+      "Rice noodles (cooked): 180g (matched: Rice noodles, cooked)",
+      "Gluten-free soba noodles: 150g",
+      "Gluten-free soba (matched: Soba noodles, gluten free)",
+      "100% buckwheat soba (gluten-free): 150g",
+    ]);
+  });
+  it("gluten-free tamari matched to USDA tamari passes gluten end to end, and still flags soy", () => {
+    const line = "GF tamari: 15g (matched: Soy sauce made from soy (tamari))";
+    expectPass([line]);
+    expect(hitsFor(line, "soy")).toBe(true);
+  });
+});
+
 describe("the must-still-block twins of every relaxation", () => {
   it("tortillas", () => {
     expectBlocked([
