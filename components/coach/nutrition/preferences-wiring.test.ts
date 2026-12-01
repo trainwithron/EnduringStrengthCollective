@@ -39,7 +39,9 @@ describe("the coach side", () => {
     expect(clientNutrition).not.toMatch(/baseline for their current body weight/);
     expect(clientNutrition).toContain("proteinGPerLb={prefs.proteinGPerLb}");
     expect(panel).toContain("computeArchetypeMacros(guarded.result.newCalories, toLbs(currWeight), archetype, proteinGPerLb)");
-    expect(generator).toMatch(/detectMacroArchetype\(dietaryRestrictions\),\s*proteinGPerLb/);
+    // `note` is the restrictions note (dietaryRestrictions by default; the one a "Rebuild with their requests" just added to).
+    expect(generator).toMatch(/function targetMacros\(note: string = dietaryRestrictions\)/);
+    expect(generator).toMatch(/detectMacroArchetype\(note\),\s*proteinGPerLb/);
     expect(cron).toContain('.from("client_nutrition_preferences").select("protein_g_per_lb")');
     expect(cron).toContain("clientProteinGPerLb");
   });
@@ -61,7 +63,7 @@ describe("no unsafe option is ever created", () => {
     const slot = src("../../../lib/ai-meal-slot.ts");
     expect(slot).toContain("rulesForPrompt(req.rules)");
     expect(slot).toContain("checkMealOptions(allVerified, req.rules,");
-    expect(route).toMatch(/\brules,\r?\n\s*\}\);/);
+    expect(route).toMatch(/\brules,\r?\n\s*youth,\r?\n\s*\}\);/);
     expect(src("../../../lib/meal-option-pipeline.ts")).toContain("filterOptionsByRules(checked, rules)");
     expect(route).toContain("droppedForPreferences");
     // the rules are never taken from the request body
@@ -77,7 +79,8 @@ describe("no unsafe option is ever created", () => {
     expect(generator).not.toMatch(/body: JSON\.stringify\(\{[^}]*(?:foodRules|effectiveRules)/);
     // Library options are chosen by the library-first selection, which checks the client's rules on what each meal really contains (lib/library-selection.ts).
     expect(generator).toContain("generateLibraryDay(");
-    expect(generator).toContain("rules: effectiveRules");
+    // (a rebuild that just added the client's restrictions to the note builds with that note's rules in the same moment)
+    expect(generator).toContain("rules: note === undefined ? effectiveRules : mergeRules(foodRules, typed),");
     expect(generator).toContain("filterOptionsByRules(offered, effectiveRules)");
     expect(generator).toContain("left out because");
     expect(clientNutrition).toContain("foodRules={foodRules}");

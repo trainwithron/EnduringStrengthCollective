@@ -110,7 +110,7 @@ describe("review fixes", () => {
   });
   it("M2: the typed restrictions note is merged into the rules the library and the AI options are checked with", () => {
     expect(generator).toContain("mergeRules(foodRules, typedRules)");
-    expect(generator).toContain("rules: effectiveRules");
+    expect(generator).toContain("rules: note === undefined ? effectiveRules : mergeRules(foodRules, typed),");
     expect(generator).toContain("filterOptionsByRules(offered, effectiveRules)");
     expect(generator).toContain("Applied from your note:");
     expect(generator).not.toContain("rules: foodRules ?? {}");
@@ -160,6 +160,8 @@ describe("second review: typed items reach the AI route, edits relabel a library
     expect(assignment).toContain("isLibraryRationale(base.rationale)");
   });
   it("what the note says the client likes boosts meals", () => {
-    expect(generator).toContain("...typedRules.likes");
+    // `typed` is the note's rules (typedRules, or the note a rebuild just added to)
+    expect(generator).toContain("const typed = note === undefined ? typedRules : rulesFromTypedText(note);");
+    expect(generator).toContain("...typed.likes");
   });
 });

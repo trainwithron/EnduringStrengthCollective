@@ -128,7 +128,8 @@ describe("on the page", () => {
   it("the meal planner builds from the standing target and asks nothing the weekly check-in asks", () => {
     const g = read("components/coach/desktop/meal-plan-generator.tsx");
     for (const gone of ["runCheckInEngine", "Current avg weight", "Previous avg weight", "Adherence (days/7)", "Recovery 1-5", "Current daily calories", "importedMacros"]) expect(g, gone).not.toContain(gone);
-    expect(g).toContain("const dailyBaseline = targetMacros();");
+    // (`note`: the restrictions note, which a "Rebuild with their requests" may have just added to; meal audit Nov 30)
+    expect(g).toContain("const dailyBaseline = targetMacros(note);");
     expect(g).toContain('"Set the standing target first: the plan is built from it."');
   });
   it("the weekly check-in is one section: the countdown, the last result, and Run a check-in now", () => {

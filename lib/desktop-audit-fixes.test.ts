@@ -210,8 +210,10 @@ describe("client pages", () => {
     expect(panel).not.toContain('<a href="#meal-plan"');
     const gen = read("components/coach/desktop/meal-plan-generator.tsx");
     expect(gen).toContain("window.addEventListener(REBUILD_WITH_REQUESTS_EVENT, onRebuild);");
-    expect(gen).toContain("if (requests) setFavoriteFoods(requests);");
-    expect(gen).toContain("generateRef.current(requests || undefined);");
+    // Meal audit Nov 30: the requests are split first; restrictions go into the note (rules), only the foods asked for into favorites.
+    expect(gen).toContain("const split = splitRequests(requests);");
+    expect(gen).toContain("if (split.favorites) setFavoriteFoods(split.favorites);");
+    expect(gen).toContain("generateRef.current(split.favorites || undefined, note);");
     expect(gen).toContain("onClick={() => handleGenerate()}");
   });
   it("D16: no private packages links the Packages page", () => {
