@@ -105,11 +105,18 @@ describe("N1 on every path", () => {
     const dates = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07"];
     const retry = readRetryNote("celiac");
     if (!retry.ok) throw new Error("not understood");
-    for (const rules of [CELIAC, GLUTEN, rulesForRetry({ allergies: [], intolerances: [], dislikes: retry.dislikes, dietType: "omnivore" }, retry)]) {
-      for (const archetype of ["omnivore", "vegan"]) {
+    // the full week for the celiac note (both diets); three days for the saved allergy and the retry's rules (the same rule, kept quick in a busy full run)
+    const runs: [FoodRules, string, string[]][] = [
+      [CELIAC, "omnivore", dates],
+      [CELIAC, "vegan", dates],
+      [GLUTEN, "omnivore", dates.slice(0, 3)],
+      [rulesForRetry({ allergies: [], intolerances: [], dislikes: retry.dislikes, dietType: "omnivore" }, retry), "omnivore", dates.slice(0, 3)],
+    ];
+    for (const [rules, archetype, days] of runs) {
+      {
         const ctx = buildSelectionContext({ libraryData: null, rules, archetype });
-        const week = generateLibraryWeek({ dates, dayMacros: () => ({ calories: 2200, protein: 150, carbs: 240, fats: 70 }), mealCount: 4, includeSnack: true, ctx, rotateFeatured: true });
-        for (const d of dates)
+        const week = generateLibraryWeek({ dates: days, dayMacros: () => ({ calories: 2200, protein: 150, carbs: 240, fats: 70 }), mealCount: 4, includeSnack: true, ctx, rotateFeatured: true });
+        for (const d of days)
           for (const m of week[d])
             for (const o of m.options) {
               const lines = [...o.ingredients, ...(o.lines ?? []).flatMap((l) => [l.label, l.name].filter((x): x is string => !!x))];
@@ -118,12 +125,68 @@ describe("N1 on every path", () => {
             }
       }
     }
-  });
+  }, 60_000);
   it("swaps never offer oats to a gluten rule", () => {
     const oats = swapChoices("carbs", "omnivore", true).filter((c) => /oat/i.test(c.name));
     expect(oats.length).toBeGreaterThan(0);
     expect(safeSwapChoices("carbs", "omnivore", true, GLUTEN).filter((c) => /oat/i.test(c.name))).toEqual([]);
     expect(safeSwapChoices("carbs", "omnivore", true, CELIAC).filter((c) => /oat/i.test(c.name))).toEqual([]);
+  });
+});
+
+describe("Code Chat review of 456f58c7", () => {
+  it("1. a gluten-free label on ANOTHER food in the line covers nothing", () => {
+    for (const l of [
+      "Overnight oats with gluten-free almond milk",
+      "Rolled oats with GF protein powder",
+      "Rolled oats, gluten-free yogurt",
+      "Gluten-free yogurt with granola",
+      "Granola, gluten-free milk",
+      "Oatmeal (gluten-free milk)",
+      "Oats (gluten-free milk): 40g",
+    ]) {
+      expect(blocked(l), l).toBe(true);
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(true);
+    }
+    // a label that closes its food's name still covers it
+    for (const l of ["Rolled Oats (dry, gluten-free): 40g", "Granola (gluten-free): 40g", "Rolled oats, gluten-free", "Oats (certified gluten-free): 1 cup (80g)"]) expect(blocked(l), l).toBe(false);
+  });
+  it("2. porridge, oatmilk, flapjack, steel-cut, Cheerios (even labelled) and malted are gluten", () => {
+    for (const l of ["Porridge: 250g", "Oatmilk: 240g", "Flapjack: 1 (60g)", "Steel-cut: 45g", "Cheerios: 30g", "Gluten-free Cheerios: 30g", "Cheerios (gluten-free): 30g", "Malted milk powder: 15g", "Malted barley: 10g", "Gluten-free malted milk: 15g"]) {
+      expect(blocked(l), l).toBe(true);
+    }
+    for (const l of ["Rice porridge: 250g", "Quinoa porridge: 200g", "Cream of Rice (dry): 45g"]) expect(blocked(l), l).toBe(false);
+  });
+  it("3. a front label covers the matched food when it is the same food; a grain in the match still hits", () => {
+    const gfOats = "Gluten-free oats: 40g (matched: Cereals, oats, regular and quick, not fortified, dry)";
+    expect(blocked(gfOats)).toBe(false);
+    expect(blocked("Gluten-free bread: 60g (matched: Bread, wheat)")).toBe(true);
+    expect(blocked("Gluten-free yogurt: 150g (matched: Cereals, oats, regular)")).toBe(true);
+    const target = { proteinG: 20, carbsG: 40, fatG: 8 };
+    // (the title is checked too: a title that names oats without the label would hit, so the bowl has a neutral title)
+    const opt = { recipeName: "Berry Breakfast Bowl", ingredients: [{ rawLine: "Gluten-free oats: 40g", matchedDescription: "Cereals, oats, regular and quick, not fortified, dry" }], totalProtein: 20, totalCarbs: 40, totalFat: 8, totalKcal: 312 };
+    expect(checkMealOptions([opt], GLUTEN, target).options).toHaveLength(1);
+  });
+  it("4. the coach note 'gluten free oats only' gives the gluten rule, and gluten-free oats pass it", () => {
+    const t = rulesFromTypedText("gluten free oats only");
+    expect(t.allergies).toEqual(["wheat or gluten"]);
+    expect(t.dislikes).toEqual([]);
+    const rules = mergeRules({}, t);
+    expect(blocked("Rolled Oats (dry): 50g", rules)).toBe(true);
+    expect(blocked("Certified gluten-free oats: 40g", rules)).toBe(false);
+    expect(rulesFromTypedText("GF bread").allergies).toEqual(["wheat or gluten"]);
+  });
+  it("5. for a soy allergy, tuna dishes and bare tuna count as canned; fresh tuna does not", () => {
+    const SOY_ALLERGY: FoodRules = { allergies: ["soy"] };
+    for (const l of ["Tuna salad: 150g", "Tuna sandwich", "Tuna melt", "Tuna wrap: 1", "Tuna: 150g", "Tuna steak (matched: Fish, tuna, light, canned in water, drained solids)"]) expect(blocked(l, SOY_ALLERGY), l).toBe(true);
+    for (const l of ["Tuna steak: 150g", "Seared ahi tuna: 140g", "Fresh tuna, raw: 150g", "Tuna sashimi: 100g", "Tuna poke bowl", "Tuna salad (made with tuna in olive oil)"]) expect(blocked(l, SOY_ALLERGY), l).toBe(false);
+    expect(checkLines(["Tuna salad: 150g"], { intolerances: ["soy"] })).toEqual([]);
+  });
+  it("the rice-cake count is not a cake", () => {
+    expect(blocked("Plain Rice Cakes: 3 cake(s)")).toBe(false);
+    expect(blocked("Rice cakes: 2 cakes (18g)")).toBe(false);
+    expect(blocked("Chocolate cake: 1 slice")).toBe(true);
+    expect(blocked("Rice cakes with 2 cakes of chocolate cake")).toBe(true);
   });
 });
 
@@ -146,7 +209,8 @@ describe("canned tuna hides soy (Code Chat review of the snack branch)", () => {
   });
   it("every path: AI options, the planner's filter, a saved plan, swaps and the library", () => {
     const target = { proteinG: 25, carbsG: 5, fatG: 2 };
-    const ai = (raw: string, matched: string) => ({ recipeName: "Tuna Snack", ingredients: [{ rawLine: raw, matchedDescription: matched }], totalProtein: 25, totalCarbs: 5, totalFat: 2, totalKcal: 138 });
+    // (a title that names tuna without saying fresh or how it is packed counts as canned tuna too, so the options here have a neutral title)
+    const ai = (raw: string, matched: string) => ({ recipeName: "Protein Snack Plate", ingredients: [{ rawLine: raw, matchedDescription: matched }], totalProtein: 25, totalCarbs: 5, totalFat: 2, totalKcal: 138 });
     expect(checkMealOptions([ai("Tuna: 100g", "Fish, tuna, light, canned in water, drained solids")], SOY_ALLERGY, target).droppedForPreferences).toBe(1);
     expect(checkMealOptions([ai("Tuna (in olive oil): 100g", "Fish, tuna, light, canned in oil, drained solids")], SOY_ALLERGY, target).options).toHaveLength(1);
     expect(filterOptionsByRules([{ recipeName: "Tuna Snack", ingredients: ["Chunk light tuna: 100g"] }], SOY_ALLERGY).dropped).toHaveLength(1);

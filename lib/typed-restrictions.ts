@@ -241,7 +241,7 @@ function restricts(frag: string): boolean {
 // The allergen groups a piece of text names: the group words and aliases, the foods of each group (with its safe phrases), and "seafood" for fish and shellfish.
 function groupsNamed(text: string): string[] {
   // Oats are gluten for a celiac rule, but a note that only names oats ("no oats", "loves oatmeal") is about oats, not the whole gluten group: it stays a food (a dislike or a like).
-  const onlyOats = (k: string) => k === "wheat or gluten" && allergenWordsIn(text, "wheat or gluten").every((w) => /^(?:oats?|oatmeal|muesli)$/.test(w));
+  const onlyOats = (k: string) => k === "wheat or gluten" && allergenWordsIn(text, "wheat or gluten").every((w) => /^(?:oats?|oatmeal|oatmilks?|muesli|porridges?|flapjacks?|steel cut)$/.test(w));
   const keys = new Set<string>([...allergyKeysOf([text]), ...ALLERGEN_KEYS.filter((k) => textHasAllergen(text, k) !== null && !onlyOats(k))]);
   if (/\bsea ?foods?\b/.test(text)) ["fish", "shellfish"].forEach((k) => keys.add(k));
   if (/\bcrustaceans?\b/.test(text)) keys.add("shellfish");
@@ -328,6 +328,11 @@ export function rulesFromTypedText(text: string | null | undefined, opts: { bare
     if (!frag || FILLER.test(frag) || GOAL.test(frag)) continue;
     // "eats anything apart from eggs": the "eats anything" half names no food.
     if (!negated && /\b(?:anything|everything)\b/.test(frag)) continue;
+    // "gluten free oats only", "GF bread": the client needs gluten-free food, so the gluten rule applies (a line labelled gluten-free still passes it).
+    if (/\b(?:gluten free|gf)\b/.test(frag)) {
+      allergies.add("wheat or gluten");
+      continue;
+    }
     const condition = CONDITIONS.find((c) => c.re.test(frag));
     if (condition) {
       condition.allergies?.forEach((a) => allergies.add(a));

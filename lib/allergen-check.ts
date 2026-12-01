@@ -36,7 +36,7 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
     "penne", "fettuccine", "linguine", "fusilli", "rigatoni", "lasagna", "lasagne", "ravioli", "tortellini", "gnocchi", "pizza", "cereal", "granola", "crouton", "dumpling",
     "wrap", "chapati", "roti", "tempura", "breaded", "batter", "graham", "freekeh", "einkorn", "emmer", "beer", "pie crust", "cake", "cookie", "brownie", "donut", "doughnut",
     // Oats: gluten for a celiac or gluten rule unless the line says gluten-free (see glutenWords). "oat" also covers oats, oat flour, oat bran and oat milk.
-    "oat", "oatmeal", "muesli", "triticale",
+    "oat", "oatmeal", "oatmilk", "muesli", "porridge", "flapjack", "steel cut", "triticale", "malted", "cheerio",
   ],
   fish: [
     "fish", "salmon", "tuna", "cod", "tilapia", "halibut", "trout", "sardine", "anchovy", "mackerel", "haddock", "snapper", "mahi", "swordfish", "herring", "pollock",
@@ -71,6 +71,7 @@ export const SAFE_PHRASES: Partial<Record<AllergenKey, string[]>> = {
     "almond flour", "coconut flour", "rice flour", "chickpea flour", "corn flour", "tapioca flour", "cassava flour", "buckwheat flour", "potato flour", "banana flour",
     "rice noodle", "rice noodles", "rice pasta", "corn tortilla", "corn tortillas", "rice cracker", "rice crackers", "glass noodle", "glass noodles", "soba",
     "lettuce wrap", "collard wrap", "nori wrap", "rice cake", "root beer", "ginger beer",
+    "rice porridge", "quinoa porridge", "millet porridge", "buckwheat porridge", "amaranth porridge", "chia porridge", "corn porridge", "cream of rice",
     ...GLUTEN_FREE_FOODS.map((w) => `gluten free ${w}`),
     ...GLUTEN_FREE_FOODS.map((w) => `wheat free ${w}`),
     "gluten free", "wheat free",
@@ -144,10 +145,11 @@ function firstMatch(normalized: string, terms: string[]): string | null {
 }
 
 // GLUTEN, read one food at a time (meal re-audit Nov 30, N1 and N6). Oats count as gluten for a celiac or gluten rule (cross-contact is the rule, not the exception) unless the SAME
-// line says the food is gluten-free ("Rolled Oats (dry, gluten-free)", "certified gluten-free oats", "GF oats"). A line that says gluten-free clears the product and dish words
-// (oats, bread, pancake, soy sauce, granola ...); the grains themselves (wheat, barley, rye, spelt ...) are gluten whatever the line says. A line that names a gluten-free flour
+// line says THAT food is gluten-free ("Rolled Oats (dry, gluten-free): 40g", "certified gluten-free oats", "GF oats"); a label on another food in the line ("Oatmeal (gluten-free
+// milk)") covers nothing (glutenReading). The grains themselves (wheat, barley, rye, spelt, malt ...) are gluten whatever the line says. A line that names a gluten-free flour
 // ("chickpea flour pancakes") clears only the dish words. A text is read in segments (full stops, semicolons, line breaks), so a label on one food never clears another.
-const HARD_GLUTEN = ["wheat", "gluten", "barley", "rye", "spelt", "kamut", "durum", "semolina", "bulgur", "farro", "freekeh", "einkorn", "emmer", "triticale", "seitan", "malt"];
+// Gluten whatever a line's label says: the grains, malt in every form, and Cheerios (celiac groups advise against them even when they are labelled gluten-free).
+const HARD_GLUTEN = ["wheat", "gluten", "barley", "rye", "spelt", "kamut", "durum", "semolina", "bulgur", "farro", "freekeh", "einkorn", "emmer", "triticale", "seitan", "malt", "malted", "cheerio"];
 const GLUTEN_DISH_WORDS = new Set([
   "pancake", "waffle", "muffin", "bread", "wrap", "cake", "cookie", "brownie", "pizza", "pie crust", "toast", "bun", "biscuit", "cracker", "batter", "breaded", "tempura",
   "dumpling", "donut", "doughnut", "tortilla", "flour", "crouton",
@@ -156,42 +158,66 @@ const GF_LABEL = / (?:certified gluten free|gluten free|gf|wheat free|celiac saf
 const GF_FLOUR = / (?:(?:chickpea|garbanzo|almond|rice|coconut|cassava|tapioca|buckwheat|potato|corn|banana|sorghum|millet|teff|quinoa) flour|besan|socca) /;
 const GLUTEN: AllergenKey = "wheat or gluten";
 const SOFT_GLUTEN = () => ALLERGEN_TERMS[GLUTEN].filter((t) => !HARD_GLUTEN.includes(t));
+// Words that join two foods: a label in front of the first food never covers the second ("gluten free yogurt with granola").
+const JOINERS = new Set(["with", "and", "or", "on", "in", "plus", "over", "topped", "under", "beside", "alongside", "side"]);
+// What may follow a label that CLOSES its food's name ("Rolled Oats (dry, gluten-free): 40g"): an amount and its units, nothing else.
+const AMOUNT_WORD = /^(?:\d+(?:[a-z]+)?|[a-z]?\d+[a-z]*|g|grams?|kg|oz|ounces?|ml|l|cups?|tbsp|tsp|tablespoons?|teaspoons?|slices?|scoops?|pieces?|servings?|x|approx|about|s)$/;
 
-// How a gluten-free label reads, in one segment. A label IN FRONT of a food ("gluten free pasta", "GF oats", "gluten free soy sauce") covers that food only: the label and the
-// words up to that food are taken out, so "gluten free pasta with regular pasta" still finds the second pasta. A label AFTER its food ("Rolled Oats (dry, gluten-free)",
-// "Granola (gluten-free)") covers the segment's product and dish words. The grains (wheat, barley, rye ...) are never covered.
-function glutenReading(normalized: string): { text: string; terms: string[] } {
-  let text = normalized;
-  let after = false;
+// How the gluten-free labels read, in one segment ("<the line> matched <the food it was matched to>").
+//   * A label IN FRONT of a food ("gluten free pasta", "GF rolled oats", "gluten free soy sauce") covers that food only, up to the first joining word: the label and the words up
+//     to the food are taken out, so "gluten free pasta with regular pasta" and "gluten free yogurt with granola" still find the second food. When the matched food is the same food
+//     ("Gluten-free oats (matched: Cereals, oats ...)"), its product words are covered too.
+//   * A label AFTER its food covers it only when it closes the food's name, with only an amount after it ("Rolled Oats (dry, gluten-free): 40g", "Granola (gluten-free)"). A label
+//     that goes on to name another food ("Oatmeal (gluten-free milk)", "Rolled oats with GF protein powder") covers nothing.
+//   * The grains, malt and Cheerios are never covered.
+function glutenReading(segment: string): { raw: string; matched: string; rawTerms: string[]; matchedTerms: string[] } {
+  const at = segment.indexOf(" matched ");
+  let raw = at >= 0 ? segment.slice(0, at + 1) : segment;
+  const matched = at >= 0 ? segment.slice(at) : " ";
   const soft = SOFT_GLUTEN();
-  for (const m of [...normalized.matchAll(GF_LABEL)]) {
-    // the next words, up to three, stopping at the matched food the checks append
-    const next = normalized.slice((m.index ?? 0) + m[0].length).trim().split(" ");
-    const window = next.slice(0, Math.max(0, next.indexOf("matched") >= 0 ? Math.min(3, next.indexOf("matched")) : 3)).join(" ");
+  const covered: string[] = [];
+  let closes = false;
+  for (const m of [...raw.matchAll(GF_LABEL)]) {
+    const next = raw.slice((m.index ?? 0) + m[0].length).trim().split(" ").filter(Boolean);
+    // front: a soft word within three words, with no joining word before it
+    const upTo = next.findIndex((w) => JOINERS.has(w));
+    const window = next.slice(0, Math.min(3, upTo >= 0 ? upTo : 3)).join(" ");
     const hit = soft.map((t) => termRegex(t).exec(` ${window} `)).filter((x): x is RegExpExecArray => !!x).sort((a, b) => a.index - b.index)[0];
     if (hit) {
-      const covered = `${m[0]} ${` ${window} `.slice(0, hit.index + hit[0].length).trim()} `;
-      text = text.replace(covered.replace(/\s+/g, " "), " ");
-    } else after = true;
+      const words = ` ${window} `.slice(0, hit.index + hit[0].length).trim();
+      covered.push(hit[0].trim());
+      raw = raw.replace(`${m[0]} ${words} `, " ");
+      continue;
+    }
+    // after: only an amount follows
+    if (next.every((w) => AMOUNT_WORD.test(w))) closes = true;
   }
-  const terms = after ? HARD_GLUTEN : GF_FLOUR.test(normalized) ? ALLERGEN_TERMS[GLUTEN].filter((t) => !GLUTEN_DISH_WORDS.has(t)) : ALLERGEN_TERMS[GLUTEN];
-  return { text, terms };
+  // "Plain Rice Cakes: 3 cake(s)": the count's unit is not a cake.
+  if (/ rice cakes? /.test(raw)) raw = raw.replace(/ \d+ cakes?(?: s)?(?= )/g, " ");
+  const all = ALLERGEN_TERMS[GLUTEN];
+  const flourOk = GF_FLOUR.test(segment) ? all.filter((t) => !GLUTEN_DISH_WORDS.has(t)) : all;
+  const rawTerms = closes ? HARD_GLUTEN : flourOk;
+  const sameFood = covered.some((w) => termRegex(w).test(matched) || termRegex(w.replace(/s$/, "")).test(matched));
+  const matchedTerms = closes || sameFood ? HARD_GLUTEN : flourOk;
+  return { raw, matched, rawTerms, matchedTerms };
 }
 
-// Every gluten word in the text (each segment with its own label), or only the first.
+// Every gluten word in the text (each segment with its own labels), or only the first.
 function glutenWords(text: string, all: boolean): string[] {
   const found: string[] = [];
   // (a full stop inside a number, "7.5g", is not a segment break)
   for (const segment of text.split(/(?<!\d)\.|\.(?!\d)|[;\n|•]/)) {
     const normalized = normalizeText(segment);
     if (!normalized.trim()) continue;
-    const reading = glutenReading(normalized);
-    const stripped = stripPhrases(reading.text, SAFE_PHRASES[GLUTEN] ?? []);
-    for (const term of reading.terms) {
-      const m = termRegex(term).exec(stripped);
-      if (!m) continue;
-      found.push(m[0].trim());
-      if (!all) return found;
+    const r = glutenReading(normalized);
+    for (const [part, terms] of [[r.raw, r.rawTerms], [r.matched, r.matchedTerms]] as const) {
+      const stripped = stripPhrases(part, SAFE_PHRASES[GLUTEN] ?? []);
+      for (const term of terms) {
+        const m = termRegex(term).exec(stripped);
+        if (!m) continue;
+        found.push(m[0].trim());
+        if (!all) return found;
+      }
     }
   }
   return [...new Set(found)];
@@ -317,12 +343,15 @@ function dietHit(normalized: string, dietType: string | null | undefined): { lab
 }
 
 // CANNED TUNA AND SOY (Code Chat review, Nov 30): major US brands pack canned tuna in "vegetable broth (contains soy)". For a soy ALLERGY (not an intolerance or a dislike), a tuna line
-// that is canned, tinned, chunk, pouched or packed counts as soy, unless the line says it has no broth ("in water, no broth"), is packed in olive oil, or is soy-free. Fresh tuna and a
-// tuna steak are not canned. The line is read with its matched food (the AI checks append it), so "Fish, tuna, light, canned in water" counts as canned.
+// that is canned, tinned, chunk, pouched or packed counts as soy, and so does any tuna line that does not say it is fresh ("Tuna: 150g", "tuna salad", "tuna melt", "tuna wrap": these
+// are canned tuna), unless the line says it has no broth ("in water, no broth"), is packed in olive oil, or is soy-free. Fresh tuna, a tuna steak, ahi, seared tuna, sashimi and
+// poke are not canned. The line is read with its matched food (the AI checks append it), so "Fish, tuna, light, canned in water" counts as canned even after "Tuna steak".
 const CANNED_TUNA = / tuna(?: [a-z0-9]+){0,8} (?:canned|tinned|cans?|chunk|pouch(?:ed|es)?|packed|in water|in brine|drained)\b| (?:canned|tinned|chunk|chunk light|solid white|light|pouch(?:ed)?|albacore) (?:[a-z0-9]+ ){0,3}tuna\b/;
+const FRESH_TUNA = / (?:fresh|steaks?|ahi|seared|sashimi|poke|tartare|tataki|sushi|yellowfin|bluefin|bigeye|skipjack steak) /;
 const TUNA_NO_SOY = / (?:no broth|without broth|broth free|in olive oil|packed in olive oil|soy free|no soy) /;
 function cannedTunaSoy(normalized: string): boolean {
-  return / tuna /.test(normalized) && CANNED_TUNA.test(normalized) && !TUNA_NO_SOY.test(normalized);
+  if (!/ tuna /.test(normalized) || TUNA_NO_SOY.test(normalized)) return false;
+  return CANNED_TUNA.test(normalized) || !FRESH_TUNA.test(normalized);
 }
 
 // Every rule a set of text lines breaks. Each line is checked on its own, so the message can name the line.
