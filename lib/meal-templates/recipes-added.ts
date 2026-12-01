@@ -622,4 +622,91 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       ];
     },
   },
+  // --- ALLERGY-SAFE SNACKS (meal re-audit, Dec 1, N2) ---
+  // With every portion held to one sitting (portions.ts), a client with several allergies had no library snack at all: the old melon-and-jerky
+  // snacks no longer land, and the added ones are mostly dairy, oats or rice cakes with peanut butter. A gluten, dairy and egg client (B12) had
+  // no snack any day, and a tree nut, dairy and gluten client's allergy rebuild (B11) left the snack empty all week. These five have NO gluten,
+  // dairy, egg, peanut, tree nut or soy, each with a different main protein, and every food is a row of the USDA food table. Jerky is left
+  // out on purpose: most jerky is marinated in soy sauce, often made with wheat, which a food-name check cannot see.
+  {
+    id: "s_turkey_rice_cakes_apple", name: "Turkey Rice Cakes, Apple & Pumpkin Seeds", slot: "snack", archetypes: ["omnivore"], keywords: ["turkey", "rice cakes", "apple", "pumpkin seeds"],
+    build: (p, c, f) => {
+      const cakes = Math.min(4, Math.max(1, Math.round((c * 0.45) / D.rice_cake.carbs)));
+      const turkeyFirst = (p * 0.85) / D.turkey_breast.protein;
+      const seedG = Math.min(30, Math.round(pos(f - cakes * D.rice_cake.fat - turkeyFirst * D.turkey_breast.fat) / D.pumpkin_seeds.fat));
+      const appleG = Math.round(pos(c - cakes * D.rice_cake.carbs - seedG * D.pumpkin_seeds.carbs) / D.apple_raw.carbs);
+      const turkeyG = Math.round(pos(p - cakes * D.rice_cake.protein - seedG * D.pumpkin_seeds.protein - appleG * D.apple_raw.protein) / D.turkey_breast.protein);
+      return [
+        { text: `<strong>Preparation:</strong> Roast the turkey breast, slice it, and layer it on the rice cakes.${after("Serve with", [appleG > 10 && "apple slices", seedG > 2 && "pumpkin seeds"])}` },
+        { name: "Turkey Breast", category: "proteins", qty: turkeyG, unit: "g", text: `<strong>Turkey Breast (Raw):</strong> ${turkeyG}g ${toOz(turkeyG)}` },
+        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Rice Cakes:</strong> ${cakes}` },
+        { name: "Raw Apple", category: "produce", qty: appleG, unit: "g", text: appleG > 10 ? `<strong>Apple:</strong> ${appleG}g` : `` },
+        { name: "Pumpkin Seeds", category: "fats", qty: seedG, unit: "g", text: seedG > 2 ? `<strong>Pumpkin Seeds:</strong> ${seedG}g` : `` },
+      ];
+    },
+  },
+  {
+    id: "s_tuna_rice_cakes_pineapple", name: "Tuna & Avocado Rice Cakes with Pineapple", slot: "snack", archetypes: ["omnivore", "pescatarian"], keywords: ["tuna", "rice cakes", "avocado", "pineapple", "fish"],
+    build: (p, c, f) => {
+      const cakes = Math.min(4, Math.max(1, Math.round((c * 0.45) / D.rice_cake.carbs)));
+      const tunaFirst = (p * 0.9) / D.tuna_canned.protein;
+      const avoG = Math.round(pos(f - cakes * D.rice_cake.fat - tunaFirst * D.tuna_canned.fat) / D.avocado_hass.fat);
+      const pineappleG = Math.round(pos(c - cakes * D.rice_cake.carbs - avoG * D.avocado_hass.carbs) / D.pineapple_raw.carbs);
+      const tunaG = Math.round(pos(p - cakes * D.rice_cake.protein - avoG * D.avocado_hass.protein - pineappleG * D.pineapple_raw.protein) / D.tuna_canned.protein);
+      return [
+        { text: `<strong>Preparation:</strong> Mix the canned tuna with a squeeze of lemon${avoG > 5 ? " and the mashed avocado" : ""}, and spoon it onto the rice cakes.${pineappleG > 10 ? " Serve with pineapple." : ""}` },
+        { name: "Canned Tuna", category: "proteins", qty: tunaG, unit: "g", text: `<strong>Canned Tuna (Drained):</strong> ${tunaG}g` },
+        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Rice Cakes:</strong> ${cakes}` },
+        { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado:</strong> ${avoG}g` : `` },
+        { name: "Pineapple", category: "produce", qty: pineappleG, unit: "g", text: pineappleG > 10 ? `<strong>Pineapple:</strong> ${pineappleG}g` : `` },
+      ];
+    },
+  },
+  {
+    id: "s_chicken_roasted_chickpeas_grapes", name: "Chicken & Crispy Roasted Chickpeas with Grapes", slot: "snack", archetypes: ["omnivore"], keywords: ["chicken", "chickpeas", "roasted chickpeas", "grapes"],
+    build: (p, c, f) => {
+      const chickpeaG = Math.round((c * 0.55) / D.chickpeas_cooked.carbs);
+      const grapeG = Math.round(pos(c - chickpeaG * D.chickpeas_cooked.carbs) / D.grapes_raw.carbs);
+      const chickenG = Math.round(pos(p - chickpeaG * D.chickpeas_cooked.protein - grapeG * D.grapes_raw.protein) / D.chicken_breast.protein);
+      const oilG = Math.round(pos(f - chickpeaG * D.chickpeas_cooked.fat - chickenG * D.chicken_breast.fat - grapeG * D.grapes_raw.fat));
+      return [
+        { text: `<strong>Preparation:</strong> Toss the chickpeas${oilG > 2 ? " in olive oil" : ""} with paprika and salt and roast at 400°F until crisp. Bake the chicken breast and slice it.${grapeG > 10 ? " Serve with grapes." : ""}` },
+        { name: "Chicken Breast", category: "proteins", qty: chickenG, unit: "g", text: `<strong>Chicken Breast (Raw):</strong> ${chickenG}g ${toOz(chickenG)}` },
+        { name: "Chickpeas (Cooked)", category: "starches", qty: chickpeaG, unit: "g", text: `<strong>Chickpeas (Cooked):</strong> ${chickpeaG}g` },
+        { name: "Grapes", category: "produce", qty: grapeG, unit: "g", text: grapeG > 10 ? `<strong>Grapes:</strong> ${grapeG}g` : `` },
+        { name: "Olive Oil", category: "fats", qty: oilG, unit: "g", text: oilG > 2 ? `<strong>Olive Oil:</strong> ${tsp(oilG)}` : `` },
+      ];
+    },
+  },
+  {
+    id: "s_shrimp_mango_avocado", name: "Shrimp, Mango & Avocado Cup", slot: "snack", archetypes: ["omnivore", "pescatarian", "paleo"], keywords: ["shrimp", "mango", "avocado", "seafood"],
+    build: (p, c, f) => {
+      const shrimpFirst = (p * 0.9) / D.shrimp_raw.protein;
+      const avoG = Math.round(pos(f - shrimpFirst * D.shrimp_raw.fat) / D.avocado_hass.fat);
+      const mangoG = Math.round(pos(c - avoG * D.avocado_hass.carbs) / D.mango_raw.carbs);
+      const shrimpG = Math.round(pos(p - avoG * D.avocado_hass.protein - mangoG * D.mango_raw.protein) / D.shrimp_raw.protein);
+      return [
+        { text: `<strong>Preparation:</strong> Poach the shrimp, chill, and toss with diced mango${avoG > 5 ? " and avocado" : ""} and a squeeze of lime.` },
+        { name: "Raw Shrimp", category: "proteins", qty: shrimpG, unit: "g", text: `<strong>Shrimp (Raw):</strong> ${shrimpG}g ${toOz(shrimpG)}` },
+        { name: "Mangoes", category: "produce", qty: mangoG, unit: "g", text: `<strong>Mango:</strong> ${mangoG}g` },
+        { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado:</strong> ${avoG}g` : `` },
+      ];
+    },
+  },
+  {
+    id: "s_berry_banana_pea_protein_seeds", name: "Berry Banana Pea Protein Shake & Pumpkin Seeds", slot: "snack", archetypes: ["omnivore", "vegan", "vegetarian"], keywords: ["smoothie", "shake", "berries", "banana", "pea protein", "pumpkin seeds"],
+    build: (p, c, f) => {
+      const bananaG = Math.round((c * 0.5) / D.banana_raw.carbs);
+      const seedG = Math.min(30, Math.round(pos(f - 0.02 * p) / D.pumpkin_seeds.fat));
+      const berryG = Math.round(pos(c - bananaG * D.banana_raw.carbs - seedG * D.pumpkin_seeds.carbs) / D.berries_mixed.carbs);
+      const powderG = Math.round(pos(p - seedG * D.pumpkin_seeds.protein - bananaG * D.banana_raw.protein - berryG * D.berries_mixed.protein) / D.pea_protein.protein);
+      return [
+        { text: `<strong>Preparation:</strong> Blend ${andList(["the banana", berryG > 10 && "mixed berries", powderG > 5 && "pea protein"])} with cold water and ice.${seedG > 2 ? " Eat the pumpkin seeds on the side." : ""}` },
+        { name: "Banana", category: "produce", qty: bananaG, unit: "g", text: `<strong>Banana:</strong> ${bananaG}g` },
+        { name: "Mixed Berries", category: "produce", qty: berryG, unit: "g", text: berryG > 10 ? `<strong>Mixed Berries:</strong> ${berryG}g` : `` },
+        { name: "Pea Protein Isolate", category: "proteins", qty: powderG, unit: "g", text: powderG > 5 ? `<strong>Pea Protein Isolate:</strong> ${powderG}g` : `` },
+        { name: "Pumpkin Seeds", category: "fats", qty: seedG, unit: "g", text: seedG > 2 ? `<strong>Pumpkin Seeds:</strong> ${seedG}g` : `` },
+      ];
+    },
+  },
 ];
