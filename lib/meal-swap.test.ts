@@ -95,7 +95,8 @@ describe("applySwap", () => {
     if (!r.ok) throw new Error(r.reason);
     expect(r.option.lines![1]).toMatchObject({ foodKey: "rice_cake", unit: "cakes" });
     expect(r.option.lines![1].qty).toBeGreaterThanOrEqual(1);
-    expect(r.option.ingredients[2]).toMatch(/^<strong>Rice Cakes:<\/strong> \d+ cakes$/);
+    // Counted as rice cakes, never a bare "cakes" (a gluten word to the food-rule checks).
+    expect(r.option.ingredients[2]).toMatch(/^<strong>Rice Cakes:<\/strong> \d+ rice cakes?$/);
   });
   it("eggs are counted in whole eggs", () => {
     const r = applySwap(option(), 0, "egg_whole_large", ctx());

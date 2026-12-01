@@ -68,7 +68,7 @@ export const FOOD_DENSITY = {
   milk_soy_unsweet:    { protein: 0.029, carbs: 0.017, fat: 0.017, category: "dairy" }, // USDA fdc 175223 (was 0.028 / 0.02 / 0.016)
   whey_isolate:        { protein: 0.85, carbs: 0.03, fat: 0.010, category: "proteins" },
   casein_protein:      { protein: 0.80, carbs: 0.05, fat: 0.010, category: "proteins" },
-  pea_protein:         { protein: 0.80, carbs: 0.03, fat: 0.020, category: "proteins" },
+  pea_protein:         { protein: 0.80, carbs: 0.03, fat: 0.020, category: "proteins" }, // supplement, no USDA record: pea protein isolate labels give 73 to 80% protein (80 g per 100 g used, the top of that range)
   plant_protein:       { protein: 0.75, carbs: 0.06, fat: 0.030, category: "proteins" },
 
   tofu_extra_firm:     { protein: 0.173, carbs: 0.028, fat: 0.087, category: "proteins" }, // USDA fdc 172475 (was 0.1 / 0.02 / 0.05)
