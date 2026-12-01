@@ -48,8 +48,9 @@ describe("wheat-free is not gluten-free", () => {
       "Wheat-free crackers: 30g",
     ]);
   });
-  it("the words 'wheat-free' are not wheat themselves", () => {
-    expectPass(["Wheat-free tamari: 15g", "Tamari (wheat-free): 15g"]);
+  // (Dec 1 review, L4: "wheat free" is no safe phrase any more, so its "wheat" is read as wheat. Wheat-free is not gluten-free; these safe lines are blocked on purpose.)
+  it("the words 'wheat-free' are read as wheat (over-blocking on purpose)", () => {
+    expectBlocked(["Wheat-free tamari: 15g", "Tamari (wheat-free): 15g"]);
   });
 });
 
@@ -226,6 +227,9 @@ const SAFE_LINES_BLOCKED_ON_PURPOSE = new Set([
   "Turkey wrap in a gluten-free tortilla",
   // corn flakes are made with malt (barley), and the bracket names them without a label of their own
   "Gluten-free cereal (corn flakes): 30g",
+  // (Dec 1 review) a corn tortilla in a line with "or" is a tortilla (the relaxation gate)
+  "Gluten-free bread or a corn tortilla",
+  "Corn tortilla or lettuce wrap",
 ]);
 
 describe("strict labels: the reviewer's lines4 files", () => {
@@ -250,7 +254,9 @@ describe("strict labels: the reviewer's lines4 files", () => {
   });
   it("a hedge anywhere in the line voids the label; the allowed wordings keep it", () => {
     expectBlocked(["Gluten-free oats: 40g. Regular is fine.", "Gluten-free oats (or rolled): 40g", "Rolled or GF oats: 40g", "Optional GF: oats 40g", "Gluten-free oats, may add honey"]);
-    expectPass(["Gluten-free oats, if desired", "Gluten-free oats, as needed", "Gluten-free granola (optional): 30g", "Gluten-free granola (no added sugar): 30g", "Gluten-free oats or quinoa flakes: 40g", "Gluten-free bread or a corn tortilla"]);
+    expectPass(["Gluten-free oats, if desired", "Gluten-free oats, as needed", "Gluten-free granola (optional): 30g", "Gluten-free granola (no added sugar): 30g", "Gluten-free oats or quinoa flakes: 40g"]);
+    // (Dec 1 review: a corn tortilla is read as safe only through the relaxation gate, which allows no "or" in the line; blocked on purpose)
+    expectBlocked(["Gluten-free bread or a corn tortilla"]);
   });
 });
 
