@@ -48,7 +48,7 @@ function gramsFromMl(name: string, ml: number): number | null {
 const DRY_STATE = /\b(?:dry|dried|uncooked|dry weight|dehydrated)\b/i;
 const CANNED_STATE = /\b(?:canned|tinned|drained|in water|in brine)\b/i;
 const COOKED_STATE =
-  /\b(?:cooked|grilled|baked|roasted|boiled|steamed|saut[eé]ed|seared|pan[- ]seared|broiled|poached|scrambled|stir[- ]fried|air[- ]fried|fried|braised|stewed|simmered|rotisserie|leftover|prepared(?! with)|microwaved|blanched)\b/i;
+  /\b(?:cooked|grilled|baked|roasted|boiled|steamed|saut[eé]ed|seared|pan[- ]seared|broiled|poached|scrambled|stir[- ]fried|air[- ]fried|air[- ]fryer|fried|braised|stewed|simmered|rotisserie|leftover|prepared(?! with)|microwaved|blanched)\b/i;
 const RAW_STATE = /\b(?:raw|raw weight|uncooked weight)\b/i;
 const SOFT_RAW = /\bfresh\b/i;
 
@@ -229,12 +229,20 @@ const NAME_ALIASES: [RegExp, string][] = [
   [/\bextra[- ]virgin olive oil\b|\bevoo\b/i, "olive oil"],
   [/\bstring cheese\b/i, "mozzarella part skim"],
   [/\bskyr\b/i, "greek yogurt nonfat"],
-  [/\bliquid egg whites?\b/i, "egg whites"],
+  // Liquid (carton) egg whites are egg whites, however the line writes it.
+  [/\b(?:liquid|carton(?:ed)?)\s+egg whites?\b|\begg whites?\W+(?:liquid|carton|from (?:a )?carton)\b/i, "egg whites"],
+  // A coffee-flavoured ice cream is ice cream (no USDA record of its own; the plain record carries its numbers).
+  [/\b(?:coffee|mocha|espresso|cappuccino) ice cream\b/i, "ice cream"],
+  // Bone broth has no record of its own: a home-made stock (simmered from bones) carries its numbers.
+  [/\bbeef bone broth\b/i, "stock beef"],
+  [/\bbone broth\b/i, "stock chicken"],
+  [/\b(?:vegetable|veggie) (?:stock|broth)\b/i, "vegetable broth"],
   // No USDA record of its own; dry yeast ("Yeast", about 40 g protein per 100 g) is the nearest food and is priced, never left out as a seasoning.
   [/\bnutritional yeast\b/i, "yeast"],
 ];
 
-const NO_USDA_RECORD = /\bseitan\b/i;
+// Air-fryer fries have no record of their own (every fries record is deep fried, or another root such as yuca): the option goes to the library.
+const NO_USDA_RECORD = /\bseitan\b|\bair[- ]?(?:fryer|fried) (?:french )?fries\b/i;
 
 // The only words a search may drop when the line's words together find nothing: describing words (freshness, size, colour, cut, cooking).
 // Never the word that names the food or its base ("turkey" in "turkey breast", "chickpea" in "chickpea pasta", "shirataki", "beyond",
@@ -274,8 +282,13 @@ export function searchWordsOf(name: string): string[] {
     .replace(LABEL_PHRASES, " ")
     .replace(/\bglutenfreemark\b/g, " gluten free ")
     .replace(/\bfull[- ]fat\b/gi, "whole")
+    // A fish steak is the fish ("Tuna steak" is fresh tuna, never beef); USDA's fresh tuna is yellowfin.
+    .replace(/\btuna steaks?\b/gi, "tuna yellowfin")
+    .replace(/\b(salmon|swordfish|halibut|cod|mahi[- ]?mahi|mahi|marlin|shark|grouper|snapper|trout) steaks?\b/gi, "$1")
     // USDA names albacore tuna "white".
     .replace(/\balbacore\b/gi, "white")
+    // "Air fryer" is how it was cooked, never a word to search ("fryer" finds "Chicken, broilers or fryers").
+    .replace(/\bair[- ]?fry(?:er)?\b/gi, " roasted ")
     // "Toast" is toasted bread (never French toast).
     .replace(/(?<!french )\btoast\b/gi, "bread toasted")
     .replace(/\bmac\b(?=\s*(?:and|&|n|'n')\s*cheese)/gi, "macaroni")
@@ -372,8 +385,12 @@ export function candidateState(description: string, plainName?: string | null): 
 const GROUP_HEADS = new Set([
   "fish", "seeds", "seed", "nuts", "nut", "beverages", "beverage", "cereals", "cereal", "crustaceans", "mollusks", "spices", "spice", "oil", "oils",
   "beef", "pork", "lamb", "veal", "chicken", "turkey", "game meat", "cheese", "yogurt", "milk", "beans", "peppers", "squash", "lettuce", "cabbage",
-  "sweeteners", "syrups", "nutritional powder mix", "protein supplement", "tomatoes", "mushrooms", "onions", "greens", "egg", "snacks", "coffee", "tea",
+  "sweeteners", "syrups", "nutritional powder mix", "protein supplement", "tomatoes", "mushrooms", "onions", "greens", "egg", "snacks",
 ]);
+// "Coffee" and "Tea" lead a drink's record ("Coffee, Latte", "Tea, iced"), but only a line that is a coffee or tea drink reads them as a group:
+// for "Ginger", "Tea, ginger" is a ginger tea, not ginger.
+const DRINK_HEADS = new Set(["coffee", "tea"]);
+const DRINK_LINE = /\b(?:coffee|tea|latte|cappuccino|espresso|americano|macchiato|mocha|cold brew|chai)\b/;
 
 const BABY_FOOD = /\bbaby ?food\b|\bbabyfood\b|\btoddler\b|\binfant\b|\bstage \d\b/;
 
@@ -476,7 +493,14 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
 
   // Does the name name the food, or only use the line's word as a modifier ("Pepper, banana", "Pork, cured, salt pork", "Cookie, granola")?
   const firstHas = (seg: string) => lowerWords(seg).some((w) => q.has(w));
-  const groupFirst = (seg: string) => GROUP_HEADS.has(seg.trim().toLowerCase());
+  // Air-frying is dry oven-style heat: read as roasted (never the fried, coated records). Decaffeinated and decaf are one word.
+  const queryText = queryName.toLowerCase().replace(/\bair[- ]?fr(?:ied|ier|yer)\b/g, "roasted").replace(/\bdecaffeinated\b/g, "decaf");
+  // A coffee or tea drink (never "Coffee ice cream" or "Coffee cake").
+  const lineIsDrink = DRINK_LINE.test(queryText) && !/\bice cream\b|\bcake\b/.test(queryText);
+  // A broth's records lead with "Soup" ("Soup, chicken broth, ready-to-serve"): there "Soup" is only the group.
+  const brothWord = /\b(?:broth|stock|bouillon)\b/.test(queryText);
+  const isGroupWord = (w: string) => GROUP_HEADS.has(w) || (lineIsDrink && DRINK_HEADS.has(w)) || (brothWord && w === "soup");
+  const groupFirst = (seg: string) => isGroupWord(seg.trim().toLowerCase());
   // A packaged food can lead with its maker ("MORI-NU, Tofu, silken", "Vitasoy USA Azumaya, Silken Tofu"): then the food is named second.
   const brandFirst = (seg: string) => /\b[A-Z][A-Z'&.-]{2,}\b/.test(seg);
   const namesIt = (name: string) =>
@@ -493,13 +517,11 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
     const group = groupFirst(firstSegment(name)) ? new Set(lowerWords(firstSegment(name))) : new Set<string>();
     return lowerWords(namingSegment(name)).filter((w) => !q.has(w) && !generic.has(w) && !group.has(w) && !/^\d/.test(w));
   };
-  // A group word anywhere in the name ("Latte coffee") adds nothing to count.
-  const extraIn = (name: string): number => (name ? extraWords(name).filter((w) => !GROUP_HEADS.has(w)).length : Infinity);
+  // For a coffee or tea drink, "coffee" or "tea" anywhere in the name ("Latte coffee") adds nothing to count.
+  const extraIn = (name: string): number => (name ? extraWords(name).filter((w) => !(lineIsDrink && DRINK_HEADS.has(w))).length : Infinity);
   // The everyday name, when the record has one, is the name a person means ("Farmer's cottage cheese" adds "farmer's" to cottage cheese).
   const extra = plain ? extraIn(plain) : extraIn(desc);
 
-  // Air-frying is dry oven-style heat: read as roasted (never the fried, coated records).
-  const queryText = queryName.toLowerCase().replace(/\bair[- ]?fri(?:ed|er)\b/g, "roasted");
   // A mixed dish is never a single food (review fix, Nov 30: "Brown rice (dry)" was priced as "Beans and brown rice"): the record's own name
   // joins another food ("and", "with") or names another food the line did not ask for. Judged on the USDA name and on the everyday name: a
   // record is mixed only when both are.
@@ -554,6 +576,22 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   const wantFat = fatLevel(queryText);
   const hasFat = fatLevel(`${desc} ${plain}`);
   const fatConflict = wantFat !== null && hasFat !== null && wantFat !== hasFat;
+  // A broth or stock is the broth (about 5 kcal per 100 g), never the meat it is made from ("Chicken, canned, no broth"), nor the dry cubes,
+  // powder or a condensed can unless the line says so.
+  const brothLine = brothWord && !lineIsMixed;
+  const recordLower = `${desc} ${plain}`.toLowerCase();
+  const brothConflict =
+    brothLine &&
+    (!/\b(?:broth|stock|bouillon|consomme)\b/.test(recordLower) ||
+      /\bno broth\b|\bwith broth\b|\bmeat only\b/.test(recordLower) ||
+      (/\bdry\b|\bcubes?\b|\bcubed\b|\bpowder\b|\bgranules?\b/.test(recordLower) && !/\bprepared\b/.test(recordLower) && !/\bdry\b|\bcubes?\b|\bpowder\b|\bgranules?\b/.test(queryText)) ||
+      (/\bcondensed\b/.test(recordLower) && !/\bcondensed\b/.test(queryText)));
+  // An ice cream line is an ice cream ("Coffee ice cream" is never a frozen coffee drink).
+  const iceCreamConflict = /\bice cream\b/.test(queryText) && !/\bice cream\b/.test(recordLower);
+  // An air-fried food is never a fried, breaded or battered record (nor a "broilers or fryers" chicken for the word "fryer").
+  const airFriedConflict =
+    /\bair[- ]?fr(?:ied|ier|yer)\b/.test(queryName.toLowerCase()) &&
+    /\bfried\b|\bfryers?\b|\bbreaded\b|\bcoated\b|\bbattered\b/.test(recordLower.replace(/\bnot fried\b/g, " "));
   let prep = 0;
   // (Creamed cottage cheese is the plain one.)
   const descLower = `${desc} ${plain}`.toLowerCase().replace(/\bskin not eaten\b|\bno added fat\b|\bnot fried\b|(?<=cottage, )creamed\b/g, " ");
@@ -613,7 +651,7 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   const same = (a: FoodState | null, b: FoodState | null) => a === b || (grain && ((a === "raw" && b === "dry") || (a === "dry" && b === "raw")));
   const close = (a: FoodState, b: FoodState | null) => (a === "cooked" && b === "canned") || (a === "canned" && b === "cooked");
   // Baby food and infant formula are never what a meal line means ("Coconut Aminos" is not "Infant formula, amino acids").
-  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || addsMain || fatConflict || halfDish || porkDefault || otherDish || variantConflict || roastedLegume || steakNotBeef ||
+  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || addsMain || fatConflict || halfDish || porkDefault || otherDish || variantConflict || roastedLegume || steakNotBeef || brothConflict || iceCreamConflict || airFriedConflict ||
     // A line that asks for it sweetened never takes the unsweetened record.
     (/\bsweet(?:ened)?\b/.test(`${queryText} ${aliasOf(queryName).toLowerCase()}`) && !/\bunsweetened\b/.test(queryText) && /\bunsweetened\b/i.test(desc));
   prep += 1.5 * dishExtras - (porkPreferred ? 1.25 : 0);
@@ -668,7 +706,16 @@ const SEASONING_PHRASES = new Set([
   "taco seasoning", "everything bagel seasoning", "red pepper flakes", "chili flakes", "black pepper", "salt pepper", "sea salt", "kosher salt",
 ]);
 // The whole name, never its first word ("Water chestnuts" are not water).
-const ZERO_CALORIE = new Set(["water", "ice", "sparkling water", "black coffee", "coffee", "tea", "green tea", "herbal tea", "cooking spray", "nonstick spray"]);
+// Plain black coffee and unsweetened tea in any form (decaf, americano, cold brew, iced) are here too: only a line that says sweet or
+// sweetened, or names milk, cream or sugar, has calories.
+const ZERO_CALORIE = new Set([
+  "water", "ice", "sparkling water", "cooking spray", "nonstick spray",
+  "coffee", "black coffee", "brewed coffee", "hot coffee", "decaf", "decaf coffee", "black decaf coffee", "decaf black coffee", "brewed decaf coffee",
+  "americano", "decaf americano", "coldbrew", "coldbrew coffee", "black coldbrew", "black coldbrew coffee", "iced coffee", "black iced coffee",
+  "iced black coffee", "unsweetened iced coffee", "iced americano", "decaf iced coffee",
+  "tea", "green tea", "herbal tea", "black tea", "decaf tea", "brewed tea", "hot tea", "unsweetened tea", "iced tea", "unsweetened iced tea",
+  "iced unsweetened tea", "iced black tea", "iced green tea", "unsweetened green tea", "brewed iced tea",
+]);
 // Words that make a line a food, whatever seasoning word it also has.
 const NOT_A_SEASONING =
   /\b(?:powder|protein|milk|yogurt|butter|oil|nuts?|seeds?|cheese|flour|chestnuts?|chicken|beef|pork|turkey|salmon|tuna|cod|shrimp|fish|steak|tofu|tempeh|rice|pasta|bread|potato(?:es)?|beans?|oats?|eggs?|yeast)\b/;
@@ -679,6 +726,9 @@ const seasoningWords = (name: string): string[] =>
     .toLowerCase()
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
+    // Decaffeinated and decaf are one word; "cold brew" is one drink ("cold" alone is a filler word).
+    .replace(/\bdecaffeinated\b/g, "decaf")
+    .replace(/\bcold[- ]brew(?:ed)?\b/g, "coldbrew")
     .replace(/[^a-z\s]/g, " ")
     .split(/\s+/)
     .filter((w) => w && !STOPWORDS.has(w) && !FILLER.has(w));
@@ -687,10 +737,12 @@ const seasoningWords = (name: string): string[] =>
 // and its usual amount (a splash of cream or creamer 15 g, of milk 30 g, a teaspoon of sugar or honey 4 to 7 g), or null for any other line.
 // An iced coffee with milk is latte style: about a quarter of the glass is milk (60 to 90 g), not a splash.
 export function drinkAddIn(name: string, drinkGrams: number | null = null): { name: string; grams: number } | null {
-  const m = name.trim().match(/^(black |hot |iced |brewed )?(?:coffee|tea|espresso|americano)\s+(?:with|w\/|&|and|\+)\s+(.+)$/i);
+  const m = name
+    .trim()
+    .match(/^((?:(?:black|hot|iced|brewed|decaf|decaffeinated|green)\s+)*)(coffee|tea|espresso|americano|cold[- ]brew(?: coffee)?)\s+(?:with|w\/|&|and|\+)\s+(.+)$/i);
   if (!m) return null;
-  const iced = /iced/i.test(m[1] ?? "");
-  const addIn = m[2].trim();
+  const iced = /iced|cold/i.test(`${m[1] ?? ""} ${m[2]}`);
+  const addIn = m[3].trim();
   // Plain "cream" in coffee is light (coffee) cream, never sour cream.
   if (/^\s*cream\s*$/i.test(addIn)) return { name: "light cream", grams: 15 };
   if (/\b(?:cream|creamer|half[- ]and[- ]half|half & half)\b/i.test(addIn)) return { name: addIn, grams: 15 };

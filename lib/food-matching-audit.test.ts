@@ -433,3 +433,78 @@ describe("polish", () => {
     expect(pick("Half and half", creams)).toBe("Cream, half and half");
   });
 });
+
+describe("polish round 2 (Code Chat on dd841cec)", () => {
+  it("coffee and tea lead a record as a group only for a coffee or tea line: ginger is ginger, never ginger tea", () => {
+    const ginger = cands("Tea, ginger", "Ginger root, raw", "Spices, ginger, ground");
+    expect(pick("Ginger", ginger, "Ginger: 5g")).toBe("Ginger root, raw");
+    expect(pick("Fresh ginger, grated", ginger, "Fresh ginger, grated: 10g")).toBe("Ginger root, raw");
+    // A coffee line still reads "Coffee" as the group.
+    expect(pick("Latte", cands(["Coffee, Latte", "Latte coffee"], "Coffee, Latte, nonfat"))).toBe("Coffee, Latte");
+  });
+  it("only coffee and tea are dropped from the extra-word count: plain bread is white bread, never nut bread", () => {
+    // The search's own order (white first); "nut" is a group word elsewhere, and dropping it made nut bread look like plain bread.
+    const breads = cands(["Bread, white", "White bread"], ["Bread, sour dough", "Sourdough bread"], ["Bread, rye", "Rye bread"], ["Bread, nut", "Nut bread"]);
+    expect(pick("Bread", breads, "Bread: 60g")).toBe("Bread, white");
+  });
+  it("decaf and decaffeinated are one word, and plain black coffee or unsweetened tea in any form has no calories", () => {
+    for (const name of ["Decaf coffee", "Decaffeinated coffee", "Americano", "Cold brew", "Cold brew coffee", "Black iced coffee", "Iced coffee", "Iced tea", "Unsweetened iced tea", "Black tea"]) {
+      expect(isZeroCalorie(name), name).toBe(true);
+    }
+    for (const name of ["Sweet tea", "Sweetened iced tea", "Latte", "Decaf latte", "Hot chocolate", "Chai"]) expect(isZeroCalorie(name), name).toBe(false);
+    expect(drinkAddIn("Decaf coffee with milk", 300)).toEqual({ name: "milk", grams: 30 });
+    expect(drinkAddIn("Cold brew with milk", 300)).toEqual({ name: "milk", grams: 75 });
+    // A decaf line prefers no record over a latte; a latte line never takes the decaf record unless it says decaf.
+    const decafs = cands(["Coffee, Latte", "Latte coffee"], "Coffee, decaffeinated, pre-lightened");
+    expect(pick("Latte", decafs)).toBe("Coffee, Latte");
+  });
+  it("a broth or stock is the broth, never the meat, the dry cubes or a condensed can", () => {
+    const chickenBroth = cands(
+      "Chicken, canned, no broth",
+      "Chicken, canned, meat only, with broth",
+      "Soup, chicken broth cubes, dry",
+      "Soup, chicken broth, ready-to-serve",
+      "Soup, chicken broth, canned, condensed",
+    );
+    expect(pick("Chicken broth", chickenBroth, "Chicken broth: 240ml")).toBe("Soup, chicken broth, ready-to-serve");
+    expect(pick("Chicken broth", cands("Chicken, canned, no broth", "Chicken, canned, meat only, with broth"), "Chicken broth: 240ml")).toBeNull();
+    expect(parseIngredientLine("Chicken broth: 240ml")).toEqual({ name: "Chicken broth", grams: 240 });
+    // Bone broth has no record: the home-made stock carries its numbers; vegetable stock is the vegetable broth.
+    expect(searchWordsOf("Bone broth")).toEqual(["stock", "chicken"]);
+    expect(searchWordsOf("Beef bone broth")).toEqual(["stock", "beef"]);
+    expect(searchWordsOf("Vegetable stock")).toEqual(["vegetable", "broth"]);
+    expect(pick("Bone broth", cands("Soup, stock, chicken, home-prepared"), "Bone broth: 300ml")).toBe("Soup, stock, chicken, home-prepared");
+  });
+  it("iced tea with nothing said is unsweetened; only sweet or sweetened tea gets sugar", () => {
+    expect(isZeroCalorie("Iced tea")).toBe(true);
+    const teas = cands("Tea, iced, bottled, black", "Tea, iced, brewed, black, unsweetened", "Tea, iced, brewed, black, pre-sweetened with sugar");
+    expect(pick("Sweet tea", teas, "Sweet tea: 350ml")).toBe("Tea, iced, brewed, black, pre-sweetened with sugar");
+  });
+  it("coffee ice cream is an ice cream, never a coffee drink", () => {
+    expect(searchWordsOf("Coffee ice cream")).toEqual(["ice", "cream"]);
+    const list = cands("Frozen coffee drink, with non-dairy milk and whipped cream", ["Ice cream, vanilla", "Vanilla ice cream"], "Ice cream, NFS");
+    expect(pick("Coffee ice cream", list)).not.toMatch(/coffee drink/);
+    expect(pick("Ice cream", cands("Frozen coffee drink, with non-dairy milk and whipped cream"))).toBeNull();
+  });
+  it("a fish steak is the fish (fresh yellowfin for tuna)", () => {
+    expect(searchWordsOf("Salmon steak")).toEqual(["salmon"]);
+    expect(searchWordsOf("Tuna steak")).toEqual(["tuna", "yellowfin"]);
+    expect(searchWordsOf("Swordfish steaks")).toEqual(["swordfish"]);
+    const tuna = cands("Fish, tuna, fresh, yellowfin, raw", "Fish, tuna, yellowfin, fresh, cooked, dry heat");
+    expect(pick("Grilled tuna steak", tuna, "Grilled tuna steak: 150g")).toBe("Fish, tuna, yellowfin, fresh, cooked, dry heat");
+    expect(pick("Salmon steak", cands("Fish, salmon, Atlantic, farm raised, raw"), "Salmon steak: 150g")).toBe("Fish, salmon, Atlantic, farm raised, raw");
+  });
+  it("liquid (carton) egg whites are the egg white record, however written", () => {
+    for (const name of ["Liquid egg whites", "Carton egg whites", "Egg whites (liquid)", "Egg whites, liquid"]) expect(searchWordsOf(name), name).toEqual(["egg", "whites"]);
+    expect(pick("Egg whites (liquid)", cands("Egg substitute, liquid or frozen, fat free", "Egg, white, raw, fresh"))).toBe("Egg, white, raw, fresh");
+  });
+  it("left for the library: matcha latte, chai, hot chocolate, a protein shake with milk, air fryer fries", () => {
+    // Air fryer fries are never searched (no record is them: every fries record is deep fried, or yuca).
+    expect(searchWordsOf("Air fryer fries")).toEqual([]);
+    expect(readIngredientLine("Chicken breast (air fryer): 150g")).toMatchObject({ state: "cooked", stateStated: true });
+    expect(pick("Air fryer chicken", cands("Chicken, broilers or fryers, giblets, cooked, fried"), "Air fryer chicken: 150g")).toBeNull();
+    // The tables have no record for these: no word of theirs may be dropped, so the search finds nothing (never a plain latte or milk).
+    for (const name of ["Matcha latte", "Chai latte", "Hot chocolate", "Protein shake with milk"]) expect(droppableWordsOf(searchWordsOf(name)), name).toEqual([]);
+    expect(isZeroCalorie("Chai")).toBe(false);
+  });
+});

@@ -136,7 +136,7 @@ async function searchWithState(search: Search, words: string[], state: FoodState
 
 async function candidatesFor(search: Search, name: string, state: FoodState | null): Promise<Candidate[]> {
   const words = searchWordsOf(name);
-  const method = COOKING_METHODS.find((m) => new RegExp(`\\b${m}\\b`, "i").test(name.replace(/\bair[- ]?fri(?:ed|er)\b/gi, "roasted"))) ?? null;
+  const method = COOKING_METHODS.find((m) => new RegExp(`\\b${m}\\b`, "i").test(name.replace(/\bair[- ]?fr(?:ied|ier|yer)\b/gi, "roasted"))) ?? null;
   return words.length === 0 ? [] : searchWithState(search, words, state, 1, method);
 }
 
