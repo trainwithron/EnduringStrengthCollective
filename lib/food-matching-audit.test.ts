@@ -265,3 +265,42 @@ describe("second review fixes", () => {
     expect(pick("Shredded cheese", cheese)).toBe("Cheese, Cheddar");
   });
 });
+
+// Final review (00095c8b): the last three picks.
+describe("final review fixes", () => {
+  const bacon = cands(
+    ["Bacon, NS as to type of meat, cooked", "Bacon, cooked"],
+    "Turkey bacon, cooked",
+    "Canadian bacon, cooked",
+    "Beef, bacon, cooked",
+    "Bacon, meatless",
+    "Pork, bacon, rendered fat, cooked",
+    "Pork bacon, smoked or cured, cooked"
+  );
+  it("plain bacon is pork bacon, cooked; turkey, Canadian, beef, meatless or rendered fat only when the line names it", () => {
+    expect(pick("Bacon", bacon, "Bacon, cooked: 45g")).toBe("Pork bacon, smoked or cured, cooked");
+    expect(pick("Bacon", bacon, "Bacon: 15g")).toBe("Pork bacon, smoked or cured, cooked");
+    expect(pick("Bacon", cands("Turkey bacon, cooked", "Canadian bacon, cooked", "Beef, bacon, cooked", "Bacon, meatless"), "Bacon, cooked: 45g")).toBeNull();
+    // What the search returns for "turkey bacon" / "canadian bacon" (every word of the line is in the record), plus plain pork bacon.
+    const named = cands("Turkey bacon, cooked", "Turkey bacon, reduced sodium, cooked", "Canadian bacon, cooked", "Pork bacon, smoked or cured, cooked");
+    expect(pick("Turkey bacon", named, "Turkey bacon, cooked: 20g")).toBe("Turkey bacon, cooked");
+    expect(pick("Canadian bacon", named, "Canadian bacon, cooked: 50g")).toBe("Canadian bacon, cooked");
+    expect(defaultState("Bacon")).toBe("cooked");
+    // "Pork" is only read into plain bacon, never required of a dish record that names bacon.
+    expect(pick("Bacon and eggs", cands("Eggs and bacon"), "Bacon and eggs: 150g")).toBe("Eggs and bacon");
+  });
+  it("a dish of two foods is priced as the whole dish, or not at all (the option goes to the library)", () => {
+    expect(searchWordsOf("Spaghetti with marinara")).toEqual(["pasta", "tomato", "sauce"]);
+    const pasta = cands("Spaghetti sauce", "Pasta with tomato-based sauce and meat, home recipe", "Pasta with tomato-based sauce, home recipe");
+    expect(pick("Spaghetti with marinara", pasta, "Spaghetti with marinara: 300g")).toBe("Pasta with tomato-based sauce, home recipe");
+    expect(pick("Spaghetti with marinara", cands("Spaghetti sauce"), "Spaghetti with marinara: 300g")).toBeNull();
+    // A two-food line with no combined record: never half of it.
+    expect(pick("Chicken and rice", cands("Rice, white, cooked, no added fat", "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw"))).toBeNull();
+  });
+  it("of the dish records, the one that adds no other food", () => {
+    expect(pick("Rice and beans", cands("Beans and rice, with tomatoes", "Beans and white rice"))).toBe("Beans and white rice");
+  });
+  it("plain cottage cheese is the plain record, not farmer's cheese", () => {
+    expect(pick("Cottage cheese", cands(["Cottage cheese, farmer's", "Farmer's cottage cheese"], ["Cheese, cottage, NFS", "Cottage cheese"]))).toBe("Cheese, cottage, NFS");
+  });
+});

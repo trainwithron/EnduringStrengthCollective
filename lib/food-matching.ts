@@ -212,6 +212,8 @@ const NAME_ALIASES: [RegExp, string][] = [
   // Whey, or a protein powder the line does not say is plant based ("Vanilla Protein Powder"): the whey record (and it reads as dairy).
   [/\bwhey\b|\bprotein powder\b/i, "whey protein powder"],
   [/\bwater ?chestnuts?\b/i, "waterchestnuts"],
+  // Pasta in a tomato sauce is USDA's "Pasta with tomato-based sauce", priced as the whole dish (never the sauce alone).
+  [/\b(?:spaghetti|pasta|penne|linguine|rigatoni|ziti)\b.*\b(?:marinara|tomato sauce|red sauce|pomodoro|napolitana)\b|\b(?:marinara|pomodoro) (?:pasta|spaghetti|penne)\b/i, "pasta with tomato sauce"],
   [/\bmct oil\b/i, "coconut oil"],
   [/^\s*(?:sea |kosher )?salt (?:and|&) (?:black )?pepper\s*$/i, "salt"],
   [/\b(?:flax ?seed meal|flax meal|ground flax(?: ?seeds?)?|milled flax(?: ?seeds?)?)\b/i, "flaxseed"],
@@ -301,6 +303,8 @@ export function defaultState(written: string): FoodState | null {
   const name = aliasOf(written);
   if (OATS.test(name) && !/\boat ?milk\b|\boatmeal\b/i.test(name)) return "dry";
   if (isGrainOrLegume(name)) return "cooked";
+  // Bacon is weighed as it is eaten, cooked.
+  if (/\bbacon\b/i.test(name)) return "cooked";
   return "raw";
 }
 
@@ -314,7 +318,7 @@ export function candidateState(description: string, plainName?: string | null): 
   if (COOKED_STATE.test(noFrom) || /\b(?:no added fat|fat added|ns as to fat|made with (?:oil|butter|margarine)|cooked with|eaten|dry heat|moist heat|heated)\b/.test(noFrom)) return "cooked";
   if (madeFrom) return "cooked";
   if (/\b(?:dry|dried|uncooked|dehydrated|dry form)\b/.test(noFrom)) return "dry";
-  if (/\braw\b/.test(noFrom)) return "raw";
+  if (/\braw\b|\bunprepared\b/.test(noFrom)) return "raw";
   return null;
 }
 
@@ -344,10 +348,12 @@ const PREP_WORDS: [RegExp, number][] = [
   [/\b(?:fat added|made with (?:oil|butter|margarine|lard)|cooked with (?:oil|butter|margarine)|ns as to fat|with added solution|fat added, ns as to fat type)\b/, 2],
   [/\bskin eaten\b|\bmeat and skin\b|\bskin \/ coating eaten\b|\blean and fat eaten\b|\bseparable lean and fat\b/, 2],
   [/\b(?:restaurant|fast food|from fast food|frozen meal|school lunch|puerto rican style|mexican style|chinese|alaska native|apache|navajo|hopi|shoshone|imported|australian|new zealand)\b/, 2],
-  [/\b(?:nfs|ns as to form|not further specified)\b/, 0.75],
+  [/\b(?:nfs|ns as to form|not further specified)\b/, 0.25],
   // A substitute or a flavoured product is another food ("Bacon, meatless" for bacon, "Soy milk, chocolate" for soy milk).
   [/\b(?:meatless|imitation|vegetarian|meat substitute|substitute|analog)\b/, 4],
   [/\b(?:chocolate|flavored|flavou?rs?)\b/, 2.5],
+  // A lighter or other-grain version is chosen only when the line says so ("Spaghetti sauce, fat free" is not marinara sauce).
+  [/\b(?:fat free|reduced fat|low fat|lowfat|light|lite|reduced sodium|low sodium|reduced calorie|whole grain|whole wheat|gluten free)\b/, 1],
   [/\bwith\b/, 1],
 ];
 
@@ -405,6 +411,9 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   const desc = c.description;
   const plain = c.plainName ?? "";
   const q = new Set(queryWords.map(destem));
+  // Bacon and sausage are pork unless the line names another meat: "Pork bacon" is plain bacon.
+  const otherMeat = ["turkey", "beef", "chicken", "canadian", "lamb", "veal", "meatless"].some((w) => q.has(w));
+  if ((q.has("bacon") || q.has("sausage")) && !otherMeat) q.add("pork");
   const allWords = new Set([...lowerWords(desc), ...lowerWords(plain)]);
   const score = c.searchScore ?? (q.size === 0 ? 0 : [...q].filter((w) => allWords.has(w)).length / q.size);
 
@@ -428,7 +437,8 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
     return lowerWords(namingSegment(name)).filter((w) => !q.has(w) && !generic.has(w) && !group.has(w) && !/^\d/.test(w));
   };
   const extraIn = (name: string): number => (name ? extraWords(name).length : Infinity);
-  const extra = Math.min(extraIn(desc), extraIn(plain));
+  // The everyday name, when the record has one, is the name a person means ("Farmer's cottage cheese" adds "farmer's" to cottage cheese).
+  const extra = plain ? extraIn(plain) : extraIn(desc);
 
   const queryText = queryName.toLowerCase();
   // A mixed dish is never a single food (review fix, Nov 30: "Brown rice (dry)" was priced as "Beans and brown rice"): the record's own name
@@ -448,10 +458,20 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
     return others.some((w) => FOOD_WORDS.has(w));
   };
   const mixed = !lineIsMixed && mixedIn(desc) && (!plain || mixedIn(plain));
+  // A dish line is priced as the whole dish or not at all (final review, Nov 30: "Spaghetti with marinara" was the sauce alone): every food
+  // word of the line (not a describing word) is in the record's own names, else the option goes to the library.
+  const halfDish = lineIsMixed && queryWords.map(destem).some((w) => !allWords.has(w) && !DROPPABLE_WORDS.has(w));
+  // Of the dish records, the one that adds no other food ("Beans and white rice" over "Beans and rice, with tomatoes").
+  const dishExtras = lineIsMixed ? lowerWords(`${desc} ${plain}`).filter((w) => FOOD_WORDS.has(w) && !q.has(w)).length : 0;
+  // Plain bacon or sausage is pork: a turkey, beef, chicken, Canadian, meatless or rendered-fat record only when the line names it.
+  const porkDefault = (q.has("bacon") || q.has("sausage")) && /\b(?:turkey|beef|chicken|canadian|meatless|vegetarian|imitation|rendered)\b/.test(`${desc} ${plain}`.toLowerCase().replace(new RegExp(`\\b(?:${[...q].join("|")})\\b`, "g"), " "));
+  const porkPreferred = (q.has("bacon") || q.has("sausage")) && !otherMeat && /\bpork\b/i.test(desc);
   // A record that adds a main food the line did not name is a different dish, even when the line is a dish itself (second review, Nov 30:
   // "Mac and cheese" was "Macaroni and cheese loaf, chicken, pork and beef", "Rice and beans" was "Beans and rice, with meat"): never
   // priced for it, so a vegetarian or no-pork line never takes meat numbers. USDA's own cut words ("meat only", "lean meat") do not count.
-  const recordText = `${desc} ${plain}`.toLowerCase().replace(/\bmeat only\b|\blean meat\b|\bmeat and skin\b|\bluncheon meat\b|\blean and fat\b|\bseparable lean\b/g, " ");
+  const recordText = `${desc} ${plain}`
+    .toLowerCase()
+    .replace(/\bmeat only\b|\blean meat\b|\bmeat and skin\b|\bluncheon meat\b|\blean and fat\b|\bseparable lean\b|\bns as to type of meat\b/g, " ");
   const groupWords = groupFirst(firstSegment(desc)) ? new Set(lowerWords(firstSegment(desc))) : new Set<string>();
   const addsMain = lowerWords(recordText.replace(/\bhot dogs?\b/g, " frankfurter ")).some((w) => MAIN_FOODS.has(w) && !q.has(w) && !groupWords.has(w));
   // Full-fat against nonfat (or the other way) is a different food.
@@ -459,7 +479,8 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   const hasFat = fatLevel(`${desc} ${plain}`);
   const fatConflict = wantFat !== null && hasFat !== null && wantFat !== hasFat;
   let prep = 0;
-  const descLower = `${desc} ${plain}`.toLowerCase().replace(/\bskin not eaten\b|\bno added fat\b|\bnot fried\b/g, " ");
+  // (Creamed cottage cheese is the plain one.)
+  const descLower = `${desc} ${plain}`.toLowerCase().replace(/\bskin not eaten\b|\bno added fat\b|\bnot fried\b|(?<=cottage, )creamed\b/g, " ");
   for (const [re, weight] of PREP_WORDS) {
     if (!re.test(descLower) || re.test(queryText)) continue;
     // A line that asks for the skin ("skin-on chicken thigh") is not moved down for it.
@@ -505,7 +526,8 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   const same = (a: FoodState | null, b: FoodState | null) => a === b || (grain && ((a === "raw" && b === "dry") || (a === "dry" && b === "raw")));
   const close = (a: FoodState, b: FoodState | null) => (a === "cooked" && b === "canned") || (a === "canned" && b === "cooked");
   // Baby food and infant formula are never what a meal line means ("Coconut Aminos" is not "Infant formula, amino acids").
-  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || addsMain || fatConflict;
+  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || addsMain || fatConflict || halfDish || porkDefault;
+  prep += 1.5 * dishExtras - (porkPreferred ? 1.25 : 0);
   let stateCost = 0;
   if (want) {
     if (same(want, has)) stateCost = 0;
