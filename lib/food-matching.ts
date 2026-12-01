@@ -295,6 +295,13 @@ const NAME_ALIASES: [RegExp, string][] = [
 // Seitan has no USDA record of its own, so it is priced from USDA's "Vital wheat gluten" (SR Legacy: 75.2 g protein, 13.8 g carbs, 1.9 g fat, 370 kcal
 // per 100 g) made into seitan the usual way, one part gluten to two parts water by weight: about 25 g protein, 4.6 g carbs and 0.6 g fat per 100 g,
 // 123 kcal, in line with packaged seitan labels (21 to 25 g protein per 100 g). The line still says seitan, so the gluten rules still flag it.
+// Plain firm tofu as a line names it: "Tofu", "Extra-firm tofu (raw)", "Firm tofu, pressed", "Tofu, baked", "Crispy baked tofu cubes".
+const TOFU_WORD =
+  "(?:organic|plain|pressed|drained|extra[- ]firm|super[- ]firm|firm|high[- ]protein|baked|oven[- ]baked|grilled|seared|pan[- ]seared|roasted|crispy|air[- ]fried|cubed|diced|sliced|crumbled|raw|cooked|uncooked|weight)";
+const TOFU_FIRM = new RegExp(
+  `^\\s*(?:${TOFU_WORD}\\s*,?\\s*)*tofu(?:\\s+(?:cubes|block|blocks|steaks?|slices|bites|crumbles))?(?:\\s*[,(]\\s*${TOFU_WORD}(?:\\s*(?:,|and|&)?\\s*${TOFU_WORD})*\\s*\\)?)*\\s*$`,
+  "i"
+);
 export const DEFINED_FOODS: { re: RegExp; searchWords: string[]; record: RegExp; perGramOfRecord: number; label: string }[] = [
   { re: /\bseitan\b/i, searchWords: ["vital", "wheat", "gluten"], record: /^vital wheat gluten$/i, perGramOfRecord: 1 / 3, label: "seitan (1 part vital wheat gluten to 2 parts water)" },
   // Light (reduced-fat) canned coconut milk has about a third of the fat and calories of the full one (USDA "Coconut milk, used in cooking",
@@ -303,6 +310,11 @@ export const DEFINED_FOODS: { re: RegExp; searchWords: string[]; record: RegExp;
   // Cooked farro: USDA has only the dry grain (Foundation "Farro, pearled, dry, raw", 344 kcal per 100 g); pearled farro about 2.5 times its weight cooked.
   // (The whole name only: "Cooked chicken and farro bowl" is a dish, never farro alone.)
   { re: /^(?=.*\b(?:cooked|boiled|simmered)\b)\s*(?:(?:cooked|boiled|simmered|pearled|whole|plain)\s+)*farro\s*(?:\((?:cooked|boiled|simmered)\)|,\s*(?:cooked|boiled|simmered))?\s*$/i, searchWords: ["farro"], record: /^farro, pearled, dry, raw$/i, perGramOfRecord: 1 / 2.5, label: "cooked farro (dry farro, about 2.5 times its weight cooked)" },
+  // Firm and extra-firm tofu, plain, baked, grilled or seared, is ONE record, the same the recipe library uses (lib/meal-templates/food-table.ts
+  // tofu_extra_firm, USDA fdc 172475: 144 kcal, 17.3 g protein, 2.8 g carbs and 8.7 g fat per 100 g). Before, the matcher chose "Tofu, extra firm,
+  // prepared with nigari" (83 kcal, 10 g protein), so the same tofu bowl read 457 kcal here and about 650 in the library (meal audit v3, N7).
+  // Silken, soft, fried, dried and fermented tofu, and dishes made with tofu, are searched as before.
+  { re: TOFU_FIRM, searchWords: ["tofu", "raw", "firm", "calcium", "sulfate"], record: /^tofu, raw, firm, prepared with calcium sulfate$/i, perGramOfRecord: 1, label: "firm or extra-firm tofu" },
 ];
 export const definedFoodOf = (name: string) => DEFINED_FOODS.find((d) => d.re.test(name)) ?? null;
 

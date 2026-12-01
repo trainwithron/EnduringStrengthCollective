@@ -320,7 +320,7 @@ const KNOWN_GAPS = [
   "vegan|breakfast|high_protein|2",
   // The smallest low-carb vegan snack: a side shake under 10 g is no longer printed (code review, Dec 1).
   "vegan|snack|low_carb|0.6",
-  "paleo|breakfast|standard|2",
+  // (Meal round 3, Dec 1: with egg whites held to 200 g the largest standard paleo breakfast lands, so "paleo|breakfast|standard|2" is no longer a gap.)
   "paleo|breakfast|high_carb|1.6",
   "paleo|breakfast|high_carb|2",
   "paleo|lunch|standard|2",
