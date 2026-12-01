@@ -765,7 +765,7 @@ export function MealPlanGenerator({
             : (data.droppedForPreferences ?? 0) > 0
               ? "Every suggestion broke this client's food preferences. Here are more library options instead."
               : (data.droppedForMacros ?? 0) > 0
-                ? "None of the suggestions landed close enough to this meal's macros. Here are more library options instead."
+                ? "None of the suggestions fit this meal's macros and portions. Here are more library options instead."
                 : "Couldn't verify the suggestions' ingredients against real food data. Here are more library options instead."
         );
         return false;

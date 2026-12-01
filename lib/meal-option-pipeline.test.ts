@@ -73,7 +73,7 @@ describe("how it is wired", () => {
     expect(src("lib/ai-meal-slot.ts")).toContain("options: bestOptions(checked.options, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null),");
     expect(route).toContain("droppedForPreferences, droppedForMacros });");
     const screen = src("components/coach/desktop/meal-plan-generator.tsx");
-    expect(screen).toContain("None of the suggestions landed close enough to this meal's macros");
+    expect(screen).toContain("None of the suggestions fit this meal's macros and portions.");
     expect(screen).toContain("Some suggestions broke this client's food preferences and the rest didn't land close enough");
     expect(src("lib/meal-option-pipeline.ts").indexOf("filterOptionsByRules(")).toBeLessThan(src("lib/meal-option-pipeline.ts").indexOf("filterByMacroTolerance("));
   });
