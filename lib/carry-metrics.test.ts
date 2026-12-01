@@ -70,6 +70,11 @@ describe("every place a new exercise gets its fields uses the name", () => {
     expect(src("app/api/ai/build-day/route.ts")).toContain("const base = defaultTrackedFieldsFor(r.exerciseName);");
     expect(src("app/api/ai/edit-weeks/route.ts")).toContain("tracked_fields: defaultTrackedFieldsFor(");
     expect(src("components/coach/desktop/import-wizard.tsx")).toContain("const base = defaultTrackedFieldsFor(match.exerciseName ?? rawDisplay);");
+    // a client's own swap before starting (athlete_exercise_overrides): the overview's fields are what start_workout_session copies into the session
+    expect(src("lib/workout-overview-data.ts")).toContain("? (trackedFieldsAfterRename(ex.exercise_name, resolvedName, ex.tracked_fields ?? defaultTrackedFieldsFor(ex.exercise_name)) ??");
+    expect(src("components/logging/workout-overview-view.tsx")).toContain("trackedFields: ex.trackedFields,");
+    // "every week from here on" is the database's: step 233 patches it with the same rule (scripts/sql-tests/carry-tracked-distance.test.mjs)
+    expect(src("supabase/migrations/0477_carry_tracked_distance.sql")).toContain("tracked_fields = coalesce(public.tracked_fields_after_rename(e.exercise_name, v_name, e.tracked_fields), e.tracked_fields)");
   });
 
   it("the read fallbacks follow the name; the plain default is left only where the exercise has no name yet", () => {

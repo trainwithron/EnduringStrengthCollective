@@ -2,7 +2,7 @@ import { getProgressionGoalsBatch } from "@/lib/progressions";
 import { findDemo, withPlatformDemos, type DemoRow } from "@/lib/exercise-demo";
 import { maxByLift, setWeightFor } from "@/lib/pct-of-max";
 import { loadPlatformDemos } from "@/lib/platform-demos";
-import { defaultTrackedFieldsFor, mapSetRow, SET_ROW_SELECT, type TrackedField } from "@/lib/exercise-fields";
+import { defaultTrackedFieldsFor, mapSetRow, SET_ROW_SELECT, trackedFieldsAfterRename, type TrackedField } from "@/lib/exercise-fields";
 import { PRIOR_SETS_SELECT, suggestedWeightsFromHistory } from "@/lib/suggested-weights";
 import type { ExerciseSetTarget } from "@/lib/types";
 import { headersAbove, headersOfWorkouts } from "@/lib/section-headers";
@@ -176,7 +176,13 @@ export async function getWorkoutOverviewData(
       isOverridden: overrideNameBySlot.has(ex.id),
       exerciseName: resolvedName,
       displayName: overrideNameBySlot.has(ex.id) ? null : ((ex.display_name as string | null) ?? null),
-      trackedFields: (ex.tracked_fields ?? defaultTrackedFieldsFor(ex.exercise_name)) as TrackedField[],
+      // A client's own swap before starting (athlete_exercise_overrides) to a carry or loaded walk logs weight + distance while the program's fields are still its exercise's
+      // default (lib/exercise-fields.ts trackedFieldsAfterRename); these are the fields the workout starts with.
+      trackedFields: (overrideNameBySlot.has(ex.id)
+        ? (trackedFieldsAfterRename(ex.exercise_name, resolvedName, ex.tracked_fields ?? defaultTrackedFieldsFor(ex.exercise_name)) ??
+          ex.tracked_fields ??
+          defaultTrackedFieldsFor(ex.exercise_name))
+        : (ex.tracked_fields ?? defaultTrackedFieldsFor(ex.exercise_name))) as TrackedField[],
       notes: ex.notes as string | null,
       videoPath: media?.videoPath ?? null,
       youtubeUrl: media?.youtubeUrl ?? null,
