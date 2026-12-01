@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { checkLines } from "./allergen-check";
 import R7 from "./fixtures/gluten-review-r7.json";
 import R8 from "./fixtures/gluten-review-r8.json";
+import R9 from "./fixtures/gluten-review-r9.json";
 
 // Gluten-free follow-ups (Dec 1), from a probe of the gluten-free meal matcher. Each line is checked the way the meal pipeline checks it: "<line> (matched: <USDA food>)".
 // 1. a corn tortilla is safe in either word order, labelled or not (USDA writes "Tortilla, corn"); flour, wheat and mixed tortillas stay blocked
@@ -1245,5 +1246,65 @@ describe("16. round 8: the with-part allowlist, new gluten words, ratios and the
       checkLines([line], celiac);
       expect(performance.now() - t, s).toBeLessThan(400);
     }
+  });
+});
+
+
+// Round 9 (re-review of d183fe71): a dish made of safe words beside a relaxed record ("chicken parmesan", "orange chicken") is no plain food; gluten dishes by name are gluten
+// words; two plain numbers in a row are a ratio anywhere. Every input of in9 is a fixture.
+describe("17. round 9: protein dishes beside a relaxed record, dish names, ratios", () => {
+  const ALLERGY = /^\[(wheat or gluten|wheat|soy|peanut|dairy|egg|sesame|fish|shellfish|tree nut)\]\s*(.*)$/;
+  const verdict = (raw: string) => {
+    const m = ALLERGY.exec(raw);
+    return checkLines([m ? m[2] : raw], { allergies: [m ? m[1] : "wheat or gluten"] }).length > 0;
+  };
+  it(`${R9.block.length} in9 inputs are blocked and ${R9.pass.length} pass`, () => {
+    for (const l of R9.block) expect(verdict(l), `should be blocked: ${l}`).toBe(true);
+    for (const l of R9.pass) expect(verdict(l), `should pass: ${l}`).toBe(false);
+  });
+  it("1: a protein beside a relaxed record takes only a plain cooking or cutting word before it, and no dish word after it, in every later sentence too", () => {
+    const dishes = [
+      "chicken parmesan", "parmesan chicken", "chicken parm", "orange chicken", "orange beef", "lemon chicken", "honey chicken", "honey garlic chicken", "pepper steak",
+      "ginger beef", "garlic shrimp", "butter chicken", "sesame chicken", "sweet chicken", "chicken marsala", "chicken piccata", "chicken katsu", "cheese steak",
+    ];
+    for (const d of dishes) {
+      expectBlocked([
+        `Gluten-free penne with ${d} (matched: Pasta, gluten free)`,
+        `Gluten-free udon with ${d} (matched: Noodles, udon, gluten free)`,
+        `Corn tortillas with ${d} (matched: Tortilla, corn)`,
+        `Gluten-free wrap with chicken. ${d}. (matched: Sandwich wrap, NFS)`,
+      ]);
+    }
+    expectPass([
+      "Gluten-free penne with grilled chicken (matched: Pasta, gluten free)",
+      "Gluten-free bun with ground beef (matched: Roll, gluten free)",
+      "Gluten-free wrap with sliced turkey and lettuce (matched: Sandwich wrap, NFS)",
+      "Corn tortillas with shredded chicken and cheese (matched: Tortilla, corn)",
+      "Gluten-free udon with tofu and broccoli (matched: Noodles, udon, gluten free)",
+    ]);
+    // ("boneless" and "skinless" are not on the with-part allowlist, so they stay blocked as on d183fe71)
+    expectBlocked(["Gluten-free bun with boneless skinless chicken (matched: Roll, gluten free)"]);
+  });
+  it("2: the gluten dishes are gluten words on an unmatched line too", () => {
+    expectBlocked([
+      "Chicken parmesan: 200g", "Parmesan chicken: 200g", "Chicken parmigiana", "Eggplant parmigiana", "Veal parmigiana", "Eggplant parmesan", "Chicken parm", "Veal parm",
+      "Eggplant parm", "Orange chicken: 150g", "Orange beef: 150g", "General Tso's chicken", "General Tso chicken", "Sesame chicken", "Sweet and sour chicken",
+      "Sweet & sour pork", "Chicken katsu", "Tonkatsu", "Shrimp tempura", "Chicken fried steak", "Country fried steak",
+    ]);
+    // the NIT: one label covers the two-word food "chicken nuggets"; "Beef tenders" stays blocked
+    expectPass(["Gluten-free chicken nuggets: 150g"]);
+    expectBlocked(["Beef tenders: 150g", "Chicken nuggets: 150g"]);
+  });
+  it("3: any two plain numbers in a row with no unit (any bracket or none), or two in one bracket, mean no relaxation and no safe phrase", () => {
+    expectBlocked([
+      "Corn tortillas [60 40]: 2 (matched: Tortilla, corn)",
+      "Corn tortillas, 60 40: 2 (matched: Tortilla, corn)",
+      "Corn tortillas 60 40 (matched: Tortilla, corn)",
+      "Corn tortillas (60 corn 40) (matched: Tortilla, corn)",
+      "Corn tortillas (60 40 blend) (matched: Tortilla, corn)",
+      "Corn tortillas 60 40",
+      "Beans on corn tortillas [60 40]",
+    ]);
+    expectPass(["Corn tortillas: 2 (60 g) (matched: Tortilla, corn)", "Corn tortillas (2, 60g) (matched: Tortilla, corn)"]);
   });
 });

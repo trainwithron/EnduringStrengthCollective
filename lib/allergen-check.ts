@@ -70,6 +70,10 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
     "breading", "battered", "gravy", "roux", "bechamel", "stuffing", "schnitzel", "nugget", "tenders", "fish stick", "fish finger", "onion ring", "meatloaf", "creamsoup",
     "cream of mushroom", "cream of chicken", "cream of celery", "oyster sauce", "worcestershire", "bouillon", "seasoning packet", "soup base", "brewer s yeast", "brewers yeast",
     "licorice", "liquorice", "surimi", "soy glaze", "splash of soy",
+    // dishes named for plain foods that are breaded, battered or sauced with wheat (Dec 1, round 9); "chicken nugget" is one food, so a label in front covers it
+    "chicken nugget", "chicken parmesan", "parmesan chicken", "chicken parmigiana", "eggplant parmigiana", "veal parmigiana", "eggplant parmesan", "veal parmesan",
+    "chicken parm", "veal parm", "eggplant parm", "orange chicken", "orange beef", "general tso", "general tsos", "general tso s", "sesame chicken", "sweetandsour chicken",
+    "sweetandsour pork", "katsu", "tonkatsu", "chicken fried steak", "country fried",
     // cereals and crispbreads made with wheat, barley or malt, and a sandwich (it has bread)
     "shreddies", "ryvita", "wheaties", "grape nuts", "special k", "corn flake", "rice krispie", "weetabix", "sandwich", "sandwich bread",
     // crumbles, crisps and cobblers are made with flour or oats ("crumble the tofu" and feta crumbles are safe phrases). The longer terms let a label cover the whole dish name.
@@ -392,6 +396,8 @@ function rewriteGluten(own: string): string {
   t = t.replace(/[&+]/g, " and ").replace(/ {2,}/g, " ");
   // "cream of mushroom (chicken, celery ...) soup" is thickened with flour
   t = t.replace(/\bcream\s+of\s+[a-z]+(?:\s+[a-z]+)?\s+soup\b/gi, " creamsoup ");
+  // "sweet and sour chicken / pork" is one dish (battered), not "sweet" and "sour chicken"
+  t = t.replace(/\bsweet\s+(?:and|&|n)\s+sour\s+(chicken|pork)\b/gi, "sweetandsour $1");
   // "Tamari (gluten-free soy sauce)" names the tamari itself as gluten-free soy sauce: a closing label on the tamari ("Tamari (gluten-free)")
   t = t.replace(/\btamari\s*\(\s*((?:certified\s+)?(?:gluten[\s\-‐-―]*free|gf))\s+soy\s+sauce\s*\)/gi, "tamari ($1)");
   // and "Gluten-free soy sauce (tamari)" names the gluten-free soy sauce as tamari: a front label on the tamari
@@ -631,16 +637,49 @@ const WITH_SAFE_WORDS = new Set([
   "fresh", "frozen", "grilled", "roasted", "steamed", "sauteed", "baked", "boiled", "poached", "chopped", "diced", "minced", "shredded", "ground", "mixed", "plain", "green", "red",
   "brown", "extra", "virgin", "side", "of", "and", "some", "little",
 ]);
-// a ratio or a share is no amount ("60-40", "50/50", "50% corn", "1 to 1", and two bare numbers in a bracket: "(60 40)", "(2 1)", "(1x1)")
-const hasRatio = (own: string) => /\d\s*(?:[-–—/:%]|\bto\b)\s*\d|\d\s*%/.test(own.replace(/:\s*(?=\d)/g, " ")) || /\(\s*\d+\s*(?:x|:|\/|-|to)?\s*\d+\s*\)/i.test(own);
+// a ratio or a share is no amount: "60-40", "50/50", "50% corn", "1 to 1", "(1x1)", and any two plain numbers in a row with no unit after them, in any bracket or none ("60 40",
+// "[60 40]", ", 60 40:"), or two plain numbers in one bracket ("(60 corn 40)"). "2 (60 g)" and "(2, 60g)" are a count and a weight.
+const RATIO_UNIT = /^(?:g|grams?|kg|oz|ounces?|ml|l|cups?|c|tbsp|tsp|tablespoons?|teaspoons?|slices?|scoops?|pieces?|pcs|handfuls?|inch|inches|in|cm|mm|x|each|servings?|portions?)$/;
+function hasRatio(own: string): boolean {
+  if (/\d\s*(?:[-–—/:%]|\bto\b)\s*\d|\d\s*%/.test(own.replace(/:\s*(?=\d)/g, " ")) || /[([]\s*\d+\s*(?:x|:|\/|-|to)?\s*\d+\s*[)\]]/i.test(own)) return true;
+  const bare = (t: string[], i: number) => /^\d+$/.test(t[i] ?? "") && !RATIO_UNIT.test(t[i + 1] ?? "");
+  const t = own.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  for (let i = 0; i + 1 < t.length; i++) if (/^\d+$/.test(t[i]) && bare(t, i + 1)) return true;
+  // (a bracket's text holds no other bracket, so an unclosed "(" is never scanned to the end of the line again: linear)
+  for (const m of own.matchAll(/[([]([^()[\]]*)[)\]]/g)) {
+    const b = m[1].toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    if (b.filter((_, i) => bare(b, i)).length >= 2) return true;
+  }
+  return false;
+}
+// Beside a relaxed record, a protein is a plain protein only when nothing but a plain cooking or cutting word, an amount or a joining word stands right before it, and no dish word
+// right after it: "orange chicken", "parmesan chicken", "honey garlic chicken", "pepper steak", "chicken parmesan" and "chicken marsala" are dishes (over-blocking "lemon chicken"
+// and "garlic shrimp" is accepted).
+const PROTEINS = /^(?:chicken|beef|pork|shrimps?|prawns?|fish|turkey|tofu|lamb|steaks?|salmon|tuna|cod|tilapia|halibut|trout)$/;
+const PROTEIN_BEFORE_OK = new Set([
+  "grilled", "roasted", "baked", "steamed", "poached", "boiled", "sliced", "diced", "shredded", "chopped", "ground", "lean", "plain", "skinless", "boneless", "raw", "cooked",
+  "and", "of", "some", "little", "side", "a", "an",
+]);
+const PROTEIN_DISH_AFTER = new Set(["parmesan", "parmigiana", "parm", "marsala", "piccata", "katsu"]);
+function plainWithPart(part: string): boolean {
+  const ws = part.trim().split(" ").filter(Boolean);
+  if (!ws.every((w) => WITH_SAFE_WORDS.has(w) || HARMLESS_WORDS.has(w) || isAmountWord(w))) return false;
+  for (let i = 0; i < ws.length; i++) {
+    if (!PROTEINS.test(ws[i])) continue;
+    const before = ws[i - 1];
+    if (before !== undefined && !PROTEIN_BEFORE_OK.has(before) && !isAmountWord(before)) return false;
+    if (PROTEIN_DISH_AFTER.has(ws[i + 1] ?? "")) return false;
+  }
+  return true;
+}
 function lineAllowlisted(own: string, food: RegExp, withParts = false): boolean {
   if (hasRatio(own)) return false;
   const n = normalizeText(own).replace(/ (?:certified gluten free|gluten free|gf)(?= )/g, " ").replace(/ +/g, " ");
   const [first, ...rest] = n.split(/ with (?=[a-z0-9])/);
   const ws = first.trim().split(" ").filter(Boolean);
   if (!(ws.some((w) => food.test(w)) && ws.every((w) => food.test(w) || HARMLESS_WORDS.has(w) || isAmountWord(w)))) return false;
-  // beside a relaxed record, every "with X" food must be plain and not gluten
-  if (withParts) for (const part of rest) if (!part.trim().split(" ").filter(Boolean).every((w) => WITH_SAFE_WORDS.has(w) || HARMLESS_WORDS.has(w) || isAmountWord(w))) return false;
+  // beside a relaxed record, every "with X" food (to the end of the line, every later sentence too) must be plain and not gluten
+  if (withParts) for (const part of rest) if (!plainWithPart(part)) return false;
   return true;
 }
 // A mix word in the same food as the tortilla ("Mixed corn tortillas", "Corn tortilla blend", "Corn tortillas (half and half)", "or mixed"). A food joined on with "with", "and"
