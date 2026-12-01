@@ -208,6 +208,13 @@ describe("fix 13: the prompt is told the age band when under 18", () => {
     expect(route).toMatch(/rules,\s+youth,\s+\}\);/);
     expect(route).not.toMatch(/date_of_birth|birthday/);
   });
+  it("the automatic allergy rebuild tells the model the same band, read the same way", () => {
+    const rebuild = src("app/api/nutrition/allergy-rebuild/route.ts");
+    expect(rebuild).toContain('import { athleteIsMinor } from "@/lib/youth-block";');
+    expect(rebuild).toContain("athleteIsMinor(supabase, user.id).catch(() => false)");
+    expect(rebuild).toMatch(/rules,\s+youth: await isYouth\(\),\s+\}\);/);
+    expect(rebuild).not.toMatch(/date_of_birth|birthday/);
+  });
 });
 
 describe("fix 6: the meal slot has room to finish", () => {
