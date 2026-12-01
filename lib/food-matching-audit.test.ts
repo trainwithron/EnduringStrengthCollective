@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { candidateState, defaultState, droppableWordsOf, isMinorIngredient, isZeroCalorie, parseIngredientLine, pickBestFoodMatch, readIngredientLine, searchWordsOf } from "./food-matching";
+import { candidateState, defaultState, drinkAddIn, droppableWordsOf, isMinorIngredient, isZeroCalorie, parseIngredientLine, pickBestFoodMatch, readIngredientLine, searchWordsOf } from "./food-matching";
 
 // Meal audit round 2 (Nov 30, reports/meal-audit/RESULTS.md items 3, 4 and 6): the cases the audit found, each with the real USDA names the
 // app's food search returns for them. Each list is what the search found for every word of the line (searchScore 1), in the search's order.
@@ -353,5 +353,45 @@ describe("probe fixes", () => {
     expect(pick("Pork Chop, boneless", chops, "Pork Chop, boneless, cooked: 230g")).toBe("Pork, fresh, loin, sirloin (chops), boneless, separable lean only, cooked, braised");
     const potato = cands("Sweet potato, boiled, no added fat", "Sweet potato, baked, no added fat");
     expect(pick("Roasted Sweet Potato", potato, "Roasted Sweet Potato: 150g")).toBe("Sweet potato, baked, no added fat");
+  });
+});
+
+// Code Chat's probe of 8eace29c (716 lines): the last round.
+describe("last probe fixes", () => {
+  it("a two-food line never takes a branded product or a stuffed sandwich: chicken and broccoli goes to the library", () => {
+    const records = cands(
+      "HOT POCKETS, CROISSANT POCKETS Chicken, Broccoli, and Cheddar Stuffed Sandwich, frozen",
+      "Chicken and broccoli casserole",
+      "Chicken and broccoli pot pie",
+      "Chicken and broccoli pizza"
+    );
+    expect(pick("Chicken and broccoli", records, "Chicken and broccoli: 300g")).toBeNull();
+    expect(pick("Chicken and broccoli", cands("Chicken and broccoli, no sauce", ...records.map((r) => r.description)), "Chicken and broccoli: 300g")).toBe("Chicken and broccoli, no sauce");
+  });
+  it("coffee or tea with an add-in is priced as a splash of the add-in, never the whole cup of it", () => {
+    expect(drinkAddIn("Coffee with cream")).toEqual({ name: "light cream", grams: 15 });
+    expect(drinkAddIn("Coffee with half and half")).toEqual({ name: "half and half", grams: 15 });
+    expect(drinkAddIn("Tea with milk")).toEqual({ name: "milk", grams: 30 });
+    expect(drinkAddIn("Black coffee with sugar")).toEqual({ name: "sugar", grams: 4 });
+    expect(drinkAddIn("Coffee")).toBeNull();
+    expect(drinkAddIn("Chicken with rice")).toBeNull();
+    expect(pick("light cream", cands("Cream, sour, cultured", "Cream, fluid, light (coffee cream or table cream)"))).toBe("Cream, fluid, light (coffee cream or table cream)");
+  });
+  it("sweet tea is tea brewed with sugar, never plain tea", () => {
+    expect(isZeroCalorie("Sweet tea")).toBe(false);
+    expect(searchWordsOf("Sweet tea")).toEqual(["tea", "iced", "black", "sweetened", "sugar"]);
+    expect(pick("Sweet tea", cands("Tea, iced, brewed, black, unsweetened", "Tea, iced, brewed, black, pre-sweetened with sugar"))).toBe("Tea, iced, brewed, black, pre-sweetened with sugar");
+  });
+  it("roasted chickpeas are a roasted record or nothing (never boiled); roasted almonds are dry roasted, never honey roasted", () => {
+    expect(pick("Roasted chickpeas", cands("Chickpeas, from dried, no added fat", "Chickpeas, mature seeds, cooked, boiled"), "Roasted chickpeas: 30g")).toBeNull();
+    expect(pick("Roasted chickpeas", cands("Chickpeas, from dried, no added fat", "Chickpeas, roasted"), "Roasted chickpeas: 30g")).toBe("Chickpeas, roasted");
+    const almonds = cands("Almonds, honey roasted", "Nuts, almonds, honey roasted, unblanched", "Nuts, almonds, dry roasted, without salt added");
+    expect(pick("Roasted almonds", almonds, "Roasted almonds: 28g")).toBe("Nuts, almonds, dry roasted, without salt added");
+    expect(pick("Honey roasted almonds", almonds, "Honey roasted almonds: 28g")).not.toBe("Nuts, almonds, dry roasted, without salt added");
+  });
+  it("gnocchi is potato gnocchi unless cheese is written", () => {
+    const gnocchi = cands(["Gnocchi, cheese", "Cheese gnocchi"], ["Gnocchi, potato", "Potato gnocchi"]);
+    expect(pick("Gnocchi", gnocchi)).toBe("Gnocchi, potato");
+    expect(pick("Cheese gnocchi", gnocchi)).toBe("Gnocchi, cheese");
   });
 });

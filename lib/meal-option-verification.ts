@@ -13,7 +13,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { searchFoods, type FoodHit } from "@/lib/food-search";
 import {
+  COOKING_METHODS,
   defaultState,
+  drinkAddIn,
   droppableWordsOf,
   isMinorIngredient,
   isZeroCalorie,
@@ -101,13 +103,15 @@ function cachedSearch(supabase: SupabaseClient): Search {
 // The candidates for one line: the food search on the food's own words, plus the same search with the state's word ("rice white cooked") so the
 // stated (or usual) form is among them even when many prepared dishes rank above it (USDA calls dry rice, pasta and beans "raw", so a dry line
 // is searched with both words).
-async function searchWithState(search: Search, words: string[], state: FoodState | null, score: number): Promise<Candidate[]> {
+async function searchWithState(search: Search, words: string[], state: FoodState | null, score: number, method: string | null = null): Promise<Candidate[]> {
   // The search reads at most six words, so the state's word takes the sixth place when the name is long.
   const withWord = (w: string) => search([...words.slice(0, 5), w], STATE_SEARCH_LIMIT);
-  const [base, stated, statedRaw] = await Promise.all([
+  const [base, stated, statedRaw, methodHits] = await Promise.all([
     search(words, SEARCH_LIMIT),
     state ? withWord(STATE_WORD[state]) : Promise.resolve([] as FoodHit[]),
     state === "dry" ? withWord("raw") : Promise.resolve([] as FoodHit[]),
+    // The cooking word the line says ("Roasted almonds": the dry-roasted record is found even when plain almonds rank above it).
+    method ? withWord(method) : Promise.resolve([] as FoodHit[]),
   ]);
   // The food search's own order is the base search's; a food only the state's search found comes after it (the state word can match inside
   // another word: "raw" is in "strawberry"), by ten places at most, and the state rule, not the order, is what prefers it. A food both searches
@@ -116,6 +120,7 @@ async function searchWithState(search: Search, words: string[], state: FoodState
     { hits: base, offset: 0 },
     { hits: stated, offset: Math.min(base.length, 10) },
     { hits: statedRaw, offset: Math.min(base.length, 10) },
+    { hits: methodHits, offset: Math.min(base.length, 10) },
   ];
   const byId = new Map<number, Candidate>();
   for (const { hits, offset } of found) {
@@ -131,7 +136,8 @@ async function searchWithState(search: Search, words: string[], state: FoodState
 
 async function candidatesFor(search: Search, name: string, state: FoodState | null): Promise<Candidate[]> {
   const words = searchWordsOf(name);
-  return words.length === 0 ? [] : searchWithState(search, words, state, 1);
+  const method = COOKING_METHODS.find((m) => new RegExp(`\\b${m}\\b`, "i").test(name)) ?? null;
+  return words.length === 0 ? [] : searchWithState(search, words, state, 1, method);
 }
 
 // When nothing the words found is the food, only DESCRIBING words are dropped (fresh, mixed, sizes, colours, cuts, cooking: "cooked green
@@ -163,10 +169,13 @@ const emptyLine = (rawLine: string, name: string | null, grams: number | null, m
 });
 
 async function verifyIngredientLine(search: Search, rawLine: string): Promise<VerifiedIngredientLine> {
-  const read = readIngredientLine(rawLine);
-  if (!read || !read.name) return emptyLine(rawLine, null, null);
+  const written = readIngredientLine(rawLine);
+  if (!written || !written.name) return emptyLine(rawLine, null, null);
   // Water, ice, plain coffee or tea: no calories and never searched (the search finds "Water convolvulus" for water).
-  if (isZeroCalorie(read.name)) return emptyLine(rawLine, read.name, read.grams, true);
+  if (isZeroCalorie(written.name)) return emptyLine(rawLine, written.name, written.grams, true);
+  // "Coffee with cream: 240ml": the coffee is free and the cream is a splash, so the line is priced as the splash (never 240 ml of cream).
+  const addIn = drinkAddIn(written.name);
+  const read = addIn ? { ...written, name: addIn.name, grams: addIn.grams, state: null, stateStated: false } : written;
   const minor = isMinorIngredient(read.name, read.grams);
   if (read.grams === null) return emptyLine(rawLine, read.name, null, minor);
 
