@@ -761,6 +761,8 @@ const ZERO_CALORIE = new Set([
 ]);
 // Words that say a drink has no sugar in it.
 const NO_SUGAR = /\b(?:sugar[- ]free|zero[- ]sugar|no[- ](?:added[- ])?sugars?(?:[- ]added)?|unsweetened|diet)\b/i;
+// The narrower set that says a sweetened product (lemonade, syrup, sweet tea) is made without sugar calories.
+const STRICT_NO_SUGAR = /\b(?:sugar[- ]free|zero[- ]sugar|diet)\b/i;
 // Words that make a line a food, whatever seasoning word it also has.
 const NOT_A_SEASONING =
   /\b(?:powder|protein|milk|yogurt|butter|oil|nuts?|seeds?|cheese|flour|chestnuts?|chicken|beef|pork|turkey|salmon|tuna|cod|shrimp|fish|steak|tofu|tempeh|rice|pasta|bread|potato(?:es)?|beans?|oats?|eggs?|yeast)\b/;
@@ -811,9 +813,15 @@ export function isZeroCalorie(name: string): boolean {
   if (NO_SUGAR.test(unsweetened)) {
     const bare = seasoningWords(unsweetened.replace(new RegExp(NO_SUGAR.source, "gi"), " ")).join(" ");
     if (ZERO_CALORIE.has(bare) && /\b(?:tea|coffee|americano|coldbrew|decaf)\b/.test(bare)) return true;
-    // A sugar-free lemonade or syrup ("Sugar-free lemonade", "Sugar-free maple syrup", "Sugar-free vanilla syrup"): the food tables have no sugar-free
-    // record of either (the lightest are a "light" pancake syrup at 165 kcal per 100 g and a "light" lemonade drink), so it is counted as none.
-    if (/^(?:[a-z]+ )?(?:lemonade|syrup)$/.test(bare)) return true;
+    // Only "sugar-free", "zero sugar" or "diet" say a sweetened product has no sugar calories. "No sugar added" and "unsweetened" do not:
+    // pure maple syrup and juice-sweetened lemonade are labelled that way and still have their calories (Assistant review of a87384b0).
+    if (STRICT_NO_SUGAR.test(unsweetened)) {
+      // "Sugar-free sweet tea", "Diet sweet tea": a zero-sugar sweet tea is sold under those names.
+      if (/^(?:iced )?sweet (?:iced )?tea$/.test(bare)) return true;
+      // A sugar-free lemonade or syrup ("Sugar-free lemonade", "Sugar-free maple syrup", "Sugar-free vanilla syrup"): the food tables have no sugar-free
+      // record of either (the lightest are a "light" pancake syrup at 165 kcal per 100 g and a "light" lemonade drink), so it is counted as none.
+      if (/^(?:[a-z]+ )?(?:lemonade|syrup)$/.test(bare)) return true;
+    }
   }
   // A seltzer or sparkling water, plain or flavoured ("Lime seltzer", "Flavored sparkling water"), never a hard seltzer or a juice spritzer.
   return /(?:^| )(?:seltzer|sparkling water|mineral water|soda water|club soda)$/.test(phrase) && !/\b(?:hard|juice|spiked|sweetened|tonic)\b/.test(phrase);

@@ -665,6 +665,17 @@ describe("three small food matches (Dec 1)", () => {
       expect(isZeroCalorie(name), name).toBe(false);
     }
   });
+  it("'no sugar added' and 'unsweetened' don't zero a syrup or lemonade; a sugar-free or diet sweet tea is zero (Assistant review of a87384b0)", () => {
+    for (const name of [
+      "No sugar added maple syrup", "Maple syrup, no sugar added", "Pure maple syrup (no sugar added)", "Unsweetened maple syrup", "Unsweetened date syrup",
+      "No added sugar syrup", "No sugar added lemonade", "Unsweetened lemonade", "Unsweetened sweet tea", "Sweet tea", "Honey-sweetened iced tea",
+    ]) {
+      expect(isZeroCalorie(name), name).toBe(false);
+    }
+    for (const name of ["Sugar-free sweet tea", "Diet sweet tea", "Zero sugar sweet iced tea", "Sugar-free maple syrup", "Diet lemonade"]) {
+      expect(isZeroCalorie(name), name).toBe(true);
+    }
+  });
   it("a chicken sausage that is only cut or cooked is turkey or chicken sausage; a dish is not", () => {
     for (const name of [
       "Chicken sausage, sliced", "Chicken sausage (diced)", "Grilled chicken sausage, sliced", "Sliced chicken sausage", "Chicken sausage, chopped and browned",
