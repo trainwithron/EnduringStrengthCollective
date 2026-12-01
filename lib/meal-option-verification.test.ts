@@ -107,6 +107,28 @@ describe("when the words together find nothing (review fix, Nov 30)", () => {
   });
 });
 
+describe("a food priced from a defined USDA record (round 2 C)", () => {
+  it("seitan is a third of vital wheat gluten (one part to two parts water), never the fried meat substitute", async () => {
+    const { client } = fakeSupabase([
+      { fdc_id: 31, description: "Meat substitute, cereal- and vegetable protein-based, fried", kcal: 359, protein_g: 12.8, carbs_g: 61.25, fat_g: 7.23 },
+      { fdc_id: 32, description: "Vital wheat gluten", kcal: 370, protein_g: 75.16, carbs_g: 13.79, fat_g: 1.85 },
+      ...FOODS,
+    ]);
+    const v = await verifyMealOption(client, { recipeName: "Seitan bowl", ingredients: ["Seitan strips, cooked: 150g", "Cooked White Rice: 150g"] });
+    expect(v.ingredients[0].matchedFdcId).toBe(32);
+    expect(v.ingredients[0].matchedDescription).toMatch(/^Vital wheat gluten, as seitan/);
+    expect(v.ingredients[0].protein).toBeCloseTo((1.5 * 75.16) / 3, 6);
+    expect(v.ingredients[0].kcal).toBeCloseTo((1.5 * 370) / 3, 6);
+    expect(v.confident).toBe(true);
+  });
+  it("with no vital wheat gluten record, seitan stays unmatched (the option goes to the library)", async () => {
+    const { client } = fakeSupabase();
+    const v = await verifyMealOption(client, { recipeName: "Seitan bowl", ingredients: ["Seitan: 120g"] });
+    expect(v.ingredients[0].matchedFdcId).toBeNull();
+    expect(v.confident).toBe(false);
+  });
+});
+
 describe("verifyMealOptions", () => {
   it("returns only the confident options, and searches each set of words once across the options", async () => {
     const { client, calls } = fakeSupabase();

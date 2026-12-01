@@ -32,7 +32,7 @@ const KG_RE = /(\d+(?:\.\d+)?)\s*kg\b/i;
 const ML_RE = /(\d+(?:\.\d+)?)\s*(?:ml|millilit(?:er|re)s?)\b/i;
 
 // Liquids whose millilitres are (close enough to) their grams. An oil or a syrup is not watery: its millilitres are converted by its density.
-const WATERY_LIQUID = /\b(?:water|milk|broth|stock|juice|coffee|tea|kombucha|vinegar|soy sauce|tamari|aminos|sauce|kefir|smoothie|soda|seltzer|lemonade|beverage|drink|shake|egg whites?|latte|cappuccino|mocha|espresso|americano|macchiato|cold brew|cream|half and half|creamer)\b/i;
+const WATERY_LIQUID = /\b(?:water|milk|broth|stock|juice|coffee|tea|kombucha|vinegar|soy sauce|tamari|aminos|sauce|kefir|smoothie|soda|seltzer|lemonade|beverage|drink|shake|egg whites?|latte|cappuccino|mocha|espresso|americano|macchiato|cold brew|cream|half and half|creamer|ale|soft drink|cola|root beer|lemonade)\b/i;
 const LIQUID_DENSITY: [RegExp, number][] = [
   [/\boil\b/i, 0.92],
   [/\bhoney\b/i, 1.42],
@@ -197,7 +197,7 @@ const FILLER = new Set([
   "lb", "lbs", "pound", "pounds", "kg", "g", "ml", "grams", "gram", "peeled", "deveined", "shelled", "julienned", "spiralized", "unflavored",
   "unflavoured", "style", "optional", "garnish", "topping", "side", "e", "eg", "cube", "cubes", "certified",
 ]);
-const LABEL_PHRASES = /\b(?:gluten|dairy|lactose|grain|soy|nut|egg|sugar|added sugar|refined sugar)[- ]free\b|\blow[- ]sodium\b|\breduced[- ]sodium\b|\bno[- ]salt[- ]added\b|\bno[- ]added[- ]sugars?\b|\bno[- ]sugar[- ]added\b|\bvegan\b|\bplant[- ]based\b|\bkosher\b|\bhalal\b|\bpasture[- ]raised\b|\bgrass[- ]fed\b|\bfree[- ]range\b|\bwild[- ]caught\b|\bskin[- ]?on\b/gi;
+const LABEL_PHRASES = /\b(?:gluten|dairy|lactose|grain|soy|nut|egg|sugar|added sugar|refined sugar)[- ]free\b|\blow[- ]sodium\b|\breduced[- ]sodium\b|\bno[- ]salt[- ]added\b|\bno[- ]added[- ]sugars?\b|\bno[- ]sugar[- ]added\b|\bvegan\b|\bplant[- ]based\b|\bkosher\b|\bhalal\b|\bpasture[- ]raised\b|\bgrass[- ]fed\b|\bfree[- ]range\b|\bwild[- ]caught\b|\bskin[- ]?on\b|\bbone[- ]in\b/gi;
 
 // Foods USDA names differently from how a line usually writes them. Only names the food search does not already find.
 const NAME_ALIASES: [RegExp, string][] = [
@@ -217,7 +217,22 @@ const NAME_ALIASES: [RegExp, string][] = [
   // Sweet tea is tea brewed with sugar (about 80 kcal a glass), never plain tea.
   [/\bsweet(?:ened)? (?:iced )?tea\b/i, "tea iced black sweetened sugar"],
   // Pasta in a tomato sauce is USDA's "Pasta with tomato-based sauce", priced as the whole dish (never the sauce alone).
-  [/\b(?:spaghetti|pasta|penne|linguine|rigatoni|ziti)\b.*\b(?:marinara|tomato sauce|red sauce|pomodoro|napolitana)\b|\b(?:marinara|pomodoro) (?:pasta|spaghetti|penne)\b/i, "pasta with tomato sauce"],
+  [/\b(?:spaghetti|pasta|penne|linguine|rigatoni|ziti)\b.*\b(?:marinara|tomato sauce|red sauce|pomodoro|napolitana)\b|\b(?:marinara|pomodoro) (?:pasta|spaghetti|penne)\b(?! sauce)/i, "pasta with tomato sauce"],
+  // A jar of pasta sauce or marinara on its own is USDA's "Spaghetti sauce" (never the pasta dish "Pasta with sauce, NFS").
+  [/\bmarinara(?: sauce)?\b|\b(?:jarred |store[- ]bought )?(?:pasta|spaghetti|tomato basil|arrabbiata) sauce\b/i, "spaghetti sauce"],
+  // A salsa however it is described ("Spicy salsa", "Chunky salsa") is red salsa.
+  [/^\s*(?:(?:spicy|hot|mild|medium|chunky|jarred|fresh|restaurant[- ]style|red|tomato)\s+)+salsa\s*$/i, "salsa red"],
+  // Vegetables with no vegetable named ("Roasted vegetables", "Veggies", "Vegetable medley") are USDA's mixed vegetables; stir-fry ones are its stir-fry mix.
+  [/\bstir[- ]?fry (?:vegetables|veggies|vegetable mix)\b/i, "asian stir fry vegetables"],
+  [/^\s*(?:(?:roasted|grilled|steamed|sauteed|sautéed|frozen|fresh|mixed|assorted|seasonal|chopped|cooked|seasoned)\s+)*(?:veggies|vegetables|vegetable medley|vegetable mix)\s*$/i, "mixed vegetables"],
+  // Cooked turkey breakfast sausage is "Sausage, turkey, fresh, cooked" (USDA's breakfast links are raw only); raw, it stays the breakfast links.
+  [/\b(?:turkey breakfast|breakfast turkey) sausages?\b.*\b(?:cooked|grilled|baked|browned|pan[- ]fried|seared)\b|\b(?:cooked|grilled|baked|browned|pan[- ]fried|seared)\b.*\b(?:turkey breakfast|breakfast turkey) sausages?\b/i, "turkey sausage"],
+  // Breadcrumbs are USDA's dry grated bread crumbs (panko is the same food); seasoned ones are their own record.
+  [/\bseasoned (?:panko |bread ?)crumbs\b|\bitalian (?:panko |bread ?)crumbs\b/i, "bread crumbs dry grated seasoned"],
+  [/\b(?:panko(?: bread ?crumbs)?|bread ?crumbs)\b/i, "bread crumbs dry grated plain"],
+  // A flavoured bottled iced tea (peach, raspberry, mango) is sweetened unless the line says diet or unsweetened.
+  [/\b(?:diet|unsweetened|zero[- ]sugar|sugar[- ]free)\b.*\b(?:peach|raspberry|mango)\b.*\btea\b|\b(?:peach|raspberry|mango)\b.*\btea\b.*\b(?:diet|unsweetened|zero[- ]sugar|sugar[- ]free)\b/i, "tea iced bottled black diet"],
+  [/\b(?:peach|raspberry|mango) (?:iced )?tea\b|\biced (?:peach|raspberry|mango) tea\b/i, "tea iced bottled black"],
   [/\bmct oil\b/i, "coconut oil"],
   [/^\s*(?:sea |kosher )?salt (?:and|&) (?:black )?pepper\s*$/i, "salt"],
   [/\b(?:flax ?seed meal|flax meal|ground flax(?: ?seeds?)?|milled flax(?: ?seeds?)?)\b/i, "flaxseed"],
@@ -242,6 +257,14 @@ const NAME_ALIASES: [RegExp, string][] = [
 ];
 
 // Air-fryer fries have no record of their own (every fries record is deep fried, or another root such as yuca): the option goes to the library.
+// Seitan has no USDA record of its own, so it is priced from USDA's "Vital wheat gluten" (SR Legacy: 75.2 g protein, 13.8 g carbs, 1.9 g fat, 370 kcal
+// per 100 g) made into seitan the usual way, one part gluten to two parts water by weight: about 25 g protein, 4.6 g carbs and 0.6 g fat per 100 g,
+// 123 kcal, in line with packaged seitan labels (21 to 25 g protein per 100 g). The line still says seitan, so the gluten rules still flag it.
+export const DEFINED_FOODS: { re: RegExp; searchWords: string[]; record: RegExp; perGramOfRecord: number; label: string }[] = [
+  { re: /\bseitan\b/i, searchWords: ["vital", "wheat", "gluten"], record: /^vital wheat gluten$/i, perGramOfRecord: 1 / 3, label: "seitan (1 part vital wheat gluten to 2 parts water)" },
+];
+export const definedFoodOf = (name: string) => DEFINED_FOODS.find((d) => d.re.test(name)) ?? null;
+
 const NO_USDA_RECORD = /\bseitan\b|\bair[- ]?(?:fryer|fried) (?:french )?fries\b/i;
 
 // The only words a search may drop when the line's words together find nothing: describing words (freshness, size, colour, cut, cooking).
@@ -306,7 +329,8 @@ export function searchWordsOf(name: string): string[] {
   // A pasta shape on its own ("Penne (cooked)", "Whole wheat rotini") is USDA's "Pasta": the shape names no other record. In a dish
   // ("Mac and cheese") the shape stays.
   const shaped = words.map((w) => (PASTA_SHAPES.has(w) ? "pasta" : w));
-  const isPlainPasta = words.some((w) => PASTA_SHAPES.has(w)) && !words.some((w) => !PASTA_SHAPES.has(w) && FOOD_WORDS.has(destem(w)));
+  // (A pasta sauce is not pasta: "Spaghetti sauce" keeps its own name.)
+  const isPlainPasta = words.some((w) => PASTA_SHAPES.has(w)) && !words.includes("sauce") && !words.some((w) => !PASTA_SHAPES.has(w) && FOOD_WORDS.has(destem(w)));
   return [...new Set(isPlainPasta ? shaped : words)].slice(0, 6);
 }
 
@@ -414,6 +438,8 @@ const PREP_WORDS: [RegExp, number][] = [
   [/\b(?:chocolate|flavored|flavou?rs?)\b/, 2.5],
   // Decaf only when the line says so.
   [/\bdecaffeinated\b|\bdecaf\b/, 1],
+  // Greenland halibut (about twice the calories) only when the line says so.
+  [/\bgreenland\b/, 3],
   // Sour cream is not cream; a frozen egg mixture is not scrambled eggs.
   [/\bsour\b/, 4],
   [/\bfrozen mixture\b|\bmixture\b/, 3],
@@ -754,7 +780,9 @@ export function drinkAddIn(name: string, drinkGrams: number | null = null): { na
 
 // Water, ice, plain coffee or tea, cooking spray: no calories, never searched ("Water" is not "Water convolvulus").
 export function isZeroCalorie(name: string): boolean {
-  return ZERO_CALORIE.has(seasoningWords(name).join(" "));
+  // "Iced tea with lemon", "Water with lime": a squeeze of lemon or lime adds nothing.
+  const plainDrink = name.replace(/\s+(?:with|w\/|and|\+|&)\s+(?:a\s+)?(?:(?:slice|squeeze|wedge|splash)s?\s+of\s+)?(?:fresh\s+)?(?:lemon|lime|mint)(?:\s+(?:wedges?|slices?|juice|leaves))?\s*$/i, "");
+  return ZERO_CALORIE.has(seasoningWords(plainDrink).join(" "));
 }
 
 // Is this line a small seasoning or condiment (safe to leave unpriced when it cannot be matched)? A line with no grams counts as small
