@@ -3,7 +3,7 @@
 import { ALLERGEN_KEYS, checkLines, textHasAllergen, type AllergenKey } from "@/lib/allergen-check";
 import { FOOD_ARCHETYPES } from "./food-names";
 import { foodKeyOf, mealIngredients } from "./macros";
-import { BASE_TARGETS, familiesOfDiet, FAMILIES, type TargetFamily } from "./grid";
+import { BASE_TARGETS, familiesOfDiet, FAMILIES, gridFor, type TargetFamily } from "./grid";
 import { scaleTemplate } from "./scale";
 import { isIngredient, type DietType, type TemplateRecipe } from "./types";
 
@@ -41,7 +41,17 @@ export function templateAllergens(recipe: TemplateRecipe): AllergenKey[] {
     for (const n of referenceNames(recipe, family === "keto" ? "keto" : family === "carnivore" ? "carnivore" : "omnivore")) names.add(n);
   }
   const prep = [...new Set(FAMILIES.map((fam) => preparationText(recipe, fam === "keto" ? "keto" : fam === "carnivore" ? "carnivore" : "omnivore")))];
-  const text = [recipe.name, ...names, ...prep].join(" . ");
+  // ...and at every SIZE of those shapes (code review, Dec 1): a food a recipe prints only on its biggest builds (the whey side of the cream of rice
+  // breakfast) is still one of its allergens.
+  for (const family of FAMILIES) {
+    for (const t of gridFor(family, recipe.slot)) {
+      const meal = scaleTemplate(recipe, t);
+      if (!meal) continue;
+      for (const i of meal.ingredients) names.add(i.name);
+      for (const i of meal.items) if (!isIngredient(i)) prep.push(plainText(i.text));
+    }
+  }
+  const text = [recipe.name, ...names, ...new Set(prep)].join(" . ");
   return ALLERGEN_KEYS.filter((key) => textHasAllergen(text, key) !== null);
 }
 

@@ -22,8 +22,9 @@ export const FOOD_ARCHETYPES: Record<string, DietType[]> = {
   shrimp_raw:          ["omnivore", "paleo", "pescatarian", "keto"],
   white_fish:          ["omnivore", "paleo", "pescatarian", "keto"],
   tuna_canned:         ["omnivore", "pescatarian", "keto", "paleo"],
-  tofu_extra_firm:     ["vegan", "vegetarian"],
-  tempeh_organic:      ["vegan", "vegetarian"],
+  // Plant foods a pescatarian eats too (code review, Dec 1: the old table left pescatarian off tofu, tempeh and sweet potato).
+  tofu_extra_firm:     ["vegan", "vegetarian", "pescatarian"],
+  tempeh_organic:      ["vegan", "vegetarian", "pescatarian"],
   seitan:              ["vegan", "vegetarian"],
   egg_whole_large:     ["carnivore", "keto", "omnivore", "paleo", "pescatarian", "vegetarian"],
   whey_isolate:        ["omnivore", "paleo", "vegetarian", "keto"],
@@ -34,7 +35,7 @@ export const FOOD_ARCHETYPES: Record<string, DietType[]> = {
 
   // carbs
   jasmine_rice_dry:    ["omnivore", "pescatarian", "vegan", "vegetarian"],
-  sweet_potato_raw:    ["keto", "omnivore", "paleo", "vegan", "vegetarian"],
+  sweet_potato_raw:    ["keto", "omnivore", "paleo", "vegan", "vegetarian", "pescatarian"],
   potato_russet_raw:   ["keto", "omnivore", "paleo", "pescatarian"],
   quinoa_dry:          ["omnivore", "paleo", "pescatarian", "vegan", "vegetarian"],
   rolled_oats_dry:     ["omnivore", "vegan", "vegetarian"],

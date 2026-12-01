@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { GeneratedMeal } from "./meal-engine";
+import { RECIPE_DATABASE, type GeneratedMeal } from "./meal-engine";
 import { buildSelectionContext, choiceFromOption, entriesFromMeals, generateLibraryWeek, optionFromScaled, weekEmptyMeals } from "./library-meal-plan";
 import { selectOptions } from "./library-selection";
 import { planAllergySwaps, stillEmpty, type ConflictPlanRow } from "./allergy-conflict-rebuild";
@@ -186,5 +186,136 @@ describe("rice cakes are counted as rice cakes (a bare 'cake' is a gluten word)"
     // "3 cake(s)" used to trip the check; with the gluten-oats guard (5631cd0b) the count unit after a rice-cake line is skipped too, so both forms pass.
     expect(checkLines(["Plain Rice Cakes: 3 cake(s)"], rules)).toEqual([]);
     expect(checkLines(["Plain Rice Cakes: 3 rice cakes"], rules)).toEqual([]);
+  });
+});
+
+describe("library polish (code review, Dec 1)", () => {
+  const servedMeals = (r: (typeof RECIPES)[number]) =>
+    familiesOf(r.archetypes).flatMap((fam) => gridFor(fam, r.slot).map((t) => scaleTemplate(r, t)).filter((m): m is NonNullable<typeof m> => m !== null));
+  const prepOf = (meal: NonNullable<ReturnType<typeof scaleTemplate>>) => meal.items.filter((i) => !isIngredient(i)).map((i) => i.text.replace(/<[^>]+>/g, "")).join(" ");
+
+  it("every quinoa recipe says to use certified gluten-free quinoa, and the note never reads as gluten", () => {
+    const quinoa = RECIPES.filter((r) => servedMeals(r).some((m) => m.ingredients.some((i) => i.name === "Dry Quinoa")));
+    expect(quinoa.length).toBeGreaterThanOrEqual(6);
+    for (const r of quinoa) {
+      for (const meal of servedMeals(r)) {
+        expect(prepOf(meal), r.id).toContain("Use certified gluten-free quinoa.");
+        expect(checkLines([prepOf(meal)], { allergies: ["wheat or gluten"] }), r.id).toEqual([]);
+      }
+      expect(templateAllergens(r), r.id).not.toContain("wheat or gluten");
+    }
+  });
+
+  it("the salmon hash always serves at least 60 g of salmon", () => {
+    const r = RECIPES.find((x) => x.id === "b_salmon_egg_potato_hash")!;
+    const meals = servedMeals(r);
+    expect(meals.length).toBeGreaterThan(0);
+    for (const m of meals) expect(m.ingredients.find((i) => i.name === "Atlantic Salmon")!.qty, JSON.stringify(m.macros)).toBeGreaterThanOrEqual(60);
+  });
+
+  it("no pea or plant protein side shake under 10 g is ever printed, and the preparation only mentions a shake that is printed", () => {
+    for (const r of RECIPES) {
+      for (const m of servedMeals(r)) {
+        for (const i of m.ingredients) if (/side shake/i.test(i.text) && /pea protein|plant protein/i.test(i.name)) expect(i.qty, `${r.id} ${i.name}`).toBeGreaterThanOrEqual(10);
+        const shake = m.ingredients.some((i) => /side shake/i.test(i.text));
+        if (/drink the (?:pea|plant) protein on the side/i.test(prepOf(m))) expect(shake, r.id).toBe(true);
+      }
+    }
+  });
+
+  it("the old engine's shake-and-rice-cake snack counts rice cakes as rice cakes", () => {
+    const snack = RECIPE_DATABASE.find((r) => r.id === "s_shake_ricecake")!;
+    for (const c of [7, 20, 30]) {
+      const line = snack.build(25, c, 8, { enableLiquid: false, produce: "" }).find((l) => /Rice Cakes/.test(l))!;
+      expect(line).toMatch(/<strong>Plain Rice Cakes:<\/strong> \d+ rice cakes? \(/);
+      expect(line).not.toMatch(/\d+ cakes/);
+    }
+  });
+
+  it("the new celiac dinners, breakfasts and snack have no gluten, oats, peanut or tree nut, and the vegan dinners no animal food", () => {
+    for (const id of ["d_garlic_tofu_broccoli_vegan", "d_tempeh_roasted_veg_vegan", "d_lentil_tofu_spinach_skillet_vegan", "b_egg_scramble_potato_hash", "b_cream_of_rice_berries_eggs", "s_shrimp_pineapple_rice_cakes"]) {
+      const r = RECIPES.find((x) => x.id === id);
+      expect(r, id).toBeDefined();
+      const tags = templateAllergens(r!);
+      for (const k of ["wheat or gluten", "peanut", "tree nut"] as const) expect(tags, `${id} ${k}`).not.toContain(k);
+      if (r!.archetypes.includes("vegan")) for (const k of ["dairy", "egg", "fish", "shellfish"] as const) expect(tags, `${id} ${k}`).not.toContain(k);
+      for (const m of servedMeals(r!)) for (const i of m.ingredients) expect(`${i.name} ${i.text}`, id).not.toMatch(/\boats?\b|oatmeal/i);
+    }
+  });
+
+  it("a celiac vegan or vegetarian on a small four-meal day has a dinner; a celiac pescatarian gets more than one breakfast", () => {
+    const shapes: [number, number, number][] = [[0.3, 0.4, 0.3], [0.215, 0.5, 0.28], [0.35, 0.35, 0.3]];
+    for (const dietType of ["vegan", "vegetarian"]) {
+      const rules: FoodRules = { allergies: ["wheat or gluten", "tree nut", "peanut"], dietType };
+      for (const shape of shapes) {
+        const ctx = buildSelectionContext({ libraryData: null, rules, archetype: dietType });
+        const week = generateLibraryWeek({ dates: days28.slice(0, 7), dayMacros: () => split(1600, ...shape), mealCount: 4, includeSnack: false, ctx, rotateFeatured: true });
+        expect(weekEmptyMeals(week), `${dietType} ${shape}`).toEqual([]);
+      }
+    }
+    const rules: FoodRules = { allergies: ["wheat or gluten"], dietType: "pescatarian" };
+    const ctx = buildSelectionContext({ libraryData: null, rules, archetype: "pescatarian" });
+    const week = generateLibraryWeek({ dates: days28.slice(0, 7), dayMacros: () => split(2200, 0.29, 0.42, 0.29), mealCount: 3, includeSnack: true, ctx, rotateFeatured: true });
+    const breakfasts = new Set(days28.slice(0, 7).flatMap((d) => week[d].find((m) => m.spec.slot === "breakfast")!.options.map((o) => o.recipeId)));
+    expect(breakfasts.size).toBeGreaterThanOrEqual(3);
+  }, 60_000);
+});
+
+describe("library polish, review fixes (Code Chat on 8e3e94fa)", () => {
+  const servedMeals = (r: (typeof RECIPES)[number]) =>
+    familiesOf(r.archetypes).flatMap((fam) => gridFor(fam, r.slot).map((t) => scaleTemplate(r, t)).filter((m): m is NonNullable<typeof m> => m !== null));
+  const prepOf = (meal: NonNullable<ReturnType<typeof scaleTemplate>>) => meal.items.filter((i) => !isIngredient(i)).map((i) => i.text.replace(/<[^>]+>/g, "")).join(" ");
+  const weekEmpty = (rules: FoodRules, kcal: number, mealCount: number, shape: [number, number, number], includeSnack = false) => {
+    const ctx = buildSelectionContext({ libraryData: null, rules, archetype: rules.dietType ?? "omnivore" });
+    const week = generateLibraryWeek({ dates: days28.slice(0, 7), dayMacros: () => split(kcal, ...shape), mealCount, includeSnack, ctx, rotateFeatured: true });
+    for (const d of days28.slice(0, 7)) expect(checkPlanAgainstPreferences({ daily: entriesFromMeals(week[d]) as MealEntryPayload[] }, rules), `${kcal} ${mealCount} ${d}`).toEqual([]);
+    return weekEmptyMeals(week);
+  };
+
+  it("the plant dinners, lunches and tofu snack are pescatarian too; a celiac (and dairy-free) pescatarian at 1,400 kcal with 4 meals has every meal", () => {
+    for (const id of ["d_garlic_tofu_broccoli_vegan", "d_tempeh_roasted_veg_vegan", "d_lentil_tofu_spinach_skillet_vegan", "l_garlic_tofu_broccoli_vegan", "l_lentil_tofu_spinach_vegan", "s_baked_tofu_bites_apple_vegan"]) {
+      expect(RECIPES.find((r) => r.id === id)!.archetypes, id).toContain("pescatarian");
+    }
+    for (const allergies of [["wheat or gluten"], ["wheat or gluten", "dairy"]]) {
+      expect(weekEmpty({ allergies, dietType: "pescatarian" }, 1400, 4, [0.3, 0.4, 0.3]), allergies.join("+")).toEqual([]);
+    }
+  }, 60_000);
+
+  it("soy-free, gluten-free, nut-free vegan mains: a celiac vegan or vegetarian with a soy allergy has a lunch and a dinner from 1,400 to 2,800", () => {
+    for (const id of ["l_lentil_pumpkin_seed_bowl_vegan", "d_lentil_pumpkin_seed_bowl_vegan", "l_roasted_chickpea_pepper_bowl_vegan", "d_roasted_chickpea_pepper_bowl_vegan"]) {
+      const tags = templateAllergens(RECIPES.find((r) => r.id === id)!);
+      for (const k of ["wheat or gluten", "soy", "peanut", "tree nut", "dairy", "egg"] as const) expect(tags, `${id} ${k}`).not.toContain(k);
+    }
+    for (const dietType of ["vegan", "vegetarian"]) {
+      for (const kcal of [1400, 2200, 2800]) {
+        for (const mealCount of [3, 4]) expect(weekEmpty({ allergies: ["wheat or gluten", "soy"], dietType }, kcal, mealCount, [0.3, 0.4, 0.3]), `${dietType} ${kcal} ${mealCount}`).toEqual([]);
+      }
+    }
+  }, 120_000);
+
+  it("a dairy-free pescatarian's very big breakfast lands (shrimp and egg scramble)", () => {
+    const r = RECIPES.find((x) => x.id === "b_shrimp_egg_scramble_potatoes")!;
+    expect(scaleTemplate(r, { proteinG: 93, carbsG: 70, fatG: 31 })).not.toBeNull();
+    expect(templateAllergens(r)).not.toContain("dairy");
+    expect(templateAllergens(r)).not.toContain("wheat or gluten");
+  });
+
+  it("the cream of rice breakfast is tagged dairy: its whey side shake prints on the biggest builds", () => {
+    const r = RECIPES.find((x) => x.id === "b_cream_of_rice_berries_eggs")!;
+    expect(scaleTemplate(r, { proteinG: 93, carbsG: 70, fatG: 31 })!.ingredients.some((i) => i.name === "Whey Protein Isolate")).toBe(true);
+    expect(templateAllergens(r)).toContain("dairy");
+  });
+
+  it("every tempeh recipe says to use plain soy tempeh labelled gluten-free, and the note never reads as gluten", () => {
+    const tempeh = RECIPES.filter((r) => servedMeals(r).some((m) => m.ingredients.some((i) => i.name === "Organic Tempeh")));
+    expect(tempeh.length).toBeGreaterThanOrEqual(8);
+    for (const r of tempeh) {
+      for (const meal of servedMeals(r)) {
+        expect(prepOf(meal), r.id).toContain("Use plain soy tempeh labelled gluten-free.");
+      }
+      // (The tempeh oat bowl is gluten because of its oats, and the peanut tempeh bowl because of its seitan; never because of the note.)
+      if (!servedMeals(r).some((m) => m.ingredients.some((i) => /oats|seitan/i.test(i.name)))) expect(templateAllergens(r), r.id).not.toContain("wheat or gluten");
+    }
+    expect(checkLines(["Preparation: Pan-sear the sliced tempeh until golden. Use plain soy tempeh labelled gluten-free."], { allergies: ["wheat or gluten"] })).toEqual([]);
   });
 });

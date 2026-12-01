@@ -33,11 +33,11 @@ function bestPasses(r: TemplateRecipe): number {
 }
 
 describe("the library is what the old app had", () => {
-  it("has 112 recipes (Ron's 66, 3 added in the port, 34 added after the meal audit, 5 allergy-safe snacks and 4 celiac-safe breakfasts after the re-audit): 31 breakfast, 28 lunch, 28 dinner, 25 snack, unique ids", () => {
-    expect(RECIPES).toHaveLength(112);
+  it("has 118 recipes (Ron's 66, 3 added in the port, 34 added after the meal audit, 5 allergy-safe snacks and 4 celiac-safe breakfasts after the re-audit, then 3 dinners, 2 lunches, 2 breakfasts and 2 snacks for celiac clients, then 2 soy-free vegan mains at lunch and dinner, a soy-free vegan cream of rice bowl and a shrimp breakfast): 35 breakfast, 32 lunch, 33 dinner, 27 snack, unique ids", () => {
+    expect(RECIPES).toHaveLength(127);
     const count = (slot: string) => RECIPES.filter((r) => r.slot === slot).length;
-    expect([count("breakfast"), count("lunch"), count("dinner"), count("snack")]).toEqual([31, 28, 28, 25]);
-    expect(new Set(RECIPES.map((r) => r.id)).size).toBe(112);
+    expect([count("breakfast"), count("lunch"), count("dinner"), count("snack")]).toEqual([35, 32, 33, 27]);
+    expect(new Set(RECIPES.map((r) => r.id)).size).toBe(127);
   });
   it("the meal audit's additions give a vegan client at least five dishes and a keto client at least four for every meal", () => {
     const n = (slot: "breakfast" | "lunch" | "dinner" | "snack", diet: "vegan" | "keto") => templatesFor(slot, diet).length;
@@ -60,7 +60,7 @@ describe("the library is what the old app had", () => {
   });
   it("covers every diet the old app declared, pescatarian included", () => {
     for (const d of DIET_TYPES) expect(RECIPES.some((r) => r.archetypes.includes(d)), d).toBe(true);
-    expect(RECIPES.filter((r) => r.archetypes.includes("pescatarian"))).toHaveLength(12);
+    expect(RECIPES.filter((r) => r.archetypes.includes("pescatarian"))).toHaveLength(22);
   });
 });
 
@@ -216,6 +216,9 @@ const KNOWN_NARROW = [
   "d_flank_steak_butter_carnivore|keto|1",
   "l_tempeh_edamame_sweet_potato_vegan|vegan|2",
   "l_tempeh_edamame_sweet_potato_vegan|vegetarian|2",
+  // A side shake under 10 g is left out (code review, Dec 1), so the edamame snack lands on two sizes.
+  "s_edamame_apple_almonds_vegan|vegan|2",
+  "s_edamame_apple_almonds_vegan|vegetarian|2",
   "b_spinach_avocado_scramble_keto|keto|2",
 ];
 
@@ -312,12 +315,11 @@ describe("what lands inside the tolerance (calories and protein 10 percent, prot
 // vegan, keto and two-carb-source dishes (recipes-added.ts) close the vegan four-meal day, the vegan snack and the paleo high-carb gaps at everyday sizes.
 // Meal re-audit, Dec 1 (N2): the allergy-safe snacks (tuna and shrimp among them) close the bigger pescatarian snacks and two paleo snack sizes, and the
 // oat-free vegan breakfasts (tofu scramble, chia pudding, quinoa bowl) close four of the six vegan high-protein breakfast sizes.
+// Code review, Dec 1: the plant dinners, lunches and tofu snack are pescatarian too (pescatarians eat plants), closing most pescatarian lunch, dinner and snack gaps.
 const KNOWN_GAPS = [
-  "vegetarian|lunch|light|0.6",
-  "vegan|breakfast|high_protein|0.6",
   "vegan|breakfast|high_protein|2",
-  "vegan|lunch|light|0.6",
-  "vegan|snack|high_protein|2",
+  // The smallest low-carb vegan snack: a side shake under 10 g is no longer printed (code review, Dec 1).
+  "vegan|snack|low_carb|0.6",
   "paleo|breakfast|standard|2",
   "paleo|breakfast|high_carb|1.6",
   "paleo|breakfast|high_carb|2",
@@ -327,25 +329,11 @@ const KNOWN_GAPS = [
   "paleo|dinner|high_carb|1.6",
   "paleo|dinner|high_carb|2",
   "paleo|snack|high_carb|2",
-  "pescatarian|lunch|standard|2",
-  "pescatarian|lunch|low_carb|0.6",
   "pescatarian|lunch|high_carb|2",
   "pescatarian|lunch|high_protein|0.6",
-  "pescatarian|lunch|light|0.6",
-  "pescatarian|dinner|standard|2",
-  "pescatarian|dinner|low_carb|1.25",
-  "pescatarian|dinner|low_carb|1.6",
-  "pescatarian|dinner|low_carb|2",
   "pescatarian|dinner|high_protein|0.6",
   "pescatarian|dinner|high_protein|0.8",
-  "pescatarian|dinner|light|0.6",
-  "pescatarian|dinner|light|0.8",
   "pescatarian|snack|low_carb|0.6",
-  "pescatarian|snack|low_carb|1",
-  "pescatarian|snack|high_carb|1",
-  "pescatarian|snack|high_carb|1.25",
-  "pescatarian|snack|high_protein|0.8",
-  "pescatarian|snack|light|0.8",
 ];
 
 // (slot | shape | size | meals) where an everyday omnivore has fewer than three meals (two on the high-protein and light shapes). Meal audit, Nov 30: with every portion held

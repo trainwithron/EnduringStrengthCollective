@@ -7,6 +7,7 @@
 
 import type { NutritionPhase } from "./nutrition-checkin";
 import type { MealLine, MealSwap } from "./meal-line";
+import { riceCakes as riceCakesText } from "./meal-templates/render";
 
 export type Archetype = "omnivore" | "vegetarian" | "vegan" | "carnivore" | "keto" | "paleo";
 export type MealSlot = "breakfast" | "lunch" | "dinner" | "snack" | "any";
@@ -764,14 +765,15 @@ export const RECIPE_DATABASE: Recipe[] = [
     keywords: ["shake", "protein shake", "whey", "rice cakes"],
     build: (p, c, f) => {
       const wheyGrams = Math.max(20, Math.round(p / FOOD_DENSITY.whey_isolate.protein));
-      const riceCakes = Math.max(1, Math.min(4, Math.round(c / FOOD_DENSITY.rice_cake.carbs)));
-      const carbsFromCakes = riceCakes * FOOD_DENSITY.rice_cake.carbs;
+      const cakeCount = Math.max(1, Math.min(4, Math.round(c / FOOD_DENSITY.rice_cake.carbs)));
+      const carbsFromCakes = cakeCount * FOOD_DENSITY.rice_cake.carbs;
       const carbsRem = Math.max(0, c - carbsFromCakes);
       const pbGrams = Math.round(f / FOOD_DENSITY.nut_butter.fat);
 
       const items = [
         `<strong>Whey / Casein Isolate (Mixed with Water):</strong> ${wheyGrams}g (~${(wheyGrams / 25).toFixed(1)} scoops)`,
-        `<strong>Plain Rice Cakes:</strong> ${riceCakes} cakes (${carbsFromCakes}g carbs)`,
+        // Counted as rice cakes (a bare "cakes" is a gluten word to the food-rule checks).
+        `<strong>Plain Rice Cakes:</strong> ${riceCakesText(cakeCount)} (${carbsFromCakes}g carbs)`,
       ];
       if (carbsRem > 0) items.push(`<strong>Fresh Fruit (Apple / Banana):</strong> ~${carbsRem}g carbs worth`);
       items.push(pbGrams > 0 ? `<strong>All-Natural Nut Butter:</strong> ${pbGrams}g (~${(pbGrams / 16).toFixed(1)} tbsp)` : `<strong>Added Fat:</strong> 0 tbsp`);
