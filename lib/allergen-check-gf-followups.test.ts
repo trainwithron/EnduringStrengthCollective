@@ -65,7 +65,7 @@ describe("2. tamari", () => {
     expectPass([
       "Gluten-free tamari sauce (matched: Soy sauce made from soy (tamari))",
       "Gluten-free tamari: 1 tbsp (matched: Soy sauce made from soy (tamari))",
-      "Tamari: 15g (matched: Soy sauce made from soy (tamari))",
+      "Tamari (gluten-free): 15g (matched: Soy sauce made from soy (tamari))",
       "Tamari (gluten-free soy sauce): 15g (matched: Soy sauce made from soy (tamari))",
     ]);
   });
@@ -548,10 +548,8 @@ const REVIEW_PASS: string[] = [
   "Tortilla(corn):1",
   "Corn tortillas: 2 (matched: Tortillas, corn, soft, enriched)",
   "Corn tortillas (Mission soft): 2 (matched: Tortilla, corn)",
-  "TAMARI: 15g (matched: SOY SAUCE MADE FROM SOY (TAMARI))",
   "[soy] Corn tortillas (matched: Tortilla, corn)",
   "[soy] Gluten-free penne (matched: Pasta, gluten free)",
-  "[wheat] Tamari: 15g (matched: Soy sauce made from soy (tamari))",
   "[wheat] Gluten-free penne (matched: Pasta, gluten free)",
   "[wheat] Gluten-free English muffin (matched: Muffin, English)",
   "GF penne (Barilla) (matched: Pasta, gluten free)",
@@ -598,7 +596,6 @@ const REVIEW_PASS: string[] = [
   "Corn tortillas with a side of mixed nuts (matched: Tortilla, corn)",
   "Fish tacos on corn tortillas (matched: Fish, tilapia)",
   "Fish tacos (2 corn tortillas) (matched: Tortilla, corn)",
-  "Tamari: 15g (matched: Soy sauce made from soy (tamari), low sodium)",
 ];
 const REVIEW_BLOCK: string[] = [
   "Corn tortillas and flour tortillas (matched: Tortilla, corn)",
@@ -677,11 +674,13 @@ const REVIEW_BLOCK: string[] = [
   "Tamari: 15g (matched: Soy sauce made from soy (tamari), soy sauce)",
   "Tamari: 15g (matched: Soy sauce made from soy (tamari) and wheat)",
   "Tamari: 15g (matched: Soy sauce made from soy (tamari) blend with soy sauce made from soy and wheat)",
+  "TAMARI: 15g (matched: SOY SAUCE MADE FROM SOY (TAMARI))",
   "Gluten-free soy sauce: 15g (matched: Soy sauce made from soy (tamari))",
   "Gluten-free soy sauce or regular: 15g (matched: Soy sauce made from soy (tamari))",
   "Tamari and shoyu (matched: Soy sauce made from soy (tamari))",
   "Tamari, nama shoyu (matched: Soy sauce made from soy (tamari))",
   "[soy] Tamari: 15g (matched: Soy sauce made from soy (tamari))",
+  "[wheat] Tamari: 15g (matched: Soy sauce made from soy (tamari))",
   "[wheat] Corn tortillas or regular (matched: Tortilla, corn)",
   "Gluten-free spaghetti (matched: Not gluten free pasta)",
   "Gluten-free spaghetti (matched: Non-gluten-free pasta)",
@@ -868,6 +867,7 @@ const REVIEW_BLOCK: string[] = [
   "Tamari: 15g (matched: Soy sauce made from soy (tamari) with wheat)",
   "Tamari: 15g (matched: Soy sauce, tamari)",
   "Tamari: 15g (matched: Tamari soy sauce)",
+  "Tamari: 15g (matched: Soy sauce made from soy (tamari), low sodium)",
   "Tamari: 15g (matched: Soy sauce made from soy (tamari)) and teriyaki",
   "Tamari marinade: 15g (matched: Soy sauce made from soy (tamari))",
   "Tamari glaze with honey (matched: Soy sauce made from soy (tamari))",
@@ -918,7 +918,7 @@ describe("12. the relaxation gate: the reviewer's inputs and the listed must-blo
       "Soya sauce: 15g",
       "Soysauce: 15g",
     ]);
-    expectPass(["Tamari: 15g (matched: Soy sauce made from soy (tamari))", "GF tamari sauce: 1 tbsp (matched: Soy sauce made from soy (tamari))"]);
+    expectPass(["Gluten-free tamari: 15g (matched: Soy sauce made from soy (tamari))", "GF tamari sauce: 1 tbsp (matched: Soy sauce made from soy (tamari))"]);
     for (const l of ["Soya sauce: 15g", "Soysauce: 15g"]) expect(checkLines([l], { allergies: ["soy"] }).length, l).toBeGreaterThan(0);
   });
   it("H2/H3: a corn tortilla relaxes only through the gate, and the word-order rewrite only when 'corn' ends the food", () => {
@@ -988,5 +988,77 @@ describe("12. the relaxation gate: the reviewer's inputs and the listed must-blo
       checkLines([line], celiac);
       expect(performance.now() - t, s).toBeLessThan(60);
     }
+  });
+});
+
+
+// Round 6 (Dec 1, block-only): ponzu and doenjang are gluten and soy; barley miso and mugi miso are gluten; plain miso stays soy only.
+describe("13. ponzu, doenjang and barley miso", () => {
+  const hitsFor = (line: string, allergy: string) => checkLines([line], { allergies: [allergy] }).filter((h) => h.kind === "allergy").length > 0;
+  it("ponzu and doenjang are gluten (a label right on them covers it) and always soy", () => {
+    expectBlocked(["Ponzu: 15ml", "Ponzu sauce: 1 tbsp", "Doenjang: 15g", "Gluten-free sauce: 15ml (matched: Ponzu)", "Ponzu (if available): 15ml", "Tamari or ponzu: 15ml"]);
+    expectPass(["Gluten-free ponzu: 15ml", "Gluten-free doenjang: 15g"]);
+    for (const l of ["Ponzu: 15ml", "Gluten-free ponzu: 15ml", "Doenjang: 15g", "Gluten-free doenjang: 15g"]) expect(hitsFor(l, "soy"), l).toBe(true);
+  });
+  it("barley miso and mugi miso are gluten whatever the label says; plain miso is soy, not gluten", () => {
+    expectBlocked(["Barley miso: 15g", "Mugi miso: 15g", "Gluten-free barley miso: 15g", "Gluten-free mugi miso: 15g", "Mugi miso (gluten-free): 15g", "Gluten-free miso (matched: Miso, barley)"]);
+    expectPass(["Miso paste: 15g", "White miso: 1 tbsp"]);
+    for (const l of ["Miso paste: 15g", "Mugi miso: 15g"]) expect(hitsFor(l, "soy"), l).toBe(true);
+  });
+});
+
+
+// Round 6 (Dec 1 policy, verifier re-review): tamari is not always wheat-free. It is gluten, covered only by a gluten-free label ON it (front or closing), as its part's only
+// food, through the relaxation gate; the tamari record relaxes only for such a line. It is always soy.
+describe("14. tamari is gluten unless a gluten-free label sits on it", () => {
+  const soy = (l: string) => checkLines([l], { allergies: ["soy"] }).filter((h) => h.kind === "allergy").length > 0;
+  const T = "(matched: Soy sauce made from soy (tamari))";
+  it("unlabelled tamari, and every tamari dish or flavoured food the matcher prices as the plain food, block for celiac and flag soy", () => {
+    const lines = [
+      "Tamari: 15g",
+      "Tamari sauce: 1 tbsp",
+      "Low-sodium tamari: 15g",
+      `Tamari: 15g ${T}`,
+      `Tamari sauce: 1 tbsp ${T}`,
+      `Low-sodium tamari: 15g ${T}`,
+      "Tamari almonds: 30g (matched: Nuts, almonds)",
+      "Tamari-roasted almonds: 30g (matched: Nuts, almonds, dry roasted)",
+      "Tamari roasted cashews: 30g (matched: Nuts, cashew nuts, dry roasted)",
+      "Tamari baked tofu: 100g (matched: Tofu, firm)",
+      "Tamari glazed salmon: 150g (matched: Fish, salmon, Atlantic, cooked)",
+      "Tamari salmon fillet: 150g (matched: Fish, salmon, Atlantic, cooked)",
+      "Tamari chicken thighs: 150g (matched: Chicken, thigh, meat only, cooked)",
+      "Tamari chicken breast: 150g (matched: Chicken, breast, meat only, cooked)",
+      "Tamari edamame: 100g (matched: Edamame, frozen, prepared)",
+      "Gluten-free tamari almonds: 30g (matched: Nuts, almonds)",
+      "Tamari (gluten-free) roasted cashews: 30g (matched: Nuts, cashew nuts, dry roasted)",
+      "Gluten-free tamari (if available): 15g",
+      "GF tamari or coconut aminos",
+      "Tamari or coconut aminos: 1 tbsp",
+      "Beef stir-fry with tamari and rice",
+    ];
+    expectBlocked(lines);
+    for (const l of lines) expect(soy(l), `soy: ${l}`).toBe(true);
+  });
+  it("a gluten-free label on the tamari (front or closing) passes gluten through the gate, and still flags soy", () => {
+    const lines = [
+      "Gluten-free tamari: 15g",
+      "GF tamari: 15g",
+      "Certified gluten-free tamari: 1 tbsp",
+      "Tamari (gluten-free): 15g",
+      "Gluten-free tamari sauce: 1 tbsp",
+      "Tamari (gluten-free soy sauce): 15g",
+      "Gluten-free soy sauce (tamari): 1 tbsp",
+      `Gluten-free tamari: 15g ${T}`,
+      `GF tamari: 15g ${T}`,
+      `Tamari (gluten-free): 15g ${T}`,
+      `Certified gluten-free tamari: 1 tbsp ${T}`,
+    ];
+    expectPass(lines);
+    for (const l of lines) expect(soy(l), `soy: ${l}`).toBe(true);
+  });
+  it("a labelled soy sauce matched to plain soy sauce still passes through the same-food cover; matched to tamari it does not", () => {
+    expectPass(["GF soy sauce: 15g (matched: Soy sauce)", "Gluten-free soy sauce: 15g (matched: Soy sauce)"]);
+    expectBlocked([`Gluten-free soy sauce: 15g ${T}`, `Gluten-free tamari: 15g (matched: Soy sauce made from soy and wheat (shoyu))`]);
   });
 });

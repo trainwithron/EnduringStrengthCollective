@@ -28,7 +28,7 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
     "egg", "albumin", "ovalbumin", "mayonnaise", "mayo", "aioli", "hollandaise", "meringue", "eggnog", "omelet", "omelette", "frittata", "quiche", "souffle", "shakshuka",
     "carbonara", "challah", "french toast", "benedict",
   ],
-  soy: ["soy", "soya", "soybean", "tofu", "tempeh", "edamame", "miso", "tamari", "shoyu", "teriyaki", "hoisin", "natto", "gochujang", "soysauce"],
+  soy: ["soy", "soya", "soybean", "tofu", "tempeh", "edamame", "miso", "tamari", "shoyu", "teriyaki", "hoisin", "natto", "gochujang", "soysauce", "ponzu", "doenjang"],
   "wheat or gluten": [
     "wheat", "gluten", "flour", "bread", "breadcrumb", "pasta", "spaghetti", "macaroni", "noodle", "couscous", "semolina", "bulgur", "farro", "orzo", "panko", "tortilla",
     "barley", "rye", "seitan", "bagel", "pita", "naan", "cracker", "pretzel", "croissant", "udon", "ramen", "spelt", "kamut", "durum", "malt", "soy sauce",
@@ -62,6 +62,10 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
     "shoyu", "meatball", "sourdough bread",
     // Dec 1 review: gochujang (fermented with wheat or barley), bao buns, and wheat noodles by name (soba is usually part wheat, so it is no safe phrase)
     "gochujang", "bao", "baozi", "soba", "soba noodle", "somen", "lo mein", "chow mein", "soya sauce", "soysauce",
+    // ponzu and doenjang are usually made with wheat; mugi miso is barley miso (plain miso is soy only)
+    "ponzu", "doenjang", "mugi miso",
+    // tamari is not always wheat-free: gluten unless a gluten-free label sits on it (glutenWords)
+    "tamari",
     // cereals and crispbreads made with wheat, barley or malt, and a sandwich (it has bread)
     "shreddies", "ryvita", "wheaties", "grape nuts", "special k", "corn flake", "rice krispie", "weetabix", "sandwich", "sandwich bread",
     // crumbles, crisps and cobblers are made with flour or oats ("crumble the tofu" and feta crumbles are safe phrases). The longer terms let a label cover the whole dish name.
@@ -208,7 +212,7 @@ function firstMatch(normalized: string, terms: string[]): string | null {
 // (Oatly too: its oat drink is not sold gluten-free everywhere. Couscous is wheat semolina, so "Gluten-free couscous" is still wheat, and pumpernickel is rye bread, Dec 1.)
 const HARD_GLUTEN = [
   "wheat", "gluten", "barley", "rye", "spelt", "kamut", "durum", "semolina", "bulgur", "farro", "freekeh", "einkorn", "emmer", "triticale", "seitan", "malt", "malted", "cheerio", "oatly",
-  "couscous", "cous cous", "ptitim", "fregola", "pumpernickel", "shoyu", "bao", "baozi",
+  "couscous", "cous cous", "ptitim", "fregola", "pumpernickel", "shoyu", "bao", "baozi", "mugi miso",
 ];
 const GLUTEN_DISH_WORDS = new Set([
   "pancake", "waffle", "muffin", "bread", "wrap", "cake", "cookie", "brownie", "pizza", "pie crust", "toast", "bun", "biscuit", "cracker", "batter", "breaded", "tempura",
@@ -383,7 +387,11 @@ function rewriteGluten(own: string): string {
   // "Tortillas, corn" and "Tortilla (corn)" are corn tortillas, the order USDA writes them in. Only when the tortilla starts the line (after an amount) and "corn" ENDS the food:
   // the end of the line, a closing bracket, a colon and an amount, or an amount ("Tortillas (corn, 6 inch)"). "Tortillas, corn, beans, salsa", "Tortillas (corn, or regular)",
   // "Tortillas, corn (half & half)" and "Tacos: chicken, tortillas, corn: 2" stay tortillas. (Linear: anchored at the start, no nested scan.)
-  const CORN_ENDS = String.raw`(?=\s*(?:$|:\s*\d|\d))`;
+  // "Tamari (gluten-free soy sauce)" names the tamari itself as gluten-free soy sauce: a closing label on the tamari ("Tamari (gluten-free)")
+  t = t.replace(/\btamari\s*\(\s*((?:certified\s+)?(?:gluten[\s\-‐-―]*free|gf))\s+soy\s+sauce\s*\)/gi, "tamari ($1)");
+  // and "Gluten-free soy sauce (tamari)" names the gluten-free soy sauce as tamari: a front label on the tamari
+  t = t.replace(/((?:\bcertified\s+)?(?:\bgluten[\s\-‐-―]*free|\bgf))\s+soy\s+sauce\s*\(\s*tamari\s*\)/gi, "$1 tamari");
+  const CORN_ENDS =String.raw`(?=\s*(?:$|:\s*\d|\d))`;
   t = t
     .replace(/^(\s*(?:\d+\s*)?)(tortillas?)\s*\(\s*corn\s*\)/i, "$1corn $2")
     .replace(/^(\s*(?:\d+\s*)?)(tortillas?)\s*\(\s*corn\s*,\s*(?=\d)/i, "$1corn $2 (")
@@ -623,7 +631,7 @@ function matchedForGluten(matched: string, covered: string[], relax: Relax): str
   }
   // a pure tamari line matched to USDA's wheat-free tamari ("Soy sauce made from soy (tamari)"); "Soy sauce made from soy and wheat (shoyu)" is read in full
   const tamariRecord = / soy sauce made from soy tamari /.test(text);
-  if (relax.tamari && tamariRecord) text = removeOnce(text, / soy sauce made from soy tamari(?= )/) + "tamari ";
+  if (relax.tamari && tamariRecord) text = removeOnce(text, / soy sauce made from soy tamari(?= )/);
   if (covered.length === 0) return text;
   const oats = covered.some((w) => /^oat/.test(w) || /oats?$/.test(w) || / oat/.test(w));
   const plainOats = text.trim().split(" ").filter(Boolean).every((w) => PLAIN_OAT_MATCH.has(w) || /^\d+$/.test(w));
@@ -712,6 +720,10 @@ function glutenWords(text: string, all: boolean): string[] {
   const voided = strictLabelsVoided(own);
   if (voided) for (const p of parts) p.voided = true;
   const sameOats = !voided && sameOatFood(own);
+  const gateOwn = relaxGate(own);
+  // the line names tamari and nothing else but "sauce" (labels, amounts and descriptors aside): "Gluten-free tamari: 15g", "GF tamari sauce"
+  const tamariWords = foodWordsOf(normalizeText(own).replace(/ (?:certified gluten free|gluten free|gf)(?= )/g, " "));
+  const tamariLine = tamariWords.some((w) => /^tamaris?$/.test(w)) && tamariWords.every((w) => /^(?:tamaris?|sauces?|soy)$/.test(w));
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i];
     // a descriptor after a food ("Gluten-free oats, rolled or quick") describes that food; on its own, or joined on as another food ("... and steel cut"), it is a food
@@ -733,7 +745,15 @@ function glutenWords(text: string, all: boolean): string[] {
     }
     if (!p.voided) {
       // gochujang (made with wheat or barley) is covered only by a label right in front of it: "Gluten-free gochujang"
-      const coverable = hits.filter((h) => !HARD_GLUTEN.includes(h.term) && (h.term !== "gochujang" || stripped.includes(`${LABEL_MARK.trimEnd()} gochujang`)));
+      // Tamari is not always wheat-free: it is covered only by a label ON it ("Gluten-free tamari", "Tamari (gluten-free)"), when the line is tamari alone ("tamari sauce" is
+      // one food; "Gluten-free tamari almonds" and "Tamari (gluten-free) roasted cashews" are dishes), and only through the relaxation gate.
+      const tamariOk = (h: (typeof hits)[number]) => gateOwn && tamariLine && (stripped.includes(`${LABEL_MARK.trimEnd()} ${h.word}`) || p.closingLabel);
+      const coverable = hits.filter(
+        (h) =>
+          !HARD_GLUTEN.includes(h.term) &&
+          (h.term !== "gochujang" || stripped.includes(`${LABEL_MARK.trimEnd()} gochujang`)) &&
+          (h.term !== "tamari" || tamariOk(h)),
+      );
       let cover: (typeof hits)[number] | undefined;
       if (p.frontLabel && hits.length === 1 && coverable.length === 1) {
         // the one gluten word after a label: no amount and no other food between them; before oats, only descriptors, brands, sizes and flavours
@@ -756,18 +776,14 @@ function glutenWords(text: string, all: boolean): string[] {
     }
   }
   if (matched) {
-    const gate = relaxGate(own);
+    const gate = gateOwn;
     const relax: Relax = {
       gate,
       sole,
       cornTortilla: cornOk && parts.some((p) => / corn tortillas? /.test(p.text) && foodWordsOf(p.text.replace(/ corn tortillas?(?= )/, " ")).length === 0),
-      // only a pure tamari or tamari-sauce line ("Tamari: 15g", "Gluten-free tamari sauce"); a dish ("Tamari marinade", "Tamari almonds") has other ingredients
-      tamari:
-        gate &&
-        (() => {
-          const ws = foodWordsOf(normalizeText(own).replace(/ (?:certified gluten free|gluten free|gf)(?= )/g, " "));
-          return ws.includes("tamari") && ws.every((w) => w === "tamari" || w === "sauce" || w === "soy");
-        })(),
+      // only a pure tamari or tamari-sauce line whose tamari is labelled gluten-free ("Gluten-free tamari: 15g", "GF tamari sauce"); a dish ("Tamari marinade", "Tamari almonds")
+      // has other ingredients, and an unlabelled tamari is gluten (above)
+      tamari: gate && tamariLine && covered.some((w) => /^tamaris?$/.test(w)),
     };
     const m = stripPhrases(matchedForGluten(matched, covered, relax), safe);
     for (const h of partHits(m, ALLERGEN_TERMS[GLUTEN])) {
