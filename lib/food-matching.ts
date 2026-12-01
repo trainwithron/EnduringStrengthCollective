@@ -27,9 +27,9 @@ export interface IngredientLineReading {
 }
 
 // Grams: "170g", "170 g", "170 grams". The first one in the line wins ("Chicken Breast: 170g (~6.0 oz)", "Eggs: 2 large (100g)").
-const GRAMS_RE = /(\d+(?:\.\d+)?)\s*(?:g|grams?|gr)\b/i;
-const KG_RE = /(\d+(?:\.\d+)?)\s*kg\b/i;
-const ML_RE = /(\d+(?:\.\d+)?)\s*(?:ml|millilit(?:er|re)s?)\b/i;
+const GRAMS_RE = /(\d*\.\d+|\d+(?:\.\d+)?)\s*(?:g|grams?|gr)\b/i;
+const KG_RE = /(\d*\.\d+|\d+(?:\.\d+)?)\s*kg\b/i;
+const ML_RE = /(\d*\.\d+|\d+(?:\.\d+)?)\s*(?:ml|millilit(?:er|re)s?)\b/i;
 
 // Liquids whose millilitres are (close enough to) their grams. An oil or a syrup is not watery: its millilitres are converted by its density.
 const WATERY_LIQUID = /\b(?:water|milk|broth|stock|juice|coffee|tea|kombucha|vinegar|soy sauce|tamari|aminos|sauce|kefir|smoothie|soda|seltzer|lemonade|beverage|drink|shake|egg whites?|latte|cappuccino|mocha|espresso|americano|macchiato|cold brew|cream|half and half|creamer|ale|soft drink|cola|root beer|lemonade)\b/i;
@@ -106,34 +106,42 @@ export function readIngredientLine(line: string): IngredientLineReading | null {
 
 // Where a line's amount is written, as readIngredientLine reads it: the amount right after the colon (or at the very start of a line with no
 // colon, "400g tofu scramble"), with any equivalents attached to it ("1.5 cups (360g)", "320g (~11.3 oz)", "2 cups (about 480g)", "320g/11 oz",
-// "1 cup + 2 tbsp (270g)") and the state word written with it ("1.5 cups dry (135g)"). Null when the amount is not ONE clean span: a range of
-// weights ("300-350g"), another weight later in the line ("1 cup (240ml), 250g"), an amount that does not start the line's amount part, or an
-// odd shape. Used to rewrite only the amount of a line (lib/meal-option-portions.ts); every other word stays as written.
+// "1 cup + 2 tbsp (270g)") and the state word written with it ("1.5 cups dry (135g)", "1 cup (185g dry)"). Null when the amount is not ONE clean
+// span: a range of weights ("300-350g"), another weight later in the line ("1 cup (240ml), 250g", "300g + 28g cheddar"), an amount that does not
+// start the line's amount part, or an odd shape. Used to rewrite only the amount of a line (lib/meal-option-portions.ts); every other word stays as written.
 const SPAN_QTY = String.raw`(?:\d+(?:\.\d+)?(?:\s*[-‐–]\s*\d+\/\d+|\s+\d+\/\d+|\s*[½¼¾⅓⅔⅛])?|\d+\/\d+|[½¼¾⅓⅔⅛])`;
-const SPAN_UNIT = String.raw`(?:g|grams?|gr|kg|kilograms?|ml|millilit(?:er|re)s?|l|liters?|litres?|cups?|c\.|oz|ounces?|lbs?|pounds?|tbsp|tablespoons?|tsp|teaspoons?|large|medium|small|extra[- ]large|jumbo|whole|blocks?|slices?|scoops?|pieces?|servings?|handfuls?|cans?|links?|patties|fillets?|sticks?)`;
+// A cup, spoon or count: the units a "+" may join ("1 cup + 2 tbsp"); a weight never is ("300g + 28g cheddar" is two foods).
+const SPAN_MEASURE = String.raw`(?:cups?|c\.|tbsp|tablespoons?|tsp|teaspoons?|large|medium|small|extra[- ]large|jumbo|whole|blocks?|slices?|scoops?|pieces?|servings?|handfuls?|cans?|links?|patties|fillets?|sticks?)`;
+const SPAN_UNIT = String.raw`(?:g|grams?|gr|kg|kilograms?|ml|millilit(?:er|re)s?|l|liters?|litres?|oz|ounces?|lbs?|pounds?|${SPAN_MEASURE})`;
+// Spaces, a no-break space and tags around an amount ("Tofu:&nbsp;320g", "Tofu: <em>320g</em> (~11 oz)").
+const SPAN_GAP = String.raw`(?:\s|&nbsp;|<\/?[a-z][^>]*>)*`;
 const SPAN_STATE = String.raw`(?:dry|uncooked|cooked|raw|canned|pressed|drained)`;
 const SPAN_WEIGHT = /\d\s*(?:g|grams?|gr|kg|kilograms?|ml|millilit(?:er|re)s?|oz|ounces?|lbs?|pounds?)\b/i;
 export function amountSpanOf(line: string): { start: number; end: number; state: string | null } | null {
   const colon = line.indexOf(":");
   let at = colon >= 0 ? colon + 1 : 0;
   // closing tags and spaces between the colon and the amount ("<strong>Tofu:</strong> 320g")
-  const lead = /^(?:\s|<\/?[a-z][^>]*>)*/i.exec(line.slice(at));
+  const lead = new RegExp(`^${SPAN_GAP}`, "i").exec(line.slice(at));
   at += lead ? lead[0].length : 0;
   const rest = line.slice(at);
   // (A range of counts is fine when a weight in brackets says how much it is: "6-8 large (300g)".)
   const one = String.raw`${SPAN_QTY}\s*${SPAN_UNIT}(?![a-z])`;
+  const measure = String.raw`${SPAN_QTY}\s*${SPAN_MEASURE}(?![a-z])`;
   const main = new RegExp(
-    String.raw`^(?:(?:about|approx\.?|approximately|~)\s*)?(?:${one}(?:\s*\+\s*${one})*|\d+\s*[-‐–]\s*\d+\s*${SPAN_UNIT}(?![a-z])(?=\s*(?:${SPAN_STATE}\s*)?\(\s*(?:about\s+|~\s*)?\d))(?:\s+(${SPAN_STATE})\b)?`,
+    String.raw`^(?:(?:about|approx\.?|approximately|~)\s*)?(?:${measure}(?:\s*\+\s*${measure})+|${one}|\d+\s*[-‐–]\s*\d+\s*${SPAN_UNIT}(?![a-z])(?=\s*(?:${SPAN_STATE}\s*)?\(\s*(?:about\s+|~\s*)?\d))(?:\s+(${SPAN_STATE})\b)?`,
     "i"
   );
   const m = main.exec(rest);
   if (!m) return null;
   let end = m[0].length;
-  let state = m[1] ?? null;
+  let state: string | null = m[1] ?? null;
   // attached equivalents: "(360g)", "(~11.3 oz)", "(about 1 1/4 cups, 300 g)", "(14 oz / 396g)", "(280g pressed)", "/11 oz"
   const equiv = String.raw`(?:(?:about|approx\.?|approximately|~)\s*)?${SPAN_QTY}\s*${SPAN_UNIT}(?![a-z])(?:\s+${SPAN_STATE}\b)?`;
-  const attached = new RegExp(String.raw`^\s*(?:\(\s*${equiv}(?:\s*[,/]\s*${equiv})*\s*\)|\/\s*${equiv})`, "i");
+  const attached = new RegExp(String.raw`^${SPAN_GAP}(?:\(\s*${equiv}(?:\s*[,/]\s*${equiv})*\s*\)|\/\s*${equiv})`, "i");
+  const mainEnd = end;
   for (let a = attached.exec(rest.slice(end)); a; a = attached.exec(rest.slice(end))) end += a[0].length;
+  // a state written inside the equivalents ("1 cup (185g dry)")
+  if (!state) state = new RegExp(String.raw`\b(${SPAN_STATE})\b`, "i").exec(rest.slice(mainEnd, end))?.[1] ?? null;
   // a state written after the equivalents ("1 cup (185g) uncooked")
   const after = new RegExp(String.raw`^\s+(${SPAN_STATE})\b`, "i").exec(rest.slice(end));
   if (after && !state) {

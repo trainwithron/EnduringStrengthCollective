@@ -5,6 +5,7 @@ import { definedFoodOf, readIngredientLine } from "./food-matching";
 import { aiPortionCapOf, capAiPortions, lineWithGrams } from "./meal-option-portions";
 import { checkFoodRules, checkMealOptions } from "./meal-option-pipeline";
 import { requestFit, requestGroupsOf } from "./meal-request-fit";
+const groupsOf = (request: string | null) => requestGroupsOf(request).groups;
 import type { VerifiedIngredientLine, VerifiedMealOption } from "./meal-option-verification";
 
 // Meal round 3, review fixes (Dec 1). Every input of the reviewer's harness (zz-review-harness.test.ts, zz-review-harness2.test.ts) is a fixture here.
@@ -94,13 +95,13 @@ describe("H2: a negation carries through its clause", () => {
       "free of dairy",
       "not a fan of beets",
     ]) {
-      expect(requestGroupsOf(req), req).toEqual([]);
+      expect(groupsOf(req), req).toEqual([]);
     }
   });
   it("a part that asks for a food again ends the negation; a new clause starts clean", () => {
-    expect(requestGroupsOf("no fish, loves salmon").map((g) => g[0])).toEqual(["salmon"]);
-    expect(requestGroupsOf("no shrimp. loves chicken").map((g) => g[0])).toEqual(["chicken"]);
-    expect(requestGroupsOf("allergic to peanuts; wants tacos").map((g) => g[0])).toEqual(["tacos"]);
+    expect(groupsOf("no fish, loves salmon").map((g) => g[0])).toEqual(["salmon"]);
+    expect(groupsOf("no shrimp. loves chicken").map((g) => g[0])).toEqual(["chicken"]);
+    expect(groupsOf("allergic to peanuts; wants tacos").map((g) => g[0])).toEqual(["tacos"]);
   });
   it("a negated favourite never moves an option up", () => {
     const t = { proteinG: 40, carbsG: 50, fatG: 15 };
@@ -114,12 +115,12 @@ describe("H2: a negation carries through its clause", () => {
   it("odd requests are read safely and quickly", () => {
     for (const req of ["", "   ", "🍗🌮", "PB&J", "a".repeat(5000), "chicken ".repeat(2000)]) {
       const t0 = Date.now();
-      requestGroupsOf(req);
+      groupsOf(req);
       expect(Date.now() - t0, req.slice(0, 20)).toBeLessThan(200);
     }
-    expect(requestGroupsOf("CHICKEN!!!").map((g) => g[0])).toEqual(["chicken"]);
-    expect(requestGroupsOf("eggs").map((g) => g[0])).toEqual(["eggs"]);
-    expect(requestGroupsOf("greens").map((g) => g[0])).toEqual(["greens"]);
+    expect(groupsOf("CHICKEN!!!").map((g) => g[0])).toEqual(["chicken"]);
+    expect(groupsOf("eggs").map((g) => g[0])).toEqual(["eggs"]);
+    expect(groupsOf("greens").map((g) => g[0])).toEqual(["greens"]);
   });
 });
 
@@ -200,12 +201,12 @@ describe("M3, L3 and the NITs: cuisines by their signature foods only", () => {
     expect(fit("BBQ", "BBQ Brisket Plate", ["Brisket: 150g"])).toBe(1);
   });
   it("Greek yogurt is a food, not the Greek cuisine", () => {
-    expect(requestGroupsOf("Greek yogurt").map((g) => g[0])).toEqual(["greek yogurt"]);
+    expect(groupsOf("Greek yogurt").map((g) => g[0])).toEqual(["greek yogurt"]);
     expect(fit("Greek yogurt", "Salmon & Rice", ["Salmon: 150g", "Olive oil: 10g", "Lemon juice: 10g"])).toBe(0);
     expect(fit("Greek yogurt", "Yogurt Parfait", ["Greek yogurt (nonfat): 200g"])).toBe(1);
   });
   it("Thai Mexican keeps both cuisines", () => {
-    const groups = requestGroupsOf("Thai Mexican");
+    const groups = groupsOf("Thai Mexican");
     expect(groups).toHaveLength(2);
     expect(groups.some((g) => g.includes("thai"))).toBe(true);
     expect(groups.some((g) => g.includes("mexican"))).toBe(true);

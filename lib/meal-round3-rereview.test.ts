@@ -3,6 +3,7 @@ import { definedFoodOf, readIngredientLine } from "./food-matching";
 import { aiPortionCapOf, capAiPortions, lineWithGrams } from "./meal-option-portions";
 import { checkFoodRules, checkMealOptions } from "./meal-option-pipeline";
 import { requestFit, requestGroupsOf } from "./meal-request-fit";
+const groupsOf = (request: string | null) => requestGroupsOf(request).groups;
 import type { VerifiedIngredientLine, VerifiedMealOption } from "./meal-option-verification";
 
 // Meal round 3, re-review fixes (Dec 1, on 375e5033). Every input of the reviewer's third harness (zz-review-harness3.test.ts, frac.txt) is a
@@ -97,7 +98,9 @@ describe("lineWithGrams: only the amount after the colon changes, read as readIn
   });
 
   it("NIT and N7: a dash is not a colon, a dish is not tofu, and two foods joined in a name are not capped", () => {
-    for (const raw of ["Egg whites - 300g", "Baked tofu bites: 320g", "Steak and potatoes: 450g", "Chicken with tofu: 400g", "Rice and black beans (cooked): 400g", "Tofu & rice: 400g", "Tofu + edamame: 400g"]) {
+    // "Egg whites - 300g" is read as 300 g of egg whites with no amount after a colon: dropped (R5, lib/meal-round3-harness4.test.ts)
+    expect(capOf("Egg whites - 300g")).toBeNull();
+    for (const raw of ["Baked tofu bites: 320g", "Steak and potatoes: 450g", "Chicken with tofu: 400g", "Rice and black beans (cooked): 400g", "Tofu & rice: 400g", "Tofu + edamame: 400g"]) {
       expect(capOf(raw), raw).toBe("no cap");
     }
   });
@@ -147,18 +150,18 @@ describe("FAIL-SAFE: a line over its cap that cannot be rewritten drops the opti
 });
 
 describe("requestGroupsOf: what a request asks for (N4, N5, N6)", () => {
-  it("N4: describing words are not foods and negation does not carry past a comma; but and except split", () => {
+  it("N4: describing words are not foods and start no negation; but and except split (a negation now carries past a comma, R1, Dec 1)", () => {
     const cases: [string, string[][]][] = [
       ["High protein, low carb, chicken and broccoli", [["chicken"], ["broccoli"]]],
-      ["no dairy, chicken", [["chicken"]]],
-      ["No pork, chicken and rice", [["chicken"], ["rice"]]],
+      ["no dairy, chicken", []],
+      ["No pork, chicken and rice", []],
       ["gluten free, chicken, tacos", [["chicken"], ["tacos"]]],
       ["quick no-cook breakfast, oats, berries", [["oats"], ["berries"]]],
       ["Hates broccoli but loves chicken", [["chicken"]]],
       ["loves all fish except tuna", [["fish"]]],
       ["no fish, loves salmon", [["salmon"]]],
-      ["nut allergy, chicken", [["chicken"]]],
-      ["doesnt like fish, shrimp", [["shrimp"]]],
+      ["nut allergy, chicken", []],
+      ["doesnt like fish, shrimp", []],
       ["no shrimp, likes shrimp tacos", [["tacos"]]],
       ["Allergies: peanuts\nchicken", [["chicken"]]],
       ["chicken, no fish", [["chicken"]]],
@@ -169,11 +172,11 @@ describe("requestGroupsOf: what a request asks for (N4, N5, N6)", () => {
       ["Greek yogurt", [["greek yogurt", "greek", "yogurt"]]],
       ["Mexican rice, chicken", [["mexican rice", "mexican", "rice"], ["chicken"]]],
     ];
-    for (const [req, want] of cases) expect(requestGroupsOf(req), req).toEqual(want);
-    const dairyFree = requestGroupsOf("Dairy-free, Thai food, salmon");
+    for (const [req, want] of cases) expect(groupsOf(req), req).toEqual(want);
+    const dairyFree = groupsOf("Dairy-free, Thai food, salmon");
     expect(dairyFree.map((g) => g[0])).toEqual(["thai", "salmon"]);
-    expect(requestGroupsOf("Thai Mexican").map((g) => g[0])).toEqual(["mexican", "thai"]);
-    expect(requestGroupsOf("Italian dressing on salads")[0][0]).toBe("italian dressing salads");
+    expect(groupsOf("Thai Mexican").map((g) => g[0])).toEqual(["mexican", "thai"]);
+    expect(groupsOf("Italian dressing on salads")[0][0]).toBe("italian dressing salads");
   });
 
   it("the ten earlier negations and N5's new words give no groups", () => {
@@ -182,15 +185,15 @@ describe("requestGroupsOf: what a request asks for (N4, N5, N6)", () => {
       "stay away from pork", "doesn't like fish or shrimp", "no fish",
       "refuses fish", "excluding shrimp", "zero shrimp", "gets sick from shrimp", "keep it away from nuts", "minus the shellfish",
     ]) {
-      expect(requestGroupsOf(req), req).toEqual([]);
+      expect(groupsOf(req), req).toEqual([]);
     }
   });
 
   it("N6: a cuisine food that is, or is made with, a negated food is dropped from the cuisine", () => {
-    const thai = requestGroupsOf("Allergic to peanuts, likes Thai")[0];
+    const thai = groupsOf("Allergic to peanuts, likes Thai")[0];
     expect(thai[0]).toBe("thai");
     for (const t of ["satay", "pad thai", "peanut sauce"]) expect(thai, t).not.toContain(t);
-    const viet = requestGroupsOf("no fish, loves Vietnamese")[0];
+    const viet = groupsOf("no fish, loves Vietnamese")[0];
     expect(viet[0]).toBe("vietnamese");
     expect(viet).not.toContain("fish sauce");
   });
@@ -231,8 +234,8 @@ describe("odd inputs stay fast", () => {
       expect(lineWithGrams(`Tofu: ${"1 cup ".repeat(n)}x 300g`, 250)).toBeNull();
       lineWithGrams(`Tofu: ${"1 cup (".repeat(n)}x`, 250);
     }
-    requestGroupsOf("no " + "fish, ".repeat(5000));
-    requestGroupsOf("chicken ".repeat(5000));
+    groupsOf("no " + "fish, ".repeat(5000));
+    groupsOf("chicken ".repeat(5000));
     expect(Date.now() - t0).toBeLessThan(500);
   });
 });

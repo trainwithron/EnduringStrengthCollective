@@ -3,6 +3,7 @@ import { bestOptions } from "./ai-meal-slot";
 import { definedFoodOf, readIngredientLine } from "./food-matching";
 import { aiPortionCapOf, capAiPortions, lineWithGrams } from "./meal-option-portions";
 import { requestFit, requestGroupsOf } from "./meal-request-fit";
+const groupsOf = (request: string | null) => requestGroupsOf(request).groups;
 import { FOOD_DENSITY } from "./meal-templates/food-table";
 import { PORTION_LIMITS, applyPortionLimits } from "./meal-templates/portions";
 import type { VerifiedIngredientLine, VerifiedMealOption } from "./meal-option-verification";
@@ -21,16 +22,16 @@ const opt = (recipeName: string, lines: string[], p = 40, c = 50, f = 15) => ({
 
 describe("B: the best three answer the request first, then the macros", () => {
   it("reads a request as groups; a cuisine stands for its typical foods; a negated part and words that name no food are left out", () => {
-    expect(requestGroupsOf("loves Mexican food, chicken").map((g) => g[0])).toEqual(["mexican", "chicken"]);
-    expect(requestGroupsOf("Thai food")[0]).toContain("curry");
-    expect(requestGroupsOf("Asian food, stir fry")[1]).toEqual(["stir fry", "stir", "fry"]);
-    expect(requestGroupsOf("beef, spicy")[1]).toContain("sriracha");
-    expect(requestGroupsOf("no fish, loves salmon").map((g) => g[0])).toEqual(["salmon"]);
-    expect(requestGroupsOf("bbq chicken").map((g) => g[0])).toEqual(["bbq", "chicken"]);
-    expect(requestGroupsOf("hot cereal").map((g) => g[0])).toEqual(["hot cereal"]);
-    expect(requestGroupsOf("travels a lot, needs a quick no-cook breakfast under 5 minutes")).toEqual([]);
-    expect(requestGroupsOf("")).toEqual([]);
-    expect(requestGroupsOf(null)).toEqual([]);
+    expect(groupsOf("loves Mexican food, chicken").map((g) => g[0])).toEqual(["mexican", "chicken"]);
+    expect(groupsOf("Thai food")[0]).toContain("curry");
+    expect(groupsOf("Asian food, stir fry")[1]).toEqual(["stir fry", "stir", "fry"]);
+    expect(groupsOf("beef, spicy")[1]).toContain("sriracha");
+    expect(groupsOf("no fish, loves salmon").map((g) => g[0])).toEqual(["salmon"]);
+    expect(groupsOf("bbq chicken").map((g) => g[0])).toEqual(["bbq", "chicken"]);
+    expect(groupsOf("hot cereal").map((g) => g[0])).toEqual(["hot cereal"]);
+    expect(groupsOf("travels a lot, needs a quick no-cook breakfast under 5 minutes")).toEqual([]);
+    expect(groupsOf("")).toEqual([]);
+    expect(groupsOf(null)).toEqual([]);
   });
 
   it("an option answers a group when its name or a line names the food (plural or not)", () => {

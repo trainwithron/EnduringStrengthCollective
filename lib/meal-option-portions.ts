@@ -57,7 +57,11 @@ function headOf(name: string): string {
   return name
     .replace(/<[^>]+>/g, " ")
     .replace(/\([^)]*\)/g, " ")
+    // a bracket the name's colon cut open ("Tofu (Breakfast: scramble): 320g" is read as "Tofu (Breakfast"), and a dash or odd colon left at its
+    // end ("Egg whites - 300g", "Tofu： 320g")
+    .replace(/\(.*$/, " ")
     .split(/[,;]/)[0]
+    .replace(/[^\p{L}\p{N}]+$/u, "")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -67,7 +71,9 @@ const HEAD_RES = new Map<RegExp, RegExp>();
 // The library's cap for the food a line names, or null when no cap applies to it.
 export function aiPortionCapOf(line: Pick<VerifiedIngredientLine, "rawLine" | "name">): { key: FoodKey; max: number } | null {
   const read = readIngredientLine(line.rawLine);
-  const name = (line.name ?? read?.name ?? "").trim();
+  // The food name readIngredientLine reads, the same reading the grams come from (review fix, Dec 1: "Egg whites - 300g" was read as 300 g but
+  // matched no cap, so it was kept at full size).
+  const name = (read?.name ?? line.name ?? "").trim();
   if (!name) return null;
   const head = headOf(name);
   // Two foods joined in one name ("Steak and potatoes", "Chicken with tofu", "Rice and black beans") are a dish: its weight is not one food's.
@@ -98,7 +104,11 @@ export function lineWithGrams(rawLine: string, grams: number): string | null {
   const span = amountSpanOf(rawLine);
   if (!span) return null;
   const amount = `${grams}g${span.state ? ` ${span.state.toLowerCase()}` : ""}`;
-  return `${rawLine.slice(0, span.start)}${amount}${rawLine.slice(span.end)}`;
+  // A tag inside the amount stays, so the line's markup still closes ("Tofu: <em>320g</em> (~11 oz)" -> "Tofu: <em>250g</em>").
+  // A tag pair left empty is taken out ("Tofu: 320g <i>(~11 oz)</i>" -> "Tofu: 250g").
+  const tags = (rawLine.slice(span.start, span.end).match(/<[^>]+>/g) ?? []).join("");
+  const tail = `${tags}${rawLine.slice(span.end)}`.replace(/^<([a-z][a-z0-9]*)\b[^>]*><\/\1>/i, "");
+  return `${rawLine.slice(0, span.start)}${amount}${tail}`;
 }
 
 // The option with every line held to its cap, and its totals worked out again from the lines (rounded as the verifier rounds them). Lines that are
