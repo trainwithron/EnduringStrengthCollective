@@ -3,6 +3,7 @@
 // sides push the meal off target, and skips a recipe that cannot land (disabled.ts says which and why).
 import { FOOD_DENSITY, UNIT_WEIGHT_G } from "./food-table";
 import { toOz } from "./render";
+import { ADDED_RECIPES } from "./recipes-added";
 import type { TemplateRecipe } from "./types";
 
 // The Preparation sentence is built from the lines that print at this size. Many of Ron's formulas leave a line out when its amount is too small to show (an avocado, a few
@@ -399,7 +400,7 @@ export const RECIPES: TemplateRecipe[] = [
       const remFat = Math.max(0, f - (wraps * FOOD_DENSITY.whole_wheat_wrap.fat));
       const avoG = Math.round(remFat / FOOD_DENSITY.avocado_hass.fat);
       return [
-        { text: `<strong>Preparation:</strong> Scramble liquid egg whites. Warm black beans. Fill the wrap with egg whites, beans, and mashed avocado.` },
+        { text: `<strong>Preparation:</strong> Scramble liquid egg whites. Warm black beans. Fill the wrap with ${andList(["egg whites", "beans", avoG > 5 && "mashed avocado"])}.` },
         { name: "Liquid Egg Whites", category: "proteins", qty: eggWhitesG, unit: "g", text: `<strong>Liquid Egg Whites:</strong> ${eggWhitesG}g ${toOz(eggWhitesG)}` },
         { name: "Black Beans (Cooked)", category: "starches", qty: beanG, unit: "g", text: `<strong>Black Beans (Cooked):</strong> ${beanG}g` },
         { name: "Whole Wheat Wrap", category: "starches", qty: wraps, unit: "wraps", text: `<strong>Whole Wheat Wrap:</strong> ${wraps} wrap(s)` },
@@ -651,7 +652,7 @@ export const RECIPES: TemplateRecipe[] = [
     }
   },
   {
-    id: "l_ny_strip_sweet_potato_plate", name: "NY Strip & Sweet Potato Plate", slot: "lunch", archetypes: ["omnivore", "paleo", "keto"], keywords: ["ny strip", "steak", "sweet potato"],
+    id: "l_ny_strip_sweet_potato_plate", name: "NY Strip & Sweet Potato Plate", slot: "lunch", archetypes: ["omnivore", "paleo"], keywords: ["ny strip", "steak", "sweet potato"],
     build: (p, c, f) => {
       const spG = Math.round(c / FOOD_DENSITY.sweet_potato_raw.carbs);
       const steakG = Math.max(60, Math.round((p - Math.round(spG * FOOD_DENSITY.sweet_potato_raw.protein)) / FOOD_DENSITY.ny_strip.protein));
@@ -842,7 +843,7 @@ export const RECIPES: TemplateRecipe[] = [
     }
   },
   {
-    id: "d_chuck_roast_mash", name: "Slow-Braised Chuck Roast & Mash", slot: "dinner", archetypes: ["omnivore", "keto", "paleo"], keywords: ["beef", "roast", "potato"],
+    id: "d_chuck_roast_mash", name: "Slow-Braised Chuck Roast & Mash", slot: "dinner", archetypes: ["omnivore", "paleo"], keywords: ["beef", "roast", "potato"],
     build: (p, c, f) => {
       const roastG = Math.round(p / FOOD_DENSITY.chuck_roast_trimmed.protein);
       const roastFat = Math.round(roastG * FOOD_DENSITY.chuck_roast_trimmed.fat);
@@ -939,7 +940,7 @@ export const RECIPES: TemplateRecipe[] = [
     }
   },
   {
-    id: "d_sirloin_sweet_potato_dinner_plate", name: "Sirloin & Sweet Potato Dinner Plate", slot: "dinner", archetypes: ["omnivore", "paleo", "keto"], keywords: ["sirloin", "steak", "sweet potato"],
+    id: "d_sirloin_sweet_potato_dinner_plate", name: "Sirloin & Sweet Potato Dinner Plate", slot: "dinner", archetypes: ["omnivore", "paleo"], keywords: ["sirloin", "steak", "sweet potato"],
     build: (p, c, f) => {
       const spG = Math.round(c / FOOD_DENSITY.sweet_potato_raw.carbs);
       const steakG = Math.max(60, Math.round((p - Math.round(spG * FOOD_DENSITY.sweet_potato_raw.protein)) / FOOD_DENSITY.sirloin_steak.protein));
@@ -1077,7 +1078,7 @@ export const RECIPES: TemplateRecipe[] = [
       const melonG = Math.round(c / FOOD_DENSITY.honeydew_raw.carbs);
       const almondG = Math.round(f / FOOD_DENSITY.almonds_raw.fat);
       return [
-        { text: `<strong>Preparation:</strong> Shake plant protein with cold water. Eat cubed honeydew melon and almonds on the side.` },
+        { text: `<strong>Preparation:</strong> Shake plant protein with cold water. Eat cubed honeydew melon${almondG > 2 ? " and almonds" : ""} on the side.` },
         { name: "Plant Protein Isolate", category: "proteins", qty: powderG, unit: "g", text: `<strong>Plant Protein Shake:</strong> ${powderG}g` },
         { name: "Honeydew Melon", category: "produce", qty: melonG, unit: "g", text: melonG > 10 ? `<strong>Honeydew Melon:</strong> ${melonG}g` : `` },
         { name: "Raw Almonds", category: "fats", qty: almondG, unit: "g", text: almondG > 2 ? `<strong>Raw Almonds:</strong> ${almondG}g` : `` }
@@ -1194,5 +1195,7 @@ export const RECIPES: TemplateRecipe[] = [
         { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado (Dip):</strong> ${avoG}g` : `` }
       ];
     }
-  }
+  },
+  // The vegan and keto recipes added after the meal audit (Nov 30): recipes-added.ts.
+  ...ADDED_RECIPES,
 ];

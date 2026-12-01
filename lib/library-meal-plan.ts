@@ -4,9 +4,9 @@ import { buildMealSpecs, type GeneratedMeal, type MacroTargets, type MealOption,
 import type { MealRecipeChoice } from "@/lib/meal-plan-assignment";
 import type { FoodRules } from "@/lib/allergen-check";
 import type { LibraryContextData } from "@/lib/library-data";
-import { selectOptions, varietySettings, type SelectionContext } from "@/lib/library-selection";
+import { varietySettings, type SelectionContext } from "@/lib/library-selection";
 import { DIET_TYPES, type DietType } from "@/lib/meal-templates/types";
-import { buildWeekPlan, type WeekPlanResult, type WeekSlotSpec } from "@/lib/week-build";
+import { buildWeekPlan, selectWithRepeatFallback, type WeekPlanResult, type WeekSlotSpec } from "@/lib/week-build";
 import { roundMacros, type ScaledMeal } from "@/lib/scaled-meal";
 import type { Slot } from "@/lib/meal-templates/types";
 
@@ -30,13 +30,29 @@ const slotOf = (spec: MealSpec): Slot => (spec.slot === "any" ? "lunch" : spec.s
 export const specTarget = (spec: MealSpec) => ({ proteinG: spec.proteinTarget, carbsG: spec.carbsTarget, fatG: spec.fatTarget });
 
 // One day from the library: each slot gets up to three options, and the meal says how many are missing so the screen can offer to generate them.
+// A meal already on today's menu is left out of the next slot, unless nothing else lands there: then today's meals may repeat rather than leave
+// the slot empty (meal audit, Nov 30: a vegan four-meal day had its second midday meal empty all week).
 export function generateLibraryDay(macros: MacroTargets, mealCount: number, includeSnack: boolean, ctx: SelectionContext): GeneratedMeal[] {
   const used = new Set<string>(ctx.excludeKeys ?? []);
   return buildMealSpecs(macros, mealCount, includeSnack).map((spec) => {
-    const sel = selectOptions(slotOf(spec), specTarget(spec), { ...ctx, excludeKeys: new Set(used) });
+    const sel = selectWithRepeatFallback(slotOf(spec), specTarget(spec), ctx, used);
     sel.options.forEach((m) => used.add(m.key));
     return { spec, options: sel.options.map(optionFromScaled), restrictionDropped: false, shortfall: sel.shortfall, leftOutForRules: sel.leftOutForRules, featuredIndex: 0 };
   });
+}
+
+// The slots of a day whose meal has no option at all: such a day is not one to save or show as a plan (it is short by a whole meal). Empty when
+// every meal has something.
+export function emptyMealTitles(meals: GeneratedMeal[]): string[] {
+  return meals.filter((m) => m.options.length === 0).map((m) => m.spec.title);
+}
+
+// For a built week: each date with a meal that has no option, and which meals. Empty when every day is whole.
+export function weekEmptyMeals(week: Record<string, GeneratedMeal[]>): { date: string; meals: string[] }[] {
+  return Object.entries(week)
+    .map(([date, meals]) => ({ date, meals: emptyMealTitles(meals) }))
+    .filter((d) => d.meals.length > 0)
+    .sort((a, b) => a.date.localeCompare(b.date));
 }
 
 // A week from the library: for each date, the day's meals, with the option the client's card shows first. dayMacros(date) gives that day's targets (a carb-cycling client has a
