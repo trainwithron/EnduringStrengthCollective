@@ -104,6 +104,47 @@ export function readIngredientLine(line: string): IngredientLineReading | null {
   return { name, grams, state, stateStated: stated };
 }
 
+// Where a line's amount is written, as readIngredientLine reads it: the amount right after the colon (or at the very start of a line with no
+// colon, "400g tofu scramble"), with any equivalents attached to it ("1.5 cups (360g)", "320g (~11.3 oz)", "2 cups (about 480g)", "320g/11 oz",
+// "1 cup + 2 tbsp (270g)") and the state word written with it ("1.5 cups dry (135g)"). Null when the amount is not ONE clean span: a range of
+// weights ("300-350g"), another weight later in the line ("1 cup (240ml), 250g"), an amount that does not start the line's amount part, or an
+// odd shape. Used to rewrite only the amount of a line (lib/meal-option-portions.ts); every other word stays as written.
+const SPAN_QTY = String.raw`(?:\d+(?:\.\d+)?(?:\s*[-‐–]\s*\d+\/\d+|\s+\d+\/\d+|\s*[½¼¾⅓⅔⅛])?|\d+\/\d+|[½¼¾⅓⅔⅛])`;
+const SPAN_UNIT = String.raw`(?:g|grams?|gr|kg|kilograms?|ml|millilit(?:er|re)s?|l|liters?|litres?|cups?|c\.|oz|ounces?|lbs?|pounds?|tbsp|tablespoons?|tsp|teaspoons?|large|medium|small|extra[- ]large|jumbo|whole|blocks?|slices?|scoops?|pieces?|servings?|handfuls?|cans?|links?|patties|fillets?|sticks?)`;
+const SPAN_STATE = String.raw`(?:dry|uncooked|cooked|raw|canned|pressed|drained)`;
+const SPAN_WEIGHT = /\d\s*(?:g|grams?|gr|kg|kilograms?|ml|millilit(?:er|re)s?|oz|ounces?|lbs?|pounds?)\b/i;
+export function amountSpanOf(line: string): { start: number; end: number; state: string | null } | null {
+  const colon = line.indexOf(":");
+  let at = colon >= 0 ? colon + 1 : 0;
+  // closing tags and spaces between the colon and the amount ("<strong>Tofu:</strong> 320g")
+  const lead = /^(?:\s|<\/?[a-z][^>]*>)*/i.exec(line.slice(at));
+  at += lead ? lead[0].length : 0;
+  const rest = line.slice(at);
+  // (A range of counts is fine when a weight in brackets says how much it is: "6-8 large (300g)".)
+  const one = String.raw`${SPAN_QTY}\s*${SPAN_UNIT}(?![a-z])`;
+  const main = new RegExp(
+    String.raw`^(?:(?:about|approx\.?|approximately|~)\s*)?(?:${one}(?:\s*\+\s*${one})*|\d+\s*[-‐–]\s*\d+\s*${SPAN_UNIT}(?![a-z])(?=\s*(?:${SPAN_STATE}\s*)?\(\s*(?:about\s+|~\s*)?\d))(?:\s+(${SPAN_STATE})\b)?`,
+    "i"
+  );
+  const m = main.exec(rest);
+  if (!m) return null;
+  let end = m[0].length;
+  let state = m[1] ?? null;
+  // attached equivalents: "(360g)", "(~11.3 oz)", "(about 1 1/4 cups, 300 g)", "(14 oz / 396g)", "(280g pressed)", "/11 oz"
+  const equiv = String.raw`(?:(?:about|approx\.?|approximately|~)\s*)?${SPAN_QTY}\s*${SPAN_UNIT}(?![a-z])(?:\s+${SPAN_STATE}\b)?`;
+  const attached = new RegExp(String.raw`^\s*(?:\(\s*${equiv}(?:\s*[,/]\s*${equiv})*\s*\)|\/\s*${equiv})`, "i");
+  for (let a = attached.exec(rest.slice(end)); a; a = attached.exec(rest.slice(end))) end += a[0].length;
+  // a state written after the equivalents ("1 cup (185g) uncooked")
+  const after = new RegExp(String.raw`^\s+(${SPAN_STATE})\b`, "i").exec(rest.slice(end));
+  if (after && !state) {
+    state = after[1];
+    end += after[0].length;
+  }
+  // another weight later in the line is a second, conflicting amount
+  if (SPAN_WEIGHT.test(rest.slice(end).replace(/<[^>]+>/g, " ").replace(/\b\d+(?:\.\d+)?\s*(?:tsp|tbsp|teaspoons?|tablespoons?)\b/gi, " "))) return null;
+  return { start: at, end: at + end, state };
+}
+
 // "Chicken Breast: 170g (~6.0 oz)" -> { name: "Chicken Breast", grams: 170 }.
 // Requires an explicit gram amount (or millilitres of a watery liquid) — the AI's own system prompt is instructed to always give one, and a
 // line with no grams can't be verified against real food data at all, so it's treated as an unmatched/unconfident line by the caller

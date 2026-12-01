@@ -24,12 +24,12 @@ const option = (recipeName: string, l: VerifiedIngredientLine[], p: number, c: n
 });
 
 describe("H1: a capped line keeps every word, and the food rules see the line as written", () => {
-  it("only the gram figure changes; a cup, ounce or count next to it is taken out", () => {
+  it("only the amount after the colon changes; a cup, ounce or count next to it is taken out and its state word kept", () => {
     const cases: [string, string, number, string][] = [
       ["Extra-firm tofu (raw): 320g (~11.3 oz)", "Extra-firm tofu (raw)", 250, "Extra-firm tofu (raw): 250g"],
       ["Egg whites: 1.5 cups (360g), scrambled in 1 tsp butter", "Egg whites", 200, "Egg whites: 200g, scrambled in 1 tsp butter"],
       ["Egg whites: 300g, scrambled in butter", "Egg whites", 200, "Egg whites: 200g, scrambled in butter"],
-      ["Rolled oats: 1.5 cups dry (135g), gluten-free", "Rolled oats", 120, "Rolled oats: 120g, gluten-free"],
+      ["Rolled oats: 1.5 cups dry (135g), gluten-free", "Rolled oats", 120, "Rolled oats: 120g dry, gluten-free"],
       ["Tofu: 320g (~11.3 oz) marinated in soy sauce", "Tofu", 250, "Tofu: 250g marinated in soy sauce"],
       ["Tofu: 320 grams", "Tofu", 250, "Tofu: 250g"],
       ["Tofu: 0.32 kg", "Tofu", 250, "Tofu: 250g"],
@@ -44,7 +44,7 @@ describe("H1: a capped line keeps every word, and the food rules see the line as
       ["Rolled oats (dry, gluten-free): 150g", "Rolled oats (dry, gluten-free)", 120, "Rolled oats (dry, gluten-free): 120g"],
       ["Gluten-free rolled oats (dry): 1.5 cups (150g)", "Gluten-free rolled oats (dry)", 120, "Gluten-free rolled oats (dry): 120g"],
     ];
-    for (const [raw, name, g, want] of cases) expect(lineWithGrams(raw, name, g), raw).toBe(want);
+    for (const [raw, , g, want] of cases) expect(lineWithGrams(raw, g), raw).toBe(want);
   });
 
   it("a line that breaks a dairy rule before its cap still breaks it after", () => {

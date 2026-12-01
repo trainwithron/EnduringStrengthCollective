@@ -66,7 +66,9 @@ describe("how it is wired", () => {
     expect(src("lib/ai-meal-slot.ts")).toContain("const checked = checkMealOptions(allVerified, req.rules, target);");
     // the food rules run on the lines as written BEFORE a portion cap rewrites any line, and again after
     expect(src("lib/ai-meal-slot.ts")).toContain("const safe = checkFoodRules(verified, req.rules);");
-    expect(src("lib/ai-meal-slot.ts")).toContain("const allVerified = safe.options.map((o) => capAiPortions(o).option);");
+    expect(src("lib/ai-meal-slot.ts")).toContain("const cappedAll = safe.options.map((o) => capAiPortions(o));");
+    expect(src("lib/ai-meal-slot.ts")).toContain("const allVerified = cappedAll.filter((c) => !c.unreadable).map((c) => c.option);");
+    expect(src("lib/ai-meal-slot.ts")).toContain("droppedForMacros: checked.droppedForMacros + unreadable,");
     expect(src("lib/ai-meal-slot.ts")).toContain("droppedForPreferences: safe.dropped + checked.droppedForPreferences,");
     expect(src("lib/ai-meal-slot.ts")).toContain("options: bestOptions(checked.options, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null),");
     expect(route).toContain("droppedForPreferences, droppedForMacros });");

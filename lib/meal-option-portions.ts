@@ -1,4 +1,4 @@
-import { readIngredientLine } from "@/lib/food-matching";
+import { amountSpanOf, readIngredientLine } from "@/lib/food-matching";
 import type { FoodKey } from "@/lib/meal-templates/food-table";
 import { PORTION_LIMITS } from "@/lib/meal-templates/portions";
 import type { VerifiedIngredientLine, VerifiedMealOption } from "@/lib/meal-option-verification";
@@ -70,6 +70,8 @@ export function aiPortionCapOf(line: Pick<VerifiedIngredientLine, "rawLine" | "n
   const name = (line.name ?? read?.name ?? "").trim();
   if (!name) return null;
   const head = headOf(name);
+  // Two foods joined in one name ("Steak and potatoes", "Chicken with tofu", "Rice and black beans") are a dish: its weight is not one food's.
+  if (/\b(?:and|with|w\/)\b|[&+]/i.test(head)) return null;
   for (const food of AI_PORTION_FOODS) {
     let headRe = HEAD_RES.get(food.re);
     if (!headRe) HEAD_RES.set(food.re, (headRe = atHead(food.re)));
@@ -86,47 +88,40 @@ export function aiPortionCapOf(line: Pick<VerifiedIngredientLine, "rawLine" | "n
   return null;
 }
 
-// An amount written next to the grams ("1.5 cups (360g)", "320g (~11.3 oz)", "8 large (264g)") or alone ("12 oz", "1.5 cups").
-const NUM = String.raw`\d+(?:\.\d+)?(?:\s*\/\s*\d+)?|\d+\s+\d\/\d|[½¼¾⅓⅔]`;
-const UNIT = String.raw`cups?|c\.|oz|ounces?|tbsp|tablespoons?|tsp|teaspoons?|large|medium|small|whole|blocks?|slices?|scoops?|pieces?|servings?|handfuls?|lbs?|pounds?|cans?|links?|patties|fillets?`;
-const OTHER_AMOUNT = String.raw`(?:~\s*)?(?:${NUM})\s*(?:${UNIT})\b(?:\s+(?:dry|cooked|raw|uncooked))?`;
-const GRAM_FIGURE = /(\d+(?:\.\d+)?)\s*(?:g|grams?|gr)\b|(\d+(?:\.\d+)?)\s*kg\b|(\d+(?:\.\d+)?)\s*(?:ml|millilit(?:er|re)s?)\b/i;
-const MARK = "\u0000G\u0000";
-
-// The line with its amount brought down to `grams`, every other word kept (review fix, Dec 1: "Egg whites: 1.5 cups (360g), scrambled in 1 tsp
-// butter" had become "Egg whites: 200g", losing the butter a dairy rule must see; a gluten-free label was lost the same way). Only the gram figure
-// changes; a cup, ounce or count written next to it is taken out so the line does not contradict itself.
-export function lineWithGrams(rawLine: string, name: string, grams: number): string {
-  let text = rawLine;
-  if (GRAM_FIGURE.test(text)) {
-    text = text.replace(GRAM_FIGURE, MARK);
-    text = text.replace(new RegExp(String.raw`${OTHER_AMOUNT}\s*\(\s*${MARK}\s*\)`, "i"), MARK);
-    text = text.replace(new RegExp(String.raw`${MARK}\s*\(\s*${OTHER_AMOUNT}\s*\)`, "i"), MARK);
-    return text.replace(MARK, `${grams}g`);
-  }
-  // No grams written: the first amount after the name ("Tofu: 12 oz", "Egg whites: 1.5 cups").
-  const colon = text.indexOf(":");
-  const from = colon >= 0 ? colon + 1 : 0;
-  const amount = new RegExp(OTHER_AMOUNT, "i").exec(text.slice(from));
-  if (amount) return `${text.slice(0, from + amount.index)}${amount[0].startsWith(" ") ? " " : ""}${grams}g${text.slice(from + amount.index + amount[0].length)}`;
-  // No amount at all: the grams go after the name, the rest of the line kept.
-  return colon >= 0 ? `${text.slice(0, colon + 1)} ${grams}g${text.slice(colon + 1)}`.replace(/\s+$/, "") : `${name}: ${grams}g (${text.trim()})`;
+// The line with its amount brought down to `grams`, every other word kept exactly (review fixes, Dec 1). The amount is the span
+// lib/food-matching.ts amountSpanOf finds, the same place readIngredientLine reads it: the figure after the colon with its attached equivalents
+// ("1.5 cups (360g)", "1½ cups (320g)", "2 cups (about 480g)") and its state word, which is kept ("1.5 cups dry (135g), gluten-free" ->
+// "120g dry, gluten-free"). A figure in the name ("Liquid egg whites (8g protein per 46g)") is never touched. Null when the amount is not one
+// clean span (a range of weights, two weights, an odd shape): the line is not rewritten, and the caller drops the option rather than show a wrong
+// amount.
+export function lineWithGrams(rawLine: string, grams: number): string | null {
+  const span = amountSpanOf(rawLine);
+  if (!span) return null;
+  const amount = `${grams}g${span.state ? ` ${span.state.toLowerCase()}` : ""}`;
+  return `${rawLine.slice(0, span.start)}${amount}${rawLine.slice(span.end)}`;
 }
 
 // The option with every line held to its cap, and its totals worked out again from the lines (rounded as the verifier rounds them). Lines that are
-// not over a cap are returned as they are.
-export function capAiPortions<T extends VerifiedMealOption>(option: T): { option: T; capped: string[] } {
+// not over a cap are returned as they are. `unreadable` is true when a line over its cap could not be rewritten safely: the caller drops that option
+// (counted with the options that miss the macros), so a wrong amount is never shown.
+export function capAiPortions<T extends VerifiedMealOption>(option: T): { option: T; capped: string[]; unreadable: boolean } {
   const capped: string[] = [];
+  let unreadable = false;
   const ingredients = option.ingredients.map((line) => {
     if (line.grams === null || line.matchedFdcId === null) return line;
     const cap = aiPortionCapOf(line);
     if (!cap || line.grams <= cap.max) return line;
+    const rewritten = lineWithGrams(line.rawLine, cap.max);
+    if (rewritten === null) {
+      unreadable = true;
+      return line;
+    }
     const f = cap.max / line.grams;
     const scale = (n: number | null) => (n === null ? null : n * f);
     capped.push(line.rawLine);
     return {
       ...line,
-      rawLine: lineWithGrams(line.rawLine, line.name ?? line.rawLine.split(":")[0].trim(), cap.max),
+      rawLine: rewritten,
       grams: cap.max,
       protein: scale(line.protein),
       carbs: scale(line.carbs),
@@ -134,10 +129,12 @@ export function capAiPortions<T extends VerifiedMealOption>(option: T): { option
       kcal: scale(line.kcal),
     };
   });
-  if (capped.length === 0) return { option, capped };
+  if (unreadable) return { option, capped: [], unreadable: true };
+  if (capped.length === 0) return { option, capped, unreadable: false };
   const sum = (k: "protein" | "carbs" | "fat" | "kcal") => Math.round(ingredients.reduce((t, l) => t + (l[k] ?? 0), 0));
   return {
     option: { ...option, ingredients, totalProtein: sum("protein"), totalCarbs: sum("carbs"), totalFat: sum("fat"), totalKcal: sum("kcal") },
     capped,
+    unreadable: false,
   };
 }

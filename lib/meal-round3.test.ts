@@ -131,10 +131,10 @@ describe("D: the library's portion caps on AI options, and egg whites capped in 
   });
 
   it("the line is rewritten with the capped grams; a cup, ounce or count next to the grams is taken out", () => {
-    expect(lineWithGrams("Liquid egg whites: 270g", "Liquid egg whites", 200)).toBe("Liquid egg whites: 200g");
-    expect(lineWithGrams("Liquid egg whites: 270 g (~9.5 oz)", "Liquid egg whites", 200)).toBe("Liquid egg whites: 200g");
-    expect(lineWithGrams("Egg whites: 8 large (264g)", "Egg whites", 200)).toBe("Egg whites: 200g");
-    expect(lineWithGrams("Liquid egg whites: 270ml", "Liquid egg whites", 200)).toBe("Liquid egg whites: 200g");
+    expect(lineWithGrams("Liquid egg whites: 270g", 200)).toBe("Liquid egg whites: 200g");
+    expect(lineWithGrams("Liquid egg whites: 270 g (~9.5 oz)", 200)).toBe("Liquid egg whites: 200g");
+    expect(lineWithGrams("Egg whites: 8 large (264g)", 200)).toBe("Egg whites: 200g");
+    expect(lineWithGrams("Liquid egg whites: 270ml", 200)).toBe("Liquid egg whites: 200g");
   });
 });
 

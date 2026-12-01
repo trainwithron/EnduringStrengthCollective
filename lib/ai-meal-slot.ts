@@ -203,7 +203,10 @@ export async function suggestMealSlotOptions(
   const safe = checkFoodRules(verified, req.rules);
   // The library's one-sitting portion caps (lib/meal-option-portions.ts, meal audit v3 N5): a line over its cap is brought down to it and the
   // option's macros worked out again, so the macro check below decides whether it still lands (an option that no longer does is left out).
-  const allVerified = safe.options.map((o) => capAiPortions(o).option);
+  // An option whose over-cap line could not be rewritten safely (a range, two amounts, an odd shape) is dropped, never shown with a wrong amount.
+  const cappedAll = safe.options.map((o) => capAiPortions(o));
+  const unreadable = cappedAll.filter((c) => c.unreadable).length;
+  const allVerified = cappedAll.filter((c) => !c.unreadable).map((c) => c.option);
   const target = { proteinG: req.proteinTarget, carbsG: req.carbsTarget, fatG: req.fatTarget };
   // The rules again on the capped lines, then the macros.
   const checked = checkMealOptions(allVerified, req.rules, target);
@@ -211,7 +214,7 @@ export async function suggestMealSlotOptions(
   return {
     options: bestOptions(checked.options, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null),
     droppedForPreferences: safe.dropped + checked.droppedForPreferences,
-    droppedForMacros: checked.droppedForMacros,
+    droppedForMacros: checked.droppedForMacros + unreadable,
   };
 }
 
