@@ -15,6 +15,7 @@ import { searchFoods, type FoodHit } from "@/lib/food-search";
 import {
   COOKING_METHODS,
   defaultState,
+  definedFoodOf,
   drinkAddIn,
   droppableWordsOf,
   isMinorIngredient,
@@ -178,6 +179,27 @@ async function verifyIngredientLine(search: Search, rawLine: string): Promise<Ve
   const read = addIn ? { ...written, name: addIn.name, grams: addIn.grams, state: null, stateStated: false } : written;
   const minor = isMinorIngredient(read.name, read.grams);
   if (read.grams === null) return emptyLine(rawLine, read.name, null, minor);
+
+  // A food with no USDA record of its own, priced from a defined USDA record (seitan from vital wheat gluten, food-matching.ts DEFINED_FOODS).
+  const defined = definedFoodOf(read.name);
+  if (defined) {
+    const hit = (await search(defined.searchWords, SEARCH_LIMIT)).find((h) => defined.record.test(h.description.trim()));
+    const food = hit ? candidateOf(hit, 0, 1) : null;
+    if (!food) return emptyLine(rawLine, read.name, read.grams, minor);
+    const scale = (read.grams / 100) * defined.perGramOfRecord;
+    return {
+      rawLine,
+      name: read.name,
+      grams: read.grams,
+      matchedFdcId: food.fdcId,
+      matchedDescription: `${food.description}, as ${defined.label}`,
+      matchScore: 1,
+      protein: food.per100g.protein * scale,
+      carbs: food.per100g.carbs * scale,
+      fat: food.per100g.fat * scale,
+      kcal: food.per100g.kcal * scale,
+    };
+  }
 
   const state = read.state ?? defaultState(read.name);
   const pickFrom = (candidates: Candidate[]) => {

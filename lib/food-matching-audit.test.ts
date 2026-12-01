@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { candidateState, defaultState, drinkAddIn, droppableWordsOf, isMinorIngredient, isZeroCalorie, parseIngredientLine, pickBestFoodMatch, readIngredientLine, searchWordsOf } from "./food-matching";
+import { checkLines } from "./allergen-check";
+import { candidateState, defaultState, definedFoodOf, drinkAddIn, droppableWordsOf, isMinorIngredient, isZeroCalorie, parseIngredientLine, pickBestFoodMatch, readIngredientLine, searchWordsOf } from "./food-matching";
 
 // Meal audit round 2 (Nov 30, reports/meal-audit/RESULTS.md items 3, 4 and 6): the cases the audit found, each with the real USDA names the
 // app's food search returns for them. Each list is what the search found for every word of the line (searchScore 1), in the search's order.
@@ -56,7 +57,8 @@ describe("reading a line (fix 7)", () => {
     expect(searchWordsOf("Broccoli florets")).toEqual(["broccoli"]);
     expect(searchWordsOf("Shrimp (peeled, raw)")).toEqual(["shrimp"]);
     expect(searchWordsOf("Corn Tortillas (6-inch)")).toEqual(["corn", "tortillas"]);
-    // No USDA record: left unmatched rather than priced as a fried meat substitute with half its protein.
+    // No USDA record of its own: never searched by name (the search finds a fried meat substitute with half its protein); it is priced from
+    // vital wheat gluten instead (DEFINED_FOODS, see "more common foods").
     expect(searchWordsOf("Seitan")).toEqual([]);
   });
 });
@@ -506,5 +508,134 @@ describe("polish round 2 (Code Chat on dd841cec)", () => {
     // The tables have no record for these: no word of theirs may be dropped, so the search finds nothing (never a plain latte or milk).
     for (const name of ["Matcha latte", "Chai latte", "Hot chocolate", "Protein shake with milk"]) expect(droppableWordsOf(searchWordsOf(name)), name).toEqual([]);
     expect(isZeroCalorie("Chai")).toBe(false);
+  });
+});
+
+describe("more common foods (round 2 C, re-audit N5)", () => {
+  it("seitan is priced from vital wheat gluten, one part to two parts water, and the gluten rule still flags it", () => {
+    const seitan = definedFoodOf("Seitan strips, cooked");
+    expect(seitan?.searchWords).toEqual(["vital", "wheat", "gluten"]);
+    expect(seitan?.perGramOfRecord).toBeCloseTo(1 / 3, 6);
+    expect(seitan?.record.test("Vital wheat gluten")).toBe(true);
+    expect(definedFoodOf("Tofu")).toBeNull();
+    expect(checkLines(["Seitan: 120g"], { allergies: ["wheat or gluten"] }).length).toBeGreaterThan(0);
+  });
+  it("turkey breakfast sausage is turkey sausage (the cooked record when cooked)", () => {
+    expect(searchWordsOf("Turkey breakfast sausage, cooked")).toEqual(["turkey", "sausage"]);
+    // Raw (or unstated), it stays USDA's breakfast links.
+    expect(searchWordsOf("Turkey breakfast sausage")).toEqual(["turkey", "breakfast", "sausage"]);
+    const list = cands("Sausage, turkey, breakfast links, mild, raw", "Sausage, turkey, fresh, cooked", "Turkey or chicken and pork sausage");
+    expect(pick("Turkey breakfast sausage", list, "Turkey breakfast sausage, cooked: 60g")).toBe("Sausage, turkey, fresh, cooked");
+  });
+  it("jarred marinara or pasta sauce is spaghetti sauce, never the pasta dish; pasta with marinara is still the whole dish", () => {
+    for (const name of ["Marinara sauce", "Jarred marinara", "Pasta sauce", "Tomato basil pasta sauce", "Marinara pasta sauce", "Store-bought pasta sauce"]) {
+      expect(searchWordsOf(name), name).toEqual(["spaghetti", "sauce"]);
+    }
+    expect(searchWordsOf("Spaghetti with marinara")).toEqual(["pasta", "tomato", "sauce"]);
+    const list = cands("Pasta with sauce, NFS", "Spaghetti sauce", "Spaghetti sauce with meat");
+    expect(pick("Marinara sauce", list)).toBe("Spaghetti sauce");
+  });
+  it("salsa however it is described is red salsa", () => {
+    for (const name of ["Spicy salsa", "Chunky salsa", "Mild salsa", "Hot salsa"]) expect(searchWordsOf(name), name).toEqual(["salsa", "red"]);
+    expect(pick("Spicy salsa", cands(["Salsa, red", "Red salsa"], "Salsa verde or salsa, green"))).toBe("Salsa, red");
+  });
+  it("vegetables with no vegetable named are mixed vegetables; stir-fry ones the stir-fry mix", () => {
+    for (const name of ["Mixed vegetables", "Roasted vegetables", "Veggies", "Steamed mixed veggies", "Vegetable medley", "Frozen mixed vegetables"]) {
+      expect(searchWordsOf(name), name).toEqual(["mixed", "vegetables"]);
+    }
+    expect(searchWordsOf("Stir-fry vegetables")).toEqual(["asian", "fry", "vegetables"]);
+    // A named vegetable is never folded into the mix.
+    expect(searchWordsOf("Roasted root vegetables")).not.toEqual(["mixed", "vegetables"]);
+    const list = cands("Vegetables, mixed, canned, drained solids", "Classic mixed vegetables, frozen, cooked, no added fat", "Vegetables, mixed, frozen, unprepared");
+    expect(pick("Roasted vegetables", list, "Roasted vegetables: 150g")).toBe("Classic mixed vegetables, frozen, cooked, no added fat");
+  });
+  it("bone-in is how the piece is cut: bone-in chicken thighs are chicken thighs", () => {
+    expect(searchWordsOf("Bone-in chicken thighs")).toEqual(["chicken", "thighs"]);
+    expect(searchWordsOf("Chicken thighs (bone-in, skinless)")).toEqual(["chicken", "thighs"]);
+    const list = cands(["Chicken thigh, baked, broiled, or roasted, skin not eaten, from raw", "Chicken thigh, cooked (no skin)"], "Chicken, thigh, boneless, skinless, raw");
+    expect(pick("Bone-in chicken thighs", list, "Bone-in chicken thighs, cooked: 200g")).toBe("Chicken thigh, baked, broiled, or roasted, skin not eaten, from raw");
+  });
+  it("iced tea with lemon is plain iced tea (no calories); a flavoured bottled tea is sweetened unless it says diet", () => {
+    for (const name of ["Iced tea with lemon", "Iced tea with a slice of lemon", "Water with lime", "Unsweetened iced tea with lemon wedge"]) expect(isZeroCalorie(name), name).toBe(true);
+    expect(isZeroCalorie("Sweet tea with lemon")).toBe(false);
+    expect(searchWordsOf("Peach iced tea")).toEqual(["tea", "iced", "bottled", "black"]);
+    expect(searchWordsOf("Diet peach iced tea")).toEqual(["tea", "iced", "bottled", "black", "diet"]);
+    expect(parseIngredientLine("Peach iced tea: 350ml")).toEqual({ name: "Peach iced tea", grams: 350 });
+  });
+  it("breadcrumbs and panko are dry bread crumbs; ginger ale is read by the millilitre", () => {
+    expect(searchWordsOf("Breadcrumbs")).toEqual(["bread", "crumbs", "plain"]);
+    expect(searchWordsOf("Panko breadcrumbs")).toEqual(["bread", "crumbs", "plain"]);
+    expect(searchWordsOf("Italian breadcrumbs")).toEqual(["bread", "crumbs", "seasoned"]);
+    expect(checkLines(["Breadcrumbs: 20g"], { allergies: ["wheat or gluten"] }).length).toBeGreaterThan(0);
+    expect(parseIngredientLine("Ginger ale: 330ml")).toEqual({ name: "Ginger ale", grams: 330 });
+    expect(pick("Ginger ale", cands(["Soft drink, ginger ale", "Ginger ale soft drink"], "Whiskey and ginger ale", "Soft drink, ginger ale, diet"))).toBe("Soft drink, ginger ale");
+  });
+  it("halibut is the Atlantic and Pacific halibut unless the line says Greenland", () => {
+    const list = cands("Fish, halibut, Greenland, raw", "Fish, halibut, Atlantic and Pacific, raw", "Fish, halibut, greenland, cooked, dry heat", "Fish, halibut, Atlantic and Pacific, cooked, dry heat");
+    expect(pick("Halibut steak", list)).toBe("Fish, halibut, Atlantic and Pacific, raw");
+    expect(pick("Grilled halibut steak", list, "Grilled halibut steak: 170g")).toBe("Fish, halibut, Atlantic and Pacific, cooked, dry heat");
+    expect(pick("Greenland halibut", list)).toBe("Fish, halibut, Greenland, raw");
+  });
+});
+
+describe("more common foods, probe fixes (Code Chat on b3132346)", () => {
+  it("chicken breakfast sausage is USDA's turkey or chicken sausage; a chicken-and-apple sausage is not folded in", () => {
+    for (const name of ["Chicken breakfast sausage, cooked", "Chicken breakfast sausage (cooked)", "Chicken sausage links", "Breakfast chicken sausage"]) {
+      expect(searchWordsOf(name), name).toEqual(["turkey", "chicken", "sausage"]);
+    }
+    expect(searchWordsOf("Chicken and apple sausage")).not.toEqual(["turkey", "chicken", "sausage"]);
+    const list = cands("Turkey or chicken and pork sausage", "Turkey or chicken sausage", "Turkey or chicken sausage, reduced sodium");
+    expect(pick("Chicken breakfast sausage", list, "Chicken breakfast sausage, cooked: 130g")).toBe("Turkey or chicken sausage");
+  });
+  it("a veggie mix is mixed vegetables; a stir-fry veggie mix is the stir-fry mix", () => {
+    expect(searchWordsOf("Fajita veggie mix (bell peppers, onion, corn)")).toEqual(["mixed", "vegetables"]);
+    expect(searchWordsOf("Frozen veggie mix")).toEqual(["mixed", "vegetables"]);
+    expect(searchWordsOf("Fajita vegetables")).toEqual(["mixed", "vegetables"]);
+    expect(searchWordsOf("Stir fry veggie mix")).toEqual(["asian", "fry", "vegetables"]);
+  });
+  it("a diet soft drink has no calories; the regular one is priced", () => {
+    for (const name of ["Diet ginger ale", "Diet soda", "Coke Zero", "Club soda", "Seltzer"]) expect(isZeroCalorie(name), name).toBe(true);
+    expect(isZeroCalorie("Ginger ale")).toBe(false);
+  });
+  it("sweetened iced tea in any word order is the sugared tea; unsweetened never is", () => {
+    expect(searchWordsOf("Lemon iced tea, sweetened")).toEqual(["tea", "iced", "black", "sweetened", "sugar"]);
+    expect(searchWordsOf("Sweetened lemon iced tea")).toEqual(["tea", "iced", "black", "sweetened", "sugar"]);
+    expect(searchWordsOf("Unsweetened lemon iced tea")).not.toContain("sugar");
+  });
+  it("gluten-free breadcrumbs: there is no gluten-free crumbs record, so they are priced as plain crumbs", () => {
+    expect(searchWordsOf("Gluten-free breadcrumbs")).toEqual(["bread", "crumbs", "plain"]);
+  });
+});
+
+describe("more common foods, review fixes (Code Chat on 7f6704b6)", () => {
+  it("a dish that names another food is never priced as one of its parts: the aliases read the whole name", () => {
+    for (const name of ["Chicken sausage pasta", "Chicken fajita vegetables", "Chicken fajita veggies", "Quinoa and vegetable mix", "Rice and veggie mix", "Chicken stir fry vegetables", "Shrimp marinara", "Panko-crusted chicken"]) {
+      const words = searchWordsOf(name);
+      expect(words, name).not.toEqual(["turkey", "chicken", "sausage"]);
+      expect(words, name).not.toEqual(["mixed", "vegetables"]);
+      expect(words, name).not.toEqual(["asian", "fry", "vegetables"]);
+      expect(words, name).not.toEqual(["spaghetti", "sauce"]);
+      expect(words, name).not.toEqual(["bread", "crumbs", "plain"]);
+    }
+    // The single foods still read as before.
+    expect(searchWordsOf("Chicken breakfast sausage, cooked")).toEqual(["turkey", "chicken", "sausage"]);
+    expect(searchWordsOf("Chicken breakfast sausage (cooked)")).toEqual(["turkey", "chicken", "sausage"]);
+    expect(searchWordsOf("Chicken sausage patties")).toEqual(["turkey", "chicken", "sausage"]);
+    expect(searchWordsOf("Fajita veggie mix (bell peppers, onion, corn)")).toEqual(["mixed", "vegetables"]);
+    expect(searchWordsOf("Frozen stir-fry vegetables")).toEqual(["asian", "fry", "vegetables"]);
+    expect(searchWordsOf("Jarred marinara")).toEqual(["spaghetti", "sauce"]);
+    expect(searchWordsOf("Panko breadcrumbs")).toEqual(["bread", "crumbs", "plain"]);
+    expect(searchWordsOf("Cooked turkey breakfast sausage")).toEqual(["turkey", "sausage"]);
+  });
+  it("a tea sweetened with a zero-calorie sweetener is not sugared tea", () => {
+    for (const name of ["Iced tea (sweetened with stevia)", "Iced tea sweetened with Splenda", "Sweet tea (sugar-free)", "Iced tea with monk fruit"]) {
+      expect(searchWordsOf(name), name).not.toContain("sugar");
+    }
+    expect(isZeroCalorie("Iced tea (sweetened with stevia)")).toBe(true);
+    expect(searchWordsOf("Iced tea, sweetened")).toContain("sugar");
+  });
+  it("a plain or flavoured seltzer has no calories; a hard seltzer does", () => {
+    for (const name of ["Lime seltzer", "Flavored seltzer", "Flavoured sparkling water", "Lemon sparkling water"]) expect(isZeroCalorie(name), name).toBe(true);
+    for (const name of ["Hard seltzer", "Juice spritzer", "Tonic water"]) expect(isZeroCalorie(name), name).toBe(false);
   });
 });
