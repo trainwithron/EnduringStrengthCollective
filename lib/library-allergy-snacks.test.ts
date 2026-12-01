@@ -183,8 +183,8 @@ describe("rice cakes are counted as rice cakes (a bare 'cake' is a gluten word)"
     const offered = days28.slice(0, 7).flatMap((d) => week[d].flatMap((m) => m.options.map((o) => o.recipeId)));
     expect(offered.some((id) => /rice_cakes/.test(id)), "a rice-cake meal is on the week").toBe(true);
     for (const d of days28.slice(0, 7)) expect(checkPlanAgainstPreferences({ daily: entriesFromMeals(week[d]) as MealEntryPayload[] }, rules), d).toEqual([]);
-    // And "3 cake(s)" is what the check used to trip on.
-    expect(checkLines(["Plain Rice Cakes: 3 cake(s)"], rules).length).toBeGreaterThan(0);
+    // "3 cake(s)" used to trip the check; with the gluten-oats guard (5631cd0b) the count unit after a rice-cake line is skipped too, so both forms pass.
+    expect(checkLines(["Plain Rice Cakes: 3 cake(s)"], rules)).toEqual([]);
     expect(checkLines(["Plain Rice Cakes: 3 rice cakes"], rules)).toEqual([]);
   });
 });
