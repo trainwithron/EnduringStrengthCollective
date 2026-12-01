@@ -160,6 +160,115 @@ describe("fix 10: 'more X', 'extra X', 'add X' are likes", () => {
   });
 });
 
+// Code Chat's review of 5b0c5797 (H1-H4 and LOW): every phrasing through ALL THREE readers. `a` allergies, `d` dislikes, `diet`, `l` likes from the note reader; `kind` is where
+// "Rebuild with their requests" files the piece. The client retry saves a + d as foods avoided and l as likes, so a restriction can never land in its likes.
+type Row = { t: string; a?: string[]; d?: string[]; diet?: string; l?: string[]; kind: "restriction" | "favorite" };
+const R = (t: string, o: Omit<Row, "t" | "kind"> = {}): Row => ({ t, kind: "restriction", ...o });
+const F = (t: string, o: Omit<Row, "t" | "kind"> = {}): Row => ({ t, kind: "favorite", ...o });
+const PHRASES: Row[] = [
+  // H1: like-wording around avoid / skip
+  R("needs to avoid shellfish", { a: ["shellfish"] }),
+  R("wants to avoid dairy", { a: ["dairy"] }),
+  R("would like to avoid soy", { a: ["soy"] }),
+  R("prefers to skip red meat", { d: ["red meat"] }),
+  R("prefers no dairy", { a: ["dairy"] }),
+  // H2: except / other than / apart from / besides
+  R("loves seafood except shrimp", { d: ["shrimp"], l: ["seafood"] }),
+  R("likes everything except fish", { a: ["fish"] }),
+  R("likes chicken other than wings", { d: ["wings"], l: ["chicken"] }),
+  R("eats anything apart from eggs", { a: ["egg"] }),
+  R("happy with anything besides peanuts", { a: ["peanut"] }),
+  // LOW: one food of a group they like is that food only
+  R("likes fish but not salmon", { d: ["salmon"], l: ["fish"] }),
+  // H3: wordings LEAD missed
+  R("she can't do dairy", { a: ["dairy"] }),
+  R("does not tolerate dairy", { a: ["dairy"] }),
+  R("dairy makes her sick", { a: ["dairy"] }),
+  R("dairy upsets her stomach", { a: ["dairy"] }),
+  R("keep it dairy free", { a: ["dairy"] }),
+  R("stay away from pork", { d: ["pork"] }),
+  R("steers clear of soy", { a: ["soy"] }),
+  R("eats no meat", { diet: "vegetarian" }),
+  R("doesn't eat meat", { diet: "vegetarian" }),
+  R("dairy is a problem for her", { a: ["dairy"] }),
+  // H4: the pieces the rebuild filed as favorites
+  R("has to avoid peanuts", { a: ["peanut"] }),
+  R("must avoid gluten", { a: ["wheat or gluten"] }),
+  R("can't do eggs", { a: ["egg"] }),
+  R("intolerant of lactose", { a: ["dairy"] }),
+  R("anaphylactic to peanuts", { a: ["peanut"] }),
+  R("epipen for peanuts", { a: ["peanut"] }),
+  R("EpiPen for tree nuts", { a: ["tree nut"] }),
+  // fix 1 forms and conditions
+  R("celiac", { a: ["wheat or gluten"] }),
+  R("coeliac", { a: ["wheat or gluten"] }),
+  R("GF", { a: ["wheat or gluten"] }),
+  R("gluten-free", { a: ["wheat or gluten"] }),
+  R("dairy-free", { a: ["dairy"] }),
+  R("lactose-free", { a: ["dairy"] }),
+  R("egg-free", { a: ["egg"] }),
+  R("nut-free", { a: ["peanut", "tree nut"] }),
+  R("peanut-free", { a: ["peanut"] }),
+  R("tree-nut-free", { a: ["tree nut"] }),
+  R("shellfish-free", { a: ["shellfish"] }),
+  R("soy-free", { a: ["soy"] }),
+  R("plant-based", { diet: "vegan" }),
+  R("vegetarian", { diet: "vegetarian" }),
+  R("kosher", { d: ["pork", "shellfish"] }),
+  // the existing ways of saying no
+  R("no fish", { a: ["fish"] }),
+  R("not fish", { a: ["fish"] }),
+  R("no seafood", { a: ["fish", "shellfish"] }),
+  R("don't like mushrooms", { d: ["mushrooms"] }),
+  R("hate olives", { d: ["olives"] }),
+  R("I'm allergic to shellfish", { a: ["shellfish"] }),
+  R("she's allergic to peanuts", { a: ["peanut"] }),
+  R("skip the bread", { a: ["wheat or gluten"] }),
+  R("no nuts and eggs", { a: ["egg", "peanut", "tree nut"] }),
+  R("more chicken and no fish", { a: ["fish"], l: ["chicken"] }),
+  R("likes beef but no salmon", { a: ["fish"], l: ["beef"] }),
+  // fix 10: asking for more is a like
+  F("more chicken", { l: ["chicken"] }),
+  F("more chicken please", { l: ["chicken"] }),
+  F("extra rice", { l: ["rice"] }),
+  F("add salmon", { l: ["salmon"] }),
+  F("lots of veggies", { l: ["veggies"] }),
+  F("wants to eat more fish", { l: ["fish"] }),
+  F("loves Mexican food", { l: ["mexican food"] }),
+];
+
+describe("Code Chat review: every phrasing through the note, the client retry and the rebuild split", () => {
+  it(`has ${PHRASES.length} phrasings (44 or more)`, () => expect(PHRASES.length).toBeGreaterThanOrEqual(44));
+  for (const row of PHRASES) {
+    it(row.t, () => {
+      // 1. the note (the coach's restrictions note, and the AI route's own read of it)
+      const note = rulesFromTypedText(row.t);
+      expect([...note.allergies].sort(), "allergies").toEqual([...(row.a ?? [])].sort());
+      expect([...note.dislikes].sort(), "dislikes").toEqual([...(row.d ?? [])].sort());
+      expect(note.dietType, "diet").toBe(row.diet ?? null);
+      expect(note.likes, "likes").toEqual(row.l ?? []);
+      // 2. the client retry: what it saves as liked never says a food is out, and every restriction is saved as avoided
+      const retry = readRetryNote(row.t);
+      expect(retry.ok).toBe(true);
+      if (retry.ok) {
+        expect(retry.likes).toEqual(row.l ?? []);
+        for (const l of retry.likes) expect(isRestrictionFragment(l), `like "${l}"`).toBe(false);
+        expect([...retry.dislikes].sort()).toEqual([...new Set([...(row.a ?? []), ...(row.d ?? [])])].sort());
+      }
+      // 3. "Rebuild with their requests": a restriction goes into the note whole, never into favorites
+      const split = splitRequests(row.t);
+      if (row.kind === "restriction") expect(split).toEqual({ restrictions: row.t, favorites: "" });
+      else {
+        expect(split.restrictions).toBe("");
+        expect(split.favorites.length).toBeGreaterThan(0);
+      }
+    });
+  }
+  it("bare foods and cuisines asked for stay favorites", () => {
+    for (const t of ["salmon", "Mexican", "quick breakfasts", "free range eggs", "steak and sweet potato"]) expect(splitRequests(t).restrictions, t).toBe("");
+  });
+});
+
 describe("fix 14: kosher and halal", () => {
   it("kosher is no pork and no shellfish; halal is no pork and no alcohol", () => {
     const k = rulesFromTypedText("kosher");
