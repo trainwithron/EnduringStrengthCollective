@@ -136,7 +136,7 @@ async function searchWithState(search: Search, words: string[], state: FoodState
 
 async function candidatesFor(search: Search, name: string, state: FoodState | null): Promise<Candidate[]> {
   const words = searchWordsOf(name);
-  const method = COOKING_METHODS.find((m) => new RegExp(`\\b${m}\\b`, "i").test(name)) ?? null;
+  const method = COOKING_METHODS.find((m) => new RegExp(`\\b${m}\\b`, "i").test(name.replace(/\bair[- ]?fri(?:ed|er)\b/gi, "roasted"))) ?? null;
   return words.length === 0 ? [] : searchWithState(search, words, state, 1, method);
 }
 
@@ -174,7 +174,7 @@ async function verifyIngredientLine(search: Search, rawLine: string): Promise<Ve
   // Water, ice, plain coffee or tea: no calories and never searched (the search finds "Water convolvulus" for water).
   if (isZeroCalorie(written.name)) return emptyLine(rawLine, written.name, written.grams, true);
   // "Coffee with cream: 240ml": the coffee is free and the cream is a splash, so the line is priced as the splash (never 240 ml of cream).
-  const addIn = drinkAddIn(written.name);
+  const addIn = drinkAddIn(written.name, written.grams);
   const read = addIn ? { ...written, name: addIn.name, grams: addIn.grams, state: null, stateStated: false } : written;
   const minor = isMinorIngredient(read.name, read.grams);
   if (read.grams === null) return emptyLine(rawLine, read.name, null, minor);

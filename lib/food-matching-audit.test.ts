@@ -395,3 +395,41 @@ describe("last probe fixes", () => {
     expect(pick("Cheese gnocchi", gnocchi)).toBe("Gnocchi, cheese");
   });
 });
+
+// Polish after Code Chat's last probe (Nov 30).
+describe("polish", () => {
+  it("scrambled eggs are the cooked scrambled egg, never the frozen mixture or an omelet", () => {
+    // The cooking word is searched on its own ("scrambled"), with the plain whole egg.
+    expect(searchWordsOf("Scrambled eggs")).toEqual(["egg", "whole"]);
+    const eggs = cands("Eggs, scrambled, frozen mixture", "Egg omelet or scrambled egg, NS as to fat", "Egg, whole, cooked, scrambled");
+    expect(pick("Scrambled eggs", eggs, "Scrambled eggs: 100g")).toBe("Egg, whole, cooked, scrambled");
+  });
+  it("iced coffee with milk carries a latte share of milk; hot coffee a splash", () => {
+    expect(drinkAddIn("Iced coffee with milk", 300)).toEqual({ name: "milk", grams: 75 });
+    expect(drinkAddIn("Iced coffee with milk", 500)).toEqual({ name: "milk", grams: 90 });
+    expect(drinkAddIn("Iced coffee with oat milk", 200)).toEqual({ name: "oat milk", grams: 60 });
+    expect(drinkAddIn("Coffee with milk", 240)).toEqual({ name: "milk", grams: 30 });
+  });
+  it("a steak is beef unless the line names another meat", () => {
+    const steaks = cands("Pork, steak, lean only eaten", "Beef, steak, strip, lean only eaten");
+    expect(pick("Grilled steak", steaks, "Grilled steak: 170g")).toBe("Beef, steak, strip, lean only eaten");
+    expect(pick("Grilled steak", cands("Pork, steak, lean only eaten"), "Grilled steak: 170g")).toBeNull();
+    expect(pick("Pork steak", steaks, "Pork steak: 170g")).toBe("Pork, steak, lean only eaten");
+  });
+  it("air-fried is read as roasted: never the fried, coated record", () => {
+    const chicken = cands("Chicken breast, fried, coated, prepared skinless, coating eaten, from raw", "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw");
+    expect(pick("Air-fried chicken breast", chicken, "Air-fried chicken breast: 150g")).toBe("Chicken breast, baked, broiled, or roasted, skin not eaten, from raw");
+  });
+  it("latte, cappuccino and the creams are their own records, read by the millilitre", () => {
+    expect(parseIngredientLine("Latte: 350ml")).toEqual({ name: "Latte", grams: 350 });
+    expect(parseIngredientLine("Heavy cream: 15ml")).toEqual({ name: "Heavy cream", grams: 15 });
+    const lattes = cands(["Coffee, Latte", "Latte coffee"], "Coffee, Latte, nonfat", "Coffee, Latte, decaffeinated");
+    expect(pick("Latte", lattes)).toBe("Coffee, Latte");
+    expect(pick("Nonfat latte", lattes)).toBe("Coffee, Latte, nonfat");
+    expect(pick("Cappuccino", cands("Coffee, Cappuccino, nonfat", ["Coffee, Cappuccino", "Cappuccino coffee"]))).toBe("Coffee, Cappuccino");
+    const creams = cands("Cream, sour, cultured", ["Cream, heavy", "Heavy cream"], ["Cream, half and half", "Half and half cream"], ["Cream, light", "Light cream"]);
+    expect(pick("Cream", creams)).not.toBe("Cream, sour, cultured");
+    expect(pick("Heavy cream", creams)).toBe("Cream, heavy");
+    expect(pick("Half and half", creams)).toBe("Cream, half and half");
+  });
+});

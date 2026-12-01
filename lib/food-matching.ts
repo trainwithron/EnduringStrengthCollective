@@ -32,7 +32,7 @@ const KG_RE = /(\d+(?:\.\d+)?)\s*kg\b/i;
 const ML_RE = /(\d+(?:\.\d+)?)\s*(?:ml|millilit(?:er|re)s?)\b/i;
 
 // Liquids whose millilitres are (close enough to) their grams. An oil or a syrup is not watery: its millilitres are converted by its density.
-const WATERY_LIQUID = /\b(?:water|milk|broth|stock|juice|coffee|tea|kombucha|vinegar|soy sauce|tamari|aminos|sauce|kefir|smoothie|soda|seltzer|lemonade|beverage|drink|shake|egg whites?)\b/i;
+const WATERY_LIQUID = /\b(?:water|milk|broth|stock|juice|coffee|tea|kombucha|vinegar|soy sauce|tamari|aminos|sauce|kefir|smoothie|soda|seltzer|lemonade|beverage|drink|shake|egg whites?|latte|cappuccino|mocha|espresso|americano|macchiato|cold brew|cream|half and half|creamer)\b/i;
 const LIQUID_DENSITY: [RegExp, number][] = [
   [/\boil\b/i, 0.92],
   [/\bhoney\b/i, 1.42],
@@ -212,6 +212,8 @@ const NAME_ALIASES: [RegExp, string][] = [
   // Whey, or a protein powder the line does not say is plant based ("Vanilla Protein Powder"): the whey record (and it reads as dairy).
   [/\bwhey\b|\bprotein powder\b/i, "whey protein powder"],
   [/\bwater ?chestnuts?\b/i, "waterchestnuts"],
+  // Scrambled eggs are USDA's "Egg, whole, cooked, scrambled" (never the frozen mixture or an omelet).
+  [/^\s*scrambled eggs?\s*$|^\s*eggs?,? scrambled\s*$/i, "egg whole cooked scrambled"],
   // Sweet tea is tea brewed with sugar (about 80 kcal a glass), never plain tea.
   [/\bsweet(?:ened)? (?:iced )?tea\b/i, "tea iced black sweetened sugar"],
   // Pasta in a tomato sauce is USDA's "Pasta with tomato-based sauce", priced as the whole dish (never the sauce alone).
@@ -370,7 +372,7 @@ export function candidateState(description: string, plainName?: string | null): 
 const GROUP_HEADS = new Set([
   "fish", "seeds", "seed", "nuts", "nut", "beverages", "beverage", "cereals", "cereal", "crustaceans", "mollusks", "spices", "spice", "oil", "oils",
   "beef", "pork", "lamb", "veal", "chicken", "turkey", "game meat", "cheese", "yogurt", "milk", "beans", "peppers", "squash", "lettuce", "cabbage",
-  "sweeteners", "syrups", "nutritional powder mix", "protein supplement", "tomatoes", "mushrooms", "onions", "greens", "egg", "snacks",
+  "sweeteners", "syrups", "nutritional powder mix", "protein supplement", "tomatoes", "mushrooms", "onions", "greens", "egg", "snacks", "coffee", "tea",
 ]);
 
 const BABY_FOOD = /\bbaby ?food\b|\bbabyfood\b|\btoddler\b|\binfant\b|\bstage \d\b/;
@@ -393,6 +395,11 @@ const PREP_WORDS: [RegExp, number][] = [
   // A substitute or a flavoured product is another food ("Bacon, meatless" for bacon, "Soy milk, chocolate" for soy milk).
   [/\b(?:meatless|imitation|vegetarian|meat substitute|substitute|analog)\b/, 4],
   [/\b(?:chocolate|flavored|flavou?rs?)\b/, 2.5],
+  // Decaf only when the line says so.
+  [/\bdecaffeinated\b|\bdecaf\b/, 1],
+  // Sour cream is not cream; a frozen egg mixture is not scrambled eggs.
+  [/\bsour\b/, 4],
+  [/\bfrozen mixture\b|\bmixture\b/, 3],
   // A sweet coating ("Almonds, honey roasted") only when the line says so.
   [/\b(?:honey roasted|candied|sugared|caramel(?:ized)?|maple|yogurt covered|glazed)\b/, 3],
   // A lighter or other-grain version is chosen only when the line says so ("Spaghetti sauce, fat free" is not marinara sauce).
@@ -460,6 +467,9 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   const q = new Set(queryWords.map(destem));
   // Bacon and sausage are pork unless the line names another meat: "Pork bacon" is plain bacon.
   const otherMeat = ["turkey", "beef", "chicken", "canadian", "lamb", "veal", "meatless"].some((w) => q.has(w));
+  // A steak the line does not say is another meat is beef ("Grilled steak" is never "Pork, steak").
+  const NON_BEEF = ["pork", "lamb", "veal", "turkey", "chicken", "fish", "tuna", "salmon", "swordfish", "ham", "venison", "bison", "elk", "tofu", "cauliflower"];
+  const steakNotBeef = q.has("steak") && !NON_BEEF.some((w) => q.has(w)) && NON_BEEF.some((w) => new RegExp(`\\b${w}\\b`, "i").test(`${c.description} ${c.plainName ?? ""}`));
   if ((q.has("bacon") || q.has("sausage")) && !otherMeat) q.add("pork");
   const allWords = new Set([...lowerWords(desc), ...lowerWords(plain)]);
   const score = c.searchScore ?? (q.size === 0 ? 0 : [...q].filter((w) => allWords.has(w)).length / q.size);
@@ -483,11 +493,13 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
     const group = groupFirst(firstSegment(name)) ? new Set(lowerWords(firstSegment(name))) : new Set<string>();
     return lowerWords(namingSegment(name)).filter((w) => !q.has(w) && !generic.has(w) && !group.has(w) && !/^\d/.test(w));
   };
-  const extraIn = (name: string): number => (name ? extraWords(name).length : Infinity);
+  // A group word anywhere in the name ("Latte coffee") adds nothing to count.
+  const extraIn = (name: string): number => (name ? extraWords(name).filter((w) => !GROUP_HEADS.has(w)).length : Infinity);
   // The everyday name, when the record has one, is the name a person means ("Farmer's cottage cheese" adds "farmer's" to cottage cheese).
   const extra = plain ? extraIn(plain) : extraIn(desc);
 
-  const queryText = queryName.toLowerCase();
+  // Air-frying is dry oven-style heat: read as roasted (never the fried, coated records).
+  const queryText = queryName.toLowerCase().replace(/\bair[- ]?fri(?:ed|er)\b/g, "roasted");
   // A mixed dish is never a single food (review fix, Nov 30: "Brown rice (dry)" was priced as "Beans and brown rice"): the record's own name
   // joins another food ("and", "with") or names another food the line did not ask for. Judged on the USDA name and on the everyday name: a
   // record is mixed only when both are.
@@ -601,7 +613,7 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   const same = (a: FoodState | null, b: FoodState | null) => a === b || (grain && ((a === "raw" && b === "dry") || (a === "dry" && b === "raw")));
   const close = (a: FoodState, b: FoodState | null) => (a === "cooked" && b === "canned") || (a === "canned" && b === "cooked");
   // Baby food and infant formula are never what a meal line means ("Coconut Aminos" is not "Infant formula, amino acids").
-  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || addsMain || fatConflict || halfDish || porkDefault || otherDish || variantConflict || roastedLegume ||
+  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || addsMain || fatConflict || halfDish || porkDefault || otherDish || variantConflict || roastedLegume || steakNotBeef ||
     // A line that asks for it sweetened never takes the unsweetened record.
     (/\bsweet(?:ened)?\b/.test(`${queryText} ${aliasOf(queryName).toLowerCase()}`) && !/\bunsweetened\b/.test(queryText) && /\bunsweetened\b/i.test(desc));
   prep += 1.5 * dishExtras - (porkPreferred ? 1.25 : 0);
@@ -673,14 +685,16 @@ const seasoningWords = (name: string): string[] =>
 
 // "Coffee with cream", "Tea with milk": the drink has no calories, and what goes in it is a splash, never the whole cup. Returns the add-in
 // and its usual amount (a splash of cream or creamer 15 g, of milk 30 g, a teaspoon of sugar or honey 4 to 7 g), or null for any other line.
-export function drinkAddIn(name: string): { name: string; grams: number } | null {
-  const m = name.trim().match(/^(?:black |hot |iced |brewed )?(?:coffee|tea|espresso|americano)\s+(?:with|w\/|&|and|\+)\s+(.+)$/i);
+// An iced coffee with milk is latte style: about a quarter of the glass is milk (60 to 90 g), not a splash.
+export function drinkAddIn(name: string, drinkGrams: number | null = null): { name: string; grams: number } | null {
+  const m = name.trim().match(/^(black |hot |iced |brewed )?(?:coffee|tea|espresso|americano)\s+(?:with|w\/|&|and|\+)\s+(.+)$/i);
   if (!m) return null;
-  const addIn = m[1].trim();
+  const iced = /iced/i.test(m[1] ?? "");
+  const addIn = m[2].trim();
   // Plain "cream" in coffee is light (coffee) cream, never sour cream.
   if (/^\s*cream\s*$/i.test(addIn)) return { name: "light cream", grams: 15 };
   if (/\b(?:cream|creamer|half[- ]and[- ]half|half & half)\b/i.test(addIn)) return { name: addIn, grams: 15 };
-  if (/\bmilk\b/i.test(addIn)) return { name: addIn, grams: 30 };
+  if (/\bmilk\b/i.test(addIn)) return { name: addIn, grams: iced ? Math.round(Math.min(90, Math.max(60, (drinkGrams ?? 300) * 0.25))) : 30 };
   if (/\bhoney\b/i.test(addIn)) return { name: addIn, grams: 7 };
   if (/\bsugar\b/i.test(addIn)) return { name: addIn, grams: 4 };
   return null;
