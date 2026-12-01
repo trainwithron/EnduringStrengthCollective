@@ -2,10 +2,12 @@
 // sides add, the scaler checks what the meal really contains (every shown line, from the food table) and re-aims the formula at a corrected target, a few passes at
 // most. A recipe that still cannot land inside the tolerance for THIS target is skipped for that slot (null), never shown.
 import { mealMacros, ZERO_MACROS, type Macros } from "./macros";
+import { applyPortionLimits } from "./portions";
 import { checkTolerance, missScore, type SlotTarget } from "./tolerance";
 import { isIngredient, type TemplateIngredient, type TemplateItem, type TemplateRecipe } from "./types";
 
-export const MAX_PASSES = 8;
+// A capped or floored food takes a few more passes to re-aim around.
+export const MAX_PASSES = 12;
 // The farthest the formula may be re-aimed from the slot's target (as a share of the target) before the meal is skipped.
 export const MAX_DRIFT = 0.75;
 
@@ -44,7 +46,9 @@ export function scaleTemplate(recipe: TemplateRecipe, target: SlotTarget): Scale
   for (let pass = 1; pass <= MAX_PASSES; pass++) {
     let items: TemplateItem[];
     try {
-      items = normalize(recipe.build(aim.p, aim.c, aim.f));
+      // Every line held to a sensible portion for one sitting (portions.ts) BEFORE the meal is measured, so the re-aim below makes the dish's
+      // other parts carry what a capped (or floored) food no longer does.
+      items = normalize(applyPortionLimits(recipe, recipe.build(aim.p, aim.c, aim.f)));
     } catch {
       return null;
     }

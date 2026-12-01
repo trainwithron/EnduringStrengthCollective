@@ -33,11 +33,18 @@ function bestPasses(r: TemplateRecipe): number {
 }
 
 describe("the library is what the old app had", () => {
-  it("has 69 recipes (Ron's 66 plus 3 added): 21 breakfast, 19 lunch, 19 dinner, 10 snack, unique ids", () => {
-    expect(RECIPES).toHaveLength(69);
+  it("has 103 recipes (Ron's 66, 3 added in the port, 34 added after the meal audit): 27 breakfast, 28 lunch, 28 dinner, 20 snack, unique ids", () => {
+    expect(RECIPES).toHaveLength(103);
     const count = (slot: string) => RECIPES.filter((r) => r.slot === slot).length;
-    expect([count("breakfast"), count("lunch"), count("dinner"), count("snack")]).toEqual([21, 19, 19, 10]);
-    expect(new Set(RECIPES.map((r) => r.id)).size).toBe(69);
+    expect([count("breakfast"), count("lunch"), count("dinner"), count("snack")]).toEqual([27, 28, 28, 20]);
+    expect(new Set(RECIPES.map((r) => r.id)).size).toBe(103);
+  });
+  it("the meal audit's additions give a vegan client at least five dishes and a keto client at least four for every meal", () => {
+    const n = (slot: "breakfast" | "lunch" | "dinner" | "snack", diet: "vegan" | "keto") => templatesFor(slot, diet).length;
+    for (const slot of ["breakfast", "lunch", "dinner", "snack"] as const) {
+      expect(n(slot, "vegan"), `vegan ${slot}`).toBeGreaterThanOrEqual(5);
+      expect(n(slot, "keto"), `keto ${slot}`).toBeGreaterThanOrEqual(4);
+    }
   });
   it("every recipe has a name, at least one real diet, keywords and a slot", () => {
     for (const r of RECIPES) {
@@ -196,13 +203,20 @@ function bestPassesForDiet(r: TemplateRecipe, diet: (typeof DIET_TYPES)[number])
 // The NY strip breakfast lands on the low-carb shape (its fat now matches its protein, so it no longer fits the standard shape).
 const NY_TARGET = gridFor("low_carb", "breakfast")[2];
 
+// Meal audit, Nov 30 (item 9): every portion is now held to a sensible amount for one sitting and a dish always serves a real portion of the food it is named after (portions.ts),
+// so a few dishes that used to land only with a token portion are narrower: the tempeh oat bowl and buddha bowl no longer land with 9 g of rice or a token of quinoa, and the
+// two ribeye-and-potato dinners are switched off (disabled.ts). Two of the added dishes are narrow by design (a sweet-potato bowl at the smallest sizes, an egg scramble that
+// always serves a real avocado on the smallest keto breakfast).
 const KNOWN_NARROW = [
+  "b_tempeh_oat_bowl_vegan|vegan|2",
+  "b_tempeh_oat_bowl_vegan|vegetarian|2",
+  "l_tempeh_quinoa_buddha_bowl_vegan|vegan|2",
+  "l_tempeh_quinoa_buddha_bowl_vegan|vegetarian|2",
   "l_ground_beef_cabbage_bowl_keto|omnivore|0",
-  "d_ribeye_potatoes|omnivore|0",
-  "d_ribeye_potatoes|paleo|0",
-  "d_flank_steak_butter_carnivore|keto|2",
-  "d_ribeye_sweet_potato_steakhouse|omnivore|0",
-  "d_ribeye_sweet_potato_steakhouse|paleo|0",
+  "d_flank_steak_butter_carnivore|keto|1",
+  "l_tempeh_edamame_sweet_potato_vegan|vegan|2",
+  "l_tempeh_edamame_sweet_potato_vegan|vegetarian|2",
+  "b_spinach_avocado_scramble_keto|keto|2",
 ];
 
 describe("what lands inside the tolerance (calories and protein 10 percent, protein never under 90 percent, carbs and fat 15 percent or a small allowance)", () => {
@@ -292,14 +306,44 @@ describe("what lands inside the tolerance (calories and protein 10 percent, prot
 // Combinations (diet, slot, target shape, size) where NO enabled recipe lands. These are real gaps in the starter library, listed so they are known and reviewed; the
 // builder fills such a slot with the coach's own recipes or offers the AI top-up. The list must match exactly: a new recipe that closes a gap, or a change that opens
 // one, fails this test until the list is updated on purpose.
+//
+// Meal audit, Nov 30: with every portion held to one sitting (no 646 g of melon, 400 g of raw potato or 9 g of the dish's own avocado), the biggest paleo high-carb sizes
+// (1.6 and 2 times a normal meal: 130 to 180 g of carbs in one paleo meal) and some pescatarian sizes no longer land; they used to land only with those portions. The added
+// vegan, keto and two-carb-source dishes (recipes-added.ts) close the vegan four-meal day, the vegan snack and the paleo high-carb gaps at everyday sizes.
 const KNOWN_GAPS = [
+  "vegetarian|lunch|light|0.6",
   "vegan|breakfast|high_protein|0.6",
   "vegan|breakfast|high_protein|0.8",
   "vegan|breakfast|high_protein|1",
   "vegan|breakfast|high_protein|1.25",
   "vegan|breakfast|high_protein|1.6",
   "vegan|breakfast|high_protein|2",
-  "vegan|snack|high_protein|0.6",
+  "vegan|lunch|light|0.6",
+  "vegan|snack|high_protein|2",
+  "paleo|breakfast|standard|2",
+  "paleo|breakfast|high_carb|1.6",
+  "paleo|breakfast|high_carb|2",
+  "paleo|lunch|standard|2",
+  "paleo|lunch|high_carb|1.6",
+  "paleo|lunch|high_carb|2",
+  "paleo|dinner|high_carb|1.6",
+  "paleo|dinner|high_carb|2",
+  "paleo|snack|high_carb|1.6",
+  "paleo|snack|high_carb|2",
+  "paleo|snack|high_protein|2",
+  "pescatarian|lunch|standard|2",
+  "pescatarian|lunch|low_carb|0.6",
+  "pescatarian|lunch|high_carb|2",
+  "pescatarian|lunch|high_protein|0.6",
+  "pescatarian|lunch|light|0.6",
+  "pescatarian|dinner|standard|2",
+  "pescatarian|dinner|low_carb|1.25",
+  "pescatarian|dinner|low_carb|1.6",
+  "pescatarian|dinner|low_carb|2",
+  "pescatarian|dinner|high_protein|0.6",
+  "pescatarian|dinner|high_protein|0.8",
+  "pescatarian|dinner|light|0.6",
+  "pescatarian|dinner|light|0.8",
   "pescatarian|snack|standard|1.6",
   "pescatarian|snack|standard|2",
   "pescatarian|snack|low_carb|0.6",
@@ -313,9 +357,9 @@ const KNOWN_GAPS = [
   "pescatarian|snack|light|0.8",
 ];
 
-// (slot | shape | size | meals) where an everyday omnivore has fewer than three meals (two on the high-protein and light shapes). All are snacks: the jerky snacks no longer land
-// with USDA-accurate jerky.
-const KNOWN_OMNIVORE_THIN: string[] = [];
+// (slot | shape | size | meals) where an everyday omnivore has fewer than three meals (two on the high-protein and light shapes). Meal audit, Nov 30: with every portion held
+// to one sitting, the biggest high-carb lunch (180 g of carbs) has one dish (two carb sources), the biggest low-carb dinners two, and the smallest low-carb snack two.
+const KNOWN_OMNIVORE_THIN: string[] = ["lunch|high_carb|2|1", "dinner|low_carb|1.6|2", "dinner|low_carb|2|2", "snack|low_carb|0.6|2"];
 
 describe("coverage: which diets and slots the starter library can fill", () => {
   it("the gaps are exactly the known ones", () => {
@@ -457,7 +501,6 @@ describe("tags: allergens and diets are worked out from what is in the recipe", 
       d_chicken_thigh_root_veg: "Preparation: Chop carrots and beets, toss in olive oil, and roast at 400\u00b0F. Bake skinless chicken thighs alongside until golden brown.",
       s_string_cheese_jerky_apple: "Preparation: Ready-to-eat snack pack. Pair string cheese with beef jerky, hard-boiled egg whites, pumpkin seeds, and fresh apple slices.",
       s_cantaloupe_jerky: "Preparation: Ready-to-eat snack. Pair savory beef jerky and hard-boiled egg whites with sweet cantaloupe slices and pumpkin seeds.",
-      d_ribeye_potatoes: "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
     };
     for (const [id, sentence] of Object.entries(full)) expect([...preps(id)], id).toContain(sentence);
     // And a size where the avocado is left out no longer tells the cook to slice one.

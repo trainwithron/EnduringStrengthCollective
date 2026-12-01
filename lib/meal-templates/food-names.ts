@@ -131,6 +131,22 @@ export const EXTRA_NAME_TO_KEY: Record<string, FoodKey> = {
   "Chuck Roast, Trimmed": "chuck_roast_trimmed",
   "Raw Macadamia Nuts": "macadamia_raw",
   "White Fish (Cod)": "white_fish",
+  // Added with the vegan and keto recipes (meal audit, Nov 30): foods already in the USDA food table that no recipe printed before.
+  "Unsweetened Soy Milk": "milk_soy_unsweet",
+  "Unsweetened Almond Milk": "milk_almond_unsweet",
+  "Pea Protein Isolate": "pea_protein",
+  "Lentils (Cooked)": "lentils_cooked",
+  "Chickpeas (Cooked)": "chickpeas_cooked",
+  "Edamame": "edamame",
+  "Brown Rice (Dry)": "brown_rice_dry",
+  "Romaine Lettuce": "romaine_lettuce",
+  "Green Beans": "green_beans_raw",
+  "Cauliflower Florets": "cauliflower_raw",
+  "Pork Chop": "pork_chop",
+  "Pork Shoulder Roast": "pork_roast",
+  "93/7 Ground Turkey": "ground_turkey_93_7",
+  "Bok Choy": "bok_choy_raw",
+  "Grapes": "grapes_raw",
 };
 
 // Quick, sugar-heavy carbs offered as a swap only on a training day.
