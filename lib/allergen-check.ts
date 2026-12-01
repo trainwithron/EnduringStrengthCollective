@@ -47,6 +47,8 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
     "avena", "avoine", "haferflocken", "hafer", "brot", "vollkornbrot", "brotchen", "cebada", "trigo", "orge", "gerste", "ble", "farina", "weizen", "dinkel", "roggen", "segale",
     "orzo", "pan integral", "pan de molde", "pan blanco", "pan tostado", "pan rallado", "pain complet", "pain de mie", "pain grille", "pane", "harina",
     "musli", "aveia", "pan con",
+    // pastry, wrappers and the like (made with wheat flour)
+    "pastry", "puff pastry", "phyllo", "filo", "spring roll", "spring roll wrapper", "wonton", "wonton wrapper", "dumpling wrapper", "mcmuffin",
     // cereals and crispbreads made with wheat, barley or malt, and a sandwich (it has bread)
     "shreddies", "ryvita", "wheaties", "grape nuts", "special k", "corn flake", "rice krispie", "weetabix", "sandwich", "sandwich bread",
     // crumbles, crisps and cobblers are made with flour or oats ("crumble the tofu" and feta crumbles are safe phrases). The longer terms let a label cover the whole dish name.
@@ -357,6 +359,7 @@ function rewriteGluten(own: string): string {
   t = t.replace(/\b(?:pan[\s-]*)?crumble(?=\s+(?:the\s+)?(?:and pan|tofu|tempeh|feta|goat cheese|blue cheese|cheese|bacon)\b)/gi, "break up");
   // abbreviations, BEFORE "/" is read as a choice: w/o, n/a, u/a, pref., opt., reg. ...; their full stops are no sentence break. "g.f." is the label "gf".
   t = t
+    .replace(/\bwith\s*\/\s*without\b/gi, "with or without")
     .replace(/\bw\s*\/\s*o\b/gi, "without")
     .replace(/\b(?:n|u)\s*\/\s*a\b/gi, "unavailable")
     .replace(/\bpref(?:er)?\.(?=\s|$|\W)/gi, "preferably")
@@ -370,7 +373,11 @@ function rewriteGluten(own: string): string {
   // a footnote mark on a label ("GF*", "GF†") is a condition: it voids the label
   t = t.replace(/\b(gf|gluten[\s\-‐-―]*free)\s*[*†‡]/gi, "$1 footnoteflag ");
   // any footnote mark or "(see note)" in a labelled line, a question mark, or a label in quotes ("'gluten-free' pasta") is a condition on the label
-  if (/(?:gluten[\s\-‐-―]*free|\bgf\b)/i.test(t) && (/[¹²³⁴†‡^*?]|see note|['"‘’“”]\s*(?:gluten[\s\-‐-―]*free|gf)\s*['"‘’“”]/i.test(t))) t = `${t} footnoteflag `;
+  if (
+    /(?:gluten[\s\-‐-―]*free|\bgf\b)/i.test(t) &&
+    /[¹²³⁴†‡^*?`«»]|see note|see below|\bnote\s*\d|\[\s*\d+\s*\]|['"‘’“”]\s*(?:gluten[\s\-‐-―]*free|gf)\s*['"‘’“”]/i.test(t)
+  )
+    t = `${t} footnoteflag `;
   // glued tokens ("2granola", "40g2 granola") are two words
   t = t.replace(/(\d)([a-z]{2,})/gi, "$1 $2").replace(/([a-z])(\d)/gi, "$1 $2");
   // the only wordings that keep a label: an item that is optional as a whole, or an amount
@@ -394,7 +401,11 @@ const DOUBT_WORDS = new Set([
   "ready", "upon", "request", "requested", "weekends", "weekend", "weekdays", "sometimes", "occasionally", "seldom", "rarely", "unless",
 ]);
 for (const w of DOUBT_WORDS) STRICT_HEDGE_WORDS.add(w);
-const STRICT_HEDGE_PHRASES = / (?:where possible|when possible|will do|cross contact|look for|also good|is good|are good|if possible|works too|in a pinch|see note)(?= )/;
+// "almost / nearly / sorta / kinda / pseudo / faux / so-called / marketed as" gluten-free, and "reportedly / presumably / typically / usual / everyday / apparently / except"
+for (const w of ["almost", "nearly", "sorta", "kinda", "pseudo", "faux", "marketed", "apparently", "reportedly", "presumably", "typically", "usual", "everyday", "except", "allegedly"]) {
+  STRICT_HEDGE_WORDS.add(w);
+}
+const STRICT_HEDGE_PHRASES = / (?:where possible|when possible|will do|cross contact|look for|also good|is good|are good|if possible|works too|in a pinch|see note|see below|so called)(?= )/;
 // Words that hedge only when they sit on a gluten food, an oat word or the label ("regular oats", "not gluten-free", "check the label", "any oats"), or stand alone as a choice
 // ("(not really)"): "with regular milk", "any nut butter", "not too dark", "no crust" and "check sodium" are about something else.
 const SCOPED_HEDGE_WORDS = new Set(["regular", "standard", "any", "not", "no", "non", "without", "check"]);
@@ -555,6 +566,21 @@ function sameOatFood(own: string): boolean {
 // Words that make "no X" a choice or a condition, not a promise that X is absent.
 const NEGATION_KEEPS_FOOD = / (?:or|if|unless|but|optional|optionally|add|adding|some|little|needed|maybe|except|until|when|sometimes|occasionally|instead|swap|extra)(?= )/;
 
+// The gluten foods a line says are NOT there, in the one plain shape: "no X" / "without X" where X ends the line, or is followed only by ", with <food>" / ", <food>" items, or by a
+// closing bracket that ends the line ("Grilled chicken salad, no croutons", "Burger patty, no bun, with lettuce", "(no bread)"). Anything else after X in its clause (a time,
+// "on weekdays", "for now", "till week 3", "(your call)", "(depends on goals)") or a choice, condition or question anywhere in the line keeps X.
+function acceptedNegations(own: string): Set<string> {
+  const out = new Set<string>();
+  if (NEGATION_KEEPS_FOOD.test(normalizeText(own)) || /[?]/.test(own)) return out;
+  const line = own.trim();
+  for (const m of line.matchAll(/\b(?:no|without)[\s-]+(?:the\s+)?([a-z][a-z' -]*?)\s*(?=[,;)]|$)/g)) {
+    const rest = line.slice((m.index ?? 0) + m[0].length);
+    const restOk = /^\)?\s*\.?\s*$/.test(rest) || /^(?:\s*,\s*(?:with\s+)?[a-z][a-z' -]*)+\s*\.?\s*$/.test(rest);
+    if (restOk) out.add(normalizeText(m[1]).trim());
+  }
+  return out;
+}
+
 // Every gluten word in the text, or only the first.
 function glutenWords(text: string, all: boolean): string[] {
   const found: string[] = [];
@@ -567,6 +593,7 @@ function glutenWords(text: string, all: boolean): string[] {
   const voided = strictLabelsVoided(own);
   if (voided) for (const p of parts) p.voided = true;
   const sameOats = !voided && sameOatFood(own);
+  const negated = acceptedNegations(own);
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i];
     // a descriptor after a food ("Gluten-free oats, rolled or quick") describes that food; on its own, or joined on as another food ("... and steel cut"), it is a food
@@ -576,8 +603,9 @@ function glutenWords(text: string, all: boolean): string[] {
     const stripped = stripPhrases(p.text, safe);
     // "no bread", "without croutons": a gluten food said NOT to be there is not there, but only in a line with no choice, condition or question ("with or without tortillas",
     // "no bun if low-carb", "no toast (or 1 slice if you like)", "no croutons? add some" keep the food)
-    const plainNegation = !NEGATION_KEEPS_FOOD.test(normalizeText(own)) && !/[?]/.test(own);
-    let hits = partHits(stripped, terms).filter((h) => !(plainNegation && / (?:no|without) $/.test(stripped.slice(0, h.start).slice(-10))));
+    let hits = partHits(stripped, terms).filter(
+      (h) => !(/ (?:no|without) $/.test(stripped.slice(0, h.start).slice(-10)) && [...negated].some((x) => x === h.word || x.replace(/s$/, "") === h.word.replace(/s$/, ""))),
+    );
     // the count of a food already labelled ("Gluten-free crackers: 10 crackers") is its unit
     if (/^ \d+ [a-z]+ $/.test(stripped) && hits.length === 1 && covered.some((w) => w.replace(/s$/, "") === hits[0].word.replace(/s$/, ""))) hits = [];
     // the same oats: the dish's oat word (before the label) is the labelled oats

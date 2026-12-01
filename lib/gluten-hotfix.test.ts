@@ -13,6 +13,8 @@ import probe5Safe from "./fixtures/gluten-probe-5-safe.json";
 import probe5Products from "./fixtures/gluten-probe-5-products.json";
 import probe6Unsafe from "./fixtures/gluten-probe-6-unsafe.json";
 import probe6Safe from "./fixtures/gluten-probe-6-safe.json";
+import probe7Unsafe from "./fixtures/gluten-probe-7-unsafe.json";
+import probe7Safe from "./fixtures/gluten-probe-7-safe.json";
 
 const GLUTEN: FoodRules = { allergies: ["wheat or gluten"] };
 const CELIAC = mergeRules({}, rulesFromTypedText("celiac"));
@@ -341,5 +343,35 @@ describe("the reviewer's lines6 files", () => {
   it("N2: the crumb cover is for a plain crumb record only", () => {
     expectBlocked(["Gluten-free breadcrumbs (matched: Bread, crumbs, dry, grated, seasoned)", "Gluten-free crumble (matched: Bread, crumbs)", "Gluten-free crumbs (matched: Crackers, saltines)"]);
     expectPass(["Gluten-free breadcrumbs: 20g (matched: Bread, crumbs, dry, grated, plain)"]);
+  });
+});
+
+// The reviewer's lines7 files (last gate of 7c6d728d): "no X" in its one plain shape only, and the remaining doubt shapes.
+describe("the reviewer's lines7 files", () => {
+  it(`${(probe7Unsafe as string[]).length} unsafe lines are all blocked`, () => {
+    for (const l of probe7Unsafe as string[]) {
+      expect(blocked(l), l).toBe(true);
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(true);
+    }
+  });
+  it(`${(probe7Safe as string[]).length} everyday lines all pass`, () => {
+    for (const l of probe7Safe as string[]) {
+      expect(blocked(l), l).toBe(false);
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(false);
+    }
+  });
+  it("'no X' only when X ends the line, or ', with <food>' items or a closing bracket follow", () => {
+    expectPass([
+      "Grilled chicken salad, no croutons", "Burger patty, no bun, with lettuce", "Turkey burger, no bun, with sweet potato fries", "Burger in a lettuce wrap, no bun",
+      "Black bean burger, no bun", "Tuna salad with lettuce (no bread)", "Egg muffins with spinach and feta (no flour)",
+    ]);
+    expectBlocked([
+      "Chili with/without crackers", "Burger, no bun on weekdays", "Burger, no bun for the first week", "Burger, no bun (your call)", "Eggs, no toast till week 3",
+      "Eggs, no toast (up to you)", "Salad, no croutons on cheat days", "Salad, no croutons (depends on goals)", "Soup, no bread for now",
+    ]);
+  });
+  it("the safe pass rate across every safe file is at least 95%", () => {
+    const all = [...(probe7Safe as string[]), ...(probe6Safe as string[]), ...(probe5Safe as string[]), ...(probe5Products as string[]), ...(probe4Safe as string[])];
+    expect(all.filter((l) => !blocked(l)).length / all.length).toBeGreaterThanOrEqual(0.95);
   });
 });
