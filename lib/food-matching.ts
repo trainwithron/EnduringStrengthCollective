@@ -251,15 +251,21 @@ const NAME_ALIASES: [RegExp, string][] = [
   [/\b(?:diet|unsweetened|zero[- ]sugar|sugar[- ]free)\b.*\b(?:peach|raspberry|mango)\b.*\btea\b|\b(?:peach|raspberry|mango)\b.*\btea\b.*\b(?:diet|unsweetened|zero[- ]sugar|sugar[- ]free)\b/i, "tea iced bottled black diet"],
   [/\b(?:peach|raspberry|mango) (?:iced )?tea\b|\biced (?:peach|raspberry|mango) tea\b/i, "tea iced bottled black"],
   [/\bmct oil\b/i, "coconut oil"],
-  // Plain rice (white, jasmine, basmati, long grain) is white rice; "Rice (cooked)" was priced as wild rice.
-  [/^\s*(?:(?:gluten[- ]free|gf|certified|steamed|cooked|boiled|plain|white|jasmine|basmati|long[- ]grain|enriched)\s+)*rice\s*(?:\((?:cooked|steamed|boiled|dry|uncooked|raw)\)|,\s*(?:cooked|steamed|boiled|dry|uncooked|raw))?\s*$/i, "rice white"],
+  // Plain rice (white, jasmine, basmati) is white rice; "Rice (cooked)" was priced as wild rice. A name that says long grain keeps USDA's
+  // long-grain record.
+  [/^\s*(?:(?:gluten[- ]free|gf|certified|steamed|cooked|boiled|plain|white|jasmine|basmati|enriched)\s+)*rice\s*(?:\((?:cooked|steamed|boiled|dry|uncooked|raw)\)|,\s*(?:cooked|steamed|boiled|dry|uncooked|raw))?\s*$/i, "rice white"],
   // Tamari is soy sauce made from soy (USDA's wheat-free record), never the regular wheat soy sauce.
   // (The whole name only: "Tamari almonds", "Tamari baked tofu" and "Tamari glazed salmon" are the almonds, the tofu and the salmon.)
   [TAMARI_LINE, "tamari soy sauce"],
   // A bun on its own (a burger or hot dog bun) is USDA's white hamburger roll, never a bao; a gluten-free one is first searched as USDA's
   // gluten-free roll. "Bao bun", "Cinnamon bun" and "Hot cross bun" keep their own records.
-  [/^\s*(?:(?:gluten[- ]free|gf|certified)\s+)+(?:(?:white|plain|soft|toasted|hamburger|burger|hot ?dog|sandwich)\s+)*buns?\s*(?:\([^)]*\))?\s*$/i, "roll gluten free"],
-  [/^\s*(?:(?:white|plain|soft|toasted|hamburger|burger|hot ?dog|sandwich)\s+)*buns?\s*(?:\([^)]*\))?\s*$/i, "roll white hamburger bun"],
+  [/^\s*(?:(?:gluten[- ]free|gf|certified)\s+)+(?:(?:white|plain|soft|toasted|hamburger|burger|hot ?dog|sandwich|dinner|brioche[- ]style)\s+)*(?:buns?|rolls?)(?:\s*,?\s*(?:toasted|split|whole|warmed|sliced|grilled|soft))*\s*(?:\([^)]*\))?\s*(?:,\s*(?:toasted|split|warmed|sliced|grilled))*\s*$/i, "roll gluten free"],
+  [/^\s*(?:(?:white|plain|soft|toasted|hamburger|burger|hot ?dog|sandwich)\s+)*buns?(?:\s*,?\s*(?:toasted|split|whole|warmed|sliced|grilled|soft))*\s*(?:\([^)]*\))?\s*(?:,\s*(?:toasted|split|warmed|sliced|grilled))*\s*$/i, "roll white hamburger bun"],
+  // A gluten-free sandwich, white or whole-grain bread is USDA's gluten-free bread (never a sandwich made on bread); plain "Gluten-free bread"
+  // already finds it.
+  [/^\s*(?:(?:gluten[- ]free|gf|certified)\s+)+(?:(?:white|sandwich|whole[- ]grain|multigrain|soft|sliced|toasted|seeded)\s+)+bread(?:\s*,?\s*(?:toasted|split|whole|warmed|sliced|grilled|soft))*\s*(?:\([^)]*\))?\s*(?:,\s*(?:toasted|split|warmed|sliced|grilled))*\s*$/i, "bread gluten free"],
+  // Gluten-free noodles with no grain named are rice noodles (soba is usually part wheat).
+  [/^\s*(?:(?:gluten[- ]free|gf|certified)\s+)+(?:(?:asian|stir[- ]?fry|thin|flat|wide)\s+)*noodles?\s*(?:\([^)]*\))?\s*(?:,\s*(?:cooked|dry|boiled))?\s*$/i, "rice noodles"],
   // Gluten-free flour is priced as white rice flour, the base of most gluten-free flour blends (USDA has no gluten-free flour record; the
   // labelled search finds only gluten-free pastas).
   [/\b(?:gluten[- ]free|gf)\b(?:\s+(?:all[- ]purpose|baking|1[- ]to[- ]1|cup[- ]for[- ]cup))*\s+flour\b/i, "rice flour white"],
@@ -295,7 +301,8 @@ export const DEFINED_FOODS: { re: RegExp; searchWords: string[]; record: RegExp;
   // 230 kcal and 23.8 g fat per 100 g; light cans read 70 to 80 kcal).
   { re: /\blight coconut milk\b|\bcoconut milk,? (?:\()?light\b|\breduced[- ]fat coconut milk\b/i, searchWords: ["coconut", "milk", "cooking"], record: /^coconut milk, used in cooking$/i, perGramOfRecord: 1 / 3, label: "light coconut milk (a third of full coconut milk)" },
   // Cooked farro: USDA has only the dry grain (Foundation "Farro, pearled, dry, raw", 344 kcal per 100 g); pearled farro about 2.5 times its weight cooked.
-  { re: /^(?=.*\bfarro\b)(?=.*\b(?:cooked|boiled|simmered)\b)/i, searchWords: ["farro"], record: /^farro, pearled, dry, raw$/i, perGramOfRecord: 1 / 2.5, label: "cooked farro (dry farro, about 2.5 times its weight cooked)" },
+  // (The whole name only: "Cooked chicken and farro bowl" is a dish, never farro alone.)
+  { re: /^(?=.*\b(?:cooked|boiled|simmered)\b)\s*(?:(?:cooked|boiled|simmered|pearled|whole|plain)\s+)*farro\s*(?:\((?:cooked|boiled|simmered)\)|,\s*(?:cooked|boiled|simmered))?\s*$/i, searchWords: ["farro"], record: /^farro, pearled, dry, raw$/i, perGramOfRecord: 1 / 2.5, label: "cooked farro (dry farro, about 2.5 times its weight cooked)" },
 ];
 export const definedFoodOf = (name: string) => DEFINED_FOODS.find((d) => d.re.test(name)) ?? null;
 
@@ -304,10 +311,15 @@ export const definedFoodOf = (name: string) => DEFINED_FOODS.find((d) => d.re.te
 // search the same food without the label. The line itself, label and all, is what the gluten check reads (meal audit v3, N1).
 const GLUTEN_FREE_LABEL = /\b(?:certified\s+)?(?:gluten[- ]free|gf)\b/gi;
 export const hasGlutenFreeLabel = (name: string): boolean => new RegExp(GLUTEN_FREE_LABEL.source, "i").test(name);
-// A gluten grain (or a food made of one) is never priced as the regular food because the line calls it gluten-free: "Gluten-free couscous" or
-// "Gluten-free barley" stays unmatched (the option goes to the library) rather than being priced as wheat couscous or barley.
+// The fallback (the search without the label) never runs for a gluten grain or a food made of one: "Gluten-free couscous" is not priced as
+// wheat couscous. (The first search already drops the label for a line that is not a gluten-free product kind, so "Gluten-free barley" can still
+// match barley there; the gluten check blocks these grains whatever they match.)
 const GLUTEN_GRAIN = /\b(?:couscous|barley|farro|bulgur|semolina|wheat|rye|spelt|kamut|durum|seitan|freekeh|einkorn|emmer|triticale|malt)\b/i;
 export const namesGlutenGrain = (name: string): boolean => GLUTEN_GRAIN.test(name);
+// Nor for a sweet pastry with no gluten-free record ("Gluten-free cinnamon roll" is not priced as a frosted wheat cinnamon bun): it stays
+// unmatched and the option goes to the library.
+const SWEET_PASTRY = /\b(?:cinnamon (?:rolls?|buns?)|sweet rolls?|danish(?:es)?|croissants?|donuts?|doughnuts?|pastr(?:y|ies)|scones?)\b/i;
+export const noGlutenFreeFallback = (name: string): boolean => GLUTEN_GRAIN.test(name) || SWEET_PASTRY.test(name);
 export function withoutGlutenFreeLabel(name: string): string {
   return name
     .replace(GLUTEN_FREE_LABEL, " ")
@@ -367,7 +379,7 @@ export function searchWordsOf(name: string): string[] {
     .replace(/\b(salmon|swordfish|halibut|cod|mahi[- ]?mahi|mahi|marlin|shark|grouper|snapper|trout) steaks?\b/gi, "$1")
     // A tamari glaze or roast on a food describes it ("Tamari almonds" are almonds, "Tamari glazed salmon" is salmon); tamari on its own is the
     // sauce (TAMARI_LINE), and a tamari dressing or rice bowl keeps the word (no USDA record: the option goes to the library).
-    .replace(/\btamari[- ](?=(?:roasted |glazed |baked |marinated |seared )?(?:almonds?|cashews?|nuts|peanuts|seeds|pumpkin seeds|sunflower seeds|tofu|tempeh|salmon|tuna|chicken|turkey|beef|pork|shrimp|steak|edamame|green beans|broccoli|mushrooms?|eggs?)\b)/gi, " ")
+    .replace(/\btamari[- ](?=(?:roasted |glazed |baked |marinated |seared )?(?:almonds?|cashews?|nuts|peanuts|seeds|pumpkin seeds|sunflower seeds|tofu|tempeh|salmon|tuna|chicken|turkey|beef|pork|shrimp|steak|edamame|green beans|broccoli|mushrooms?|eggs?)(?:\s+(?:breasts?|thighs?|wings?|drumsticks?|tenders?|fillets?|filets?|steaks?|bites|cubes|strips))?\b\s*(?:\([^)]*\))?\s*(?:,\s*[a-z]+)?\s*$)/gi, " ")
     // USDA names albacore tuna "white".
     .replace(/\balbacore\b/gi, "white")
     // "Air fryer" is how it was cooked, never a word to search ("fryer" finds "Chicken, broilers or fryers").
@@ -648,6 +660,8 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   // A gluten-free pasta or bread is made of corn, rice or buckwheat flour: that flour is not another variant for a gluten-free line ("GF pasta (dry)" is
   // "Pasta, gluten-free, corn, dry").
   if (lineVariants.has("glutenfree") && recordVariants.has("glutenfree")) for (const v of ["corn", "buckwheat", "ricebread"]) recordVariants.delete(v);
+  // Rice noodles and corn tortillas are gluten-free by what they are made of.
+  if (lineVariants.has("glutenfree") && /\brice noodles?\b|\btortillas?, corn\b|\bcorn tortillas?\b/.test(`${desc} ${plain}`.toLowerCase())) recordVariants.add("glutenfree");
   const variantConflict = grainLine && ([...recordVariants].some((v) => !lineVariants.has(v)) || [...lineVariants].some((v) => !recordVariants.has(v)));
   // Of the dish records, the one that adds no other food ("Beans and white rice" over "Beans and rice, with tomatoes").
   const dishExtras = lineIsMixed ? lowerWords(`${desc} ${plain}`).filter((w) => FOOD_WORDS.has(w) && !q.has(w)).length : 0;
@@ -681,6 +695,8 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   // Tamari is the wheat-free soy sauce: only a tamari record ("Soy sauce made from soy (tamari)"), never the regular wheat soy sauce.
   const tamariConflict = TAMARI_LINE.test(queryName) && !/\btamari\b/.test(recordLower);
   // An air-fried food is never a fried, breaded or battered record (nor a "broilers or fryers" chicken for the word "fryer").
+  // A bao is a steamed filled bun: only when the line says bao ("Gluten-free bun" is never a bao).
+  const baoConflict = /\bbao\b/.test(recordLower) && !/\bbao\b/.test(queryText);
   const airFriedConflict =
     /\bair[- ]?fr(?:ied|ier|yer)\b/.test(queryName.toLowerCase()) &&
     /\bfried\b|\bfryers?\b|\bbreaded\b|\bcoated\b|\bbattered\b/.test(recordLower.replace(/\bnot fried\b/g, " "));
@@ -743,7 +759,7 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   const same = (a: FoodState | null, b: FoodState | null) => a === b || (grain && ((a === "raw" && b === "dry") || (a === "dry" && b === "raw")));
   const close = (a: FoodState, b: FoodState | null) => (a === "cooked" && b === "canned") || (a === "canned" && b === "cooked");
   // Baby food and infant formula are never what a meal line means ("Coconut Aminos" is not "Infant formula, amino acids").
-  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || addsMain || fatConflict || halfDish || porkDefault || otherDish || variantConflict || roastedLegume || steakNotBeef || brothConflict || iceCreamConflict || airFriedConflict || tamariConflict ||
+  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || addsMain || fatConflict || halfDish || porkDefault || otherDish || variantConflict || roastedLegume || steakNotBeef || brothConflict || iceCreamConflict || airFriedConflict || tamariConflict || baoConflict ||
     // A line that asks for it sweetened never takes the unsweetened record.
     (/\bsweet(?:ened)?\b/.test(`${queryText} ${aliasOf(queryName).toLowerCase()}`) && !/\bunsweetened\b/.test(queryText) && /\bunsweetened\b/i.test(desc));
   prep += 1.5 * dishExtras - (porkPreferred ? 1.25 : 0);
@@ -793,8 +809,9 @@ const SEASONING_WORDS = new Set([
   "stock", "flakes",
 ]);
 const SEASONING_PHRASES = new Set([
-  "curry paste", "red curry paste", "green curry paste", "yellow curry paste", "thai curry paste", "gochujang", "chili garlic sauce", "chili paste",
-  "sambal", "sambal oelek", "harissa", "miso paste", "tomato paste",
+  // (Curry pastes, gochujang, sambal, harissa and miso are NOT here: they can hold wheat, soy, shrimp or fish, and an unmatched one must fail
+  // the option until the food-rule check names them; gf-check-followups.)
+  "tomato paste",
   "garlic powder", "onion powder", "chili powder", "chile powder", "curry powder", "garam masala", "baking powder", "baking soda", "hot sauce",
   "soy sauce", "fish sauce", "lemon juice", "lime juice", "pico de gallo", "monk fruit", "bay leaf", "bay leaves", "lemon pepper", "italian seasoning",
   "taco seasoning", "everything bagel seasoning", "red pepper flakes", "chili flakes", "black pepper", "salt pepper", "sea salt", "kosher salt",

@@ -17,7 +17,7 @@ import {
   defaultState,
   definedFoodOf,
   hasGlutenFreeLabel,
-  namesGlutenGrain,
+  noGlutenFreeFallback,
   withoutGlutenFreeLabel,
   drinkAddIn,
   droppableWordsOf,
@@ -226,8 +226,8 @@ async function verifyIngredientLine(search: Search, rawLine: string): Promise<Ve
   let picked = await pickFor(read.name);
   if (!picked && hasGlutenFreeLabel(read.name)) {
     const unlabelled = withoutGlutenFreeLabel(read.name);
-    // (Never for a gluten grain: "Gluten-free couscous" is not priced as wheat couscous.)
-    if (unlabelled && !namesGlutenGrain(unlabelled)) picked = await pickFor(unlabelled);
+    // (Never for a gluten grain or a sweet pastry: "Gluten-free couscous" is not priced as wheat couscous.)
+    if (unlabelled && !noGlutenFreeFallback(unlabelled)) picked = await pickFor(unlabelled);
   }
   if (!picked) return emptyLine(rawLine, read.name, read.grams, minor);
   const { match, food } = picked;
