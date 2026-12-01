@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { candidateState, defaultState, droppableWordsOf, isMinorIngredient, parseIngredientLine, pickBestFoodMatch, readIngredientLine, searchWordsOf } from "./food-matching";
+import { candidateState, defaultState, droppableWordsOf, isMinorIngredient, isZeroCalorie, parseIngredientLine, pickBestFoodMatch, readIngredientLine, searchWordsOf } from "./food-matching";
 
 // Meal audit round 2 (Nov 30, reports/meal-audit/RESULTS.md items 3, 4 and 6): the cases the audit found, each with the real USDA names the
 // app's food search returns for them. Each list is what the search found for every word of the line (searchScore 1), in the search's order.
@@ -302,5 +302,56 @@ describe("final review fixes", () => {
   });
   it("plain cottage cheese is the plain record, not farmer's cheese", () => {
     expect(pick("Cottage cheese", cands(["Cottage cheese, farmer's", "Farmer's cottage cheese"], ["Cheese, cottage, NFS", "Cottage cheese"]))).toBe("Cheese, cottage, NFS");
+  });
+});
+
+// Code Chat's probe of 7ad6b66e (653 lines).
+describe("probe fixes", () => {
+  it("water, ice and plain coffee or tea have no calories and are never searched", () => {
+    for (const name of ["Water", "Ice", "Ice cubes", "Coffee", "Black coffee", "Green tea"]) expect(isZeroCalorie(name), name).toBe(true);
+    for (const name of ["Water chestnuts", "Coconut water", "Iced coffee drink", "Coffee creamer"]) expect(isZeroCalorie(name), name).toBe(false);
+  });
+  it("a pasta shape on its own is USDA's pasta, cooked or dry as written", () => {
+    expect(searchWordsOf("Penne (cooked)")).toEqual(["pasta"]);
+    expect(searchWordsOf("Rigatoni")).toEqual(["pasta"]);
+    expect(searchWordsOf("Fusilli, cooked")).toEqual(["pasta"]);
+    expect(searchWordsOf("Farfalle")).toEqual(["pasta"]);
+    expect(searchWordsOf("Whole wheat rotini")).toEqual(["whole", "wheat", "pasta"]);
+    expect(defaultState("Penne")).toBe("cooked");
+    const pasta = cands("Pasta, cooked", "Pasta, dry, enriched");
+    expect(pick("Penne", pasta, "Penne (cooked): 150g")).toBe("Pasta, cooked");
+    expect(pick("Macaroni", pasta, "Macaroni (dry): 60g")).toBe("Pasta, dry, enriched");
+    // In a dish the shape stays.
+    expect(searchWordsOf("Mac and cheese")).toEqual(["macaroni", "cheese"]);
+  });
+  it("a plain grain line never takes a variant it did not ask for (spinach spaghetti, Challah, rye or whole-grain pasta dish)", () => {
+    expect(pick("Spaghetti", cands("Spaghetti, spinach, cooked", "Pasta, cooked"), "Spaghetti (cooked): 200g")).toBe("Pasta, cooked");
+    expect(pick("Spaghetti", cands("Spaghetti, spinach, cooked"), "Spaghetti (cooked): 200g")).toBeNull();
+    expect(pick("Bread", cands("Bread, egg, Challah", "Bread, rye, toasted", "Bread, white"))).toBe("Bread, white");
+    expect(pick("Spaghetti marinara", cands("Pasta, whole grain, with tomato-based sauce, home recipe", "Pasta with tomato-based sauce, home recipe"))).toBe("Pasta with tomato-based sauce, home recipe");
+    expect(pick("Whole wheat spaghetti", cands("Pasta, cooked", "Pasta, whole grain, cooked"), "Whole wheat spaghetti (cooked): 150g")).toBe("Pasta, whole grain, cooked");
+  });
+  it("gluten-free bread is a gluten-free record or nothing; gluten-free oats are plain oats", () => {
+    expect(searchWordsOf("Gluten-Free Bread")).toEqual(["gluten", "free", "bread"]);
+    expect(pick("Gluten-Free Bread", cands("Bread, egg, Challah", "Bread, gluten free"))).toBe("Bread, gluten free");
+    expect(pick("Gluten-Free Bread", cands("Bread, egg, Challah", "Bread, white"))).toBeNull();
+    expect(searchWordsOf("Gluten-free rolled oats")).toEqual(["rolled", "oats"]);
+  });
+  it("a two-food dish line never takes a different dish made of the same foods; otherwise the library", () => {
+    expect(pick("Bacon and eggs", cands("Egg burrito, with bacon"), "Bacon and eggs: 150g")).toBeNull();
+    const chickenRice = cands("Chicken curry with rice", "Rice, fried, with chicken", "Soupy rice with chicken, Puerto Rican style", "Rice and vermicelli mix, chicken flavor, prepared with 80% margarine", "Burrito bowl, chicken, with rice");
+    expect(pick("Chicken and rice", chickenRice)).toBeNull();
+    expect(pick("Chicken and rice bowl", chickenRice)).toBeNull();
+    expect(pick("Chicken and rice", cands("Chicken and rice, no sauce", "Chicken curry with rice"))).toBe("Chicken and rice, no sauce");
+  });
+  it("canned tuna is light unless albacore or white is written; a boneless chop the boneless record; roasted is the baked record", () => {
+    const tuna = cands("Fish, tuna, white, canned in water, drained solids", "Fish, tuna, light, canned in water, drained solids");
+    expect(pick("Canned tuna", tuna, "Canned tuna: 100g")).toBe("Fish, tuna, light, canned in water, drained solids");
+    expect(searchWordsOf("Canned albacore tuna")).toEqual(["white", "tuna"]);
+    expect(pick("Canned albacore tuna", tuna, "Canned albacore tuna: 100g")).toBe("Fish, tuna, white, canned in water, drained solids");
+    const chops = cands("Pork, fresh, loin, blade (chops), bone-in, separable lean only, cooked, braised", "Pork, fresh, loin, sirloin (chops), boneless, separable lean only, cooked, braised");
+    expect(pick("Pork Chop, boneless", chops, "Pork Chop, boneless, cooked: 230g")).toBe("Pork, fresh, loin, sirloin (chops), boneless, separable lean only, cooked, braised");
+    const potato = cands("Sweet potato, boiled, no added fat", "Sweet potato, baked, no added fat");
+    expect(pick("Roasted Sweet Potato", potato, "Roasted Sweet Potato: 150g")).toBe("Sweet potato, baked, no added fat");
   });
 });

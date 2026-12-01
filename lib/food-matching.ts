@@ -262,9 +262,18 @@ export function searchWordsOf(name: string): string[] {
   // USDA says "whole milk" where a line says "full-fat".
   // The alias is read first, on the words as written ("Vegan Protein Powder" is a plant protein, not whey).
   // A cheese the line does not name ("shredded cheese", "Mexican blend") is read as cheddar, the most common one; the fat level stays as written.
+  // A gluten-free bread, pasta, wrap or cracker is its own record (never a regular one), so "gluten free" stays a search word there; for
+  // oats and everything else the label is dropped (plain oats are the record).
+  const keepGlutenFree = GLUTEN_FREE_KIND.test(name) && /\bgluten[- ]free\b/i.test(name);
   const base = aliasOf(name)
+    .replace(keepGlutenFree ? /\bgluten[- ]free\b/gi : /$^/g, " glutenfreemark ")
     .replace(LABEL_PHRASES, " ")
+    .replace(/\bglutenfreemark\b/g, " gluten free ")
     .replace(/\bfull[- ]fat\b/gi, "whole")
+    // USDA names albacore tuna "white".
+    .replace(/\balbacore\b/gi, "white")
+    // "Toast" is toasted bread (never French toast).
+    .replace(/(?<!french )\btoast\b/gi, "bread toasted")
     .replace(/\bmac\b(?=\s*(?:and|&|n|'n')\s*cheese)/gi, "macaroni")
     .replace(/\b(?:shredded|grated|mexican(?: blend)?|blend(?:ed)?)\s+cheese\b|\bcheese\s+blend\b/gi, "cheddar cheese");
   const words = base
@@ -277,7 +286,34 @@ export function searchWordsOf(name: string): string[] {
     .filter(Boolean)
     .map((w) => (w.endsWith("pct") ? w.slice(0, -3) : /^\d/.test(w) ? "" : w))
     .filter((w) => w && !STOPWORDS.has(w) && !FILLER.has(w) && (w.length > 1 || /\d/.test(w)));
-  return [...new Set(words)].slice(0, 6);
+  // A pasta shape on its own ("Penne (cooked)", "Whole wheat rotini") is USDA's "Pasta": the shape names no other record. In a dish
+  // ("Mac and cheese") the shape stays.
+  const shaped = words.map((w) => (PASTA_SHAPES.has(w) ? "pasta" : w));
+  const isPlainPasta = words.some((w) => PASTA_SHAPES.has(w)) && !words.some((w) => !PASTA_SHAPES.has(w) && FOOD_WORDS.has(destem(w)));
+  return [...new Set(isPlainPasta ? shaped : words)].slice(0, 6);
+}
+
+const PASTA_SHAPES = new Set(["penne", "rigatoni", "fusilli", "rotini", "farfalle", "macaroni", "linguine", "fettuccine", "fettucine", "ziti", "orzo", "shells", "elbows", "spaghetti", "angel", "capellini", "bucatini", "tagliatelle", "pappardelle", "campanelle", "gemelli"]);
+const GLUTEN_FREE_KIND = /\b(?:bread|pasta|wrap|tortilla|crackers?|bagel|bun|roll|penne|spaghetti|noodles?|pizza crust|flour)\b/i;
+
+// The grain variants a pasta, bread, wrap or rice line never takes unless it asks for them ("Spaghetti (cooked)" is not spinach spaghetti;
+// "Bread" is not Challah): read the same way from the line and the record, and they must agree.
+const GRAIN_LINE = /\b(?:pasta|spaghetti|penne|macaroni|noodles?|bread|toast|wrap|tortilla|bagel|bun|roll|rice|couscous|crackers?)\b/i;
+function grainVariants(text: string): Set<string> {
+  const t = text.toLowerCase();
+  const out = new Set<string>();
+  if (/\bspinach\b/.test(t)) out.add("spinach");
+  if (/\bwhole[- ](?:wheat|grain)\b|\bwholemeal\b|\bmultigrain\b/.test(t)) out.add("wholegrain");
+  if (/\bgluten[- ]free\b/.test(t)) out.add("glutenfree");
+  if (/\bprotein\b/.test(t)) out.add("protein");
+  if (/\bvegetable\b|\bveggie\b/.test(t)) out.add("vegetable");
+  if (/\bflavou?red\b/.test(t)) out.add("flavored");
+  if (/\bchickpea\b|\blentil\b|\bbean\b/.test(t)) out.add("legume");
+  if (/\begg\b|\bchallah\b/.test(t)) out.add("egg");
+  if (/\bbread\b/.test(t) && /\brice\b/.test(t)) out.add("ricebread");
+  // A bread of another grain or a sweet bread ("Bread, rye" is not plain bread).
+  for (const kind of ["rye", "pumpernickel", "raisin", "cinnamon", "banana", "zucchini", "pumpkin", "cornbread", "oat", "potato", "soy", "sprouted", "corn", "sesame", "buckwheat"]) if (new RegExp(`\\b${kind}\\b`).test(t)) out.add(kind);
+  return out;
 }
 
 // The normalized, deduped, stopword-free words of a name (kept for callers that read the bare words).
@@ -329,7 +365,7 @@ export function candidateState(description: string, plainName?: string | null): 
 const GROUP_HEADS = new Set([
   "fish", "seeds", "seed", "nuts", "nut", "beverages", "beverage", "cereals", "cereal", "crustaceans", "mollusks", "spices", "spice", "oil", "oils",
   "beef", "pork", "lamb", "veal", "chicken", "turkey", "game meat", "cheese", "yogurt", "milk", "beans", "peppers", "squash", "lettuce", "cabbage",
-  "sweeteners", "syrups", "nutritional powder mix", "protein supplement", "tomatoes", "mushrooms", "onions", "greens", "egg",
+  "sweeteners", "syrups", "nutritional powder mix", "protein supplement", "tomatoes", "mushrooms", "onions", "greens", "egg", "snacks",
 ]);
 
 const BABY_FOOD = /\bbaby ?food\b|\bbabyfood\b|\btoddler\b|\binfant\b|\bstage \d\b/;
@@ -353,8 +389,10 @@ const PREP_WORDS: [RegExp, number][] = [
   [/\b(?:meatless|imitation|vegetarian|meat substitute|substitute|analog)\b/, 4],
   [/\b(?:chocolate|flavored|flavou?rs?)\b/, 2.5],
   // A lighter or other-grain version is chosen only when the line says so ("Spaghetti sauce, fat free" is not marinara sauce).
-  [/\b(?:fat free|reduced fat|low fat|lowfat|light|lite|reduced sodium|low sodium|reduced calorie|whole grain|whole wheat|gluten free)\b/, 1],
+  [/\b(?:fat free|reduced fat|low fat|lowfat|(?<!tuna, )light|lite|reduced sodium|low sodium|reduced calorie|whole grain|whole wheat|gluten free)\b/, 1],
   [/\bwith\b/, 1],
+  // Toasted bread is weighed after toasting (drier): the plain loaf unless the line says toast.
+  [/\btoasted\b/, 1],
 ];
 
 const lowerWords = (s: string): string[] => s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean).map(destem);
@@ -375,6 +413,8 @@ const FOOD_WORDS = new Set(
 const MAIN_FOODS = new Set(
   ["meat", "meats", "pork", "beef", "chicken", "turkey", "poultry", "fish", "tuna", "salmon", "shrimp", "seafood", "ham", "bacon", "sausage", "frankfurter", "lamb", "veal", "loaf", "meatball", "meatballs"].map(destem)
 );
+// Dish words: a record named as one of these is that dish, not a plain mix of the line's foods.
+const DISH_WORDS = [/\bburritos?\b/, /\bcurry\b/, /\btacos?\b/, /\bsandwich(?:es)?\b/, /\bwraps?\b/, /\bpizza\b/, /\bcasserole\b/, /\bloaf\b/, /\bsoup\b/, /\bstew\b/, /\bsalad\b/, /\bquesadillas?\b/, /\benchiladas?\b/, /\bstir[- ]?fry\b/, /\bomelet(?:te)?\b/, /\bfried rice\b/, /\bfried\b/, /\bpie\b/, /\bnachos\b/, /\bsushi\b/, /\bsoupy\b/, /\bstyle\b/, /\bpuerto rican\b/];
 const COOKING_METHODS = ["boiled", "baked", "broiled", "grilled", "roasted", "steamed", "poached", "sauteed", "stewed", "braised", "mashed", "scrambled", "fried"];
 // A named preparation: another dish made of the food.
 const NAMED_PREPARATIONS = [/o'?brien/, /\bhash brown/, /\bmashed\b/, /\bau gratin\b/, /\bscalloped\b/, /\bfrench fried\b/, /\bfried\b/, /\bcandied\b/, /\bcreamed\b/, /\bstuffed\b/];
@@ -445,7 +485,7 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   // joins another food ("and", "with") or names another food the line did not ask for. Judged on the USDA name and on the everyday name: a
   // record is mixed only when both are.
   // The line itself joins two foods ("Lime & Cilantro"), not two prep words ("Turkey breast, cooked and sliced").
-  const lineTokens = queryText.replace(/&/g, " and ").replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w && !FILLER.has(w));
+  const lineTokens = `${queryText} ${aliasOf(queryName).toLowerCase() === queryText ? "" : aliasOf(queryName).toLowerCase()}`.replace(/&/g, " and ").replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w && !FILLER.has(w));
   const lineIsMixed = lineTokens.some((w, i) => (w === "and" || w === "with") && i > 0 && i < lineTokens.length - 1);
   // A sauce, dressing or soup is named by what it is made of ("Spaghetti sauce" for a marinara): there the other food word only describes it.
   const queryHead = queryWords.length > 0 ? destem(queryWords[queryWords.length - 1]) : "";
@@ -461,6 +501,19 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   // A dish line is priced as the whole dish or not at all (final review, Nov 30: "Spaghetti with marinara" was the sauce alone): every food
   // word of the line (not a describing word) is in the record's own names, else the option goes to the library.
   const halfDish = lineIsMixed && queryWords.map(destem).some((w) => !allWords.has(w) && !DROPPABLE_WORDS.has(w));
+  // ...and never a different dish made of the same foods ("Bacon and eggs" is not "Egg burrito, with bacon", "Chicken and rice" not
+  // "Chicken curry with rice"): a dish word in the record's own name the line did not say.
+  const recordNaming = `${firstSegment(desc)} ${secondSegment(desc)} ${plain ? firstSegment(plain) : ""}`.toLowerCase();
+  // A food the line names that the record only has as a flavour ("Rice and vermicelli mix, chicken flavor" has no chicken).
+  const onlyFlavor = [...q].some((w) => new RegExp(`\\b${w}s? flavou?r`).test(`${desc} ${plain}`.toLowerCase()));
+  const otherDish =
+    onlyFlavor ||
+    lineIsMixed && (DISH_WORDS.some((d) => d.test(recordNaming) && !d.test(queryText)) || (/\bentree\b|\bfrozen meal\b|\bdinner\b/i.test(desc) && !/\bentree\b|\bfrozen\b|\bdinner\b/.test(queryText)));
+  // A grain line and its record agree on the variant (spinach, whole grain, gluten free, protein, vegetable, legume, egg).
+  const grainLine = GRAIN_LINE.test(queryName);
+  const lineVariants = grainLine ? grainVariants(queryName) : new Set<string>();
+  const recordVariants = grainLine ? grainVariants(`${desc} ${plain}`) : new Set<string>();
+  const variantConflict = grainLine && ([...recordVariants].some((v) => !lineVariants.has(v)) || [...lineVariants].some((v) => !recordVariants.has(v)));
   // Of the dish records, the one that adds no other food ("Beans and white rice" over "Beans and rice, with tomatoes").
   const dishExtras = lineIsMixed ? lowerWords(`${desc} ${plain}`).filter((w) => FOOD_WORDS.has(w) && !q.has(w)).length : 0;
   // Plain bacon or sausage is pork: a turkey, beef, chicken, Canadian, meatless or rendered-fat record only when the line names it.
@@ -497,13 +550,23 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   // a line that says "cooked" prefers a record that says cooked ("Salmon (cooked)": the plain cooked fillet, not the baked dish with fat).
   const lineMethods = COOKING_METHODS.filter((m) => new RegExp(`\\b${m}\\b`).test(queryText));
   if (lineMethods.length > 0) {
-    if (lineMethods.some((m) => new RegExp(`\\b${m}\\b`).test(descLower))) prep -= 1;
+    // Roasted and baked are the same dry oven heat, grilled and broiled the same direct heat ("Roasted Sweet Potato" is the baked record).
+    const sameHeat = (m: string) => (m === "roasted" || m === "baked" ? "roasted|baked" : m === "grilled" || m === "broiled" ? "grilled|broiled" : m);
+    if (lineMethods.some((m) => new RegExp(`\\b(?:${sameHeat(m)})\\b`).test(descLower))) prep -= 1;
+    else if (COOKING_METHODS.some((m) => new RegExp(`\\b${m}\\b`).test(descLower))) prep += 1;
     if (NAMED_PREPARATIONS.some((p) => p.test(descLower) && !p.test(queryText))) prep += 2;
   } else if (opts.stateStated && opts.state === "cooked" && /(?<!pre-)\bcooked\b/i.test(desc)) {
     prep -= 1.5;
     // Of the plain cooked fish records, the most common kind (Atlantic salmon) when the line names none.
     if (/\batlantic\b/i.test(desc) && !/\batlantic\b/.test(queryText)) prep -= 0.6;
   }
+  // A record whose own names hold every word of the line beats one the search found through a synonym ("Squash, winter, butternut" over
+  // "Winter squash" for butternut squash).
+  prep += 0.75 * queryWords.map(destem).filter((w) => !allWords.has(w)).length;
+  // Canned tuna is light tuna unless the line says albacore or white.
+  if (/\bwhite\b|\balbacore\b/i.test(desc) && /\btuna\b/i.test(desc) && !/\bwhite\b|\balbacore\b/.test(queryText)) prep += 1;
+  // A boneless cut is the boneless record (a bone-in record weighs the bone).
+  if (/\bboneless\b/.test(queryText) && /\bbone[- ]in\b/i.test(desc)) prep += 1.5;
   // Farmed fish is what a store sells unless the line says wild.
   if (/\bfarm(?:ed| raised)\b/i.test(desc) && !/\bwild\b/.test(queryText)) prep -= 0.3;
   // A lean share the line names ("90/10", "93% lean") is that record.
@@ -526,7 +589,7 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   const same = (a: FoodState | null, b: FoodState | null) => a === b || (grain && ((a === "raw" && b === "dry") || (a === "dry" && b === "raw")));
   const close = (a: FoodState, b: FoodState | null) => (a === "cooked" && b === "canned") || (a === "canned" && b === "cooked");
   // Baby food and infant formula are never what a meal line means ("Coconut Aminos" is not "Infant formula, amino acids").
-  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || addsMain || fatConflict || halfDish || porkDefault;
+  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || addsMain || fatConflict || halfDish || porkDefault || otherDish || variantConflict;
   prep += 1.5 * dishExtras - (porkPreferred ? 1.25 : 0);
   let stateCost = 0;
   if (want) {
@@ -593,6 +656,11 @@ const seasoningWords = (name: string): string[] =>
     .replace(/[^a-z\s]/g, " ")
     .split(/\s+/)
     .filter((w) => w && !STOPWORDS.has(w) && !FILLER.has(w));
+
+// Water, ice, plain coffee or tea, cooking spray: no calories, never searched ("Water" is not "Water convolvulus").
+export function isZeroCalorie(name: string): boolean {
+  return ZERO_CALORIE.has(seasoningWords(name).join(" "));
+}
 
 // Is this line a small seasoning or condiment (safe to leave unpriced when it cannot be matched)? A line with no grams counts as small
 // ("to taste").

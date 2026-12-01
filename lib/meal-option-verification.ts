@@ -16,6 +16,7 @@ import {
   defaultState,
   droppableWordsOf,
   isMinorIngredient,
+  isZeroCalorie,
   MIN_CONFIDENT_MATCH_SCORE,
   pickBestFoodMatch,
   readIngredientLine,
@@ -164,6 +165,8 @@ const emptyLine = (rawLine: string, name: string | null, grams: number | null, m
 async function verifyIngredientLine(search: Search, rawLine: string): Promise<VerifiedIngredientLine> {
   const read = readIngredientLine(rawLine);
   if (!read || !read.name) return emptyLine(rawLine, null, null);
+  // Water, ice, plain coffee or tea: no calories and never searched (the search finds "Water convolvulus" for water).
+  if (isZeroCalorie(read.name)) return emptyLine(rawLine, read.name, read.grams, true);
   const minor = isMinorIngredient(read.name, read.grams);
   if (read.grams === null) return emptyLine(rawLine, read.name, null, minor);
 
