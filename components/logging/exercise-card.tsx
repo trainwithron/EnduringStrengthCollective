@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { saved } from "@/lib/saved";
 import type { SessionExerciseEntry, SetLogEntry } from "@/lib/types";
-import { TRACKED_FIELD_DEFS, ACTUAL_COLUMN, ACTUAL_PROP, fieldDef, type TrackedField } from "@/lib/exercise-fields";
+import { TRACKED_FIELD_DEFS, ACTUAL_COLUMN, ACTUAL_PROP, fieldDef, trackedFieldsAfterRename, type TrackedField } from "@/lib/exercise-fields";
 import { UnclearPointsNote } from "@/components/logging/unclear-points-note";
 import { ExerciseSetGrid } from "./exercise-set-grid";
 import { AddSetButton, SetStepper } from "./set-stepper";
@@ -116,14 +116,14 @@ export function ExerciseCard({
   }, [removed]);
   const [showLoad, setShowLoad] = useState(false);
   const [fieldsOpen, setFieldsOpen] = useState(false);
-  // Swap, Remove and Change what I log behind one "⋯" on the exercise (CL18, Nov 21: seven or eight small controls per exercise mid-set).
+  // Swap, Remove and Add/edit metrics behind one "⋯" on the exercise (CL18, Nov 21: seven or eight small controls per exercise mid-set).
   const [menuOpen, setMenuOpen] = useState(false);
   // Which way the ⋯ menu opens (Ron, Nov 23: "Box opens wrong way"). A long name pushes ⋯ under it at the LEFT edge, where a right-anchored menu ran off the screen; it opens
   // toward whichever side has room.
   const [menuOpensRight, setMenuOpensRight] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  // The fields pop-up, opened from the menu's "Change what I log": brought into view with its first chip focused, so a keyboard or screen-reader user lands in it.
+  // The fields pop-up, opened from the menu's "Add/edit metrics" (renamed from "Change what I log", Ron Dec 1: he could not find it): brought into view with its first chip focused, so a keyboard or screen-reader user lands in it.
   const fieldsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!fieldsOpen) return;
@@ -179,10 +179,12 @@ export function ExerciseCard({
     setSwapBusy(true);
     setSwapError(null);
     const oldName = exercise.exerciseName;
+    // Swapped to a carry or loaded walk, the fields become weight + distance while they are still the old exercise's default (lib/exercise-fields.ts); fields someone chose stay.
+    const swappedFields = trackedFieldsAfterRename(oldName, name, exercise.trackedFields);
     const supabase = createBrowserClient();
     const { error } = await supabase
       .from("session_exercises")
-      .update({ exercise_name: name, is_swapped: true })
+      .update({ exercise_name: name, is_swapped: true, ...(swappedFields ? { tracked_fields: swappedFields } : {}) })
       .eq("id", exercise.id);
 
     setSwapBusy(false);
@@ -194,6 +196,7 @@ export function ExerciseCard({
       return;
     }
     onRenamed(name);
+    if (swappedFields) onTrackedFieldsChange(swappedFields);
     setSwapping(false);
     if (scope === "every") void swapForEveryWeek(name);
 
@@ -539,7 +542,7 @@ export function ExerciseCard({
                   className="min-h-11 px-4 text-left font-body text-sm text-chalk"
                   data-change-what-i-log
                 >
-                  Change what I log
+                  Add/edit metrics
                 </button>
               </div>
                 )}
@@ -686,7 +689,7 @@ export function ExerciseCard({
           // Edit metrics and Add weight / RPE sit at the right end of the Sets row (they used to take a row of their own above the sets); the fields popup opens above the row.
           trailing={
             <div className="relative flex items-center gap-3 whitespace-nowrap">
-              {/* (what is logged is changed from the exercise's "⋯", as "Change what I log"; this popup opens from there, with a Done to close it) */}
+              {/* (what is logged is changed from the exercise's "⋯", as "Add/edit metrics"; this popup opens from there, with a Done to close it) */}
               {canAddLoad && (
                 <button type="button" onClick={() => setShowLoad(true)} className="font-body text-xs text-steel active:text-rust-ink min-h-11">
                   Add weight / RPE

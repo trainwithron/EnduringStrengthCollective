@@ -5,7 +5,7 @@ import { NoAccess } from "@/components/shared/no-access";
 import { createServerClient } from "@/lib/supabase/server";
 import { computeScheduledDates } from "@/lib/program-schedule";
 import { loadDoneAt, pickUpWhereLeftOff } from "@/lib/program-pickup";
-import { SET_ROW_SELECT, mapSetRow, DEFAULT_TRACKED_FIELDS, type TrackedField } from "@/lib/exercise-fields";
+import { SET_ROW_SELECT, mapSetRow, defaultTrackedFieldsFor, type TrackedField } from "@/lib/exercise-fields";
 import { loadNameProtectedIds } from "@/lib/minor-names";
 import { getGroupLeaderboardRankings, getPositionLeaderboardRankings } from "@/lib/leaderboard-data";
 import { LiveGroupLeaderboard } from "@/components/leaderboard/live-group-leaderboard";
@@ -106,7 +106,7 @@ export default async function DisplayModePage(
         id: e.id,
         exerciseName: e.exercise_name,
         exerciseOrder: e.exercise_order,
-        trackedFields: (e.tracked_fields ?? DEFAULT_TRACKED_FIELDS) as TrackedField[],
+        trackedFields: (e.tracked_fields ?? defaultTrackedFieldsFor(e.exercise_name)) as TrackedField[],
         sets: (e.group_workout_exercise_sets ?? [])
           .slice()
           .sort((a: any, b: any) => a.set_order - b.set_order)

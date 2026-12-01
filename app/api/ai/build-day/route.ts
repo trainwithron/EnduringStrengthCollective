@@ -15,7 +15,7 @@ import { libraryContext, rankLibrary, type LibraryItem } from "@/lib/builder-con
 import { scanConstraints } from "@/lib/constraint-scan";
 import { exerciseRangeForMinutes, parseBuildRequest, sessionMinutesFrom } from "@/lib/ai-day-request";
 import { parseRestSpan } from "@/lib/rest-time";
-import { DEFAULT_TRACKED_FIELDS } from "@/lib/exercise-fields";
+import { defaultTrackedFieldsFor } from "@/lib/exercise-fields";
 import type { TrackedField } from "@/lib/exercise-fields";
 import { learnedBlock, linesFor, loadApplicableRules, toApplied } from "@/lib/learned-for-prompt";
 import { loadNotesBlock } from "@/lib/client-notes-server";
@@ -380,8 +380,11 @@ export async function POST(request: Request) {
       const usesReps = r.reps != null && r.reps !== "";
       const restSpan = parseRestSpan(r.rest);
       const usesRest = restSpan != null;
+      // The name's default (a carry or loaded walk: weight + distance, lib/exercise-fields.ts), keeping reps when the plan wrote reps for it.
+      const base = defaultTrackedFieldsFor(r.exerciseName);
+      const named: TrackedField[] = usesReps && !base.includes("reps") ? ["reps", ...base] : base;
       const trackedFields: TrackedField[] = [
-        ...(usesTime && !usesReps ? DEFAULT_TRACKED_FIELDS.filter((f) => f !== "reps") : DEFAULT_TRACKED_FIELDS),
+        ...(usesTime && !usesReps ? named.filter((f) => f !== "reps") : named),
         ...(usesTime ? (["time"] as TrackedField[]) : []),
         ...(usesRest ? (["rest"] as TrackedField[]) : []),
       ];

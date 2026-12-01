@@ -1,4 +1,4 @@
-import { ACTUAL_COLUMN, DEFAULT_TRACKED_FIELDS, orderTrackedFields, type TrackedField } from "./exercise-fields";
+import { ACTUAL_COLUMN, defaultTrackedFieldsFor, orderTrackedFields, type TrackedField } from "./exercise-fields";
 import { classifyEquipmentType } from "./equipment-classifier";
 
 // When a logged set counts as done (Ron, Sep 12: "The big ones are weights and reps are the two nonnegotiables that have to be there. Outside of that, everything else should be optional ... we need to be able to leave
@@ -46,7 +46,7 @@ export interface PastSetExercise {
 export function pastSetDone(row: PastSetRow, exercise: PastSetExercise | null | undefined): boolean {
   if (row.status === "completed") return true;
   if (row.status === "skipped") return false;
-  const fields = orderTrackedFields(((exercise?.tracked_fields as TrackedField[] | null | undefined) ?? DEFAULT_TRACKED_FIELDS).filter((f): f is TrackedField => f in ACTUAL_COLUMN));
+  const fields = orderTrackedFields(((exercise?.tracked_fields as TrackedField[] | null | undefined) ?? defaultTrackedFieldsFor(exercise?.exercise_name)).filter((f): f is TrackedField => f in ACTUAL_COLUMN));
   // Rest is never something that makes a set done (the grid leaves a prescribed rest out too), unless it is all the exercise tracks.
   const counted = fields.length > 1 ? fields.filter((f) => f !== "rest") : fields;
   return isSetFilled(row, counted.map((f) => ACTUAL_COLUMN[f]), classifyEquipmentType(exercise?.exercise_name ?? "") === "bodyweight");

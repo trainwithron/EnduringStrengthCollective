@@ -4,7 +4,7 @@ import { sortByUsage } from "@/lib/exercise-search";
 import { usableExerciseNames } from "@/lib/exercise-name-guard";
 import { mergeAliases } from "@/lib/exercise-alias-seed";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { DEFAULT_TRACKED_FIELDS, mapSetRow, SET_ROW_SELECT } from "./exercise-fields";
+import { defaultTrackedFieldsFor, mapSetRow, SET_ROW_SELECT } from "./exercise-fields";
 import { findDemo, withPlatformDemos, type DemoRow } from "./exercise-demo";
 import { loadPlatformDemos } from "./platform-demos";
 import { computeScheduledDates, type VisibilityWindow } from "./program-schedule";
@@ -187,7 +187,7 @@ export async function getProgramBuilderData(
         exerciseName: ex.exercise_name,
         displayName: ex.display_name ?? null,
         movementPatternId: ex.movement_pattern_id,
-        trackedFields: ex.tracked_fields ?? DEFAULT_TRACKED_FIELDS,
+        trackedFields: ex.tracked_fields ?? defaultTrackedFieldsFor(ex.exercise_name),
         notes: ex.notes,
         videoPath: media?.videoPath ?? null,
         youtubeUrl: media?.youtubeUrl ?? null,
@@ -290,7 +290,7 @@ export function mapWorkoutRowToBuilderDay(w: any, demoRows: DemoRow[], tierByNam
       exerciseName: ex.exercise_name,
       displayName: ex.display_name ?? null,
       movementPatternId: ex.movement_pattern_id,
-      trackedFields: ex.tracked_fields ?? DEFAULT_TRACKED_FIELDS,
+      trackedFields: ex.tracked_fields ?? defaultTrackedFieldsFor(ex.exercise_name),
       notes: ex.notes,
       videoPath: media?.videoPath ?? null,
       youtubeUrl: media?.youtubeUrl ?? null,

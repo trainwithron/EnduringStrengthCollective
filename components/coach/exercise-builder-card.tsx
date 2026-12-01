@@ -447,7 +447,7 @@ export function ExerciseBuilderCard({
       flashSaveError(renamed.error);
       return;
     }
-    onUpdate({ exerciseName: trimmed, displayName: display });
+    onUpdate({ exerciseName: trimmed, displayName: display, ...(renamed.trackedFields ? { trackedFields: renamed.trackedFields } : {}) });
     setNameDraft(display ?? trimmed);
     flashSaved();
     if (prescription && exercise.sets.length === 0) await applyPrescription(prescription);

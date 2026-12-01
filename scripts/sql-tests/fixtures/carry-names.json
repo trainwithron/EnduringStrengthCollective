@@ -1,0 +1,13 @@
+{
+  "carry": [
+    "Farmer's carry", "Farmers carry", "Farmers Carry", "Farmer's walk", "Farmers walk", "Farmer carry", "Suitcase carry", "Suitcase Carry", "suitcase carries", "Overhead carry",
+    "Overhead walk", "Overhead Carry Walks", "Single Arm Overhead Carry Walks", "Front rack carry", "Front-rack carry", "Yoke carry", "Yoke walk", "Waiter's walk", "Waiters walk",
+    "Bear hug carry", "Sandbag carry", "Sled push", "Sled pull", "Sled drag", "Sled pushes", "Backward sled drag", "Sled push (heavy)", "Prowler push", "Kettlebell carry",
+    "Single-arm farmer carry", "Trap bar carry", "Zercher carry", "Dumbbell farmer's walk", "Heavy carries", "Loaded carry", "Plate pinch carry", "Bottoms-up kettlebell carry",
+    "Rack walk", "Husafell carry", "Push the sled"
+  ],
+  "notCarry": [
+    "Carry-over squat", "Carryover squat", "Walking lunge", "Farmer's walk shrug", "Farmer's walk lunge", "Bench press", "Suitcase deadlift", "Sled row", "Walk", "Treadmill walk",
+    "Incline walk", "Overhead press", "Sled sprint", "Bear crawl", "Back squat", "Push-up", ""
+  ]
+}

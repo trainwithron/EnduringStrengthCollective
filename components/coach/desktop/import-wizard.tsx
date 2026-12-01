@@ -50,7 +50,7 @@ import {
 } from "@/lib/exercise-matching";
 import { aliasRawNameFor, allMatchesChosen, libraryTwin, matchLabel, preselectUseRaw, reviewedChoice, type CustomName } from "@/lib/import-match-review";
 import { ImportCustomName } from "@/components/coach/desktop/import-custom-name";
-import { DEFAULT_TRACKED_FIELDS, type TrackedField } from "@/lib/exercise-fields";
+import { defaultTrackedFieldsFor, type TrackedField } from "@/lib/exercise-fields";
 import { defaultTrainingDaysForCount } from "@/lib/program-schedule";
 import { dateKeyInZone, getGroupCoachTimezone } from "@/lib/timezone";
 import { hasFlaggedMusculoskeletalConcern } from "@/lib/athlete-injury-flag";
@@ -443,8 +443,11 @@ export function ImportWizard({
       );
       // Timed work with no reps anywhere (a plank for 60 seconds) tracks Time instead of reps.
       const usesReps = parsed.some((r) => normalizeName(r.exerciseName) === key && r.reps != null && r.reps !== "");
+      // The name's default (a carry or loaded walk: weight + distance, lib/exercise-fields.ts), keeping reps when the sheet wrote reps for it.
+      const base = defaultTrackedFieldsFor(match.exerciseName ?? rawDisplay);
+      const named: TrackedField[] = usesReps && !base.includes("reps") ? ["reps", ...base] : base;
       const trackedFields: TrackedField[] = [
-        ...(usesTime && !usesReps ? DEFAULT_TRACKED_FIELDS.filter((f) => f !== "reps") : DEFAULT_TRACKED_FIELDS),
+        ...(usesTime && !usesReps ? named.filter((f) => f !== "reps") : named),
         ...(usesTime ? (["time"] as TrackedField[]) : []),
         ...(usesRest ? (["rest"] as TrackedField[]) : []),
       ];

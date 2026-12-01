@@ -148,10 +148,10 @@ describe("Elsewhere in the client app", () => {
     expect(rescheduleLine(d, true)).toMatch(/^Pick a new time for your .* session\. Your coach confirms it\.$/);
     expect(rescheduleLine(d, false)).toContain("your coach decides whether it counts as a session");
   });
-  it("CL18: Swap, Remove and Change what I log behind one '⋯' on the exercise", () => {
+  it("CL18: Swap, Remove and Add/edit metrics behind one '⋯' on the exercise", () => {
     const c = read("components/logging/exercise-card.tsx");
     expect(c).toContain('aria-label="More for this exercise"');
-    expect(c).toContain("Change what I log");
+    expect(c).toContain("Add/edit metrics");
     expect(c).not.toMatch(/>\s*Edit metrics\s*</);
   });
   it("CL19 (since goals, all in one, Nov 23): the goal page is one form, and words the history", () => {

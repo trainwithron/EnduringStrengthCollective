@@ -14,6 +14,7 @@ import type { SwipeDirection } from "@/components/athlete/swipe-direction-settin
 import { CompleteWorkoutButton } from "@/components/session/complete-workout-button";
 import { ResumeWorkoutButton } from "@/components/session/resume-workout-button";
 import { isNoLoadExercise } from "@/lib/exercise-load";
+import { defaultTrackedFieldsFor } from "@/lib/exercise-fields";
 import { RestTimerBar, type PendingGateTask } from "@/components/session/rest-timer-bar";
 import { QuickAddNlButton } from "./quick-add-nl-button";
 import { SessionProgressStrip } from "./session-progress-strip";
@@ -341,6 +342,8 @@ export function SessionLogger({
           exercise_name: name,
           exercise_order: nextOrder,
           is_added: true,
+          // A carry or loaded walk starts with weight + distance (lib/exercise-fields.ts); anything else keeps the column's reps + weight.
+          tracked_fields: defaultTrackedFieldsFor(name),
         })
         .select("id, exercise_name, exercise_order, is_swapped, is_added, tracked_fields")
         .single();

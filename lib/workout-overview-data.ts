@@ -2,7 +2,7 @@ import { getProgressionGoalsBatch } from "@/lib/progressions";
 import { findDemo, withPlatformDemos, type DemoRow } from "@/lib/exercise-demo";
 import { maxByLift, setWeightFor } from "@/lib/pct-of-max";
 import { loadPlatformDemos } from "@/lib/platform-demos";
-import { DEFAULT_TRACKED_FIELDS, mapSetRow, SET_ROW_SELECT, type TrackedField } from "@/lib/exercise-fields";
+import { defaultTrackedFieldsFor, mapSetRow, SET_ROW_SELECT, type TrackedField } from "@/lib/exercise-fields";
 import { PRIOR_SETS_SELECT, suggestedWeightsFromHistory } from "@/lib/suggested-weights";
 import type { ExerciseSetTarget } from "@/lib/types";
 import { headersAbove, headersOfWorkouts } from "@/lib/section-headers";
@@ -176,7 +176,7 @@ export async function getWorkoutOverviewData(
       isOverridden: overrideNameBySlot.has(ex.id),
       exerciseName: resolvedName,
       displayName: overrideNameBySlot.has(ex.id) ? null : ((ex.display_name as string | null) ?? null),
-      trackedFields: (ex.tracked_fields ?? DEFAULT_TRACKED_FIELDS) as TrackedField[],
+      trackedFields: (ex.tracked_fields ?? defaultTrackedFieldsFor(ex.exercise_name)) as TrackedField[],
       notes: ex.notes as string | null,
       videoPath: media?.videoPath ?? null,
       youtubeUrl: media?.youtubeUrl ?? null,

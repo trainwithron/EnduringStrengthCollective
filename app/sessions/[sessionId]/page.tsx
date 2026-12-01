@@ -17,7 +17,7 @@ import { loadLiftUnit } from "@/lib/lift-unit-server";
 import { LiftUnitProvider } from "@/components/logging/lift-unit-context";
 import type { PendingGateTask } from "@/components/session/rest-timer-bar";
 import { isHabitDueOn } from "@/lib/habits";
-import { DEFAULT_TRACKED_FIELDS } from "@/lib/exercise-fields";
+import { defaultTrackedFieldsFor } from "@/lib/exercise-fields";
 import { CoachLoggedBadge } from "@/components/coach-logged-badge";
 import { SendToClientButton } from "@/components/session/send-to-client-button";
 import { SessionStopwatch } from "@/components/session/session-stopwatch";
@@ -427,7 +427,7 @@ export default async function SessionPage(
         exerciseOrder: se.exercise_order,
         isSwapped: se.is_swapped,
         isAdded: se.is_added,
-        trackedFields: se.tracked_fields ?? DEFAULT_TRACKED_FIELDS,
+        trackedFields: se.tracked_fields ?? defaultTrackedFieldsFor(se.exercise_name),
         videoUrl,
         youtubeUrl: demo?.youtubeUrl ?? null,
         equipmentType: (media?.equipmentType as SessionExerciseEntry["equipmentType"]) ?? null,

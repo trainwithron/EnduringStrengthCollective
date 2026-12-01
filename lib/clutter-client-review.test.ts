@@ -51,7 +51,7 @@ describe("clutter part A review fixes", () => {
     });
   });
 
-  it("4 and 5: the logger's ⋯ is a plain disclosure (no menu roles), Escape gives focus back to it, and Change what I log brings the fields into view with the first chip focused", () => {
+  it("4 and 5: the logger's ⋯ is a plain disclosure (no menu roles), Escape gives focus back to it, and Add/edit metrics brings the fields into view with the first chip focused", () => {
     const c = read(CARD);
     expect(c).not.toContain('role="menu"');
     expect(c).not.toContain('role="menuitem"');

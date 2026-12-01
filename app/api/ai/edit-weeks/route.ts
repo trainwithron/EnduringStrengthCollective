@@ -10,7 +10,7 @@ import { resolveAiExerciseName, plainLibraryName } from "@/lib/ai-day-rules";
 import { isBadExerciseName } from "@/lib/exercise-name-guard";
 import { existingLibraryName } from "@/lib/exercise-search";
 import { chunk } from "@/lib/chunk";
-import { DEFAULT_TRACKED_FIELDS } from "@/lib/exercise-fields";
+import { defaultTrackedFieldsFor } from "@/lib/exercise-fields";
 import {
   EDIT_SYSTEM_PROMPT,
   applyWeekEdits,
@@ -210,7 +210,7 @@ function supabaseEditDb(supabase: Awaited<ReturnType<typeof createServerClient>>
       return error ? null : ((data ?? []) as { id: string }[]).map((r) => r.id);
     },
     async insertExercise(row) {
-      const { data, error } = await supabase.from("group_workout_exercises").insert({ tracked_fields: DEFAULT_TRACKED_FIELDS, ...row }).select("id").single();
+      const { data, error } = await supabase.from("group_workout_exercises").insert({ tracked_fields: defaultTrackedFieldsFor(typeof row.exercise_name === "string" ? row.exercise_name : null), ...row }).select("id").single();
       return error || !data ? null : (data.id as string);
     },
     async updateExercise(id, values) {

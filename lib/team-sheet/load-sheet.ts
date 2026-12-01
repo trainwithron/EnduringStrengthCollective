@@ -6,6 +6,7 @@
 //   Week sheet:  one week of the program (all its workouts, in order), starting on a date the coach picks, placed on the training days the coach picks (Day 1 on the first chosen day, and so on).
 // Only the group's shared, active programs count: a program or exercise written for one athlete is not the team's. The racks are made from the roster at this moment; the sheet code keeps who was on which rack.
 import { pageAll } from "@/lib/page-all";
+import { defaultTrackedFieldsFor } from "@/lib/exercise-fields";
 import { readRowsByIds } from "@/lib/read-by-ids";
 import { headersAbove, headersOfWorkouts } from "@/lib/section-headers";
 import { maxByLift, pctText, weightFromPct } from "@/lib/pct-of-max";
@@ -158,7 +159,7 @@ export async function loadSheetModel(supabase: any, input: LoadSheetInput): Prom
         const sets = [...(e.group_workout_exercise_sets ?? [])].sort((a, b) => (a.set_order ?? 0) - (b.set_order ?? 0));
         const p = describePrescription({ sets });
         // What the exercise records decides how it is read: weight (and reps) are read; reps alone are read as reps; anything with neither (a plank's time, a jump's height, a sprint) goes in Notes for now.
-        const tracked = e.tracked_fields && e.tracked_fields.length > 0 ? e.tracked_fields : ["reps", "weight"];
+        const tracked = e.tracked_fields && e.tracked_fields.length > 0 ? e.tracked_fields : defaultTrackedFieldsFor(e.exercise_name);
         const hasWeight = tracked.includes("weight");
         const hasReps = tracked.includes("reps");
         const unread = !hasWeight && !hasReps;

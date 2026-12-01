@@ -4,7 +4,7 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { extractYoutubeId } from "@/lib/youtube";
 import { QrQuickLogStart } from "@/components/public/qr-quick-log-start";
 import { GymVisitorLeadForm } from "@/components/public/gym-visitor-lead-form";
-import type { TrackedField } from "@/lib/exercise-fields";
+import { defaultTrackedFieldsFor, isCarryName, type TrackedField } from "@/lib/exercise-fields";
 import { loadScanOrg } from "@/lib/scan-org";
 import { loadSharedDemos, scanDemo } from "@/lib/machine-catalog-scan";
 import { ReportVideoLink } from "@/components/public/report-video-link";
@@ -90,7 +90,8 @@ export default async function ScanExercisePage(props: { params: Promise<{ exerci
   }
 
   const orgDisplayName = org?.name ?? "this gym";
-  const trackedFields: TrackedField[] = exercise.category === "Cardio/Mobility" ? ["time"] : ["weight", "reps"];
+  // A carry or loaded walk logs weight + distance (lib/exercise-fields.ts), cardio and mobility time, anything else weight + reps.
+  const trackedFields: TrackedField[] = exercise.category === "Cardio/Mobility" ? ["time"] : isCarryName(exercise.name) ? defaultTrackedFieldsFor(exercise.name) : ["weight", "reps"];
 
   return (
     <main className="min-h-screen bg-graphite text-chalk font-body flex items-center justify-center px-6 py-16">

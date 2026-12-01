@@ -109,14 +109,16 @@ describe("what the builder and the logger do with a timed exercise", () => {
   const wizard = read("../components/coach/desktop/import-wizard.tsx");
   const generate = read("../app/api/ai/generate-program/route.ts");
   it("the quick-add line saves the time and tracks Time (not reps) for a timed exercise", () => {
-    expect(dayCard).toContain('...(parsed.timeSeconds != null ? { tracked_fields: ["time", ...(parsed.rpe != null ? ["rpe"] : [])] } : {})');
+    // (carry metrics, Dec 1: an untimed line takes its name's default, weight + distance for a carry)
+    expect(dayCard).toContain('? { tracked_fields: ["time", ...(parsed.rpe != null ? ["rpe"] : [])] }');
+    expect(dayCard).toContain(": { tracked_fields: defaultTrackedFieldsFor(resolvedExerciseName) }");
     expect(dayCard).toContain("target_time_seconds: parsed.timeSeconds,");
     expect(dayCard).toContain("target_reps: parsed.reps,");
     expect(dayCard).toContain('notes: quickNote(parsed)');
   });
   it("the import review shows the time where reps would be, and a timed exercise with no reps tracks Time instead of reps", () => {
     expect(wizard).toContain('ex.reps ?? (ex.timeSeconds != null ? `${ex.timeSeconds}s` : "?")');
-    expect(wizard).toContain('DEFAULT_TRACKED_FIELDS.filter((f) => f !== "reps")');
+    expect(wizard).toContain('named.filter((f) => f !== "reps")');
     expect(read("../lib/write-imported-program.ts")).toContain("target_time_seconds: ex.timeSeconds");
   });
   it("a generated program's rows are normalized too", () => {

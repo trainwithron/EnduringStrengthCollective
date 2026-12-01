@@ -14,9 +14,9 @@ describe("less dead space in the logger", () => {
     expect(carousel).toContain('<div className="h-11 mb-1" aria-hidden="true" />');
     expect(carousel).not.toContain("h-9 mb-3");
   });
-  it("Add weight / RPE rides on the Sets row (after the grid), and the fields popup (opened from the exercise's \"Change what I log\", CL18) opens above it", () => {
+  it("Add weight / RPE rides on the Sets row (after the grid), and the fields popup (opened from the exercise's \"Add/edit metrics\", CL18) opens above it", () => {
     expect(card).not.toMatch(/>\s*Edit metrics\s*<\/button>/);
-    expect(card).toContain("Change what I log");
+    expect(card).toContain("Add/edit metrics");
     const button = card.lastIndexOf("Add weight / RPE");
     expect(button).toBeGreaterThan(card.indexOf("<ExerciseSetGrid"));
     expect(button).toBeGreaterThan(card.indexOf("<SetStepper"));

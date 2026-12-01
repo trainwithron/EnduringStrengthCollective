@@ -5,7 +5,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { bestEffort } from "@/lib/saved";
 import { confirmDialog } from "@/components/shared/confirm-dialog";
-import { SET_ROW_SELECT, mapSetRow } from "@/lib/exercise-fields";
+import { SET_ROW_SELECT, defaultTrackedFieldsFor, mapSetRow } from "@/lib/exercise-fields";
 import { slotLabel, slotPlaceholderName, type Side, type SlotSpec, type SlotTier } from "@/lib/slot-templates";
 import type { BuilderExercise, ExerciseSetTarget } from "@/lib/types";
 
@@ -75,6 +75,8 @@ export function AddSlotForm({
         group_id: groupId,
         exercise_name: slotPlaceholderName(spec),
         exercise_order: nextOrder,
+        // A Loaded Carry slot logs weight + distance, like the carry it is filled with (lib/exercise-fields.ts).
+        tracked_fields: defaultTrackedFieldsFor(slotPlaceholderName(spec)),
         movement_pattern_id: pattern.id,
         is_slot: true,
         slot_side: spec.side,

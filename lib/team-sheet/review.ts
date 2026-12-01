@@ -1,6 +1,7 @@
 // The review of a filled team sheet: what each box says (read by the cell reader), checked against what the group has NOW (is the athlete still in it, is the exercise still there, does the athlete already have a
 // session for that workout). It is built twice with the same code: once to show the coach, and again on the server from the text the coach confirmed, so what is saved is never what a browser claims it parsed.
 import { chunk } from "@/lib/chunk";
+import { defaultTrackedFieldsFor } from "@/lib/exercise-fields";
 import { readRowsByIds } from "@/lib/read-by-ids";
 import { liftStoredFromInput } from "@/lib/lift-weight";
 import { zonedTimeToUtc } from "@/lib/timezone";
@@ -126,7 +127,7 @@ export async function loadContext(supabase: any, groupId: string, racks: { code:
 }
 
 function kindOf(row: GweRow): ExerciseKind {
-  const tracked = row.tracked_fields && row.tracked_fields.length > 0 ? row.tracked_fields : ["reps", "weight"];
+  const tracked = row.tracked_fields && row.tracked_fields.length > 0 ? row.tracked_fields : defaultTrackedFieldsFor(row.exercise_name);
   if (tracked.includes("weight")) return "load";
   return tracked.includes("reps") ? "reps" : "unread";
 }

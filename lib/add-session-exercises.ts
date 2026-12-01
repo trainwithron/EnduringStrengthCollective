@@ -3,6 +3,7 @@ import type { SessionExerciseEntry } from "@/lib/types";
 import type { WeightUnit } from "@/lib/units";
 import { liftStoredFromInput } from "@/lib/lift-weight";
 import { loggableReps, loggableWeight } from "@/lib/set-value-limits";
+import { isCarryName } from "@/lib/exercise-fields";
 
 // Adds exercises, each with its sets, to a session that is under way: the wing-it logger (components/logging/wing-it-box.tsx) and the coach's Quick add (say it) both write through here,
 // the same session_exercises / set_logs shape the logger's own "+ Add exercise" uses. Every one is is_added. The sets are only prefilled: a set counts as done when it is touched in the
@@ -23,8 +24,10 @@ export interface ExerciseDraft {
 export const SET_LOG_RETURN = "id, set_order, weight, reps, rpe, rir, tempo, time_seconds, height, distance, rest_seconds, pace, status";
 
 // The tracked fields for a draft: a timed exercise tracks time (and effort when said); weight and reps otherwise, with effort when said. Null keeps the table's default (reps, weight).
-export function draftTrackedFields(d: Pick<ExerciseDraft, "timeSeconds" | "rpe">): string[] | null {
+export function draftTrackedFields(d: Pick<ExerciseDraft, "timeSeconds" | "rpe"> & Partial<Pick<ExerciseDraft, "exerciseName" | "reps">>): string[] | null {
   if (d.timeSeconds != null) return ["time", ...(d.rpe != null ? ["rpe"] : [])];
+  // A carry or loaded walk logs weight + distance (lib/exercise-fields.ts isCarryName); reps the person typed are kept so nothing they wrote is hidden.
+  if (isCarryName(d.exerciseName)) return [...(d.reps != null ? ["reps"] : []), "weight", "distance", ...(d.rpe != null ? ["rpe"] : [])];
   return d.rpe != null ? ["reps", "weight", "rpe"] : null;
 }
 

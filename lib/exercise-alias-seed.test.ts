@@ -102,7 +102,7 @@ describe("the coach's name travels: saved, shown, copied", () => {
     const card = read("../components/coach/exercise-builder-card.tsx");
     // the shared rename writes the name and the shown (alias) name together
     expect(card).toContain("displayName: display });");
-    expect(read("../lib/rename-program-exercise.ts")).toContain(".update({ exercise_name: name, display_name: displayName })");
+    expect(read("../lib/rename-program-exercise.ts")).toContain(".update({ exercise_name: name, display_name: displayName, ...(trackedFields ? { tracked_fields: trackedFields } : {}) })");
     expect(card).toContain("cleanDisplayName(aliasUsed)");
     expect(card).toContain("onUpdate({ exerciseName: trimmed, displayName: display });");
     expect(card).toContain("useState(exercise.displayName ?? exercise.exerciseName)");

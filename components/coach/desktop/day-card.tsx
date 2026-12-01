@@ -12,6 +12,7 @@ import { createBrowserClient } from "@/lib/supabase/client";
 import type { BuilderDay, BuilderItem, BuilderExercise, BuilderNote } from "@/lib/types";
 import {
   DEFAULT_TRACKED_FIELDS,
+  defaultTrackedFieldsFor,
   SET_ROW_SELECT,
   mapSetRow,
   TARGET_PROP,
@@ -381,8 +382,10 @@ export function DayCard({
           group_id: groupId,
           exercise_name: resolvedExerciseName,
           exercise_order: nextOrder,
-          // A timed exercise (a plank for 60 seconds) tracks Time, not reps, so the logger shows a time field.
-          ...(parsed.timeSeconds != null ? { tracked_fields: ["time", ...(parsed.rpe != null ? ["rpe"] : [])] } : {}),
+          // A timed exercise (a plank for 60 seconds) tracks Time, not reps, so the logger shows a time field; a carry or loaded walk weight + distance (lib/exercise-fields.ts).
+          ...(parsed.timeSeconds != null
+            ? { tracked_fields: ["time", ...(parsed.rpe != null ? ["rpe"] : [])] }
+            : { tracked_fields: defaultTrackedFieldsFor(resolvedExerciseName) }),
           ...(quickNote(parsed) ? { notes: quickNote(parsed) } : {}),
         })
         .select("id, tracked_fields")
@@ -417,7 +420,7 @@ export function DayCard({
         exerciseName: resolvedExerciseName,
         displayName: null,
         movementPatternId: null,
-        trackedFields: newRow.tracked_fields ?? DEFAULT_TRACKED_FIELDS,
+        trackedFields: newRow.tracked_fields ?? defaultTrackedFieldsFor(resolvedExerciseName),
         notes: quickNote(parsed),
         videoPath: null,
         youtubeUrl: null,

@@ -40,6 +40,36 @@ export const TRACKED_FIELD_DEFS: { key: TrackedField; label: string; kind: "numb
 // this is purely the default a new exercise/session starts with.
 export const DEFAULT_TRACKED_FIELDS: TrackedField[] = ["reps", "weight"];
 
+// Carries and loaded walks are logged by load and distance, not reps (Ron, Dec 1: a client logged "suitcase carries" as reps + weight with no
+// distance). A carry or walk with a load (farmer's, suitcase, overhead, front-rack, yoke, waiter's, bear-hug, sandbag ... carry or walk), any
+// "... carry" / "carries", and a sled push, pull or drag start with weight + distance. A name that is another lift ("Farmer's walk shrug",
+// "Suitcase deadlift", "Walking lunge") or "carry-over" is not a carry.
+export const CARRY_TRACKED_FIELDS: TrackedField[] = ["weight", "distance"];
+const CARRY_NAME =
+  /\bcarr(?:y|ies|ying)\b(?![- ]?over)|\b(?:farmer'?s?|farmers'|suitcase|overhead|front[- ]rack|rack|yoke|waiter'?s?|bear[- ]hug|sandbag|zercher|keg|stone|kettlebell|dumbbell|trap[- ]bar|loaded)\s+walks?\b|\bsled\s+(?:push|pull|drag)(?:es|s|ing)?\b|\b(?:push|pull|drag)(?:es|s|ing)?\s+(?:the\s+)?sled\b|\bprowler(?:\s+push(?:es)?)?\b/i;
+const NOT_A_CARRY = /\b(?:shrugs?|deadlifts?|lunges?|squats?|press(?:es)?|rows?|curls?|raises?|swings?|cleans?|snatch(?:es)?|thrusters?|step[- ]?ups?|pull[- ]?ups?|push[- ]?ups?|sprints?)\b/i;
+export function isCarryName(name: string | null | undefined): boolean {
+  const n = (name ?? "").trim();
+  return n !== "" && CARRY_NAME.test(n) && !NOT_A_CARRY.test(n.replace(/\bsled\s+(?:push|pull)(?:es|s|ing)?\b|\b(?:push|pull)(?:es|s|ing)?\s+(?:the\s+)?sled\b|\bprowler\s+push(?:es)?\b/gi, " "));
+}
+
+// The fields a NEW exercise starts with, from its name: weight + distance for a carry, otherwise the plain default. Only ever replaces the plain
+// default: fields a coach, a client or the AI chose on purpose are kept by the callers. Always a fresh array.
+export function defaultTrackedFieldsFor(name: string | null | undefined): TrackedField[] {
+  return (isCarryName(name) ? CARRY_TRACKED_FIELDS : DEFAULT_TRACKED_FIELDS).slice();
+}
+
+const sameFields = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((f) => b.includes(f));
+
+// When an exercise is named for the first time or renamed (the builder's new blank exercise, a swap): its fields follow the new name only while
+// they are still the default for the old one (nobody chose them). Returns the new fields, or null when they stay as they are.
+export function trackedFieldsAfterRename(oldName: string | null | undefined, newName: string | null | undefined, current: readonly string[] | null | undefined): TrackedField[] | null {
+  const now = (current ?? []) as string[];
+  if (!sameFields(now, defaultTrackedFieldsFor(oldName))) return null;
+  const next = defaultTrackedFieldsFor(newName);
+  return sameFields(now, next) ? null : next;
+}
+
 export function fieldDef(key: TrackedField) {
   return TRACKED_FIELD_DEFS.find((f) => f.key === key)!;
 }
