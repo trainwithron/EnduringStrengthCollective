@@ -96,7 +96,7 @@ describe("lines (R3, R4, R5, R6 and every earlier line)", () => {
     ["Peanut butter: 2 heaping tbsp (48g)", null],
     ["Avocado: ½ large (100g) + 1 small (150g)", "under cap"],
     ["Avocado: 1.5 avocados (250g)", null],
-    ["Egg whites: .5 kg", null],
+    ["Egg whites: .5 kg", null], // read as 500 g, no clean amount: dropped
     ["Egg whites: 300G", "Egg whites: 200g"],
     ["EGG WHITES: 300G (~10.6 OZ)", "EGG WHITES: 200g"],
     ["Egg whites: 300g.", "Egg whites: 200g."],
@@ -175,7 +175,7 @@ describe("options: one line that cannot be capped safely drops the whole option"
   });
 });
 
-describe("requests (R1, R2, R7)", () => {
+describe("requests (R1, R2, R7; read by the trigger design of the fifth review, lib/meal-round3-harness56.test.ts)", () => {
   // [request, groups (first term of each), avoid]
   const cases: [string, string[], string[]][] = [
     ["no fish, loves salmon", ["salmon"], ["fish", "fish sauce"]],
@@ -191,8 +191,8 @@ describe("requests (R1, R2, R7)", () => {
     // R1: a negation carries across commas until a want-word
     ["no dairy, chicken", [], ["dairy", "chicken"]],
     ["No pork, chicken and rice", [], ["pork", "chicken", "rice"]],
-    ["gluten free, chicken, tacos", ["chicken", "tacos"], []],
-    ["Dairy-free, Thai food, salmon", ["thai", "salmon"], []],
+    ["gluten free, chicken, tacos", [], ["gluten", "chicken", "taco"]],
+    ["Dairy-free, Thai food, salmon", [], ["dairy", "thai", "salmon"]],
     ["High protein, low carb, chicken and broccoli", ["chicken", "broccoli"], []],
     ["quick no-cook breakfast, oats, berries", ["oats", "berries"], []],
     ["Hates broccoli but loves chicken", ["chicken"], ["broccoli"]],
@@ -208,9 +208,9 @@ describe("requests (R1, R2, R7)", () => {
     ["Allergic to peanuts, likes Thai", ["thai"], ["peanut", "satay", "pad thai", "kung pao", "peanut sauce"]],
     ["no fish, loves Vietnamese", ["vietnamese"], ["fish", "fish sauce"]],
     ["no shrimp, likes shrimp tacos", ["tacos"], ["shrimp"]],
-    ["Allergies: peanuts\nchicken", ["chicken"], ["peanut", "satay", "pad thai", "kung pao", "peanut sauce"]],
-    ["chicken, no fish", ["chicken"], ["fish", "fish sauce"]],
-    ["salmon or tuna, not shrimp", ["salmon", "tuna"], ["shrimp"]],
+    ["Allergies: peanuts\nchicken", [], ["peanut", "chicken", "satay", "pad thai", "kung pao", "peanut sauce"]],
+    ["chicken, no fish", [], ["chicken", "fish", "fish sauce"]],
+    ["salmon or tuna, not shrimp", [], ["salmon", "tuna", "shrimp"]],
     ["loves chicken and hates fish, likes rice", ["chicken", "rice"], ["fish", "fish sauce"]],
     ["no pork, beef, or lamb", [], ["pork", "beef", "lamb"]],
     ["Avoid shrimp, crab, and lobster", [], ["shrimp", "crab", "lobster"]],
@@ -220,16 +220,16 @@ describe("requests (R1, R2, R7)", () => {
     ["Allergies: none, loves chicken and rice", ["chicken", "rice"], []],
     ["Dislikes: mushrooms, loves chicken", ["chicken"], ["mushroom"]],
     ["Allergies: shellfish. Loves chicken", ["chicken"], ["shellfish"]],
-    ["no fish; salmon is ok", ["salmon"], ["fish", "fish sauce"]],
-    ["allergic to tree nuts but loves almond butter", ["almond butter"], ["tree nut"]],
+    ["no fish; salmon is ok", [], ["fish", "salmon", "fish sauce"]],
+    ["allergic to tree nuts but loves almond butter", ["almond butter"], ["tree", "nut"]],
     ["loves chicken except fried", ["chicken"], ["fried"]],
-    ["Loves Thai except fish sauce", ["thai"], ["fish sauce"]],
-    ["no red meat, loves chicken", ["chicken"], ["red meat"]],
+    ["Loves Thai except fish sauce", ["thai"], ["fish", "fish sauce"]],
+    ["no red meat, loves chicken", ["chicken"], ["meat"]],
     ["not too sweet, loves sweet potato", ["sweet potato"], []],
     ["no more than 2 eggs, loves eggs", ["eggs"], []],
     ["Doesn't eat pork. Loves bacon", ["bacon"], ["pork"]],
-    ["chicken / no fish", ["chicken"], ["fish", "fish sauce"]],
-    ["chicken/turkey, no fish", ["chicken", "turkey"], ["fish", "fish sauce"]],
+    ["chicken / no fish", [], ["chicken", "fish", "fish sauce"]],
+    ["chicken/turkey, no fish", [], ["chicken", "turkey", "fish", "fish sauce"]],
     ["no fish/shrimp, chicken", [], ["fish", "shrimp", "chicken", "fish sauce"]],
     ["except", [], []],
     ["no", [], []],
@@ -244,7 +244,7 @@ describe("requests (R1, R2, R7)", () => {
     ["everything except pork", [], ["pork"]],
     ["no-bake bars, chicken", ["chicken"], []],
     ["high-protein snacks, chicken", ["chicken"], []],
-    ["sugar-free, chocolate", ["chocolate"], []],
+    ["sugar-free, chocolate", [], ["sugar", "chocolate"]],
     ["no cheese please, loves pizza", ["pizza"], ["cheese"]],
     ["NO FISH, LOVES SALMON", ["salmon"], ["fish", "fish sauce"]],
     ["ⓝⓞ fish", [], ["fish", "fish sauce"]],
@@ -279,7 +279,8 @@ describe("requests (R1, R2, R7)", () => {
     expect(fit("no cheese please, loves pizza", "Cauliflower pizza", ["Cauliflower crust: 150g", "Mozzarella cheese: 30g"])).toBe(0);
     expect(fit("no cheese please, loves pizza", "Cauliflower pizza", ["Cauliflower crust: 150g", "Mozzarella: 30g"])).toBe(1);
     expect(fit("chicken, no fish", "Chicken & fish combo", ["Chicken: 100g", "Cod: 100g"])).toBe(0);
-    expect(fit("Loves Thai except fish sauce", "Thai fish curry", ["Cod: 150g"])).toBe(1);
+    expect(fit("Loves Thai except fish sauce", "Thai fish curry", ["Cod: 150g"])).toBe(0);
+    expect(fit("Loves Thai except fish sauce", "Thai chicken curry", ["Chicken: 150g"])).toBe(1);
   });
   it("a ruled-out food never moves an option up", () => {
     const t = { proteinG: 40, carbsG: 50, fatG: 15 };

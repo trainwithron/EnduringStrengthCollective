@@ -26,10 +26,11 @@ export interface IngredientLineReading {
   stateStated: boolean;
 }
 
-// Grams: "170g", "170 g", "170 grams". The first one in the line wins ("Chicken Breast: 170g (~6.0 oz)", "Eggs: 2 large (100g)").
-const GRAMS_RE = /(\d*\.\d+|\d+(?:\.\d+)?)\s*(?:g|grams?|gr)\b/i;
-const KG_RE = /(\d*\.\d+|\d+(?:\.\d+)?)\s*kg\b/i;
-const ML_RE = /(\d*\.\d+|\d+(?:\.\d+)?)\s*(?:ml|millilit(?:er|re)s?)\b/i;
+// Grams: "170g", "170 g", "170 grams". The first one in the line wins ("Chicken Breast: 170g (~6.0 oz)", "Eggs: 2 large (100g)"). A decimal may start
+// with its dot (".5 kg") only when no word or dot comes right before it ("approx.30g", "1 c.300g" and "...300g" are 30 g and 300 g).
+const GRAMS_RE = /((?<![\w.])\.\d+|\d+(?:\.\d+)?)\s*(?:g|grams?|gr)\b/i;
+const KG_RE = /((?<![\w.])\.\d+|\d+(?:\.\d+)?)\s*kg\b/i;
+const ML_RE = /((?<![\w.])\.\d+|\d+(?:\.\d+)?)\s*(?:ml|millilit(?:er|re)s?)\b/i;
 
 // Liquids whose millilitres are (close enough to) their grams. An oil or a syrup is not watery: its millilitres are converted by its density.
 const WATERY_LIQUID = /\b(?:water|milk|broth|stock|juice|coffee|tea|kombucha|vinegar|soy sauce|tamari|aminos|sauce|kefir|smoothie|soda|seltzer|lemonade|beverage|drink|shake|egg whites?|latte|cappuccino|mocha|espresso|americano|macchiato|cold brew|cream|half and half|creamer|ale|soft drink|cola|root beer|lemonade)\b/i;
@@ -51,6 +52,9 @@ const COOKED_STATE =
   /\b(?:cooked|grilled|baked|roasted|boiled|steamed|saut[eé]ed|seared|pan[- ]seared|broiled|poached|scrambled|stir[- ]fried|air[- ]fried|air[- ]fryer|fried|braised|stewed|simmered|rotisserie|leftover|prepared(?! with)|microwaved|blanched)\b/i;
 const RAW_STATE = /\b(?:raw|raw weight|uncooked weight)\b/i;
 const SOFT_RAW = /\bfresh\b/i;
+
+const MEASURE_PLUS_WEIGHT =
+  /\b(?:cups?|c\.|tbsp|tablespoons?|tsp|teaspoons?|large|medium|small|whole|scoops?|slices?|pieces?|servings?|blocks?|cans?)\s*\+\s*(?:\d+(?:\.\d+)?|\.\d+)\s*(?:g|grams?|gr|kg|ml|oz|ounces?)\b/i;
 
 export function lineState(text: string): { state: FoodState | null; stated: boolean } {
   // "raw weight" / "uncooked" says how the amount was weighed: the food is weighed before cooking.
@@ -100,6 +104,11 @@ export function readIngredientLine(line: string): IngredientLineReading | null {
     }
   }
   if (grams !== null && !(Number.isFinite(grams) && grams > 0)) grams = null;
+  // A cup, spoon or count joined by "+" to a weight ("Egg whites: 2 cups + 50g"): the weight is only part of the amount, so the line is not
+  // priced from it (it is unverified, and its option left out).
+  if (MEASURE_PLUS_WEIGHT.test(colon >= 0 ? rest : text)) grams = null;
+  // A number with two decimal points ("1.5.300g") is not a weight that can be read.
+  if (/\d\.\d+\.\d/.test(colon >= 0 ? rest : text)) grams = null;
   const { state, stated } = lineState(text);
   return { name, grams, state, stateStated: stated };
 }

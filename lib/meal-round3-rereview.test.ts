@@ -155,7 +155,7 @@ describe("requestGroupsOf: what a request asks for (N4, N5, N6)", () => {
       ["High protein, low carb, chicken and broccoli", [["chicken"], ["broccoli"]]],
       ["no dairy, chicken", []],
       ["No pork, chicken and rice", []],
-      ["gluten free, chicken, tacos", [["chicken"], ["tacos"]]],
+      ["gluten free, chicken, tacos", []],
       ["quick no-cook breakfast, oats, berries", [["oats"], ["berries"]]],
       ["Hates broccoli but loves chicken", [["chicken"]]],
       ["loves all fish except tuna", [["fish"]]],
@@ -163,9 +163,9 @@ describe("requestGroupsOf: what a request asks for (N4, N5, N6)", () => {
       ["nut allergy, chicken", []],
       ["doesnt like fish, shrimp", []],
       ["no shrimp, likes shrimp tacos", [["tacos"]]],
-      ["Allergies: peanuts\nchicken", [["chicken"]]],
-      ["chicken, no fish", [["chicken"]]],
-      ["salmon or tuna, not shrimp", [["salmon"], ["tuna"]]],
+      ["Allergies: peanuts\nchicken", []],
+      ["chicken, no fish", []],
+      ["salmon or tuna, not shrimp", []],
       ["loves chicken and hates fish, likes rice", [["chicken"], ["rice"]]],
       ["fries", [["fries"]]],
       ["berries", [["berries"]]],
@@ -173,8 +173,7 @@ describe("requestGroupsOf: what a request asks for (N4, N5, N6)", () => {
       ["Mexican rice, chicken", [["mexican rice", "mexican", "rice"], ["chicken"]]],
     ];
     for (const [req, want] of cases) expect(groupsOf(req), req).toEqual(want);
-    const dairyFree = groupsOf("Dairy-free, Thai food, salmon");
-    expect(dairyFree.map((g) => g[0])).toEqual(["thai", "salmon"]);
+    expect(groupsOf("Dairy-free, Thai food, salmon")).toEqual([]);
     expect(groupsOf("Thai Mexican").map((g) => g[0])).toEqual(["mexican", "thai"]);
     expect(groupsOf("Italian dressing on salads")[0][0]).toBe("italian dressing salads");
   });

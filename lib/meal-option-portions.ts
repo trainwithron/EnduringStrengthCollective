@@ -60,6 +60,8 @@ function headOf(name: string): string {
     // a bracket the name's colon cut open ("Tofu (Breakfast: scramble): 320g" is read as "Tofu (Breakfast"), and a dash or odd colon left at its
     // end ("Egg whites - 300g", "Tofu： 320g")
     .replace(/\(.*$/, " ")
+    // an amount after a dash ("Egg whites - 2 cups", "Tofu – 1 block")
+    .replace(/\s[-–—]\s*\d.*$/, " ")
     .split(/[,;]/)[0]
     .replace(/[^\p{L}\p{N}]+$/u, "")
     .replace(/\s+/g, " ")
@@ -85,7 +87,8 @@ export function aiPortionCapOf(line: Pick<VerifiedIngredientLine, "rawLine" | "n
     if (!headRe.test(head)) continue;
     if (!food.anyForm && NOT_THE_FOOD.test(head)) return null;
     const state = read?.state ?? null;
-    if (food.state === "dry" && state !== "dry") return null;
+    // A grain weighed uncooked is weighed dry ("1 cup (185 g uncooked weight)" is read as raw).
+    if (food.state === "dry" && state !== "dry" && !/\buncooked\b/i.test(line.rawLine)) return null;
     if (food.state === "cooked" && state !== "cooked" && state !== "canned") return null;
     if (food.state === "raw-or-unstated" && state !== null && state !== "raw") return null;
     const max = PORTION_LIMITS[food.key]?.max;
