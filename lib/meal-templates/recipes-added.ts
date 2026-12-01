@@ -18,6 +18,10 @@ const after = (lead: string, xs: Part[]): string => (parts(xs).length ? ` ${lead
 const tsp = (g: number) => `${(g / 4.5).toFixed(1)} tsp`;
 const pos = (n: number) => Math.max(0, n);
 
+// Canned tuna can hide soy: several big US brands pack it with "vegetable broth (contains soy)". Every canned-tuna recipe says so in its preparation
+// (code review, Dec 1). The rule that keeps canned tuna from a soy allergy lives in the allergen check itself.
+export const TUNA_LABEL_NOTE = " Use tuna packed in water or olive oil with no added broth (many brands add soy broth); check the label.";
+
 export const ADDED_RECIPES: TemplateRecipe[] = [
   // --- VEGAN BREAKFAST ---
   {
@@ -354,7 +358,7 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       const avoG = Math.round(Math.min(pos(c - romaineG * D.romaine_lettuce.carbs - eggs * D.egg_whole_large.carbs) / D.avocado_hass.carbs, pos(f - eggs * D.egg_whole_large.fat - tunaG * D.tuna_canned.fat) / D.avocado_hass.fat));
       const oilG = Math.min(25, pos(f - eggs * D.egg_whole_large.fat - tunaG * D.tuna_canned.fat - avoG * D.avocado_hass.fat));
       return [
-        { text: `<strong>Preparation:</strong> Flake the drained tuna over chopped romaine with sliced hard-boiled eggs and diced avocado.${oilG > 2 ? " Dress with olive oil." : ""}` },
+        { text: `<strong>Preparation:</strong> Flake the drained tuna over chopped romaine with sliced hard-boiled eggs and diced avocado.${oilG > 2 ? " Dress with olive oil." : ""}${TUNA_LABEL_NOTE}` },
         { name: "Canned Tuna", category: "proteins", qty: tunaG, unit: "g", text: `<strong>Canned Tuna (Drained):</strong> ${tunaG}g ${toOz(tunaG)}` },
         { name: "Hard-Boiled Eggs", category: "proteins", qty: eggs, unit: "large", text: `<strong>Hard-Boiled Eggs:</strong> ${eggs} large` },
         { name: "Romaine Lettuce", category: "produce", qty: romaineG, unit: "g", text: `<strong>Romaine Lettuce:</strong> ${romaineG}g` },
@@ -477,7 +481,7 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       const avoG = Math.round(Math.min(pos(c) / D.avocado_hass.carbs, pos(f - tunaG * D.tuna_canned.fat) / D.avocado_hass.fat));
       const oilG = Math.min(25, pos(f - tunaG * D.tuna_canned.fat - avoG * D.avocado_hass.fat));
       return [
-        { text: `<strong>Preparation:</strong> Mix the drained tuna${oilG > 2 ? " with olive oil" : ""} and spoon it into a halved avocado.` },
+        { text: `<strong>Preparation:</strong> Mix the drained tuna${oilG > 2 ? " with olive oil" : ""} and spoon it into a halved avocado.${TUNA_LABEL_NOTE}` },
         { name: "Canned Tuna", category: "proteins", qty: tunaG, unit: "g", text: `<strong>Canned Tuna (Drained):</strong> ${tunaG}g` },
         { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado:</strong> ${avoG}g` : `` },
         { name: "Olive Oil", category: "fats", qty: oilG, unit: "g", text: oilG > 2 ? `<strong>Olive Oil:</strong> ${tsp(oilG)}` : `` },
@@ -547,7 +551,7 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       const wheyG = Math.round(pos(p - cakes * D.rice_cake.protein - bananaG * D.banana_raw.protein - pbG * D.peanut_butter_nat.protein) / D.whey_isolate.protein);
       return [
         { text: `<strong>Preparation:</strong> Top the rice cakes with sliced banana${pbG > 2 ? " and peanut butter" : ""}.${wheyG > 5 ? " Drink the whey shake on the side." : ""}` },
-        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Rice Cakes:</strong> ${cakes}` },
+        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${cakes}` },
         { name: "Banana", category: "produce", qty: bananaG, unit: "g", text: `<strong>Banana:</strong> ${bananaG}g` },
         { name: "Natural Peanut Butter", category: "fats", qty: pbG, unit: "g", text: pbG > 2 ? `<strong>Peanut Butter:</strong> ${pbG}g` : `` },
         { name: "Whey Protein Isolate", category: "proteins", qty: wheyG, unit: "g", text: wheyG > 5 ? `<strong>Whey Isolate (Shake):</strong> ${wheyG}g` : `` },
@@ -615,7 +619,7 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       const powderG = Math.round(pos(p - cakes * D.rice_cake.protein - bananaG * D.banana_raw.protein - pbG * D.peanut_butter_nat.protein) / D.pea_protein.protein);
       return [
         { text: `<strong>Preparation:</strong> ${pbG > 2 ? "Spread peanut butter on the rice cakes and top with" : "Top the rice cakes with"} sliced banana.${powderG > 5 ? " Drink the pea protein on the side." : ""}` },
-        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Rice Cakes:</strong> ${cakes}` },
+        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${cakes}` },
         { name: "Natural Peanut Butter", category: "fats", qty: pbG, unit: "g", text: pbG > 2 ? `<strong>Peanut Butter:</strong> ${pbG}g` : `` },
         { name: "Banana", category: "produce", qty: bananaG, unit: "g", text: `<strong>Banana:</strong> ${bananaG}g` },
         { name: "Pea Protein Isolate", category: "proteins", qty: powderG, unit: "g", text: powderG > 5 ? `<strong>Pea Protein Isolate (Side Shake):</strong> ${powderG}g` : `` },
@@ -639,7 +643,7 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       return [
         { text: `<strong>Preparation:</strong> Roast the turkey breast, slice it, and layer it on the rice cakes.${after("Serve with", [appleG > 10 && "apple slices", seedG > 2 && "pumpkin seeds"])}` },
         { name: "Turkey Breast", category: "proteins", qty: turkeyG, unit: "g", text: `<strong>Turkey Breast (Raw):</strong> ${turkeyG}g ${toOz(turkeyG)}` },
-        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Rice Cakes:</strong> ${cakes}` },
+        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${cakes}` },
         { name: "Raw Apple", category: "produce", qty: appleG, unit: "g", text: appleG > 10 ? `<strong>Apple:</strong> ${appleG}g` : `` },
         { name: "Pumpkin Seeds", category: "fats", qty: seedG, unit: "g", text: seedG > 2 ? `<strong>Pumpkin Seeds:</strong> ${seedG}g` : `` },
       ];
@@ -654,9 +658,9 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       const pineappleG = Math.round(pos(c - cakes * D.rice_cake.carbs - avoG * D.avocado_hass.carbs) / D.pineapple_raw.carbs);
       const tunaG = Math.round(pos(p - cakes * D.rice_cake.protein - avoG * D.avocado_hass.protein - pineappleG * D.pineapple_raw.protein) / D.tuna_canned.protein);
       return [
-        { text: `<strong>Preparation:</strong> Mix the canned tuna with a squeeze of lemon${avoG > 5 ? " and the mashed avocado" : ""}, and spoon it onto the rice cakes.${pineappleG > 10 ? " Serve with pineapple." : ""}` },
+        { text: `<strong>Preparation:</strong> Mix the canned tuna with a squeeze of lemon${avoG > 5 ? " and the mashed avocado" : ""}, and spoon it onto the rice cakes.${pineappleG > 10 ? " Serve with pineapple." : ""}${TUNA_LABEL_NOTE}` },
         { name: "Canned Tuna", category: "proteins", qty: tunaG, unit: "g", text: `<strong>Canned Tuna (Drained):</strong> ${tunaG}g` },
-        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Rice Cakes:</strong> ${cakes}` },
+        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${cakes}` },
         { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado:</strong> ${avoG}g` : `` },
         { name: "Pineapple", category: "produce", qty: pineappleG, unit: "g", text: pineappleG > 10 ? `<strong>Pineapple:</strong> ${pineappleG}g` : `` },
       ];

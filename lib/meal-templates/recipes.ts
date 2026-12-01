@@ -3,7 +3,7 @@
 // sides push the meal off target, and skips a recipe that cannot land (disabled.ts says which and why).
 import { FOOD_DENSITY, UNIT_WEIGHT_G } from "./food-table";
 import { toOz } from "./render";
-import { ADDED_RECIPES } from "./recipes-added";
+import { ADDED_RECIPES, TUNA_LABEL_NOTE } from "./recipes-added";
 import type { TemplateRecipe } from "./types";
 
 // The Preparation sentence is built from the lines that print at this size. Many of Ron's formulas leave a line out when its amount is too small to show (an avocado, a few
@@ -1173,7 +1173,7 @@ export const RECIPES: TemplateRecipe[] = [
       const cakes = Math.max(1, Math.min(3, Math.round(c / FOOD_DENSITY.rice_cake.carbs)));
       const avoG = Math.round(f / FOOD_DENSITY.avocado_hass.fat);
       return [
-        { text: `<strong>Preparation:</strong> Ready-to-eat. Mix canned tuna with a squeeze of lemon, serve on rice cakes with mashed avocado.` },
+        { text: `<strong>Preparation:</strong> Ready-to-eat. Mix canned tuna with a squeeze of lemon, serve on rice cakes with mashed avocado.${TUNA_LABEL_NOTE}` },
         { name: "Canned Tuna", category: "proteins", qty: tunaG, unit: "g", text: `<strong>Canned Tuna (Drained):</strong> ${tunaG}g` },
         { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${cakes} cake(s)` },
         { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado:</strong> ${avoG}g` : `` }

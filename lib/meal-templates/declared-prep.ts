@@ -23,8 +23,11 @@ export const DECLARED_PREP_FOODS: Record<string, { foods: string[]; reason: stri
   s_melon_mint_protein: { foods: ["water"], reason: "Cold water for the shake: no calories." },
   s_jerky_eggs_carnivore: { foods: ["salt"], reason: "Salt to season the meat; no calories counted." },
   s_steak_bites_eggs_carnivore: { foods: ["salt"], reason: "Salt to season the steak; no calories counted." },
-  s_tuna_rice_cakes_pescatarian: { foods: ["lemon"], reason: "A squeeze of lemon." },
-  s_tuna_rice_cakes_pineapple: { foods: ["lemon"], reason: "A squeeze of lemon." },
+  // Every canned-tuna recipe ends with the label note (recipes-added.ts TUNA_LABEL_NOTE): water, broth and soy are named only to say what the tin must NOT have.
+  s_tuna_rice_cakes_pescatarian: { foods: ["lemon", "water", "broth", "soy"], reason: "A squeeze of lemon, and the canned tuna label note (packed in water, no soy broth)." },
+  s_tuna_rice_cakes_pineapple: { foods: ["lemon", "water", "broth", "soy"], reason: "A squeeze of lemon, and the canned tuna label note (packed in water, no soy broth)." },
+  s_tuna_stuffed_avocado_keto: { foods: ["water", "broth", "soy"], reason: "The canned tuna label note (packed in water, no soy broth): nothing is added." },
+  l_tuna_egg_avocado_lettuce_bowl_keto: { foods: ["water", "broth", "soy"], reason: "The canned tuna label note (packed in water, no soy broth): nothing is added." },
   s_chicken_roasted_chickpeas_grapes: { foods: ["paprika", "salt"], reason: "Seasonings for the roasted chickpeas; no calories counted." },
   s_shrimp_mango_avocado: { foods: ["lime"], reason: "A squeeze of lime; a gram of carbs at most." },
   s_berry_banana_pea_protein_seeds: { foods: ["water"], reason: "Cold water for the shake: no calories." },

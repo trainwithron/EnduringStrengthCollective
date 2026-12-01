@@ -5,9 +5,11 @@ import { selectOptions } from "./library-selection";
 import { planAllergySwaps, stillEmpty, type ConflictPlanRow } from "./allergy-conflict-rebuild";
 import { checkPlanAgainstPreferences } from "./plan-preference-check";
 import { mergeRules, rulesFromTypedText } from "./typed-restrictions";
-import type { FoodRules } from "./allergen-check";
+import { checkLines, type FoodRules } from "./allergen-check";
 import type { MealEntryPayload } from "./meal-plan-assignment";
-import { RECIPES, scaleTemplate, templateAllergens } from "@/lib/meal-templates";
+import { checkTextOf, fromTemplateMeal } from "./scaled-meal";
+import { isIngredient, RECIPES, scaleTemplate, templateAllergens } from "@/lib/meal-templates";
+import { familiesOf, gridFor } from "@/lib/meal-templates/grid";
 import { foodKeyOf } from "@/lib/meal-templates/macros";
 import { PORTION_LIMITS } from "@/lib/meal-templates/portions";
 
@@ -31,13 +33,46 @@ describe("allergy-safe library snacks (N2)", () => {
       const r = RECIPES.find((x) => x.id === id);
       expect(r, id).toBeDefined();
       const tags = templateAllergens(r!);
-      for (const k of ["wheat or gluten", "dairy", "egg", "peanut", "tree nut", "soy", "sesame"] as const) expect(tags, `${id} ${k}`).not.toContain(k);
+      // The tuna snack names soy only in its label warning (no soy broth), and that is enough to keep it from a soy allergy.
+      const banned = ["wheat or gluten", "dairy", "egg", "peanut", "tree nut", "sesame", ...(id === "s_tuna_rice_cakes_pineapple" ? [] : ["soy"])];
+      for (const k of banned) expect(tags, `${id} ${k}`).not.toContain(k);
       const meal = scaleTemplate(r!, { proteinG: 24, carbsG: 35, fatG: 11 });
       expect(meal, `${id} lands on 24/35/11`).not.toBeNull();
       for (const i of meal!.ingredients) {
         const key = foodKeyOf(i.name);
         const max = key ? PORTION_LIMITS[key]?.max : undefined;
         if (max !== undefined && i.unit === "g") expect(i.qty, `${id} ${i.name}`).toBeLessThanOrEqual(max);
+      }
+    }
+  });
+
+  it("every canned-tuna recipe warns that many brands add soy broth, at every size it is served at; that keeps it from a soy allergy", () => {
+    const tunaRecipes = RECIPES.filter((r) => {
+      const t = gridFor(familiesOf(r.archetypes)[0], r.slot)[2];
+      return r.build(t.proteinG, t.carbsG, t.fatG).some((i) => isIngredient(i) && i.name === "Canned Tuna");
+    });
+    expect(tunaRecipes.map((r) => r.id).sort()).toEqual(["l_tuna_egg_avocado_lettuce_bowl_keto", "s_tuna_rice_cakes_pescatarian", "s_tuna_rice_cakes_pineapple", "s_tuna_stuffed_avocado_keto"]);
+    for (const r of tunaRecipes) {
+      for (const fam of familiesOf(r.archetypes)) {
+        for (const t of gridFor(fam, r.slot)) {
+          const meal = scaleTemplate(r, t);
+          if (!meal) continue;
+          const prep = meal.items.filter((i) => !isIngredient(i)).map((i) => i.text.replace(/<[^>]+>/g, "")).join(" ");
+          expect(prep, r.id).toContain("Use tuna packed in water or olive oil with no added broth (many brands add soy broth); check the label.");
+        }
+      }
+      expect(templateAllergens(r), r.id).toContain("soy");
+      expect(checkLines(checkTextOf(fromTemplateMeal(scaleTemplate(r, gridFor(familiesOf(r.archetypes)[0], r.slot)[2])!, r)), { allergies: ["soy"] }).length, r.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("rice cakes print as plain rice cakes (flavoured ones can carry dairy or soy)", () => {
+    for (const r of RECIPES) {
+      for (const fam of familiesOf(r.archetypes)) {
+        for (const t of gridFor(fam, r.slot)) {
+          const meal = scaleTemplate(r, t);
+          for (const i of meal?.ingredients ?? []) if (i.name === "Rice Cakes") expect(i.text, r.id).toMatch(/^<strong>Plain Rice Cakes:<\/strong>/);
+        }
       }
     }
   });
