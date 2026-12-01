@@ -250,6 +250,8 @@ describe("N6: no false gluten drops for a line that is gluten-free", () => {
     expect(blocked("Tamari: 15g", SOY)).toBe(true);
   });
   it("other gluten-free labelled lines pass", () => {
-    for (const l of ["Gluten-free bread: 2 slices (60g)", "GF wrap: 1 (50g)", "Gluten-free pasta (dry): 80g", "Wheat-free crackers: 30g", "Gluten-free teriyaki sauce: 20g"]) expect(blocked(l), l).toBe(false);
+    for (const l of ["Gluten-free bread: 2 slices (60g)", "GF wrap: 1 (50g)", "Gluten-free pasta (dry): 80g", "Gluten-free teriyaki sauce: 20g"]) expect(blocked(l), l).toBe(false);
+    // wheat-free is not gluten-free (gluten hotfix, Nov 30)
+    expect(blocked("Wheat-free crackers: 30g")).toBe(true);
   });
 });

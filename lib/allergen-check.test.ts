@@ -193,7 +193,8 @@ describe("Assistant review: plant-based food must not be flagged", () => {
     ["dairy", ["butter lettuce wraps", "butter beans", "butter squash soup", "cream of rice", "cream of coconut", "vegan cheese", "vegan butter", "vegan yogurt", "cashew cheese", "plant based cheese", "bean curd", "swiss chard"]],
     ["tree nut", ["nut free granola", "butternut squash", "nutmeg"]],
     ["peanut", ["peanut free bar", "pine nuts", "brazil nuts"]],
-    ["wheat or gluten", ["wheat free bread", "gluten free pasta", "gluten free bread, 2 slices", "lettuce wrap", "rice cake", "root beer"]],
+    // ("wheat free bread" used to be here: wheat-free is NOT gluten-free, gluten hotfix Nov 30, lib/gluten-hotfix.test.ts)
+    ["wheat or gluten", ["gluten free pasta", "gluten free bread, 2 slices", "lettuce wrap", "rice cake", "root beer"]],
   ];
   for (const [key, lines] of clean) {
     it(`${key}: ${lines.length} lines are not flagged`, () => {

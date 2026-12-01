@@ -1,0 +1,136 @@
+// Gluten hotfix (adversarial review of the gf-oats polish, Nov 30): lines that passed on live master 90e2875d and must be blocked. Zero tolerance.
+import { describe, expect, it } from "vitest";
+import { checkLines, type FoodRules } from "./allergen-check";
+import { checkMealOptions } from "./meal-option-pipeline";
+import { mergeRules, rulesFromTypedText } from "./typed-restrictions";
+
+const GLUTEN: FoodRules = { allergies: ["wheat or gluten"] };
+const CELIAC = mergeRules({}, rulesFromTypedText("celiac"));
+const blocked = (line: string, rules: FoodRules = GLUTEN) => checkLines([line], rules).some((h) => h.kind === "allergy");
+const expectBlocked = (lines: string[]) => {
+  for (const l of lines) {
+    expect(blocked(l), l).toBe(true);
+    expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(true);
+  }
+};
+const expectPass = (lines: string[]) => {
+  for (const l of lines) {
+    expect(blocked(l), l).toBe(false);
+    expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(false);
+  }
+};
+
+describe("wheat-free is not gluten-free", () => {
+  it("the food after 'wheat-free' is still checked", () => {
+    expectBlocked([
+      "Wheat-free oats: 40g",
+      "Wheat free rolled oats: 40g",
+      "Overnight oats (wheat-free oats)",
+      "Oatmeal made with wheat-free oats",
+      "Yogurt with wheat-free granola",
+      "Chicken with wheat-free pasta",
+      "Overnight oats (gluten-free oats) with wheat-free granola",
+      "Overnight oats (gluten-free oats) with wheat-free pasta",
+      "Wheat-free bread: 2 slices",
+      "Wheat-free crackers: 30g",
+    ]);
+  });
+  it("the words 'wheat-free' are not wheat themselves", () => {
+    expectPass(["Wheat-free tamari: 15g", "Tamari (wheat-free): 15g"]);
+  });
+});
+
+describe("oat words that were missing", () => {
+  it("one-word, plural and brand forms, oat products and a crumble are gluten", () => {
+    expectBlocked([
+      "Oatcakes: 2",
+      "Oatcake: 1",
+      "Oat cakes: 2",
+      "Oatbran: 10g",
+      "Oat bran: 10g",
+      "Oatly: 200ml",
+      "Oatly oat drink: 200ml",
+      "Steelcut: 40g",
+      "Steel-cut: 40g",
+      "Porridges: 250g",
+      "Oat groats: 50g",
+      "Groats: 50g",
+      "Oat crumble: 50g",
+      "Oat bars: 2",
+      "Oat bites: 30g",
+      "Oat energy balls: 3",
+      "Apple crumble: 150g",
+      "Crumble topping: 40g",
+      "Crumble: 50g",
+      "Berry crumble bar: 1",
+    ]);
+  });
+  it("'crumble' the verb, and cheese or tofu crumbles, are not a crumble topping", () => {
+    expectPass(["Preparation: Crumble the tofu into a hot pan and cook through.", "Feta crumbles: 30g", "Crumble the feta over the salad", "Crumbled goat cheese: 20g"]);
+  });
+  it("labelled forms still pass", () => {
+    expectPass(["Gluten-free oat crumble: 50g", "Gluten-free oatcakes: 2", "Certified gluten-free oat bars: 2", "Gluten-free crumble topping: 40g"]);
+  });
+});
+
+describe("a hedged or negated label counts for nothing", () => {
+  it("blocked", () => {
+    expectBlocked([
+      "Gluten-free oats if available: 40g",
+      "Gluten-free oats or rolled oats: 40g",
+      "Gluten-free oats or rolled: 40g",
+      "Oats, ideally gluten-free: 40g",
+      "Oats, preferably gluten-free: 40g",
+      "Not gluten-free oats: 40g",
+      "Non gluten-free oats: 40g",
+      "Oats (gluten-free optional): 40g",
+      "Gluten-free oats unless unavailable: 40g",
+      "Gluten-free oats (may contain gluten): 40g",
+      "Oats without gluten-free label: 40g",
+      "Gluten-free bread if available: 2 slices",
+      "Gluten-free granola or regular granola: 40g",
+      "Granola (gluten-free if you can): 40g",
+      "Rolled Oats (dry, gluten-free if possible): 40g",
+      "Oats (substitute gluten-free): 40g",
+    ]);
+  });
+  it("the matched food's own words never hedge the line (USDA writes 'not fortified')", () => {
+    expectPass(["Rolled Oats (dry, gluten-free): 40g (matched: Cereals, oats, regular and quick, not fortified, dry)"]);
+    const opt = { recipeName: "Breakfast Bowl", ingredients: [{ rawLine: "Gluten-free oats: 40g", matchedDescription: "Cereals, oats, regular and quick, not fortified, dry" }], totalProtein: 20, totalCarbs: 40, totalFat: 8, totalKcal: 312 };
+    expect(checkMealOptions([opt], GLUTEN, { proteinG: 20, carbsG: 40, fatG: 8 }).options).toHaveLength(1);
+  });
+});
+
+describe("a second label on the same line is read where it really is (found by the reviewer's probe)", () => {
+  it("plain oats beside two labelled foods still hit", () => {
+    expectBlocked([
+      "Oatmeal made with gf oats and gf bread",
+      "Oatmeal made with gluten-free oats and gluten-free granola",
+      "Overnight oats (gluten-free oats) topped with GF granola",
+      "Overnight oats (gluten-free oats) topped with granola (gluten-free)",
+      "Overnight oats (gluten free oats) with soy sauce (gluten-free)",
+      "Overnight oats topped with granola (gluten-free): 40g",
+      "Celiac safe oats: 40g",
+    ]);
+  });
+  it("a label that closes its food covers that food only, and two labelled foods both pass", () => {
+    expectPass(["Gluten-free oats and gluten-free granola: 50g", "Granola (gluten-free): 40g", "Rolled oats, gluten-free", "Gluten-free oats: 40g. Gluten-free granola: 30g"]);
+  });
+});
+
+describe("the gluten-free passes that were right stay right", () => {
+  it("passes", () => {
+    expectPass([
+      "Rolled Oats (dry, gluten-free): 40g",
+      "Certified GF rolled oats: 40g",
+      "Certified gluten-free oats: 40g",
+      "GF oats: 40g",
+      "Granola (gluten-free): 40g",
+      "Gluten-free bread: 2 slices (60g)",
+      "Gluten-free pasta (dry): 80g",
+      "Tamari (gluten-free soy sauce): 15g",
+      "Chickpea Flour Protein Pancakes with Banana",
+      "Plain Rice Cakes: 3 cake(s)",
+    ]);
+  });
+});
