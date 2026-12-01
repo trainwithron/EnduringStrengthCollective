@@ -260,3 +260,62 @@ describe("library polish (code review, Dec 1)", () => {
     expect(breakfasts.size).toBeGreaterThanOrEqual(3);
   }, 60_000);
 });
+
+describe("library polish, review fixes (Code Chat on 8e3e94fa)", () => {
+  const servedMeals = (r: (typeof RECIPES)[number]) =>
+    familiesOf(r.archetypes).flatMap((fam) => gridFor(fam, r.slot).map((t) => scaleTemplate(r, t)).filter((m): m is NonNullable<typeof m> => m !== null));
+  const prepOf = (meal: NonNullable<ReturnType<typeof scaleTemplate>>) => meal.items.filter((i) => !isIngredient(i)).map((i) => i.text.replace(/<[^>]+>/g, "")).join(" ");
+  const weekEmpty = (rules: FoodRules, kcal: number, mealCount: number, shape: [number, number, number], includeSnack = false) => {
+    const ctx = buildSelectionContext({ libraryData: null, rules, archetype: rules.dietType ?? "omnivore" });
+    const week = generateLibraryWeek({ dates: days28.slice(0, 7), dayMacros: () => split(kcal, ...shape), mealCount, includeSnack, ctx, rotateFeatured: true });
+    for (const d of days28.slice(0, 7)) expect(checkPlanAgainstPreferences({ daily: entriesFromMeals(week[d]) as MealEntryPayload[] }, rules), `${kcal} ${mealCount} ${d}`).toEqual([]);
+    return weekEmptyMeals(week);
+  };
+
+  it("the plant dinners, lunches and tofu snack are pescatarian too; a celiac (and dairy-free) pescatarian at 1,400 kcal with 4 meals has every meal", () => {
+    for (const id of ["d_garlic_tofu_broccoli_vegan", "d_tempeh_roasted_veg_vegan", "d_lentil_tofu_spinach_skillet_vegan", "l_garlic_tofu_broccoli_vegan", "l_lentil_tofu_spinach_vegan", "s_baked_tofu_bites_apple_vegan"]) {
+      expect(RECIPES.find((r) => r.id === id)!.archetypes, id).toContain("pescatarian");
+    }
+    for (const allergies of [["wheat or gluten"], ["wheat or gluten", "dairy"]]) {
+      expect(weekEmpty({ allergies, dietType: "pescatarian" }, 1400, 4, [0.3, 0.4, 0.3]), allergies.join("+")).toEqual([]);
+    }
+  }, 60_000);
+
+  it("soy-free, gluten-free, nut-free vegan mains: a celiac vegan or vegetarian with a soy allergy has a lunch and a dinner from 1,400 to 2,800", () => {
+    for (const id of ["l_lentil_pumpkin_seed_bowl_vegan", "d_lentil_pumpkin_seed_bowl_vegan", "l_roasted_chickpea_pepper_bowl_vegan", "d_roasted_chickpea_pepper_bowl_vegan"]) {
+      const tags = templateAllergens(RECIPES.find((r) => r.id === id)!);
+      for (const k of ["wheat or gluten", "soy", "peanut", "tree nut", "dairy", "egg"] as const) expect(tags, `${id} ${k}`).not.toContain(k);
+    }
+    for (const dietType of ["vegan", "vegetarian"]) {
+      for (const kcal of [1400, 2200, 2800]) {
+        for (const mealCount of [3, 4]) expect(weekEmpty({ allergies: ["wheat or gluten", "soy"], dietType }, kcal, mealCount, [0.3, 0.4, 0.3]), `${dietType} ${kcal} ${mealCount}`).toEqual([]);
+      }
+    }
+  }, 120_000);
+
+  it("a dairy-free pescatarian's very big breakfast lands (shrimp and egg scramble)", () => {
+    const r = RECIPES.find((x) => x.id === "b_shrimp_egg_scramble_potatoes")!;
+    expect(scaleTemplate(r, { proteinG: 93, carbsG: 70, fatG: 31 })).not.toBeNull();
+    expect(templateAllergens(r)).not.toContain("dairy");
+    expect(templateAllergens(r)).not.toContain("wheat or gluten");
+  });
+
+  it("the cream of rice breakfast is tagged dairy: its whey side shake prints on the biggest builds", () => {
+    const r = RECIPES.find((x) => x.id === "b_cream_of_rice_berries_eggs")!;
+    expect(scaleTemplate(r, { proteinG: 93, carbsG: 70, fatG: 31 })!.ingredients.some((i) => i.name === "Whey Protein Isolate")).toBe(true);
+    expect(templateAllergens(r)).toContain("dairy");
+  });
+
+  it("every tempeh recipe says to use plain soy tempeh labelled gluten-free, and the note never reads as gluten", () => {
+    const tempeh = RECIPES.filter((r) => servedMeals(r).some((m) => m.ingredients.some((i) => i.name === "Organic Tempeh")));
+    expect(tempeh.length).toBeGreaterThanOrEqual(8);
+    for (const r of tempeh) {
+      for (const meal of servedMeals(r)) {
+        expect(prepOf(meal), r.id).toContain("Use plain soy tempeh labelled gluten-free.");
+      }
+      // (The tempeh oat bowl is gluten because of its oats, and the peanut tempeh bowl because of its seitan; never because of the note.)
+      if (!servedMeals(r).some((m) => m.ingredients.some((i) => /oats|seitan/i.test(i.name)))) expect(templateAllergens(r), r.id).not.toContain("wheat or gluten");
+    }
+    expect(checkLines(["Preparation: Pan-sear the sliced tempeh until golden. Use plain soy tempeh labelled gluten-free."], { allergies: ["wheat or gluten"] })).toEqual([]);
+  });
+});

@@ -3,7 +3,7 @@
 // sides push the meal off target, and skips a recipe that cannot land (disabled.ts says which and why).
 import { FOOD_DENSITY, UNIT_WEIGHT_G } from "./food-table";
 import { riceCakes, toOz } from "./render";
-import { ADDED_RECIPES, QUINOA_LABEL_NOTE, SHAKE_MIN_G, TUNA_LABEL_NOTE } from "./recipes-added";
+import { ADDED_RECIPES, QUINOA_LABEL_NOTE, SHAKE_MIN_G, TEMPEH_LABEL_NOTE, TUNA_LABEL_NOTE } from "./recipes-added";
 import type { TemplateRecipe } from "./types";
 
 // The Preparation sentence is built from the lines that print at this size. Many of Ron's formulas leave a line out when its amount is too small to show (an avocado, a few
@@ -367,7 +367,7 @@ export const RECIPES: TemplateRecipe[] = [
       const tempehG = Math.max(40, Math.round(Math.max(0, p - Math.round(oatsG * FOOD_DENSITY.rolled_oats_dry.protein)) / FOOD_DENSITY.tempeh_organic.protein));
       const remFat = Math.max(0, f - Math.round(oatsG * FOOD_DENSITY.rolled_oats_dry.fat) - Math.round(tempehG * FOOD_DENSITY.tempeh_organic.fat));
       return [
-        { text: `<strong>Preparation:</strong> Cook rolled oats. Pan-crumble tempeh with cinnamon until lightly browned and stir into the oats. Top with fresh mixed berries.` },
+        { text: `<strong>Preparation:</strong> Cook rolled oats. Pan-crumble tempeh with cinnamon until lightly browned and stir into the oats. Top with fresh mixed berries.${TEMPEH_LABEL_NOTE}` },
         { name: "Rolled Oats (Dry)", category: "starches", qty: oatsG, unit: "g", text: `<strong>Rolled Oats (Dry):</strong> ${oatsG}g` },
         { name: "Organic Tempeh", category: "proteins", qty: tempehG, unit: "g", text: `<strong>Tempeh (Crumbled):</strong> ${tempehG}g ${toOz(tempehG)}` },
         { name: "Mixed Berries", category: "produce", qty: berryG, unit: "g", text: berryG > 10 ? `<strong>Mixed Berries:</strong> ${berryG}g` : `` },
@@ -563,7 +563,7 @@ export const RECIPES: TemplateRecipe[] = [
       const remFat = Math.max(0, f - Math.round(tempehG * FOOD_DENSITY.tempeh_organic.fat));
       const avoG = Math.round(remFat / FOOD_DENSITY.avocado_hass.fat);
       return [
-        { text: `<strong>Preparation:</strong> Pan-sear cubed tempeh until golden. Warm black beans. Serve over rice${avoG > 5 ? " with sliced avocado" : ""}.` },
+        { text: `<strong>Preparation:</strong> Pan-sear cubed tempeh until golden. Warm black beans. Serve over rice${avoG > 5 ? " with sliced avocado" : ""}.${TEMPEH_LABEL_NOTE}` },
         { name: "Organic Tempeh", category: "proteins", qty: tempehG, unit: "g", text: `<strong>Organic Tempeh:</strong> ${tempehG}g ${toOz(tempehG)}` },
         { name: "Black Beans (Cooked)", category: "starches", qty: beanG, unit: "g", text: `<strong>Black Beans (Cooked):</strong> ${beanG}g` },
         { name: "Jasmine White Rice", category: "starches", qty: riceG, unit: "g", text: `<strong>Jasmine Rice (Dry):</strong> ${riceG}g` },
@@ -674,7 +674,7 @@ export const RECIPES: TemplateRecipe[] = [
       const remFat = Math.max(0, f - Math.round(quinoaG * FOOD_DENSITY.quinoa_dry.fat) - Math.round(tempehG * FOOD_DENSITY.tempeh_organic.fat));
       const avoG = Math.round(remFat / FOOD_DENSITY.avocado_hass.fat);
       return [
-        { text: `<strong>Preparation:</strong> Cook quinoa. Pan-sear cubed tempeh until crisp. Steam broccoli. Assemble the bowl${avoG > 5 ? " and top with sliced avocado" : ""}.${QUINOA_LABEL_NOTE}` },
+        { text: `<strong>Preparation:</strong> Cook quinoa. Pan-sear cubed tempeh until crisp. Steam broccoli. Assemble the bowl${avoG > 5 ? " and top with sliced avocado" : ""}.${QUINOA_LABEL_NOTE}${TEMPEH_LABEL_NOTE}` },
         { name: "Organic Tempeh", category: "proteins", qty: tempehG, unit: "g", text: `<strong>Tempeh (Cubed):</strong> ${tempehG}g ${toOz(tempehG)}` },
         { name: "Dry Quinoa", category: "starches", qty: quinoaG, unit: "g", text: `<strong>Quinoa (Dry):</strong> ${quinoaG}g` },
         { name: "Broccoli Florets", category: "produce", qty: 150, unit: "g", text: `<strong>Broccoli Florets:</strong> 150g` },
@@ -992,7 +992,7 @@ export const RECIPES: TemplateRecipe[] = [
       const remFat = Math.max(0, f - Math.round(tempehG * FOOD_DENSITY.tempeh_organic.fat));
       const avoG = Math.round(remFat / FOOD_DENSITY.avocado_hass.fat);
       return [
-        { text: `<strong>Preparation:</strong> Roast cubed sweet potato and broccoli. Pan-sear sliced tempeh until crisp. Combine in a bowl${avoG > 5 ? " and top with sliced avocado" : ""}.` },
+        { text: `<strong>Preparation:</strong> Roast cubed sweet potato and broccoli. Pan-sear sliced tempeh until crisp. Combine in a bowl${avoG > 5 ? " and top with sliced avocado" : ""}.${TEMPEH_LABEL_NOTE}` },
         { name: "Organic Tempeh", category: "proteins", qty: tempehG, unit: "g", text: `<strong>Tempeh (Sliced):</strong> ${tempehG}g ${toOz(tempehG)}` },
         { name: "Sweet Potato", category: "starches", qty: spG, unit: "g", text: `<strong>Sweet Potato (Raw):</strong> ${spG}g` },
         { name: "Broccoli Florets", category: "produce", qty: 150, unit: "g", text: `<strong>Broccoli Florets:</strong> 150g` },

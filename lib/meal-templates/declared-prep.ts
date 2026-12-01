@@ -9,7 +9,7 @@ export const DECLARED_PREP_FOODS: Record<string, { foods: string[]; reason: stri
   b_ribeye_eggs_carnivore: { foods: ["salt"], reason: "Salt to season the meat; no calories counted." },
   b_chicken_sweet_potato_hash: { foods: ["paprika", "pepper"], reason: "Seasonings; no calories counted." },
   b_berry_almond_whey_bowl: { foods: ["water"], reason: "A splash of water in the shake: no calories." },
-  b_tempeh_oat_bowl_vegan: { foods: ["cinnamon"], reason: "Seasoning." },
+  b_tempeh_oat_bowl_vegan: { foods: ["cinnamon", "soy"], reason: "Seasoning, and the tempeh label note (plain soy tempeh labelled gluten-free): tempeh is soy." },
   b_casein_overnight_pudding: { foods: ["water", "milk"], reason: "The casein can be mixed with water OR milk; the recipe counts the water version, so milk is optional and not counted." },
   l_sirloin_quinoa_slaw: { foods: ["vinegar"], reason: "A splash of vinegar in the slaw." },
   l_ground_beef_patties_carnivore: { foods: ["salt"], reason: "Salt to season the meat; no calories counted." },
@@ -34,6 +34,14 @@ export const DECLARED_PREP_FOODS: Record<string, { foods: string[]; reason: stri
   d_garlic_tofu_broccoli_vegan: { foods: ["garlic"], reason: "A clove of garlic (no soy sauce: the stir-fry stays gluten-free)." },
   l_garlic_tofu_broccoli_vegan: { foods: ["garlic"], reason: "A clove of garlic (no soy sauce: the stir-fry stays gluten-free)." },
   s_baked_tofu_bites_apple_vegan: { foods: ["paprika"], reason: "Seasoning for the tofu; no calories counted." },
+  // Every tempeh recipe ends with the label note (recipes-added.ts TEMPEH_LABEL_NOTE): "plain soy tempeh labelled gluten-free". Tempeh is soy.
+  l_tempeh_black_bean_bowl_vegan: { foods: ["soy"], reason: "The tempeh label note: tempeh is soy." },
+  l_tempeh_quinoa_buddha_bowl_vegan: { foods: ["soy"], reason: "The tempeh label note: tempeh is soy." },
+  d_tempeh_sweet_potato_dinner_bowl_vegan: { foods: ["soy"], reason: "The tempeh label note: tempeh is soy." },
+  l_tempeh_lentil_quinoa_bowl_vegan: { foods: ["soy"], reason: "The tempeh label note: tempeh is soy." },
+  l_tempeh_edamame_sweet_potato_vegan: { foods: ["soy"], reason: "The tempeh label note: tempeh is soy." },
+  d_peanut_tempeh_rice_bowl_vegan: { foods: ["soy"], reason: "The tempeh label note: tempeh is soy." },
+  d_tempeh_roasted_veg_vegan: { foods: ["soy"], reason: "The tempeh label note: tempeh is soy." },
 };
 
 // Words the allergen vocabulary reads as a food but that, in the preparation text, are the cooking verb for bread that IS a line (toasted sourdough). They are satisfied by a
