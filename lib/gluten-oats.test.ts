@@ -127,6 +127,45 @@ describe("N1 on every path", () => {
   });
 });
 
+describe("canned tuna hides soy (Code Chat review of the snack branch)", () => {
+  const SOY_ALLERGY: FoodRules = { allergies: ["soy"] };
+  it("for a soy ALLERGY a canned, chunk or pouch tuna line is soy", () => {
+    for (const l of ["Canned Tuna (in Water): 120g", "Chunk light tuna: 100g", "Tinned tuna: 1 can (140g)", "Tuna pouch: 1 (74g)", "Albacore tuna, canned in water: 120g", "Tuna (matched: Fish, tuna, light, canned in water, drained solids)"]) {
+      expect(blocked(l, SOY_ALLERGY), l).toBe(true);
+      expect(blocked(l, mergeRules({}, rulesFromTypedText("soy allergy"))), `${l} (typed)`).toBe(true);
+    }
+  });
+  it("tuna packed without the broth, and fresh tuna, pass", () => {
+    for (const l of ["Tuna packed in olive oil: 100g", "Canned tuna (in water, no broth): 120g", "Canned tuna (soy-free): 120g", "Tuna steak: 150g", "Seared ahi tuna: 140g", "Fresh tuna, raw: 150g"]) expect(blocked(l, SOY_ALLERGY), l).toBe(false);
+  });
+  it("a soy intolerance or dislike is not blocked, and no other rule is touched", () => {
+    expect(checkLines(["Canned Tuna (in Water): 120g"], { intolerances: ["soy"] })).toEqual([]);
+    expect(checkLines(["Canned Tuna (in Water): 120g"], { dislikes: ["soy"] })).toEqual([]);
+    expect(checkLines(["Canned Tuna (in Water): 120g"], { allergies: ["dairy"] })).toEqual([]);
+    expect(blocked("Canned Tuna (in Water): 120g", { allergies: ["fish"] })).toBe(true);
+  });
+  it("every path: AI options, the planner's filter, a saved plan, swaps and the library", () => {
+    const target = { proteinG: 25, carbsG: 5, fatG: 2 };
+    const ai = (raw: string, matched: string) => ({ recipeName: "Tuna Snack", ingredients: [{ rawLine: raw, matchedDescription: matched }], totalProtein: 25, totalCarbs: 5, totalFat: 2, totalKcal: 138 });
+    expect(checkMealOptions([ai("Tuna: 100g", "Fish, tuna, light, canned in water, drained solids")], SOY_ALLERGY, target).droppedForPreferences).toBe(1);
+    expect(checkMealOptions([ai("Tuna (in olive oil): 100g", "Fish, tuna, light, canned in oil, drained solids")], SOY_ALLERGY, target).options).toHaveLength(1);
+    expect(filterOptionsByRules([{ recipeName: "Tuna Snack", ingredients: ["Chunk light tuna: 100g"] }], SOY_ALLERGY).dropped).toHaveLength(1);
+    const plan = { daily: [{ mealId: "s", title: "Snack", proteinTarget: 25, carbsTarget: 5, fatTarget: 2, recipes: [{ recipeId: "r", recipeName: "Tuna & Cucumber", ingredients: [], lines: [{ name: "Canned Tuna (in Water)", label: "Canned Tuna (in Water)", grams: 100 }] }] }] };
+    expect(checkPlanAgainstPreferences(plan as never, SOY_ALLERGY)).toHaveLength(1);
+    expect(swapChoices("protein", "omnivore", true).filter((c) => /canned tuna|chunk light/i.test(c.name)).length).toBeGreaterThan(0);
+    expect(safeSwapChoices("protein", "omnivore", true, SOY_ALLERGY).filter((c) => /canned tuna|chunk light/i.test(c.name))).toEqual([]);
+    const dates = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07"];
+    const ctx = buildSelectionContext({ libraryData: null, rules: SOY_ALLERGY, archetype: "omnivore" });
+    const week = generateLibraryWeek({ dates, dayMacros: () => ({ calories: 2200, protein: 170, carbs: 220, fats: 70 }), mealCount: 4, includeSnack: true, ctx, rotateFeatured: true });
+    for (const d of dates)
+      for (const m of week[d])
+        for (const o of m.options) {
+          const lines = [...o.ingredients, ...(o.lines ?? []).flatMap((l) => [l.label, l.name].filter((x): x is string => !!x))];
+          expect(checkLines([o.recipeName, ...lines], SOY_ALLERGY), o.recipeName).toEqual([]);
+        }
+  });
+});
+
 describe("N6: no false gluten drops for a line that is gluten-free", () => {
   it("a chickpea-flour pancake passes; a plain pancake does not", () => {
     expect(blocked("Chickpea Flour Protein Pancakes with Banana")).toBe(false);

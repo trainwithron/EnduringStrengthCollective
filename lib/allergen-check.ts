@@ -79,7 +79,8 @@ export const SAFE_PHRASES: Partial<Record<AllergenKey, string[]>> = {
   peanut: ["peanut free", "nut free", "pine nut", "brazil nut", "tree nut"],
   shellfish: ["oyster mushroom", "crab apple", "lobster mushroom"],
   fish: ["fish free", "fishless"],
-  soy: [],
+  // "soy-free" names soy only to say it has none
+  soy: ["soy free", "soya free"],
 };
 
 // Meat and poultry words, for the diet rules (a vegetarian, vegan or pescatarian is never offered these).
@@ -315,6 +316,15 @@ function dietHit(normalized: string, dietType: string | null | undefined): { lab
   return null;
 }
 
+// CANNED TUNA AND SOY (Code Chat review, Nov 30): major US brands pack canned tuna in "vegetable broth (contains soy)". For a soy ALLERGY (not an intolerance or a dislike), a tuna line
+// that is canned, tinned, chunk, pouched or packed counts as soy, unless the line says it has no broth ("in water, no broth"), is packed in olive oil, or is soy-free. Fresh tuna and a
+// tuna steak are not canned. The line is read with its matched food (the AI checks append it), so "Fish, tuna, light, canned in water" counts as canned.
+const CANNED_TUNA = / tuna(?: [a-z0-9]+){0,8} (?:canned|tinned|cans?|chunk|pouch(?:ed|es)?|packed|in water|in brine|drained)\b| (?:canned|tinned|chunk|chunk light|solid white|light|pouch(?:ed)?|albacore) (?:[a-z0-9]+ ){0,3}tuna\b/;
+const TUNA_NO_SOY = / (?:no broth|without broth|broth free|in olive oil|packed in olive oil|soy free|no soy) /;
+function cannedTunaSoy(normalized: string): boolean {
+  return / tuna /.test(normalized) && CANNED_TUNA.test(normalized) && !TUNA_NO_SOY.test(normalized);
+}
+
 // Every rule a set of text lines breaks. Each line is checked on its own, so the message can name the line.
 export function checkLines(lines: string[], rules: FoodRules): AllergenHit[] {
   const hits: AllergenHit[] = [];
@@ -337,7 +347,12 @@ export function checkLines(lines: string[], rules: FoodRules): AllergenHit[] {
       const matched = firstMatch(text, entry.terms);
       if (matched) hits.push({ kind, label: entry.label, matched, line });
     };
-    for (const a of allergies) test(a, "allergy");
+    for (const a of allergies) {
+      const before = hits.length;
+      test(a, "allergy");
+      // Canned tuna hides soy: for a soy ALLERGY a canned, tinned, chunk or pouch tuna line is soy unless it says how it is packed without it (see cannedTunaSoy).
+      if (a.key === "soy" && hits.length === before && cannedTunaSoy(base)) hits.push({ kind: "allergy", label: a.label, matched: "canned tuna (often has soy in its broth)", line });
+    }
     for (const i of intolerances) test(i, "intolerance");
     for (const d of dislikes) test(d, "dislike");
     const diet = dietHit(base, rules.dietType);
