@@ -1,7 +1,7 @@
 // The coach's typed note ("no dairy, peanut allergy, hates mushrooms, vegetarian") as food rules. The planner's note field used to pick only the diet and the macro split; the
 // library-first builder reads rules, so the note is turned into rules here and MERGED with the client's saved ones. An allergen group the note names becomes an ALLERGY (the safe
 // side: a hard drop), a diet word sets the diet, and any other food named becomes a dislike. Nothing here is saved: it only shapes the meals offered in this build.
-import { ALLERGEN_KEYS, allergyKeysOf, checkLines, textHasAllergen, type FoodRules } from "@/lib/allergen-check";
+import { ALLERGEN_KEYS, allergenWordsIn, allergyKeysOf, checkLines, textHasAllergen, type FoodRules } from "@/lib/allergen-check";
 
 export interface TypedRules {
   allergies: string[];
@@ -240,7 +240,9 @@ function restricts(frag: string): boolean {
 
 // The allergen groups a piece of text names: the group words and aliases, the foods of each group (with its safe phrases), and "seafood" for fish and shellfish.
 function groupsNamed(text: string): string[] {
-  const keys = new Set<string>([...allergyKeysOf([text]), ...ALLERGEN_KEYS.filter((k) => textHasAllergen(text, k) !== null)]);
+  // Oats are gluten for a celiac rule, but a note that only names oats ("no oats", "loves oatmeal") is about oats, not the whole gluten group: it stays a food (a dislike or a like).
+  const onlyOats = (k: string) => k === "wheat or gluten" && allergenWordsIn(text, "wheat or gluten").every((w) => /^(?:oats?|oatmeal|oatmilks?|muesli|porridges?|flapjacks?|steel cut)$/.test(w));
+  const keys = new Set<string>([...allergyKeysOf([text]), ...ALLERGEN_KEYS.filter((k) => textHasAllergen(text, k) !== null && !onlyOats(k))]);
   if (/\bsea ?foods?\b/.test(text)) ["fish", "shellfish"].forEach((k) => keys.add(k));
   if (/\bcrustaceans?\b/.test(text)) keys.add("shellfish");
   return [...keys];
@@ -326,6 +328,11 @@ export function rulesFromTypedText(text: string | null | undefined, opts: { bare
     if (!frag || FILLER.test(frag) || GOAL.test(frag)) continue;
     // "eats anything apart from eggs": the "eats anything" half names no food.
     if (!negated && /\b(?:anything|everything)\b/.test(frag)) continue;
+    // "gluten free oats only", "GF bread": the client needs gluten-free food, so the gluten rule applies (a line labelled gluten-free still passes it).
+    if (/\b(?:gluten free|gf)\b/.test(frag)) {
+      allergies.add("wheat or gluten");
+      continue;
+    }
     const condition = CONDITIONS.find((c) => c.re.test(frag));
     if (condition) {
       condition.allergies?.forEach((a) => allergies.add(a));

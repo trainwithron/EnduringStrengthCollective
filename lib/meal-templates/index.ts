@@ -12,7 +12,7 @@ export { DISABLED_TEMPLATES } from "./disabled";
 export { foodKeyOf, ingredientMacros, mealIngredients, mealMacros, type Macros } from "./macros";
 export { checkTolerance, missScore, type SlotTarget, type ToleranceResult } from "./tolerance";
 export { scaleTemplate, MAX_PASSES, type ScaledTemplateMeal } from "./scale";
-export { renderLines, stripOunceHints, toOz } from "./render";
+export { renderLines, riceCakes, stripOunceHints, toOz } from "./render";
 export { dietProblems, referenceNames, templateAllergens } from "./tags";
 
 // The templates that may be offered (everything not on the disabled list).

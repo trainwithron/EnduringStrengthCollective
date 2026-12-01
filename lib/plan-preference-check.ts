@@ -23,7 +23,12 @@ const plain = (s: string) => s.replace(/<[^>]+>/g, " ");
 
 function linesOf(choice: MealRecipeChoice): string[] {
   // A library-first option also carries its structured lines: each food's name AND its printed label are checked, not only the printed text.
-  const structured = (choice.lines ?? []).flatMap((l) => [l.name, ...(l.label && l.label !== l.name ? [l.label] : []), ...(l.matched && l.matched !== l.name && l.matched !== l.label ? [l.matched] : [])]);
+  // Each line is ONE text (its printed label with the real food it was matched to), so what the label says about the food ("Rolled Oats (dry, gluten-free)") is read with the matched
+  // food ("Oats, rolled"); a grain the match names (wheat, barley, rye) is still gluten (lib/allergen-check.ts).
+  const structured = (choice.lines ?? []).map((l) => {
+    const parts = [...new Set([l.label, l.name, l.matched].filter((x): x is string => !!x && !!x.trim()))];
+    return parts.length > 1 ? `${parts[0]} (matched: ${parts.slice(1).join(", ")})` : parts[0] ?? "";
+  });
   return [...(choice.recipeName ? [choice.recipeName] : []), ...choice.ingredients.map(plain), ...structured];
 }
 

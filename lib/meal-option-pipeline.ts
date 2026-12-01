@@ -19,7 +19,9 @@ export interface CheckableOption {
 export function checkMealOptions<T extends CheckableOption>(options: T[], rules: FoodRules | null, target: MacroTargets): { options: T[]; droppedForPreferences: number; droppedForMacros: number } {
   const checked = options.map((o) => ({
     recipeName: o.recipeName,
-    ingredients: o.ingredients.flatMap((l) => [l.rawLine, ...(l.matchedDescription ? [l.matchedDescription] : [])]),
+    // Each line with the real food it was matched to, as ONE line, so what the line says about the food ("Rolled Oats (dry, gluten-free)") is read with the matched food ("Oats,
+    // rolled"): a gluten-free label covers its own food, while a grain the match names (wheat, barley, rye) is still gluten (lib/allergen-check.ts).
+    ingredients: o.ingredients.map((l) => (l.matchedDescription ? `${l.rawLine} (matched: ${l.matchedDescription})` : l.rawLine)),
     original: o,
   }));
   const { kept, dropped } = rules ? filterOptionsByRules(checked, rules) : { kept: checked, dropped: [] as typeof checked };

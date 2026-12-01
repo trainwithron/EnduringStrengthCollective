@@ -1,4 +1,4 @@
-import { UNIT_WEIGHT_G, toOz } from "@/lib/meal-templates";
+import { UNIT_WEIGHT_G, riceCakes, toOz } from "@/lib/meal-templates";
 import { choicesFeaturedFirst, mealRecipeChoices, type MealEntryPayload, type MealPlanBucket } from "@/lib/meal-plan-assignment";
 import { isStructuredLine } from "@/lib/meal-line";
 import { displayNameOfKey } from "@/lib/meal-swap";
@@ -92,7 +92,7 @@ export function displayFor(name: string, qty: number, unit: string, metric: bool
     return `${rounded}g ${toOz(qty)} → ${bag}`;
   }
   if (unit !== "g" && (UNIT_WEIGHT_G as Record<string, number>)[unit]) {
-    return `${rounded} ${unit} (~${Math.round(qty * (UNIT_WEIGHT_G as Record<string, number>)[unit])}g)`;
+    return `${unit === "cakes" ? riceCakes(rounded) : `${rounded} ${unit}`} (~${Math.round(qty * (UNIT_WEIGHT_G as Record<string, number>)[unit])}g)`;
   }
   if (unit === "g") {
     let s = metric ? `${rounded}g` : `${rounded}g ${toOz(qty)}`;

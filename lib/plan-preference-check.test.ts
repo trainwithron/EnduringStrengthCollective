@@ -31,7 +31,8 @@ describe("checking a saved plan against a client's rules", () => {
   });
   it("sees an allergen inside an ingredient line even when the title looks innocent, and through markup", () => {
     const flagged = checkPlanAgainstPreferences(plan, { allergies: ["wheat or gluten"] });
-    expect(flagged.map((f) => f.recipeName)).toEqual(["Egg scramble"]);
+    // Oats are gluten for a gluten rule unless the line says gluten-free (meal re-audit Nov 30, N1): the rolled oats are flagged too.
+    expect(flagged.map((f) => f.recipeName)).toEqual(["Peanut butter oats", "Egg scramble"]);
   });
   it("coconut milk is not dairy but whey is, in the same option", () => {
     const dairy = checkPlanAgainstPreferences(plan, { allergies: ["dairy"] });

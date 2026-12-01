@@ -112,7 +112,7 @@ describe("one row per food, whatever it is printed as", () => {
     expect(displayFor("Bread", 20, "slices", false, "sourdough_slice")).toBe("2 loaves (~20 slices needed, ~800g)");
     expect(displayFor("Egg Whites", 1200, "g", false, "egg_whites_liquid")).toBe("1200g (~3x 500g cartons)");
     expect(displayFor("Rice", 2500, "g", false, "jasmine_rice_dry")).toBe("2500g (~88.2 oz) → 10 lb bag");
-    expect(displayFor("Rice Cakes", 10, "cakes", false, "rice_cake")).toBe("10 cakes (~90g)");
+    expect(displayFor("Rice Cakes", 10, "cakes", false, "rice_cake")).toBe("10 rice cakes (~90g)");
   });
 });
 
@@ -127,7 +127,7 @@ describe("how a total reads", () => {
     expect(displayFor("Jasmine White Rice", 2500, "g", false)).toBe("2500g (~88.2 oz) → 10 lb bag");
     expect(displayFor("Russet Potatoes", 100, "g", false)).toBe("100g (~3.5 oz) → 5 lb bag");
     expect(displayFor("Russet Potatoes", 13000, "g", false)).toBe("13000g (~458.6 oz) → 2x 25 lb bags");
-    expect(displayFor("Rice Cakes", 10, "cakes", false)).toBe("10 cakes (~90g)");
+    expect(displayFor("Rice Cakes", 10, "cakes", false)).toBe("10 rice cakes (~90g)");
     expect(displayFor("Jasmine White Rice", 2500, "g", true)).toBe("2500g");
   });
   it("pieces are shown with an estimated weight", () => {

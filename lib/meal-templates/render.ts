@@ -7,6 +7,10 @@ export function toOz(grams: number): string {
   return `(~${(grams / 28.3495).toFixed(1)} oz)`;
 }
 
+// A count of rice cakes, always with the word "rice": a bare "3 cake(s)" reads as cake (a gluten food) to the food-rule checks, so every celiac
+// client's plan was flagged (meal re-audit, Dec 1).
+export const riceCakes = (n: number): string => `${n} rice ${n === 1 ? "cake" : "cakes"}`;
+
 // Metric clients see no ounce hints (the old app's metric setting printed none).
 export const stripOunceHints = (text: string): string => text.replace(/ ?\(~[0-9.]+ oz\)/g, "");
 
