@@ -16,6 +16,9 @@ import {
   COOKING_METHODS,
   defaultState,
   definedFoodOf,
+  hasGlutenFreeLabel,
+  namesGlutenGrain,
+  withoutGlutenFreeLabel,
   drinkAddIn,
   droppableWordsOf,
   isMinorIngredient,
@@ -202,17 +205,29 @@ async function verifyIngredientLine(search: Search, rawLine: string): Promise<Ve
   }
 
   const state = read.state ?? defaultState(read.name);
-  const pickFrom = (candidates: Candidate[]) => {
-    const match = pickBestFoodMatch(read.name, candidates, { state, stateStated: read.stateStated });
-    const food = match ? candidates.find((c) => c.fdcId === match.fdcId) : undefined;
-    return match && food ? { match, food } : null;
-  };
-  let picked = pickFrom(await candidatesFor(search, read.name, state));
-  if (!picked && !minor) {
-    for (const relaxed of await relaxedCandidatesFor(search, read.name, state)) {
-      picked = pickFrom(relaxed);
-      if (picked) break;
+  const pickFor = async (name: string) => {
+    const pickFrom = (candidates: Candidate[]) => {
+      const match = pickBestFoodMatch(name, candidates, { state, stateStated: read.stateStated });
+      const food = match ? candidates.find((c) => c.fdcId === match.fdcId) : undefined;
+      return match && food ? { match, food } : null;
+    };
+    let found = pickFrom(await candidatesFor(search, name, state));
+    if (!found && !minor) {
+      for (const relaxed of await relaxedCandidatesFor(search, name, state)) {
+        found = pickFrom(relaxed);
+        if (found) break;
+      }
     }
+    return found;
+  };
+  // A gluten-free label is searched as written first (USDA's gluten-free breads, pastas, crackers and rolls); only when that finds no confident
+  // match is the same food searched without the label ("Gluten-free rice (cooked)" is cooked rice). The line, label and all, is what the
+  // gluten check reads, never the search name (meal audit v3, N1).
+  let picked = await pickFor(read.name);
+  if (!picked && hasGlutenFreeLabel(read.name)) {
+    const unlabelled = withoutGlutenFreeLabel(read.name);
+    // (Never for a gluten grain: "Gluten-free couscous" is not priced as wheat couscous.)
+    if (unlabelled && !namesGlutenGrain(unlabelled)) picked = await pickFor(unlabelled);
   }
   if (!picked) return emptyLine(rawLine, read.name, read.grams, minor);
   const { match, food } = picked;
