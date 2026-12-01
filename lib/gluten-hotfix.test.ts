@@ -15,6 +15,7 @@ import probe6Unsafe from "./fixtures/gluten-probe-6-unsafe.json";
 import probe6Safe from "./fixtures/gluten-probe-6-safe.json";
 import probe7Unsafe from "./fixtures/gluten-probe-7-unsafe.json";
 import probe7Safe from "./fixtures/gluten-probe-7-safe.json";
+import probe8Unsafe from "./fixtures/gluten-probe-8-unsafe.json";
 
 const GLUTEN: FoodRules = { allergies: ["wheat or gluten"] };
 const CELIAC = mergeRules({}, rulesFromTypedText("celiac"));
@@ -259,7 +260,14 @@ const LINES5_PASS_BY_DESIGN = new Set([
   "Gluten-free red velvet cake", "Gluten-free King Arthur flour", "Gluten-free plain granola", "Gluten-free cooked oatmeal", "Gluten-free large flour tortilla",
 ]);
 // Blocked on purpose: honey is another food before the granola, and "oat" and "granola" are two gluten words ("Gluten-free honey granola" and "Gluten free oat granola" are unsafe).
-const LINES5_SAFE_BLOCKED_ON_PURPOSE = new Set(["Gluten-free honey oat granola: 30g"]);
+// "No X" is NOT read as absent any more (Nov 30, after the gate on 56ba8c6f: the reading kept leaking, so it was removed). A gluten food after "no" or "without" counts, as on
+// master, so these everyday lines are blocked on purpose.
+const NO_X_BLOCKED_ON_PURPOSE = new Set([
+  "Gluten-free penne with turkey meatballs (no breadcrumbs)", "Tuna salad with lettuce (no bread)", "Turkey and cheese roll-ups, no tortilla", "Kale salad, no croutons",
+  "Grilled chicken salad, no croutons", "Burger patty, no bun, with lettuce", "Egg muffins with spinach and feta (no flour)", "Black bean burger, no bun",
+  "Burger in a lettuce wrap, no bun", "Chicken caesar salad, no croutons", "Turkey burger, no bun, with sweet potato fries",
+]);
+const LINES5_SAFE_BLOCKED_ON_PURPOSE = new Set(["Gluten-free honey oat granola: 30g", ...NO_X_BLOCKED_ON_PURPOSE]);
 
 describe("the reviewer's lines5 files", () => {
   it(`${(probe5Unsafe as string[]).length} unsafe lines are blocked (except the listed by-design shapes)`, () => {
@@ -269,7 +277,7 @@ describe("the reviewer's lines5 files", () => {
       expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(want);
     }
   });
-  it(`${(probe5Safe as string[]).length + (probe5Products as string[]).length} everyday lines and products pass (except the one blocked on purpose)`, () => {
+  it(`${(probe5Safe as string[]).length + (probe5Products as string[]).length} everyday lines and products pass (except the ones blocked on purpose)`, () => {
     for (const l of [...(probe5Safe as string[]), ...(probe5Products as string[])]) {
       const want = LINES5_SAFE_BLOCKED_ON_PURPOSE.has(l);
       expect(blocked(l), l).toBe(want);
@@ -293,10 +301,11 @@ describe("the reviewer's lines5 files", () => {
     ]);
   });
   it("hedge words on another food, and a negated gluten food, keep the label", () => {
+    // ("no X" is not read as absent: these are blocked on purpose now)
+    expectBlocked(["Tuna salad with lettuce (no bread)", "Kale salad, no croutons", "Turkey and cheese roll-ups, no tortilla"]);
     expectPass([
       "Gluten-free oats with regular milk: 40g", "Gluten-free bread with any nut butter", "Gluten-free pasta with standard marinara: 85g", "Gluten-free toast, not too dark",
-      "Gluten-free bagel, not toasted", "Gluten-free bread, no crust", "Gluten-free wrap, check sodium", "Tuna salad with lettuce (no bread)", "Kale salad, no croutons",
-      "Turkey and cheese roll-ups, no tortilla", "Gluten-free crackers: 10 crackers", "Oatmeal made from certified gluten-free oats: 250g", "Gluten-free oats (Quaker or Bob's Red Mill): 40g",
+      "Gluten-free bagel, not toasted", "Gluten-free bread, no crust", "Gluten-free wrap, check sodium", "Gluten-free crackers: 10 crackers", "Oatmeal made from certified gluten-free oats: 250g", "Gluten-free oats (Quaker or Bob's Red Mill): 40g",
       "Gluten-free chickpea pasta: 85g", "Gluten-free cinnamon raisin bagel", "Gluten-free maple brown sugar oatmeal: 1 packet",
     ]);
   });
@@ -326,19 +335,21 @@ describe("the reviewer's lines6 files", () => {
       expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(true);
     }
   });
-  it(`${(probe6Safe as string[]).length} everyday lines all pass`, () => {
+  it(`${(probe6Safe as string[]).length} everyday lines pass (except the "no X" lines, blocked on purpose)`, () => {
     for (const l of probe6Safe as string[]) {
-      expect(blocked(l), l).toBe(false);
-      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(false);
+      expect(blocked(l), l).toBe(NO_X_BLOCKED_ON_PURPOSE.has(l));
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(NO_X_BLOCKED_ON_PURPOSE.has(l));
     }
   });
-  it("the safe pass rate across every safe file is at least 95%", () => {
+  it("the safe pass rate across every safe file is at least 94%", () => {
     const all = [...(probe6Safe as string[]), ...(probe5Safe as string[]), ...(probe5Products as string[]), ...(probe4Safe as string[])];
-    expect(all.filter((l) => !blocked(l)).length / all.length).toBeGreaterThanOrEqual(0.95);
+    // (95% before the "no X" reading was removed; every miss is a listed on-purpose block)
+    expect(all.filter((l) => !blocked(l)).length / all.length).toBeGreaterThanOrEqual(0.94);
   });
-  it("N1: 'no X' drops X only in a line with no choice, condition or question", () => {
+  it("N1: a gluten food after 'no' or 'without' always counts", () => {
     expectBlocked(["Chicken fajitas, with or without tortillas", "Burger, no bun if low-carb", "Eggs, no toast (or 1 slice if you like)", "Salad, no croutons? add some", "No-bread sandwich"]);
-    expectPass(["Grilled chicken salad, no croutons", "Burger patty, no bun, with lettuce", "Black bean burger, no bun"]);
+    // ("no X" is not read as absent: these are blocked on purpose now)
+    expectBlocked(["Grilled chicken salad, no croutons", "Burger patty, no bun, with lettuce", "Black bean burger, no bun"]);
   });
   it("N2: the crumb cover is for a plain crumb record only", () => {
     expectBlocked(["Gluten-free breadcrumbs (matched: Bread, crumbs, dry, grated, seasoned)", "Gluten-free crumble (matched: Bread, crumbs)", "Gluten-free crumbs (matched: Crackers, saltines)"]);
@@ -354,14 +365,14 @@ describe("the reviewer's lines7 files", () => {
       expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(true);
     }
   });
-  it(`${(probe7Safe as string[]).length} everyday lines all pass`, () => {
+  it(`${(probe7Safe as string[]).length} everyday lines pass (except the "no X" lines, blocked on purpose)`, () => {
     for (const l of probe7Safe as string[]) {
-      expect(blocked(l), l).toBe(false);
-      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(false);
+      expect(blocked(l), l).toBe(NO_X_BLOCKED_ON_PURPOSE.has(l));
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(NO_X_BLOCKED_ON_PURPOSE.has(l));
     }
   });
-  it("'no X' only when X ends the line, or ', with <food>' items or a closing bracket follow", () => {
-    expectPass([
+  it("'no X' is never read as absent: the plain shapes are blocked on purpose, the doubt shapes too", () => {
+    expectBlocked([
       "Grilled chicken salad, no croutons", "Burger patty, no bun, with lettuce", "Turkey burger, no bun, with sweet potato fries", "Burger in a lettuce wrap, no bun",
       "Black bean burger, no bun", "Tuna salad with lettuce (no bread)", "Egg muffins with spinach and feta (no flour)",
     ]);
@@ -370,8 +381,26 @@ describe("the reviewer's lines7 files", () => {
       "Eggs, no toast (up to you)", "Salad, no croutons on cheat days", "Salad, no croutons (depends on goals)", "Soup, no bread for now",
     ]);
   });
-  it("the safe pass rate across every safe file is at least 95%", () => {
+  it("the safe pass rate across every safe file is at least 94%", () => {
     const all = [...(probe7Safe as string[]), ...(probe6Safe as string[]), ...(probe5Safe as string[]), ...(probe5Products as string[]), ...(probe4Safe as string[])];
-    expect(all.filter((l) => !blocked(l)).length / all.length).toBeGreaterThanOrEqual(0.95);
+    // 320/337 = 94.96% after the "no X" reading was removed (Nov 30); every miss is a listed on-purpose block
+    expect(all.filter((l) => !blocked(l)).length / all.length).toBeGreaterThanOrEqual(0.94);
+  });
+});
+
+// The reviewer's lines8 file (gate on 56ba8c6f): "no X" leaks and bread or cracker words. "No X" is no longer read as absent, and the bread words count.
+describe("the reviewer's lines8 file", () => {
+  it(`${(probe8Unsafe as string[]).length} unsafe lines are all blocked`, () => {
+    for (const l of probe8Unsafe as string[]) {
+      expect(blocked(l), l).toBe(true);
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(true);
+    }
+  });
+  it("bread and cracker words count; roll-ups and rice paper rolls do not", () => {
+    expectBlocked([
+      "Saltines: 5", "Cornbread: 1 piece", "Corn bread", "Dinner roll", "Bread roll", "Cinnamon roll", "Roll: 1", "Biscuits: 2", "Hoagie", "Sub roll", "Ciabatta",
+      "Focaccia", "Brioche bun", "Naan", "Pretzels: 30g", "Scone", "Waffle", "Crepe", "Oyster crackers", "Pita chips", "Garlic bread",
+    ]);
+    expectPass(["Turkey roll-ups: 4", "Ham and cheese roll ups", "Rice paper rolls with shrimp", "Gluten-free waffle", "Gluten-free crepe"]);
   });
 });

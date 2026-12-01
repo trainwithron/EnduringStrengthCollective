@@ -49,6 +49,9 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
     "musli", "aveia", "pan con",
     // pastry, wrappers and the like (made with wheat flour)
     "pastry", "puff pastry", "phyllo", "filo", "spring roll", "spring roll wrapper", "wonton", "wonton wrapper", "dumpling wrapper", "mcmuffin",
+    // breads and crackers by name ("roll" is a bread roll; turkey or ham roll-ups and rice paper rolls are not: safe phrases)
+    "saltine", "cornbread", "corn bread", "roll", "dinner roll", "bread roll", "cinnamon roll", "sub roll", "hoagie", "focaccia", "scone", "crepe", "oyster cracker", "pita chip",
+    "tortilla chip", "garlic bread",
     // cereals and crispbreads made with wheat, barley or malt, and a sandwich (it has bread)
     "shreddies", "ryvita", "wheaties", "grape nuts", "special k", "corn flake", "rice krispie", "weetabix", "sandwich", "sandwich bread",
     // crumbles, crisps and cobblers are made with flour or oats ("crumble the tofu" and feta crumbles are safe phrases). The longer terms let a label cover the whole dish name.
@@ -89,6 +92,7 @@ export const SAFE_PHRASES: Partial<Record<AllergenKey, string[]>> = {
     "almond flour", "coconut flour", "rice flour", "chickpea flour", "corn flour", "tapioca flour", "cassava flour", "buckwheat flour", "potato flour", "banana flour",
     "rice noodle", "rice noodles", "rice pasta", "corn tortilla", "corn tortillas", "rice cracker", "rice crackers", "glass noodle", "glass noodles", "soba",
     "lettuce wrap", "collard wrap", "nori wrap", "rice cake", "root beer", "ginger beer", "rice paper wrap", "egg muffin", "lettuce wrap sandwich",
+    "roll up", "roll ups", "rice paper roll",
     "buckwheat groat porridge", "buckwheat groat", "kasha groat", "kasha", "zucchini noodle", "zoodle", "veggie noodle", "vegetable noodle", "kelp noodle", "shirataki noodle",
     "sweet potato noodle", "squash noodle",
     "feta crumble", "cheese crumble", "goat cheese crumble", "bacon crumble", "tofu crumble", "tempeh crumble", "sausage crumble", "beef crumble",
@@ -563,24 +567,6 @@ function sameOatFood(own: string): boolean {
   return true;
 }
 
-// Words that make "no X" a choice or a condition, not a promise that X is absent.
-const NEGATION_KEEPS_FOOD = / (?:or|if|unless|but|optional|optionally|add|adding|some|little|needed|maybe|except|until|when|sometimes|occasionally|instead|swap|extra)(?= )/;
-
-// The gluten foods a line says are NOT there, in the one plain shape: "no X" / "without X" where X ends the line, or is followed only by ", with <food>" / ", <food>" items, or by a
-// closing bracket that ends the line ("Grilled chicken salad, no croutons", "Burger patty, no bun, with lettuce", "(no bread)"). Anything else after X in its clause (a time,
-// "on weekdays", "for now", "till week 3", "(your call)", "(depends on goals)") or a choice, condition or question anywhere in the line keeps X.
-function acceptedNegations(own: string): Set<string> {
-  const out = new Set<string>();
-  if (NEGATION_KEEPS_FOOD.test(normalizeText(own)) || /[?]/.test(own)) return out;
-  const line = own.trim();
-  for (const m of line.matchAll(/\b(?:no|without)[\s-]+(?:the\s+)?([a-z][a-z' -]*?)\s*(?=[,;)]|$)/g)) {
-    const rest = line.slice((m.index ?? 0) + m[0].length);
-    const restOk = /^\)?\s*\.?\s*$/.test(rest) || /^(?:\s*,\s*(?:with\s+)?[a-z][a-z' -]*)+\s*\.?\s*$/.test(rest);
-    if (restOk) out.add(normalizeText(m[1]).trim());
-  }
-  return out;
-}
-
 // Every gluten word in the text, or only the first.
 function glutenWords(text: string, all: boolean): string[] {
   const found: string[] = [];
@@ -593,7 +579,6 @@ function glutenWords(text: string, all: boolean): string[] {
   const voided = strictLabelsVoided(own);
   if (voided) for (const p of parts) p.voided = true;
   const sameOats = !voided && sameOatFood(own);
-  const negated = acceptedNegations(own);
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i];
     // a descriptor after a food ("Gluten-free oats, rolled or quick") describes that food; on its own, or joined on as another food ("... and steel cut"), it is a food
@@ -601,11 +586,9 @@ function glutenWords(text: string, all: boolean): string[] {
     if (!p.food && !(p.descriptorOnly && (joined || !parts.slice(0, i).some((q) => q.food)))) continue;
     const terms = GF_FLOUR.test(p.text) ? ALLERGEN_TERMS[GLUTEN].filter((t) => !GLUTEN_DISH_WORDS.has(t)) : ALLERGEN_TERMS[GLUTEN];
     const stripped = stripPhrases(p.text, safe);
-    // "no bread", "without croutons": a gluten food said NOT to be there is not there, but only in a line with no choice, condition or question ("with or without tortillas",
-    // "no bun if low-carb", "no toast (or 1 slice if you like)", "no croutons? add some" keep the food)
-    let hits = partHits(stripped, terms).filter(
-      (h) => !(/ (?:no|without) $/.test(stripped.slice(0, h.start).slice(-10)) && [...negated].some((x) => x === h.word || x.replace(/s$/, "") === h.word.replace(/s$/, ""))),
-    );
+    // A gluten food after "no" or "without" ("Burger, no bun") still counts, as on master: reading "no X" as absent kept leaking ("no bun, with lettuce, your call", "no bread,
+    // with saltines"), so the whole reading was removed (Nov 30). Those few safe lines are blocked on purpose.
+    let hits = partHits(stripped, terms);
     // the count of a food already labelled ("Gluten-free crackers: 10 crackers") is its unit
     if (/^ \d+ [a-z]+ $/.test(stripped) && hits.length === 1 && covered.some((w) => w.replace(/s$/, "") === hits[0].word.replace(/s$/, ""))) hits = [];
     // the same oats: the dish's oat word (before the label) is the labelled oats
