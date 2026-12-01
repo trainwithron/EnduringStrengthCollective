@@ -31,6 +31,9 @@ export const DECLARED_PREP_FOODS: Record<string, { foods: string[]; reason: stri
   s_chicken_roasted_chickpeas_grapes: { foods: ["paprika", "salt"], reason: "Seasonings for the roasted chickpeas; no calories counted." },
   s_shrimp_mango_avocado: { foods: ["lime"], reason: "A squeeze of lime; a gram of carbs at most." },
   s_berry_banana_pea_protein_seeds: { foods: ["water"], reason: "Cold water for the shake: no calories." },
+  d_garlic_tofu_broccoli_vegan: { foods: ["garlic"], reason: "A clove of garlic (no soy sauce: the stir-fry stays gluten-free)." },
+  l_garlic_tofu_broccoli_vegan: { foods: ["garlic"], reason: "A clove of garlic (no soy sauce: the stir-fry stays gluten-free)." },
+  s_baked_tofu_bites_apple_vegan: { foods: ["paprika"], reason: "Seasoning for the tofu; no calories counted." },
 };
 
 // Words the allergen vocabulary reads as a food but that, in the preparation text, are the cooking verb for bread that IS a line (toasted sourdough). They are satisfied by a

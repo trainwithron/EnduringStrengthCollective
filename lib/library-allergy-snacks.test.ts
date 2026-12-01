@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { GeneratedMeal } from "./meal-engine";
+import { RECIPE_DATABASE, type GeneratedMeal } from "./meal-engine";
 import { buildSelectionContext, choiceFromOption, entriesFromMeals, generateLibraryWeek, optionFromScaled, weekEmptyMeals } from "./library-meal-plan";
 import { selectOptions } from "./library-selection";
 import { planAllergySwaps, stillEmpty, type ConflictPlanRow } from "./allergy-conflict-rebuild";
@@ -187,4 +187,76 @@ describe("rice cakes are counted as rice cakes (a bare 'cake' is a gluten word)"
     expect(checkLines(["Plain Rice Cakes: 3 cake(s)"], rules)).toEqual([]);
     expect(checkLines(["Plain Rice Cakes: 3 rice cakes"], rules)).toEqual([]);
   });
+});
+
+describe("library polish (code review, Dec 1)", () => {
+  const servedMeals = (r: (typeof RECIPES)[number]) =>
+    familiesOf(r.archetypes).flatMap((fam) => gridFor(fam, r.slot).map((t) => scaleTemplate(r, t)).filter((m): m is NonNullable<typeof m> => m !== null));
+  const prepOf = (meal: NonNullable<ReturnType<typeof scaleTemplate>>) => meal.items.filter((i) => !isIngredient(i)).map((i) => i.text.replace(/<[^>]+>/g, "")).join(" ");
+
+  it("every quinoa recipe says to use certified gluten-free quinoa, and the note never reads as gluten", () => {
+    const quinoa = RECIPES.filter((r) => servedMeals(r).some((m) => m.ingredients.some((i) => i.name === "Dry Quinoa")));
+    expect(quinoa.length).toBeGreaterThanOrEqual(6);
+    for (const r of quinoa) {
+      for (const meal of servedMeals(r)) {
+        expect(prepOf(meal), r.id).toContain("Use certified gluten-free quinoa.");
+        expect(checkLines([prepOf(meal)], { allergies: ["wheat or gluten"] }), r.id).toEqual([]);
+      }
+      expect(templateAllergens(r), r.id).not.toContain("wheat or gluten");
+    }
+  });
+
+  it("the salmon hash always serves at least 60 g of salmon", () => {
+    const r = RECIPES.find((x) => x.id === "b_salmon_egg_potato_hash")!;
+    const meals = servedMeals(r);
+    expect(meals.length).toBeGreaterThan(0);
+    for (const m of meals) expect(m.ingredients.find((i) => i.name === "Atlantic Salmon")!.qty, JSON.stringify(m.macros)).toBeGreaterThanOrEqual(60);
+  });
+
+  it("no pea or plant protein side shake under 10 g is ever printed, and the preparation only mentions a shake that is printed", () => {
+    for (const r of RECIPES) {
+      for (const m of servedMeals(r)) {
+        for (const i of m.ingredients) if (/side shake/i.test(i.text) && /pea protein|plant protein/i.test(i.name)) expect(i.qty, `${r.id} ${i.name}`).toBeGreaterThanOrEqual(10);
+        const shake = m.ingredients.some((i) => /side shake/i.test(i.text));
+        if (/drink the (?:pea|plant) protein on the side/i.test(prepOf(m))) expect(shake, r.id).toBe(true);
+      }
+    }
+  });
+
+  it("the old engine's shake-and-rice-cake snack counts rice cakes as rice cakes", () => {
+    const snack = RECIPE_DATABASE.find((r) => r.id === "s_shake_ricecake")!;
+    for (const c of [7, 20, 30]) {
+      const line = snack.build(25, c, 8, { enableLiquid: false, produce: "" }).find((l) => /Rice Cakes/.test(l))!;
+      expect(line).toMatch(/<strong>Plain Rice Cakes:<\/strong> \d+ rice cakes? \(/);
+      expect(line).not.toMatch(/\d+ cakes/);
+    }
+  });
+
+  it("the new celiac dinners, breakfasts and snack have no gluten, oats, peanut or tree nut, and the vegan dinners no animal food", () => {
+    for (const id of ["d_garlic_tofu_broccoli_vegan", "d_tempeh_roasted_veg_vegan", "d_lentil_tofu_spinach_skillet_vegan", "b_egg_scramble_potato_hash", "b_cream_of_rice_berries_eggs", "s_shrimp_pineapple_rice_cakes"]) {
+      const r = RECIPES.find((x) => x.id === id);
+      expect(r, id).toBeDefined();
+      const tags = templateAllergens(r!);
+      for (const k of ["wheat or gluten", "peanut", "tree nut"] as const) expect(tags, `${id} ${k}`).not.toContain(k);
+      if (r!.archetypes.includes("vegan")) for (const k of ["dairy", "egg", "fish", "shellfish"] as const) expect(tags, `${id} ${k}`).not.toContain(k);
+      for (const m of servedMeals(r!)) for (const i of m.ingredients) expect(`${i.name} ${i.text}`, id).not.toMatch(/\boats?\b|oatmeal/i);
+    }
+  });
+
+  it("a celiac vegan or vegetarian on a small four-meal day has a dinner; a celiac pescatarian gets more than one breakfast", () => {
+    const shapes: [number, number, number][] = [[0.3, 0.4, 0.3], [0.215, 0.5, 0.28], [0.35, 0.35, 0.3]];
+    for (const dietType of ["vegan", "vegetarian"]) {
+      const rules: FoodRules = { allergies: ["wheat or gluten", "tree nut", "peanut"], dietType };
+      for (const shape of shapes) {
+        const ctx = buildSelectionContext({ libraryData: null, rules, archetype: dietType });
+        const week = generateLibraryWeek({ dates: days28.slice(0, 7), dayMacros: () => split(1600, ...shape), mealCount: 4, includeSnack: false, ctx, rotateFeatured: true });
+        expect(weekEmptyMeals(week), `${dietType} ${shape}`).toEqual([]);
+      }
+    }
+    const rules: FoodRules = { allergies: ["wheat or gluten"], dietType: "pescatarian" };
+    const ctx = buildSelectionContext({ libraryData: null, rules, archetype: "pescatarian" });
+    const week = generateLibraryWeek({ dates: days28.slice(0, 7), dayMacros: () => split(2200, 0.29, 0.42, 0.29), mealCount: 3, includeSnack: true, ctx, rotateFeatured: true });
+    const breakfasts = new Set(days28.slice(0, 7).flatMap((d) => week[d].find((m) => m.spec.slot === "breakfast")!.options.map((o) => o.recipeId)));
+    expect(breakfasts.size).toBeGreaterThanOrEqual(3);
+  }, 60_000);
 });
