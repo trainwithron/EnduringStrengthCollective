@@ -82,7 +82,8 @@ export type ReadNote =
 export function readRetryNote(raw: string | null | undefined): ReadNote {
   const text = (raw ?? "").replace(/\s+/g, " ").trim().slice(0, MAX_RETRY_NOTE);
   if (!text) return { ok: false, message: NOTHING_UNDERSTOOD };
-  const read = rulesFromTypedText(text);
+  // A food named with no word around it ("rice") is not understood here, never saved as a food they avoid.
+  const read = rulesFromTypedText(text, { bareFoods: "ignore" });
   // A like is SAVED on the client's preferences, so one that still has any word saying a food is out ("to avoid shellfish") is never kept as a like (Code Chat review, Nov 30). The
   // reader already reads those as restrictions; this is the second lock.
   const typed: TypedRules = { ...read, likes: read.likes.filter((l) => !isRestrictionFragment(l)) };

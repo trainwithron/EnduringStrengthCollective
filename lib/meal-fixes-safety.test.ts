@@ -163,7 +163,19 @@ describe("fix 10: 'more X', 'extra X', 'add X' are likes", () => {
 
 // Code Chat's review of 5b0c5797 (H1-H4 and LOW): every phrasing through ALL THREE readers. `a` allergies, `d` dislikes, `diet`, `l` likes from the note reader; `kind` is where
 // "Rebuild with their requests" files the piece. The client retry saves a + d as foods avoided and l as likes, so a restriction can never land in its likes.
-type Row = { t: string; a?: string[]; d?: string[]; diet?: string; l?: string[]; kind: "restriction" | "favorite" | "none"; splitAs?: string };
+type Row = {
+  t: string;
+  a?: string[];
+  d?: string[];
+  diet?: string;
+  l?: string[];
+  kind: "restriction" | "favorite" | "none";
+  splitAs?: string;
+  // a mixed piece list: exactly what the rebuild split gives
+  split?: { restrictions: string; favorites: string };
+  // the client retry reads it differently from the note: a bare food is "not understood" there, never saved as avoided
+  retry?: { ok: false } | { d: string[]; l: string[] };
+};
 // A piece that makes NO rule (a food said to be fine, a diet no longer kept, a macro goal): nothing from the note, nothing understood by the retry (so nothing is saved), not a restriction.
 const N = (t: string): Row => ({ t, kind: "none" });
 const R = (t: string, o: Omit<Row, "t" | "kind"> = {}): Row => ({ t, kind: "restriction", ...o });
@@ -295,6 +307,16 @@ const PHRASES: Row[] = [
   // LOW: an answer naming which group
   R("just peanuts", { a: ["peanut"] }),
   N("peanuts fine"),
+  // a list after a LIKE lead carries the like; a bare food with no lead is out in the note, a favorite in the split, not understood in the retry
+  R("no dairy, more chicken, rice", { a: ["dairy"], l: ["chicken", "rice"], split: { restrictions: "no dairy", favorites: "chicken, rice" } }),
+  R("more chicken, rice, no fish", { a: ["fish"], l: ["chicken", "rice"], split: { restrictions: "no fish", favorites: "chicken, rice" } }),
+  R("no fish, more chicken", { a: ["fish"], l: ["chicken"], split: { restrictions: "no fish", favorites: "chicken" } }),
+  F("likes chicken and rice", { l: ["chicken", "rice"] }),
+  F("loves salmon, tuna", { l: ["salmon", "tuna"] }),
+  F("rice", { d: ["rice"], retry: { ok: false } }),
+  F("salmon", { a: ["fish"], retry: { ok: false } }),
+  F("steak and sweet potato", { d: ["steak", "sweet potato"], retry: { ok: false } }),
+  F("more chicken, fine with eggs, rice", { d: ["rice"], l: ["chicken"], retry: { d: [], l: ["chicken"] } }),
   // shellfish names
   R("no prawns", { a: ["shellfish"] }),
   R("likes seafood but not crab", { d: ["crab"], l: ["seafood"] }),
@@ -313,16 +335,18 @@ describe("Code Chat review: every phrasing through the note, the client retry an
       expect(note.likes, "likes").toEqual(row.l ?? []);
       // 2. the client retry: what it saves as liked never says a food is out, and every restriction is saved as avoided
       const retry = readRetryNote(row.t);
+      const wantRetry = row.retry ?? (row.kind === "none" ? { ok: false as const } : { d: [...new Set([...(row.a ?? []), ...(row.d ?? [])])], l: row.l ?? [] });
       // a piece that makes no rule is "not understood": nothing is saved on their preferences
-      expect(retry.ok).toBe(row.kind !== "none");
-      if (retry.ok) {
-        expect(retry.likes).toEqual(row.l ?? []);
+      expect(retry.ok).toBe(!("ok" in wantRetry));
+      if (retry.ok && !("ok" in wantRetry)) {
+        expect(retry.likes).toEqual(wantRetry.l);
         for (const l of retry.likes) expect(isRestrictionFragment(l), `like "${l}"`).toBe(false);
-        expect([...retry.dislikes].sort()).toEqual([...new Set([...(row.a ?? []), ...(row.d ?? [])])].sort());
+        expect([...retry.dislikes].sort()).toEqual([...wantRetry.d].sort());
       }
       // 3. "Rebuild with their requests": a restriction goes into the note whole, never into favorites
       const split = splitRequests(row.t);
-      if (row.kind === "restriction") expect(split).toEqual({ restrictions: row.splitAs ?? row.t, favorites: "" });
+      if (row.split) expect(split).toEqual(row.split);
+      else if (row.kind === "restriction") expect(split).toEqual({ restrictions: row.splitAs ?? row.t, favorites: "" });
       else {
         expect(split.restrictions).toBe("");
         expect(split.favorites.length).toBeGreaterThan(0);

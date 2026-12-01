@@ -96,6 +96,8 @@ interface Fragment {
   exception: boolean;
   // Which sentence it came from (an exception is read against the likes of its own sentence).
   chunk: number;
+  // Only names a food, with no word around it and nothing carried to it ("rice", "salmon"): out in the coach's note, not understood in the client's retry.
+  bare: boolean;
 }
 
 function clean(raw: string): string {
@@ -113,38 +115,45 @@ export interface RequestPiece {
   text: string;
   // a bare food in a list that follows a restricting lead ("avoid: dairy, eggs"): the lead carries across the commas
   carried: boolean;
+  // a bare food in a list that follows a like lead ("more chicken, rice"): the like carries the same way
+  carriedLike: boolean;
   restricts: boolean;
 }
 
 // Sentences (full stops, semicolons, line breaks), then the comma pieces of each. A list after a restricting lead ("avoid: dairy, eggs", "allergic to peanuts, cashews", "no dairy,
-// eggs") carries the restriction across its commas until a piece with its own wording (a like, a tolerance, another lead) or the end of the sentence.
+// eggs") carries the restriction across its commas, and a list after a like lead ("more chicken, rice") carries the like, until a piece with its own wording (another lead, a
+// tolerance) or the end of the sentence.
 export function requestPieces(text: string | null | undefined): RequestPiece[] {
   const out: RequestPiece[] = [];
   for (const sentence of (text ?? "").replace(LABEL_OUT, "no $1").split(/[;.!\n]/)) {
-    let carry = false;
+    let carry: "out" | "like" | null = null;
     for (const raw of sentence.split(",")) {
       const piece = raw.replace(/\s+/g, " ").trim();
       if (!piece) continue;
       const frags = pieceFragments(piece);
       const first = frags[0] ?? "";
-      const own = frags.some(restricts);
-      const liking = frags.some((f) => LIKE_LEAD.test(f) || isTolerance(f));
-      if (own) {
-        out.push({ text: piece, carried: false, restricts: true });
+      if (frags.some(restricts)) {
+        out.push({ text: piece, carried: false, carriedLike: false, restricts: true });
         // a piece that STARTS with a restricting lead starts (or keeps) a list; one that only ends saying so ("dairy makes her sick") does not
-        carry = LIST_LABEL.test(first) || LEAD.test(first);
+        carry = LIST_LABEL.test(first) || LEAD.test(first) ? "out" : null;
         continue;
       }
-      if (liking) {
-        carry = false;
-        out.push({ text: piece, carried: false, restricts: false });
+      if (frags.some((f) => LIKE_LEAD.test(f) || isTolerance(f))) {
+        carry = LIKE_LEAD.test(first) ? "like" : null;
+        out.push({ text: piece, carried: false, carriedLike: false, restricts: false });
         continue;
       }
-      out.push({ text: piece, carried: carry, restricts: carry });
+      out.push({ text: piece, carried: carry === "out", carriedLike: carry === "like", restricts: carry === "out" });
     }
   }
   return out;
 }
+
+// A fragment with no word of its own: no lead, no like-word, no word saying a food is out or fine, and not a group-only answer ("tree nuts only").
+const isBareWords = (f: string) =>
+  !LEAD.test(f) && !LIKE_LEAD.test(f) && !NEG_CUE.test(f) && !isTolerance(f) && !GOAL.test(f) && !/\s(?:is|are) out$|\sis a no$/.test(f) && !groupOnly(f);
+// "tree nuts only", "just peanuts": an answer naming which allergen group (the allergy question's answer).
+const groupOnly = (f: string) => /\b(?:only|just)\b/.test(f) && groupWordsIn(f.replace(/\b(?:only|just)\b/g, " ").replace(/\s+/g, " ").trim()).length > 0;
 
 // The note's pieces: sentences split on commas and full stops, then on "and", "or", "but" and the like, each piece in plain lower-case words. A hyphen is a space, so "gluten-free"
 // reads as "gluten free". What comes after "except" / "other than" / "but not" is marked as out, and so is a bare food in a list after a restricting lead.
@@ -154,8 +163,19 @@ function fragmentsOf(text: string | null | undefined): Fragment[] {
   pieces.forEach((p, i) => {
     const [head, ...rest] = p.text.toLowerCase().split(EXCEPT);
     const parts = (s: string) => s.split(/\band\b|&|\/|\bor\b|\bbut\b|\bplus\b/).map(clean).filter(Boolean);
-    for (const text of parts(head)) out.push({ text, exception: p.carried, chunk: i });
-    for (const r of rest) for (const text of parts(r)) out.push({ text, exception: true, chunk: i });
+    // Inside a piece too, a bare food takes the wording of the one before it: "no nuts and eggs" (eggs out), "likes chicken and rice" (rice liked).
+    let inherit: "out" | "like" | null = p.carried ? "out" : p.carriedLike ? "like" : null;
+    for (const text of parts(head)) {
+      if (isBareWords(text)) {
+        if (inherit === "out") out.push({ text, exception: true, chunk: i, bare: false });
+        else if (inherit === "like") out.push({ text: `likes ${text}`, exception: false, chunk: i, bare: false });
+        else out.push({ text, exception: false, chunk: i, bare: true });
+        continue;
+      }
+      out.push({ text, exception: false, chunk: i, bare: false });
+      inherit = LIKE_LEAD.test(text) && !restrictionInLike(text.replace(LIKE_LEAD, "")) ? "like" : LEAD.test(text) ? "out" : isTolerance(text) ? null : inherit;
+    }
+    for (const r of rest) for (const text of parts(r)) out.push({ text, exception: true, chunk: i, bare: false });
   });
   return out;
 }
@@ -202,7 +222,7 @@ function restricts(frag: string): boolean {
   if (isTolerance(frag) || GOAL.test(frag)) return false;
   if (LEAD.test(frag) || NEG_CUE.test(frag)) return true;
   // "tree nuts only", "just peanuts": an answer naming which allergen group (the allergy question's answer)
-  if (/\b(?:only|just)\b/.test(frag) && groupWordsIn(frag.replace(/\b(?:only|just)\b/g, " ").replace(/\s+/g, " ").trim()).length > 0) return true;
+  if (groupOnly(frag)) return true;
   if (DIET_WORDS.some(([re]) => re.test(frag)) || /^animal products?$/.test(frag)) return true;
   return CONDITIONS.some((c) => c.re.test(frag.replace(TRAIL, "").trim()));
 }
@@ -225,7 +245,9 @@ function groupWordsIn(text: string): string[] {
   return [...found];
 }
 
-export function rulesFromTypedText(text: string | null | undefined): TypedRules {
+// `bareFoods`: what a food named with no word around it means. "out" (the default) for the coach's restrictions note, where "salmon" means leave salmon out; "ignore" for the
+// client's retry box, where a bare "rice" is not understood rather than saved on their preferences as a food they avoid.
+export function rulesFromTypedText(text: string | null | undefined, opts: { bareFoods?: "out" | "ignore" } = {}): TypedRules {
   const out: TypedRules = { allergies: [], dislikes: [], dietType: null, likes: [] };
   if (!(text ?? "").trim()) return out;
   const allergies = new Set<string>();
@@ -305,6 +327,7 @@ export function rulesFromTypedText(text: string | null | undefined): TypedRules 
     }
     // A fragment that is only a diet word ("vegan", "plant based") was handled above.
     if (DIET_WORDS.some(([re]) => frag.replace(re, "").trim() === "")) continue;
+    if (piece.bare && opts.bareFoods === "ignore") continue;
     const keys = groupsNamed(frag);
     // "likes fish but not salmon": salmon is out, the fish they like is not. Only for one food of a group the same sentence likes; a group named itself ("but no fish") stays the group.
     const liked = likedGroups.get(piece.chunk);
