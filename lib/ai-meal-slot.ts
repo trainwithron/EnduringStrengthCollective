@@ -5,7 +5,7 @@ import { verifyMealOptions, type RawMealOption, type VerifiedMealOption } from "
 import { checkMealOptions } from "@/lib/meal-option-pipeline";
 import { KCAL_TOLERANCE_MIN, MACRO_TOLERANCE_MIN_G, MACRO_TOLERANCE_PCT, targetKcal, type MacroTargets, type OptionMacros } from "@/lib/meal-option-tolerance";
 import { rulesForPrompt } from "@/lib/plan-preference-check";
-import type { FoodRules } from "@/lib/allergen-check";
+import { allergyKeysOf, type FoodRules } from "@/lib/allergen-check";
 import type { MealRecipeChoice } from "@/lib/meal-plan-assignment";
 
 // The Nutrition Spot's one-meal suggestion, shared by the coach's planner (app/api/ai/generate-meal-plan) and the automatic allergy rebuild (app/api/nutrition/allergy-rebuild): the model is
@@ -20,7 +20,25 @@ export const MEAL_SLOT_RETRY_ASK = 3;
 
 const COUNT_WORDS: Record<number, string> = { 3: "three", 4: "four", 5: "five" };
 
-export function mealSlotSystemPrompt(count: number): string {
+// The extra rule for a client who must eat gluten-free (a gluten or wheat allergy or intolerance, or celiac). The gluten check only accepts a plain "Gluten-free" label in front of
+// the food, so the model is told to write every grain-type line that way and never to hedge, offer a regular fallback, or name a dish after an unlabelled gluten food; otherwise its
+// options are dropped by the check. Added to the prompt only for these clients.
+export const GLUTEN_FREE_PROMPT_RULE = `- This client must eat gluten-free. Write every grain, bread, pasta, oat, cereal, cracker or tortilla line
+  exactly as "Gluten-free <food> (<cooked/dry>): <amount>", e.g. "Gluten-free rolled oats (dry): 40g" or
+  "Gluten-free bread: 60g (2 slices)". Never offer alternatives ("or regular"), hedges ("if available") or
+  brand fallbacks. Never name a dish after a gluten food that is not labelled gluten-free: write
+  "Gluten-free oat bowl", not "Oat bowl".`;
+
+// True when the client's rules include a gluten or wheat allergy or intolerance, or celiac (the controlled "wheat or gluten" group, a typed alias such as "gluten" or "other: wheat",
+// or any item that names celiac, coeliac, gluten or wheat). A typed note in the planner ("celiac") reaches here already merged into the allergies by the route.
+export function needsGlutenFreeLabels(rules: FoodRules | null | undefined): boolean {
+  if (!rules) return false;
+  const items = [...(rules.allergies ?? []), ...(rules.intolerances ?? [])];
+  if (allergyKeysOf(items).has("wheat or gluten")) return true;
+  return items.some((x) => /\b(?:celiac|coeliac|gluten|wheat)\b/i.test(x));
+}
+
+export function mealSlotSystemPrompt(count: number, glutenFree: boolean = false): string {
   const n = COUNT_WORDS[count] ?? String(count);
   const shape = Array.from({ length: count }, () => `    { "recipeName": string, "ingredients": string[] }`).join(",\n");
   return `You are a nutrition coach building ${n} real, appetizing meal options for one meal
@@ -50,7 +68,7 @@ Rules:
 - Each ingredient line is plain text only — no HTML tags, no markdown, no asterisks.
 - Prefer favorite/requested foods when they're compatible with the targets and restrictions.
 - Make the ${n} options genuinely different from each other — vary the main protein source, the carb
-  source, or the overall dish style — not ${n} near-duplicates with minor amount tweaks.`;
+  source, or the overall dish style — not ${n} near-duplicates with minor amount tweaks.${glutenFree ? `\n${GLUTEN_FREE_PROMPT_RULE}` : ""}`;
 }
 
 export const MEAL_SLOT_SYSTEM_PROMPT = mealSlotSystemPrompt(MEAL_SLOT_ASK);
@@ -129,10 +147,11 @@ export function bestOptions<T extends OptionMacros>(options: T[], target: MacroT
 // (req.retryShorter === false, the allergy rebuild) or when too little of the request's time is left.
 async function askModel(req: MealSlotRequest, userText: string): Promise<string> {
   const started = Date.now();
+  const glutenFree = needsGlutenFreeLabels(req.rules);
   try {
     return await callClaude({
       meta: req.meta,
-      system: MEAL_SLOT_SYSTEM_PROMPT,
+      system: mealSlotSystemPrompt(MEAL_SLOT_ASK, glutenFree),
       userText,
       maxTokens: MEAL_SLOT_MAX_TOKENS,
       retryOnTruncation: false,
@@ -144,7 +163,7 @@ async function askModel(req: MealSlotRequest, userText: string): Promise<string>
     if (left < MEAL_SLOT_RETRY_MIN_MS) throw err;
     return await callClaude({
       meta: req.meta,
-      system: mealSlotSystemPrompt(MEAL_SLOT_RETRY_ASK),
+      system: mealSlotSystemPrompt(MEAL_SLOT_RETRY_ASK, glutenFree),
       userText: `${userText}\n${SHORTER_RETRY_NOTE}`,
       maxTokens: MEAL_SLOT_MAX_TOKENS,
       retryOnTruncation: false,

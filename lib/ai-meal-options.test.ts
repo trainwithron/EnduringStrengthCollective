@@ -42,8 +42,11 @@ vi.mock("@/lib/meal-option-verification", () => ({
 
 import { AiTruncatedError } from "@/lib/anthropic-client";
 import { AiRateLimitedError } from "@/lib/ai-usage";
+import { checkLines } from "@/lib/allergen-check";
+import { mergeRules, rulesFromTypedText } from "@/lib/typed-restrictions";
 import {
   bestOptions,
+  GLUTEN_FREE_PROMPT_RULE,
   macroDistance,
   mealSlotSystemPrompt,
   MEAL_SLOT_ASK,
@@ -53,6 +56,7 @@ import {
   MEAL_SLOT_RETRY_MIN_MS,
   MEAL_SLOT_SHOW,
   MEAL_SLOT_SYSTEM_PROMPT,
+  needsGlutenFreeLabels,
   SHORTER_RETRY_NOTE,
   suggestMealSlotOptions,
 } from "@/lib/ai-meal-slot";
@@ -215,5 +219,101 @@ describe("B: one shorter retry after a cut-off answer", () => {
     const msg = route.match(/const MEAL_SLOT_TOO_LONG = "([^"]+)";/)?.[1] ?? "";
     expect(msg).toBe("These suggestions ran too long to finish. Try again, or shorten the restrictions and favorites.");
     expect(msg).not.toMatch(/\b(?:AI|Claude|Spotter|model|suggested)\b/);
+  });
+});
+
+// The gluten label check accepts only a plain "Gluten-free" label in front of the food, so a gluten client's prompt says exactly how to write those lines (Commander, Nov 30).
+describe("gluten-free clients: the prompt says how to write grain lines", () => {
+  const rules = (r: object) => ({ allergies: [], intolerances: [], dislikes: [], dietType: "omnivore", ...r });
+
+  it("the rule's wording is exact", () => {
+    expect(GLUTEN_FREE_PROMPT_RULE).toBe(
+      [
+        "- This client must eat gluten-free. Write every grain, bread, pasta, oat, cereal, cracker or tortilla line",
+        '  exactly as "Gluten-free <food> (<cooked/dry>): <amount>", e.g. "Gluten-free rolled oats (dry): 40g" or',
+        '  "Gluten-free bread: 60g (2 slices)". Never offer alternatives ("or regular"), hedges ("if available") or',
+        "  brand fallbacks. Never name a dish after a gluten food that is not labelled gluten-free: write",
+        '  "Gluten-free oat bowl", not "Oat bowl".',
+      ].join("\n")
+    );
+  });
+
+  it("a gluten or wheat allergy or intolerance, or celiac, turns the rule on", () => {
+    for (const r of [
+      { allergies: ["wheat or gluten"] },
+      { allergies: ["gluten"] },
+      { allergies: ["Wheat"] },
+      { allergies: ["other: gluten"] },
+      { allergies: ["other: celiac disease"] },
+      { allergies: ["other: Coeliac"] },
+      { intolerances: ["gluten"] },
+      { intolerances: ["wheat"] },
+      { intolerances: ["gluten sensitivity"] },
+      { allergies: ["peanut"], intolerances: ["lactose", "gluten"] },
+    ]) {
+      expect(needsGlutenFreeLabels(rules(r)), JSON.stringify(r)).toBe(true);
+    }
+    // a "celiac" note typed in the planner reaches the rules as a gluten allergy (the route merges it)
+    expect(needsGlutenFreeLabels(mergeRules(rules({}), rulesFromTypedText("celiac")))).toBe(true);
+    expect(needsGlutenFreeLabels(mergeRules(rules({}), rulesFromTypedText("gluten free please")))).toBe(true);
+  });
+
+  it("no gluten restriction: no rule", () => {
+    expect(needsGlutenFreeLabels(null)).toBe(false);
+    expect(needsGlutenFreeLabels(undefined)).toBe(false);
+    for (const r of [
+      {},
+      { allergies: ["peanut", "dairy", "shellfish"] },
+      { allergies: ["other: buckwheat"] },
+      { intolerances: ["lactose"] },
+      { dislikes: ["oats"] },
+      { dietType: "vegan" },
+    ]) {
+      expect(needsGlutenFreeLabels(rules(r)), JSON.stringify(r)).toBe(false);
+    }
+  });
+
+  it("the rule is in the prompt only when asked for, once, as the last rule", () => {
+    expect(MEAL_SLOT_SYSTEM_PROMPT).not.toContain("Gluten-free");
+    expect(MEAL_SLOT_SYSTEM_PROMPT).not.toContain("gluten");
+    expect(mealSlotSystemPrompt(3)).not.toContain("gluten");
+    for (const n of [5, 3]) {
+      const p = mealSlotSystemPrompt(n, true);
+      expect(p.split(GLUTEN_FREE_PROMPT_RULE)).toHaveLength(2);
+      expect(p.endsWith("\n" + GLUTEN_FREE_PROMPT_RULE)).toBe(true);
+      expect(p.startsWith(mealSlotSystemPrompt(n))).toBe(true);
+    }
+  });
+
+  it("a gluten client's ask (and its shorter retry) carries the rule; another client's does not", async () => {
+    const gluten = { ...(req as object), rules: rules({ allergies: ["wheat or gluten"] }) } as never;
+    answers = [new AiTruncatedError(), answer(["Exact 40/50/15/495"])];
+    await suggestMealSlotOptions({} as never, gluten);
+    expect(calls).toHaveLength(2);
+    expect(calls[0].system).toBe(mealSlotSystemPrompt(MEAL_SLOT_ASK, true));
+    expect(calls[0].system).toContain(GLUTEN_FREE_PROMPT_RULE);
+    expect(calls[1].system).toBe(mealSlotSystemPrompt(MEAL_SLOT_RETRY_ASK, true));
+
+    calls.length = 0;
+    const peanut = { ...(req as object), rules: rules({ allergies: ["peanut"] }) } as never;
+    answers = [answer(["Exact 40/50/15/495"])];
+    await suggestMealSlotOptions({} as never, peanut);
+    expect(calls[0].system).toBe(MEAL_SLOT_SYSTEM_PROMPT);
+    expect(calls[0].system).not.toContain(GLUTEN_FREE_PROMPT_RULE);
+
+    calls.length = 0;
+    answers = [answer(["Exact 40/50/15/495"])];
+    await suggestMealSlotOptions({} as never, req);
+    expect(calls[0].system).toBe(MEAL_SLOT_SYSTEM_PROMPT);
+  });
+
+  it("the forms the rule asks for pass the gluten check, and the ones it forbids do not", () => {
+    const gl = rules({ allergies: ["wheat or gluten"] });
+    for (const ok of ["Gluten-free rolled oats (dry): 40g", "Gluten-free bread: 60g (2 slices)", "Gluten-free oat bowl", "Gluten-free pasta (dry): 75g"]) {
+      expect(checkLines([ok], gl), ok).toEqual([]);
+    }
+    for (const bad of ["Oat bowl", "Rolled oats (dry): 40g", "Gluten-free oats or regular oats (dry): 40g", "Gluten-free oats if available (dry): 40g"]) {
+      expect(checkLines([bad], gl).length, bad).toBeGreaterThan(0);
+    }
   });
 });
