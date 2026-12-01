@@ -1,4 +1,4 @@
-import { EXTRA_NAME_TO_KEY, FOOD_ARCHETYPES, FOOD_DENSITY, NAME_TO_KEY, PER_UNIT_KEYS, TRAINING_DAY_ONLY_KEYS, UNIT_WEIGHT_G, toOz, stripOunceHints, type DietType, type FoodCategory, type ItemUnit } from "@/lib/meal-templates";
+import { EXTRA_NAME_TO_KEY, FOOD_ARCHETYPES, FOOD_DENSITY, NAME_TO_KEY, PER_UNIT_KEYS, TRAINING_DAY_ONLY_KEYS, UNIT_WEIGHT_G, riceCakes, toOz, stripOunceHints, type DietType, type FoodCategory, type ItemUnit } from "@/lib/meal-templates";
 import { checkLines, type FoodRules } from "@/lib/allergen-check";
 import { caloriesOf, ingredientMacros } from "@/lib/meal-templates/macros";
 import { isStructuredLine, type MealLine, type MealSwap } from "@/lib/meal-line";
@@ -59,7 +59,8 @@ export type SwapResult = { ok: true; option: MealOption } | { ok: false; reason:
 
 // The line as it is printed on the plan: "<strong>Name:</strong> 120g (~4.2 oz)" or "<strong>Name:</strong> 3 large". Metric clients get no ounce hint.
 export function printLine(name: string, qty: number, unit: ItemUnit, metric = false): string {
-  const qtyLabel = unit === "g" ? `${qty}g` : `${qty} ${unit}`;
+  // Rice cakes are counted as "3 rice cakes", never "3 cakes" (cake is a gluten word to the food-rule checks).
+  const qtyLabel = unit === "g" ? `${qty}g` : unit === "cakes" ? riceCakes(qty) : `${qty} ${unit}`;
   const raw = `<strong>${name}:</strong> ${qtyLabel}${unit === "g" ? ` ${toOz(qty)}` : ""}`;
   return metric ? stripOunceHints(raw) : raw;
 }

@@ -8,7 +8,7 @@ import { mergeRules, rulesFromTypedText } from "./typed-restrictions";
 import { checkLines, type FoodRules } from "./allergen-check";
 import type { MealEntryPayload } from "./meal-plan-assignment";
 import { checkTextOf, fromTemplateMeal } from "./scaled-meal";
-import { isIngredient, RECIPES, scaleTemplate, templateAllergens } from "@/lib/meal-templates";
+import { isIngredient, RECIPES, riceCakes, scaleTemplate, templateAllergens } from "@/lib/meal-templates";
 import { familiesOf, gridFor } from "@/lib/meal-templates/grid";
 import { foodKeyOf } from "@/lib/meal-templates/macros";
 import { PORTION_LIMITS } from "@/lib/meal-templates/portions";
@@ -105,5 +105,86 @@ describe("allergy-safe library snacks (N2)", () => {
     const week = weekFor(rules);
     expect(weekEmptyMeals(week)).toEqual([]);
     for (const d of dates) expect(Math.abs(featuredKcal(week[d]) - target.calories) / target.calories, d).toBeLessThanOrEqual(0.05);
+  });
+});
+
+// Meal re-audit, Dec 1: once oats count as gluten for a celiac rule (the meal-gluten-oats change), a celiac vegan lost every breakfast (all the gluten-free vegan ones were
+// oat-based) and a celiac pescatarian had none even before. Here oats are kept out by a dislike as well, so these tests hold with or without that change.
+const days7Of = () => days28.slice(0, 7);
+const BREAKFASTS = ["b_tofu_scramble_sweet_potato_vegan", "b_mango_chia_pudding_vegan", "b_quinoa_berry_bowl_vegan", "b_salmon_egg_potato_hash"];
+const NO_OATS = ["oat", "oats", "oatmeal"];
+// A week here (the 28-day runs are in the report); dates from Sunday Nov 29.
+const days28 = Array.from({ length: 28 }, (_, i) => {
+  const d = new Date("2026-11-29T00:00:00");
+  d.setDate(d.getDate() + i);
+  return d.toISOString().slice(0, 10);
+});
+
+const split = (kcal: number, p: number, c: number, f: number) => ({ calories: kcal, protein: Math.round((kcal * p) / 4), carbs: Math.round((kcal * c) / 4), fats: Math.round((kcal * f) / 9) });
+
+describe("celiac-safe breakfasts", () => {
+  const days7 = days7Of();
+  it("the new breakfasts have no gluten or oats; the vegan ones no dairy, egg, peanut or tree nut; every line inside the portion limits", () => {
+    for (const id of BREAKFASTS) {
+      const r = RECIPES.find((x) => x.id === id);
+      expect(r, id).toBeDefined();
+      const tags = templateAllergens(r!);
+      expect(tags, id).not.toContain("wheat or gluten");
+      if (r!.archetypes.includes("vegan")) for (const k of ["dairy", "egg", "peanut", "tree nut", "fish", "shellfish"] as const) expect(tags, `${id} ${k}`).not.toContain(k);
+      for (const fam of familiesOf(r!.archetypes)) {
+        for (const t of gridFor(fam, "breakfast")) {
+          const meal = scaleTemplate(r!, t);
+          if (!meal) continue;
+          for (const i of meal.ingredients) {
+            expect(`${i.name} ${i.text}`, id).not.toMatch(/\boats?\b|oatmeal/i);
+            const max = foodKeyOf(i.name) ? PORTION_LIMITS[foodKeyOf(i.name)!]?.max : undefined;
+            if (max !== undefined && i.unit === "g") expect(i.qty, `${id} ${i.name}`).toBeLessThanOrEqual(max);
+          }
+        }
+      }
+    }
+  });
+
+  const cases: { label: string; rules: FoodRules; shape: [number, number, number] }[] = [
+    { label: "celiac vegan", rules: { allergies: ["wheat or gluten"], dislikes: NO_OATS, dietType: "vegan" }, shape: [0.215, 0.5, 0.28] },
+    { label: "celiac + tree nut vegan", rules: { allergies: ["wheat or gluten", "tree nut"], dislikes: NO_OATS, dietType: "vegan" }, shape: [0.215, 0.5, 0.28] },
+    { label: "celiac + peanut vegan", rules: { allergies: ["wheat or gluten", "peanut"], dislikes: NO_OATS, dietType: "vegan" }, shape: [0.215, 0.5, 0.28] },
+    { label: "celiac pescatarian", rules: { allergies: ["wheat or gluten"], dislikes: NO_OATS, dietType: "pescatarian" }, shape: [0.29, 0.42, 0.29] },
+  ];
+  for (const c of cases) {
+    it(`${c.label}: a week at 1,600, 2,200 and 2,800 with 3 and 4 meals has a breakfast every day and breaks no rule`, () => {
+      for (const kcal of [1600, 2200, 2800]) {
+        for (const mealCount of [3, 4]) {
+          const macros = split(kcal, ...c.shape);
+          const ctx = buildSelectionContext({ libraryData: null, rules: c.rules, archetype: c.rules.dietType ?? "omnivore" });
+          const week = generateLibraryWeek({ dates: days7, dayMacros: () => macros, mealCount, includeSnack: true, ctx, rotateFeatured: true });
+          const emptyBreakfasts = days7.filter((d) => week[d].find((m) => m.spec.slot === "breakfast")!.options.length === 0);
+          expect(emptyBreakfasts, `${kcal} ${mealCount} meals`).toEqual([]);
+          for (const d of days7) expect(checkPlanAgainstPreferences({ daily: entriesFromMeals(week[d]) as MealEntryPayload[] }, c.rules), `${kcal} ${mealCount} ${d}`).toEqual([]);
+        }
+      }
+    }, 60_000);
+  }
+});
+
+describe("rice cakes are counted as rice cakes (a bare 'cake' is a gluten word)", () => {
+  it("every rice cake line reads 'N rice cakes', and a celiac 1,600 week passes the save guard clean", () => {
+    expect(riceCakes(1)).toBe("1 rice cake");
+    expect(riceCakes(3)).toBe("3 rice cakes");
+    for (const r of RECIPES) {
+      for (const fam of familiesOf(r.archetypes)) {
+        for (const t of gridFor(fam, r.slot)) {
+          for (const i of scaleTemplate(r, t)?.ingredients ?? []) if (i.name === "Rice Cakes") expect(i.text, r.id).toMatch(/^<strong>Plain Rice Cakes:<\/strong> \d+ rice cakes?$/);
+        }
+      }
+    }
+    const rules: FoodRules = { allergies: ["wheat or gluten"], dietType: "omnivore" };
+    const week = generateLibraryWeek({ dates: days28.slice(0, 7), dayMacros: () => split(1600, 0.29, 0.42, 0.29), mealCount: 4, includeSnack: true, ctx: buildSelectionContext({ libraryData: null, rules, archetype: "omnivore" }), rotateFeatured: true });
+    const offered = days28.slice(0, 7).flatMap((d) => week[d].flatMap((m) => m.options.map((o) => o.recipeId)));
+    expect(offered.some((id) => /rice_cakes/.test(id)), "a rice-cake meal is on the week").toBe(true);
+    for (const d of days28.slice(0, 7)) expect(checkPlanAgainstPreferences({ daily: entriesFromMeals(week[d]) as MealEntryPayload[] }, rules), d).toEqual([]);
+    // And "3 cake(s)" is what the check used to trip on.
+    expect(checkLines(["Plain Rice Cakes: 3 cake(s)"], rules).length).toBeGreaterThan(0);
+    expect(checkLines(["Plain Rice Cakes: 3 rice cakes"], rules)).toEqual([]);
   });
 });

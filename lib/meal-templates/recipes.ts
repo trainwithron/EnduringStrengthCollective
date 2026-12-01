@@ -2,7 +2,7 @@
 // grams and returns the meal's lines. The formulas are NOT edited here: the engine calls them through scaleTemplate (scale.ts), which re-aims a formula whose fixed
 // sides push the meal off target, and skips a recipe that cannot land (disabled.ts says which and why).
 import { FOOD_DENSITY, UNIT_WEIGHT_G } from "./food-table";
-import { toOz } from "./render";
+import { riceCakes, toOz } from "./render";
 import { ADDED_RECIPES, TUNA_LABEL_NOTE } from "./recipes-added";
 import type { TemplateRecipe } from "./types";
 
@@ -1175,7 +1175,7 @@ export const RECIPES: TemplateRecipe[] = [
       return [
         { text: `<strong>Preparation:</strong> Ready-to-eat. Mix canned tuna with a squeeze of lemon, serve on rice cakes with mashed avocado.${TUNA_LABEL_NOTE}` },
         { name: "Canned Tuna", category: "proteins", qty: tunaG, unit: "g", text: `<strong>Canned Tuna (Drained):</strong> ${tunaG}g` },
-        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${cakes} cake(s)` },
+        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${riceCakes(cakes)}` },
         { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado:</strong> ${avoG}g` : `` }
       ];
     }

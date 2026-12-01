@@ -5,7 +5,7 @@
 // protein, carb and fat sources at the slot's target and the scaler (scale.ts) lands it or skips it. The preparation sentence names only the
 // lines that print at that size.
 import { FOOD_DENSITY as D, UNIT_WEIGHT_G } from "./food-table";
-import { toOz } from "./render";
+import { riceCakes, toOz } from "./render";
 import type { TemplateRecipe } from "./types";
 
 type Part = string | false;
@@ -551,7 +551,7 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       const wheyG = Math.round(pos(p - cakes * D.rice_cake.protein - bananaG * D.banana_raw.protein - pbG * D.peanut_butter_nat.protein) / D.whey_isolate.protein);
       return [
         { text: `<strong>Preparation:</strong> Top the rice cakes with sliced banana${pbG > 2 ? " and peanut butter" : ""}.${wheyG > 5 ? " Drink the whey shake on the side." : ""}` },
-        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${cakes}` },
+        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${riceCakes(cakes)}` },
         { name: "Banana", category: "produce", qty: bananaG, unit: "g", text: `<strong>Banana:</strong> ${bananaG}g` },
         { name: "Natural Peanut Butter", category: "fats", qty: pbG, unit: "g", text: pbG > 2 ? `<strong>Peanut Butter:</strong> ${pbG}g` : `` },
         { name: "Whey Protein Isolate", category: "proteins", qty: wheyG, unit: "g", text: wheyG > 5 ? `<strong>Whey Isolate (Shake):</strong> ${wheyG}g` : `` },
@@ -619,7 +619,7 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       const powderG = Math.round(pos(p - cakes * D.rice_cake.protein - bananaG * D.banana_raw.protein - pbG * D.peanut_butter_nat.protein) / D.pea_protein.protein);
       return [
         { text: `<strong>Preparation:</strong> ${pbG > 2 ? "Spread peanut butter on the rice cakes and top with" : "Top the rice cakes with"} sliced banana.${powderG > 5 ? " Drink the pea protein on the side." : ""}` },
-        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${cakes}` },
+        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${riceCakes(cakes)}` },
         { name: "Natural Peanut Butter", category: "fats", qty: pbG, unit: "g", text: pbG > 2 ? `<strong>Peanut Butter:</strong> ${pbG}g` : `` },
         { name: "Banana", category: "produce", qty: bananaG, unit: "g", text: `<strong>Banana:</strong> ${bananaG}g` },
         { name: "Pea Protein Isolate", category: "proteins", qty: powderG, unit: "g", text: powderG > 5 ? `<strong>Pea Protein Isolate (Side Shake):</strong> ${powderG}g` : `` },
@@ -643,7 +643,7 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       return [
         { text: `<strong>Preparation:</strong> Roast the turkey breast, slice it, and layer it on the rice cakes.${after("Serve with", [appleG > 10 && "apple slices", seedG > 2 && "pumpkin seeds"])}` },
         { name: "Turkey Breast", category: "proteins", qty: turkeyG, unit: "g", text: `<strong>Turkey Breast (Raw):</strong> ${turkeyG}g ${toOz(turkeyG)}` },
-        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${cakes}` },
+        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${riceCakes(cakes)}` },
         { name: "Raw Apple", category: "produce", qty: appleG, unit: "g", text: appleG > 10 ? `<strong>Apple:</strong> ${appleG}g` : `` },
         { name: "Pumpkin Seeds", category: "fats", qty: seedG, unit: "g", text: seedG > 2 ? `<strong>Pumpkin Seeds:</strong> ${seedG}g` : `` },
       ];
@@ -660,7 +660,7 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       return [
         { text: `<strong>Preparation:</strong> Mix the canned tuna with a squeeze of lemon${avoG > 5 ? " and the mashed avocado" : ""}, and spoon it onto the rice cakes.${pineappleG > 10 ? " Serve with pineapple." : ""}${TUNA_LABEL_NOTE}` },
         { name: "Canned Tuna", category: "proteins", qty: tunaG, unit: "g", text: `<strong>Canned Tuna (Drained):</strong> ${tunaG}g` },
-        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${cakes}` },
+        { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${riceCakes(cakes)}` },
         { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado:</strong> ${avoG}g` : `` },
         { name: "Pineapple", category: "produce", qty: pineappleG, unit: "g", text: pineappleG > 10 ? `<strong>Pineapple:</strong> ${pineappleG}g` : `` },
       ];
@@ -710,6 +710,101 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
         { name: "Mixed Berries", category: "produce", qty: berryG, unit: "g", text: berryG > 10 ? `<strong>Mixed Berries:</strong> ${berryG}g` : `` },
         { name: "Pea Protein Isolate", category: "proteins", qty: powderG, unit: "g", text: powderG > 5 ? `<strong>Pea Protein Isolate:</strong> ${powderG}g` : `` },
         { name: "Pumpkin Seeds", category: "fats", qty: seedG, unit: "g", text: seedG > 2 ? `<strong>Pumpkin Seeds:</strong> ${seedG}g` : `` },
+      ];
+    },
+  },
+  // --- CELIAC-SAFE BREAKFASTS (meal re-audit, Dec 1) ---
+  // Once oats count as gluten for a celiac or gluten rule (oats are nearly always cross-contacted), every vegan breakfast that was gluten-free was
+  // oat-based, so a celiac vegan had no breakfast at all; a celiac pescatarian had none even before. Three vegan breakfasts with no gluten, oats,
+  // dairy, egg, peanut or tree nut (one with soy, two without), and a pescatarian one with no gluten or oats. Every food is a USDA food-table row.
+  {
+    id: "b_tofu_scramble_sweet_potato_vegan", name: "Tofu Scramble with Sweet Potato Hash", slot: "breakfast", archetypes: ["vegan", "vegetarian"], keywords: ["tofu", "sweet potato", "scramble", "vegan"],
+    build: (p, c, f) => {
+      const pepperG = 60;
+      const spinachG = 30;
+      const tofuG = Math.round(Math.min((p * 0.85) / D.tofu_extra_firm.protein, (f * 0.85) / D.tofu_extra_firm.fat));
+      const oilG = Math.round(pos(f - tofuG * D.tofu_extra_firm.fat - pepperG * D.bell_pepper_raw.fat - spinachG * D.spinach_raw.fat));
+      const sidesC = pepperG * D.bell_pepper_raw.carbs + spinachG * D.spinach_raw.carbs + tofuG * D.tofu_extra_firm.carbs;
+      const potatoG = Math.round(Math.min(300, pos(c - sidesC) / D.sweet_potato_raw.carbs));
+      const berryG = Math.round(pos(c - sidesC - potatoG * D.sweet_potato_raw.carbs) / D.berries_mixed.carbs);
+      const powderG = Math.round(
+        pos(p - tofuG * D.tofu_extra_firm.protein - potatoG * D.sweet_potato_raw.protein - pepperG * D.bell_pepper_raw.protein - spinachG * D.spinach_raw.protein - berryG * D.berries_mixed.protein) / D.pea_protein.protein
+      );
+      return [
+        { text: `<strong>Preparation:</strong> Crumble the tofu and pan-sear it${oilG > 2 ? " in olive oil" : ""} with the diced bell pepper and spinach. Roast the diced sweet potato until crisp.${berryG > 10 ? " Serve with mixed berries." : ""}${powderG > 5 ? " Drink the pea protein on the side." : ""}` },
+        { name: "Extra Firm Tofu", category: "proteins", qty: tofuG, unit: "g", text: `<strong>Extra Firm Tofu:</strong> ${tofuG}g ${toOz(tofuG)}` },
+        { name: "Sweet Potato", category: "starches", qty: potatoG, unit: "g", text: `<strong>Sweet Potato (Raw):</strong> ${potatoG}g` },
+        { name: "Bell Pepper", category: "produce", qty: pepperG, unit: "g", text: `<strong>Bell Pepper (Diced):</strong> ${pepperG}g` },
+        { name: "Fresh Spinach", category: "produce", qty: spinachG, unit: "g", text: `<strong>Fresh Spinach:</strong> ${spinachG}g` },
+        { name: "Olive Oil", category: "fats", qty: oilG, unit: "g", text: oilG > 2 ? `<strong>Olive Oil:</strong> ${tsp(oilG)}` : `` },
+        { name: "Mixed Berries", category: "produce", qty: berryG, unit: "g", text: berryG > 10 ? `<strong>Mixed Berries:</strong> ${berryG}g` : `` },
+        { name: "Pea Protein Isolate", category: "proteins", qty: powderG, unit: "g", text: powderG > 5 ? `<strong>Pea Protein Isolate (Side Shake):</strong> ${powderG}g` : `` },
+      ];
+    },
+  },
+  {
+    id: "b_mango_chia_pudding_vegan", name: "Mango Chia Pudding with Pea Protein", slot: "breakfast", archetypes: ["vegan", "vegetarian"], keywords: ["chia", "pudding", "mango", "soy milk", "vegan"],
+    build: (p, c, f) => {
+      const milkG = 250;
+      const chiaG = Math.min(25, Math.max(10, Math.round((pos(f - milkG * D.milk_soy_unsweet.fat) * 0.8) / D.chia_seeds.fat)));
+      const mangoG = Math.round((c * 0.5) / D.mango_raw.carbs);
+      const bananaG = Math.round(pos(c - milkG * D.milk_soy_unsweet.carbs - chiaG * D.chia_seeds.carbs - mangoG * D.mango_raw.carbs) / D.banana_raw.carbs);
+      const seedG = Math.round(pos(f - milkG * D.milk_soy_unsweet.fat - chiaG * D.chia_seeds.fat - 0.02 * p) / D.pumpkin_seeds.fat);
+      const powderG = Math.round(
+        pos(p - milkG * D.milk_soy_unsweet.protein - chiaG * D.chia_seeds.protein - mangoG * D.mango_raw.protein - bananaG * D.banana_raw.protein - seedG * D.pumpkin_seeds.protein) / D.pea_protein.protein
+      );
+      return [
+        { text: `<strong>Preparation:</strong> Stir ${andList(["the chia seeds", powderG > 5 && "pea protein"])} into the soy milk and refrigerate overnight.${after("Top with", [mangoG > 10 && "diced mango", bananaG > 10 && "sliced banana", seedG > 2 && "pumpkin seeds"])}` },
+        { name: "Unsweetened Soy Milk", category: "dairy", qty: milkG, unit: "g", text: `<strong>Unsweetened Soy Milk:</strong> ${milkG}g` },
+        { name: "Chia Seeds", category: "fats", qty: chiaG, unit: "g", text: `<strong>Chia Seeds:</strong> ${chiaG}g` },
+        { name: "Pea Protein Isolate", category: "proteins", qty: powderG, unit: "g", text: powderG > 5 ? `<strong>Pea Protein Isolate:</strong> ${powderG}g` : `` },
+        { name: "Mangoes", category: "produce", qty: mangoG, unit: "g", text: `<strong>Mango:</strong> ${mangoG}g` },
+        { name: "Banana", category: "produce", qty: bananaG, unit: "g", text: bananaG > 10 ? `<strong>Banana:</strong> ${bananaG}g` : `` },
+        { name: "Pumpkin Seeds", category: "fats", qty: seedG, unit: "g", text: seedG > 2 ? `<strong>Pumpkin Seeds:</strong> ${seedG}g` : `` },
+      ];
+    },
+  },
+  {
+    id: "b_quinoa_berry_bowl_vegan", name: "Warm Quinoa Breakfast Bowl with Berries", slot: "breakfast", archetypes: ["vegan", "vegetarian"], keywords: ["quinoa", "berries", "banana", "pumpkin seeds", "vegan"],
+    build: (p, c, f) => {
+      const quinoaG = Math.round((c * 0.55) / D.quinoa_dry.carbs);
+      const berryG = Math.round((c * 0.2) / D.berries_mixed.carbs);
+      const seedG = Math.round(pos(f - quinoaG * D.quinoa_dry.fat) / D.pumpkin_seeds.fat);
+      const bananaG = Math.round(pos(c - quinoaG * D.quinoa_dry.carbs - berryG * D.berries_mixed.carbs - seedG * D.pumpkin_seeds.carbs) / D.banana_raw.carbs);
+      const powderG = Math.round(
+        pos(p - quinoaG * D.quinoa_dry.protein - berryG * D.berries_mixed.protein - seedG * D.pumpkin_seeds.protein - bananaG * D.banana_raw.protein) / D.pea_protein.protein
+      );
+      return [
+        { text: `<strong>Preparation:</strong> Simmer the quinoa until tender${powderG > 5 ? " and stir in the pea protein" : ""}.${after("Top with", [berryG > 10 && "mixed berries", bananaG > 10 && "sliced banana", seedG > 2 && "pumpkin seeds"])}` },
+        { name: "Dry Quinoa", category: "starches", qty: quinoaG, unit: "g", text: `<strong>Quinoa (Dry):</strong> ${quinoaG}g` },
+        { name: "Mixed Berries", category: "produce", qty: berryG, unit: "g", text: berryG > 10 ? `<strong>Mixed Berries:</strong> ${berryG}g` : `` },
+        { name: "Banana", category: "produce", qty: bananaG, unit: "g", text: bananaG > 10 ? `<strong>Banana:</strong> ${bananaG}g` : `` },
+        { name: "Pumpkin Seeds", category: "fats", qty: seedG, unit: "g", text: seedG > 2 ? `<strong>Pumpkin Seeds:</strong> ${seedG}g` : `` },
+        { name: "Pea Protein Isolate", category: "proteins", qty: powderG, unit: "g", text: powderG > 5 ? `<strong>Pea Protein Isolate:</strong> ${powderG}g` : `` },
+      ];
+    },
+  },
+  {
+    id: "b_salmon_egg_potato_hash", name: "Salmon & Egg Breakfast Hash with Berries", slot: "breakfast", archetypes: ["pescatarian", "omnivore", "paleo"], keywords: ["salmon", "eggs", "potatoes", "hash", "berries", "fish"],
+    build: (p, c, f) => {
+      const spinachG = 40;
+      const eggs = Math.min(3, Math.max(1, Math.round((f * 0.35) / D.egg_whole_large.fat)));
+      const salmonG = Math.round(Math.min((p * 0.45) / D.salmon_raw.protein, pos(f - eggs * D.egg_whole_large.fat) / D.salmon_raw.fat));
+      const oilG = Math.round(pos(f - eggs * D.egg_whole_large.fat - salmonG * D.salmon_raw.fat - spinachG * D.spinach_raw.fat));
+      const potatoG = Math.round(Math.min(300, (c * 0.7) / D.potato_russet_raw.carbs));
+      const berryG = Math.round(pos(c - potatoG * D.potato_russet_raw.carbs - eggs * D.egg_whole_large.carbs - spinachG * D.spinach_raw.carbs) / D.berries_mixed.carbs);
+      const whitesG = Math.round(
+        pos(p - eggs * D.egg_whole_large.protein - salmonG * D.salmon_raw.protein - potatoG * D.potato_russet_raw.protein - spinachG * D.spinach_raw.protein - berryG * D.berries_mixed.protein) / D.egg_whites_liquid.protein
+      );
+      return [
+        { text: `<strong>Preparation:</strong> Dice and pan-fry the potatoes${oilG > 2 ? " in olive oil" : ""} until crisp. Flake in the seared salmon and the spinach, then scramble the whole eggs${whitesG > 10 ? " with the egg whites" : ""} into the hash.${berryG > 10 ? " Serve with mixed berries." : ""}` },
+        { name: "Atlantic Salmon", category: "proteins", qty: salmonG, unit: "g", text: `<strong>Atlantic Salmon (Raw):</strong> ${salmonG}g ${toOz(salmonG)}` },
+        { name: "Whole Eggs", category: "proteins", qty: eggs, unit: "large", text: `<strong>Whole Eggs:</strong> ${eggs} large` },
+        { name: "Liquid Egg Whites", category: "proteins", qty: whitesG, unit: "g", text: whitesG > 10 ? `<strong>Liquid Egg Whites:</strong> ${whitesG}g` : `` },
+        { name: "Russet Potatoes", category: "starches", qty: potatoG, unit: "g", text: `<strong>Russet Potatoes (Raw):</strong> ${potatoG}g` },
+        { name: "Fresh Spinach", category: "produce", qty: spinachG, unit: "g", text: `<strong>Fresh Spinach:</strong> ${spinachG}g` },
+        { name: "Olive Oil", category: "fats", qty: oilG, unit: "g", text: oilG > 2 ? `<strong>Olive Oil:</strong> ${tsp(oilG)}` : `` },
+        { name: "Mixed Berries", category: "produce", qty: berryG, unit: "g", text: berryG > 10 ? `<strong>Mixed Berries:</strong> ${berryG}g` : `` },
       ];
     },
   },

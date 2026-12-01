@@ -33,11 +33,11 @@ function bestPasses(r: TemplateRecipe): number {
 }
 
 describe("the library is what the old app had", () => {
-  it("has 108 recipes (Ron's 66, 3 added in the port, 34 added after the meal audit, 5 allergy-safe snacks after the re-audit): 27 breakfast, 28 lunch, 28 dinner, 25 snack, unique ids", () => {
-    expect(RECIPES).toHaveLength(108);
+  it("has 112 recipes (Ron's 66, 3 added in the port, 34 added after the meal audit, 5 allergy-safe snacks and 4 celiac-safe breakfasts after the re-audit): 31 breakfast, 28 lunch, 28 dinner, 25 snack, unique ids", () => {
+    expect(RECIPES).toHaveLength(112);
     const count = (slot: string) => RECIPES.filter((r) => r.slot === slot).length;
-    expect([count("breakfast"), count("lunch"), count("dinner"), count("snack")]).toEqual([27, 28, 28, 25]);
-    expect(new Set(RECIPES.map((r) => r.id)).size).toBe(108);
+    expect([count("breakfast"), count("lunch"), count("dinner"), count("snack")]).toEqual([31, 28, 28, 25]);
+    expect(new Set(RECIPES.map((r) => r.id)).size).toBe(112);
   });
   it("the meal audit's additions give a vegan client at least five dishes and a keto client at least four for every meal", () => {
     const n = (slot: "breakfast" | "lunch" | "dinner" | "snack", diet: "vegan" | "keto") => templatesFor(slot, diet).length;
@@ -60,7 +60,7 @@ describe("the library is what the old app had", () => {
   });
   it("covers every diet the old app declared, pescatarian included", () => {
     for (const d of DIET_TYPES) expect(RECIPES.some((r) => r.archetypes.includes(d)), d).toBe(true);
-    expect(RECIPES.filter((r) => r.archetypes.includes("pescatarian"))).toHaveLength(11);
+    expect(RECIPES.filter((r) => r.archetypes.includes("pescatarian"))).toHaveLength(12);
   });
 });
 
@@ -310,14 +310,11 @@ describe("what lands inside the tolerance (calories and protein 10 percent, prot
 // Meal audit, Nov 30: with every portion held to one sitting (no 646 g of melon, 400 g of raw potato or 9 g of the dish's own avocado), the biggest paleo high-carb sizes
 // (1.6 and 2 times a normal meal: 130 to 180 g of carbs in one paleo meal) and some pescatarian sizes no longer land; they used to land only with those portions. The added
 // vegan, keto and two-carb-source dishes (recipes-added.ts) close the vegan four-meal day, the vegan snack and the paleo high-carb gaps at everyday sizes.
-// Meal re-audit, Dec 1 (N2): the allergy-safe snacks (tuna and shrimp among them) close the bigger pescatarian snacks and two paleo snack sizes.
+// Meal re-audit, Dec 1 (N2): the allergy-safe snacks (tuna and shrimp among them) close the bigger pescatarian snacks and two paleo snack sizes, and the
+// oat-free vegan breakfasts (tofu scramble, chia pudding, quinoa bowl) close four of the six vegan high-protein breakfast sizes.
 const KNOWN_GAPS = [
   "vegetarian|lunch|light|0.6",
   "vegan|breakfast|high_protein|0.6",
-  "vegan|breakfast|high_protein|0.8",
-  "vegan|breakfast|high_protein|1",
-  "vegan|breakfast|high_protein|1.25",
-  "vegan|breakfast|high_protein|1.6",
   "vegan|breakfast|high_protein|2",
   "vegan|lunch|light|0.6",
   "vegan|snack|high_protein|2",
