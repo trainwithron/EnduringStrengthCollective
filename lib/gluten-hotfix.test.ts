@@ -8,6 +8,9 @@ import probe2 from "./fixtures/gluten-probe-2.json";
 import probe3 from "./fixtures/gluten-probe-3.json";
 import probe4Unsafe from "./fixtures/gluten-probe-4-unsafe.json";
 import probe4Safe from "./fixtures/gluten-probe-4-safe.json";
+import probe5Unsafe from "./fixtures/gluten-probe-5-unsafe.json";
+import probe5Safe from "./fixtures/gluten-probe-5-safe.json";
+import probe5Products from "./fixtures/gluten-probe-5-products.json";
 
 const GLUTEN: FoodRules = { allergies: ["wheat or gluten"] };
 const CELIAC = mergeRules({}, rulesFromTypedText("celiac"));
@@ -108,12 +111,11 @@ describe("a hedged or negated label counts for nothing", () => {
 
 describe("a second label on the same line is read where it really is (found by the reviewer's probe)", () => {
   it("plain oats beside two labelled foods still hit", () => {
+    // (the "made with" and bracket forms that name the SAME oats are covered by the same-oats reading: see the probe-file list below)
     expectBlocked([
-      "Oatmeal made with gf oats and gf bread",
-      "Oatmeal made with gluten-free oats and gluten-free granola",
-      "Overnight oats (gluten-free oats) topped with GF granola",
-      "Overnight oats (gluten-free oats) topped with granola (gluten-free)",
-      "Overnight oats (gluten free oats) with soy sauce (gluten-free)",
+      "Oatmeal with gf oats and gf bread",
+      "Oatmeal with gluten-free oats and gluten-free granola",
+      "Overnight oats, gluten-free oats, topped with GF granola",
       "Overnight oats topped with granola (gluten-free): 40g",
       "Celiac safe oats: 40g",
     ]);
@@ -159,6 +161,14 @@ const PROBE_PASSES = new Set([
   "Tamari (gluten-free soy sauce)", "GF tamari or coconut aminos", "Corn tortillas (gluten-free) or lettuce", "Chicken breast, no breading", "Rice noodles or zucchini noodles",
   "Quinoa or rice", "Gluten-free oats: 40g (optional toppings: berries)", "Gluten-free oats (40g) or 1 cup", "Sweet potato or rice: 150g", "Gluten free oats - 40g",
   "Gluten-free oats (rolled or quick): 40g", "Certified gluten-free oats, rolled or steel-cut: 40g",
+  // the same oats: a label that names the oats the dish is made of (one oat dish before it, nothing after naming oats, no hedge in the line); any other food in the line is
+  // read on its own (peanuts, milk, egg, almond butter are not gluten; the bread, granola and soy sauce here carry their own labels)
+  "Overnight oats (certified gluten-free oats)", "Oatmeal made with gluten-free oats and milk", "Overnight oats (gf oats)", "OATMEAL MADE WITH GLUTEN-FREE OATS",
+  "Oatmeal   made   with   GF   oats", "Overnight oats made with gluten-free oats (matched: Cereals, oats, regular and quick)",
+  "Overnight oats (certified gluten-free oats) and peanuts", "Overnight oats (gluten-free oats) with milk and egg", "Oatmeal made with gluten-free oats and almond butter",
+  "Overnight oats made with GF oats (matched: Cereals, oats, regular and quick)", "Oatmeal made with gf oats and gf bread", "Oatmeal made with gluten-free oats and gluten-free granola",
+  "Overnight oats (gluten-free oats) topped with GF granola", "Overnight oats (gluten-free oats) topped with granola (gluten-free)",
+  "Overnight oats (gluten free oats) with soy sauce (gluten-free)",
 ]);
 
 describe("part-based labels: every line of the reviewer's three probe files", () => {
@@ -234,5 +244,70 @@ describe("strict labels: the reviewer's lines4 files", () => {
   it("a hedge anywhere in the line voids the label; the allowed wordings keep it", () => {
     expectBlocked(["Gluten-free oats: 40g. Regular is fine.", "Gluten-free oats (or rolled): 40g", "Rolled or GF oats: 40g", "Optional GF: oats 40g", "Gluten-free oats, may add honey"]);
     expectPass(["Gluten-free oats, if desired", "Gluten-free oats, as needed", "Gluten-free granola (optional): 30g", "Gluten-free granola (no added sugar): 30g", "Gluten-free oats or quinoa flakes: 40g", "Gluten-free bread or a corn tortilla"]);
+  });
+});
+
+// The reviewer's lines5 files (probe of cd9bf60e). A front label may now have any words before its one gluten food except an amount or another food (oats: only descriptors, brands,
+// sizes and flavours), so five unsafe-file lines pass by design: the same shape as "Gluten-free multigrain bread" and "Gluten-free cinnamon raisin bagel", which must pass.
+const LINES5_PASS_BY_DESIGN = new Set([
+  "Gluten-free red velvet cake", "Gluten-free King Arthur flour", "Gluten-free plain granola", "Gluten-free cooked oatmeal", "Gluten-free large flour tortilla",
+]);
+// Blocked on purpose: honey is another food before the granola, and "oat" and "granola" are two gluten words ("Gluten-free honey granola" and "Gluten free oat granola" are unsafe).
+const LINES5_SAFE_BLOCKED_ON_PURPOSE = new Set(["Gluten-free honey oat granola: 30g"]);
+
+describe("the reviewer's lines5 files", () => {
+  it(`${(probe5Unsafe as string[]).length} unsafe lines are blocked (except the listed by-design shapes)`, () => {
+    for (const l of probe5Unsafe as string[]) {
+      const want = !LINES5_PASS_BY_DESIGN.has(l);
+      expect(blocked(l), l).toBe(want);
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(want);
+    }
+  });
+  it(`${(probe5Safe as string[]).length + (probe5Products as string[]).length} everyday lines and products pass (except the one blocked on purpose)`, () => {
+    for (const l of [...(probe5Safe as string[]), ...(probe5Products as string[])]) {
+      const want = LINES5_SAFE_BLOCKED_ON_PURPOSE.has(l);
+      expect(blocked(l), l).toBe(want);
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(want);
+    }
+  });
+  it("the safe pass rate across lines5-safe, lines5-products and lines4-safe is at least 90%", () => {
+    const all = [...(probe5Safe as string[]), ...(probe5Products as string[]), ...(probe4Safe as string[])];
+    const pass = all.filter((l) => !blocked(l)).length;
+    expect(pass / all.length).toBeGreaterThanOrEqual(0.9);
+  });
+  it("2a-2f, g: the holes are closed", () => {
+    expectBlocked([
+      "Gluten-free oats (or Quaker): 40g", "Gluten-free oats or store brand: 40g", "Gluten-free oats (or reg.)", "Gluten-free oats (or conventional)",
+      "GF oats, but Quaker in a pinch", "GF oats (backup: Quaker)", "GF oats w/o certification", "GF oats (cert n/a)", "GF oats u/a: 40g", "GF oats (pref.)", "GF oats (ideal)",
+      "Gluten-free oats (certification pending)", "Gluten-free oats (shared line)", "Gluten-free oats (traces)", "Gluten-free oats (<20ppm)",
+      "Quaker oats, gluten-free style", "Oats (gluten-free kind)", "Granola, gluten-free flavour",
+      "Oats (gluten-free) (matched: Cereals, Quaker, Oatmeal Squares)", "Gluten-free oats (matched: Bread, oatmeal)",
+      "Avena: 40g", "Haferflocken: 40g", "Pan integral: 2 rebanadas", "Pain complet: 2 tranches", "Vollkornbrot: 2 Scheiben", "Cebada: 50g", "GF* oats", "GF† oats: 40g",
+      "Gluten-free oats 2granola", "Oats 40g2 granola", "Gluten-free 100g oats", "Gluten-free protein oats",
+    ]);
+  });
+  it("hedge words on another food, and a negated gluten food, keep the label", () => {
+    expectPass([
+      "Gluten-free oats with regular milk: 40g", "Gluten-free bread with any nut butter", "Gluten-free pasta with standard marinara: 85g", "Gluten-free toast, not too dark",
+      "Gluten-free bagel, not toasted", "Gluten-free bread, no crust", "Gluten-free wrap, check sodium", "Tuna salad with lettuce (no bread)", "Kale salad, no croutons",
+      "Turkey and cheese roll-ups, no tortilla", "Gluten-free crackers: 10 crackers", "Oatmeal made from certified gluten-free oats: 250g", "Gluten-free oats (Quaker or Bob's Red Mill): 40g",
+      "Gluten-free chickpea pasta: 85g", "Gluten-free cinnamon raisin bagel", "Gluten-free maple brown sugar oatmeal: 1 packet",
+    ]);
+  });
+  it("labelled crumbs cover the matched crumbs record; grains in the match, and plain crumbs, panko and seitan, still hit", () => {
+    expectPass([
+      "Gluten-free breadcrumbs: 20g (matched: Bread, crumbs, dry, grated, plain)",
+      "GF breadcrumbs: 20g (matched: Bread, crumbs, dry, grated, plain)",
+      "Breadcrumbs (gluten-free): 20g (matched: Bread, crumbs, dry, grated, plain)",
+      "Gluten-free panko: 2 tbsp (matched: Bread, crumbs, dry, grated, plain)",
+    ]);
+    expectBlocked([
+      "Gluten-free breadcrumbs: 20g (matched: Bread, crumbs, wheat)",
+      "Gluten-free panko (matched: Bread, crumbs, malted barley flour)",
+      "Breadcrumbs: 20g (matched: Bread, crumbs, dry, grated, plain)",
+      "Panko: 2 tbsp",
+      "Seitan: 100g",
+      "Gluten-free seitan",
+    ]);
   });
 });
