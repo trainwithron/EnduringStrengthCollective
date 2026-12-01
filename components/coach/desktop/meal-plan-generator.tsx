@@ -42,6 +42,7 @@ import { AiOutputWrongButton } from "@/components/coach/ai-output-wrong-button";
 import { AiUsageMeter } from "@/components/coach/ai-usage-meter";
 import { readAiJson } from "@/lib/ai-fetch";
 import { runWithConcurrency } from "@/lib/run-with-concurrency";
+import { emptyMealMessage, mealsWithNothing, weekMealsWithNothing } from "@/lib/empty-meal-guard";
 import { noteWithRestrictions, REBUILD_WITH_REQUESTS_EVENT, splitRequests, type RebuildWithRequests } from "@/lib/meal-plan-rebuild";
 
 type DayView = "daily" | "train" | "rest";
@@ -313,6 +314,12 @@ export function MealPlanGenerator({
   }
 
   async function handleSave() {
+    // Never save a day with a meal that has nothing in it.
+    const emptyOnSave = trainMacros != null && restMacros != null ? [...new Set([...mealsWithNothing(mealsByView.train), ...mealsWithNothing(mealsByView.rest)])] : mealsWithNothing(mealsByView.daily);
+    if (emptyOnSave.length > 0) {
+      setError(emptyMealMessage(emptyOnSave));
+      return;
+    }
     setSaving(true);
     const supabase = createBrowserClient();
     const {
@@ -527,6 +534,12 @@ export function MealPlanGenerator({
         setWeekMsg(
           `Nothing to build: ${replacement.skippedPast.length > 0 ? `${dayList(replacement.skippedPast)} already passed` : ""}${replacement.skippedPast.length > 0 && replacement.skippedHand.length > 0 ? "; " : ""}${replacement.skippedHand.length > 0 ? `${dayList(replacement.skippedHand)} you planned by hand (tick the box to replace those too)` : ""}.`
         );
+        return;
+      }
+      // Never save a week with a meal that has nothing in it, on any day being written.
+      const emptyInWeek = weekMealsWithNothing([dailyWeek, trainWeek, restWeek], replacement.write);
+      if (emptyInWeek.length > 0) {
+        setError(emptyMealMessage(emptyInWeek));
         return;
       }
       const replaced = [...replacement.replacingLibrary, ...replacement.replacingHand].sort();

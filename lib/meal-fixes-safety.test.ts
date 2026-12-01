@@ -8,7 +8,8 @@ import { noteWithRestrictions, requestsFromAnswers, splitRequests } from "./meal
 import { readRetryNote, rulesForRetry } from "./meal-plan-retry";
 import { buildSelectionContext, generateLibraryWeek } from "./library-meal-plan";
 import { checkLines, type FoodRules } from "./allergen-check";
-import { mealSlotUserText, MEAL_SLOT_MAX_TOKENS, YOUTH_MEAL_LINE } from "./ai-meal-slot";
+import { mealSlotUserText, MEAL_SLOT_MAX_TOKENS, MEAL_SLOT_SYSTEM_PROMPT, YOUTH_MEAL_LINE } from "./ai-meal-slot";
+import { emptyMealMessage, mealsWithNothing, weekMealsWithNothing } from "./empty-meal-guard";
 import { runWithConcurrency } from "./run-with-concurrency";
 import { checkOption, type RuleSet } from "./fixtures/meal-audit-hidden-allergens";
 import type { GeneratedMeal } from "./meal-engine";
@@ -378,6 +379,46 @@ describe("fix 13: the prompt is told the age band when under 18", () => {
     expect(rebuild).toContain("athleteIsMinor(supabase, user.id).catch(() => false)");
     expect(rebuild).toMatch(/rules,\s+youth: await isYouth\(\),\s+\}\);/);
     expect(rebuild).not.toMatch(/date_of_birth|birthday/);
+  });
+});
+
+describe("the save guard: a plan is never saved with a meal that has nothing in it", () => {
+  const meal = (title: string, n: number) => ({ spec: { title }, options: Array.from({ length: n }, (_, i) => i) });
+  it("names each empty meal once, over the days being written", () => {
+    expect(mealsWithNothing([meal("Breakfast", 3), meal("Meal 3", 0), meal("Snack", 1)])).toEqual(["Meal 3"]);
+    expect(mealsWithNothing([meal("Breakfast", 3)])).toEqual([]);
+    expect(mealsWithNothing(undefined)).toEqual([]);
+    const week = { "2026-12-01": [meal("Meal 3", 0)], "2026-12-02": [meal("Meal 3", 0), meal("Snack", 0)], "2026-11-30": [meal("Lunch", 0)] };
+    expect(weekMealsWithNothing([week, null], ["2026-12-01", "2026-12-02"])).toEqual(["Meal 3", "Snack"]);
+    // a day not being written (already passed, or planned by hand) does not block
+    expect(weekMealsWithNothing([week], ["2026-12-03"])).toEqual([]);
+    expect(emptyMealMessage(["Meal 3"])).toBe("A meal has nothing that fits yet: change the target or pick a meal for Meal 3.");
+  });
+  it("B04 shape: a vegan week whose library leaves a meal empty is stopped before anything is written", () => {
+    const vegan = mergeRules({}, rulesFromTypedText("vegan"));
+    const ctx = buildSelectionContext({ libraryData: null, rules: vegan, archetype: "vegan" });
+    const w = generateLibraryWeek({ dates: DATES, dayMacros: () => ({ calories: 2230, protein: 120, carbs: 280, fats: 70 }), mealCount: 4, includeSnack: true, ctx, rotateFeatured: true });
+    const empty = weekMealsWithNothing([w], DATES);
+    const anyEmpty = DATES.some((d) => w[d].some((m) => m.options.length === 0));
+    expect(empty.length > 0).toBe(anyEmpty);
+  });
+  it("Save and Build the week both check before writing", () => {
+    const gen = src("components/coach/desktop/meal-plan-generator.tsx");
+    const save = gen.slice(gen.indexOf("async function handleSave() {"), gen.indexOf("function toggleDayPicker("));
+    expect(save.indexOf("mealsWithNothing(")).toBeGreaterThan(-1);
+    expect(save.indexOf("setError(emptyMealMessage(emptyOnSave));")).toBeLessThan(save.indexOf('supabase.from("meal_plans").upsert('));
+    const week = gen.slice(gen.indexOf("async function handleBuildWeek() {"), gen.indexOf("async function handleBuildWeek() {") + 9000);
+    expect(week).toContain("weekMealsWithNothing([dailyWeek, trainWeek, restWeek], replacement.write)");
+    expect(week.indexOf("setError(emptyMealMessage(emptyInWeek));")).toBeLessThan(week.indexOf('.from("meal_plans").upsert(rows'));
+  });
+});
+
+describe("the meal-slot prompt asks for the state and the grams of every line", () => {
+  it("cooked or dry for grains and legumes, raw or cooked for meat, grams on every line", () => {
+    expect(MEAL_SLOT_SYSTEM_PROMPT).toContain("Every ingredient line MUST include an explicit gram amount");
+    expect(MEAL_SLOT_SYSTEM_PROMPT).toMatch(/grain, pasta, rice, oat, bean, lentil or other legume line, always say whether the grams are\s+cooked or dry/);
+    expect(MEAL_SLOT_SYSTEM_PROMPT).toContain('"Brown Rice (cooked): 180g"');
+    expect(MEAL_SLOT_SYSTEM_PROMPT).toContain('"Chicken Breast (raw): 170g');
   });
 });
 

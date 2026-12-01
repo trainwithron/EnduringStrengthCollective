@@ -23,13 +23,16 @@ this, no other text and no markdown code fence:
 }
 
 Each option's "ingredients" is 3-6 lines, each "Ingredient: amount" as plain text, e.g.
-"Chicken Breast: 170g (~6.0 oz)".
+"Chicken Breast (raw): 170g (~6.0 oz)".
 
 Rules:
 - Use real, common grocery-store ingredients and realistic gram amounts — round to numbers a coach would
   actually tell a client (nearest 5g for most things, nearest whole unit for eggs/slices/scoops).
 - Every ingredient line MUST include an explicit gram amount ("Xg") — this is checked against real food
   data afterward, so an amount given in only ounces/cups/servings with no gram figure cannot be verified.
+- For every grain, pasta, rice, oat, bean, lentil or other legume line, always say whether the grams are
+  cooked or dry, e.g. "Brown Rice (cooked): 180g" or "Rolled Oats (dry): 50g". For meat and fish, say raw
+  or cooked the same way, e.g. "Chicken Breast (raw): 170g".
 - The ingredients together should land close to the given protein/carbs/fat targets (within about 10%).
 - Respect the given diet archetype and any dietary restrictions or disliked foods exactly — never include
   a restricted or disliked ingredient.
