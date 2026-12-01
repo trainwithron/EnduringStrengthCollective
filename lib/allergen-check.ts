@@ -589,6 +589,14 @@ function matchedForGluten(matched: string, covered: string[], own = ""): string 
   if (crumbRecord && covered.some((w) => /^(?:breadcrumbs?|panko|crumbs?|pankostyle)$/.test(w))) text = text.replace(/ (?:breadcrumbs?|bread|crumbs?|panko)(?= )/g, " ");
   // a labelled pasta shape matched to a gluten-free pasta record: the record's "pasta" is that shape. A regular pasta record ("Pasta, cooked") is read in full.
   if (covered.some((w) => PASTA_SHAPE.test(w)) && / (?:pasta gluten free|gluten free pasta) /.test(text)) text = text.replace(/ pasta(?= )/g, " ");
+  // the same for a labelled bun or roll and a roll record that reads gluten-free ("Roll, gluten free"); "Roll, white, hamburger bun" and wheat rolls are read in full
+  if (
+    covered.some((w) => /^(?:(?:burger|hamburger|hot dog) )?buns?$|^(?:(?:dinner|bread) )?rolls?$/.test(w)) &&
+    / (?:rolls? gluten free|gluten free rolls?) /.test(text) &&
+    !/ (?:not|non|no|without) gluten free /.test(text)
+  ) {
+    text = text.replace(/ rolls?(?= )/g, " ");
+  }
   // the same for a labelled sourdough bread and a bread record that reads gluten-free ("Bread, gluten free"); a plain sourdough record is read in full
   if (covered.some((w) => /^sourdough breads?$/.test(w)) && / (?:bread gluten free|gluten free bread) /.test(text) && !/ (?:not|non|no|without) gluten free /.test(text)) {
     text = text.replace(/ bread(?= )/g, " ");

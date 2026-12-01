@@ -302,6 +302,42 @@ describe("9. corn tortillas beside other mixed foods, and gluten-free sourdough 
   });
 });
 
+describe("10. gluten-free buns and rolls matched to a gluten-free roll record", () => {
+  it("a labelled bun, burger bun, hamburger bun, hot dog bun or roll covers the record's 'roll' when the record reads gluten-free", () => {
+    expectPass([
+      "Gluten-free burger bun (matched: Roll, gluten free)",
+      "Gluten-free burger bun: 1 (75g) (matched: Roll, gluten free)",
+      "Gluten-free bun (matched: Roll, gluten free)",
+      "Gluten-free hamburger bun (matched: Rolls, gluten-free)",
+      "Gluten-free hot dog bun (matched: Roll, gluten free)",
+      "Hamburger bun (gluten-free): 1 (matched: Roll, gluten free)",
+      "Gluten-free roll (matched: Roll, gluten free)",
+      "Gluten-free dinner roll (matched: Roll, gluten free)",
+    ]);
+  });
+  it("an unlabelled bun, a bao bun, and a labelled bun matched to a wheat roll record stay blocked", () => {
+    expectBlocked([
+      "Bun: 1",
+      "Burger bun: 1 (matched: Roll, gluten free)",
+      "Hamburger bun: 1",
+      "Bao bun: 1",
+      "Bao buns: 2 (matched: Roll, gluten free)",
+      "Gluten-free burger bun (matched: Roll, white, hamburger bun)",
+      "Gluten-free bun (matched: Roll, white, hamburger bun)",
+      "Gluten-free hamburger bun (matched: Rolls, hamburger or hotdog, plain)",
+      "Gluten-free burger bun (matched: Roll, whole wheat)",
+      "Gluten-free bun (matched: Rolls, dinner, wheat)",
+      "Gluten-free bun (matched: Roll, white, soft)",
+      "Gluten-free roll (matched: Roll, rye)",
+      "Gluten-free burger bun (matched: Roll, not gluten free)",
+      "Gluten-free burger bun (matched: Roll, gluten free, wheat starch)",
+      "Gluten-free burger bun (if available) (matched: Roll, gluten free)",
+      "Gluten-free or regular burger bun (matched: Roll, gluten free)",
+      "Gluten-free bread (matched: Roll, gluten free)",
+    ]);
+  });
+});
+
 describe("the must-still-block twins of every relaxation", () => {
   it("tortillas", () => {
     expectBlocked([
