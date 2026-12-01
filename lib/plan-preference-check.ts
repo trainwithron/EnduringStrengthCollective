@@ -1,4 +1,4 @@
-import { checkLines, describeHit, hasSafetyHit, type AllergenHit, type FoodRules } from "@/lib/allergen-check";
+import { checkLines, describeHit, hasSafetyHit, nameWithGlutenFreeOats, type AllergenHit, type FoodRules } from "@/lib/allergen-check";
 import { mealRecipeChoices, type MealEntryPayload, type MealRecipeChoice } from "@/lib/meal-plan-assignment";
 
 // A plan is only as safe as the preferences at the time it is checked. A client can add an allergy AFTER a plan was assigned, so the saved plan is checked again: when the
@@ -29,7 +29,8 @@ function linesOf(choice: MealRecipeChoice): string[] {
     const parts = [...new Set([l.label, l.name, l.matched].filter((x): x is string => !!x && !!x.trim()))];
     return parts.length > 1 ? `${parts[0]} (matched: ${parts.slice(1).join(", ")})` : parts[0] ?? "";
   });
-  return [...(choice.recipeName ? [choice.recipeName] : []), ...choice.ingredients.map(plain), ...structured];
+  const own = [...choice.ingredients.map(plain), ...structured];
+  return [...(choice.recipeName ? [nameWithGlutenFreeOats(choice.recipeName, own)] : []), ...own];
 }
 
 export function checkPlanAgainstPreferences(meals: PlanMeals, rules: FoodRules): FlaggedChoice[] {
@@ -148,7 +149,9 @@ export function filterOptionsByRules<T extends { recipeName: string | null; ingr
   const kept: T[] = [];
   const dropped: T[] = [];
   for (const option of options) {
-    const lines = [...(option.recipeName ? [option.recipeName] : []), ...option.ingredients.map(plain)];
+    // the name is read next to its own lines ("Berry Oat Bowl" made with gluten-free oats is covered: lib/allergen-check.ts nameWithGlutenFreeOats)
+    const ingredients = option.ingredients.map(plain);
+    const lines = [...(option.recipeName ? [nameWithGlutenFreeOats(option.recipeName, ingredients)] : []), ...ingredients];
     (checkLines(lines, rules).length > 0 ? dropped : kept).push(option);
   }
   return { kept, dropped };

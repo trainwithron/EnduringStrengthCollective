@@ -170,14 +170,36 @@ const AMOUNT_WORD = /^(?:\d+(?:[a-z]+)?|[a-z]?\d+[a-z]*|g|grams?|kg|oz|ounces?|m
 //   * A label AFTER its food covers it only when it closes the food's name, with only an amount after it ("Rolled Oats (dry, gluten-free): 40g", "Granola (gluten-free)"). A label
 //     that goes on to name another food ("Oatmeal (gluten-free milk)", "Rolled oats with GF protein powder") covers nothing.
 //   * The grains, malt and Cheerios are never covered.
-function glutenReading(segment: string): { raw: string; matched: string; rawTerms: string[]; matchedTerms: string[] } {
+//   * A label that names the SAME oat food as the dish it describes covers the dish's oat words: in brackets right after it ("Overnight oats (certified gluten-free oats)") or
+//     after "made with / made from / using / cooked with" ("Oatmeal made with gluten-free oats and milk"). Never when the line also names oats outside the label, or says
+//     regular / plain / standard / normal ("Oatmeal made with gluten-free oats and regular oats"), and never for a food that is not oats (granola, bread).
+const OAT_WORD = /^(?:oats?|oatmeal|oatmilks?|porridges?|steel cut)$/;
+const OAT_TEXT = /\b(?:oats?|oatmeal|oatmilk|porridge|steel[- ]cut)\b/;
+const GF_WORDS = String.raw`(?:certified\s+)?(?:gluten[\s-]*free|gf)`;
+const SAME_OAT_BRACKET = new RegExp(String.raw`\(\s*${GF_WORDS}\s+(?:rolled\s+|steel[\s-]*cut\s+|whole\s+|old[\s-]*fashioned\s+|quick\s+)?oats?\s*\)`);
+const SAME_OAT_MADE = new RegExp(String.raw`\b(?:made\s+(?:with|from|using)|using|cooked\s+with|prepared\s+with)\s+${GF_WORDS}\s+(?:rolled\s+|steel[\s-]*cut\s+|whole\s+|old[\s-]*fashioned\s+|quick\s+)?oats?\b`);
+function sameOatFood(original: string): boolean {
+  const m = SAME_OAT_BRACKET.exec(original) ?? SAME_OAT_MADE.exec(original);
+  if (!m) return false;
+  const before = original.slice(0, m.index);
+  const after = original.slice(m.index + m[0].length).split(/\(\s*matched/)[0];
+  // (the line's own words, not the matched food's: USDA names oats "regular and quick")
+  const own = original.split(/\(\s*matched/)[0];
+  return OAT_TEXT.test(before) && !OAT_TEXT.test(after) && !/\b(?:regular|plain|standard|normal|ordinary|extra|more)\b/.test(own);
+}
+
+function glutenReading(segment: string, original = ""): { raw: string; matched: string; rawTerms: string[]; matchedTerms: string[] } {
   const at = segment.indexOf(" matched ");
   let raw = at >= 0 ? segment.slice(0, at + 1) : segment;
+  // the label names the same oats the dish is made of: the dish's oat words are covered (the label's own oats are covered as a front label below)
+  const sameOats = sameOatFood(original.toLowerCase());
+  if (sameOats) raw = raw.replace(/ (?:steel cut|oats?|oatmeal|oatmilks?|porridges?)(?= )/g, "");
   const matched = at >= 0 ? segment.slice(at) : " ";
   const soft = SOFT_GLUTEN();
   const covered: string[] = [];
   let closes = false;
-  for (const m of [...raw.matchAll(GF_LABEL)]) {
+  // (that label is used up: it never covers anything else in the line, so "Granola and overnight oats (certified gluten-free oats): 50g" still finds the granola)
+  for (const m of sameOats ? [] : [...raw.matchAll(GF_LABEL)]) {
     const next = raw.slice((m.index ?? 0) + m[0].length).trim().split(" ").filter(Boolean);
     // front: a soft word within three words, with no joining word before it
     const upTo = next.findIndex((w) => JOINERS.has(w));
@@ -197,7 +219,7 @@ function glutenReading(segment: string): { raw: string; matched: string; rawTerm
   const all = ALLERGEN_TERMS[GLUTEN];
   const flourOk = GF_FLOUR.test(segment) ? all.filter((t) => !GLUTEN_DISH_WORDS.has(t)) : all;
   const rawTerms = closes ? HARD_GLUTEN : flourOk;
-  const sameFood = covered.some((w) => termRegex(w).test(matched) || termRegex(w.replace(/s$/, "")).test(matched));
+  const sameFood = sameOats || covered.some((w) => termRegex(w).test(matched) || termRegex(w.replace(/s$/, "")).test(matched));
   const matchedTerms = closes || sameFood ? HARD_GLUTEN : flourOk;
   return { raw, matched, rawTerms, matchedTerms };
 }
@@ -206,10 +228,12 @@ function glutenReading(segment: string): { raw: string; matched: string; rawTerm
 function glutenWords(text: string, all: boolean): string[] {
   const found: string[] = [];
   // (a full stop inside a number, "7.5g", is not a segment break)
-  for (const segment of text.split(/(?<!\d)\.|\.(?!\d)|[;\n|•]/)) {
+  for (const piece of text.split(/(?<!\d)\.|\.(?!\d)|[;\n|•]/)) {
+    // "Porridge (rice)" is rice porridge: the grain in the brackets says what the porridge is made of
+    const segment = piece.replace(/\bporridge\s*\(\s*(rice|quinoa|millet|buckwheat|amaranth|chia|corn|teff|sorghum)(?:[\s-]*based)?\s*\)/gi, "$1 porridge");
     const normalized = normalizeText(segment);
     if (!normalized.trim()) continue;
-    const r = glutenReading(normalized);
+    const r = glutenReading(normalized, segment);
     for (const [part, terms] of [[r.raw, r.rawTerms], [r.matched, r.matchedTerms]] as const) {
       const stripped = stripPhrases(part, SAFE_PHRASES[GLUTEN] ?? []);
       for (const term of terms) {
@@ -221,6 +245,18 @@ function glutenWords(text: string, all: boolean): string[] {
     }
   }
   return [...new Set(found)];
+}
+
+// A dish NAME read next to its own lines ("Berry Oat Bowl" whose only oat line is "Gluten-free oats: 40g"): its oat words are the oats of those lines, so the name is covered when
+// every line that names oats is labelled gluten-free and reads gluten-free. Returns the name to check (marked as made with gluten-free oats), or the name unchanged when any oat
+// line is not covered, no line names oats, or the name names any other gluten food. Only for a name checked beside its lines: a name alone is never covered.
+export function nameWithGlutenFreeOats(name: string, lines: string[]): string {
+  const words = glutenWords(name, true);
+  if (words.length === 0 || !words.every((w) => OAT_WORD.test(w))) return name;
+  const oatLines = lines.filter((l) => OAT_TEXT.test(l.toLowerCase()));
+  if (oatLines.length === 0) return name;
+  const covered = oatLines.every((l) => /gluten[\s-]*free|\bgf\b/i.test(l) && !glutenWords(l, true).some((w) => OAT_WORD.test(w)));
+  return covered ? `${name} (gluten-free oats)` : name;
 }
 
 // Does this text name that allergen group?
