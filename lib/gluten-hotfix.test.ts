@@ -6,6 +6,8 @@ import { mergeRules, rulesFromTypedText } from "./typed-restrictions";
 import probe1 from "./fixtures/gluten-probe-1.json";
 import probe2 from "./fixtures/gluten-probe-2.json";
 import probe3 from "./fixtures/gluten-probe-3.json";
+import probe4Unsafe from "./fixtures/gluten-probe-4-unsafe.json";
+import probe4Safe from "./fixtures/gluten-probe-4-safe.json";
 
 const GLUTEN: FoodRules = { allergies: ["wheat or gluten"] };
 const CELIAC = mergeRules({}, rulesFromTypedText("celiac"));
@@ -152,7 +154,8 @@ const PROBE_PASSES = new Set([
   // the common safe lines the coordinator listed
   "No-salt GF crackers", "Optional: GF soy sauce", "GF soy sauce (optional): 1 tbsp", "Gluten-free pasta or rice: 100g", "Gluten-free oats: 40g with berries (fresh or frozen)",
   "Gluten-free toast, no butter", "Gluten-free wrap (no cheese)", "Gluten-free tortilla or lettuce wrap", "Gluten-free granola, unsweetened: 30g", "Gluten-free oats, non-dairy milk: 200ml",
-  "Gluten-free oats with non-dairy milk", "GF bread without seeds", "Gluten-free pancakes (try with maple syrup)", "Gluten-free crackers or rice cakes", "Gluten-free oats, may add honey",
+  "Gluten-free oats with non-dairy milk", "GF bread without seeds", "Gluten-free pancakes (try with maple syrup)", "Gluten-free crackers or rice cakes",
+  // ("Gluten-free oats, may add honey" passed before the strict labels; "may" anywhere in the line now voids the label: an odd phrasing, blocked on purpose)
   "Tamari (gluten-free soy sauce)", "GF tamari or coconut aminos", "Corn tortillas (gluten-free) or lettuce", "Chicken breast, no breading", "Rice noodles or zucchini noodles",
   "Quinoa or rice", "Gluten-free oats: 40g (optional toppings: berries)", "Gluten-free oats (40g) or 1 cup", "Sweet potato or rice: 150g", "Gluten free oats - 40g",
   "Gluten-free oats (rolled or quick): 40g", "Certified gluten-free oats, rolled or steel-cut: 40g",
@@ -194,5 +197,42 @@ describe("review of d4b59cb6 (step A)", () => {
   it("steel-cut oats and a flour tortilla are one food each, so their own label covers them", () => {
     expectPass(["Steel-cut oats (gluten-free): 40g", "Gluten-free steel-cut oats: 40g", "Steelcut oats (gluten-free): 40g", "Gluten-free flour tortilla (8 inch)", "Flour tortilla (gluten-free): 1"]);
     expectBlocked(["Steel-cut oats: 40g", "Flour tortilla (8 inch)", "Gluten-free oats, steel-cut oats: 40g"]);
+  });
+});
+
+// STRICT LABELS (step B): the reviewer's lines4 files. A label counts only in a plain shape next to its food, and any hedge, negation or choice in the line voids it.
+// Five lines in the unsafe file are canonical labels under the strict design (g.f., GF-certified, any dash, a check-mark in front); two of them are also in the safe file.
+const LABEL_SHAPES_THAT_PASS = new Set(["g.f. oats: 40g", "GF-certified oats: 40g", "Gluten–free oats: 40g", "Gluten‑free oats: 40g", "✅ Gluten-free oats: 40g"]);
+// Everyday lines blocked on purpose: each names a gluten food (the wrap, the toast, the overnight oats, the granola) without a label of its own.
+const SAFE_LINES_BLOCKED_ON_PURPOSE = new Set([
+  "Overnight oats: gluten-free oats 50g, chia 10g, almond milk 200ml",
+  "Oat-free granola? no: Coconut chips: 20g",
+  "Avocado toast on gluten-free bread",
+  "Turkey wrap in a gluten-free tortilla",
+]);
+
+describe("strict labels: the reviewer's lines4 files", () => {
+  it(`${(probe4Unsafe as string[]).length} unsafe lines: every one is blocked (except the canonical label shapes)`, () => {
+    for (const l of probe4Unsafe as string[]) {
+      const want = !LABEL_SHAPES_THAT_PASS.has(l);
+      expect(blocked(l), l).toBe(want);
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(want);
+    }
+  });
+  it(`${(probe4Safe as string[]).length} everyday lines pass (except the ones blocked on purpose)`, () => {
+    for (const l of probe4Safe as string[]) {
+      const want = SAFE_LINES_BLOCKED_ON_PURPOSE.has(l);
+      expect(blocked(l), l).toBe(want);
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(want);
+    }
+    for (const l of SAFE_LINES_BLOCKED_ON_PURPOSE) expect(probe4Safe as string[]).toContain(l);
+  });
+  it("B5: a front label covers only the food right after it (descriptors, brands and sizes may stand between)", () => {
+    expectBlocked(["Gluten-free almond milk oatmeal: 250g", "GF Greek yogurt granola parfait", "Gluten-free honey granola", "GF peanut butter oat bites", "Gluten-free berries granola"]);
+    expectPass(["Bob's Red Mill gluten-free oats: 40g", "Quaker gluten-free quick oats", "Gluten-free old-fashioned rolled oats: 40g", "Gluten-free hamburger bun", "Gluten-free English muffin, toasted"]);
+  });
+  it("a hedge anywhere in the line voids the label; the allowed wordings keep it", () => {
+    expectBlocked(["Gluten-free oats: 40g. Regular is fine.", "Gluten-free oats (or rolled): 40g", "Rolled or GF oats: 40g", "Optional GF: oats 40g", "Gluten-free oats, may add honey"]);
+    expectPass(["Gluten-free oats, if desired", "Gluten-free oats, as needed", "Gluten-free granola (optional): 30g", "Gluten-free granola (no added sugar): 30g", "Gluten-free oats or quinoa flakes: 40g", "Gluten-free bread or a corn tortilla"]);
   });
 });

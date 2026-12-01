@@ -42,8 +42,10 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
     "oatcake", "oatbran", "oatly", "steelcut", "groat",
     // compound oat foods, so a label closing the food covers its whole name ("Oat flour (certified gluten-free)")
     "oat flour", "oat bran", "oat milk", "oat cream", "oat groat", "steel cut oat", "steelcut oat", "flour tortilla",
+    "english muffin", "hamburger bun", "burger bun", "hot dog bun", "pankostyle breadcrumb",
     // crumbles, crisps and cobblers are made with flour or oats ("crumble the tofu" and feta crumbles are safe phrases). The longer terms let a label cover the whole dish name.
     "crumble", "crumble topping", "oat crumble", "apple crumble", "berry crumble", "fruit crumble", "streusel", "cobbler", "crumb topping",
+    ...["blueberry", "strawberry", "raspberry", "blackberry", "mixed berry", "mango", "banana", "peach", "pear", "plum", "cherry", "rhubarb", "apple"].flatMap((f) => [`${f} crumble`, `${f} cobbler`]),
     "apple crisp", "peach crisp", "pear crisp", "berry crisp", "fruit crisp", "cherry crisp", "rhubarb crisp", "plum crisp",
   ],
   fish: [
@@ -82,8 +84,8 @@ export const SAFE_PHRASES: Partial<Record<AllergenKey, string[]>> = {
     "buckwheat groat porridge", "buckwheat groat", "kasha groat", "kasha", "zucchini noodle", "zoodle", "veggie noodle", "vegetable noodle", "kelp noodle", "shirataki noodle",
     "sweet potato noodle", "squash noodle",
     "feta crumble", "cheese crumble", "goat cheese crumble", "bacon crumble", "tofu crumble", "tempeh crumble", "sausage crumble", "beef crumble",
-    "crumble the", "crumble over", "crumble into", "crumble in", "crumble it", "crumble them",
-    "pan crumble", "crumble tofu", "crumble tempeh", "crumble feta", "crumble cheese", "crumble bacon", "crumble some",
+    // (the verb is read only on a food that is not gluten: rewriteGluten; "Crumble it in" and "Peach crumble the size of a fist" stay crumbles)
+    "crumble tofu", "crumble tempeh", "crumble feta", "crumble cheese", "crumble bacon",
     "rice porridge", "quinoa porridge", "millet porridge", "buckwheat porridge", "amaranth porridge", "chia porridge", "corn porridge", "cream of rice",
     ...GLUTEN_FREE_FOODS.map((w) => `gluten free ${w}`),
     // "wheat-free" is NOT gluten-free (oats, barley, rye): the words "wheat free" are not wheat, but the food after them is still checked.
@@ -171,7 +173,8 @@ function firstMatch(normalized: string, terms: string[]): string | null {
 //   * The grains, malt in every form and Cheerios are never covered. A part that names a gluten-free flour ("chickpea flour pancakes") does not trip on a dish word.
 //   * The matched food the checks append ("(matched: ...)") is read in full, minus only the words a label covered (and the oat words and USDA's "cereals" when oats were covered).
 // Gluten whatever a line's label says: the grains, malt in every form, and Cheerios (celiac groups advise against them even when they are labelled gluten-free).
-const HARD_GLUTEN = ["wheat", "gluten", "barley", "rye", "spelt", "kamut", "durum", "semolina", "bulgur", "farro", "freekeh", "einkorn", "emmer", "triticale", "seitan", "malt", "malted", "cheerio"];
+// (Oatly too: its oat drink is not sold gluten-free everywhere.)
+const HARD_GLUTEN = ["wheat", "gluten", "barley", "rye", "spelt", "kamut", "durum", "semolina", "bulgur", "farro", "freekeh", "einkorn", "emmer", "triticale", "seitan", "malt", "malted", "cheerio", "oatly"];
 const GLUTEN_DISH_WORDS = new Set([
   "pancake", "waffle", "muffin", "bread", "wrap", "cake", "cookie", "brownie", "pizza", "pie crust", "toast", "bun", "biscuit", "cracker", "batter", "breaded", "tempura",
   "dumpling", "donut", "doughnut", "tortilla", "flour", "crouton",
@@ -198,7 +201,8 @@ const DESCRIPTORS = new Set([
 ]);
 const SMALL_WORDS = new Set([
   "the", "a", "an", "of", "to", "for", "it", "is", "are", "use", "add", "any", "some", "your", "as", "at", "be", "made", "prepared", "using", "from", "way", "works", "work", "too",
-  "label", "check", "look", "contain", "contains", "cross", "contamination", "possible", "when", "where", "then", "also", "can", "you", "if", "about", "approx", "x", "t", "s", "or",
+  // ("label" is not one: "Oats with GF label" names no gluten-free food, so that label closes nothing)
+  "check", "look", "contain", "contains", "cross", "contamination", "possible", "when", "where", "then", "also", "can", "you", "if", "about", "approx", "x", "t", "s", "or",
   "and", "with", "per", "each", "serving", "servings", "portion", "only", "just",
   // ("topping", "top" and "side" are NOT small words: "gluten-free toppings" names a food, so that label never closes the food before it)
 ]);
@@ -340,10 +344,78 @@ function rewriteGluten(own: string): string {
   let t = own.replace(/\bporridge\s*\(\s*(rice|quinoa|millet|buckwheat|amaranth|chia|corn|teff|sorghum)(?:[\s-]*based)?\s*\)/gi, "$1 porridge");
   t = t.replace(/\bgroats?\s*\(\s*(buckwheat|kasha)\s*\)/gi, "$1 groats");
   if (/rice cakes?/i.test(t)) t = t.replace(/\b\d+\s*cakes?(?:\s*\(s\))?/gi, " ");
-  // "crumble" the verb ("Crumble the tofu", "Crumble and pan-sear", "pan-crumble tempeh", "then crumble") is no crumble topping (read before the line is split into parts)
-  t = t.replace(/\b(?:pan[\s-]*)?crumble(?=\s+(?:the|and pan|it|them|some|into|in|over|onto|tofu|tempeh|feta|cheese|bacon|goat)\b)/gi, "break up");
+  // "crumble" the verb on a food that is not gluten ("Crumble the tofu", "Crumble and pan-sear", "pan-crumble tempeh", "crumble the feta") is no crumble topping (read before the
+  // line is split into parts). Any other "crumble" stays a crumble ("Peach crumble the size of a fist", "Crumble it in").
+  t = t.replace(/\b(?:pan[\s-]*)?crumble(?=\s+(?:the\s+)?(?:and pan|tofu|tempeh|feta|goat cheese|blue cheese|cheese|bacon)\b)/gi, "break up");
+  // abbreviations whose full stops are no sentence break; "g.f." is the label "gf"; "panko-style" describes the crumbs
+  t = t.replace(/\be\.g\./gi, "eg").replace(/\bi\.e\./gi, "ie").replace(/\bg\.\s?f\.?(?=\s|$|[^a-z])/gi, "gf").replace(/\bpanko[\s-]+style\b/gi, "pankostyle");
+  // the only wordings that keep a label: an item that is optional as a whole, or an amount
+  t = t.replace(/\b(?:if desired|as desired|as needed|to taste)\b/gi, " ");
   return t;
 }
+
+// STRICT LABELS (the gluten-free label design, Nov 30): a gluten-free label counts only in a plain shape, and ANY word in the line that hedges, negates or offers a choice voids
+// every label in the line. Over-rejecting an odd phrasing is acceptable; missing one is not.
+const STRICT_HEDGE_WORDS = new Set([
+  "if", "ideally", "preferably", "regular", "normal", "standard", "ordinary", "uncertified", "unverified", "not", "never", "nor", "fine", "works", "work", "whatever", "cheaper",
+  "any", "swap", "sub", "instead", "else", "otherwise", "contaminated", "contamination", "may", "might", "possibly", "check", "choose", "recommended", "preferred", "required",
+  "necessary", "nope", "false", "questionable", "unclear", "uncertain", "unsure", "either", "unless", "available", "unavailable", "substitute", "substituted", "ok", "okay", "ish",
+  "isn", "aren", "doesn", "don", "wasn", "weren", "maybe", "hopefully", "facility", "alternatively", "alternative", "similar", "equivalent", "guess", "probably", "usually",
+]);
+const STRICT_HEDGE_PHRASES = / (?:where possible|when possible|will do|cross contact|look for|also good|is good|are good|if possible|works too)(?= )/;
+// "no salt", "non-dairy", "without seeds", "no added sugar": the negation is about another food that is not gluten
+const NEGATION_SAFE_OBJECT = new Set(["dairy", "sugar", "sugars", "salt", "butter", "cheese", "skin", "dressing", "oil", "oils", "added", "sodium", "seeds"]);
+const NEGATION_WORDS = new Set(["no", "non", "without"]);
+
+// Does the line's own text void its gluten-free labels?
+function strictLabelsVoided(own: string): boolean {
+  const n = normalizeText(own);
+  if (STRICT_HEDGE_PHRASES.test(n)) return true;
+  const words = n.trim().split(" ");
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (STRICT_HEDGE_WORDS.has(w)) return true;
+    if (NEGATION_WORDS.has(w)) {
+      let next = words[i + 1] ?? "";
+      if (next === "added") next = words[i + 2] ?? "";
+      if (!NEGATION_SAFE_OBJECT.has(next)) return true;
+    }
+  }
+  // "optional" ON the label ("Optional GF: oats", "(gluten-free optional)"), and "try" in front of it ("Try gluten-free oats"); "Optional: GF soy sauce" makes the item optional
+  const label = String.raw`(?:certified\s+)?(?:gluten\W*free|gf)`;
+  if (new RegExp(String.raw`\b(?:optional(?:ly)?|try)\s+${label}\b`, "i").test(own) || new RegExp(String.raw`\b${label}\W*optional\b`, "i").test(own)) return true;
+  // a choice: "or" (or "/") with a label on one side, when the other side is not a food that is not gluten and has no label of its own ("Gluten-free oats (or rolled)", "Rolled or
+  // GF oats", "Gluten-free oats / regular"); an amount is no alternative food ("Gluten-free oats (40g) or 1 cup")
+  const hasLabel = (s: string) => / (?:certified gluten free|gluten free|gf) /.test(normalizeText(s));
+  const okOther = (s: string) => {
+    const t = normalizeText(s);
+    if (hasLabel(s)) return true;
+    const words2 = t.trim().split(" ").filter(Boolean);
+    if (words2.length > 0 && words2.every((x) => isAmountWord(x) || SMALL_WORDS.has(x))) return true;
+    const stripped = stripPhrases(t, SAFE_PHRASES[GLUTEN] ?? []);
+    if (partHits(stripped, ALLERGEN_TERMS[GLUTEN]).length > 0) return false;
+    // a food the safe phrases name ("a corn tortilla", "rice cakes", "lettuce wrap") is a food that is not gluten
+    if (stripped.replace(/\s+/g, " ") !== t.replace(/\s+/g, " ")) return true;
+    return stripped.trim().split(" ").some((x) => x && !DESCRIPTORS.has(x) && !SMALL_WORDS.has(x) && !isAmountWord(x));
+  };
+  const chunks = own.replace(/(\d)\s*\/\s*(\d)/g, "$1 of $2").replace(/\//g, " or ").split(/[,;:()•→\[\]]|\s[-–—]\s|\n/);
+  for (let c = 0; c < chunks.length; c++) {
+    const m = /\bor\b/i.exec(chunks[c]);
+    if (!m) continue;
+    let left = chunks[c].slice(0, m.index);
+    const right = chunks[c].slice(m.index + m[0].length);
+    if (!left.trim()) for (let j = c - 1; j >= 0; j--) if (chunks[j].trim()) { left = chunks[j]; break; }
+    if ((hasLabel(left) && !okOther(right)) || (hasLabel(right) && !okOther(left))) return true;
+  }
+  return false;
+}
+
+// What may stand between a front label and its food: descriptors, brand names and sizes ("Gluten-free rolled oats", "GF-certified oats", "Bob's Red Mill gluten-free oats").
+const FRONT_OK = new Set([
+  "certified", "dry", "rolled", "quick", "instant", "old", "fashioned", "steel", "cut", "cooked", "plain", "whole", "organic", "raw", "uncooked", "jumbo", "cook", "pankostyle",
+  "bob", "s", "red", "mill", "mills", "quaker", "schar", "udi", "udis", "glutino", "canyon", "bakehouse", "king", "arthur", "barilla", "banza", "tinkyada", "jovial", "kinnikinnick",
+  "pamela", "pamelas", "inch", "mini", "small", "medium", "large", "thin", "thick",
+]);
 
 // The matched food's words, minus what the line's labels covered.
 function matchedForGluten(matched: string, covered: string[]): string {
@@ -363,6 +435,7 @@ function glutenWords(text: string, all: boolean): string[] {
   const safe = (SAFE_PHRASES[GLUTEN] ?? []).filter((p) => !p.startsWith("gluten free "));
   const covered: string[] = [];
   const parts = foodParts(own);
+  if (strictLabelsVoided(own)) for (const p of parts) p.voided = true;
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i];
     // a descriptor after a food ("Gluten-free oats, rolled or quick") describes that food; on its own it is the food ("Steelcut: 40g")
@@ -374,9 +447,11 @@ function glutenWords(text: string, all: boolean): string[] {
       const coverable = hits.filter((h) => !HARD_GLUTEN.includes(h.term));
       let cover: (typeof hits)[number] | undefined;
       if (p.frontLabel) {
-        // the first gluten word after a label, starting within three words of it
+        // the first gluten word after a label, with only descriptors, brand names or sizes between them ("Gluten-free almond milk oatmeal" covers nothing)
         const after = stripped.indexOf(LABEL_MARK) + LABEL_MARK.length - 1;
-        cover = coverable.find((h) => h.start >= after && stripped.slice(after, h.start).trim().split(" ").filter(Boolean).length <= 2);
+        const first = hits.find((h) => h.start >= after);
+        const between = first ? stripped.slice(after, first.start).trim().split(" ").filter(Boolean) : [];
+        if (first && coverable.includes(first) && between.length <= 4 && between.every((w) => FRONT_OK.has(w) || /^\d+$/.test(w))) cover = first;
       }
       if (!cover && p.closingLabel) cover = coverable[coverable.length - 1];
       if (cover) {
