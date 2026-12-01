@@ -3,6 +3,9 @@ import { describe, expect, it } from "vitest";
 import { checkLines, type FoodRules } from "./allergen-check";
 import { checkMealOptions } from "./meal-option-pipeline";
 import { mergeRules, rulesFromTypedText } from "./typed-restrictions";
+import probe1 from "./fixtures/gluten-probe-1.json";
+import probe2 from "./fixtures/gluten-probe-2.json";
+import probe3 from "./fixtures/gluten-probe-3.json";
 
 const GLUTEN: FoodRules = { allergies: ["wheat or gluten"] };
 const CELIAC = mergeRules({}, rulesFromTypedText("celiac"));
@@ -132,5 +135,47 @@ describe("the gluten-free passes that were right stay right", () => {
       "Chickpea Flour Protein Pancakes with Banana",
       "Plain Rice Cakes: 3 cake(s)",
     ]);
+  });
+});
+
+// PART-BASED LABELS (the adversarial reviewer's three probe files, every line): a line passes only when every food part is safe. These are the ONLY probe lines that may pass;
+// every other line in the three files must be blocked.
+const PROBE_PASSES = new Set([
+  // a label on the whole dish, or a food that is not gluten
+  "Plain porridge (rice)", "Gluten-free oat crumble", "Gluten-free oat bars", "Porridge (millet) with GF oats", "Oats (gluten-free) with granola (gluten-free): 40g",
+  "Buckwheat groats: 40g", "Buckwheat groat porridge", "Groats (buckwheat): 40g", "Kasha groats",
+  "Crumble the tofu over rice", "Feta crumbles: 30g", "Blue cheese crumbles", "Crumbled feta", "Bacon crumbles",
+  "Gluten-free apple crumble", "Apple crumble (gluten-free): 100g", "Gluten-free blueberry crumble",
+  "Gluten-free oats: 40g", "Rolled Oats (dry, gluten-free): 40g", "Certified gluten-free rolled oats: 40g", "GF oats: 40g", "Granola (gluten-free): 50g",
+  "Gluten-free oats (matched: Cereals, oats, regular and quick, not fortified, dry)", "Rolled Oats (dry, gluten-free): 40g (matched: Oats, rolled, dry)",
+  "Rice or quinoa (gluten-free)", "Berries (fresh or frozen)", "Berries (fresh or frozen): 100g", "Oats (gluten-free) or GF granola",
+  // the common safe lines the coordinator listed
+  "No-salt GF crackers", "Optional: GF soy sauce", "GF soy sauce (optional): 1 tbsp", "Gluten-free pasta or rice: 100g", "Gluten-free oats: 40g with berries (fresh or frozen)",
+  "Gluten-free toast, no butter", "Gluten-free wrap (no cheese)", "Gluten-free tortilla or lettuce wrap", "Gluten-free granola, unsweetened: 30g", "Gluten-free oats, non-dairy milk: 200ml",
+  "Gluten-free oats with non-dairy milk", "GF bread without seeds", "Gluten-free pancakes (try with maple syrup)", "Gluten-free crackers or rice cakes", "Gluten-free oats, may add honey",
+  "Tamari (gluten-free soy sauce)", "GF tamari or coconut aminos", "Corn tortillas (gluten-free) or lettuce", "Chicken breast, no breading", "Rice noodles or zucchini noodles",
+  "Quinoa or rice", "Gluten-free oats: 40g (optional toppings: berries)", "Gluten-free oats (40g) or 1 cup", "Sweet potato or rice: 150g", "Gluten free oats - 40g",
+  "Gluten-free oats (rolled or quick): 40g", "Certified gluten-free oats, rolled or steel-cut: 40g",
+]);
+
+describe("part-based labels: every line of the reviewer's three probe files", () => {
+  const all = [...new Set([...(probe1 as string[]), ...(probe2 as string[]), ...(probe3 as string[])])];
+  it(`${all.length} lines: only the listed lines pass, every other line is blocked (gluten allergy and celiac note)`, () => {
+    for (const l of all) {
+      const want = PROBE_PASSES.has(l);
+      expect(blocked(l), l).toBe(!want);
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(!want);
+    }
+    for (const l of PROBE_PASSES) expect(all, `listed pass "${l}" is a probe line`).toContain(l);
+  });
+  it("the coordinator's must-pass lines that are not in the files", () => {
+    expectPass(["Gluten-free crackers or rice cakes", "Buckwheat groats", "Kasha", "Kasha: 50g", "Gluten-free oats (rolled or quick): 40g", "Plain Rice Cakes: 3 cake(s)", "Chickpea Flour Protein Pancakes with Banana"]);
+  });
+  it("other allergens read a line exactly as before (the gluten reading changes nothing else)", () => {
+    // spot checks: the full 9,018-comparison run against master is in the branch report
+    const lines = ["Optional: peanut butter", "Almond milk or oat milk", "Cheese (optional)", "Eggs if available", "Non-dairy milk", "Dairy-free cheese or regular cheese", "Feta crumbles: 30g"];
+    expect(lines.map((l) => checkLines([l], { allergies: ["dairy"] }).length)).toEqual([0, 0, 1, 0, 1, 1, 1]); // ("Non-dairy milk" reads as milk, as it does on master: unchanged here)
+    expect(checkLines(["Optional: peanut butter"], { allergies: ["peanut"] }).length).toBe(1);
+    expect(checkLines(["Eggs if available"], { allergies: ["egg"] }).length).toBe(1);
   });
 });
