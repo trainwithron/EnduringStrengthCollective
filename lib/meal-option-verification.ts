@@ -109,18 +109,20 @@ async function searchWithState(search: Search, words: string[], state: FoodState
     state === "dry" ? withWord("raw") : Promise.resolve([] as FoodHit[]),
   ]);
   // The food search's own order is the base search's; a food only the state's search found comes after it (the state word can match inside
-  // another word: "raw" is in "strawberry"), and the state rule, not the order, is what prefers it.
+  // another word: "raw" is in "strawberry"), by ten places at most, and the state rule, not the order, is what prefers it. A food both searches
+  // found keeps its better place.
   const found: { hits: FoodHit[]; offset: number }[] = [
     { hits: base, offset: 0 },
-    { hits: stated, offset: base.length },
-    { hits: statedRaw, offset: base.length },
+    { hits: stated, offset: Math.min(base.length, 10) },
+    { hits: statedRaw, offset: Math.min(base.length, 10) },
   ];
   const byId = new Map<number, Candidate>();
   for (const { hits, offset } of found) {
     hits.forEach((h, i) => {
       const c = candidateOf(h, offset + i, score);
       if (!c) return;
-      if (!byId.has(c.fdcId)) byId.set(c.fdcId, c);
+      const had = byId.get(c.fdcId);
+      if (!had || (had.rank ?? 0) > (c.rank ?? 0)) byId.set(c.fdcId, c);
     });
   }
   return [...byId.values()];

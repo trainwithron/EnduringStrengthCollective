@@ -187,7 +187,7 @@ export const MIN_CONFIDENT_MATCH_SCORE = 0.6;
 // not change the food ("gluten-free oats" are oats).
 const FILLER = new Set([
   "fillet", "fillets", "filet", "filets", "floret", "florets", "minced", "chopped", "diced", "sliced", "cubed", "halved", "quartered", "crumbled", "grated",
-  "shredded", "trimmed", "boneless", "fresh", "large", "medium", "small", "jumbo", "mini", "baby", "organic", "natural", "pure", "inch", "piece", "pieces",
+  "shredded", "trimmed", "boneless", "skinless", "fresh", "large", "medium", "small", "jumbo", "mini", "baby", "organic", "natural", "pure", "inch", "piece", "pieces",
   "chunk", "chunks", "strip", "strips", "cup", "cups", "tbsp", "tsp", "tablespoon", "tablespoons", "teaspoon", "teaspoons", "oz", "ounce", "ounces", "scoop",
   "scoops", "serving", "servings", "slice", "slices", "clove", "cloves", "pinch", "dash", "splash", "handful", "drizzle", "taste", "to", "for", "garnish",
   "approx", "about", "weight", "rinsed", "packed", "loosely", "heaping", "level", "ripe", "cold", "warm", "leftover", "homemade", "store", "bought",
@@ -237,7 +237,7 @@ const NO_USDA_RECORD = /\bseitan\b/i;
 export const DROPPABLE_WORDS = new Set([
   "fresh", "frozen", "organic", "natural", "mixed", "assorted", "large", "medium", "small", "jumbo", "baby", "mini", "thick", "thin",
   "red", "green", "yellow", "orange", "purple", "golden", "white", "skinless", "boneless", "lean", "extra", "plain", "unsweetened", "sweetened",
-  "lightly", "salted", "unsalted", "roasted", "grilled", "baked", "toasted", "steamed", "sauteed", "seared", "shredded", "sliced", "diced",
+  "bell", "lightly", "salted", "unsalted", "roasted", "grilled", "baked", "toasted", "steamed", "sauteed", "seared", "shredded", "sliced", "diced",
   "chopped", "cubed", "crumbled", "wild", "farmed", "atlantic", "pacific", "homemade", "classic", "regular", "pure", "raw", "cooked", "dry",
 ]);
 
@@ -259,9 +259,16 @@ export function searchWordsOf(name: string): string[] {
   if (NO_USDA_RECORD.test(name)) return [];
   // USDA says "whole milk" where a line says "full-fat".
   // The alias is read first, on the words as written ("Vegan Protein Powder" is a plant protein, not whey).
-  const base = aliasOf(name).replace(LABEL_PHRASES, " ").replace(/\bfull[- ]fat\b/gi, "whole");
+  // A cheese the line does not name ("shredded cheese", "Mexican blend") is read as cheddar, the most common one; the fat level stays as written.
+  const base = aliasOf(name)
+    .replace(LABEL_PHRASES, " ")
+    .replace(/\bfull[- ]fat\b/gi, "whole")
+    .replace(/\bmac\b(?=\s*(?:and|&|n|'n')\s*cheese)/gi, "macaroni")
+    .replace(/\b(?:shredded|grated|mexican(?: blend)?|blend(?:ed)?)\s+cheese\b|\bcheese\s+blend\b/gi, "cheddar cheese");
   const words = base
     .toLowerCase()
+    // "90/10" ground beef is the 90% lean record.
+    .replace(/\b(\d{2})\s*\/\s*\d{1,2}\b/g, " $1pct ")
     .replace(/(\d+)\s*%/g, " $1pct ")
     .replace(/[^a-z0-9\s]/g, " ")
     .split(/\s+/)
@@ -326,7 +333,7 @@ const BABY_FOOD = /\bbaby ?food\b|\bbabyfood\b|\btoddler\b|\binfant\b|\bstage \d
 // Words in a USDA name that make it a different dish or a processed form, unless the line asks for them.
 const PREP_WORDS: [RegExp, number][] = [
   // A part of the food, not the food ("Potatoes, boiled, cooked in skin, skin, without salt").
-  [/(?:^|, )(?:skin|skin only|peel|peels|seeds only|leaves)(?:,|$)/, 4],
+  [/(?:^|, )(?:skin|skin only|peel|peels|seeds only|leaves)(?:,|\s|$)/, 4],
   [/\b(?:pie|pudding|cookie|cookies|cake|cakes|ice cream|candies|candy|candied|dessert|frozen novelty|brownie|muffin|pastry|doughnut|sundae|split)\b/, 4],
   [/\b(?:sandwich|burger|pizza|casserole|soup|stew|chili|frozen meal|dinner|entree|salad|wrap|taco|burrito|sushi|omelet|omelette|fritter|patty|nuggets?|sticks|cake or patty)\b/, 3],
   [/\b(?:fried|breaded|coated|battered|glazed|sweetened|in syrup|heavy syrup|light syrup|creamed|deviled|benedict|pickled|scalloped|au gratin|with cheese)\b/, 3],
@@ -336,8 +343,11 @@ const PREP_WORDS: [RegExp, number][] = [
   [/\b(?:chips|crisps|nectar|drink|cocktail|beverage|smoothie|shake|bar|juice|cider|powder|flour|extract|leaves|peel|sprouts?)\b/, 2.5],
   [/\b(?:fat added|made with (?:oil|butter|margarine|lard)|cooked with (?:oil|butter|margarine)|ns as to fat|with added solution|fat added, ns as to fat type)\b/, 2],
   [/\bskin eaten\b|\bmeat and skin\b|\bskin \/ coating eaten\b|\blean and fat eaten\b|\bseparable lean and fat\b/, 2],
-  [/\b(?:restaurant|fast food|from fast food|frozen meal|school lunch|puerto rican style|mexican style|chinese|alaska native|apache|navajo|hopi|shoshone)\b/, 2],
+  [/\b(?:restaurant|fast food|from fast food|frozen meal|school lunch|puerto rican style|mexican style|chinese|alaska native|apache|navajo|hopi|shoshone|imported|australian|new zealand)\b/, 2],
   [/\b(?:nfs|ns as to form|not further specified)\b/, 0.75],
+  // A substitute or a flavoured product is another food ("Bacon, meatless" for bacon, "Soy milk, chocolate" for soy milk).
+  [/\b(?:meatless|imitation|vegetarian|meat substitute|substitute|analog)\b/, 4],
+  [/\b(?:chocolate|flavored|flavou?rs?)\b/, 2.5],
   [/\bwith\b/, 1],
 ];
 
@@ -354,6 +364,14 @@ const FOOD_WORDS = new Set(
     "fruit", "meat", "lamb", "veal", "jelly", "jam", "cracker",
   ].map(destem)
 );
+
+// Main foods a dish record can add (compared singular): meat, poultry, fish and the meat a "loaf" is made of.
+const MAIN_FOODS = new Set(
+  ["meat", "meats", "pork", "beef", "chicken", "turkey", "poultry", "fish", "tuna", "salmon", "shrimp", "seafood", "ham", "bacon", "sausage", "frankfurter", "lamb", "veal", "loaf", "meatball", "meatballs"].map(destem)
+);
+const COOKING_METHODS = ["boiled", "baked", "broiled", "grilled", "roasted", "steamed", "poached", "sauteed", "stewed", "braised", "mashed", "scrambled", "fried"];
+// A named preparation: another dish made of the food.
+const NAMED_PREPARATIONS = [/o'?brien/, /\bhash brown/, /\bmashed\b/, /\bau gratin\b/, /\bscalloped\b/, /\bfrench fried\b/, /\bfried\b/, /\bcandied\b/, /\bcreamed\b/, /\bstuffed\b/];
 
 // Fat level of a dairy food, as a line or a record names it. A line that names one never gets the other ("full-fat Greek yogurt" is never the
 // nonfat record), the same as a stated cooked or dry.
@@ -430,6 +448,12 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
     return others.some((w) => FOOD_WORDS.has(w));
   };
   const mixed = !lineIsMixed && mixedIn(desc) && (!plain || mixedIn(plain));
+  // A record that adds a main food the line did not name is a different dish, even when the line is a dish itself (second review, Nov 30:
+  // "Mac and cheese" was "Macaroni and cheese loaf, chicken, pork and beef", "Rice and beans" was "Beans and rice, with meat"): never
+  // priced for it, so a vegetarian or no-pork line never takes meat numbers. USDA's own cut words ("meat only", "lean meat") do not count.
+  const recordText = `${desc} ${plain}`.toLowerCase().replace(/\bmeat only\b|\blean meat\b|\bmeat and skin\b|\bluncheon meat\b|\blean and fat\b|\bseparable lean\b/g, " ");
+  const groupWords = groupFirst(firstSegment(desc)) ? new Set(lowerWords(firstSegment(desc))) : new Set<string>();
+  const addsMain = lowerWords(recordText.replace(/\bhot dogs?\b/g, " frankfurter ")).some((w) => MAIN_FOODS.has(w) && !q.has(w) && !groupWords.has(w));
   // Full-fat against nonfat (or the other way) is a different food.
   const wantFat = fatLevel(queryText);
   const hasFat = fatLevel(`${desc} ${plain}`);
@@ -443,6 +467,34 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
     prep += weight;
   }
   if (BRAND.test(desc)) prep += 3;
+  // A fat level the line names is preferred over a record that names none.
+  if (wantFat !== null && hasFat === null) prep += 2;
+  // A brand or a chain in brackets ("(EAS Soy Protein Powder)", "(Burger King)"): a product, not the plain food. USDA's own "(Includes foods
+  // for ...)" note is not one.
+  if (/\((?!Includes\b)[A-Z]/.test(desc)) prep += 3;
+  // A cooking word the line says prefers the plain record cooked that way ("Potatoes (boiled)" is boiled potatoes, never "Potatoes, o'brien");
+  // a line that says "cooked" prefers a record that says cooked ("Salmon (cooked)": the plain cooked fillet, not the baked dish with fat).
+  const lineMethods = COOKING_METHODS.filter((m) => new RegExp(`\\b${m}\\b`).test(queryText));
+  if (lineMethods.length > 0) {
+    if (lineMethods.some((m) => new RegExp(`\\b${m}\\b`).test(descLower))) prep -= 1;
+    if (NAMED_PREPARATIONS.some((p) => p.test(descLower) && !p.test(queryText))) prep += 2;
+  } else if (opts.stateStated && opts.state === "cooked" && /(?<!pre-)\bcooked\b/i.test(desc)) {
+    prep -= 1.5;
+    // Of the plain cooked fish records, the most common kind (Atlantic salmon) when the line names none.
+    if (/\batlantic\b/i.test(desc) && !/\batlantic\b/.test(queryText)) prep -= 0.6;
+  }
+  // Farmed fish is what a store sells unless the line says wild.
+  if (/\bfarm(?:ed| raised)\b/i.test(desc) && !/\bwild\b/.test(queryText)) prep -= 0.3;
+  // A lean share the line names ("90/10", "93% lean") is that record.
+  const shares = queryWords.filter((w) => /^\d{2}$/.test(w));
+  if (shares.length > 0 && !shares.every((n) => new RegExp(`\\b${n} ?%`).test(descLower))) prep += 3;
+  // The plainer record of two that both fit: every word of a longer name is a little more of something else ("Easy Mac type").
+  // USDA's own plain words ("no added fat", "without salt", "raw") do not count.
+  prep += 0.03 * lowerWords(desc.replace(/\b(?:no added fat|without salt|with salt|nfs|raw|cooked|unprepared|plain|fresh|includes foods for usda'?s food distribution program)\b/gi, " ")).length;
+  // FNDDS lists a food cooked with and without fat: the plain one unless the line says otherwise.
+  if (/\bno added fat\b/i.test(desc)) prep -= 0.5;
+  // An everyday food named by hand (it has a plain name: "Chicken breast, cooked (no skin)") is the record a person means.
+  if (plain) prep -= 0.5;
   // A line that asks for the skin wants the record with it.
   if (/\bskin[- ]?on\b|\bwith (?:the )?skin\b/.test(queryText) && /\bskinless\b|\bskin not eaten\b|\bmeat only\b/.test(`${desc} ${plain}`.toLowerCase())) prep += 2;
 
@@ -453,7 +505,7 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   const same = (a: FoodState | null, b: FoodState | null) => a === b || (grain && ((a === "raw" && b === "dry") || (a === "dry" && b === "raw")));
   const close = (a: FoodState, b: FoodState | null) => (a === "cooked" && b === "canned") || (a === "canned" && b === "cooked");
   // Baby food and infant formula are never what a meal line means ("Coconut Aminos" is not "Infant formula, amino acids").
-  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || fatConflict;
+  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || addsMain || fatConflict;
   let stateCost = 0;
   if (want) {
     if (same(want, has)) stateCost = 0;

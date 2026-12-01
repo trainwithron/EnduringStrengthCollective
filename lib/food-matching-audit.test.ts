@@ -192,7 +192,8 @@ describe("review fixes: a different food is never picked", () => {
     expect(searchWordsOf("Water chestnuts")).toEqual(["waterchestnuts"]);
   });
   it("only describing words may be dropped when the words together find nothing; never the food or its base", () => {
-    expect(droppableWordsOf(searchWordsOf("Turkey Breast (roasted, skinless)"))).toEqual(["skinless"]);
+    // "skinless" is not searched at all (most plain records do not say it; the skin rule reads the line's own words).
+    expect(searchWordsOf("Turkey Breast (roasted, skinless)")).toEqual(["turkey", "breast"]);
     expect(droppableWordsOf(searchWordsOf("Cooked green lentils"))).toEqual(["green"]);
     expect(droppableWordsOf(searchWordsOf("Mixed blueberries"))).toEqual(["mixed"]);
     for (const name of ["Beyond Burger", "Shirataki noodles", "Chickpea pasta (dry)", "Protein pasta (dry)", "Cherry tomatoes"]) {
@@ -215,5 +216,52 @@ describe("review fixes: a seasoning only when the seasoning is the food", () => 
     for (const [name, g] of [["Vanilla extract", 5], ["Garlic powder", 2], ["Salt and pepper", 2], ["Lime & Cilantro", null], ["Red pepper flakes", 1], ["Water", 250], ["Black coffee", 240]] as [string, number | null][]) {
       expect(isMinorIngredient(name, g), name).toBe(true);
     }
+  });
+});
+
+// Code Chat's second review (d6be6e31, 639 lines against the live tables).
+describe("second review fixes", () => {
+  it("a dish line never takes a record that adds meat or fish it did not name, and prefers the plain dish", () => {
+    const mac = cands(
+      "Macaroni and cheese loaf, chicken, pork and beef",
+      "Macaroni or noodles with cheese and meat",
+      "Macaroni or noodles with cheese and tuna",
+      "Macaroni or noodles with cheese and frankfurters or hot dogs",
+      "Macaroni or noodles with cheese, Easy Mac type",
+      "Macaroni or noodles with cheese"
+    );
+    expect(pick("Mac and cheese", mac)).toBe("Macaroni or noodles with cheese");
+    expect(pick("Mac and cheese", cands("Macaroni and cheese loaf, chicken, pork and beef"))).toBeNull();
+    expect(pick("Rice and beans", cands("Beans and rice, with meat", "Beans and white rice"))).toBe("Beans and white rice");
+    expect(pick("Rice and beans", cands("Beans and rice, with meat"))).toBeNull();
+    // USDA's cut words are not an added food: turkey breast "meat only" and deli "luncheon meat" stay turkey.
+    expect(pick("Turkey Breast", cands("Turkey, whole, breast, meat only, raw"))).toBe("Turkey, whole, breast, meat only, raw");
+    expect(pick("Deli turkey breast", cands("Turkey breast, low salt, prepackaged or deli, luncheon meat"))).toBe("Turkey breast, low salt, prepackaged or deli, luncheon meat");
+  });
+  it("a dish record whose foods are all named in the line is allowed", () => {
+    const peppers = cands("Peppers and onions, cooked, with meat", "Peppers and onions, cooked, no added fat");
+    expect(pick("Bell Peppers & Onions", peppers, "Bell Peppers & Onions, sautéed: 100g")).toBe("Peppers and onions, cooked, no added fat");
+    expect(droppableWordsOf(searchWordsOf("Bell Peppers and Onions"))).toEqual(["bell"]);
+  });
+  it("a plant protein powder is the plain protein mix, never a branded soy powder", () => {
+    const powders = cands("Nutritional powder mix (EAS Soy Protein Powder)", "Nutritional powder mix, protein, NFS", "Nutritional powder mix, protein, soy based, NFS");
+    expect(pick("Pea protein powder", powders)).toBe("Nutritional powder mix, protein, NFS");
+    expect(pick("Vegan Protein Powder", powders)).toBe("Nutritional powder mix, protein, NFS");
+  });
+  it("a stated cooking word prefers the plain record cooked that way; a stated 'cooked' the plain cooked record", () => {
+    const potatoes = cands("Potatoes, o'brien, home-prepared", "Potatoes, hash brown, home-prepared", "Potatoes, baked, flesh, without salt", "Potatoes, boiled, cooked in skin, flesh, without salt");
+    expect(pick("Potatoes", potatoes, "Potatoes (boiled): 300g")).toBe("Potatoes, boiled, cooked in skin, flesh, without salt");
+    const salmon = cands(["Fish, salmon, baked or broiled", "Salmon, cooked"], "Fish, salmon, Atlantic, farmed, cooked, dry heat");
+    expect(pick("Salmon", salmon, "Salmon (cooked): 150g")).toBe("Fish, salmon, Atlantic, farmed, cooked, dry heat");
+  });
+  it("the lean share the line names is that record; a cheese the line does not name is cheddar at the fat level it says", () => {
+    const beef = cands("Beef, ground, raw", "Beef, ground, 80% lean meat / 20% fat, raw", "Beef, ground, 90% lean meat / 10% fat, raw");
+    expect(searchWordsOf("Ground beef 90/10")).toEqual(["ground", "beef", "90"]);
+    expect(pick("Ground beef 90/10", beef)).toBe("Beef, ground, 90% lean meat / 10% fat, raw");
+    expect(pick("Ground beef (90% lean)", beef)).toBe("Beef, ground, 90% lean meat / 10% fat, raw");
+    const cheese = cands("Cheese, Swiss, reduced fat", "Cheese, Cheddar", "Cheese, Cheddar, reduced fat");
+    expect(searchWordsOf("Reduced-Fat Shredded Cheese")).toEqual(["reduced", "fat", "cheddar", "cheese"]);
+    expect(pick("Reduced-Fat Shredded Cheese", cheese)).toBe("Cheese, Cheddar, reduced fat");
+    expect(pick("Shredded cheese", cheese)).toBe("Cheese, Cheddar");
   });
 });
