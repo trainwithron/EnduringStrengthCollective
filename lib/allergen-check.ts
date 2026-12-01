@@ -41,7 +41,7 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
     // only "Crumble" is read in glutenWords.)
     "oatcake", "oatbran", "oatly", "steelcut", "groat",
     // compound oat foods, so a label closing the food covers its whole name ("Oat flour (certified gluten-free)")
-    "oat flour", "oat bran", "oat milk", "oat cream", "oat groat",
+    "oat flour", "oat bran", "oat milk", "oat cream", "oat groat", "steel cut oat", "steelcut oat", "flour tortilla",
     // crumbles, crisps and cobblers are made with flour or oats ("crumble the tofu" and feta crumbles are safe phrases). The longer terms let a label cover the whole dish name.
     "crumble", "crumble topping", "oat crumble", "apple crumble", "berry crumble", "fruit crumble", "streusel", "cobbler", "crumb topping",
     "apple crisp", "peach crisp", "pear crisp", "berry crisp", "fruit crisp", "cherry crisp", "rhubarb crisp", "plum crisp",
@@ -199,7 +199,8 @@ const DESCRIPTORS = new Set([
 const SMALL_WORDS = new Set([
   "the", "a", "an", "of", "to", "for", "it", "is", "are", "use", "add", "any", "some", "your", "as", "at", "be", "made", "prepared", "using", "from", "way", "works", "work", "too",
   "label", "check", "look", "contain", "contains", "cross", "contamination", "possible", "when", "where", "then", "also", "can", "you", "if", "about", "approx", "x", "t", "s", "or",
-  "and", "with", "per", "each", "serving", "servings", "portion", "only", "just", "toppings", "topping", "on", "top", "side",
+  "and", "with", "per", "each", "serving", "servings", "portion", "only", "just",
+  // ("topping", "top" and "side" are NOT small words: "gluten-free toppings" names a food, so that label never closes the food before it)
 ]);
 const isAmountWord = (w: string) => /^(?:\d+(?:[a-z]+)?|[a-z]?\d+[a-z]*|g|grams?|kg|oz|ounces?|ml|l|cups?|tbsp|tsp|tablespoons?|teaspoons?|slices?|scoops?|pieces?|pcs|handful)$/.test(w);
 

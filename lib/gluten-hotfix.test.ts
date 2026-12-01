@@ -179,3 +179,20 @@ describe("part-based labels: every line of the reviewer's three probe files", ()
     expect(checkLines(["Eggs if available"], { allergies: ["egg"] }).length).toBe(1);
   });
 });
+
+describe("review of d4b59cb6 (step A)", () => {
+  it("A1: a label on toppings (or a side) names a food, so it never closes the food before it", () => {
+    expectBlocked([
+      "Oatmeal with gluten-free toppings",
+      "Oatmeal topped with GF toppings",
+      "Oatmeal with a GF topping",
+      "Granola (gluten-free toppings)",
+      "Granola (gluten-free topping): 40g",
+      "Oats (GF side)",
+    ]);
+  });
+  it("steel-cut oats and a flour tortilla are one food each, so their own label covers them", () => {
+    expectPass(["Steel-cut oats (gluten-free): 40g", "Gluten-free steel-cut oats: 40g", "Steelcut oats (gluten-free): 40g", "Gluten-free flour tortilla (8 inch)", "Flour tortilla (gluten-free): 1"]);
+    expectBlocked(["Steel-cut oats: 40g", "Flour tortilla (8 inch)", "Gluten-free oats, steel-cut oats: 40g"]);
+  });
+});
