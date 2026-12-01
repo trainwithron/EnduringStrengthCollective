@@ -606,3 +606,36 @@ describe("more common foods, probe fixes (Code Chat on b3132346)", () => {
     expect(searchWordsOf("Gluten-free breadcrumbs")).toEqual(["bread", "crumbs", "plain"]);
   });
 });
+
+describe("more common foods, review fixes (Code Chat on 7f6704b6)", () => {
+  it("a dish that names another food is never priced as one of its parts: the aliases read the whole name", () => {
+    for (const name of ["Chicken sausage pasta", "Chicken fajita vegetables", "Chicken fajita veggies", "Quinoa and vegetable mix", "Rice and veggie mix", "Chicken stir fry vegetables", "Shrimp marinara", "Panko-crusted chicken"]) {
+      const words = searchWordsOf(name);
+      expect(words, name).not.toEqual(["turkey", "chicken", "sausage"]);
+      expect(words, name).not.toEqual(["mixed", "vegetables"]);
+      expect(words, name).not.toEqual(["asian", "fry", "vegetables"]);
+      expect(words, name).not.toEqual(["spaghetti", "sauce"]);
+      expect(words, name).not.toEqual(["bread", "crumbs", "plain"]);
+    }
+    // The single foods still read as before.
+    expect(searchWordsOf("Chicken breakfast sausage, cooked")).toEqual(["turkey", "chicken", "sausage"]);
+    expect(searchWordsOf("Chicken breakfast sausage (cooked)")).toEqual(["turkey", "chicken", "sausage"]);
+    expect(searchWordsOf("Chicken sausage patties")).toEqual(["turkey", "chicken", "sausage"]);
+    expect(searchWordsOf("Fajita veggie mix (bell peppers, onion, corn)")).toEqual(["mixed", "vegetables"]);
+    expect(searchWordsOf("Frozen stir-fry vegetables")).toEqual(["asian", "fry", "vegetables"]);
+    expect(searchWordsOf("Jarred marinara")).toEqual(["spaghetti", "sauce"]);
+    expect(searchWordsOf("Panko breadcrumbs")).toEqual(["bread", "crumbs", "plain"]);
+    expect(searchWordsOf("Cooked turkey breakfast sausage")).toEqual(["turkey", "sausage"]);
+  });
+  it("a tea sweetened with a zero-calorie sweetener is not sugared tea", () => {
+    for (const name of ["Iced tea (sweetened with stevia)", "Iced tea sweetened with Splenda", "Sweet tea (sugar-free)", "Iced tea with monk fruit"]) {
+      expect(searchWordsOf(name), name).not.toContain("sugar");
+    }
+    expect(isZeroCalorie("Iced tea (sweetened with stevia)")).toBe(true);
+    expect(searchWordsOf("Iced tea, sweetened")).toContain("sugar");
+  });
+  it("a plain or flavoured seltzer has no calories; a hard seltzer does", () => {
+    for (const name of ["Lime seltzer", "Flavored seltzer", "Flavoured sparkling water", "Lemon sparkling water"]) expect(isZeroCalorie(name), name).toBe(true);
+    for (const name of ["Hard seltzer", "Juice spritzer", "Tonic water"]) expect(isZeroCalorie(name), name).toBe(false);
+  });
+});
