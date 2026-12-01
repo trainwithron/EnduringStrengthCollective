@@ -23,7 +23,22 @@ const DIET_WORDS: [RegExp, string][] = [
 ];
 
 const FILLER =
-  /^(?:none|n\/a|na|nothing|restrictions?|allergies|allergy|preferences?|omnivore|eats everything|normal|no|n|a|please|thanks|thank you|ok|okay|everything|anything|all|food|foods|stuff|it|things|meals?)$/;
+  /^(?:none|n\/a|na|nothing|restrictions?|allergies|allergy|preferences?|omnivore|eats everything|normal|no|n|a|please|thanks|thank you|ok|okay|everything|anything|all|food|foods|stuff|it|things|meals?|eats?|eating|likes?|loves?|will eat|happy with|happy to eat)$/;
+// Saying a food is FINE, or a diet they no longer keep ("no problem with dairy", "fine with eggs", "doesn't mind fish", "not lactose intolerant", "no longer vegetarian", "used to be
+// vegan", "gluten free is not needed", "nothing off limits"): that piece makes no rule at all. Read per piece, so "fine with eggs but no dairy" still keeps dairy out. A tolerance word
+// that is itself negated ("dairy is not ok", "not fine with nuts") is not one.
+const TOLERANCE =
+  /(?:\b(?:is|are)|'s) (?:totally |completely |perfectly )?(?:fine|ok|okay|alright|all right)\b|\b(?:fine|ok|okay|alright|all right|good|happy) (?:with|eating|to eat)\b|\btolerates\b|\bno (?:problems?|issues?|trouble) with\b|\b(?:doesn'?t|does not|don'?t|do not|dont|doesnt) mind\b|\b(?:not|isn'?t|is not|aren'?t|are not|never been) (?:\w+ )?(?:intolerant|allergic|sensitive)\b|\bno longer (?:an? )?(?:vegan|vegetarian|pescatarian|keto|paleo|carnivore|plant based|allergic|intolerant)\b|\bused to be\b|\bnot (?:needed|necessary|required|an issue|a problem)\b|^nothing (?:is )?off limits$|\bcan (?:have|eat|do|tolerate)\b/;
+const NEGATED_TOLERANCE = /\b(?:not|isn'?t|aren'?t|never|no longer|can'?t|cannot|cant|doesn'?t|doesnt|don'?t|dont|won'?t)\s+(?:really\s+|always\s+)?(?:fine|ok|okay|alright|all right|tolerate|handle)\b/;
+const isTolerance = (frag: string) => TOLERANCE.test(frag) && !NEGATED_TOLERANCE.test(frag);
+// Targets for the macros, not foods ("keep it low carb", "high protein", "no added sugar"): no food rule (the coach sets macros elsewhere).
+const GOAL =
+  /^(?:(?:keeps?|makes?) it |go |goes |prefers? |wants? )?(?:low|lower|high|higher|less|more|moderate|reduced|no added|added) (?:carbs?|carbohydrates?|protein|fats?|calories?|kcal|sodium|salt|sugars?|fib(?:er|re))$/;
+// One shellfish named as out covers the words for the same animal, and each word's plural ("except shrimp" also leaves out "Garlic prawns").
+const SHELLFISH_SAME: Record<string, string[]> = {
+  shrimp: ["shrimp", "prawn"], shrimps: ["shrimp", "prawn"], prawn: ["prawn", "shrimp"], prawns: ["prawn", "shrimp"],
+  crabs: ["crab"], lobsters: ["lobster"], scallops: ["scallop"], mussels: ["mussel"], clams: ["clam"], oysters: ["oyster"],
+};
 // Who the note is about ("I'm", "she is", "client has"), before what they avoid or like: taken off so "she's allergic to shellfish" reads like "allergic to shellfish".
 const SUBJECT = /^(?:i'?m|i am|i have|i|he'?s|he is|he has|he|she'?s|she is|she has|she|they'?re|they are|they have|they|the client is|the client has|client is|client has|has(?: an?)?|is)\s+/;
 // The words that say a food is OUT, at the start of a piece. "to" in front is taken too ("needs to avoid shellfish", "prefers to skip red meat").
@@ -42,7 +57,10 @@ const LEAD = new RegExp(
       "stays? away from", "steers? clear of", "keeps? it", "skips?", "skipping", "cuts? out", "cutting out", "remove", "limits?", "limiting",
       "except(?: for)?", "other than", "apart from", "besides",
       "not a fan of", "not into", "sick of", "tired of", "hates?", "hated", "dislikes?",
-    ].join("|") +
+    ]
+      // the longest wording first, so "not a fan of" is taken whole, not as "not"
+      .sort((a, b) => b.length - a.length)
+      .join("|") +
     ")\\s+"
 );
 // Positive wording: what the client likes, not a restriction. "more chicken", "extra rice", "add salmon" and "lots of veggies" ask for MORE of a food: a like, never something avoided.
@@ -51,13 +69,13 @@ const LIKE_LEAD =
 // "likes to eat", "wants to have": the verb after the like-word.
 const LIKE_VERB = /^(?:to\s+)?(?:eat|have|try|get|see)?\s*/;
 const TRAIL =
-  /\s+(?:allergy|allergies|intolerant|intolerance|sensitive|sensitivity|free|diet|please|pls|anymore|any more|at all|makes? (?:her|him|them|me|us|my client) (?:sick|ill|bloated|break out)|upsets? (?:her|his|their|my|the) stomach|upsets? (?:her|him|them|me)|is out|are out|is a no)$/;
+  /\s+(?:allergy|allergies|intolerant|intolerance|sensitive|sensitivity|free|diet|please|pls|anymore|any more|at all|makes? (?:her|him|them|me|us|my client) (?:sick|ill|bloated|break out)|upsets? (?:her|his|their|my|the) stomach|upsets? (?:her|him|them|me)|is out|are out|is a no|(?:is|are) off limits|off limits)$/;
 // Any word that says a food is out, ANYWHERE in a piece ("has to avoid peanuts", "dairy makes her sick", "epipen for peanuts", "dairy-free"). A piece with one is never filed as a
 // like. "free range" is not one.
 const NEG_CUE =
-  /\b(?:no|not|never|without|avoid\w*|skip\w*|can'?t|cannot|cant|don'?t|dont|doesn'?t|doesnt|won'?t|allerg\w*|anaphyla\w*|epi ?pens?|intoleran\w*|tolerat\w*|sensitiv\w*|sick|stays? away|steers? clear|except|other than|apart from|besides|cuts? out|limit\w*|hates?|hated|dislikes?|celiac|coeliac|upsets?|problems?|reacts?|reaction)\b|[a-z] free\b(?! range)/;
-// "except", "other than", "but not": what comes after names foods that are out.
-const EXCEPT = /\b(?:except(?: for)?|other than|apart from|besides|but not)\b/;
+  /\b(?:no|not|never|without|avoid\w*|skip\w*|can'?t|cannot|cant|don'?t|dont|doesn'?t|doesnt|won'?t|allerg\w*|anaphyla\w*|epi ?pens?|intoleran\w*|tolerat\w*|sensitiv\w*|sick|stays? away|steers? clear|except|other than|apart from|besides|cuts? out|limit\w*|hates?|hated|dislikes?|celiac|coeliac|upsets?|problems?|reacts?|reaction|off limits|(?:anything|everything|all|whatever) but)\b|[a-z] free\b(?! range)/;
+// "except", "other than", "but not", "anything but": what comes after names foods that are out.
+const EXCEPT = /\b(?:except(?: for)?|other than|apart from|besides|but not|(?:anything|everything|all|whatever) but)\b/;
 // The words that NAME an allergen group (not one food in it), found anywhere in a longer piece ("keep it dairy", "dairy is a problem").
 const GROUP_WORDS = ["dairy", "gluten", "lactose", "wheat", "nut", "nuts", "tree nut", "tree nuts", "peanut", "peanuts", "egg", "eggs", "soy", "soya", "fish", "shellfish", "sesame"];
 
@@ -113,6 +131,7 @@ export function isRestrictionFragment(piece: string): boolean {
 }
 
 function restricts(frag: string): boolean {
+  if (isTolerance(frag) || GOAL.test(frag)) return false;
   if (LEAD.test(frag) || NEG_CUE.test(frag)) return true;
   if (DIET_WORDS.some(([re]) => re.test(frag)) || /^animal products?$/.test(frag)) return true;
   return CONDITIONS.some((c) => c.re.test(frag.replace(TRAIL, "").trim()));
@@ -148,9 +167,13 @@ export function rulesFromTypedText(text: string | null | undefined): TypedRules 
   const setDiet = (diet: string) => {
     if (strictness(diet) > strictness(out.dietType) || out.dietType === null) out.dietType = diet;
   };
+  // One shellfish named as out also leaves out its other names ("shrimp" and "prawn"), each in the singular so its plural matches too.
+  const addDislike = (d: string) => (SHELLFISH_SAME[d] ?? [d]).forEach((x) => dislikes.add(x));
   for (const piece of fragmentsOf(text)) {
     let frag = piece.text;
     let negated = piece.exception;
+    // "fine with eggs", "no longer vegetarian", "high protein": no food rule from this piece.
+    if (isTolerance(frag) || GOAL.test(frag)) continue;
     // "likes eggs, loves cheese, more chicken" is wording about what they enjoy: it boosts, it never restricts.
     if (!negated && LIKE_LEAD.test(frag)) {
       let liked = frag;
@@ -186,13 +209,13 @@ export function rulesFromTypedText(text: string | null | undefined): TypedRules 
     }
     for (let i = 0; i < 2; i++) frag = frag.replace(TRAIL, "").trim();
     frag = frag.replace(/^(?:any|all|the|a|an)\s+/, "").trim();
-    if (!frag || FILLER.test(frag)) continue;
+    if (!frag || FILLER.test(frag) || GOAL.test(frag)) continue;
     // "eats anything apart from eggs": the "eats anything" half names no food.
     if (!negated && /\b(?:anything|everything)\b/.test(frag)) continue;
     const condition = CONDITIONS.find((c) => c.re.test(frag));
     if (condition) {
       condition.allergies?.forEach((a) => allergies.add(a));
-      condition.dislikes?.forEach((d) => dislikes.add(d));
+      condition.dislikes?.forEach(addDislike);
       continue;
     }
     // "no animal products" is a vegan diet; "no meat" is the meat group (poultry and red meat, not fish), handled below as a group dislike.
@@ -206,7 +229,7 @@ export function rulesFromTypedText(text: string | null | undefined): TypedRules 
     // "likes fish but not salmon": salmon is out, the fish they like is not. Only for one food of a group the same sentence likes; a group named itself ("but no fish") stays the group.
     const liked = likedGroups.get(piece.chunk);
     if (negated && liked && keys.length > 0 && keys.every((k) => liked.has(k)) && allergyKeysOf([frag]).size === 0 && frag.length >= 3 && frag.length <= 40) {
-      dislikes.add(frag);
+      addDislike(frag);
       continue;
     }
     const named = keys.length > 0 ? keys : groupWordsIn(frag);
@@ -214,7 +237,7 @@ export function rulesFromTypedText(text: string | null | undefined): TypedRules 
       named.forEach((k) => allergies.add(k));
       continue;
     }
-    if (frag.length >= 3 && frag.length <= 40) dislikes.add(frag);
+    if (frag.length >= 3 && frag.length <= 40) addDislike(frag);
   }
   out.allergies = [...allergies];
   out.dislikes = [...dislikes];

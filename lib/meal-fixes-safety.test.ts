@@ -162,7 +162,9 @@ describe("fix 10: 'more X', 'extra X', 'add X' are likes", () => {
 
 // Code Chat's review of 5b0c5797 (H1-H4 and LOW): every phrasing through ALL THREE readers. `a` allergies, `d` dislikes, `diet`, `l` likes from the note reader; `kind` is where
 // "Rebuild with their requests" files the piece. The client retry saves a + d as foods avoided and l as likes, so a restriction can never land in its likes.
-type Row = { t: string; a?: string[]; d?: string[]; diet?: string; l?: string[]; kind: "restriction" | "favorite" };
+type Row = { t: string; a?: string[]; d?: string[]; diet?: string; l?: string[]; kind: "restriction" | "favorite" | "none" };
+// A piece that makes NO rule (a food said to be fine, a diet no longer kept, a macro goal): nothing from the note, nothing understood by the retry (so nothing is saved), not a restriction.
+const N = (t: string): Row => ({ t, kind: "none" });
 const R = (t: string, o: Omit<Row, "t" | "kind"> = {}): Row => ({ t, kind: "restriction", ...o });
 const F = (t: string, o: Omit<Row, "t" | "kind"> = {}): Row => ({ t, kind: "favorite", ...o });
 const PHRASES: Row[] = [
@@ -173,7 +175,7 @@ const PHRASES: Row[] = [
   R("prefers to skip red meat", { d: ["red meat"] }),
   R("prefers no dairy", { a: ["dairy"] }),
   // H2: except / other than / apart from / besides
-  R("loves seafood except shrimp", { d: ["shrimp"], l: ["seafood"] }),
+  R("loves seafood except shrimp", { d: ["prawn", "shrimp"], l: ["seafood"] }),
   R("likes everything except fish", { a: ["fish"] }),
   R("likes chicken other than wings", { d: ["wings"], l: ["chicken"] }),
   R("eats anything apart from eggs", { a: ["egg"] }),
@@ -235,6 +237,46 @@ const PHRASES: Row[] = [
   F("lots of veggies", { l: ["veggies"] }),
   F("wants to eat more fish", { l: ["fish"] }),
   F("loves Mexican food", { l: ["mexican food"] }),
+  // Re-review of b6672466. UNSAFE before: "anything but X" went to favorites whole.
+  R("anything but peanuts", { a: ["peanut"] }),
+  R("everything but dairy", { a: ["dairy"] }),
+  R("eats everything but fish", { a: ["fish"] }),
+  R("all but shellfish", { a: ["shellfish"] }),
+  R("anything other than eggs", { a: ["egg"] }),
+  R("everything besides soy", { a: ["soy"] }),
+  // a food said to be FINE makes no rule (the retry would have saved it as avoided)
+  N("no problem with dairy"),
+  N("dairy is fine"),
+  N("dairy's fine"),
+  N("fine with eggs"),
+  N("ok with nuts"),
+  N("doesn't mind fish"),
+  N("not lactose intolerant"),
+  N("isn't allergic to nuts"),
+  N("no issue with gluten"),
+  N("tolerates dairy"),
+  // a diet no longer kept is not the diet
+  N("no longer vegetarian"),
+  N("used to be vegan"),
+  // per piece: the restriction beside a tolerance still counts, and a negated tolerance is a restriction
+  R("fine with eggs but no dairy", { a: ["dairy"] }),
+  R("dairy is not ok", { a: ["dairy"] }),
+  R("not fine with nuts", { a: ["peanut", "tree nut"] }),
+  R("doesn't tolerate dairy", { a: ["dairy"] }),
+  R("can't tolerate gluten", { a: ["wheat or gluten"] }),
+  R("dairy is off limits", { a: ["dairy"] }),
+  R("no fish ok", { a: ["fish"] }),
+  // dead phrases
+  R("not a fan of spicy", { d: ["spicy"] }),
+  N("gluten free is not needed"),
+  N("nothing off limits"),
+  N("keep it low carb"),
+  N("high protein"),
+  N("no added sugar"),
+  // shellfish names
+  R("no prawns", { a: ["shellfish"] }),
+  R("likes seafood but not crab", { d: ["crab"], l: ["seafood"] }),
+  R("loves seafood except mussels", { d: ["mussel"], l: ["seafood"] }),
 ];
 
 describe("Code Chat review: every phrasing through the note, the client retry and the rebuild split", () => {
@@ -249,7 +291,8 @@ describe("Code Chat review: every phrasing through the note, the client retry an
       expect(note.likes, "likes").toEqual(row.l ?? []);
       // 2. the client retry: what it saves as liked never says a food is out, and every restriction is saved as avoided
       const retry = readRetryNote(row.t);
-      expect(retry.ok).toBe(true);
+      // a piece that makes no rule is "not understood": nothing is saved on their preferences
+      expect(retry.ok).toBe(row.kind !== "none");
       if (retry.ok) {
         expect(retry.likes).toEqual(row.l ?? []);
         for (const l of retry.likes) expect(isRestrictionFragment(l), `like "${l}"`).toBe(false);
@@ -266,6 +309,18 @@ describe("Code Chat review: every phrasing through the note, the client retry an
   }
   it("bare foods and cuisines asked for stay favorites", () => {
     for (const t of ["salmon", "Mexican", "quick breakfasts", "free range eggs", "steak and sweet potato"]) expect(splitRequests(t).restrictions, t).toBe("");
+  });
+  it("one shellfish named as out covers its other name and plurals: 'except shrimp' drops a prawn recipe", () => {
+    const rules = mergeRules({}, rulesFromTypedText("loves seafood except shrimp"));
+    expect(checkLines(["Garlic Prawns: 150 g"], rules).length).toBeGreaterThan(0);
+    expect(checkLines(["Shrimp Tacos"], rules).length).toBeGreaterThan(0);
+    expect(checkLines(["Seared Scallops: 150 g", "Salmon: 150 g"], rules)).toEqual([]);
+    const saved = readRetryNote("loves seafood except shrimp");
+    if (!saved.ok) throw new Error("not understood");
+    expect(checkLines(["Prawn stir fry"], rulesForRetry({ allergies: [], intolerances: [], dislikes: saved.dislikes, dietType: "omnivore" }, saved)).length).toBeGreaterThan(0);
+    const mussels = mergeRules({}, rulesFromTypedText("loves seafood except mussels"));
+    expect(checkLines(["Steamed mussels: 200 g"], mussels).length).toBeGreaterThan(0);
+    expect(checkLines(["Steamed mussel: 200 g"], mussels).length).toBeGreaterThan(0);
   });
 });
 
