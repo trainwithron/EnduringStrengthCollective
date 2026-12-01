@@ -11,6 +11,8 @@ import probe4Safe from "./fixtures/gluten-probe-4-safe.json";
 import probe5Unsafe from "./fixtures/gluten-probe-5-unsafe.json";
 import probe5Safe from "./fixtures/gluten-probe-5-safe.json";
 import probe5Products from "./fixtures/gluten-probe-5-products.json";
+import probe6Unsafe from "./fixtures/gluten-probe-6-unsafe.json";
+import probe6Safe from "./fixtures/gluten-probe-6-safe.json";
 
 const GLUTEN: FoodRules = { allergies: ["wheat or gluten"] };
 const CELIAC = mergeRules({}, rulesFromTypedText("celiac"));
@@ -219,6 +221,8 @@ const SAFE_LINES_BLOCKED_ON_PURPOSE = new Set([
   "Oat-free granola? no: Coconut chips: 20g",
   "Avocado toast on gluten-free bread",
   "Turkey wrap in a gluten-free tortilla",
+  // corn flakes are made with malt (barley), and the bracket names them without a label of their own
+  "Gluten-free cereal (corn flakes): 30g",
 ]);
 
 describe("strict labels: the reviewer's lines4 files", () => {
@@ -309,5 +313,33 @@ describe("the reviewer's lines5 files", () => {
       "Seitan: 100g",
       "Gluten-free seitan",
     ]);
+  });
+});
+
+// The reviewer's lines6 files (final probe of 3bb456fd): N1-N4 and the pre-existing holes. Every unsafe line is blocked; every everyday line passes.
+describe("the reviewer's lines6 files", () => {
+  it(`${(probe6Unsafe as string[]).length} unsafe lines are all blocked`, () => {
+    for (const l of probe6Unsafe as string[]) {
+      expect(blocked(l), l).toBe(true);
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(true);
+    }
+  });
+  it(`${(probe6Safe as string[]).length} everyday lines all pass`, () => {
+    for (const l of probe6Safe as string[]) {
+      expect(blocked(l), l).toBe(false);
+      expect(blocked(l, CELIAC), `${l} (celiac)`).toBe(false);
+    }
+  });
+  it("the safe pass rate across every safe file is at least 95%", () => {
+    const all = [...(probe6Safe as string[]), ...(probe5Safe as string[]), ...(probe5Products as string[]), ...(probe4Safe as string[])];
+    expect(all.filter((l) => !blocked(l)).length / all.length).toBeGreaterThanOrEqual(0.95);
+  });
+  it("N1: 'no X' drops X only in a line with no choice, condition or question", () => {
+    expectBlocked(["Chicken fajitas, with or without tortillas", "Burger, no bun if low-carb", "Eggs, no toast (or 1 slice if you like)", "Salad, no croutons? add some", "No-bread sandwich"]);
+    expectPass(["Grilled chicken salad, no croutons", "Burger patty, no bun, with lettuce", "Black bean burger, no bun"]);
+  });
+  it("N2: the crumb cover is for a plain crumb record only", () => {
+    expectBlocked(["Gluten-free breadcrumbs (matched: Bread, crumbs, dry, grated, seasoned)", "Gluten-free crumble (matched: Bread, crumbs)", "Gluten-free crumbs (matched: Crackers, saltines)"]);
+    expectPass(["Gluten-free breadcrumbs: 20g (matched: Bread, crumbs, dry, grated, plain)"]);
   });
 });
