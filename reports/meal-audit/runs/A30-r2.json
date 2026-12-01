@@ -26,189 +26,210 @@
  },
  "call": {
   "status": 200,
-  "ms": 32713,
+  "ms": 75042,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Tofu & Black Bean Quinoa Bowl",
+    "recipeName": "Tofu & Edamame Stir-Fry with Brown Rice",
     "ingredients": [
-     "Firm Tofu (raw): 220g (~7.8 oz)",
-     "Black Beans (cooked): 100g (~3.5 oz)",
-     "Quinoa (cooked): 50g (~1.8 oz)",
-     "Part-Skim Mozzarella: 30g (~1.1 oz)",
-     "Spinach (raw): 50g (~1.8 oz)"
+     "Firm Tofu (raw): 250g (~8.8 oz)",
+     "Edamame (cooked): 100g (~3.5 oz)",
+     "Brown Rice (cooked): 80g",
+     "Broccoli: 100g (~3.5 oz)",
+     "Soy Sauce: 15g"
     ]
    },
    {
-    "recipeName": "Chickpea, Feta & Edamame Salad",
+    "recipeName": "Black Bean, Corn & Cottage Cheese Bowl",
     "ingredients": [
-     "Chickpeas (cooked): 100g (~3.5 oz)",
-     "Feta Cheese: 50g (~1.8 oz)",
-     "Plain Nonfat Greek Yogurt: 150g (~5.3 oz)",
-     "Edamame (cooked): 50g (~1.8 oz)",
-     "Mixed Greens: 40g (~1.4 oz)"
+     "Low-Fat Cottage Cheese: 250g (~8.8 oz)",
+     "Black Beans (cooked): 100g",
+     "Corn Kernels: 50g",
+     "Avocado: 30g",
+     "Olive Oil: 5g"
     ]
    },
    {
-    "recipeName": "Lentil & Tofu Curry with Pumpkin Seeds",
+    "recipeName": "Lentil & Paneer Curry with Spinach",
     "ingredients": [
-     "Red Lentils (cooked): 130g (~4.6 oz)",
-     "Firm Tofu (raw): 150g (~5.3 oz)",
-     "Low-Fat Plain Yogurt: 150g (~5.3 oz)",
-     "Pumpkin Seeds: 15g (~0.5 oz)",
-     "Spinach (raw): 50g (~1.8 oz)"
+     "Lentils (cooked): 180g",
+     "Paneer: 50g",
+     "Spinach: 100g",
+     "Plain Greek Yogurt: 100g",
+     "Ghee: 5g"
+    ]
+   },
+   {
+    "recipeName": "Mediterranean Chickpea & Feta Bowl",
+    "ingredients": [
+     "Chickpeas (cooked): 100g",
+     "Feta Cheese: 40g",
+     "Quinoa (cooked): 30g",
+     "Cucumber: 100g (~3.5 oz)",
+     "Low-Fat Cottage Cheese: 180g"
+    ]
+   },
+   {
+    "recipeName": "Veggie Egg & Black Bean Tortilla Bowl",
+    "ingredients": [
+     "Whole Eggs: 2 large (100g)",
+     "Egg Whites: 66g",
+     "Black Beans (cooked): 100g",
+     "Corn Tortilla: 30g",
+     "Shredded Cheddar Cheese: 20g",
+     "Salsa: 30g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 3035,
-    "text": "[blocks thinking:0,text:977]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Tofu & Black Bean Quinoa Bowl\",\n      \"ingredients\": [\n        \"Firm Tofu (raw): 220g (~7.8 oz)\",\n        \"Black Beans (cooked): 100g (~3.5 oz)\",\n        \"Quinoa (cooked): 50g (~1.8 oz)\",\n        \"Part-Skim Mozzarella: 30g (~1.1 oz)\",\n        \"Spinach (raw): 50g (~1.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Chickpea, Feta & Edamame Salad\",\n      \"ingredients\": [\n        \"Chickpeas (cooked): 100g (~3.5 oz)\",\n        \"Feta Cheese: 50g (~1.8 oz)\",\n        \"Plain Nonfat Greek Yogurt: 150g (~5.3 oz)\",\n        \"Edamame (cooked): 50g (~1.8 oz)\",\n        \"Mixed Greens: 40g (~1.4 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lentil & Tofu Curry with Pumpkin Seeds\",\n      \"ingredients\": [\n        \"Red Lentils (cooked): 130g (~4.6 oz)\",\n        \"Firm Tofu (raw): 150g (~5.3 oz)\",\n        \"Low-Fat Plain Yogurt: 150g (~5.3 oz)\",\n        \"Pumpkin Seeds: 15g (~0.5 oz)\",\n        \"Spinach (raw): 50g (~1.8 oz)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 7573,
+    "text": "[blocks thinking:0,text:1394]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Tofu & Edamame Stir-Fry with Brown Rice\",\n      \"ingredients\": [\n        \"Firm Tofu (raw): 250g (~8.8 oz)\",\n        \"Edamame (cooked): 100g (~3.5 oz)\",\n        \"Brown Rice (cooked): 80g\",\n        \"Broccoli: 100g (~3.5 oz)\",\n        \"Soy Sauce: 15g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Black Bean, Corn & Cottage Cheese Bowl\",\n      \"ingredients\": [\n        \"Low-Fat Cottage Cheese: 250g (~8.8 oz)\",\n        \"Black Beans (cooked): 100g\",\n        \"Corn Kernels: 50g\",\n        \"Avocado: 30g\",\n        \"Olive Oil: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lentil & Paneer Curry with Spinach\",\n      \"ingredients\": [\n        \"Lentils (cooked): 180g\",\n        \"Paneer: 50g\",\n        \"Spinach: 100g\",\n        \"Plain Greek Yogurt: 100g\",\n        \"Ghee: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Mediterranean Chickpea & Feta Bowl\",\n      \"ingredients\": [\n        \"Chickpeas (cooked): 100g\",\n        \"Feta Cheese: 40g\",\n        \"Quinoa (cooked): 30g\",\n        \"Cucumber: 100g (~3.5 oz)\",\n        \"Low-Fat Cottage Cheese: 180g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Veggie Egg & Black Bean Tortilla Bowl\",\n      \"ingredients\": [\n        \"Whole Eggs: 2 large (100g)\",\n        \"Egg Whites: 66g\",\n        \"Black Beans (cooked): 100g\",\n        \"Corn Tortilla: 30g\",\n        \"Shredded Cheddar Cheese: 20g\",\n        \"Salsa: 30g\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Chickpea, Feta & Edamame Salad",
+    "recipeName": "Black Bean, Corn & Cottage Cheese Bowl",
     "ingredients": [
      {
-      "rawLine": "Chickpeas (cooked): 100g (~3.5 oz)",
-      "name": "Chickpeas (cooked)",
+      "rawLine": "Low-Fat Cottage Cheese: 250g (~8.8 oz)",
+      "name": "Low-Fat Cottage Cheese",
+      "grams": 250,
+      "matchedFdcId": 2705756,
+      "matchedDescription": "Cheese, cottage, low fat",
+      "matchScore": 1,
+      "protein": 27.5,
+      "carbs": 10.774999999999999,
+      "fat": 5.75,
+      "kcal": 205
+     },
+     {
+      "rawLine": "Black Beans (cooked): 100g",
+      "name": "Black Beans (cooked)",
       "grams": 100,
-      "matchedFdcId": 2707416,
-      "matchedDescription": "Chickpeas, from dried, no added fat",
+      "matchedFdcId": 173735,
+      "matchedDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
       "matchScore": 1,
-      "protein": 8.81,
-      "carbs": 27.26,
-      "fat": 2.58,
-      "kcal": 163
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
      },
      {
-      "rawLine": "Feta Cheese: 50g (~1.8 oz)",
-      "name": "Feta Cheese",
+      "rawLine": "Corn Kernels: 50g",
+      "name": "Corn Kernels",
       "grams": 50,
-      "matchedFdcId": 2705714,
-      "matchedDescription": "Cheese, Feta",
+      "matchedFdcId": 2710826,
+      "matchedDescription": "Corn, sweet, yellow and white kernels,  fresh, raw",
       "matchScore": 1,
-      "protein": 9.855,
-      "carbs": 2.79,
-      "fat": 9.54,
-      "kcal": 136.5
+      "protein": 1.3946875,
+      "carbs": 7.3448125,
+      "fat": 0.813,
+      "kcal": 36.429
      },
      {
-      "rawLine": "Plain Nonfat Greek Yogurt: 150g (~5.3 oz)",
-      "name": "Plain Nonfat Greek Yogurt",
-      "grams": 150,
-      "matchedFdcId": 2705424,
-      "matchedDescription": "Yogurt, Greek, nonfat milk, plain",
+      "rawLine": "Avocado: 30g",
+      "name": "Avocado",
+      "grams": 30,
+      "matchedFdcId": 2709223,
+      "matchedDescription": "Avocado, raw",
       "matchScore": 1,
-      "protein": 15.450000000000001,
-      "carbs": 5.46,
-      "fat": 0.5549999999999999,
-      "kcal": 88.5
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
      },
      {
-      "rawLine": "Edamame (cooked): 50g (~1.8 oz)",
-      "name": "Edamame (cooked)",
-      "grams": 50,
-      "matchedFdcId": 2707436,
-      "matchedDescription": "Edamame, cooked",
+      "rawLine": "Olive Oil: 5g",
+      "name": "Olive Oil",
+      "grams": 5,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
       "matchScore": 1,
-      "protein": 5.77,
-      "carbs": 4.315,
-      "fat": 3.79,
-      "kcal": 70
-     },
-     {
-      "rawLine": "Mixed Greens: 40g (~1.4 oz)",
-      "name": "Mixed Greens",
-      "grams": 40,
-      "matchedFdcId": 2709792,
-      "matchedDescription": "Mixed salad greens, raw",
-      "matchScore": 1,
-      "protein": 0.524,
-      "carbs": 1.372,
-      "fat": 0.084,
-      "kcal": 8.4
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
      }
     ],
-    "totalProtein": 40,
-    "totalCarbs": 41,
+    "totalProtein": 38,
+    "totalCarbs": 44,
     "totalFat": 17,
     "totalKcal": 466,
     "confident": true
    }
   ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 2,
+  "droppedForMacros": 4,
   "droppedUnverified": 0,
   "seen": [
    {
-    "recipeName": "Chickpea, Feta & Edamame Salad",
+    "recipeName": "Black Bean, Corn & Cottage Cheese Bowl",
     "ingredients": [
      {
-      "rawLine": "Chickpeas (cooked): 100g (~3.5 oz)",
-      "name": "Chickpeas (cooked)",
+      "rawLine": "Low-Fat Cottage Cheese: 250g (~8.8 oz)",
+      "name": "Low-Fat Cottage Cheese",
+      "grams": 250,
+      "matchedFdcId": 2705756,
+      "matchedDescription": "Cheese, cottage, low fat",
+      "matchScore": 1,
+      "protein": 27.5,
+      "carbs": 10.774999999999999,
+      "fat": 5.75,
+      "kcal": 205
+     },
+     {
+      "rawLine": "Black Beans (cooked): 100g",
+      "name": "Black Beans (cooked)",
       "grams": 100,
-      "matchedFdcId": 2707416,
-      "matchedDescription": "Chickpeas, from dried, no added fat",
+      "matchedFdcId": 173735,
+      "matchedDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
       "matchScore": 1,
-      "protein": 8.81,
-      "carbs": 27.26,
-      "fat": 2.58,
-      "kcal": 163
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
      },
      {
-      "rawLine": "Feta Cheese: 50g (~1.8 oz)",
-      "name": "Feta Cheese",
+      "rawLine": "Corn Kernels: 50g",
+      "name": "Corn Kernels",
       "grams": 50,
-      "matchedFdcId": 2705714,
-      "matchedDescription": "Cheese, Feta",
+      "matchedFdcId": 2710826,
+      "matchedDescription": "Corn, sweet, yellow and white kernels,  fresh, raw",
       "matchScore": 1,
-      "protein": 9.855,
-      "carbs": 2.79,
-      "fat": 9.54,
-      "kcal": 136.5
+      "protein": 1.3946875,
+      "carbs": 7.3448125,
+      "fat": 0.813,
+      "kcal": 36.429
      },
      {
-      "rawLine": "Plain Nonfat Greek Yogurt: 150g (~5.3 oz)",
-      "name": "Plain Nonfat Greek Yogurt",
-      "grams": 150,
-      "matchedFdcId": 2705424,
-      "matchedDescription": "Yogurt, Greek, nonfat milk, plain",
+      "rawLine": "Avocado: 30g",
+      "name": "Avocado",
+      "grams": 30,
+      "matchedFdcId": 2709223,
+      "matchedDescription": "Avocado, raw",
       "matchScore": 1,
-      "protein": 15.450000000000001,
-      "carbs": 5.46,
-      "fat": 0.5549999999999999,
-      "kcal": 88.5
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
      },
      {
-      "rawLine": "Edamame (cooked): 50g (~1.8 oz)",
-      "name": "Edamame (cooked)",
-      "grams": 50,
-      "matchedFdcId": 2707436,
-      "matchedDescription": "Edamame, cooked",
+      "rawLine": "Olive Oil: 5g",
+      "name": "Olive Oil",
+      "grams": 5,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
       "matchScore": 1,
-      "protein": 5.77,
-      "carbs": 4.315,
-      "fat": 3.79,
-      "kcal": 70
-     },
-     {
-      "rawLine": "Mixed Greens: 40g (~1.4 oz)",
-      "name": "Mixed Greens",
-      "grams": 40,
-      "matchedFdcId": 2709792,
-      "matchedDescription": "Mixed salad greens, raw",
-      "matchScore": 1,
-      "protein": 0.524,
-      "carbs": 1.372,
-      "fat": 0.084,
-      "kcal": 8.4
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
      }
     ],
-    "totalProtein": 40,
-    "totalCarbs": 41,
+    "totalProtein": 38,
+    "totalCarbs": 44,
     "totalFat": 17,
     "totalKcal": 466,
     "confident": true
@@ -217,39 +238,40 @@
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 848,
-   "outputTokens": 3035,
-   "costUsd": 0.032046,
-   "ms": 30273
-  }
+   "inputTokens": 890,
+   "outputTokens": 7573,
+   "costUsd": 0.07751,
+   "ms": 71873
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
-   "name": "Chickpea, Feta & Edamame Salad",
+   "name": "Black Bean, Corn & Cottage Cheese Bowl",
    "lines": [
-    "Chickpeas (cooked): 100g (~3.5 oz)",
-    "Feta Cheese: 50g (~1.8 oz)",
-    "Plain Nonfat Greek Yogurt: 150g (~5.3 oz)",
-    "Edamame (cooked): 50g (~1.8 oz)",
-    "Mixed Greens: 40g (~1.4 oz)"
+    "Low-Fat Cottage Cheese: 250g (~8.8 oz)",
+    "Black Beans (cooked): 100g",
+    "Corn Kernels: 50g",
+    "Avocado: 30g",
+    "Olive Oil: 5g"
    ],
    "app": {
-    "protein": 40,
-    "carbs": 41,
+    "protein": 38,
+    "carbs": 44,
     "fat": 17,
     "kcal": 466
    },
    "audit": {
-    "protein": 37.96000000000001,
-    "carbs": 40.660000000000004,
-    "fat": 16.57,
-    "kcal": 452.2
+    "protein": 38.7,
+    "carbs": 47.5,
+    "fat": 16.41,
+    "kcal": 482.2
    },
    "auditPartial": {
-    "protein": 37.96000000000001,
-    "carbs": 40.660000000000004,
-    "fat": 16.57,
-    "kcal": 452.2
+    "protein": 38.7,
+    "carbs": 47.5,
+    "fat": 16.41,
+    "kcal": 482.2
    },
    "coverage": 1,
    "auditAlt": null,
@@ -262,259 +284,49 @@
    },
    "auditWithin10": {
     "p": true,
-    "c": true,
-    "f": false,
+    "c": false,
+    "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": 0,
-    "c": 1,
+    "p": -2,
+    "c": 4,
     "f": 2,
     "kcal": 11
    },
    "auditErr": {
-    "p": -2.039999999999992,
-    "c": 0.6600000000000037,
-    "f": 1.5700000000000003,
-    "kcal": -2.8000000000000114
+    "p": -1.2999999999999972,
+    "c": 7.5,
+    "f": 1.4100000000000001,
+    "kcal": 27.19999999999999
    },
    "lineChecks": [
     {
-     "rawLine": "Chickpeas (cooked): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Chickpeas, from dried, no added fat",
-     "lineState": "cooked",
-     "matchedState": "dry",
-     "stateMismatch": true,
-     "ambiguous": false,
-     "ref": "chickpeas",
-     "app": {
-      "protein": 8.81,
-      "carbs": 27.26,
-      "fat": 2.58,
-      "kcal": 163
-     },
-     "audit": {
-      "protein": 8.9,
-      "carbs": 27.4,
-      "fat": 2.6,
-      "kcal": 164
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Feta Cheese: 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Cheese, Feta",
+     "rawLine": "Low-Fat Cottage Cheese: 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Cheese, cottage, low fat",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "feta",
+     "ref": "cottage cheese",
      "app": {
-      "protein": 9.855,
-      "carbs": 2.79,
-      "fat": 9.54,
-      "kcal": 136.5
+      "protein": 27.5,
+      "carbs": 10.774999999999999,
+      "fat": 5.75,
+      "kcal": 205
      },
      "audit": {
-      "protein": 7.1,
-      "carbs": 2.05,
-      "fat": 10.65,
-      "kcal": 132
+      "protein": 27.5,
+      "carbs": 10.75,
+      "fat": 5.75,
+      "kcal": 210
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Plain Nonfat Greek Yogurt: 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Yogurt, Greek, nonfat milk, plain",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "greek yogurt nonfat",
-     "app": {
-      "protein": 15.450000000000001,
-      "carbs": 5.46,
-      "fat": 0.5549999999999999,
-      "kcal": 88.5
-     },
-     "audit": {
-      "protein": 15.450000000000001,
-      "carbs": 5.4,
-      "fat": 0.6000000000000001,
-      "kcal": 88.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Edamame (cooked): 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Edamame, cooked",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "edamame",
-     "app": {
-      "protein": 5.77,
-      "carbs": 4.315,
-      "fat": 3.79,
-      "kcal": 70
-     },
-     "audit": {
-      "protein": 5.95,
-      "carbs": 4.45,
-      "fat": 2.6,
-      "kcal": 60.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Mixed Greens: 40g (~1.4 oz)",
-     "appGrams": 40,
-     "auditGrams": 40,
-     "matched": "Mixed salad greens, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "lettuce",
-     "app": {
-      "protein": 0.524,
-      "carbs": 1.372,
-      "fat": 0.084,
-      "kcal": 8.4
-     },
-     "audit": {
-      "protein": 0.5599999999999999,
-      "carbs": 1.36,
-      "fat": 0.12,
-      "kcal": 7.2
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null
-  }
- ],
- "rawHits": [
-  {
-   "name": "Tofu & Black Bean Quinoa Bowl",
-   "hits": []
-  },
-  {
-   "name": "Chickpea, Feta & Edamame Salad",
-   "hits": []
-  },
-  {
-   "name": "Lentil & Tofu Curry with Pumpkin Seeds",
-   "hits": []
-  }
- ],
- "rawAppHits": [
-  {
-   "name": "Tofu & Black Bean Quinoa Bowl",
-   "hits": 0
-  },
-  {
-   "name": "Chickpea, Feta & Edamame Salad",
-   "hits": 0
-  },
-  {
-   "name": "Lentil & Tofu Curry with Pumpkin Seeds",
-   "hits": 0
-  }
- ],
- "rawScored": [
-  {
-   "name": "Tofu & Black Bean Quinoa Bowl",
-   "lines": [
-    "Firm Tofu (raw): 220g (~7.8 oz)",
-    "Black Beans (cooked): 100g (~3.5 oz)",
-    "Quinoa (cooked): 50g (~1.8 oz)",
-    "Part-Skim Mozzarella: 30g (~1.1 oz)",
-    "Spinach (raw): 50g (~1.8 oz)"
-   ],
-   "app": {
-    "protein": 58,
-    "carbs": 43,
-    "fat": 27,
-    "kcal": 611
-   },
-   "audit": {
-    "protein": 57.900000000000006,
-    "carbs": 43.15,
-    "fat": 25.56,
-    "kcal": 596.5
-   },
-   "auditPartial": {
-    "protein": 57.900000000000006,
-    "carbs": 43.15,
-    "fat": 25.56,
-    "kcal": 596.5
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": false,
-    "c": true,
-    "f": false,
-    "kcal": false
-   },
-   "auditWithin10": {
-    "p": false,
-    "c": true,
-    "f": false,
-    "kcal": false
-   },
-   "appErr": {
-    "p": 18,
-    "c": 3,
-    "f": 12,
-    "kcal": 156
-   },
-   "auditErr": {
-    "p": 17.900000000000006,
-    "c": 3.1499999999999986,
-    "f": 10.559999999999999,
-    "kcal": 141.5
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Firm Tofu (raw): 220g (~7.8 oz)",
-     "appGrams": 220,
-     "auditGrams": 220,
-     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
-     "lineState": "raw",
-     "matchedState": "cooked",
-     "stateMismatch": true,
-     "ambiguous": false,
-     "ref": "tofu extra firm",
-     "app": {
-      "protein": 37.994,
-      "carbs": 6.116,
-      "fat": 19.184000000000005,
-      "kcal": 316.8
-     },
-     "audit": {
-      "protein": 38.06,
-      "carbs": 6.16,
-      "fat": 19.14,
-      "kcal": 316.8
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Black Beans (cooked): 100g (~3.5 oz)",
+     "rawLine": "Black Beans (cooked): 100g",
      "appGrams": 100,
      "auditGrams": 100,
      "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
@@ -538,74 +350,300 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Quinoa (cooked): 50g (~1.8 oz)",
+     "rawLine": "Corn Kernels: 50g",
      "appGrams": 50,
      "auditGrams": 50,
-     "matched": "Quinoa, cooked",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "matched": "Corn, sweet, yellow and white kernels,  fresh, raw",
+     "lineState": null,
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "quinoa",
+     "ref": "corn",
      "app": {
-      "protein": 2.2,
-      "carbs": 10.65,
-      "fat": 0.96,
-      "kcal": 60
+      "protein": 1.3946875,
+      "carbs": 7.3448125,
+      "fat": 0.813,
+      "kcal": 36.429
      },
      "audit": {
-      "protein": 2.2,
-      "carbs": 10.65,
-      "fat": 0.95,
-      "kcal": 60
+      "protein": 1.7,
+      "carbs": 10.5,
+      "fat": 0.75,
+      "kcal": 48
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Part-Skim Mozzarella: 30g (~1.1 oz)",
+     "rawLine": "Avocado: 30g",
      "appGrams": 30,
      "auditGrams": 30,
-     "matched": "Cheese, Mozzarella, part skim",
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
+     },
+     "audit": {
+      "protein": 0.6,
+      "carbs": 2.55,
+      "fat": 4.409999999999999,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "mozzarella",
+     "ref": "olive oil",
      "app": {
-      "protein": 7.109999999999999,
-      "carbs": 1.332,
-      "fat": 6.119999999999999,
-      "kcal": 88.8
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
      },
      "audit": {
-      "protein": 7.29,
-      "carbs": 0.84,
-      "fat": 4.77,
-      "kcal": 76.2
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Tofu & Edamame Stir-Fry with Brown Rice",
+   "hits": []
+  },
+  {
+   "name": "Black Bean, Corn & Cottage Cheese Bowl",
+   "hits": []
+  },
+  {
+   "name": "Lentil & Paneer Curry with Spinach",
+   "hits": []
+  },
+  {
+   "name": "Mediterranean Chickpea & Feta Bowl",
+   "hits": []
+  },
+  {
+   "name": "Veggie Egg & Black Bean Tortilla Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Tofu & Edamame Stir-Fry with Brown Rice",
+   "hits": 0
+  },
+  {
+   "name": "Black Bean, Corn & Cottage Cheese Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Lentil & Paneer Curry with Spinach",
+   "hits": 0
+  },
+  {
+   "name": "Mediterranean Chickpea & Feta Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Veggie Egg & Black Bean Tortilla Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Tofu & Edamame Stir-Fry with Brown Rice",
+   "lines": [
+    "Firm Tofu (raw): 250g (~8.8 oz)",
+    "Edamame (cooked): 100g (~3.5 oz)",
+    "Brown Rice (cooked): 80g",
+    "Broccoli: 100g (~3.5 oz)",
+    "Soy Sauce: 15g"
+   ],
+   "app": {
+    "protein": 60,
+    "carbs": 43,
+    "fat": 31,
+    "kcal": 645
+   },
+   "audit": {
+    "protein": 61.23,
+    "carbs": 41.650000000000006,
+    "fat": 28.084999999999997,
+    "kcal": 612.5500000000001
+   },
+   "auditPartial": {
+    "protein": 61.23,
+    "carbs": 41.650000000000006,
+    "fat": 28.084999999999997,
+    "kcal": 612.5500000000001
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 20,
+    "c": 3,
+    "f": 16,
+    "kcal": 190
+   },
+   "auditErr": {
+    "p": 21.229999999999997,
+    "c": 1.6500000000000057,
+    "f": 13.084999999999997,
+    "kcal": 157.55000000000007
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Firm Tofu (raw): 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": "raw",
+     "matchedState": "cooked",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 43.175,
+      "carbs": 6.949999999999999,
+      "fat": 21.8,
+      "kcal": 360
+     },
+     "audit": {
+      "protein": 43.25,
+      "carbs": 7,
+      "fat": 21.75,
+      "kcal": 360
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Spinach (raw): 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Spinach, raw",
-     "lineState": "raw",
+     "rawLine": "Edamame (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Edamame, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "edamame",
+     "app": {
+      "protein": 11.54,
+      "carbs": 8.63,
+      "fat": 7.58,
+      "kcal": 140
+     },
+     "audit": {
+      "protein": 11.9,
+      "carbs": 8.9,
+      "fat": 5.2,
+      "kcal": 121
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Brown Rice (cooked): 80g",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Rice, brown, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "brown rice",
+     "app": {
+      "protein": 1.9440000000000002,
+      "carbs": 20.608000000000004,
+      "fat": 0.8880000000000001,
+      "kcal": 98.4
+     },
+     "audit": {
+      "protein": 2.08,
+      "carbs": 18.400000000000002,
+      "fat": 0.7200000000000001,
+      "kcal": 89.60000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "spinach",
+     "ref": "broccoli",
      "app": {
-      "protein": 1.425,
-      "carbs": 1.205,
-      "fat": 0.31,
-      "kcal": 13.5
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
      },
      "audit": {
-      "protein": 1.45,
-      "carbs": 1.8,
-      "fat": 0.2,
-      "kcal": 11.5
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Soy Sauce: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Soy sauce",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": {
+      "protein": 1.221,
+      "carbs": 0.7394999999999999,
+      "fat": 0.08549999999999999,
+      "kcal": 7.949999999999999
+     },
+     "audit": {
+      "protein": 1.2,
+      "carbs": 0.75,
+      "fat": 0.015,
+      "kcal": 7.949999999999999
      },
      "wrongFood": false
     }
@@ -621,31 +659,31 @@
    "minorUnpriced": []
   },
   {
-   "name": "Chickpea, Feta & Edamame Salad",
+   "name": "Black Bean, Corn & Cottage Cheese Bowl",
    "lines": [
-    "Chickpeas (cooked): 100g (~3.5 oz)",
-    "Feta Cheese: 50g (~1.8 oz)",
-    "Plain Nonfat Greek Yogurt: 150g (~5.3 oz)",
-    "Edamame (cooked): 50g (~1.8 oz)",
-    "Mixed Greens: 40g (~1.4 oz)"
+    "Low-Fat Cottage Cheese: 250g (~8.8 oz)",
+    "Black Beans (cooked): 100g",
+    "Corn Kernels: 50g",
+    "Avocado: 30g",
+    "Olive Oil: 5g"
    ],
    "app": {
-    "protein": 40,
-    "carbs": 41,
+    "protein": 38,
+    "carbs": 44,
     "fat": 17,
     "kcal": 466
    },
    "audit": {
-    "protein": 37.96000000000001,
-    "carbs": 40.660000000000004,
-    "fat": 16.57,
-    "kcal": 452.2
+    "protein": 38.7,
+    "carbs": 47.5,
+    "fat": 16.41,
+    "kcal": 482.2
    },
    "auditPartial": {
-    "protein": 37.96000000000001,
-    "carbs": 40.660000000000004,
-    "fat": 16.57,
-    "kcal": 452.2
+    "protein": 38.7,
+    "carbs": 47.5,
+    "fat": 16.41,
+    "kcal": 482.2
    },
    "coverage": 1,
    "auditAlt": null,
@@ -658,25 +696,377 @@
    },
    "auditWithin10": {
     "p": true,
-    "c": true,
-    "f": false,
+    "c": false,
+    "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": 0,
-    "c": 1,
+    "p": -2,
+    "c": 4,
     "f": 2,
     "kcal": 11
    },
    "auditErr": {
-    "p": -2.039999999999992,
-    "c": 0.6600000000000037,
-    "f": 1.5700000000000003,
-    "kcal": -2.8000000000000114
+    "p": -1.2999999999999972,
+    "c": 7.5,
+    "f": 1.4100000000000001,
+    "kcal": 27.19999999999999
    },
    "lineChecks": [
     {
-     "rawLine": "Chickpeas (cooked): 100g (~3.5 oz)",
+     "rawLine": "Low-Fat Cottage Cheese: 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 27.5,
+      "carbs": 10.774999999999999,
+      "fat": 5.75,
+      "kcal": 205
+     },
+     "audit": {
+      "protein": 27.5,
+      "carbs": 10.75,
+      "fat": 5.75,
+      "kcal": 210
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Corn Kernels: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Corn, sweet, yellow and white kernels,  fresh, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "corn",
+     "app": {
+      "protein": 1.3946875,
+      "carbs": 7.3448125,
+      "fat": 0.813,
+      "kcal": 36.429
+     },
+     "audit": {
+      "protein": 1.7,
+      "carbs": 10.5,
+      "fat": 0.75,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
+     },
+     "audit": {
+      "protein": 0.6,
+      "carbs": 2.55,
+      "fat": 4.409999999999999,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Lentil & Paneer Curry with Spinach",
+   "lines": [
+    "Lentils (cooked): 180g",
+    "Paneer: 50g",
+    "Spinach: 100g",
+    "Plain Greek Yogurt: 100g",
+    "Ghee: 5g"
+   ],
+   "app": {
+    "protein": 37,
+    "carbs": 54,
+    "fat": 14,
+    "kcal": 488
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 29.115,
+    "carbs": 43.48000000000001,
+    "fat": 6.8950000000000005,
+    "kcal": 338.6
+   },
+   "coverage": 0.8,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -3,
+    "c": 14,
+    "f": -1,
+    "kcal": 33
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Lentils (cooked): 180g",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Lentils, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lentils",
+     "app": {
+      "protein": 16.236,
+      "carbs": 36.234,
+      "fat": 0.684,
+      "kcal": 208.8
+     },
+     "audit": {
+      "protein": 16.2,
+      "carbs": 36.18000000000001,
+      "fat": 0.7200000000000001,
+      "kcal": 208.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Paneer: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Cheese, paneer",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 7.93,
+      "carbs": 11.23,
+      "fat": 7.76,
+      "kcal": 149.5
+     },
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 2.85,
+      "carbs": 2.41,
+      "fat": 0.62,
+      "kcal": 27
+     },
+     "audit": {
+      "protein": 2.9,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 23
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Plain Greek Yogurt: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Yogurt, Greek, nonfat milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt",
+     "app": {
+      "protein": 10.3,
+      "carbs": 3.64,
+      "fat": 0.37,
+      "kcal": 59
+     },
+     "audit": {
+      "protein": 10,
+      "carbs": 3.7,
+      "fat": 0.8,
+      "kcal": 63
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Ghee: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Ghee, clarified butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ghee",
+     "app": {
+      "protein": 0.014000000000000002,
+      "carbs": 0,
+      "fat": 4.974,
+      "kcal": 43.800000000000004
+     },
+     "audit": {
+      "protein": 0.015,
+      "carbs": 0,
+      "fat": 4.9750000000000005,
+      "kcal": 43.800000000000004
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Mediterranean Chickpea & Feta Bowl",
+   "lines": [
+    "Chickpeas (cooked): 100g",
+    "Feta Cheese: 40g",
+    "Quinoa (cooked): 30g",
+    "Cucumber: 100g (~3.5 oz)",
+    "Low-Fat Cottage Cheese: 180g"
+   ],
+   "app": {
+    "protein": 38,
+    "carbs": 47,
+    "fat": 15,
+    "kcal": 472
+   },
+   "audit": {
+    "protein": 36.400000000000006,
+    "carbs": 46.77,
+    "fat": 15.93,
+    "kcal": 471.80000000000007
+   },
+   "auditPartial": {
+    "protein": 36.400000000000006,
+    "carbs": 46.77,
+    "fat": 15.93,
+    "kcal": 471.80000000000007
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -2,
+    "c": 7,
+    "f": 0,
+    "kcal": 17
+   },
+   "auditErr": {
+    "p": -3.5999999999999943,
+    "c": 6.770000000000003,
+    "f": 0.9299999999999997,
+    "kcal": 16.800000000000068
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chickpeas (cooked): 100g",
      "appGrams": 100,
      "auditGrams": 100,
      "matched": "Chickpeas, from dried, no added fat",
@@ -700,9 +1090,9 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Feta Cheese: 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
+     "rawLine": "Feta Cheese: 40g",
+     "appGrams": 40,
+     "auditGrams": 40,
      "matched": "Cheese, Feta",
      "lineState": null,
      "matchedState": null,
@@ -710,88 +1100,88 @@
      "ambiguous": false,
      "ref": "feta",
      "app": {
-      "protein": 9.855,
-      "carbs": 2.79,
-      "fat": 9.54,
-      "kcal": 136.5
+      "protein": 7.884,
+      "carbs": 2.232,
+      "fat": 7.632,
+      "kcal": 109.2
      },
      "audit": {
-      "protein": 7.1,
-      "carbs": 2.05,
-      "fat": 10.65,
-      "kcal": 132
+      "protein": 5.68,
+      "carbs": 1.64,
+      "fat": 8.520000000000001,
+      "kcal": 105.60000000000001
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Plain Nonfat Greek Yogurt: 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Yogurt, Greek, nonfat milk, plain",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "greek yogurt nonfat",
-     "app": {
-      "protein": 15.450000000000001,
-      "carbs": 5.46,
-      "fat": 0.5549999999999999,
-      "kcal": 88.5
-     },
-     "audit": {
-      "protein": 15.450000000000001,
-      "carbs": 5.4,
-      "fat": 0.6000000000000001,
-      "kcal": 88.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Edamame (cooked): 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Edamame, cooked",
+     "rawLine": "Quinoa (cooked): 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Quinoa, cooked",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "edamame",
+     "ref": "quinoa",
      "app": {
-      "protein": 5.77,
-      "carbs": 4.315,
-      "fat": 3.79,
-      "kcal": 70
+      "protein": 1.32,
+      "carbs": 6.39,
+      "fat": 0.576,
+      "kcal": 36
      },
      "audit": {
-      "protein": 5.95,
-      "carbs": 4.45,
-      "fat": 2.6,
-      "kcal": 60.5
+      "protein": 1.32,
+      "carbs": 6.39,
+      "fat": 0.57,
+      "kcal": 36
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Mixed Greens: 40g (~1.4 oz)",
-     "appGrams": 40,
-     "auditGrams": 40,
-     "matched": "Mixed salad greens, raw",
+     "rawLine": "Cucumber: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Cucumber, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "lettuce",
+     "ref": "cucumber",
      "app": {
-      "protein": 0.524,
-      "carbs": 1.372,
-      "fat": 0.084,
-      "kcal": 8.4
+      "protein": 0.62,
+      "carbs": 2.95,
+      "fat": 0.18,
+      "kcal": 16
      },
      "audit": {
-      "protein": 0.5599999999999999,
-      "carbs": 1.36,
-      "fat": 0.12,
-      "kcal": 7.2
+      "protein": 0.7,
+      "carbs": 3.6,
+      "fat": 0.1,
+      "kcal": 15
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Low-Fat Cottage Cheese: 180g",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 19.8,
+      "carbs": 7.757999999999999,
+      "fat": 4.14,
+      "kcal": 147.6
+     },
+     "audit": {
+      "protein": 19.8,
+      "carbs": 7.74,
+      "fat": 4.14,
+      "kcal": 151.20000000000002
      },
      "wrongFood": false
     }
@@ -800,184 +1190,209 @@
    "certainHits": [],
    "favoriteHit": null,
    "confident": true,
-   "appOnTarget": true,
-   "auditOnTarget": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
   },
   {
-   "name": "Lentil & Tofu Curry with Pumpkin Seeds",
+   "name": "Veggie Egg & Black Bean Tortilla Bowl",
    "lines": [
-    "Red Lentils (cooked): 130g (~4.6 oz)",
-    "Firm Tofu (raw): 150g (~5.3 oz)",
-    "Low-Fat Plain Yogurt: 150g (~5.3 oz)",
-    "Pumpkin Seeds: 15g (~0.5 oz)",
-    "Spinach (raw): 50g (~1.8 oz)"
+    "Whole Eggs: 2 large (100g)",
+    "Egg Whites: 66g",
+    "Black Beans (cooked): 100g",
+    "Corn Tortilla: 30g",
+    "Shredded Cheddar Cheese: 20g",
+    "Salsa: 30g"
    ],
    "app": {
-    "protein": 51,
-    "carbs": 45,
-    "fat": 22,
-    "kcal": 552
+    "protein": 35,
+    "carbs": 41,
+    "fat": 18,
+    "kcal": 467
    },
    "audit": {
-    "protein": 52.18000000000001,
-    "carbs": 45.285,
-    "fat": 23.52,
-    "kcal": 556.65
+    "protein": 35.754000000000005,
+    "carbs": 40.52199999999999,
+    "fat": 17.462,
+    "kcal": 465.52
    },
    "auditPartial": {
-    "protein": 52.18000000000001,
-    "carbs": 45.285,
-    "fat": 23.52,
-    "kcal": 556.65
+    "protein": 35.754000000000005,
+    "carbs": 40.52199999999999,
+    "fat": 17.462,
+    "kcal": 465.52
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": false,
-    "c": false,
+    "c": true,
     "f": false,
-    "kcal": false
+    "kcal": true
    },
    "auditWithin10": {
     "p": false,
-    "c": false,
+    "c": true,
     "f": false,
-    "kcal": false
+    "kcal": true
    },
    "appErr": {
-    "p": 11,
-    "c": 5,
-    "f": 7,
-    "kcal": 97
+    "p": -5,
+    "c": 1,
+    "f": 3,
+    "kcal": 12
    },
    "auditErr": {
-    "p": 12.180000000000007,
-    "c": 5.284999999999997,
-    "f": 8.52,
-    "kcal": 101.64999999999998
+    "p": -4.245999999999995,
+    "c": 0.5219999999999914,
+    "f": 2.4619999999999997,
+    "kcal": 10.519999999999982
    },
    "lineChecks": [
     {
-     "rawLine": "Red Lentils (cooked): 130g (~4.6 oz)",
-     "appGrams": 130,
-     "auditGrams": 130,
-     "matched": "Lentils, mature seeds, cooked, boiled, without salt",
+     "rawLine": "Whole Eggs: 2 large (100g)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg Whites: 66g",
+     "appGrams": 66,
+     "auditGrams": 66,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 7.194000000000001,
+      "carbs": 0.4818,
+      "fat": 0.11220000000000001,
+      "kcal": 34.32
+     },
+     "audit": {
+      "protein": 7.194000000000001,
+      "carbs": 0.46199999999999997,
+      "fat": 0.132,
+      "kcal": 34.32
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "lentils",
+     "ref": "black beans",
      "app": {
-      "protein": 11.725999999999999,
-      "carbs": 26.169,
-      "fat": 0.49400000000000005,
-      "kcal": 150.8
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
      },
      "audit": {
-      "protein": 11.700000000000001,
-      "carbs": 26.130000000000003,
-      "fat": 0.52,
-      "kcal": 150.8
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Firm Tofu (raw): 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
-     "lineState": "raw",
-     "matchedState": "cooked",
-     "stateMismatch": true,
-     "ambiguous": false,
-     "ref": "tofu extra firm",
-     "app": {
-      "protein": 25.905,
-      "carbs": 4.17,
-      "fat": 13.080000000000002,
-      "kcal": 216
-     },
-     "audit": {
-      "protein": 25.950000000000003,
-      "carbs": 4.199999999999999,
-      "fat": 13.049999999999999,
-      "kcal": 216
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Low-Fat Plain Yogurt: 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Yogurt, plain, low fat",
+     "rawLine": "Corn Tortilla: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Tortilla, corn",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "plain yogurt",
+     "ref": "corn tortilla",
      "app": {
-      "protein": 7.875,
-      "carbs": 10.56,
-      "fat": 2.325,
-      "kcal": 94.5
+      "protein": 1.71,
+      "carbs": 13.392,
+      "fat": 0.855,
+      "kcal": 65.39999999999999
      },
      "audit": {
-      "protein": 8.55,
-      "carbs": 11.55,
-      "fat": 2.4000000000000004,
-      "kcal": 94.5
+      "protein": 1.71,
+      "carbs": 13.38,
+      "fat": 0.87,
+      "kcal": 65.39999999999999
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Pumpkin Seeds: 15g (~0.5 oz)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Seeds, pumpkin seeds (pepitas), raw",
+     "rawLine": "Shredded Cheddar Cheese: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cheese, Cheddar",
      "lineState": null,
-     "matchedState": "raw",
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "pumpkin seeds",
+     "ref": "cheddar",
      "app": {
-      "protein": 4.486185,
-      "carbs": 2.801265,
-      "fat": 6.0045,
-      "kcal": 77.22585000000001
+      "protein": 4.66,
+      "carbs": 0.488,
+      "fat": 6.800000000000001,
+      "kcal": 81.80000000000001
      },
      "audit": {
-      "protein": 4.529999999999999,
-      "carbs": 1.6049999999999998,
-      "fat": 7.35,
-      "kcal": 83.85
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Spinach (raw): 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Spinach, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
+     "rawLine": "Salsa: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Salsa, red, homemade",
+     "lineState": null,
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "spinach",
+     "ref": "salsa",
      "app": {
-      "protein": 1.425,
-      "carbs": 1.205,
-      "fat": 0.31,
-      "kcal": 13.5
+      "protein": 0.432,
+      "carbs": 2.022,
+      "fat": 0.056999999999999995,
+      "kcal": 10.2
      },
      "audit": {
-      "protein": 1.45,
-      "carbs": 1.8,
-      "fat": 0.2,
-      "kcal": 11.5
+      "protein": 0.44999999999999996,
+      "carbs": 1.9799999999999998,
+      "fat": 0.06,
+      "kcal": 10.799999999999999
      },
      "wrongFood": false
     }
@@ -993,79 +1408,5 @@
    "minorUnpriced": []
   }
  ],
- "clarkKent": [],
- "rawGrade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 3,
-    "portions": 3,
-    "appetizing": 2,
-    "slotFit": 4,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "No sauce, herbs or spices specified, making the bowl likely bland despite protein variety."
-     },
-     {
-      "severity": "LOW",
-      "text": "Adding mozzarella to a tofu/black bean/quinoa bowl is an unusual flavor combination."
-     },
-     {
-      "severity": "MEDIUM",
-      "text": "220g raw tofu plus beans and cheese is a very heavy protein load for one dinner."
-     },
-     {
-      "severity": "LOW",
-      "text": "Quinoa portion (50g cooked) is small relative to the stated carb target, likely leaving the dish carb-light."
-     }
-    ]
-   },
-   {
-    "index": 1,
-    "realDish": 3,
-    "portions": 3,
-    "appetizing": 2,
-    "slotFit": 3,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "150g plain Greek yogurt stirred into a salad with no seasoning reads as a bland, mismatched add-in rather than a dressing."
-     },
-     {
-      "severity": "LOW",
-      "text": "Feta, chickpeas, edamame and yogurt together is a slightly odd flavor mix without herbs/lemon/olive oil to tie it together."
-     },
-     {
-      "severity": "LOW",
-      "text": "As a cold salad, it's a light option for a dinner slot unless client prefers that style."
-     }
-    ]
-   },
-   {
-    "index": 2,
-    "realDish": 4,
-    "portions": 3,
-    "appetizing": 4,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "No specific spices/aromatics listed beyond 'curry', so seasoning level is assumed rather than stated."
-     },
-     {
-      "severity": "MEDIUM",
-      "text": "Tofu (150g) and red lentils (130g) together double up on main protein sources, making the dish denser/heavier than a typical curry serving."
-     },
-     {
-      "severity": "LOW",
-      "text": "Pumpkin seed garnish is fine but adds a second textural/fat element on top of yogurt and tofu, slightly busy."
-     }
-    ]
-   }
-  ]
- }
+ "clarkKent": []
 }

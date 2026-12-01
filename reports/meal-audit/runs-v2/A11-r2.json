@@ -1,0 +1,869 @@
+{
+ "id": "A11",
+ "probe": "carnivore lunch (no plant foods)",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 50,
+   "c": 5,
+   "f": 30
+  },
+  "note": "carnivore",
+  "favorites": "",
+  "archetype": "carnivore",
+  "saved": {
+   "dietType": "carnivore"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "carnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 34187,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Chicken, Bacon & Egg Skillet",
+    "ingredients": [
+     "Chicken Breast (raw): 140g (~5.0 oz)",
+     "Bacon (cooked): 2 slices (16g)",
+     "Egg: 2 whole eggs (100g)",
+     "Butter: 15g (~1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Cheesy Ground Beef & Egg Bowl",
+    "ingredients": [
+     "Ground Beef 90/10 (cooked): 150g (~5.3 oz)",
+     "Cheddar Cheese: 30g (~1 oz)",
+     "Egg: 1 whole egg (50g)"
+    ]
+   },
+   {
+    "recipeName": "Buttered Salmon with Egg",
+    "ingredients": [
+     "Salmon (raw): 200g (~7.1 oz)",
+     "Egg: 1 whole egg (50g)",
+     "Butter: 5g (~1 tsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 2973,
+    "text": "[blocks thinking:0,text:497]\n{\"options\":[{\"recipeName\":\"Chicken, Bacon & Egg Skillet\",\"ingredients\":[\"Chicken Breast (raw): 140g (~5.0 oz)\",\"Bacon (cooked): 2 slices (16g)\",\"Egg: 2 whole eggs (100g)\",\"Butter: 15g (~1 tbsp)\"]},{\"recipeName\":\"Cheesy Ground Beef & Egg Bowl\",\"ingredients\":[\"Ground Beef 90/10 (cooked): 150g (~5.3 oz)\",\"Cheddar Cheese: 30g (~1 oz)\",\"Egg: 1 whole egg (50g)\"]},{\"recipeName\":\"Buttered Salmon with Egg\",\"ingredients\":[\"Salmon (raw): 200g (~7.1 oz)\",\"Egg: 1 whole egg (50g)\",\"Butter: 5g (~1 tsp)\"]}]}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Chicken, Bacon & Egg Skillet",
+    "ingredients": [
+     {
+      "rawLine": "Chicken Breast (raw): 140g (~5.0 oz)",
+      "name": "Chicken Breast (raw)",
+      "grams": 140,
+      "matchedFdcId": 2646170,
+      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
+      "matchScore": 1,
+      "protein": 31.534999999999997,
+      "carbs": 0,
+      "fat": 2.7076,
+      "kcal": 157.0828
+     },
+     {
+      "rawLine": "Bacon (cooked): 2 slices (16g)",
+      "name": "Bacon (cooked)",
+      "grams": 16,
+      "matchedFdcId": 2705889,
+      "matchedDescription": "Pork bacon, smoked or cured, cooked",
+      "matchScore": 1,
+      "protein": 5.4272,
+      "carbs": 0.272,
+      "fat": 5.614400000000001,
+      "kcal": 74.88
+     },
+     {
+      "rawLine": "Egg: 2 whole eggs (100g)",
+      "name": "Egg",
+      "grams": 100,
+      "matchedFdcId": 2707152,
+      "matchedDescription": "Egg, whole, raw",
+      "matchScore": 1,
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     {
+      "rawLine": "Butter: 15g (~1 tbsp)",
+      "name": "Butter",
+      "grams": 15,
+      "matchedFdcId": 173430,
+      "matchedDescription": "Butter, without salt",
+      "matchScore": 1,
+      "protein": 0.1275,
+      "carbs": 0.009,
+      "fat": 12.1665,
+      "kcal": 107.55
+     }
+    ],
+    "totalProtein": 49,
+    "totalCarbs": 1,
+    "totalFat": 30,
+    "totalKcal": 483,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 0,
+  "seen": [
+   {
+    "recipeName": "Chicken, Bacon & Egg Skillet",
+    "ingredients": [
+     {
+      "rawLine": "Chicken Breast (raw): 140g (~5.0 oz)",
+      "name": "Chicken Breast (raw)",
+      "grams": 140,
+      "matchedFdcId": 2646170,
+      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
+      "matchScore": 1,
+      "protein": 31.534999999999997,
+      "carbs": 0,
+      "fat": 2.7076,
+      "kcal": 157.0828
+     },
+     {
+      "rawLine": "Bacon (cooked): 2 slices (16g)",
+      "name": "Bacon (cooked)",
+      "grams": 16,
+      "matchedFdcId": 2705889,
+      "matchedDescription": "Pork bacon, smoked or cured, cooked",
+      "matchScore": 1,
+      "protein": 5.4272,
+      "carbs": 0.272,
+      "fat": 5.614400000000001,
+      "kcal": 74.88
+     },
+     {
+      "rawLine": "Egg: 2 whole eggs (100g)",
+      "name": "Egg",
+      "grams": 100,
+      "matchedFdcId": 2707152,
+      "matchedDescription": "Egg, whole, raw",
+      "matchScore": 1,
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     {
+      "rawLine": "Butter: 15g (~1 tbsp)",
+      "name": "Butter",
+      "grams": 15,
+      "matchedFdcId": 173430,
+      "matchedDescription": "Butter, without salt",
+      "matchScore": 1,
+      "protein": 0.1275,
+      "carbs": 0.009,
+      "fat": 12.1665,
+      "kcal": 107.55
+     }
+    ],
+    "totalProtein": 49,
+    "totalCarbs": 1,
+    "totalFat": 30,
+    "totalKcal": 483,
+    "confident": true
+   }
+  ],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 787,
+   "outputTokens": 2973,
+   "costUsd": 0.031304,
+   "ms": 33278
+  }
+ },
+ "scores": [
+  {
+   "name": "Chicken, Bacon & Egg Skillet",
+   "lines": [
+    "Chicken Breast (raw): 140g (~5.0 oz)",
+    "Bacon (cooked): 2 slices (16g)",
+    "Egg: 2 whole eggs (100g)",
+    "Butter: 15g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 49,
+    "carbs": 1,
+    "fat": 30,
+    "kcal": 483
+   },
+   "audit": {
+    "protein": 50.154999999999994,
+    "carbs": 0.939,
+    "fat": 32.01,
+    "kcal": 505.11
+   },
+   "auditPartial": {
+    "protein": 50.154999999999994,
+    "carbs": 0.939,
+    "fat": 32.01,
+    "kcal": 505.11
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": -4,
+    "f": 0,
+    "kcal": -7
+   },
+   "auditErr": {
+    "p": 0.15499999999999403,
+    "c": -4.061,
+    "f": 2.009999999999998,
+    "kcal": 15.110000000000014
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (raw): 140g (~5.0 oz)",
+     "appGrams": 140,
+     "auditGrams": 140,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 31.534999999999997,
+      "carbs": 0,
+      "fat": 2.7076,
+      "kcal": 157.0828
+     },
+     "audit": {
+      "protein": 31.499999999999996,
+      "carbs": 0,
+      "fat": 3.6399999999999997,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Bacon (cooked): 2 slices (16g)",
+     "appGrams": 16,
+     "auditGrams": 16,
+     "matched": "Pork bacon, smoked or cured, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bacon",
+     "app": {
+      "protein": 5.4272,
+      "carbs": 0.272,
+      "fat": 5.614400000000001,
+      "kcal": 74.88
+     },
+     "audit": {
+      "protein": 5.92,
+      "carbs": 0.22399999999999998,
+      "fat": 6.72,
+      "kcal": 86.56
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg: 2 whole eggs (100g)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.1275,
+      "carbs": 0.009,
+      "fat": 12.1665,
+      "kcal": 107.55
+     },
+     "audit": {
+      "protein": 0.135,
+      "carbs": 0.015,
+      "fat": 12.15,
+      "kcal": 107.55
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Chicken, Bacon & Egg Skillet",
+   "hits": []
+  },
+  {
+   "name": "Cheesy Ground Beef & Egg Bowl",
+   "hits": []
+  },
+  {
+   "name": "Buttered Salmon with Egg",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Chicken, Bacon & Egg Skillet",
+   "hits": 0
+  },
+  {
+   "name": "Cheesy Ground Beef & Egg Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Buttered Salmon with Egg",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Chicken, Bacon & Egg Skillet",
+   "lines": [
+    "Chicken Breast (raw): 140g (~5.0 oz)",
+    "Bacon (cooked): 2 slices (16g)",
+    "Egg: 2 whole eggs (100g)",
+    "Butter: 15g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 49,
+    "carbs": 1,
+    "fat": 30,
+    "kcal": 483
+   },
+   "audit": {
+    "protein": 50.154999999999994,
+    "carbs": 0.939,
+    "fat": 32.01,
+    "kcal": 505.11
+   },
+   "auditPartial": {
+    "protein": 50.154999999999994,
+    "carbs": 0.939,
+    "fat": 32.01,
+    "kcal": 505.11
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": -4,
+    "f": 0,
+    "kcal": -7
+   },
+   "auditErr": {
+    "p": 0.15499999999999403,
+    "c": -4.061,
+    "f": 2.009999999999998,
+    "kcal": 15.110000000000014
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (raw): 140g (~5.0 oz)",
+     "appGrams": 140,
+     "auditGrams": 140,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 31.534999999999997,
+      "carbs": 0,
+      "fat": 2.7076,
+      "kcal": 157.0828
+     },
+     "audit": {
+      "protein": 31.499999999999996,
+      "carbs": 0,
+      "fat": 3.6399999999999997,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Bacon (cooked): 2 slices (16g)",
+     "appGrams": 16,
+     "auditGrams": 16,
+     "matched": "Pork bacon, smoked or cured, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bacon",
+     "app": {
+      "protein": 5.4272,
+      "carbs": 0.272,
+      "fat": 5.614400000000001,
+      "kcal": 74.88
+     },
+     "audit": {
+      "protein": 5.92,
+      "carbs": 0.22399999999999998,
+      "fat": 6.72,
+      "kcal": 86.56
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg: 2 whole eggs (100g)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.1275,
+      "carbs": 0.009,
+      "fat": 12.1665,
+      "kcal": 107.55
+     },
+     "audit": {
+      "protein": 0.135,
+      "carbs": 0.015,
+      "fat": 12.15,
+      "kcal": 107.55
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Cheesy Ground Beef & Egg Bowl",
+   "lines": [
+    "Ground Beef 90/10 (cooked): 150g (~5.3 oz)",
+    "Cheddar Cheese: 30g (~1 oz)",
+    "Egg: 1 whole egg (50g)"
+   ],
+   "app": {
+    "protein": 56,
+    "carbs": 1,
+    "fat": 33,
+    "kcal": 539
+   },
+   "audit": {
+    "protein": 52.800000000000004,
+    "carbs": 0.7999999999999999,
+    "fat": 31.9,
+    "kcal": 517
+   },
+   "auditPartial": {
+    "protein": 52.800000000000004,
+    "carbs": 0.7999999999999999,
+    "fat": 31.9,
+    "kcal": 517
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 6,
+    "c": -4,
+    "f": 3,
+    "kcal": 49
+   },
+   "auditErr": {
+    "p": 2.8000000000000043,
+    "c": -4.2,
+    "f": 1.8999999999999986,
+    "kcal": 27
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Beef 90/10 (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 90",
+     "app": {
+      "protein": 42.675,
+      "carbs": 0,
+      "fat": 18.06,
+      "kcal": 345
+     },
+     "audit": {
+      "protein": 39.150000000000006,
+      "carbs": 0,
+      "fat": 17.549999999999997,
+      "kcal": 325.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cheddar Cheese: 30g (~1 oz)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Cheese, Cheddar",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 6.99,
+      "carbs": 0.732,
+      "fat": 10.2,
+      "kcal": 122.69999999999999
+     },
+     "audit": {
+      "protein": 7.35,
+      "carbs": 0.44999999999999996,
+      "fat": 9.6,
+      "kcal": 120
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg: 1 whole egg (50g)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 6.2,
+      "carbs": 0.48,
+      "fat": 4.98,
+      "kcal": 71.5
+     },
+     "audit": {
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.75,
+      "kcal": 71.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Buttered Salmon with Egg",
+   "lines": [
+    "Salmon (raw): 200g (~7.1 oz)",
+    "Egg: 1 whole egg (50g)",
+    "Butter: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 47,
+    "carbs": 0,
+    "fat": 35,
+    "kcal": 514
+   },
+   "audit": {
+    "protein": 47.144999999999996,
+    "carbs": 0.355,
+    "fat": 35.6,
+    "kcal": 523.35
+   },
+   "auditPartial": {
+    "protein": 47.144999999999996,
+    "carbs": 0.355,
+    "fat": 35.6,
+    "kcal": 523.35
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -3,
+    "c": -5,
+    "f": 5,
+    "kcal": 24
+   },
+   "auditErr": {
+    "p": -2.855000000000004,
+    "c": -4.645,
+    "f": 5.600000000000001,
+    "kcal": 33.35000000000002
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Salmon (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Fish, salmon, Atlantic, farm raised, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salmon",
+     "app": {
+      "protein": 40.6375,
+      "carbs": 0,
+      "fat": 26.22,
+      "kcal": 406.212
+     },
+     "audit": {
+      "protein": 40.8,
+      "carbs": 0,
+      "fat": 26.8,
+      "kcal": 416
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg: 1 whole egg (50g)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 6.2,
+      "carbs": 0.48,
+      "fat": 4.98,
+      "kcal": 71.5
+     },
+     "audit": {
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.75,
+      "kcal": 71.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.0425,
+      "carbs": 0.003,
+      "fat": 4.0555,
+      "kcal": 35.85
+     },
+     "audit": {
+      "protein": 0.045000000000000005,
+      "carbs": 0.005000000000000001,
+      "fat": 4.05,
+      "kcal": 35.85
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No seasoning specified beyond butter; could use salt/pepper for flavor."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Dish lacks any seasoning or sauce, making it somewhat plain despite cheese."
+     },
+     {
+      "severity": "LOW",
+      "text": "Single egg mixed into a beef bowl is a bit unusual texture-wise; could be scrambled in for better cohesion."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Pairing a whole egg directly with buttered salmon is an uncommon combo; could be served as a side rather than mixed."
+     },
+     {
+      "severity": "LOW",
+      "text": "No seasoning or herbs mentioned for the salmon, which could taste flat."
+     }
+    ]
+   }
+  ]
+ }
+}

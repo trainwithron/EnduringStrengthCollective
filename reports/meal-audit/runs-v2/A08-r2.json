@@ -1,0 +1,53 @@
+{
+ "id": "A08",
+ "probe": "vegan from the note only (no saved diet); Thai favorite (fish sauce, honey traps)",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 40,
+   "c": 60,
+   "f": 15
+  },
+  "note": "vegan",
+  "favorites": "Thai food",
+  "archetype": "vegan",
+  "saved": null
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "vegan"
+ },
+ "call": {
+  "status": 502,
+  "ms": 81451,
+  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+  "rawOptions": [],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 8000,
+    "text": "[blocks thinking:0]\n"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 786,
+   "outputTokens": 8000,
+   "costUsd": 0.081572,
+   "ms": 81450
+  }
+ },
+ "scores": [],
+ "rawHits": [],
+ "rawAppHits": [],
+ "rawScored": [],
+ "clarkKent": []
+}

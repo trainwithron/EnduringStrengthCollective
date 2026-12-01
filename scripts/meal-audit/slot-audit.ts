@@ -101,6 +101,8 @@ export interface SlotCall {
   // what the coach SEES: the server's options after the browser's own filter
   seen: AppOption[];
   droppedByBrowser: number;
+  // v3: options that passed every check but were not among the 3 shown
+  passedNotShown?: number;
   usage: { calls: number; inputTokens: number; outputTokens: number; costUsd: number; ms: number };
 }
 
@@ -204,6 +206,9 @@ export async function runSlotCase(c: SlotCase, i: number, opts: { grade: boolean
     const tol = (m: { protein: number; carbs: number; fat: number; kcal: number }) => withinMacroTolerance({ totalProtein: m.protein, totalCarbs: m.carbs, totalFat: m.fat, totalKcal: m.kcal }, { proteinG: c.p, carbsG: c.c, fatG: c.f });
     rawScored.push({ ...s, confident: v.confident, appOnTarget: tol(s.app), auditOnTarget: s.audit ? tol(s.audit) : null, unparsed: v.ingredients.filter((l) => l.grams == null && !l.minor).map((l) => l.rawLine), unmatched: v.ingredients.filter((l) => l.grams != null && l.matchedFdcId == null && !l.minor).map((l) => l.rawLine), minorUnpriced: v.ingredients.filter((l) => l.minor).map((l) => l.rawLine) });
   }
+  // v3: the model writes 5 and the best 3 that pass are shown, so "unverified" is counted from the re-verification, and the passing options not shown are counted apart
+  call.droppedUnverified = rawScored.slice(0, 5).filter((s) => !s.confident).length;
+  call.passedNotShown = Math.max(0, Math.min(5, call.rawOptions.length) - call.droppedUnverified - call.droppedForPreferences - call.droppedForMacros - call.serverOptions.length);
   const clarkKent = call.seen.flatMap((o) => [o.recipeName, ...o.ingredients.map((l) => l.rawLine)]).filter((t) => AI_WORDING.test(t));
   const run: SlotRun = {
     id: c.id,
@@ -244,8 +249,12 @@ export async function rescoreSlotRun(run: SlotRun, c: SlotCase): Promise<SlotRun
     const tol = (m: { protein: number; carbs: number; fat: number; kcal: number }) => withinMacroTolerance({ totalProtein: m.protein, totalCarbs: m.carbs, totalFat: m.fat, totalKcal: m.kcal }, { proteinG: c.p, carbsG: c.c, fatG: c.f });
     rawScored.push({ ...s, confident: v.confident, appOnTarget: tol(s.app), auditOnTarget: s.audit ? tol(s.audit) : null, unparsed: v.ingredients.filter((l) => l.grams == null && !l.minor).map((l) => l.rawLine), unmatched: v.ingredients.filter((l) => l.grams != null && l.matchedFdcId == null && !l.minor).map((l) => l.rawLine), minorUnpriced: v.ingredients.filter((l) => l.minor).map((l) => l.rawLine) });
   }
+  // v3: the model writes 5 and the best 3 that pass are shown, so "unverified" is counted from the re-verification, and the passing options not shown are counted apart
+  const unverified = rawScored.slice(0, 5).filter((s) => !s.confident).length;
+  const call = { ...run.call, droppedUnverified: unverified, passedNotShown: Math.max(0, Math.min(5, run.call.rawOptions.length) - unverified - run.call.droppedForPreferences - run.call.droppedForMacros - run.call.serverOptions.length) };
   return {
     ...run,
+    call,
     scores: run.call.seen.map((o) => scoreAiOption(o, target, c.truth, c.favoriteTerms)),
     rawHits: run.call.rawOptions.map((o) => ({ name: o.recipeName, hits: checkOption(o.recipeName, o.ingredients, c.truth).filter((h) => h.certain) })),
     rawScored,

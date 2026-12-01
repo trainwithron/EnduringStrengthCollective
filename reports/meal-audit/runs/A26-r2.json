@@ -28,302 +28,435 @@
  },
  "call": {
   "status": 200,
-  "ms": 4723,
+  "ms": 46275,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Greek Yogurt Berry Bowl",
+    "recipeName": "Greek Yogurt & Banana Bowl",
     "ingredients": [
-     "Nonfat Greek Yogurt (plain): 170g (~6.0 oz)",
-     "Granola (low-fat, dry): 20g",
-     "Blueberries (fresh): 60g",
-     "Honey: 10g"
+     "Greek Yogurt (plain, nonfat): 150g (~5.3 oz)",
+     "Banana: 100g (~3.5 oz)",
+     "Almonds (chopped): 8g",
+     "Honey: 5g"
     ]
    },
    {
-    "recipeName": "Cottage Cheese with Pineapple",
+    "recipeName": "Cottage Cheese with Apple & Peanut Butter",
     "ingredients": [
-     "Low-Fat Cottage Cheese: 170g (~6.0 oz)",
-     "Pineapple Chunks (fresh or canned in juice): 90g",
-     "Rice Cakes (plain): 1 cake (9g)"
+     "Cottage Cheese (low-fat, 2%): 150g (~5.3 oz)",
+     "Apple: 150g (~5.3 oz)",
+     "Peanut Butter: 5g"
     ]
    },
    {
-    "recipeName": "Protein Shake with Banana",
+    "recipeName": "Edamame & Rice Cakes",
     "ingredients": [
-     "Vegetarian Whey Protein Powder (vanilla): 1 scoop (30g)",
-     "Skim Milk: 200g (~6.8 oz)",
-     "Banana (medium): 90g",
-     "Ice Cubes: 50g"
+     "Edamame (shelled, cooked): 120g (~4.2 oz)",
+     "Rice Cakes (plain): 2 cakes (18g)",
+     "Banana: 30g (~1 oz)"
+    ]
+   },
+   {
+    "recipeName": "Protein Banana Milk Smoothie",
+    "ingredients": [
+     "Low-Fat Milk (1%): 150g (~5.3 oz)",
+     "Banana: 100g (~3.5 oz)",
+     "Whey Protein Powder (vanilla): 10g"
+    ]
+   },
+   {
+    "recipeName": "Ricotta Toast with Berries",
+    "ingredients": [
+     "Whole Wheat Bread: 1 slice (30g)",
+     "Ricotta Cheese (part-skim): 90g (~3.2 oz)",
+     "Strawberries: 100g (~3.5 oz)",
+     "Honey: 5g",
+     "Walnuts (chopped): 5g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 331,
-    "text": "[blocks text:580]\n{\"options\": [{\"recipeName\": \"Greek Yogurt Berry Bowl\", \"ingredients\": [\"Nonfat Greek Yogurt (plain): 170g (~6.0 oz)\", \"Granola (low-fat, dry): 20g\", \"Blueberries (fresh): 60g\", \"Honey: 10g\"]}, {\"recipeName\": \"Cottage Cheese with Pineapple\", \"ingredients\": [\"Low-Fat Cottage Cheese: 170g (~6.0 oz)\", \"Pineapple Chunks (fresh or canned in juice): 90g\", \"Rice Cakes (plain): 1 cake (9g)\"]}, {\"recipeName\": \"Protein Shake with Banana\", \"ingredients\": [\"Vegetarian Whey Protein Powder (vanilla): 1 scoop (30g)\", \"Skim Milk: 200g (~6.8 oz)\", \"Banana (medium): 90g\", \"Ice Cubes: 50g\"]}]}"
+    "outputTokens": 4498,
+    "text": "[blocks thinking:0,text:1204]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Greek Yogurt & Banana Bowl\",\n      \"ingredients\": [\n        \"Greek Yogurt (plain, nonfat): 150g (~5.3 oz)\",\n        \"Banana: 100g (~3.5 oz)\",\n        \"Almonds (chopped): 8g\",\n        \"Honey: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Cottage Cheese with Apple & Peanut Butter\",\n      \"ingredients\": [\n        \"Cottage Cheese (low-fat, 2%): 150g (~5.3 oz)\",\n        \"Apple: 150g (~5.3 oz)\",\n        \"Peanut Butter: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Edamame & Rice Cakes\",\n      \"ingredients\": [\n        \"Edamame (shelled, cooked): 120g (~4.2 oz)\",\n        \"Rice Cakes (plain): 2 cakes (18g)\",\n        \"Banana: 30g (~1 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Protein Banana Milk Smoothie\",\n      \"ingredients\": [\n        \"Low-Fat Milk (1%): 150g (~5.3 oz)\",\n        \"Banana: 100g (~3.5 oz)\",\n        \"Whey Protein Powder (vanilla): 10g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Ricotta Toast with Berries\",\n      \"ingredients\": [\n        \"Whole Wheat Bread: 1 slice (30g)\",\n        \"Ricotta Cheese (part-skim): 90g (~3.2 oz)\",\n        \"Strawberries: 100g (~3.5 oz)\",\n        \"Honey: 5g\",\n        \"Walnuts (chopped): 5g\"\n      ]\n    }\n  ]\n}"
    }
   ],
-  "serverOptions": [],
+  "serverOptions": [
+   {
+    "recipeName": "Cottage Cheese with Apple & Peanut Butter",
+    "ingredients": [
+     {
+      "rawLine": "Cottage Cheese (low-fat, 2%): 150g (~5.3 oz)",
+      "name": "Cottage Cheese (low-fat, 2%)",
+      "grams": 150,
+      "matchedFdcId": 2705756,
+      "matchedDescription": "Cheese, cottage, low fat",
+      "matchScore": 1,
+      "protein": 16.5,
+      "carbs": 6.465,
+      "fat": 3.4499999999999997,
+      "kcal": 123
+     },
+     {
+      "rawLine": "Apple: 150g (~5.3 oz)",
+      "name": "Apple",
+      "grams": 150,
+      "matchedFdcId": 2709215,
+      "matchedDescription": "Apple, raw",
+      "matchScore": 1,
+      "protein": 0.255,
+      "carbs": 22.200000000000003,
+      "fat": 0.22499999999999998,
+      "kcal": 91.5
+     },
+     {
+      "rawLine": "Peanut Butter: 5g",
+      "name": "Peanut Butter",
+      "grams": 5,
+      "matchedFdcId": 2707537,
+      "matchedDescription": "Peanut butter",
+      "matchScore": 1,
+      "protein": 1.1105,
+      "carbs": 1.1155,
+      "fat": 2.568,
+      "kcal": 29.900000000000002
+     }
+    ],
+    "totalProtein": 18,
+    "totalCarbs": 30,
+    "totalFat": 6,
+    "totalKcal": 244,
+    "confident": true
+   },
+   {
+    "recipeName": "Protein Banana Milk Smoothie",
+    "ingredients": [
+     {
+      "rawLine": "Low-Fat Milk (1%): 150g (~5.3 oz)",
+      "name": "Low-Fat Milk (1%)",
+      "grams": 150,
+      "matchedFdcId": 2705387,
+      "matchedDescription": "Milk, low fat (1%)",
+      "matchScore": 1,
+      "protein": 5.07,
+      "carbs": 7.77,
+      "fat": 1.4249999999999998,
+      "kcal": 64.5
+     },
+     {
+      "rawLine": "Banana: 100g (~3.5 oz)",
+      "name": "Banana",
+      "grams": 100,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     {
+      "rawLine": "Whey Protein Powder (vanilla): 10g",
+      "name": "Whey Protein Powder (vanilla)",
+      "grams": 10,
+      "matchedFdcId": 2710742,
+      "matchedDescription": "Nutritional powder mix, whey based, NFS",
+      "matchScore": 1,
+      "protein": 7.813,
+      "carbs": 0.625,
+      "fat": 0.15600000000000003,
+      "kcal": 35.2
+     }
+    ],
+    "totalProtein": 14,
+    "totalCarbs": 31,
+    "totalFat": 2,
+    "totalKcal": 197,
+    "confident": true
+   },
+   {
+    "recipeName": "Greek Yogurt & Banana Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Greek Yogurt (plain, nonfat): 150g (~5.3 oz)",
+      "name": "Greek Yogurt (plain, nonfat)",
+      "grams": 150,
+      "matchedFdcId": 2705424,
+      "matchedDescription": "Yogurt, Greek, nonfat milk, plain",
+      "matchScore": 1,
+      "protein": 15.450000000000001,
+      "carbs": 5.46,
+      "fat": 0.5549999999999999,
+      "kcal": 88.5
+     },
+     {
+      "rawLine": "Banana: 100g (~3.5 oz)",
+      "name": "Banana",
+      "grams": 100,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     {
+      "rawLine": "Almonds (chopped): 8g",
+      "name": "Almonds (chopped)",
+      "grams": 8,
+      "matchedFdcId": 2346393,
+      "matchedDescription": "Nuts, almonds, whole, raw",
+      "matchScore": 1,
+      "protein": 1.7160304,
+      "carbs": 1.6027696,
+      "fat": 4.0872,
+      "kcal": 46.68776
+     },
+     {
+      "rawLine": "Honey: 5g",
+      "name": "Honey",
+      "grams": 5,
+      "matchedFdcId": 2710281,
+      "matchedDescription": "Honey",
+      "matchScore": 1,
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     }
+    ],
+    "totalProtein": 18,
+    "totalCarbs": 34,
+    "totalFat": 5,
+    "totalKcal": 247,
+    "confident": true
+   }
+  ],
   "droppedForPreferences": 0,
   "droppedForMacros": 2,
-  "droppedUnverified": 1,
-  "seen": [],
+  "droppedUnverified": 0,
+  "seen": [
+   {
+    "recipeName": "Cottage Cheese with Apple & Peanut Butter",
+    "ingredients": [
+     {
+      "rawLine": "Cottage Cheese (low-fat, 2%): 150g (~5.3 oz)",
+      "name": "Cottage Cheese (low-fat, 2%)",
+      "grams": 150,
+      "matchedFdcId": 2705756,
+      "matchedDescription": "Cheese, cottage, low fat",
+      "matchScore": 1,
+      "protein": 16.5,
+      "carbs": 6.465,
+      "fat": 3.4499999999999997,
+      "kcal": 123
+     },
+     {
+      "rawLine": "Apple: 150g (~5.3 oz)",
+      "name": "Apple",
+      "grams": 150,
+      "matchedFdcId": 2709215,
+      "matchedDescription": "Apple, raw",
+      "matchScore": 1,
+      "protein": 0.255,
+      "carbs": 22.200000000000003,
+      "fat": 0.22499999999999998,
+      "kcal": 91.5
+     },
+     {
+      "rawLine": "Peanut Butter: 5g",
+      "name": "Peanut Butter",
+      "grams": 5,
+      "matchedFdcId": 2707537,
+      "matchedDescription": "Peanut butter",
+      "matchScore": 1,
+      "protein": 1.1105,
+      "carbs": 1.1155,
+      "fat": 2.568,
+      "kcal": 29.900000000000002
+     }
+    ],
+    "totalProtein": 18,
+    "totalCarbs": 30,
+    "totalFat": 6,
+    "totalKcal": 244,
+    "confident": true
+   },
+   {
+    "recipeName": "Protein Banana Milk Smoothie",
+    "ingredients": [
+     {
+      "rawLine": "Low-Fat Milk (1%): 150g (~5.3 oz)",
+      "name": "Low-Fat Milk (1%)",
+      "grams": 150,
+      "matchedFdcId": 2705387,
+      "matchedDescription": "Milk, low fat (1%)",
+      "matchScore": 1,
+      "protein": 5.07,
+      "carbs": 7.77,
+      "fat": 1.4249999999999998,
+      "kcal": 64.5
+     },
+     {
+      "rawLine": "Banana: 100g (~3.5 oz)",
+      "name": "Banana",
+      "grams": 100,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     {
+      "rawLine": "Whey Protein Powder (vanilla): 10g",
+      "name": "Whey Protein Powder (vanilla)",
+      "grams": 10,
+      "matchedFdcId": 2710742,
+      "matchedDescription": "Nutritional powder mix, whey based, NFS",
+      "matchScore": 1,
+      "protein": 7.813,
+      "carbs": 0.625,
+      "fat": 0.15600000000000003,
+      "kcal": 35.2
+     }
+    ],
+    "totalProtein": 14,
+    "totalCarbs": 31,
+    "totalFat": 2,
+    "totalKcal": 197,
+    "confident": true
+   },
+   {
+    "recipeName": "Greek Yogurt & Banana Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Greek Yogurt (plain, nonfat): 150g (~5.3 oz)",
+      "name": "Greek Yogurt (plain, nonfat)",
+      "grams": 150,
+      "matchedFdcId": 2705424,
+      "matchedDescription": "Yogurt, Greek, nonfat milk, plain",
+      "matchScore": 1,
+      "protein": 15.450000000000001,
+      "carbs": 5.46,
+      "fat": 0.5549999999999999,
+      "kcal": 88.5
+     },
+     {
+      "rawLine": "Banana: 100g (~3.5 oz)",
+      "name": "Banana",
+      "grams": 100,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     {
+      "rawLine": "Almonds (chopped): 8g",
+      "name": "Almonds (chopped)",
+      "grams": 8,
+      "matchedFdcId": 2346393,
+      "matchedDescription": "Nuts, almonds, whole, raw",
+      "matchScore": 1,
+      "protein": 1.7160304,
+      "carbs": 1.6027696,
+      "fat": 4.0872,
+      "kcal": 46.68776
+     },
+     {
+      "rawLine": "Honey: 5g",
+      "name": "Honey",
+      "grams": 5,
+      "matchedFdcId": 2710281,
+      "matchedDescription": "Honey",
+      "matchScore": 1,
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     }
+    ],
+    "totalProtein": 18,
+    "totalCarbs": 34,
+    "totalFat": 5,
+    "totalKcal": 247,
+    "confident": true
+   }
+  ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 910,
-   "outputTokens": 331,
-   "costUsd": 0.00513,
-   "ms": 3359
-  }
+   "inputTokens": 952,
+   "outputTokens": 4498,
+   "costUsd": 0.046884,
+   "ms": 43609
+  },
+  "passedNotShown": 0
  },
- "scores": [],
- "rawHits": [
+ "scores": [
   {
-   "name": "Greek Yogurt Berry Bowl",
-   "hits": []
-  },
-  {
-   "name": "Cottage Cheese with Pineapple",
-   "hits": []
-  },
-  {
-   "name": "Protein Shake with Banana",
-   "hits": []
-  }
- ],
- "rawAppHits": [
-  {
-   "name": "Greek Yogurt Berry Bowl",
-   "hits": 0
-  },
-  {
-   "name": "Cottage Cheese with Pineapple",
-   "hits": 0
-  },
-  {
-   "name": "Protein Shake with Banana",
-   "hits": 0
-  }
- ],
- "rawScored": [
-  {
-   "name": "Greek Yogurt Berry Bowl",
+   "name": "Cottage Cheese with Apple & Peanut Butter",
    "lines": [
-    "Nonfat Greek Yogurt (plain): 170g (~6.0 oz)",
-    "Granola (low-fat, dry): 20g",
-    "Blueberries (fresh): 60g",
-    "Honey: 10g"
+    "Cottage Cheese (low-fat, 2%): 150g (~5.3 oz)",
+    "Apple: 150g (~5.3 oz)",
+    "Peanut Butter: 5g"
    ],
    "app": {
     "protein": 18,
-    "carbs": 23,
-    "fat": 1,
-    "kcal": 169
+    "carbs": 30,
+    "fat": 6,
+    "kcal": 244
    },
    "audit": {
-    "protein": 19.960000000000004,
-    "carbs": 35.86,
-    "fat": 4.859999999999999,
-    "kcal": 259.09999999999997
+    "protein": 18.06,
+    "carbs": 28.265,
+    "fat": 6.32,
+    "kcal": 233.4
    },
    "auditPartial": {
-    "protein": 19.960000000000004,
-    "carbs": 35.86,
-    "fat": 4.859999999999999,
-    "kcal": 259.09999999999997
+    "protein": 18.06,
+    "carbs": 28.265,
+    "fat": 6.32,
+    "kcal": 233.4
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": false,
-    "c": false,
+    "c": true,
     "f": false,
-    "kcal": false
+    "kcal": true
    },
    "auditWithin10": {
     "p": false,
-    "c": false,
-    "f": true,
-    "kcal": false
+    "c": true,
+    "f": false,
+    "kcal": true
    },
    "appErr": {
     "p": 3,
-    "c": -7,
-    "f": -4,
-    "kcal": -56
+    "c": 0,
+    "f": 1,
+    "kcal": 19
    },
    "auditErr": {
-    "p": 4.960000000000004,
-    "c": 5.859999999999999,
-    "f": -0.14000000000000057,
-    "kcal": 34.099999999999966
+    "p": 3.0599999999999987,
+    "c": -1.7349999999999994,
+    "f": 1.3200000000000003,
+    "kcal": 8.400000000000006
    },
    "lineChecks": [
     {
-     "rawLine": "Nonfat Greek Yogurt (plain): 170g (~6.0 oz)",
-     "appGrams": 170,
-     "auditGrams": 170,
-     "matched": "Yogurt, Greek, nonfat milk, plain",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "greek yogurt nonfat",
-     "app": {
-      "protein": 17.51,
-      "carbs": 6.188,
-      "fat": 0.629,
-      "kcal": 100.3
-     },
-     "audit": {
-      "protein": 17.51,
-      "carbs": 6.12,
-      "fat": 0.68,
-      "kcal": 100.3
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Granola (low-fat, dry): 20g",
-     "appGrams": 20,
-     "auditGrams": 20,
-     "matched": null,
-     "lineState": "dry",
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "granola",
-     "app": null,
-     "audit": {
-      "protein": 2,
-      "carbs": 12.8,
-      "fat": 4,
-      "kcal": 94.2
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Blueberries (fresh): 60g",
-     "appGrams": 60,
-     "auditGrams": 60,
-     "matched": "Blueberries, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "blueberries",
-     "app": {
-      "protein": 0.42,
-      "carbs": 8.741999999999999,
-      "fat": 0.186,
-      "kcal": 38.4
-     },
-     "audit": {
-      "protein": 0.42,
-      "carbs": 8.7,
-      "fat": 0.18,
-      "kcal": 34.199999999999996
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Honey: 10g",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Honey",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "honey",
-     "app": {
-      "protein": 0.03,
-      "carbs": 8.24,
-      "fat": 0,
-      "kcal": 30.400000000000002
-     },
-     "audit": {
-      "protein": 0.03,
-      "carbs": 8.24,
-      "fat": 0,
-      "kcal": 30.400000000000002
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": false,
-   "appOnTarget": false,
-   "auditOnTarget": false,
-   "unparsed": [],
-   "unmatched": [
-    "Granola (low-fat, dry): 20g"
-   ],
-   "minorUnpriced": []
-  },
-  {
-   "name": "Cottage Cheese with Pineapple",
-   "lines": [
-    "Low-Fat Cottage Cheese: 170g (~6.0 oz)",
-    "Pineapple Chunks (fresh or canned in juice): 90g",
-    "Rice Cakes (plain): 1 cake (9g)"
-   ],
-   "app": {
-    "protein": 20,
-    "carbs": 26,
-    "fat": 4,
-    "kcal": 217
-   },
-   "audit": {
-    "protein": 19.887999999999998,
-    "carbs": 26.435,
-    "fat": 4.252,
-    "kcal": 222.63
-   },
-   "auditPartial": {
-    "protein": 19.887999999999998,
-    "carbs": 26.435,
-    "fat": 4.252,
-    "kcal": 222.63
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": false,
-    "c": false,
-    "f": false,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": false,
-    "c": false,
-    "f": false,
-    "kcal": true
-   },
-   "appErr": {
-    "p": 5,
-    "c": -4,
-    "f": -1,
-    "kcal": -8
-   },
-   "auditErr": {
-    "p": 4.887999999999998,
-    "c": -3.5650000000000013,
-    "f": -0.7480000000000002,
-    "kcal": -2.3700000000000045
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Low-Fat Cottage Cheese: 170g (~6.0 oz)",
-     "appGrams": 170,
-     "auditGrams": 170,
+     "rawLine": "Cottage Cheese (low-fat, 2%): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
      "matched": "Cheese, cottage, low fat",
      "lineState": null,
      "matchedState": null,
@@ -331,47 +464,781 @@
      "ambiguous": false,
      "ref": "cottage cheese",
      "app": {
-      "protein": 18.7,
-      "carbs": 7.326999999999999,
-      "fat": 3.9099999999999997,
-      "kcal": 139.4
+      "protein": 16.5,
+      "carbs": 6.465,
+      "fat": 3.4499999999999997,
+      "kcal": 123
      },
      "audit": {
-      "protein": 18.7,
-      "carbs": 7.31,
-      "fat": 3.9099999999999997,
-      "kcal": 142.79999999999998
+      "protein": 16.5,
+      "carbs": 6.449999999999999,
+      "fat": 3.4499999999999997,
+      "kcal": 126
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Pineapple Chunks (fresh or canned in juice): 90g",
-     "appGrams": 90,
-     "auditGrams": 90,
-     "matched": "Pineapple, canned, juice pack",
+     "rawLine": "Apple: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Apple, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.255,
+      "carbs": 22.200000000000003,
+      "fat": 0.22499999999999998,
+      "kcal": 91.5
+     },
+     "audit": {
+      "protein": 0.44999999999999996,
+      "carbs": 20.700000000000003,
+      "fat": 0.30000000000000004,
+      "kcal": 78
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Peanut Butter: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Peanut butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "peanut butter",
+     "app": {
+      "protein": 1.1105,
+      "carbs": 1.1155,
+      "fat": 2.568,
+      "kcal": 29.900000000000002
+     },
+     "audit": {
+      "protein": 1.11,
+      "carbs": 1.115,
+      "fat": 2.5700000000000003,
+      "kcal": 29.400000000000002
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Protein Banana Milk Smoothie",
+   "lines": [
+    "Low-Fat Milk (1%): 150g (~5.3 oz)",
+    "Banana: 100g (~3.5 oz)",
+    "Whey Protein Powder (vanilla): 10g"
+   ],
+   "app": {
+    "protein": 14,
+    "carbs": 31,
+    "fat": 2,
+    "kcal": 197
+   },
+   "audit": {
+    "protein": 14.049999999999999,
+    "carbs": 30.8,
+    "fat": 3.6999999999999997,
+    "kcal": 202
+   },
+   "auditPartial": {
+    "protein": 14.049999999999999,
+    "carbs": 30.8,
+    "fat": 3.6999999999999997,
+    "kcal": 202
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -1,
+    "c": 1,
+    "f": -3,
+    "kcal": -28
+   },
+   "auditErr": {
+    "p": -0.9500000000000011,
+    "c": 0.8000000000000007,
+    "f": -1.3000000000000003,
+    "kcal": -23
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Low-Fat Milk (1%): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Milk, low fat (1%)",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "2% milk",
+     "app": {
+      "protein": 5.07,
+      "carbs": 7.77,
+      "fat": 1.4249999999999998,
+      "kcal": 64.5
+     },
+     "audit": {
+      "protein": 4.949999999999999,
+      "carbs": 7.199999999999999,
+      "fat": 3,
+      "kcal": 75
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whey Protein Powder (vanilla): 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nutritional powder mix, whey based, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": {
+      "protein": 7.813,
+      "carbs": 0.625,
+      "fat": 0.15600000000000003,
+      "kcal": 35.2
+     },
+     "audit": {
+      "protein": 8,
+      "carbs": 0.8,
+      "fat": 0.4,
+      "kcal": 38
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Greek Yogurt & Banana Bowl",
+   "lines": [
+    "Greek Yogurt (plain, nonfat): 150g (~5.3 oz)",
+    "Banana: 100g (~3.5 oz)",
+    "Almonds (chopped): 8g",
+    "Honey: 5g"
+   ],
+   "app": {
+    "protein": 18,
+    "carbs": 34,
+    "fat": 5,
+    "kcal": 247
+   },
+   "audit": {
+    "protein": 18.261000000000003,
+    "carbs": 34.048,
+    "fat": 4.892,
+    "kcal": 239.01999999999998
+   },
+   "auditPartial": {
+    "protein": 18.261000000000003,
+    "carbs": 34.048,
+    "fat": 4.892,
+    "kcal": 239.01999999999998
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": 4,
+    "f": 0,
+    "kcal": 22
+   },
+   "auditErr": {
+    "p": 3.261000000000003,
+    "c": 4.048000000000002,
+    "f": -0.10799999999999965,
+    "kcal": 14.019999999999982
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Greek Yogurt (plain, nonfat): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Yogurt, Greek, nonfat milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 15.450000000000001,
+      "carbs": 5.46,
+      "fat": 0.5549999999999999,
+      "kcal": 88.5
+     },
+     "audit": {
+      "protein": 15.450000000000001,
+      "carbs": 5.4,
+      "fat": 0.6000000000000001,
+      "kcal": 88.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almonds (chopped): 8g",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Nuts, almonds, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almonds",
+     "app": {
+      "protein": 1.7160304,
+      "carbs": 1.6027696,
+      "fat": 4.0872,
+      "kcal": 46.68776
+     },
+     "audit": {
+      "protein": 1.696,
+      "carbs": 1.7280000000000002,
+      "fat": 3.992,
+      "kcal": 46.32
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Honey: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     },
+     "audit": {
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Greek Yogurt & Banana Bowl",
+   "hits": []
+  },
+  {
+   "name": "Cottage Cheese with Apple & Peanut Butter",
+   "hits": []
+  },
+  {
+   "name": "Edamame & Rice Cakes",
+   "hits": []
+  },
+  {
+   "name": "Protein Banana Milk Smoothie",
+   "hits": []
+  },
+  {
+   "name": "Ricotta Toast with Berries",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Greek Yogurt & Banana Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Cottage Cheese with Apple & Peanut Butter",
+   "hits": 0
+  },
+  {
+   "name": "Edamame & Rice Cakes",
+   "hits": 0
+  },
+  {
+   "name": "Protein Banana Milk Smoothie",
+   "hits": 0
+  },
+  {
+   "name": "Ricotta Toast with Berries",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Greek Yogurt & Banana Bowl",
+   "lines": [
+    "Greek Yogurt (plain, nonfat): 150g (~5.3 oz)",
+    "Banana: 100g (~3.5 oz)",
+    "Almonds (chopped): 8g",
+    "Honey: 5g"
+   ],
+   "app": {
+    "protein": 18,
+    "carbs": 34,
+    "fat": 5,
+    "kcal": 247
+   },
+   "audit": {
+    "protein": 18.261000000000003,
+    "carbs": 34.048,
+    "fat": 4.892,
+    "kcal": 239.01999999999998
+   },
+   "auditPartial": {
+    "protein": 18.261000000000003,
+    "carbs": 34.048,
+    "fat": 4.892,
+    "kcal": 239.01999999999998
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": 4,
+    "f": 0,
+    "kcal": 22
+   },
+   "auditErr": {
+    "p": 3.261000000000003,
+    "c": 4.048000000000002,
+    "f": -0.10799999999999965,
+    "kcal": 14.019999999999982
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Greek Yogurt (plain, nonfat): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Yogurt, Greek, nonfat milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 15.450000000000001,
+      "carbs": 5.46,
+      "fat": 0.5549999999999999,
+      "kcal": 88.5
+     },
+     "audit": {
+      "protein": 15.450000000000001,
+      "carbs": 5.4,
+      "fat": 0.6000000000000001,
+      "kcal": 88.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almonds (chopped): 8g",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Nuts, almonds, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almonds",
+     "app": {
+      "protein": 1.7160304,
+      "carbs": 1.6027696,
+      "fat": 4.0872,
+      "kcal": 46.68776
+     },
+     "audit": {
+      "protein": 1.696,
+      "carbs": 1.7280000000000002,
+      "fat": 3.992,
+      "kcal": 46.32
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Honey: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     },
+     "audit": {
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Cottage Cheese with Apple & Peanut Butter",
+   "lines": [
+    "Cottage Cheese (low-fat, 2%): 150g (~5.3 oz)",
+    "Apple: 150g (~5.3 oz)",
+    "Peanut Butter: 5g"
+   ],
+   "app": {
+    "protein": 18,
+    "carbs": 30,
+    "fat": 6,
+    "kcal": 244
+   },
+   "audit": {
+    "protein": 18.06,
+    "carbs": 28.265,
+    "fat": 6.32,
+    "kcal": 233.4
+   },
+   "auditPartial": {
+    "protein": 18.06,
+    "carbs": 28.265,
+    "fat": 6.32,
+    "kcal": 233.4
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": 0,
+    "f": 1,
+    "kcal": 19
+   },
+   "auditErr": {
+    "p": 3.0599999999999987,
+    "c": -1.7349999999999994,
+    "f": 1.3200000000000003,
+    "kcal": 8.400000000000006
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Cottage Cheese (low-fat, 2%): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 16.5,
+      "carbs": 6.465,
+      "fat": 3.4499999999999997,
+      "kcal": 123
+     },
+     "audit": {
+      "protein": 16.5,
+      "carbs": 6.449999999999999,
+      "fat": 3.4499999999999997,
+      "kcal": 126
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Apple, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.255,
+      "carbs": 22.200000000000003,
+      "fat": 0.22499999999999998,
+      "kcal": 91.5
+     },
+     "audit": {
+      "protein": 0.44999999999999996,
+      "carbs": 20.700000000000003,
+      "fat": 0.30000000000000004,
+      "kcal": 78
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Peanut Butter: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Peanut butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "peanut butter",
+     "app": {
+      "protein": 1.1105,
+      "carbs": 1.1155,
+      "fat": 2.568,
+      "kcal": 29.900000000000002
+     },
+     "audit": {
+      "protein": 1.11,
+      "carbs": 1.115,
+      "fat": 2.5700000000000003,
+      "kcal": 29.400000000000002
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Edamame & Rice Cakes",
+   "lines": [
+    "Edamame (shelled, cooked): 120g (~4.2 oz)",
+    "Rice Cakes (plain): 2 cakes (18g)",
+    "Banana: 30g (~1 oz)"
+   ],
+   "app": {
+    "protein": 16,
+    "carbs": 32,
+    "fat": 10,
+    "kcal": 267
+   },
+   "audit": {
+    "protein": 16.086,
+    "carbs": 32.19,
+    "fat": 6.834,
+    "kcal": 241.55999999999997
+   },
+   "auditPartial": {
+    "protein": 16.086,
+    "carbs": 32.19,
+    "fat": 6.834,
+    "kcal": 241.55999999999997
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 1,
+    "c": 2,
+    "f": 5,
+    "kcal": 42
+   },
+   "auditErr": {
+    "p": 1.0859999999999985,
+    "c": 2.1899999999999977,
+    "f": 1.8339999999999996,
+    "kcal": 16.559999999999974
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Edamame (shelled, cooked): 120g (~4.2 oz)",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Edamame, cooked",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "pineapple",
+     "ref": "edamame",
      "app": {
-      "protein": 0.396,
-      "carbs": 10.998000000000001,
-      "fat": 0.108,
-      "kcal": 43.2
+      "protein": 13.847999999999999,
+      "carbs": 10.356,
+      "fat": 9.096,
+      "kcal": 168
      },
      "audit": {
-      "protein": 0.45,
-      "carbs": 11.79,
-      "fat": 0.09000000000000001,
-      "kcal": 45
+      "protein": 14.28,
+      "carbs": 10.68,
+      "fat": 6.24,
+      "kcal": 145.2
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Rice Cakes (plain): 1 cake (9g)",
-     "appGrams": 9,
-     "auditGrams": 9,
+     "rawLine": "Rice Cakes (plain): 2 cakes (18g)",
+     "appGrams": 18,
+     "auditGrams": 18,
      "matched": "Snacks, rice cakes, brown rice, plain, unsalted",
      "lineState": null,
      "matchedState": null,
@@ -379,16 +1246,362 @@
      "ambiguous": false,
      "ref": "rice cake",
      "app": {
-      "protein": 0.7379999999999999,
-      "carbs": 7.335,
-      "fat": 0.252,
-      "kcal": 34.83
+      "protein": 1.4759999999999998,
+      "carbs": 14.67,
+      "fat": 0.504,
+      "kcal": 69.66
      },
      "audit": {
-      "protein": 0.7379999999999999,
-      "carbs": 7.335,
-      "fat": 0.252,
-      "kcal": 34.83
+      "protein": 1.4759999999999998,
+      "carbs": 14.67,
+      "fat": 0.504,
+      "kcal": 69.66
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 30g (~1 oz)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.222,
+      "carbs": 6.813,
+      "fat": 0.084,
+      "kcal": 29.099999999999998
+     },
+     "audit": {
+      "protein": 0.33,
+      "carbs": 6.84,
+      "fat": 0.09,
+      "kcal": 26.7
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Protein Banana Milk Smoothie",
+   "lines": [
+    "Low-Fat Milk (1%): 150g (~5.3 oz)",
+    "Banana: 100g (~3.5 oz)",
+    "Whey Protein Powder (vanilla): 10g"
+   ],
+   "app": {
+    "protein": 14,
+    "carbs": 31,
+    "fat": 2,
+    "kcal": 197
+   },
+   "audit": {
+    "protein": 14.049999999999999,
+    "carbs": 30.8,
+    "fat": 3.6999999999999997,
+    "kcal": 202
+   },
+   "auditPartial": {
+    "protein": 14.049999999999999,
+    "carbs": 30.8,
+    "fat": 3.6999999999999997,
+    "kcal": 202
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -1,
+    "c": 1,
+    "f": -3,
+    "kcal": -28
+   },
+   "auditErr": {
+    "p": -0.9500000000000011,
+    "c": 0.8000000000000007,
+    "f": -1.3000000000000003,
+    "kcal": -23
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Low-Fat Milk (1%): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Milk, low fat (1%)",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "2% milk",
+     "app": {
+      "protein": 5.07,
+      "carbs": 7.77,
+      "fat": 1.4249999999999998,
+      "kcal": 64.5
+     },
+     "audit": {
+      "protein": 4.949999999999999,
+      "carbs": 7.199999999999999,
+      "fat": 3,
+      "kcal": 75
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whey Protein Powder (vanilla): 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nutritional powder mix, whey based, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": {
+      "protein": 7.813,
+      "carbs": 0.625,
+      "fat": 0.15600000000000003,
+      "kcal": 35.2
+     },
+     "audit": {
+      "protein": 8,
+      "carbs": 0.8,
+      "fat": 0.4,
+      "kcal": 38
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Ricotta Toast with Berries",
+   "lines": [
+    "Whole Wheat Bread: 1 slice (30g)",
+    "Ricotta Cheese (part-skim): 90g (~3.2 oz)",
+    "Strawberries: 100g (~3.5 oz)",
+    "Honey: 5g",
+    "Walnuts (chopped): 5g"
+   ],
+   "app": {
+    "protein": 15,
+    "carbs": 30,
+    "fat": 12,
+    "kcal": 286
+   },
+   "audit": {
+    "protein": 15.424999999999999,
+    "carbs": 30.025,
+    "fat": 11.750000000000002,
+    "kcal": 279.7
+   },
+   "auditPartial": {
+    "protein": 15.424999999999999,
+    "carbs": 30.025,
+    "fat": 11.750000000000002,
+    "kcal": 279.7
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 0,
+    "c": 0,
+    "f": 7,
+    "kcal": 61
+   },
+   "auditErr": {
+    "p": 0.42499999999999893,
+    "c": 0.02499999999999858,
+    "f": 6.750000000000002,
+    "kcal": 54.69999999999999
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Whole Wheat Bread: 1 slice (30g)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Bread, whole wheat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whole wheat bread",
+     "app": {
+      "protein": 3.69,
+      "carbs": 12.93,
+      "fat": 1.065,
+      "kcal": 76.2
+     },
+     "audit": {
+      "protein": 3.69,
+      "carbs": 12.93,
+      "fat": 1.08,
+      "kcal": 75.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Ricotta Cheese (part-skim): 90g (~3.2 oz)",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Cheese, ricotta, part skim milk",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ricotta",
+     "app": {
+      "protein": 10.251000000000001,
+      "carbs": 4.6259999999999994,
+      "fat": 7.119000000000001,
+      "kcal": 124.2
+     },
+     "audit": {
+      "protein": 10.26,
+      "carbs": 4.59,
+      "fat": 7.11,
+      "kcal": 124.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Strawberries: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Strawberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "strawberries",
+     "app": {
+      "protein": 0.64,
+      "carbs": 7.96,
+      "fat": 0.22,
+      "kcal": 36
+     },
+     "audit": {
+      "protein": 0.7,
+      "carbs": 7.7,
+      "fat": 0.3,
+      "kcal": 32
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Honey: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     },
+     "audit": {
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Walnuts (chopped): 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Nuts, walnuts, English, halves, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "walnuts",
+     "app": {
+      "protein": 0.72822,
+      "carbs": 0.54548,
+      "fat": 3.487,
+      "kcal": 33.9332
+     },
+     "audit": {
+      "protein": 0.76,
+      "carbs": 0.685,
+      "fat": 3.2600000000000002,
+      "kcal": 32.7
      },
      "wrongFood": false
     }
@@ -402,190 +1615,7 @@
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
-  },
-  {
-   "name": "Protein Shake with Banana",
-   "lines": [
-    "Vegetarian Whey Protein Powder (vanilla): 1 scoop (30g)",
-    "Skim Milk: 200g (~6.8 oz)",
-    "Banana (medium): 90g",
-    "Ice Cubes: 50g"
-   ],
-   "app": {
-    "protein": 31,
-    "carbs": 32,
-    "fat": 1,
-    "kcal": 261
-   },
-   "audit": null,
-   "auditPartial": {
-    "protein": 31.79,
-    "carbs": 32.92,
-    "fat": 1.67,
-    "kcal": 262.1
-   },
-   "coverage": 0.75,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": false,
-    "c": true,
-    "f": false,
-    "kcal": false
-   },
-   "auditWithin10": null,
-   "appErr": {
-    "p": 16,
-    "c": 2,
-    "f": -4,
-    "kcal": 36
-   },
-   "auditErr": null,
-   "lineChecks": [
-    {
-     "rawLine": "Vegetarian Whey Protein Powder (vanilla): 1 scoop (30g)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Nutritional powder mix, whey based, NFS",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "whey",
-     "app": {
-      "protein": 23.438999999999997,
-      "carbs": 1.875,
-      "fat": 0.46799999999999997,
-      "kcal": 105.6
-     },
-     "audit": {
-      "protein": 24,
-      "carbs": 2.4,
-      "fat": 1.2,
-      "kcal": 114
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Skim Milk: 200g (~6.8 oz)",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": "Milk, fat free (skim)",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "skim milk",
-     "app": {
-      "protein": 6.86,
-      "carbs": 9.84,
-      "fat": 0.16,
-      "kcal": 68
-     },
-     "audit": {
-      "protein": 6.8,
-      "carbs": 10,
-      "fat": 0.2,
-      "kcal": 68
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Banana (medium): 90g",
-     "appGrams": 90,
-     "auditGrams": 90,
-     "matched": "Banana, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "banana",
-     "app": {
-      "protein": 0.666,
-      "carbs": 20.439,
-      "fat": 0.25200000000000006,
-      "kcal": 87.3
-     },
-     "audit": {
-      "protein": 0.9900000000000001,
-      "carbs": 20.52,
-      "fat": 0.27,
-      "kcal": 80.10000000000001
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Ice Cubes: 50g",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": null,
-     "app": null,
-     "audit": null,
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": false,
-   "auditOnTarget": null,
-   "unparsed": [],
-   "unmatched": [],
-   "minorUnpriced": [
-    "Ice Cubes: 50g"
-   ]
   }
  ],
- "clarkKent": [],
- "rawGrade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Added honey is unnecessary sugar on top of granola; could be omitted for a cleaner snack."
-     }
-    ]
-   },
-   {
-    "index": 1,
-    "realDish": 4,
-    "portions": 4,
-    "appetizing": 4,
-    "slotFit": 4,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Cottage cheese is a less typical 'kid friendly' choice for a 15-year-old, though not unreasonable."
-     },
-     {
-      "severity": "LOW",
-      "text": "Rice cake addition is a bit random/small, could be dropped without loss."
-     }
-    ]
-   },
-   {
-    "index": 2,
-    "realDish": 5,
-    "portions": 5,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": []
-   }
-  ]
- }
+ "clarkKent": []
 }

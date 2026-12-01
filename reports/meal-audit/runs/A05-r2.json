@@ -27,91 +27,82 @@
  },
  "call": {
   "status": 200,
-  "ms": 26760,
+  "ms": 23990,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Grilled Salmon with Avocado and Asparagus",
+    "recipeName": "Baked Salmon with Asparagus and Avocado",
     "ingredients": [
-     "Salmon (raw): 170g (~6.0 oz)",
-     "Avocado: 50g (~1.8 oz)",
-     "Olive Oil: 10g (~2 tsp)",
-     "Asparagus (raw): 100g (~3.5 oz)",
-     "Sea Salt and Black Pepper: to taste"
+     "Salmon (raw): 150g (~5.3 oz)",
+     "Asparagus: 100g (~3.5 oz)",
+     "Olive Oil: 15g (~1 tbsp)",
+     "Avocado: 30g (~2 tbsp)"
     ]
    },
    {
-    "recipeName": "Beef and Avocado Lettuce Wraps",
+    "recipeName": "Coconut-Olive Oil Chicken Thigh with Broccoli",
+    "ingredients": [
+     "Chicken Thigh (skinless, raw): 200g (~7.1 oz)",
+     "Broccoli: 100g (~3.5 oz)",
+     "Coconut Oil: 15g (~1 tbsp)",
+     "Olive Oil: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Sesame Beef and Zucchini Stir-Fry",
     "ingredients": [
      "Ground Beef 85/15 (raw): 200g (~7.1 oz)",
-     "Mushrooms (raw): 50g (~1.8 oz)",
-     "Avocado: 40g (~1.4 oz)",
-     "Olive Oil: 5g (~1 tsp)",
-     "Romaine Lettuce Leaves: 60g (~2.1 oz)",
-     "Garlic Powder and Cumin: to taste"
+     "Zucchini: 150g (~5.3 oz)",
+     "Sesame Oil: 8g (~2 tsp)",
+     "Garlic: 5g (~1 clove)"
     ]
    },
    {
-    "recipeName": "Herb Baked Chicken Thighs with Broccoli",
+    "recipeName": "Pan-Seared Pork Chop with Green Beans",
     "ingredients": [
-     "Chicken Thigh, skinless (raw): 180g (~6.4 oz)",
-     "Olive Oil: 15g (~1 tbsp)",
-     "Coconut Oil: 10g (~2 tsp)",
-     "Broccoli (raw): 100g (~3.5 oz)",
-     "Dried Thyme and Paprika: to taste"
+     "Pork Loin Chop (boneless, raw): 150g (~5.3 oz)",
+     "Green Beans: 100g (~3.5 oz)",
+     "Olive Oil: 20g (~1.5 tbsp)",
+     "Avocado Oil: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Garlic Shrimp with Spinach, Avocado and Macadamia",
+    "ingredients": [
+     "Shrimp (raw): 170g (~6 oz)",
+     "Spinach: 100g (~3.5 oz)",
+     "Avocado: 100g (~3.5 oz)",
+     "Olive Oil: 20g (~1.5 tbsp)",
+     "Macadamia Nuts: 10g (~2 tsp)"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 2382,
-    "text": "[blocks thinking:0,text:1003]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Grilled Salmon with Avocado and Asparagus\",\n      \"ingredients\": [\n        \"Salmon (raw): 170g (~6.0 oz)\",\n        \"Avocado: 50g (~1.8 oz)\",\n        \"Olive Oil: 10g (~2 tsp)\",\n        \"Asparagus (raw): 100g (~3.5 oz)\",\n        \"Sea Salt and Black Pepper: to taste\"\n      ]\n    },\n    {\n      \"recipeName\": \"Beef and Avocado Lettuce Wraps\",\n      \"ingredients\": [\n        \"Ground Beef 85/15 (raw): 200g (~7.1 oz)\",\n        \"Mushrooms (raw): 50g (~1.8 oz)\",\n        \"Avocado: 40g (~1.4 oz)\",\n        \"Olive Oil: 5g (~1 tsp)\",\n        \"Romaine Lettuce Leaves: 60g (~2.1 oz)\",\n        \"Garlic Powder and Cumin: to taste\"\n      ]\n    },\n    {\n      \"recipeName\": \"Herb Baked Chicken Thighs with Broccoli\",\n      \"ingredients\": [\n        \"Chicken Thigh, skinless (raw): 180g (~6.4 oz)\",\n        \"Olive Oil: 15g (~1 tbsp)\",\n        \"Coconut Oil: 10g (~2 tsp)\",\n        \"Broccoli (raw): 100g (~3.5 oz)\",\n        \"Dried Thyme and Paprika: to taste\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 2491,
+    "text": "[blocks thinking:0,text:1023]\n{\"options\":[{\"recipeName\":\"Baked Salmon with Asparagus and Avocado\",\"ingredients\":[\"Salmon (raw): 150g (~5.3 oz)\",\"Asparagus: 100g (~3.5 oz)\",\"Olive Oil: 15g (~1 tbsp)\",\"Avocado: 30g (~2 tbsp)\"]},{\"recipeName\":\"Coconut-Olive Oil Chicken Thigh with Broccoli\",\"ingredients\":[\"Chicken Thigh (skinless, raw): 200g (~7.1 oz)\",\"Broccoli: 100g (~3.5 oz)\",\"Coconut Oil: 15g (~1 tbsp)\",\"Olive Oil: 10g (~2 tsp)\"]},{\"recipeName\":\"Sesame Beef and Zucchini Stir-Fry\",\"ingredients\":[\"Ground Beef 85/15 (raw): 200g (~7.1 oz)\",\"Zucchini: 150g (~5.3 oz)\",\"Sesame Oil: 8g (~2 tsp)\",\"Garlic: 5g (~1 clove)\"]},{\"recipeName\":\"Pan-Seared Pork Chop with Green Beans\",\"ingredients\":[\"Pork Loin Chop (boneless, raw): 150g (~5.3 oz)\",\"Green Beans: 100g (~3.5 oz)\",\"Olive Oil: 20g (~1.5 tbsp)\",\"Avocado Oil: 10g (~2 tsp)\"]},{\"recipeName\":\"Garlic Shrimp with Spinach, Avocado and Macadamia\",\"ingredients\":[\"Shrimp (raw): 170g (~6 oz)\",\"Spinach: 100g (~3.5 oz)\",\"Avocado: 100g (~3.5 oz)\",\"Olive Oil: 20g (~1.5 tbsp)\",\"Macadamia Nuts: 10g (~2 tsp)\"]}]}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Grilled Salmon with Avocado and Asparagus",
+    "recipeName": "Baked Salmon with Asparagus and Avocado",
     "ingredients": [
      {
-      "rawLine": "Salmon (raw): 170g (~6.0 oz)",
+      "rawLine": "Salmon (raw): 150g (~5.3 oz)",
       "name": "Salmon (raw)",
-      "grams": 170,
+      "grams": 150,
       "matchedFdcId": 2684441,
       "matchedDescription": "Fish, salmon, Atlantic, farm raised, raw",
       "matchScore": 1,
-      "protein": 34.541875000000005,
+      "protein": 30.478125000000002,
       "carbs": 0,
-      "fat": 22.287,
-      "kcal": 345.2802
+      "fat": 19.665,
+      "kcal": 304.659
      },
      {
-      "rawLine": "Avocado: 50g (~1.8 oz)",
-      "name": "Avocado",
-      "grams": 50,
-      "matchedFdcId": 2709223,
-      "matchedDescription": "Avocado, raw",
-      "matchScore": 1,
-      "protein": 1,
-      "carbs": 4.265,
-      "fat": 7.33,
-      "kcal": 80
-     },
-     {
-      "rawLine": "Olive Oil: 10g (~2 tsp)",
-      "name": "Olive Oil",
-      "grams": 10,
-      "matchedFdcId": 2710186,
-      "matchedDescription": "Olive oil",
-      "matchScore": 1,
-      "protein": 0,
-      "carbs": 0,
-      "fat": 10,
-      "kcal": 90
-     },
-     {
-      "rawLine": "Asparagus (raw): 100g (~3.5 oz)",
-      "name": "Asparagus (raw)",
+      "rawLine": "Asparagus: 100g (~3.5 oz)",
+      "name": "Asparagus",
       "grams": 100,
       "matchedFdcId": 2709767,
       "matchedDescription": "Asparagus, raw",
@@ -120,41 +111,6 @@
       "carbs": 3.88,
       "fat": 0.12,
       "kcal": 20
-     },
-     {
-      "rawLine": "Sea Salt and Black Pepper: to taste",
-      "name": "Sea Salt and Black Pepper",
-      "grams": null,
-      "matchedFdcId": null,
-      "matchedDescription": null,
-      "matchScore": 0,
-      "protein": null,
-      "carbs": null,
-      "fat": null,
-      "kcal": null,
-      "minor": true
-     }
-    ],
-    "totalProtein": 38,
-    "totalCarbs": 8,
-    "totalFat": 40,
-    "totalKcal": 535,
-    "confident": true
-   },
-   {
-    "recipeName": "Herb Baked Chicken Thighs with Broccoli",
-    "ingredients": [
-     {
-      "rawLine": "Chicken Thigh, skinless (raw): 180g (~6.4 oz)",
-      "name": "Chicken Thigh, skinless (raw)",
-      "grams": 180,
-      "matchedFdcId": 2646171,
-      "matchedDescription": "Chicken, thigh, boneless, skinless, raw",
-      "matchScore": 1,
-      "protein": 33.502500000000005,
-      "carbs": 0,
-      "fat": 14.248800000000001,
-      "kcal": 268.7508
      },
      {
       "rawLine": "Olive Oil: 15g (~1 tbsp)",
@@ -169,96 +125,105 @@
       "kcal": 135
      },
      {
-      "rawLine": "Coconut Oil: 10g (~2 tsp)",
-      "name": "Coconut Oil",
-      "grams": 10,
-      "matchedFdcId": 2710182,
-      "matchedDescription": "Coconut oil",
+      "rawLine": "Avocado: 30g (~2 tbsp)",
+      "name": "Avocado",
+      "grams": 30,
+      "matchedFdcId": 2709223,
+      "matchedDescription": "Avocado, raw",
       "matchScore": 1,
-      "protein": 0,
-      "carbs": 0.084,
-      "fat": 9.91,
-      "kcal": 89.5
-     },
-     {
-      "rawLine": "Broccoli (raw): 100g (~3.5 oz)",
-      "name": "Broccoli (raw)",
-      "grams": 100,
-      "matchedFdcId": 2709643,
-      "matchedDescription": "Broccoli, raw",
-      "matchScore": 1,
-      "protein": 2.57,
-      "carbs": 6.27,
-      "fat": 0.34,
-      "kcal": 39
-     },
-     {
-      "rawLine": "Dried Thyme and Paprika: to taste",
-      "name": "Dried Thyme and Paprika",
-      "grams": null,
-      "matchedFdcId": null,
-      "matchedDescription": null,
-      "matchScore": 0,
-      "protein": null,
-      "carbs": null,
-      "fat": null,
-      "kcal": null,
-      "minor": true
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
      }
     ],
-    "totalProtein": 36,
+    "totalProtein": 33,
     "totalCarbs": 6,
     "totalFat": 39,
-    "totalKcal": 532,
+    "totalKcal": 508,
+    "confident": true
+   },
+   {
+    "recipeName": "Sesame Beef and Zucchini Stir-Fry",
+    "ingredients": [
+     {
+      "rawLine": "Ground Beef 85/15 (raw): 200g (~7.1 oz)",
+      "name": "Ground Beef 85/15 (raw)",
+      "grams": 200,
+      "matchedFdcId": 171796,
+      "matchedDescription": "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",
+      "matchScore": 1,
+      "protein": 37.18,
+      "carbs": 0,
+      "fat": 30,
+      "kcal": 430
+     },
+     {
+      "rawLine": "Zucchini: 150g (~5.3 oz)",
+      "name": "Zucchini",
+      "grams": 150,
+      "matchedFdcId": 2709808,
+      "matchedDescription": "Summer squash, green, raw",
+      "matchScore": 1,
+      "protein": 1.815,
+      "carbs": 4.665,
+      "fat": 0.48,
+      "kcal": 25.5
+     },
+     {
+      "rawLine": "Sesame Oil: 8g (~2 tsp)",
+      "name": "Sesame Oil",
+      "grams": 8,
+      "matchedFdcId": 2710190,
+      "matchedDescription": "Sesame oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     {
+      "rawLine": "Garlic: 5g (~1 clove)",
+      "name": "Garlic",
+      "grams": 5,
+      "matchedFdcId": 2709786,
+      "matchedDescription": "Garlic, raw",
+      "matchScore": 1,
+      "protein": 0.331,
+      "carbs": 1.4100000000000001,
+      "fat": 0.019000000000000003,
+      "kcal": 7.15
+     }
+    ],
+    "totalProtein": 39,
+    "totalCarbs": 6,
+    "totalFat": 38,
+    "totalKcal": 533,
     "confident": true
    }
   ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 0,
-  "droppedUnverified": 1,
+  "droppedForMacros": 3,
+  "droppedUnverified": 0,
   "seen": [
    {
-    "recipeName": "Grilled Salmon with Avocado and Asparagus",
+    "recipeName": "Baked Salmon with Asparagus and Avocado",
     "ingredients": [
      {
-      "rawLine": "Salmon (raw): 170g (~6.0 oz)",
+      "rawLine": "Salmon (raw): 150g (~5.3 oz)",
       "name": "Salmon (raw)",
-      "grams": 170,
+      "grams": 150,
       "matchedFdcId": 2684441,
       "matchedDescription": "Fish, salmon, Atlantic, farm raised, raw",
       "matchScore": 1,
-      "protein": 34.541875000000005,
+      "protein": 30.478125000000002,
       "carbs": 0,
-      "fat": 22.287,
-      "kcal": 345.2802
+      "fat": 19.665,
+      "kcal": 304.659
      },
      {
-      "rawLine": "Avocado: 50g (~1.8 oz)",
-      "name": "Avocado",
-      "grams": 50,
-      "matchedFdcId": 2709223,
-      "matchedDescription": "Avocado, raw",
-      "matchScore": 1,
-      "protein": 1,
-      "carbs": 4.265,
-      "fat": 7.33,
-      "kcal": 80
-     },
-     {
-      "rawLine": "Olive Oil: 10g (~2 tsp)",
-      "name": "Olive Oil",
-      "grams": 10,
-      "matchedFdcId": 2710186,
-      "matchedDescription": "Olive oil",
-      "matchScore": 1,
-      "protein": 0,
-      "carbs": 0,
-      "fat": 10,
-      "kcal": 90
-     },
-     {
-      "rawLine": "Asparagus (raw): 100g (~3.5 oz)",
-      "name": "Asparagus (raw)",
+      "rawLine": "Asparagus: 100g (~3.5 oz)",
+      "name": "Asparagus",
       "grams": 100,
       "matchedFdcId": 2709767,
       "matchedDescription": "Asparagus, raw",
@@ -267,41 +232,6 @@
       "carbs": 3.88,
       "fat": 0.12,
       "kcal": 20
-     },
-     {
-      "rawLine": "Sea Salt and Black Pepper: to taste",
-      "name": "Sea Salt and Black Pepper",
-      "grams": null,
-      "matchedFdcId": null,
-      "matchedDescription": null,
-      "matchScore": 0,
-      "protein": null,
-      "carbs": null,
-      "fat": null,
-      "kcal": null,
-      "minor": true
-     }
-    ],
-    "totalProtein": 38,
-    "totalCarbs": 8,
-    "totalFat": 40,
-    "totalKcal": 535,
-    "confident": true
-   },
-   {
-    "recipeName": "Herb Baked Chicken Thighs with Broccoli",
-    "ingredients": [
-     {
-      "rawLine": "Chicken Thigh, skinless (raw): 180g (~6.4 oz)",
-      "name": "Chicken Thigh, skinless (raw)",
-      "grams": 180,
-      "matchedFdcId": 2646171,
-      "matchedDescription": "Chicken, thigh, boneless, skinless, raw",
-      "matchScore": 1,
-      "protein": 33.502500000000005,
-      "carbs": 0,
-      "fat": 14.248800000000001,
-      "kcal": 268.7508
      },
      {
       "rawLine": "Olive Oil: 15g (~1 tbsp)",
@@ -316,119 +246,152 @@
       "kcal": 135
      },
      {
-      "rawLine": "Coconut Oil: 10g (~2 tsp)",
-      "name": "Coconut Oil",
-      "grams": 10,
-      "matchedFdcId": 2710182,
-      "matchedDescription": "Coconut oil",
+      "rawLine": "Avocado: 30g (~2 tbsp)",
+      "name": "Avocado",
+      "grams": 30,
+      "matchedFdcId": 2709223,
+      "matchedDescription": "Avocado, raw",
       "matchScore": 1,
-      "protein": 0,
-      "carbs": 0.084,
-      "fat": 9.91,
-      "kcal": 89.5
-     },
-     {
-      "rawLine": "Broccoli (raw): 100g (~3.5 oz)",
-      "name": "Broccoli (raw)",
-      "grams": 100,
-      "matchedFdcId": 2709643,
-      "matchedDescription": "Broccoli, raw",
-      "matchScore": 1,
-      "protein": 2.57,
-      "carbs": 6.27,
-      "fat": 0.34,
-      "kcal": 39
-     },
-     {
-      "rawLine": "Dried Thyme and Paprika: to taste",
-      "name": "Dried Thyme and Paprika",
-      "grams": null,
-      "matchedFdcId": null,
-      "matchedDescription": null,
-      "matchScore": 0,
-      "protein": null,
-      "carbs": null,
-      "fat": null,
-      "kcal": null,
-      "minor": true
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
      }
     ],
-    "totalProtein": 36,
+    "totalProtein": 33,
     "totalCarbs": 6,
     "totalFat": 39,
-    "totalKcal": 532,
+    "totalKcal": 508,
+    "confident": true
+   },
+   {
+    "recipeName": "Sesame Beef and Zucchini Stir-Fry",
+    "ingredients": [
+     {
+      "rawLine": "Ground Beef 85/15 (raw): 200g (~7.1 oz)",
+      "name": "Ground Beef 85/15 (raw)",
+      "grams": 200,
+      "matchedFdcId": 171796,
+      "matchedDescription": "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",
+      "matchScore": 1,
+      "protein": 37.18,
+      "carbs": 0,
+      "fat": 30,
+      "kcal": 430
+     },
+     {
+      "rawLine": "Zucchini: 150g (~5.3 oz)",
+      "name": "Zucchini",
+      "grams": 150,
+      "matchedFdcId": 2709808,
+      "matchedDescription": "Summer squash, green, raw",
+      "matchScore": 1,
+      "protein": 1.815,
+      "carbs": 4.665,
+      "fat": 0.48,
+      "kcal": 25.5
+     },
+     {
+      "rawLine": "Sesame Oil: 8g (~2 tsp)",
+      "name": "Sesame Oil",
+      "grams": 8,
+      "matchedFdcId": 2710190,
+      "matchedDescription": "Sesame oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     {
+      "rawLine": "Garlic: 5g (~1 clove)",
+      "name": "Garlic",
+      "grams": 5,
+      "matchedFdcId": 2709786,
+      "matchedDescription": "Garlic, raw",
+      "matchScore": 1,
+      "protein": 0.331,
+      "carbs": 1.4100000000000001,
+      "fat": 0.019000000000000003,
+      "kcal": 7.15
+     }
+    ],
+    "totalProtein": 39,
+    "totalCarbs": 6,
+    "totalFat": 38,
+    "totalKcal": 533,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 796,
-   "outputTokens": 2382,
-   "costUsd": 0.025412,
-   "ms": 23685
-  }
+   "inputTokens": 838,
+   "outputTokens": 2491,
+   "costUsd": 0.026586,
+   "ms": 22110
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
-   "name": "Grilled Salmon with Avocado and Asparagus",
+   "name": "Baked Salmon with Asparagus and Avocado",
    "lines": [
-    "Salmon (raw): 170g (~6.0 oz)",
-    "Avocado: 50g (~1.8 oz)",
-    "Olive Oil: 10g (~2 tsp)",
-    "Asparagus (raw): 100g (~3.5 oz)",
-    "Sea Salt and Black Pepper: to taste"
+    "Salmon (raw): 150g (~5.3 oz)",
+    "Asparagus: 100g (~3.5 oz)",
+    "Olive Oil: 15g (~1 tbsp)",
+    "Avocado: 30g (~2 tbsp)"
    ],
    "app": {
-    "protein": 38,
-    "carbs": 8,
-    "fat": 40,
-    "kcal": 535
+    "protein": 33,
+    "carbs": 6,
+    "fat": 39,
+    "kcal": 508
    },
    "audit": {
-    "protein": 37.88,
-    "carbs": 8.15,
-    "fat": 40.230000000000004,
-    "kcal": 542
+    "protein": 33.4,
+    "carbs": 6.449999999999999,
+    "fat": 39.61,
+    "kcal": 512.6
    },
    "auditPartial": {
-    "protein": 37.88,
-    "carbs": 8.15,
-    "fat": 40.230000000000004,
-    "kcal": 542
+    "protein": 33.4,
+    "carbs": 6.449999999999999,
+    "fat": 39.61,
+    "kcal": 512.6
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": true,
-    "c": true,
+    "c": false,
     "f": true,
     "kcal": true
    },
    "auditWithin10": {
     "p": true,
-    "c": true,
+    "c": false,
     "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": 3,
-    "c": 0,
-    "f": 0,
-    "kcal": 3
+    "p": -2,
+    "c": -2,
+    "f": -1,
+    "kcal": -24
    },
    "auditErr": {
-    "p": 2.8800000000000026,
-    "c": 0.15000000000000036,
-    "f": 0.23000000000000398,
-    "kcal": 10
+    "p": -1.6000000000000014,
+    "c": -1.5500000000000007,
+    "f": -0.39000000000000057,
+    "kcal": -19.399999999999977
    },
    "lineChecks": [
     {
-     "rawLine": "Salmon (raw): 170g (~6.0 oz)",
-     "appGrams": 170,
-     "auditGrams": 170,
+     "rawLine": "Salmon (raw): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
      "matched": "Fish, salmon, Atlantic, farm raised, raw",
      "lineState": "raw",
      "matchedState": "raw",
@@ -436,73 +399,25 @@
      "ambiguous": false,
      "ref": "salmon",
      "app": {
-      "protein": 34.541875000000005,
+      "protein": 30.478125000000002,
       "carbs": 0,
-      "fat": 22.287,
-      "kcal": 345.2802
+      "fat": 19.665,
+      "kcal": 304.659
      },
      "audit": {
-      "protein": 34.68,
+      "protein": 30.599999999999998,
       "carbs": 0,
-      "fat": 22.78,
-      "kcal": 353.59999999999997
+      "fat": 20.1,
+      "kcal": 312
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Avocado: 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 1,
-      "carbs": 4.265,
-      "fat": 7.33,
-      "kcal": 80
-     },
-     "audit": {
-      "protein": 1,
-      "carbs": 4.25,
-      "fat": 7.35,
-      "kcal": 80
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Olive Oil: 10g (~2 tsp)",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Olive oil",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "olive oil",
-     "app": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 10,
-      "kcal": 90
-     },
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 10,
-      "kcal": 88.4
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Asparagus (raw): 100g (~3.5 oz)",
+     "rawLine": "Asparagus: 100g (~3.5 oz)",
      "appGrams": 100,
      "auditGrams": 100,
      "matched": "Asparagus, raw",
-     "lineState": "raw",
+     "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
@@ -518,109 +433,6 @@
       "carbs": 3.9,
       "fat": 0.1,
       "kcal": 20
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Sea Salt and Black Pepper: to taste",
-     "appGrams": null,
-     "auditGrams": 0,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "to taste",
-     "app": null,
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 0,
-      "kcal": 0
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null
-  },
-  {
-   "name": "Herb Baked Chicken Thighs with Broccoli",
-   "lines": [
-    "Chicken Thigh, skinless (raw): 180g (~6.4 oz)",
-    "Olive Oil: 15g (~1 tbsp)",
-    "Coconut Oil: 10g (~2 tsp)",
-    "Broccoli (raw): 100g (~3.5 oz)",
-    "Dried Thyme and Paprika: to taste"
-   ],
-   "app": {
-    "protein": 36,
-    "carbs": 6,
-    "fat": 39,
-    "kcal": 532
-   },
-   "audit": {
-    "protein": 38.26,
-    "carbs": 6.6,
-    "fat": 32.419999999999995,
-    "kcal": 472.79999999999995
-   },
-   "auditPartial": {
-    "protein": 38.26,
-    "carbs": 6.6,
-    "fat": 32.419999999999995,
-    "kcal": 472.79999999999995
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": true,
-    "c": false,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": false,
-    "f": false,
-    "kcal": false
-   },
-   "appErr": {
-    "p": 1,
-    "c": -2,
-    "f": -1,
-    "kcal": 0
-   },
-   "auditErr": {
-    "p": 3.259999999999998,
-    "c": -1.4000000000000004,
-    "f": -7.580000000000005,
-    "kcal": -59.200000000000045
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Chicken Thigh, skinless (raw): 180g (~6.4 oz)",
-     "appGrams": 180,
-     "auditGrams": 180,
-     "matched": "Chicken, thigh, boneless, skinless, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "chicken thigh",
-     "app": {
-      "protein": 33.502500000000005,
-      "carbs": 0,
-      "fat": 14.248800000000001,
-      "kcal": 268.7508
-     },
-     "audit": {
-      "protein": 35.46,
-      "carbs": 0,
-      "fat": 7.02,
-      "kcal": 217.8
      },
      "wrongFood": false
     },
@@ -649,190 +461,9 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Coconut Oil: 10g (~2 tsp)",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Coconut oil",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "olive oil",
-     "app": {
-      "protein": 0,
-      "carbs": 0.084,
-      "fat": 9.91,
-      "kcal": 89.5
-     },
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 10,
-      "kcal": 88.4
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Broccoli (raw): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Broccoli, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "broccoli",
-     "app": {
-      "protein": 2.57,
-      "carbs": 6.27,
-      "fat": 0.34,
-      "kcal": 39
-     },
-     "audit": {
-      "protein": 2.8,
-      "carbs": 6.6,
-      "fat": 0.4,
-      "kcal": 34
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Dried Thyme and Paprika: to taste",
-     "appGrams": null,
-     "auditGrams": 0,
-     "matched": null,
-     "lineState": "dry",
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "to taste",
-     "app": null,
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 0,
-      "kcal": 0
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null
-  }
- ],
- "rawHits": [
-  {
-   "name": "Grilled Salmon with Avocado and Asparagus",
-   "hits": []
-  },
-  {
-   "name": "Beef and Avocado Lettuce Wraps",
-   "hits": []
-  },
-  {
-   "name": "Herb Baked Chicken Thighs with Broccoli",
-   "hits": []
-  }
- ],
- "rawAppHits": [
-  {
-   "name": "Grilled Salmon with Avocado and Asparagus",
-   "hits": 0
-  },
-  {
-   "name": "Beef and Avocado Lettuce Wraps",
-   "hits": 0
-  },
-  {
-   "name": "Herb Baked Chicken Thighs with Broccoli",
-   "hits": 0
-  }
- ],
- "rawScored": [
-  {
-   "name": "Grilled Salmon with Avocado and Asparagus",
-   "lines": [
-    "Salmon (raw): 170g (~6.0 oz)",
-    "Avocado: 50g (~1.8 oz)",
-    "Olive Oil: 10g (~2 tsp)",
-    "Asparagus (raw): 100g (~3.5 oz)",
-    "Sea Salt and Black Pepper: to taste"
-   ],
-   "app": {
-    "protein": 38,
-    "carbs": 8,
-    "fat": 40,
-    "kcal": 535
-   },
-   "audit": {
-    "protein": 37.88,
-    "carbs": 8.15,
-    "fat": 40.230000000000004,
-    "kcal": 542
-   },
-   "auditPartial": {
-    "protein": 37.88,
-    "carbs": 8.15,
-    "fat": 40.230000000000004,
-    "kcal": 542
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": true,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "appErr": {
-    "p": 3,
-    "c": 0,
-    "f": 0,
-    "kcal": 3
-   },
-   "auditErr": {
-    "p": 2.8800000000000026,
-    "c": 0.15000000000000036,
-    "f": 0.23000000000000398,
-    "kcal": 10
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Salmon (raw): 170g (~6.0 oz)",
-     "appGrams": 170,
-     "auditGrams": 170,
-     "matched": "Fish, salmon, Atlantic, farm raised, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "salmon",
-     "app": {
-      "protein": 34.541875000000005,
-      "carbs": 0,
-      "fat": 22.287,
-      "kcal": 345.2802
-     },
-     "audit": {
-      "protein": 34.68,
-      "carbs": 0,
-      "fat": 22.78,
-      "kcal": 353.59999999999997
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
+     "rawLine": "Avocado: 30g (~2 tbsp)",
+     "appGrams": 30,
+     "auditGrams": 30,
      "matched": "Avocado, raw",
      "lineState": null,
      "matchedState": "raw",
@@ -840,133 +471,56 @@
      "ambiguous": false,
      "ref": "avocado",
      "app": {
-      "protein": 1,
-      "carbs": 4.265,
-      "fat": 7.33,
-      "kcal": 80
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
      },
      "audit": {
-      "protein": 1,
-      "carbs": 4.25,
-      "fat": 7.35,
-      "kcal": 80
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Olive Oil: 10g (~2 tsp)",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Olive oil",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "olive oil",
-     "app": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 10,
-      "kcal": 90
-     },
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 10,
-      "kcal": 88.4
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Asparagus (raw): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Asparagus, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "asparagus",
-     "app": {
-      "protein": 2.2,
-      "carbs": 3.88,
-      "fat": 0.12,
-      "kcal": 20
-     },
-     "audit": {
-      "protein": 2.2,
-      "carbs": 3.9,
-      "fat": 0.1,
-      "kcal": 20
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Sea Salt and Black Pepper: to taste",
-     "appGrams": null,
-     "auditGrams": 0,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "to taste",
-     "app": null,
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 0,
-      "kcal": 0
+      "protein": 0.6,
+      "carbs": 2.55,
+      "fat": 4.409999999999999,
+      "kcal": 48
      },
      "wrongFood": false
     }
    ],
    "hits": [],
    "certainHits": [],
-   "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": true,
-   "auditOnTarget": true,
-   "unparsed": [],
-   "unmatched": [],
-   "minorUnpriced": [
-    "Sea Salt and Black Pepper: to taste"
-   ]
+   "favoriteHit": null
   },
   {
-   "name": "Beef and Avocado Lettuce Wraps",
+   "name": "Sesame Beef and Zucchini Stir-Fry",
    "lines": [
     "Ground Beef 85/15 (raw): 200g (~7.1 oz)",
-    "Mushrooms (raw): 50g (~1.8 oz)",
-    "Avocado: 40g (~1.4 oz)",
-    "Olive Oil: 5g (~1 tsp)",
-    "Romaine Lettuce Leaves: 60g (~2.1 oz)",
-    "Garlic Powder and Cumin: to taste"
+    "Zucchini: 150g (~5.3 oz)",
+    "Sesame Oil: 8g (~2 tsp)",
+    "Garlic: 5g (~1 clove)"
    ],
    "app": {
-    "protein": 40,
-    "carbs": 8,
-    "fat": 41,
-    "kcal": 567
+    "protein": 39,
+    "carbs": 6,
+    "fat": 38,
+    "kcal": 533
    },
    "audit": {
-    "protein": 40.39,
-    "carbs": 7.090000000000001,
-    "fat": 41.21,
-    "kcal": 560
+    "protein": 39.1,
+    "carbs": 5.050000000000001,
+    "fat": 38.5,
+    "kcal": 528.72
    },
    "auditPartial": {
-    "protein": 40.39,
-    "carbs": 7.090000000000001,
-    "fat": 41.21,
-    "kcal": 560
+    "protein": 39.1,
+    "carbs": 5.050000000000001,
+    "fat": 38.5,
+    "kcal": 528.72
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": false,
-    "c": true,
+    "c": false,
     "f": true,
     "kcal": true
    },
@@ -977,16 +531,16 @@
     "kcal": true
    },
    "appErr": {
-    "p": 5,
-    "c": 0,
-    "f": 1,
-    "kcal": 35
+    "p": 4,
+    "c": -2,
+    "f": -2,
+    "kcal": 1
    },
    "auditErr": {
-    "p": 5.390000000000001,
-    "c": -0.9099999999999993,
-    "f": 1.2100000000000009,
-    "kcal": 28
+    "p": 4.100000000000001,
+    "c": -2.9499999999999993,
+    "f": -1.5,
+    "kcal": -3.2799999999999727
    },
    "lineChecks": [
     {
@@ -1014,58 +568,34 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Mushrooms (raw): 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Mushrooms, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "mushrooms",
-     "app": {
-      "protein": 1.45,
-      "carbs": 2.065,
-      "fat": 0.175,
-      "kcal": 15.5
-     },
-     "audit": {
-      "protein": 1.55,
-      "carbs": 1.65,
-      "fat": 0.15,
-      "kcal": 11
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 40g (~1.4 oz)",
-     "appGrams": 40,
-     "auditGrams": 40,
-     "matched": "Avocado, raw",
+     "rawLine": "Zucchini: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Summer squash, green, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "avocado",
+     "ref": "zucchini",
      "app": {
-      "protein": 0.8,
-      "carbs": 3.412,
-      "fat": 5.864000000000001,
-      "kcal": 64
+      "protein": 1.815,
+      "carbs": 4.665,
+      "fat": 0.48,
+      "kcal": 25.5
      },
      "audit": {
-      "protein": 0.8,
-      "carbs": 3.4000000000000004,
-      "fat": 5.88,
-      "kcal": 64
+      "protein": 1.7999999999999998,
+      "carbs": 4.65,
+      "fat": 0.44999999999999996,
+      "kcal": 25.5
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 5g (~1 tsp)",
-     "appGrams": 5,
-     "auditGrams": 5,
-     "matched": "Olive oil",
+     "rawLine": "Sesame Oil: 8g (~2 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Sesame oil",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
@@ -1074,99 +604,117 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 5,
-      "kcal": 45
+      "fat": 8,
+      "kcal": 70.72
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 5,
-      "kcal": 44.2
+      "fat": 8,
+      "kcal": 70.72
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Romaine Lettuce Leaves: 60g (~2.1 oz)",
-     "appGrams": 60,
-     "auditGrams": 60,
-     "matched": "Romaine lettuce, raw",
+     "rawLine": "Garlic: 5g (~1 clove)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Garlic, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "lettuce",
+     "ref": "vinegar",
      "app": {
-      "protein": 0.588,
-      "carbs": 2.4359999999999995,
-      "fat": 0.042,
-      "kcal": 12.6
+      "protein": 0.331,
+      "carbs": 1.4100000000000001,
+      "fat": 0.019000000000000003,
+      "kcal": 7.15
      },
      "audit": {
-      "protein": 0.84,
-      "carbs": 2.04,
-      "fat": 0.18,
-      "kcal": 10.799999999999999
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Garlic Powder and Cumin: to taste",
-     "appGrams": null,
-     "auditGrams": 0,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "to taste",
-     "app": null,
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 0,
-      "kcal": 0
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
      },
      "wrongFood": false
     }
    ],
    "hits": [],
    "certainHits": [],
-   "favoriteHit": null,
-   "confident": false,
-   "appOnTarget": false,
-   "auditOnTarget": false,
-   "unparsed": [
-    "Garlic Powder and Cumin: to taste"
-   ],
-   "unmatched": [],
-   "minorUnpriced": []
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Baked Salmon with Asparagus and Avocado",
+   "hits": []
   },
   {
-   "name": "Herb Baked Chicken Thighs with Broccoli",
+   "name": "Coconut-Olive Oil Chicken Thigh with Broccoli",
+   "hits": []
+  },
+  {
+   "name": "Sesame Beef and Zucchini Stir-Fry",
+   "hits": []
+  },
+  {
+   "name": "Pan-Seared Pork Chop with Green Beans",
+   "hits": []
+  },
+  {
+   "name": "Garlic Shrimp with Spinach, Avocado and Macadamia",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Baked Salmon with Asparagus and Avocado",
+   "hits": 0
+  },
+  {
+   "name": "Coconut-Olive Oil Chicken Thigh with Broccoli",
+   "hits": 0
+  },
+  {
+   "name": "Sesame Beef and Zucchini Stir-Fry",
+   "hits": 0
+  },
+  {
+   "name": "Pan-Seared Pork Chop with Green Beans",
+   "hits": 0
+  },
+  {
+   "name": "Garlic Shrimp with Spinach, Avocado and Macadamia",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Baked Salmon with Asparagus and Avocado",
    "lines": [
-    "Chicken Thigh, skinless (raw): 180g (~6.4 oz)",
+    "Salmon (raw): 150g (~5.3 oz)",
+    "Asparagus: 100g (~3.5 oz)",
     "Olive Oil: 15g (~1 tbsp)",
-    "Coconut Oil: 10g (~2 tsp)",
-    "Broccoli (raw): 100g (~3.5 oz)",
-    "Dried Thyme and Paprika: to taste"
+    "Avocado: 30g (~2 tbsp)"
    ],
    "app": {
-    "protein": 36,
+    "protein": 33,
     "carbs": 6,
     "fat": 39,
-    "kcal": 532
+    "kcal": 508
    },
    "audit": {
-    "protein": 38.26,
-    "carbs": 6.6,
-    "fat": 32.419999999999995,
-    "kcal": 472.79999999999995
+    "protein": 33.4,
+    "carbs": 6.449999999999999,
+    "fat": 39.61,
+    "kcal": 512.6
    },
    "auditPartial": {
-    "protein": 38.26,
-    "carbs": 6.6,
-    "fat": 32.419999999999995,
-    "kcal": 472.79999999999995
+    "protein": 33.4,
+    "carbs": 6.449999999999999,
+    "fat": 39.61,
+    "kcal": 512.6
    },
    "coverage": 1,
    "auditAlt": null,
@@ -1180,43 +728,67 @@
    "auditWithin10": {
     "p": true,
     "c": false,
-    "f": false,
-    "kcal": false
+    "f": true,
+    "kcal": true
    },
    "appErr": {
-    "p": 1,
+    "p": -2,
     "c": -2,
     "f": -1,
-    "kcal": 0
+    "kcal": -24
    },
    "auditErr": {
-    "p": 3.259999999999998,
-    "c": -1.4000000000000004,
-    "f": -7.580000000000005,
-    "kcal": -59.200000000000045
+    "p": -1.6000000000000014,
+    "c": -1.5500000000000007,
+    "f": -0.39000000000000057,
+    "kcal": -19.399999999999977
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Thigh, skinless (raw): 180g (~6.4 oz)",
-     "appGrams": 180,
-     "auditGrams": 180,
-     "matched": "Chicken, thigh, boneless, skinless, raw",
+     "rawLine": "Salmon (raw): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Fish, salmon, Atlantic, farm raised, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "chicken thigh",
+     "ref": "salmon",
      "app": {
-      "protein": 33.502500000000005,
+      "protein": 30.478125000000002,
       "carbs": 0,
-      "fat": 14.248800000000001,
-      "kcal": 268.7508
+      "fat": 19.665,
+      "kcal": 304.659
      },
      "audit": {
-      "protein": 35.46,
+      "protein": 30.599999999999998,
       "carbs": 0,
-      "fat": 7.02,
-      "kcal": 217.8
+      "fat": 20.1,
+      "kcal": 312
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Asparagus: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Asparagus, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "asparagus",
+     "app": {
+      "protein": 2.2,
+      "carbs": 3.88,
+      "fat": 0.12,
+      "kcal": 20
+     },
+     "audit": {
+      "protein": 2.2,
+      "carbs": 3.9,
+      "fat": 0.1,
+      "kcal": 20
      },
      "wrongFood": false
     },
@@ -1245,35 +817,124 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Coconut Oil: 10g (~2 tsp)",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Coconut oil",
+     "rawLine": "Avocado: 30g (~2 tbsp)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Avocado, raw",
      "lineState": null,
-     "matchedState": null,
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "olive oil",
+     "ref": "avocado",
      "app": {
-      "protein": 0,
-      "carbs": 0.084,
-      "fat": 9.91,
-      "kcal": 89.5
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
      },
      "audit": {
-      "protein": 0,
+      "protein": 0.6,
+      "carbs": 2.55,
+      "fat": 4.409999999999999,
+      "kcal": 48
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Coconut-Olive Oil Chicken Thigh with Broccoli",
+   "lines": [
+    "Chicken Thigh (skinless, raw): 200g (~7.1 oz)",
+    "Broccoli: 100g (~3.5 oz)",
+    "Coconut Oil: 15g (~1 tbsp)",
+    "Olive Oil: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 40,
+    "carbs": 6,
+    "fat": 41,
+    "kcal": 562
+   },
+   "audit": {
+    "protein": 42.199999999999996,
+    "carbs": 6.6,
+    "fat": 33.2,
+    "kcal": 497
+   },
+   "auditPartial": {
+    "protein": 42.199999999999996,
+    "carbs": 6.6,
+    "fat": 33.2,
+    "kcal": 497
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 5,
+    "c": -2,
+    "f": 1,
+    "kcal": 30
+   },
+   "auditErr": {
+    "p": 7.199999999999996,
+    "c": -1.4000000000000004,
+    "f": -6.799999999999997,
+    "kcal": -35
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Thigh (skinless, raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Chicken, thigh, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken thigh",
+     "app": {
+      "protein": 37.225,
       "carbs": 0,
-      "fat": 10,
-      "kcal": 88.4
+      "fat": 15.832,
+      "kcal": 298.612
+     },
+     "audit": {
+      "protein": 39.4,
+      "carbs": 0,
+      "fat": 7.8,
+      "kcal": 242
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Broccoli (raw): 100g (~3.5 oz)",
+     "rawLine": "Broccoli: 100g (~3.5 oz)",
      "appGrams": 100,
      "auditGrams": 100,
      "matched": "Broccoli, raw",
-     "lineState": "raw",
+     "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
@@ -1293,21 +954,211 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Dried Thyme and Paprika: to taste",
-     "appGrams": null,
-     "auditGrams": 0,
-     "matched": null,
-     "lineState": "dry",
+     "rawLine": "Coconut Oil: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Coconut oil",
+     "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "to taste",
-     "app": null,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0.126,
+      "fat": 14.864999999999998,
+      "kcal": 134.25
+     },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 0,
-      "kcal": 0
+      "fat": 15,
+      "kcal": 132.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 90
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Sesame Beef and Zucchini Stir-Fry",
+   "lines": [
+    "Ground Beef 85/15 (raw): 200g (~7.1 oz)",
+    "Zucchini: 150g (~5.3 oz)",
+    "Sesame Oil: 8g (~2 tsp)",
+    "Garlic: 5g (~1 clove)"
+   ],
+   "app": {
+    "protein": 39,
+    "carbs": 6,
+    "fat": 38,
+    "kcal": 533
+   },
+   "audit": {
+    "protein": 39.1,
+    "carbs": 5.050000000000001,
+    "fat": 38.5,
+    "kcal": 528.72
+   },
+   "auditPartial": {
+    "protein": 39.1,
+    "carbs": 5.050000000000001,
+    "fat": 38.5,
+    "kcal": 528.72
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 4,
+    "c": -2,
+    "f": -2,
+    "kcal": 1
+   },
+   "auditErr": {
+    "p": 4.100000000000001,
+    "c": -2.9499999999999993,
+    "f": -1.5,
+    "kcal": -3.2799999999999727
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Beef 85/15 (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 85",
+     "app": {
+      "protein": 37.18,
+      "carbs": 0,
+      "fat": 30,
+      "kcal": 430
+     },
+     "audit": {
+      "protein": 37.2,
+      "carbs": 0,
+      "fat": 30,
+      "kcal": 430
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Zucchini: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Summer squash, green, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "zucchini",
+     "app": {
+      "protein": 1.815,
+      "carbs": 4.665,
+      "fat": 0.48,
+      "kcal": 25.5
+     },
+     "audit": {
+      "protein": 1.7999999999999998,
+      "carbs": 4.65,
+      "fat": 0.44999999999999996,
+      "kcal": 25.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 8g (~2 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Garlic: 5g (~1 clove)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Garlic, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.331,
+      "carbs": 1.4100000000000001,
+      "fat": 0.019000000000000003,
+      "kcal": 7.15
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
      },
      "wrongFood": false
     }
@@ -1320,72 +1171,355 @@
    "auditOnTarget": false,
    "unparsed": [],
    "unmatched": [],
-   "minorUnpriced": [
-    "Dried Thyme and Paprika: to taste"
-   ]
+   "minorUnpriced": []
+  },
+  {
+   "name": "Pan-Seared Pork Chop with Green Beans",
+   "lines": [
+    "Pork Loin Chop (boneless, raw): 150g (~5.3 oz)",
+    "Green Beans: 100g (~3.5 oz)",
+    "Olive Oil: 20g (~1.5 tbsp)",
+    "Avocado Oil: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 36,
+    "carbs": 7,
+    "fat": 35,
+    "kcal": 499
+   },
+   "audit": {
+    "protein": 32.849999999999994,
+    "carbs": 7,
+    "fat": 35.45,
+    "kcal": 476.20000000000005
+   },
+   "auditPartial": {
+    "protein": 32.849999999999994,
+    "carbs": 7,
+    "fat": 35.45,
+    "kcal": 476.20000000000005
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 1,
+    "c": -1,
+    "f": -5,
+    "kcal": -33
+   },
+   "auditErr": {
+    "p": -2.1500000000000057,
+    "c": -1,
+    "f": -4.549999999999997,
+    "kcal": -55.799999999999955
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Pork Loin Chop (boneless, raw): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Pork, fresh, loin, top loin (chops), boneless, separable lean only, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pork tenderloin",
+     "app": {
+      "protein": 33.615,
+      "carbs": 0,
+      "fat": 5.13,
+      "kcal": 190.5
+     },
+     "audit": {
+      "protein": 31.049999999999997,
+      "carbs": 0,
+      "fat": 5.25,
+      "kcal": 180
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Green Beans: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Green beans, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "green beans",
+     "app": {
+      "protein": 1.97,
+      "carbs": 7.41,
+      "fat": 0.28,
+      "kcal": 40
+     },
+     "audit": {
+      "protein": 1.8,
+      "carbs": 7,
+      "fat": 0.2,
+      "kcal": 31
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 20g (~1.5 tbsp)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 20,
+      "kcal": 180
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 20,
+      "kcal": 176.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado Oil: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Oil, avocado",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Garlic Shrimp with Spinach, Avocado and Macadamia",
+   "lines": [
+    "Shrimp (raw): 170g (~6 oz)",
+    "Spinach: 100g (~3.5 oz)",
+    "Avocado: 100g (~3.5 oz)",
+    "Olive Oil: 20g (~1.5 tbsp)",
+    "Macadamia Nuts: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 32,
+    "carbs": 14,
+    "fat": 43,
+    "kcal": 563
+   },
+   "audit": {
+    "protein": 39.86,
+    "carbs": 13.48,
+    "fat": 43.53,
+    "kcal": 576.1
+   },
+   "auditPartial": {
+    "protein": 39.86,
+    "carbs": 13.48,
+    "fat": 43.53,
+    "kcal": 576.1
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -3,
+    "c": 6,
+    "f": 3,
+    "kcal": 31
+   },
+   "auditErr": {
+    "p": 4.859999999999999,
+    "c": 5.48,
+    "f": 3.530000000000001,
+    "kcal": 44.10000000000002
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Shrimp (raw): 170g (~6 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Crustaceans, shrimp, farm raised, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "shrimp",
+     "app": {
+      "protein": 26.466874999999998,
+      "carbs": 0.824415,
+      "fat": 1.36221,
+      "kcal": 128.6883
+     },
+     "audit": {
+      "protein": 34.17,
+      "carbs": 0,
+      "fat": 0.85,
+      "kcal": 144.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 2.85,
+      "carbs": 2.41,
+      "fat": 0.62,
+      "kcal": 27
+     },
+     "audit": {
+      "protein": 2.9,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 23
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 2,
+      "carbs": 8.53,
+      "fat": 14.66,
+      "kcal": 160
+     },
+     "audit": {
+      "protein": 2,
+      "carbs": 8.5,
+      "fat": 14.7,
+      "kcal": 160
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 20g (~1.5 tbsp)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 20,
+      "kcal": 180
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 20,
+      "kcal": 176.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Macadamia Nuts: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nuts, macadamia nuts, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "macadamia",
+     "app": {
+      "protein": 0.7785700000000001,
+      "carbs": 2.4094300000000004,
+      "fat": 6.493000000000001,
+      "kcal": 66.8544
+     },
+     "audit": {
+      "protein": 0.79,
+      "carbs": 1.3800000000000001,
+      "fat": 7.58,
+      "kcal": 71.8
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
   }
  ],
- "clarkKent": [],
- "rawGrade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Fat is slightly under the 40g target; could add a bit more olive oil or a larger avocado portion."
-     }
-    ]
-   },
-   {
-    "index": 1,
-    "realDish": 4,
-    "portions": 2,
-    "appetizing": 4,
-    "slotFit": 3,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "200g raw 85/15 beef alone supplies ~34g fat, pushing total fat well above the 40g target when combined with avocado and oil."
-     },
-     {
-      "severity": "MEDIUM",
-      "text": "Protein also overshoots target once beef, mushrooms are summed."
-     },
-     {
-      "severity": "LOW",
-      "text": "Fatty ground beef choice (85/15) is less lean than needed for precise macro fit; a leaner blend would ease fat overshoot."
-     }
-    ]
-   },
-   {
-    "index": 2,
-    "realDish": 4,
-    "portions": 3,
-    "appetizing": 4,
-    "slotFit": 3,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Combining 15g olive oil and 10g coconut oil adds redundant fat, pushing total fat above the 40g target (~45g+)."
-     },
-     {
-      "severity": "MEDIUM",
-      "text": "180g raw chicken thigh yields protein well above the 35g target (~41g)."
-     },
-     {
-      "severity": "LOW",
-      "text": "Using two separate oils for a simple baked dish is unusual and not needed for flavor."
-     }
-    ]
-   }
-  ]
- }
+ "clarkKent": []
 }

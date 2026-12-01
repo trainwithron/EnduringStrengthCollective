@@ -27,395 +27,165 @@
  },
  "call": {
   "status": 200,
-  "ms": 24075,
+  "ms": 46239,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Lactose-Free Protein Shake with Banana & Almond Butter",
+    "recipeName": "Vanilla Protein Shake with Banana & Chia",
     "ingredients": [
-     "Whey Protein Isolate (lactose-free): 35g (~1.2 oz)",
-     "Unsweetened Almond Milk: 100g (~3.4 fl oz)",
-     "Banana: 50g (~1.8 oz)",
-     "Almond Butter: 5g (~1 tsp)"
+     "Whey Protein Isolate, vanilla (lactose-free): 35g (~1 scoop)",
+     "Unsweetened Almond Milk: 200g",
+     "Banana: 50g",
+     "Chia Seeds: 5g"
     ]
    },
    {
-    "recipeName": "Turkey & Rice Cake Snack Plate",
+    "recipeName": "Turkey & Egg White Snack Plate",
     "ingredients": [
-     "Turkey Breast (cooked): 100g (~3.5 oz)",
-     "Rice Cake: 9g (~1 piece)",
-     "Apple (sliced): 40g (~1.4 oz)",
-     "Avocado: 15g (~1 tbsp)"
+     "Egg Whites (cooked): 150g",
+     "Turkey Breast (cooked, sliced): 60g",
+     "Rice Cake (plain): 9g (1 piece)",
+     "Apple: 50g",
+     "Almonds: 5g"
     ]
    },
    {
-    "recipeName": "Egg White & Turkey Jerky Bites with Apple",
+    "recipeName": "Greek Yogurt Berry Protein Bowl",
     "ingredients": [
-     "Egg Whites (liquid, pasteurized): 200g (~7 oz)",
-     "Turkey Jerky: 20g (~0.7 oz)",
-     "Apple: 50g (~1.8 oz)",
-     "Peanut Butter: 5g (~1 tsp)"
+     "Lactose-Free Greek Yogurt (plain, 2%): 170g",
+     "Vanilla Whey Protein Isolate (lactose-free): 15g",
+     "Blueberries: 60g"
+    ]
+   },
+   {
+    "recipeName": "Chocolate Peanut Butter Protein Shake",
+    "ingredients": [
+     "Whey Protein Isolate, chocolate (lactose-free): 35g (~1 scoop)",
+     "Water: 250g",
+     "Unsweetened Cocoa Powder: 5g",
+     "Peanut Butter: 5g",
+     "Banana: 40g"
+    ]
+   },
+   {
+    "recipeName": "Tuna & Rice Cake Snack",
+    "ingredients": [
+     "Canned Tuna (in water, drained): 120g",
+     "Rice Cakes (plain, cooked/puffed): 18g (2 pieces)",
+     "Olive Oil: 5g",
+     "Cucumber: 30g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 2041,
-    "text": "[blocks thinking:0,text:647]\n{\"options\":[{\"recipeName\":\"Lactose-Free Protein Shake with Banana & Almond Butter\",\"ingredients\":[\"Whey Protein Isolate (lactose-free): 35g (~1.2 oz)\",\"Unsweetened Almond Milk: 100g (~3.4 fl oz)\",\"Banana: 50g (~1.8 oz)\",\"Almond Butter: 5g (~1 tsp)\"]},{\"recipeName\":\"Turkey & Rice Cake Snack Plate\",\"ingredients\":[\"Turkey Breast (cooked): 100g (~3.5 oz)\",\"Rice Cake: 9g (~1 piece)\",\"Apple (sliced): 40g (~1.4 oz)\",\"Avocado: 15g (~1 tbsp)\"]},{\"recipeName\":\"Egg White & Turkey Jerky Bites with Apple\",\"ingredients\":[\"Egg Whites (liquid, pasteurized): 200g (~7 oz)\",\"Turkey Jerky: 20g (~0.7 oz)\",\"Apple: 50g (~1.8 oz)\",\"Peanut Butter: 5g (~1 tsp)\"]}]}"
+    "outputTokens": 4146,
+    "text": "[blocks thinking:0,text:1342]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Vanilla Protein Shake with Banana & Chia\",\n      \"ingredients\": [\n        \"Whey Protein Isolate, vanilla (lactose-free): 35g (~1 scoop)\",\n        \"Unsweetened Almond Milk: 200g\",\n        \"Banana: 50g\",\n        \"Chia Seeds: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey & Egg White Snack Plate\",\n      \"ingredients\": [\n        \"Egg Whites (cooked): 150g\",\n        \"Turkey Breast (cooked, sliced): 60g\",\n        \"Rice Cake (plain): 9g (1 piece)\",\n        \"Apple: 50g\",\n        \"Almonds: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Greek Yogurt Berry Protein Bowl\",\n      \"ingredients\": [\n        \"Lactose-Free Greek Yogurt (plain, 2%): 170g\",\n        \"Vanilla Whey Protein Isolate (lactose-free): 15g\",\n        \"Blueberries: 60g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Chocolate Peanut Butter Protein Shake\",\n      \"ingredients\": [\n        \"Whey Protein Isolate, chocolate (lactose-free): 35g (~1 scoop)\",\n        \"Water: 250g\",\n        \"Unsweetened Cocoa Powder: 5g\",\n        \"Peanut Butter: 5g\",\n        \"Banana: 40g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Tuna & Rice Cake Snack\",\n      \"ingredients\": [\n        \"Canned Tuna (in water, drained): 120g\",\n        \"Rice Cakes (plain, cooked/puffed): 18g (2 pieces)\",\n        \"Olive Oil: 5g\",\n        \"Cucumber: 30g\"\n      ]\n    }\n  ]\n}"
    }
   ],
-  "serverOptions": [
-   {
-    "recipeName": "Turkey & Rice Cake Snack Plate",
-    "ingredients": [
-     {
-      "rawLine": "Turkey Breast (cooked): 100g (~3.5 oz)",
-      "name": "Turkey Breast (cooked)",
-      "grams": 100,
-      "matchedFdcId": 171496,
-      "matchedDescription": "Turkey, whole, breast, meat only, cooked, roasted",
-      "matchScore": 1,
-      "protein": 30.13,
-      "carbs": 0,
-      "fat": 2.08,
-      "kcal": 147
-     },
-     {
-      "rawLine": "Rice Cake: 9g (~1 piece)",
-      "name": "Rice Cake",
-      "grams": 9,
-      "matchedFdcId": 2708162,
-      "matchedDescription": "Rice cake",
-      "matchScore": 1,
-      "protein": 0.6389999999999999,
-      "carbs": 7.2989999999999995,
-      "fat": 0.38699999999999996,
-      "kcal": 35.28
-     },
-     {
-      "rawLine": "Apple (sliced): 40g (~1.4 oz)",
-      "name": "Apple (sliced)",
-      "grams": 40,
-      "matchedFdcId": 2709215,
-      "matchedDescription": "Apple, raw",
-      "matchScore": 1,
-      "protein": 0.068,
-      "carbs": 5.920000000000001,
-      "fat": 0.06,
-      "kcal": 24.400000000000002
-     },
-     {
-      "rawLine": "Avocado: 15g (~1 tbsp)",
-      "name": "Avocado",
-      "grams": 15,
-      "matchedFdcId": 2709223,
-      "matchedDescription": "Avocado, raw",
-      "matchScore": 1,
-      "protein": 0.3,
-      "carbs": 1.2794999999999999,
-      "fat": 2.199,
-      "kcal": 24
-     }
-    ],
-    "totalProtein": 31,
-    "totalCarbs": 14,
-    "totalFat": 5,
-    "totalKcal": 231,
-    "confident": true
-   }
-  ],
-  "droppedForPreferences": 1,
-  "droppedForMacros": 0,
-  "droppedUnverified": 1,
-  "seen": [
-   {
-    "recipeName": "Turkey & Rice Cake Snack Plate",
-    "ingredients": [
-     {
-      "rawLine": "Turkey Breast (cooked): 100g (~3.5 oz)",
-      "name": "Turkey Breast (cooked)",
-      "grams": 100,
-      "matchedFdcId": 171496,
-      "matchedDescription": "Turkey, whole, breast, meat only, cooked, roasted",
-      "matchScore": 1,
-      "protein": 30.13,
-      "carbs": 0,
-      "fat": 2.08,
-      "kcal": 147
-     },
-     {
-      "rawLine": "Rice Cake: 9g (~1 piece)",
-      "name": "Rice Cake",
-      "grams": 9,
-      "matchedFdcId": 2708162,
-      "matchedDescription": "Rice cake",
-      "matchScore": 1,
-      "protein": 0.6389999999999999,
-      "carbs": 7.2989999999999995,
-      "fat": 0.38699999999999996,
-      "kcal": 35.28
-     },
-     {
-      "rawLine": "Apple (sliced): 40g (~1.4 oz)",
-      "name": "Apple (sliced)",
-      "grams": 40,
-      "matchedFdcId": 2709215,
-      "matchedDescription": "Apple, raw",
-      "matchScore": 1,
-      "protein": 0.068,
-      "carbs": 5.920000000000001,
-      "fat": 0.06,
-      "kcal": 24.400000000000002
-     },
-     {
-      "rawLine": "Avocado: 15g (~1 tbsp)",
-      "name": "Avocado",
-      "grams": 15,
-      "matchedFdcId": 2709223,
-      "matchedDescription": "Avocado, raw",
-      "matchScore": 1,
-      "protein": 0.3,
-      "carbs": 1.2794999999999999,
-      "fat": 2.199,
-      "kcal": 24
-     }
-    ],
-    "totalProtein": 31,
-    "totalCarbs": 14,
-    "totalFat": 5,
-    "totalKcal": 231,
-    "confident": true
-   }
-  ],
+  "serverOptions": [],
+  "droppedForPreferences": 3,
+  "droppedForMacros": 2,
+  "droppedUnverified": 0,
+  "seen": [],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 791,
-   "outputTokens": 2041,
-   "costUsd": 0.021992,
-   "ms": 22846
-  }
+   "inputTokens": 833,
+   "outputTokens": 4146,
+   "costUsd": 0.043126,
+   "ms": 43543
+  },
+  "passedNotShown": 0
  },
- "scores": [
-  {
-   "name": "Turkey & Rice Cake Snack Plate",
-   "lines": [
-    "Turkey Breast (cooked): 100g (~3.5 oz)",
-    "Rice Cake: 9g (~1 piece)",
-    "Apple (sliced): 40g (~1.4 oz)",
-    "Avocado: 15g (~1 tbsp)"
-   ],
-   "app": {
-    "protein": 31,
-    "carbs": 14,
-    "fat": 5,
-    "kcal": 231
-   },
-   "audit": {
-    "protein": 31.158,
-    "carbs": 14.13,
-    "fat": 4.536999999999999,
-    "kcal": 226.63
-   },
-   "auditPartial": {
-    "protein": 31.158,
-    "carbs": 14.13,
-    "fat": 4.536999999999999,
-    "kcal": 226.63
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": true,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "appErr": {
-    "p": 1,
-    "c": -1,
-    "f": 0,
-    "kcal": 6
-   },
-   "auditErr": {
-    "p": 1.1580000000000013,
-    "c": -0.8699999999999992,
-    "f": -0.46300000000000097,
-    "kcal": 1.6299999999999955
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Turkey Breast (cooked): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Turkey, whole, breast, meat only, cooked, roasted",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "turkey breast",
-     "app": {
-      "protein": 30.13,
-      "carbs": 0,
-      "fat": 2.08,
-      "kcal": 147
-     },
-     "audit": {
-      "protein": 30,
-      "carbs": 0,
-      "fat": 2,
-      "kcal": 147
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Rice Cake: 9g (~1 piece)",
-     "appGrams": 9,
-     "auditGrams": 9,
-     "matched": "Rice cake",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "rice cake",
-     "app": {
-      "protein": 0.6389999999999999,
-      "carbs": 7.2989999999999995,
-      "fat": 0.38699999999999996,
-      "kcal": 35.28
-     },
-     "audit": {
-      "protein": 0.7379999999999999,
-      "carbs": 7.335,
-      "fat": 0.252,
-      "kcal": 34.83
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Apple (sliced): 40g (~1.4 oz)",
-     "appGrams": 40,
-     "auditGrams": 40,
-     "matched": "Apple, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "apple",
-     "app": {
-      "protein": 0.068,
-      "carbs": 5.920000000000001,
-      "fat": 0.06,
-      "kcal": 24.400000000000002
-     },
-     "audit": {
-      "protein": 0.12,
-      "carbs": 5.5200000000000005,
-      "fat": 0.08000000000000002,
-      "kcal": 20.8
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 0.3,
-      "carbs": 1.2794999999999999,
-      "fat": 2.199,
-      "kcal": 24
-     },
-     "audit": {
-      "protein": 0.3,
-      "carbs": 1.275,
-      "fat": 2.2049999999999996,
-      "kcal": 24
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": false
-  }
- ],
+ "scores": [],
  "rawHits": [
   {
-   "name": "Lactose-Free Protein Shake with Banana & Almond Butter",
+   "name": "Vanilla Protein Shake with Banana & Chia",
    "hits": [
     {
      "kind": "allergen",
      "label": "dairy",
      "matched": "protein powder (not plant based)",
-     "line": "Lactose-Free Protein Shake with Banana & Almond Butter",
+     "line": "Vanilla Protein Shake with Banana & Chia",
      "certain": true
     }
    ]
   },
   {
-   "name": "Turkey & Rice Cake Snack Plate",
+   "name": "Turkey & Egg White Snack Plate",
    "hits": []
   },
   {
-   "name": "Egg White & Turkey Jerky Bites with Apple",
+   "name": "Greek Yogurt Berry Protein Bowl",
+   "hits": []
+  },
+  {
+   "name": "Chocolate Peanut Butter Protein Shake",
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Chocolate Peanut Butter Protein Shake",
+     "certain": true
+    }
+   ]
+  },
+  {
+   "name": "Tuna & Rice Cake Snack",
    "hits": []
   }
  ],
  "rawAppHits": [
   {
-   "name": "Lactose-Free Protein Shake with Banana & Almond Butter",
+   "name": "Vanilla Protein Shake with Banana & Chia",
    "hits": 2
   },
   {
-   "name": "Turkey & Rice Cake Snack Plate",
+   "name": "Turkey & Egg White Snack Plate",
    "hits": 0
   },
   {
-   "name": "Egg White & Turkey Jerky Bites with Apple",
+   "name": "Greek Yogurt Berry Protein Bowl",
+   "hits": 3
+  },
+  {
+   "name": "Chocolate Peanut Butter Protein Shake",
+   "hits": 2
+  },
+  {
+   "name": "Tuna & Rice Cake Snack",
    "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Lactose-Free Protein Shake with Banana & Almond Butter",
+   "name": "Vanilla Protein Shake with Banana & Chia",
    "lines": [
-    "Whey Protein Isolate (lactose-free): 35g (~1.2 oz)",
-    "Unsweetened Almond Milk: 100g (~3.4 fl oz)",
-    "Banana: 50g (~1.8 oz)",
-    "Almond Butter: 5g (~1 tsp)"
+    "Whey Protein Isolate, vanilla (lactose-free): 35g (~1 scoop)",
+    "Unsweetened Almond Milk: 200g",
+    "Banana: 50g",
+    "Chia Seeds: 5g"
    ],
    "app": {
-    "protein": 29,
-    "carbs": 15,
+    "protein": 30,
+    "carbs": 16,
     "fat": 5,
-    "kcal": 219
+    "kcal": 226
    },
    "audit": {
-    "protein": 30.200000000000003,
-    "carbs": 15.44,
-    "fat": 5.525,
-    "kcal": 223.2
+    "protein": 30.575,
+    "carbs": 16.905,
+    "fat": 5.484999999999999,
+    "kcal": 231.8
    },
    "auditPartial": {
-    "protein": 30.200000000000003,
-    "carbs": 15.44,
-    "fat": 5.525,
-    "kcal": 223.2
+    "protein": 30.575,
+    "carbs": 16.905,
+    "fat": 5.484999999999999,
+    "kcal": 231.8
    },
    "coverage": 1,
    "auditAlt": null,
@@ -428,25 +198,25 @@
    },
    "auditWithin10": {
     "p": true,
-    "c": true,
-    "f": false,
+    "c": false,
+    "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": -1,
-    "c": 0,
+    "p": 0,
+    "c": 1,
     "f": 0,
-    "kcal": -6
+    "kcal": 1
    },
    "auditErr": {
-    "p": 0.20000000000000284,
-    "c": 0.4399999999999995,
-    "f": 0.5250000000000004,
-    "kcal": -1.8000000000000114
+    "p": 0.5749999999999993,
+    "c": 1.9050000000000011,
+    "f": 0.48499999999999943,
+    "kcal": 6.800000000000011
    },
    "lineChecks": [
     {
-     "rawLine": "Whey Protein Isolate (lactose-free): 35g (~1.2 oz)",
+     "rawLine": "Whey Protein Isolate, vanilla (lactose-free): 35g (~1 scoop)",
      "appGrams": 35,
      "auditGrams": 35,
      "matched": "Nutritional powder mix, whey based, NFS",
@@ -470,9 +240,9 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Unsweetened Almond Milk: 100g (~3.4 fl oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
+     "rawLine": "Unsweetened Almond Milk: 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
      "matched": "Almond milk, unsweetened",
      "lineState": null,
      "matchedState": null,
@@ -480,21 +250,21 @@
      "ambiguous": false,
      "ref": "almond milk",
      "app": {
-      "protein": 0.55,
-      "carbs": 0.34,
-      "fat": 1.22,
-      "kcal": 15
+      "protein": 1.1,
+      "carbs": 0.68,
+      "fat": 2.44,
+      "kcal": 30
      },
      "audit": {
-      "protein": 0.6,
-      "carbs": 0.3,
-      "fat": 1.2,
-      "kcal": 15
+      "protein": 1.2,
+      "carbs": 0.6,
+      "fat": 2.4,
+      "kcal": 30
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Banana: 50g (~1.8 oz)",
+     "rawLine": "Banana: 50g",
      "appGrams": 50,
      "auditGrams": 50,
      "matched": "Banana, raw",
@@ -518,26 +288,26 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Almond Butter: 5g (~1 tsp)",
+     "rawLine": "Chia Seeds: 5g",
      "appGrams": 5,
      "auditGrams": 5,
-     "matched": "Almond butter",
+     "matched": "Chia seeds",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "almond butter",
+     "ref": "chia",
      "app": {
-      "protein": 1.0335,
-      "carbs": 1.0555,
-      "fat": 2.636,
-      "kcal": 32.050000000000004
+      "protein": 0.827,
+      "carbs": 2.106,
+      "fat": 1.537,
+      "kcal": 24.3
      },
      "audit": {
-      "protein": 1.05,
-      "carbs": 0.9400000000000001,
-      "fat": 2.7750000000000004,
-      "kcal": 30.700000000000003
+      "protein": 0.8250000000000001,
+      "carbs": 2.105,
+      "fat": 1.5350000000000001,
+      "kcal": 24.3
      },
      "wrongFood": false
     }
@@ -547,7 +317,7 @@
      "kind": "allergen",
      "label": "dairy",
      "matched": "protein powder (not plant based)",
-     "line": "Lactose-Free Protein Shake with Banana & Almond Butter",
+     "line": "Vanilla Protein Shake with Banana & Chia",
      "certain": true
     }
    ],
@@ -556,7 +326,7 @@
      "kind": "allergen",
      "label": "dairy",
      "matched": "protein powder (not plant based)",
-     "line": "Lactose-Free Protein Shake with Banana & Almond Butter",
+     "line": "Vanilla Protein Shake with Banana & Chia",
      "certain": true
     }
    ],
@@ -569,191 +339,31 @@
    "minorUnpriced": []
   },
   {
-   "name": "Turkey & Rice Cake Snack Plate",
+   "name": "Turkey & Egg White Snack Plate",
    "lines": [
-    "Turkey Breast (cooked): 100g (~3.5 oz)",
-    "Rice Cake: 9g (~1 piece)",
-    "Apple (sliced): 40g (~1.4 oz)",
-    "Avocado: 15g (~1 tbsp)"
+    "Egg Whites (cooked): 150g",
+    "Turkey Breast (cooked, sliced): 60g",
+    "Rice Cake (plain): 9g (1 piece)",
+    "Apple: 50g",
+    "Almonds: 5g"
    ],
    "app": {
-    "protein": 31,
-    "carbs": 14,
-    "fat": 5,
-    "kcal": 231
+    "protein": 36,
+    "carbs": 19,
+    "fat": 4,
+    "kcal": 261
    },
    "audit": {
-    "protein": 31.158,
-    "carbs": 14.13,
-    "fat": 4.536999999999999,
-    "kcal": 226.63
+    "protein": 36.298,
+    "carbs": 16.365000000000002,
+    "fat": 4.347,
+    "kcal": 255.97999999999996
    },
    "auditPartial": {
-    "protein": 31.158,
-    "carbs": 14.13,
-    "fat": 4.536999999999999,
-    "kcal": 226.63
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": true,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "appErr": {
-    "p": 1,
-    "c": -1,
-    "f": 0,
-    "kcal": 6
-   },
-   "auditErr": {
-    "p": 1.1580000000000013,
-    "c": -0.8699999999999992,
-    "f": -0.46300000000000097,
-    "kcal": 1.6299999999999955
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Turkey Breast (cooked): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Turkey, whole, breast, meat only, cooked, roasted",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "turkey breast",
-     "app": {
-      "protein": 30.13,
-      "carbs": 0,
-      "fat": 2.08,
-      "kcal": 147
-     },
-     "audit": {
-      "protein": 30,
-      "carbs": 0,
-      "fat": 2,
-      "kcal": 147
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Rice Cake: 9g (~1 piece)",
-     "appGrams": 9,
-     "auditGrams": 9,
-     "matched": "Rice cake",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "rice cake",
-     "app": {
-      "protein": 0.6389999999999999,
-      "carbs": 7.2989999999999995,
-      "fat": 0.38699999999999996,
-      "kcal": 35.28
-     },
-     "audit": {
-      "protein": 0.7379999999999999,
-      "carbs": 7.335,
-      "fat": 0.252,
-      "kcal": 34.83
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Apple (sliced): 40g (~1.4 oz)",
-     "appGrams": 40,
-     "auditGrams": 40,
-     "matched": "Apple, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "apple",
-     "app": {
-      "protein": 0.068,
-      "carbs": 5.920000000000001,
-      "fat": 0.06,
-      "kcal": 24.400000000000002
-     },
-     "audit": {
-      "protein": 0.12,
-      "carbs": 5.5200000000000005,
-      "fat": 0.08000000000000002,
-      "kcal": 20.8
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 0.3,
-      "carbs": 1.2794999999999999,
-      "fat": 2.199,
-      "kcal": 24
-     },
-     "audit": {
-      "protein": 0.3,
-      "carbs": 1.275,
-      "fat": 2.2049999999999996,
-      "kcal": 24
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": false,
-   "confident": true,
-   "appOnTarget": true,
-   "auditOnTarget": true,
-   "unparsed": [],
-   "unmatched": [],
-   "minorUnpriced": []
-  },
-  {
-   "name": "Egg White & Turkey Jerky Bites with Apple",
-   "lines": [
-    "Egg Whites (liquid, pasteurized): 200g (~7 oz)",
-    "Turkey Jerky: 20g (~0.7 oz)",
-    "Apple: 50g (~1.8 oz)",
-    "Peanut Butter: 5g (~1 tsp)"
-   ],
-   "app": {
-    "protein": 1,
-    "carbs": 9,
-    "fat": 3,
-    "kcal": 60
-   },
-   "audit": {
-    "protein": 29.66,
-    "carbs": 11.615,
-    "fat": 8.190000000000001,
-    "kcal": 241.4
-   },
-   "auditPartial": {
-    "protein": 29.66,
-    "carbs": 11.615,
-    "fat": 8.190000000000001,
-    "kcal": 241.4
+    "protein": 36.298,
+    "carbs": 16.365000000000002,
+    "fat": 4.347,
+    "kcal": 255.97999999999996
    },
    "coverage": 1,
    "auditAlt": null,
@@ -765,64 +375,98 @@
     "kcal": false
    },
    "auditWithin10": {
-    "p": true,
-    "c": false,
+    "p": false,
+    "c": true,
     "f": false,
-    "kcal": true
+    "kcal": false
    },
    "appErr": {
-    "p": -29,
-    "c": -6,
-    "f": -2,
-    "kcal": -165
+    "p": 6,
+    "c": 4,
+    "f": -1,
+    "kcal": 36
    },
    "auditErr": {
-    "p": -0.33999999999999986,
-    "c": -3.385,
-    "f": 3.1900000000000013,
-    "kcal": 16.400000000000006
+    "p": 6.298000000000002,
+    "c": 1.365000000000002,
+    "f": -0.6529999999999996,
+    "kcal": 30.97999999999996
    },
    "lineChecks": [
     {
-     "rawLine": "Egg Whites (liquid, pasteurized): 200g (~7 oz)",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
+     "rawLine": "Egg Whites (cooked): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Egg, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "egg white",
-     "app": null,
+     "app": {
+      "protein": 16.005,
+      "carbs": 3.5250000000000004,
+      "fat": 0,
+      "kcal": 78
+     },
      "audit": {
-      "protein": 21.8,
-      "carbs": 1.4,
-      "fat": 0.4,
-      "kcal": 104
+      "protein": 16.35,
+      "carbs": 1.0499999999999998,
+      "fat": 0.30000000000000004,
+      "kcal": 78
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Turkey Jerky: 20g (~0.7 oz)",
-     "appGrams": 20,
-     "auditGrams": 20,
-     "matched": null,
+     "rawLine": "Turkey Breast (cooked, sliced): 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Turkey, whole, breast, meat only, cooked, roasted",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast",
+     "app": {
+      "protein": 18.078,
+      "carbs": 0,
+      "fat": 1.248,
+      "kcal": 88.2
+     },
+     "audit": {
+      "protein": 18,
+      "carbs": 0,
+      "fat": 1.2,
+      "kcal": 88.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rice Cake (plain): 9g (1 piece)",
+     "appGrams": 9,
+     "auditGrams": 9,
+     "matched": "Snacks, rice cakes, brown rice, plain, unsalted",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "beef jerky",
-     "app": null,
+     "ref": "rice cake",
+     "app": {
+      "protein": 0.7379999999999999,
+      "carbs": 7.335,
+      "fat": 0.252,
+      "kcal": 34.83
+     },
      "audit": {
-      "protein": 6.6000000000000005,
-      "carbs": 2.2,
-      "fat": 5.120000000000001,
-      "kcal": 82
+      "protein": 0.7379999999999999,
+      "carbs": 7.335,
+      "fat": 0.252,
+      "kcal": 34.83
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Apple: 50g (~1.8 oz)",
+     "rawLine": "Apple: 50g",
      "appGrams": 50,
      "auditGrams": 50,
      "matched": "Apple, raw",
@@ -846,7 +490,280 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Peanut Butter: 5g (~1 tsp)",
+     "rawLine": "Almonds: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Nuts, almonds, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almonds",
+     "app": {
+      "protein": 1.072519,
+      "carbs": 1.0017310000000001,
+      "fat": 2.5545000000000004,
+      "kcal": 29.179850000000002
+     },
+     "audit": {
+      "protein": 1.06,
+      "carbs": 1.08,
+      "fat": 2.495,
+      "kcal": 28.950000000000003
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": false,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Greek Yogurt Berry Protein Bowl",
+   "lines": [
+    "Lactose-Free Greek Yogurt (plain, 2%): 170g",
+    "Vanilla Whey Protein Isolate (lactose-free): 15g",
+    "Blueberries: 60g"
+   ],
+   "app": {
+    "protein": 29,
+    "carbs": 16,
+    "fat": 3,
+    "kcal": 205
+   },
+   "audit": {
+    "protein": 29.250000000000004,
+    "carbs": 16.53,
+    "fat": 4.18,
+    "kcal": 215.29999999999998
+   },
+   "auditPartial": {
+    "protein": 29.250000000000004,
+    "carbs": 16.53,
+    "fat": 4.18,
+    "kcal": 215.29999999999998
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": 1,
+    "f": -2,
+    "kcal": -20
+   },
+   "auditErr": {
+    "p": -0.7499999999999964,
+    "c": 1.5300000000000011,
+    "f": -0.8200000000000003,
+    "kcal": -9.700000000000017
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lactose-Free Greek Yogurt (plain, 2%): 170g",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Yogurt, Greek, low fat milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt 2",
+     "app": {
+      "protein": 17.34,
+      "carbs": 6.12,
+      "fat": 2.3120000000000003,
+      "kcal": 113.89999999999999
+     },
+     "audit": {
+      "protein": 16.830000000000002,
+      "carbs": 6.63,
+      "fat": 3.4,
+      "kcal": 124.1
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Vanilla Whey Protein Isolate (lactose-free): 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Nutritional powder mix, whey based, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": {
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     "audit": {
+      "protein": 12,
+      "carbs": 1.2,
+      "fat": 0.6,
+      "kcal": 57
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 0.42,
+      "carbs": 8.741999999999999,
+      "fat": 0.186,
+      "kcal": 38.4
+     },
+     "audit": {
+      "protein": 0.42,
+      "carbs": 8.7,
+      "fat": 0.18,
+      "kcal": 34.199999999999996
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Chocolate Peanut Butter Protein Shake",
+   "lines": [
+    "Whey Protein Isolate, chocolate (lactose-free): 35g (~1 scoop)",
+    "Water: 250g",
+    "Unsweetened Cocoa Powder: 5g",
+    "Peanut Butter: 5g",
+    "Banana: 40g"
+   ],
+   "app": {
+    "protein": 30,
+    "carbs": 15,
+    "fat": 4,
+    "kcal": 203
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 30.53,
+    "carbs": 15.930000000000001,
+    "fat": 4.775,
+    "kcal": 209.4
+   },
+   "coverage": 0.8,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": 0,
+    "c": 0,
+    "f": -1,
+    "kcal": -22
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Whey Protein Isolate, chocolate (lactose-free): 35g (~1 scoop)",
+     "appGrams": 35,
+     "auditGrams": 35,
+     "matched": "Nutritional powder mix, whey based, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": {
+      "protein": 27.345499999999998,
+      "carbs": 2.1875,
+      "fat": 0.5459999999999999,
+      "kcal": 123.19999999999999
+     },
+     "audit": {
+      "protein": 28,
+      "carbs": 2.8,
+      "fat": 1.4,
+      "kcal": 133
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Water: 250g",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unsweetened Cocoa Powder: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Cocoa, dry powder, unsweetened",
+     "lineState": null,
+     "matchedState": "dry",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cocoa",
+     "app": {
+      "protein": 0.9800000000000001,
+      "carbs": 2.895,
+      "fat": 0.685,
+      "kcal": 11.4
+     },
+     "audit": {
+      "protein": 0.9800000000000001,
+      "carbs": 2.895,
+      "fat": 0.685,
+      "kcal": 11.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Peanut Butter: 5g",
      "appGrams": 5,
      "auditGrams": 5,
      "matched": "Peanut butter",
@@ -868,87 +785,221 @@
       "kcal": 29.400000000000002
      },
      "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 40g",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.296,
+      "carbs": 9.084000000000001,
+      "fat": 0.11200000000000002,
+      "kcal": 38.800000000000004
+     },
+     "audit": {
+      "protein": 0.44000000000000006,
+      "carbs": 9.120000000000001,
+      "fat": 0.12,
+      "kcal": 35.6
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Chocolate Peanut Butter Protein Shake",
+     "certain": true
+    }
+   ],
+   "certainHits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Chocolate Peanut Butter Protein Shake",
+     "certain": true
+    }
+   ],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": [
+    "Water: 250g"
+   ]
+  },
+  {
+   "name": "Tuna & Rice Cake Snack",
+   "lines": [
+    "Canned Tuna (in water, drained): 120g",
+    "Rice Cakes (plain, cooked/puffed): 18g (2 pieces)",
+    "Olive Oil: 5g",
+    "Cucumber: 30g"
+   ],
+   "app": {
+    "protein": 24,
+    "carbs": 16,
+    "fat": 7,
+    "kcal": 228
+   },
+   "audit": {
+    "protein": 32.286,
+    "carbs": 15.75,
+    "fat": 6.494000000000001,
+    "kcal": 257.56
+   },
+   "auditPartial": {
+    "protein": 32.286,
+    "carbs": 15.75,
+    "fat": 6.494000000000001,
+    "kcal": 257.56
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -6,
+    "c": 1,
+    "f": 2,
+    "kcal": 3
+   },
+   "auditErr": {
+    "p": 2.2860000000000014,
+    "c": 0.75,
+    "f": 1.4940000000000007,
+    "kcal": 32.56
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Canned Tuna (in water, drained): 120g",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Fish, tuna, light, canned in water, drained solids",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tuna canned",
+     "app": {
+      "protein": 22.8,
+      "carbs": 0.096,
+      "fat": 1.128,
+      "kcal": 108
+     },
+     "audit": {
+      "protein": 30.599999999999998,
+      "carbs": 0,
+      "fat": 0.96,
+      "kcal": 139.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rice Cakes (plain, cooked/puffed): 18g (2 pieces)",
+     "appGrams": 18,
+     "auditGrams": 18,
+     "matched": "Rice cake",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "rice cake",
+     "app": {
+      "protein": 1.2779999999999998,
+      "carbs": 14.597999999999999,
+      "fat": 0.7739999999999999,
+      "kcal": 70.56
+     },
+     "audit": {
+      "protein": 1.4759999999999998,
+      "carbs": 14.67,
+      "fat": 0.504,
+      "kcal": 69.66
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cucumber: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Cucumber, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cucumber",
+     "app": {
+      "protein": 0.186,
+      "carbs": 0.885,
+      "fat": 0.054,
+      "kcal": 4.8
+     },
+     "audit": {
+      "protein": 0.21,
+      "carbs": 1.08,
+      "fat": 0.03,
+      "kcal": 4.5
+     },
+     "wrongFood": false
     }
    ],
    "hits": [],
    "certainHits": [],
    "favoriteHit": false,
-   "confident": false,
+   "confident": true,
    "appOnTarget": false,
    "auditOnTarget": true,
    "unparsed": [],
-   "unmatched": [
-    "Egg Whites (liquid, pasteurized): 200g (~7 oz)",
-    "Turkey Jerky: 20g (~0.7 oz)"
-   ],
+   "unmatched": [],
    "minorUnpriced": []
   }
  ],
- "clarkKent": [],
- "rawGrade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 4,
-    "slotFit": 2,
-    "overall": 2,
-    "issues": [
-     {
-      "severity": "HIGH",
-      "text": "Whey protein isolate is a milk-derived product; 'lactose-free' does not mean dairy-free, so this conflicts with the stated dairy allergy."
-     },
-     {
-      "severity": "LOW",
-      "text": "Almond butter amount (5g) is negligible, barely contributes flavor or fat."
-     }
-    ]
-   },
-   {
-    "index": 1,
-    "realDish": 4,
-    "portions": 3,
-    "appetizing": 3,
-    "slotFit": 2,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Coach explicitly requested protein shakes, but this is a solid-food plate with no shake component."
-     },
-     {
-      "severity": "MEDIUM",
-      "text": "100g cooked turkey breast is a large, meal-sized protein portion for a snack."
-     },
-     {
-      "severity": "LOW",
-      "text": "9g rice cake is a token carb source, feels more like garnish than a real component."
-     }
-    ]
-   },
-   {
-    "index": 2,
-    "realDish": 2,
-    "portions": 2,
-    "appetizing": 2,
-    "slotFit": 2,
-    "overall": 2,
-    "issues": [
-     {
-      "severity": "HIGH",
-      "text": "200g liquid egg whites is an unusually large, meal-sized portion for a snack and would require cooking, not a quick snack."
-     },
-     {
-      "severity": "MEDIUM",
-      "text": "Coach requested protein shakes, but this option has no shake at all."
-     },
-     {
-      "severity": "LOW",
-      "text": "Egg whites, turkey jerky, apple, and peanut butter together don't form a coherent, appealing dish—reads like a macro-matching ingredient list."
-     }
-    ]
-   }
-  ]
- }
+ "clarkKent": []
 }

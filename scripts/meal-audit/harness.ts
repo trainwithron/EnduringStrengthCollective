@@ -137,6 +137,18 @@ export async function main(args: string[]): Promise<number> {
     console.log(lines.join("\n"));
   }
 
+  if (part === "glutenprobe") {
+    // v3: how the app's own food-rule check reads common gluten-risk lines for a client with the gluten allergy (no model calls)
+    const LINES = [
+      "Rolled Oats (dry): 40g", "Gluten-free rolled oats (dry): 40g", "Rolled Oats (dry, gluten-free): 40g", "Oat flour: 30g", "Overnight oats", "Oatmeal: 250g", "Oat milk: 200g",
+      "Soy Sauce: 15g", "Tamari (gluten-free soy sauce): 10g", "Corn Tortillas: 72g", "Gluten-free bread: 60g", "Chickpea Flour Pancake", "Rice noodles (cooked): 200g", "Barley (cooked): 150g",
+      "Beer-battered fish", "Granola: 30g", "Gluten-free granola: 30g", "Buckwheat (cooked): 150g", "Quinoa (cooked): 150g", "Teriyaki sauce: 15g", "Canned tuna in water: 120g",
+    ];
+    const rows = LINES.map((l) => ({ line: l, gluten: checkLines([l], { allergies: ["wheat or gluten"] }).map((h) => h.matched), soy: checkLines([l], { allergies: ["soy"] }).map((h) => h.matched) }));
+    writeFileSync(path.join(outDir, "gluten-probe.json"), JSON.stringify(rows, null, 1));
+    for (const r of rows) console.log(`${r.line.padEnd(40)} gluten: ${r.gluten.join(", ") || "-"}   soy: ${r.soy.join(", ") || "-"}`);
+  }
+
   if (part === "rescore") {
     // re-scores the saved Part A runs with the current checks (no model calls)
     for (const f of readdirSync(outDir).filter((x) => /^A\d\d(-r\d)?\.json$/.test(x))) {
@@ -150,8 +162,10 @@ export async function main(args: string[]): Promise<number> {
   }
 
   if (part === "graderaw") {
-    // grades every option the MODEL wrote for each saved Part A run (most are never shown, so the seen ones alone are too few to judge "real and appetizing")
-    for (const f of readdirSync(outDir).filter((x) => /^A\d\d(-r\d)?\.json$/.test(x)).sort()) {
+    // grades every option the MODEL wrote for each saved Part A run (most are never shown, so the seen ones alone are too few to judge "real and appetizing").
+    // --all-runs grades the second runs too (v2 did); by default only run 1 (as v1 and v3).
+    const gradeAll = arg(args, "all-runs") === "true";
+    for (const f of readdirSync(outDir).filter((x) => (gradeAll ? /^A\d\d(-r\d)?\.json$/ : /^A\d\d\.json$/).test(x)).sort()) {
       if (ledger.total() >= ledger.capUsd) break;
       const run = JSON.parse(readFileSync(path.join(outDir, f), "utf8")) as SlotRun & { rawGrade?: unknown };
       const c = SLOT_CASES.find((x) => x.id === run.id);

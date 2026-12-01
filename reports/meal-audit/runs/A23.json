@@ -27,77 +27,847 @@
  },
  "call": {
   "status": 200,
-  "ms": 28079,
+  "ms": 79136,
   "error": null,
   "rawOptions": [
    {
     "recipeName": "Spicy Beef Lettuce Wraps",
     "ingredients": [
-     "Ground Beef 90/10 (raw): 250g (~8.8 oz)",
-     "Shredded Pepper Jack Cheese: 30g (~1.1 oz)",
-     "Bell Pepper (raw): 100g (~3.5 oz)",
-     "Onion (raw): 50g (~1.8 oz)",
-     "Salsa (spicy): 30g (~2 tbsp)",
-     "Romaine Lettuce Leaves: 60g (~2 large leaves)"
+     "Ground Beef (93% lean, raw): 260g (~9.2 oz)",
+     "Cheddar Cheese (shredded): 15g",
+     "Avocado: 20g",
+     "Black Beans (cooked): 60g",
+     "Spicy Salsa: 20g",
+     "Romaine Lettuce leaves: 60g"
     ]
    },
    {
-    "recipeName": "Spicy Beef & Cauliflower Rice Bowl",
+    "recipeName": "Spicy Beef & Broccoli Stir-Fry",
     "ingredients": [
-     "Beef Sirloin (raw): 250g (~8.8 oz)",
-     "Cauliflower Rice (cooked): 150g (~5.3 oz)",
-     "Avocado: 50g (~1/3 fruit)",
-     "Shredded Cheddar Cheese: 20g (~0.7 oz)",
-     "Olive Oil: 5g (~1 tsp)",
-     "Black Beans (cooked): 30g (~1 oz)",
-     "Hot Sauce (sriracha): 15g (~1 tbsp)"
+     "Beef Top Round Steak (raw): 220g (~7.8 oz)",
+     "Broccoli (raw): 150g (~5.3 oz)",
+     "Peanuts: 15g",
+     "Sesame Oil: 10g",
+     "Sriracha Sauce: 10g",
+     "Jasmine Rice (cooked): 25g"
     ]
    },
    {
-    "recipeName": "Spicy Beef & Egg Skillet",
+    "recipeName": "Spicy Beef Chili Bowl",
     "ingredients": [
-     "Ground Beef 90/10 (raw): 200g (~7 oz)",
-     "Eggs: 2 large",
-     "Shredded Pepper Jack Cheese: 20g (~0.7 oz)",
-     "Diced Tomatoes with Green Chilies: 50g (~1.8 oz)",
-     "Yellow Onion (raw): 30g (~1 oz)",
-     "Black Beans (cooked): 40g (~1.4 oz)"
+     "Ground Beef (93% lean, raw): 250g (~8.8 oz)",
+     "Kidney Beans (cooked): 60g",
+     "Diced Tomatoes (canned): 100g",
+     "Cheddar Cheese (shredded): 20g",
+     "Jalapeño (sliced): 15g",
+     "Chili Powder & Cumin: to taste"
+    ]
+   },
+   {
+    "recipeName": "Spicy Beef Fajita Bowl",
+    "ingredients": [
+     "Sirloin Steak (raw): 240g (~8.5 oz)",
+     "Bell Peppers (sliced): 100g",
+     "Onion (sliced): 50g",
+     "Black Beans (cooked): 30g",
+     "Monterey Jack Cheese (shredded): 15g",
+     "Avocado: 20g"
+    ]
+   },
+   {
+    "recipeName": "Spicy Korean Beef Bowl",
+    "ingredients": [
+     "Ground Beef (93% lean, raw): 270g (~9.5 oz)",
+     "Gochujang Sauce: 40g",
+     "Cauliflower Rice: 150g",
+     "Sesame Seeds: 5g",
+     "Shredded Carrots: 50g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 2314,
-    "text": "[blocks thinking:0,text:1179]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Spicy Beef Lettuce Wraps\",\n      \"ingredients\": [\n        \"Ground Beef 90/10 (raw): 250g (~8.8 oz)\",\n        \"Shredded Pepper Jack Cheese: 30g (~1.1 oz)\",\n        \"Bell Pepper (raw): 100g (~3.5 oz)\",\n        \"Onion (raw): 50g (~1.8 oz)\",\n        \"Salsa (spicy): 30g (~2 tbsp)\",\n        \"Romaine Lettuce Leaves: 60g (~2 large leaves)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Spicy Beef & Cauliflower Rice Bowl\",\n      \"ingredients\": [\n        \"Beef Sirloin (raw): 250g (~8.8 oz)\",\n        \"Cauliflower Rice (cooked): 150g (~5.3 oz)\",\n        \"Avocado: 50g (~1/3 fruit)\",\n        \"Shredded Cheddar Cheese: 20g (~0.7 oz)\",\n        \"Olive Oil: 5g (~1 tsp)\",\n        \"Black Beans (cooked): 30g (~1 oz)\",\n        \"Hot Sauce (sriracha): 15g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Spicy Beef & Egg Skillet\",\n      \"ingredients\": [\n        \"Ground Beef 90/10 (raw): 200g (~7 oz)\",\n        \"Eggs: 2 large\",\n        \"Shredded Pepper Jack Cheese: 20g (~0.7 oz)\",\n        \"Diced Tomatoes with Green Chilies: 50g (~1.8 oz)\",\n        \"Yellow Onion (raw): 30g (~1 oz)\",\n        \"Black Beans (cooked): 40g (~1.4 oz)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 7686,
+    "text": "[blocks thinking:0,text:1576]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Spicy Beef Lettuce Wraps\",\n      \"ingredients\": [\n        \"Ground Beef (93% lean, raw): 260g (~9.2 oz)\",\n        \"Cheddar Cheese (shredded): 15g\",\n        \"Avocado: 20g\",\n        \"Black Beans (cooked): 60g\",\n        \"Spicy Salsa: 20g\",\n        \"Romaine Lettuce leaves: 60g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Spicy Beef & Broccoli Stir-Fry\",\n      \"ingredients\": [\n        \"Beef Top Round Steak (raw): 220g (~7.8 oz)\",\n        \"Broccoli (raw): 150g (~5.3 oz)\",\n        \"Peanuts: 15g\",\n        \"Sesame Oil: 10g\",\n        \"Sriracha Sauce: 10g\",\n        \"Jasmine Rice (cooked): 25g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Spicy Beef Chili Bowl\",\n      \"ingredients\": [\n        \"Ground Beef (93% lean, raw): 250g (~8.8 oz)\",\n        \"Kidney Beans (cooked): 60g\",\n        \"Diced Tomatoes (canned): 100g\",\n        \"Cheddar Cheese (shredded): 20g\",\n        \"Jalapeño (sliced): 15g\",\n        \"Chili Powder & Cumin: to taste\"\n      ]\n    },\n    {\n      \"recipeName\": \"Spicy Beef Fajita Bowl\",\n      \"ingredients\": [\n        \"Sirloin Steak (raw): 240g (~8.5 oz)\",\n        \"Bell Peppers (sliced): 100g\",\n        \"Onion (sliced): 50g\",\n        \"Black Beans (cooked): 30g\",\n        \"Monterey Jack Cheese (shredded): 15g\",\n        \"Avocado: 20g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Spicy Korean Beef Bowl\",\n      \"ingredients\": [\n        \"Ground Beef (93% lean, raw): 270g (~9.5 oz)\",\n        \"Gochujang Sauce: 40g\",\n        \"Cauliflower Rice: 150g\",\n        \"Sesame Seeds: 5g\",\n        \"Shredded Carrots: 50g\"\n      ]\n    }\n  ]\n}"
    }
   ],
-  "serverOptions": [],
+  "serverOptions": [
+   {
+    "recipeName": "Spicy Beef Lettuce Wraps",
+    "ingredients": [
+     {
+      "rawLine": "Ground Beef (93% lean, raw): 260g (~9.2 oz)",
+      "name": "Ground Beef (93% lean, raw)",
+      "grams": 260,
+      "matchedFdcId": 173110,
+      "matchedDescription": "Beef, ground, 93% lean meat / 7% fat, raw",
+      "matchScore": 1,
+      "protein": 54.21000000000001,
+      "carbs": 0,
+      "fat": 18.2,
+      "kcal": 395.2
+     },
+     {
+      "rawLine": "Cheddar Cheese (shredded): 15g",
+      "name": "Cheddar Cheese (shredded)",
+      "grams": 15,
+      "matchedFdcId": 2705709,
+      "matchedDescription": "Cheese, Cheddar",
+      "matchScore": 1,
+      "protein": 3.495,
+      "carbs": 0.366,
+      "fat": 5.1,
+      "kcal": 61.349999999999994
+     },
+     {
+      "rawLine": "Avocado: 20g",
+      "name": "Avocado",
+      "grams": 20,
+      "matchedFdcId": 2709223,
+      "matchedDescription": "Avocado, raw",
+      "matchScore": 1,
+      "protein": 0.4,
+      "carbs": 1.706,
+      "fat": 2.9320000000000004,
+      "kcal": 32
+     },
+     {
+      "rawLine": "Black Beans (cooked): 60g",
+      "name": "Black Beans (cooked)",
+      "grams": 60,
+      "matchedFdcId": 173735,
+      "matchedDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
+      "matchScore": 1,
+      "protein": 5.316,
+      "carbs": 14.226,
+      "fat": 0.324,
+      "kcal": 79.2
+     },
+     {
+      "rawLine": "Spicy Salsa: 20g",
+      "name": "Spicy Salsa",
+      "grams": 20,
+      "matchedFdcId": 2709738,
+      "matchedDescription": "Salsa, red",
+      "matchScore": 1,
+      "protein": 0.288,
+      "carbs": 1.348,
+      "fat": 0.038000000000000006,
+      "kcal": 6.800000000000001
+     },
+     {
+      "rawLine": "Romaine Lettuce leaves: 60g",
+      "name": "Romaine Lettuce leaves",
+      "grams": 60,
+      "matchedFdcId": 2709590,
+      "matchedDescription": "Romaine lettuce, raw",
+      "matchScore": 1,
+      "protein": 0.588,
+      "carbs": 2.4359999999999995,
+      "fat": 0.042,
+      "kcal": 12.6
+     }
+    ],
+    "totalProtein": 64,
+    "totalCarbs": 20,
+    "totalFat": 27,
+    "totalKcal": 587,
+    "confident": true
+   },
+   {
+    "recipeName": "Spicy Beef & Broccoli Stir-Fry",
+    "ingredients": [
+     {
+      "rawLine": "Beef Top Round Steak (raw): 220g (~7.8 oz)",
+      "name": "Beef Top Round Steak (raw)",
+      "grams": 220,
+      "matchedFdcId": 171820,
+      "matchedDescription": "Beef, round, top round, steak, separable lean only, trimmed to 1/8\" fat, choice, raw",
+      "matchScore": 1,
+      "protein": 49.918000000000006,
+      "carbs": 0,
+      "fat": 10.516000000000002,
+      "kcal": 308
+     },
+     {
+      "rawLine": "Broccoli (raw): 150g (~5.3 oz)",
+      "name": "Broccoli (raw)",
+      "grams": 150,
+      "matchedFdcId": 2709643,
+      "matchedDescription": "Broccoli, raw",
+      "matchScore": 1,
+      "protein": 3.8549999999999995,
+      "carbs": 9.405,
+      "fat": 0.51,
+      "kcal": 58.5
+     },
+     {
+      "rawLine": "Peanuts: 15g",
+      "name": "Peanuts",
+      "grams": 15,
+      "matchedFdcId": 2515376,
+      "matchedDescription": "Peanuts, raw",
+      "matchScore": 1,
+      "protein": 3.4807499999999996,
+      "carbs": 3.9747,
+      "fat": 6.492,
+      "kcal": 82.59329999999999
+     },
+     {
+      "rawLine": "Sesame Oil: 10g",
+      "name": "Sesame Oil",
+      "grams": 10,
+      "matchedFdcId": 2710190,
+      "matchedDescription": "Sesame oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     {
+      "rawLine": "Sriracha Sauce: 10g",
+      "name": "Sriracha Sauce",
+      "grams": 10,
+      "matchedFdcId": 171186,
+      "matchedDescription": "Sauce, hot chile, sriracha",
+      "matchScore": 1,
+      "protein": 0.193,
+      "carbs": 1.9160000000000001,
+      "fat": 0.09300000000000001,
+      "kcal": 9.3
+     },
+     {
+      "rawLine": "Jasmine Rice (cooked): 25g",
+      "name": "Jasmine Rice (cooked)",
+      "grams": 25,
+      "matchedFdcId": 2708408,
+      "matchedDescription": "Rice, white, cooked, no added fat",
+      "matchScore": 1,
+      "protein": 0.6675,
+      "carbs": 6.9975,
+      "fat": 0.07,
+      "kcal": 32.25
+     }
+    ],
+    "totalProtein": 58,
+    "totalCarbs": 22,
+    "totalFat": 28,
+    "totalKcal": 579,
+    "confident": true
+   }
+  ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 2,
-  "droppedUnverified": 1,
-  "seen": [],
+  "droppedForMacros": 1,
+  "droppedUnverified": 2,
+  "seen": [
+   {
+    "recipeName": "Spicy Beef Lettuce Wraps",
+    "ingredients": [
+     {
+      "rawLine": "Ground Beef (93% lean, raw): 260g (~9.2 oz)",
+      "name": "Ground Beef (93% lean, raw)",
+      "grams": 260,
+      "matchedFdcId": 173110,
+      "matchedDescription": "Beef, ground, 93% lean meat / 7% fat, raw",
+      "matchScore": 1,
+      "protein": 54.21000000000001,
+      "carbs": 0,
+      "fat": 18.2,
+      "kcal": 395.2
+     },
+     {
+      "rawLine": "Cheddar Cheese (shredded): 15g",
+      "name": "Cheddar Cheese (shredded)",
+      "grams": 15,
+      "matchedFdcId": 2705709,
+      "matchedDescription": "Cheese, Cheddar",
+      "matchScore": 1,
+      "protein": 3.495,
+      "carbs": 0.366,
+      "fat": 5.1,
+      "kcal": 61.349999999999994
+     },
+     {
+      "rawLine": "Avocado: 20g",
+      "name": "Avocado",
+      "grams": 20,
+      "matchedFdcId": 2709223,
+      "matchedDescription": "Avocado, raw",
+      "matchScore": 1,
+      "protein": 0.4,
+      "carbs": 1.706,
+      "fat": 2.9320000000000004,
+      "kcal": 32
+     },
+     {
+      "rawLine": "Black Beans (cooked): 60g",
+      "name": "Black Beans (cooked)",
+      "grams": 60,
+      "matchedFdcId": 173735,
+      "matchedDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
+      "matchScore": 1,
+      "protein": 5.316,
+      "carbs": 14.226,
+      "fat": 0.324,
+      "kcal": 79.2
+     },
+     {
+      "rawLine": "Spicy Salsa: 20g",
+      "name": "Spicy Salsa",
+      "grams": 20,
+      "matchedFdcId": 2709738,
+      "matchedDescription": "Salsa, red",
+      "matchScore": 1,
+      "protein": 0.288,
+      "carbs": 1.348,
+      "fat": 0.038000000000000006,
+      "kcal": 6.800000000000001
+     },
+     {
+      "rawLine": "Romaine Lettuce leaves: 60g",
+      "name": "Romaine Lettuce leaves",
+      "grams": 60,
+      "matchedFdcId": 2709590,
+      "matchedDescription": "Romaine lettuce, raw",
+      "matchScore": 1,
+      "protein": 0.588,
+      "carbs": 2.4359999999999995,
+      "fat": 0.042,
+      "kcal": 12.6
+     }
+    ],
+    "totalProtein": 64,
+    "totalCarbs": 20,
+    "totalFat": 27,
+    "totalKcal": 587,
+    "confident": true
+   },
+   {
+    "recipeName": "Spicy Beef & Broccoli Stir-Fry",
+    "ingredients": [
+     {
+      "rawLine": "Beef Top Round Steak (raw): 220g (~7.8 oz)",
+      "name": "Beef Top Round Steak (raw)",
+      "grams": 220,
+      "matchedFdcId": 171820,
+      "matchedDescription": "Beef, round, top round, steak, separable lean only, trimmed to 1/8\" fat, choice, raw",
+      "matchScore": 1,
+      "protein": 49.918000000000006,
+      "carbs": 0,
+      "fat": 10.516000000000002,
+      "kcal": 308
+     },
+     {
+      "rawLine": "Broccoli (raw): 150g (~5.3 oz)",
+      "name": "Broccoli (raw)",
+      "grams": 150,
+      "matchedFdcId": 2709643,
+      "matchedDescription": "Broccoli, raw",
+      "matchScore": 1,
+      "protein": 3.8549999999999995,
+      "carbs": 9.405,
+      "fat": 0.51,
+      "kcal": 58.5
+     },
+     {
+      "rawLine": "Peanuts: 15g",
+      "name": "Peanuts",
+      "grams": 15,
+      "matchedFdcId": 2515376,
+      "matchedDescription": "Peanuts, raw",
+      "matchScore": 1,
+      "protein": 3.4807499999999996,
+      "carbs": 3.9747,
+      "fat": 6.492,
+      "kcal": 82.59329999999999
+     },
+     {
+      "rawLine": "Sesame Oil: 10g",
+      "name": "Sesame Oil",
+      "grams": 10,
+      "matchedFdcId": 2710190,
+      "matchedDescription": "Sesame oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     {
+      "rawLine": "Sriracha Sauce: 10g",
+      "name": "Sriracha Sauce",
+      "grams": 10,
+      "matchedFdcId": 171186,
+      "matchedDescription": "Sauce, hot chile, sriracha",
+      "matchScore": 1,
+      "protein": 0.193,
+      "carbs": 1.9160000000000001,
+      "fat": 0.09300000000000001,
+      "kcal": 9.3
+     },
+     {
+      "rawLine": "Jasmine Rice (cooked): 25g",
+      "name": "Jasmine Rice (cooked)",
+      "grams": 25,
+      "matchedFdcId": 2708408,
+      "matchedDescription": "Rice, white, cooked, no added fat",
+      "matchScore": 1,
+      "protein": 0.6675,
+      "carbs": 6.9975,
+      "fat": 0.07,
+      "kcal": 32.25
+     }
+    ],
+    "totalProtein": 58,
+    "totalCarbs": 22,
+    "totalFat": 28,
+    "totalKcal": 579,
+    "confident": true
+   }
+  ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 821,
-   "outputTokens": 2314,
-   "costUsd": 0.024782,
-   "ms": 24161
-  }
+   "inputTokens": 863,
+   "outputTokens": 7686,
+   "costUsd": 0.078586,
+   "ms": 76137
+  },
+  "passedNotShown": 0
  },
- "scores": [],
+ "scores": [
+  {
+   "name": "Spicy Beef Lettuce Wraps",
+   "lines": [
+    "Ground Beef (93% lean, raw): 260g (~9.2 oz)",
+    "Cheddar Cheese (shredded): 15g",
+    "Avocado: 20g",
+    "Black Beans (cooked): 60g",
+    "Spicy Salsa: 20g",
+    "Romaine Lettuce leaves: 60g"
+   ],
+   "app": {
+    "protein": 64,
+    "carbs": 20,
+    "fat": 27,
+    "kcal": 587
+   },
+   "audit": {
+    "protein": 64.895,
+    "carbs": 19.505,
+    "fat": 26.46,
+    "kcal": 584.4
+   },
+   "auditPartial": {
+    "protein": 64.895,
+    "carbs": 19.505,
+    "fat": 26.46,
+    "kcal": 584.4
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 4,
+    "c": 0,
+    "f": -3,
+    "kcal": -3
+   },
+   "auditErr": {
+    "p": 4.894999999999996,
+    "c": -0.495000000000001,
+    "f": -3.539999999999999,
+    "kcal": -5.600000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Beef (93% lean, raw): 260g (~9.2 oz)",
+     "appGrams": 260,
+     "auditGrams": 260,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 54.21000000000001,
+      "carbs": 0,
+      "fat": 18.2,
+      "kcal": 395.2
+     },
+     "audit": {
+      "protein": 54.339999999999996,
+      "carbs": 0,
+      "fat": 18.2,
+      "kcal": 395.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cheddar Cheese (shredded): 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Cheese, Cheddar",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 3.495,
+      "carbs": 0.366,
+      "fat": 5.1,
+      "kcal": 61.349999999999994
+     },
+     "audit": {
+      "protein": 3.675,
+      "carbs": 0.22499999999999998,
+      "fat": 4.8,
+      "kcal": 60
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.4,
+      "carbs": 1.706,
+      "fat": 2.9320000000000004,
+      "kcal": 32
+     },
+     "audit": {
+      "protein": 0.4,
+      "carbs": 1.7000000000000002,
+      "fat": 2.94,
+      "kcal": 32
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 5.316,
+      "carbs": 14.226,
+      "fat": 0.324,
+      "kcal": 79.2
+     },
+     "audit": {
+      "protein": 5.34,
+      "carbs": 14.219999999999999,
+      "fat": 0.3,
+      "kcal": 79.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spicy Salsa: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Salsa, red",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salsa",
+     "app": {
+      "protein": 0.288,
+      "carbs": 1.348,
+      "fat": 0.038000000000000006,
+      "kcal": 6.800000000000001
+     },
+     "audit": {
+      "protein": 0.30000000000000004,
+      "carbs": 1.32,
+      "fat": 0.04000000000000001,
+      "kcal": 7.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Romaine Lettuce leaves: 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Romaine lettuce, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lettuce",
+     "app": {
+      "protein": 0.588,
+      "carbs": 2.4359999999999995,
+      "fat": 0.042,
+      "kcal": 12.6
+     },
+     "audit": {
+      "protein": 0.84,
+      "carbs": 2.04,
+      "fat": 0.18,
+      "kcal": 10.799999999999999
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true
+  },
+  {
+   "name": "Spicy Beef & Broccoli Stir-Fry",
+   "lines": [
+    "Beef Top Round Steak (raw): 220g (~7.8 oz)",
+    "Broccoli (raw): 150g (~5.3 oz)",
+    "Peanuts: 15g",
+    "Sesame Oil: 10g",
+    "Sriracha Sauce: 10g",
+    "Jasmine Rice (cooked): 25g"
+   ],
+   "app": {
+    "protein": 58,
+    "carbs": 22,
+    "fat": 28,
+    "kcal": 579
+   },
+   "audit": {
+    "protein": 56.245,
+    "carbs": 20.165,
+    "fat": 31.355,
+    "kcal": 569.95
+   },
+   "auditPartial": {
+    "protein": 56.245,
+    "carbs": 20.165,
+    "fat": 31.355,
+    "kcal": 569.95
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -2,
+    "c": 2,
+    "f": -2,
+    "kcal": -11
+   },
+   "auditErr": {
+    "p": -3.7550000000000026,
+    "c": 0.16499999999999915,
+    "f": 1.3550000000000004,
+    "kcal": -20.049999999999955
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Beef Top Round Steak (raw): 220g (~7.8 oz)",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": "Beef, round, top round, steak, separable lean only, trimmed to 1/8\" fat, choice, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sirloin",
+     "app": {
+      "protein": 49.918000000000006,
+      "carbs": 0,
+      "fat": 10.516000000000002,
+      "kcal": 308
+     },
+     "audit": {
+      "protein": 47.300000000000004,
+      "carbs": 0,
+      "fat": 13.200000000000001,
+      "kcal": 308
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli (raw): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Broccoli, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 3.8549999999999995,
+      "carbs": 9.405,
+      "fat": 0.51,
+      "kcal": 58.5
+     },
+     "audit": {
+      "protein": 4.199999999999999,
+      "carbs": 9.899999999999999,
+      "fat": 0.6000000000000001,
+      "kcal": 51
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Peanuts: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Peanuts, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "peanuts",
+     "app": {
+      "protein": 3.4807499999999996,
+      "carbs": 3.9747,
+      "fat": 6.492,
+      "kcal": 82.59329999999999
+     },
+     "audit": {
+      "protein": 3.87,
+      "carbs": 2.415,
+      "fat": 7.38,
+      "kcal": 85.05
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sriracha Sauce: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Sauce, hot chile, sriracha",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.193,
+      "carbs": 1.9160000000000001,
+      "fat": 0.09300000000000001,
+      "kcal": 9.3
+     },
+     "audit": {
+      "protein": 0.2,
+      "carbs": 0.8,
+      "fat": 0.1,
+      "kcal": 5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Jasmine Rice (cooked): 25g",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 0.6675,
+      "carbs": 6.9975,
+      "fat": 0.07,
+      "kcal": 32.25
+     },
+     "audit": {
+      "protein": 0.675,
+      "carbs": 7.05,
+      "fat": 0.075,
+      "kcal": 32.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true
+  }
+ ],
  "rawHits": [
   {
    "name": "Spicy Beef Lettuce Wraps",
    "hits": []
   },
   {
-   "name": "Spicy Beef & Cauliflower Rice Bowl",
+   "name": "Spicy Beef & Broccoli Stir-Fry",
    "hits": []
   },
   {
-   "name": "Spicy Beef & Egg Skillet",
+   "name": "Spicy Beef Chili Bowl",
+   "hits": []
+  },
+  {
+   "name": "Spicy Beef Fajita Bowl",
+   "hits": []
+  },
+  {
+   "name": "Spicy Korean Beef Bowl",
    "hits": []
   }
  ],
@@ -107,11 +877,19 @@
    "hits": 0
   },
   {
-   "name": "Spicy Beef & Cauliflower Rice Bowl",
+   "name": "Spicy Beef & Broccoli Stir-Fry",
    "hits": 0
   },
   {
-   "name": "Spicy Beef & Egg Skillet",
+   "name": "Spicy Beef Chili Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Spicy Beef Fajita Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Spicy Korean Beef Bowl",
    "hits": 0
   }
  ],
@@ -119,176 +897,181 @@
   {
    "name": "Spicy Beef Lettuce Wraps",
    "lines": [
-    "Ground Beef 90/10 (raw): 250g (~8.8 oz)",
-    "Shredded Pepper Jack Cheese: 30g (~1.1 oz)",
-    "Bell Pepper (raw): 100g (~3.5 oz)",
-    "Onion (raw): 50g (~1.8 oz)",
-    "Salsa (spicy): 30g (~2 tbsp)",
-    "Romaine Lettuce Leaves: 60g (~2 large leaves)"
+    "Ground Beef (93% lean, raw): 260g (~9.2 oz)",
+    "Cheddar Cheese (shredded): 15g",
+    "Avocado: 20g",
+    "Black Beans (cooked): 60g",
+    "Spicy Salsa: 20g",
+    "Romaine Lettuce leaves: 60g"
    ],
    "app": {
-    "protein": 54,
-    "carbs": 14,
-    "fat": 42,
-    "kcal": 652
+    "protein": 64,
+    "carbs": 20,
+    "fat": 27,
+    "kcal": 587
    },
    "audit": {
-    "protein": 60.190000000000005,
-    "carbs": 15.120000000000001,
-    "fat": 35.19,
-    "kcal": 632.5999999999999
+    "protein": 64.895,
+    "carbs": 19.505,
+    "fat": 26.46,
+    "kcal": 584.4
    },
    "auditPartial": {
-    "protein": 60.190000000000005,
-    "carbs": 15.120000000000001,
-    "fat": 35.19,
-    "kcal": 632.5999999999999
+    "protein": 64.895,
+    "carbs": 19.505,
+    "fat": 26.46,
+    "kcal": 584.4
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": true,
-    "c": false,
-    "f": false,
-    "kcal": false
+    "c": true,
+    "f": true,
+    "kcal": true
    },
    "auditWithin10": {
     "p": true,
-    "c": false,
+    "c": true,
     "f": false,
     "kcal": true
    },
    "appErr": {
-    "p": -6,
-    "c": -6,
-    "f": 12,
-    "kcal": 62
+    "p": 4,
+    "c": 0,
+    "f": -3,
+    "kcal": -3
    },
    "auditErr": {
-    "p": 0.19000000000000483,
-    "c": -4.879999999999999,
-    "f": 5.189999999999998,
-    "kcal": 42.59999999999991
+    "p": 4.894999999999996,
+    "c": -0.495000000000001,
+    "f": -3.539999999999999,
+    "kcal": -5.600000000000023
    },
    "lineChecks": [
     {
-     "rawLine": "Ground Beef 90/10 (raw): 250g (~8.8 oz)",
-     "appGrams": 250,
-     "auditGrams": 250,
-     "matched": "Beef, ground, 90% lean meat / 10% fat, raw",
+     "rawLine": "Ground Beef (93% lean, raw): 260g (~9.2 oz)",
+     "appGrams": 260,
+     "auditGrams": 260,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "ground beef 90",
+     "ref": "ground beef 93",
      "app": {
-      "protein": 45.390625,
+      "protein": 54.21000000000001,
       "carbs": 0,
-      "fat": 32.125,
-      "kcal": 475.3375
+      "fat": 18.2,
+      "kcal": 395.2
      },
      "audit": {
-      "protein": 50,
+      "protein": 54.339999999999996,
       "carbs": 0,
-      "fat": 25,
-      "kcal": 440
+      "fat": 18.2,
+      "kcal": 395.2
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Shredded Pepper Jack Cheese: 30g (~1.1 oz)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Cheese, Monterey",
+     "rawLine": "Cheddar Cheese (shredded): 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Cheese, Cheddar",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "cheddar",
      "app": {
-      "protein": 6.7860000000000005,
-      "carbs": 0.57,
-      "fat": 9.789,
-      "kcal": 117.6
+      "protein": 3.495,
+      "carbs": 0.366,
+      "fat": 5.1,
+      "kcal": 61.349999999999994
      },
      "audit": {
-      "protein": 7.35,
-      "carbs": 0.44999999999999996,
-      "fat": 9.6,
-      "kcal": 120
+      "protein": 3.675,
+      "carbs": 0.22499999999999998,
+      "fat": 4.8,
+      "kcal": 60
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Bell Pepper (raw): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Peppers, bell, red, raw",
-     "lineState": "raw",
+     "rawLine": "Avocado: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Avocado, raw",
+     "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "bell pepper",
+     "ref": "avocado",
      "app": {
-      "protein": 0.895625,
-      "carbs": 6.653175,
-      "fat": 0.1256,
-      "kcal": 26.988
+      "protein": 0.4,
+      "carbs": 1.706,
+      "fat": 2.9320000000000004,
+      "kcal": 32
      },
      "audit": {
-      "protein": 1,
-      "carbs": 6,
+      "protein": 0.4,
+      "carbs": 1.7000000000000002,
+      "fat": 2.94,
+      "kcal": 32
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 5.316,
+      "carbs": 14.226,
+      "fat": 0.324,
+      "kcal": 79.2
+     },
+     "audit": {
+      "protein": 5.34,
+      "carbs": 14.219999999999999,
       "fat": 0.3,
-      "kcal": 31
+      "kcal": 79.2
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Onion (raw): 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Onions, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "onion",
-     "app": {
-      "protein": 0.43,
-      "carbs": 4.23,
-      "fat": 0.04,
-      "kcal": 19
-     },
-     "audit": {
-      "protein": 0.55,
-      "carbs": 4.65,
-      "fat": 0.05,
-      "kcal": 20
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Salsa (spicy): 30g (~2 tbsp)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": null,
+     "rawLine": "Spicy Salsa: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Salsa, red",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "salsa",
-     "app": null,
+     "app": {
+      "protein": 0.288,
+      "carbs": 1.348,
+      "fat": 0.038000000000000006,
+      "kcal": 6.800000000000001
+     },
      "audit": {
-      "protein": 0.44999999999999996,
-      "carbs": 1.9799999999999998,
-      "fat": 0.06,
-      "kcal": 10.799999999999999
+      "protein": 0.30000000000000004,
+      "carbs": 1.32,
+      "fat": 0.04000000000000001,
+      "kcal": 7.2
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Romaine Lettuce Leaves: 60g (~2 large leaves)",
+     "rawLine": "Romaine Lettuce leaves: 60g",
      "appGrams": 60,
      "auditGrams": 60,
      "matched": "Romaine lettuce, raw",
@@ -315,49 +1098,46 @@
    "hits": [],
    "certainHits": [],
    "favoriteHit": true,
-   "confident": false,
-   "appOnTarget": false,
-   "auditOnTarget": false,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
    "unparsed": [],
-   "unmatched": [
-    "Salsa (spicy): 30g (~2 tbsp)"
-   ],
+   "unmatched": [],
    "minorUnpriced": []
   },
   {
-   "name": "Spicy Beef & Cauliflower Rice Bowl",
+   "name": "Spicy Beef & Broccoli Stir-Fry",
    "lines": [
-    "Beef Sirloin (raw): 250g (~8.8 oz)",
-    "Cauliflower Rice (cooked): 150g (~5.3 oz)",
-    "Avocado: 50g (~1/3 fruit)",
-    "Shredded Cheddar Cheese: 20g (~0.7 oz)",
-    "Olive Oil: 5g (~1 tsp)",
-    "Black Beans (cooked): 30g (~1 oz)",
-    "Hot Sauce (sriracha): 15g (~1 tbsp)"
+    "Beef Top Round Steak (raw): 220g (~7.8 oz)",
+    "Broccoli (raw): 150g (~5.3 oz)",
+    "Peanuts: 15g",
+    "Sesame Oil: 10g",
+    "Sriracha Sauce: 10g",
+    "Jasmine Rice (cooked): 25g"
    ],
    "app": {
-    "protein": 67,
+    "protein": 58,
     "carbs": 22,
-    "fat": 29,
-    "kcal": 617
+    "fat": 28,
+    "kcal": 579
    },
    "audit": {
-    "protein": 65.47,
-    "carbs": 20.36,
-    "fat": 34.49999999999999,
-    "kcal": 638.8000000000001
+    "protein": 56.245,
+    "carbs": 20.165,
+    "fat": 31.355,
+    "kcal": 569.95
    },
    "auditPartial": {
-    "protein": 65.47,
-    "carbs": 20.36,
-    "fat": 34.49999999999999,
-    "kcal": 638.8000000000001
+    "protein": 56.245,
+    "carbs": 20.165,
+    "fat": 31.355,
+    "kcal": 569.95
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
+    "p": true,
     "c": true,
     "f": true,
     "kcal": true
@@ -365,96 +1145,292 @@
    "auditWithin10": {
     "p": true,
     "c": true,
-    "f": false,
+    "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": 7,
+    "p": -2,
     "c": 2,
-    "f": -1,
-    "kcal": 27
+    "f": -2,
+    "kcal": -11
    },
    "auditErr": {
-    "p": 5.469999999999999,
-    "c": 0.35999999999999943,
-    "f": 4.499999999999993,
-    "kcal": 48.80000000000007
+    "p": -3.7550000000000026,
+    "c": 0.16499999999999915,
+    "f": 1.3550000000000004,
+    "kcal": -20.049999999999955
    },
    "lineChecks": [
     {
-     "rawLine": "Beef Sirloin (raw): 250g (~8.8 oz)",
-     "appGrams": 250,
-     "auditGrams": 250,
-     "matched": "Beef, top sirloin, steak, separable lean only, trimmed to 1/8\" fat, select, raw",
+     "rawLine": "Beef Top Round Steak (raw): 220g (~7.8 oz)",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": "Beef, round, top round, steak, separable lean only, trimmed to 1/8\" fat, choice, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "sirloin",
      "app": {
-      "protein": 55.675,
+      "protein": 49.918000000000006,
       "carbs": 0,
-      "fat": 8.85,
-      "kcal": 317.5
+      "fat": 10.516000000000002,
+      "kcal": 308
      },
      "audit": {
-      "protein": 53.75,
+      "protein": 47.300000000000004,
       "carbs": 0,
-      "fat": 15,
-      "kcal": 350
+      "fat": 13.200000000000001,
+      "kcal": 308
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Cauliflower Rice (cooked): 150g (~5.3 oz)",
+     "rawLine": "Broccoli (raw): 150g (~5.3 oz)",
      "appGrams": 150,
      "auditGrams": 150,
-     "matched": "Cauliflower, fresh, cooked, no added fat",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "matched": "Broccoli, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "cauliflower rice",
+     "ref": "broccoli",
      "app": {
-      "protein": 2.985,
-      "carbs": 7.74,
-      "fat": 0.43499999999999994,
-      "kcal": 39
+      "protein": 3.8549999999999995,
+      "carbs": 9.405,
+      "fat": 0.51,
+      "kcal": 58.5
      },
      "audit": {
-      "protein": 2.8499999999999996,
-      "carbs": 7.5,
-      "fat": 0.44999999999999996,
-      "kcal": 37.5
+      "protein": 4.199999999999999,
+      "carbs": 9.899999999999999,
+      "fat": 0.6000000000000001,
+      "kcal": 51
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Avocado: 50g (~1/3 fruit)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Avocado, raw",
+     "rawLine": "Peanuts: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Peanuts, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "avocado",
+     "ref": "peanuts",
      "app": {
-      "protein": 1,
-      "carbs": 4.265,
-      "fat": 7.33,
-      "kcal": 80
+      "protein": 3.4807499999999996,
+      "carbs": 3.9747,
+      "fat": 6.492,
+      "kcal": 82.59329999999999
      },
      "audit": {
-      "protein": 1,
-      "carbs": 4.25,
-      "fat": 7.35,
-      "kcal": 80
+      "protein": 3.87,
+      "carbs": 2.415,
+      "fat": 7.38,
+      "kcal": 85.05
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Shredded Cheddar Cheese: 20g (~0.7 oz)",
+     "rawLine": "Sesame Oil: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sriracha Sauce: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Sauce, hot chile, sriracha",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.193,
+      "carbs": 1.9160000000000001,
+      "fat": 0.09300000000000001,
+      "kcal": 9.3
+     },
+     "audit": {
+      "protein": 0.2,
+      "carbs": 0.8,
+      "fat": 0.1,
+      "kcal": 5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Jasmine Rice (cooked): 25g",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 0.6675,
+      "carbs": 6.9975,
+      "fat": 0.07,
+      "kcal": 32.25
+     },
+     "audit": {
+      "protein": 0.675,
+      "carbs": 7.05,
+      "fat": 0.075,
+      "kcal": 32.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Spicy Beef Chili Bowl",
+   "lines": [
+    "Ground Beef (93% lean, raw): 250g (~8.8 oz)",
+    "Kidney Beans (cooked): 60g",
+    "Diced Tomatoes (canned): 100g",
+    "Cheddar Cheese (shredded): 20g",
+    "Jalapeño (sliced): 15g",
+    "Chili Powder & Cumin: to taste"
+   ],
+   "app": {
+    "protein": 63,
+    "carbs": 20,
+    "fat": 28,
+    "kcal": 592
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 63.39,
+    "carbs": 18.52,
+    "fat": 24.4,
+    "kcal": 557.2
+   },
+   "coverage": 0.8333333333333334,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": 3,
+    "c": 0,
+    "f": -2,
+    "kcal": 2
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Ground Beef (93% lean, raw): 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 52.125,
+      "carbs": 0,
+      "fat": 17.5,
+      "kcal": 380
+     },
+     "audit": {
+      "protein": 52.25,
+      "carbs": 0,
+      "fat": 17.5,
+      "kcal": 380
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Kidney Beans (cooked): 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 5.202,
+      "carbs": 13.68,
+      "fat": 0.3,
+      "kcal": 76.2
+     },
+     "audit": {
+      "protein": 5.34,
+      "carbs": 14.219999999999999,
+      "fat": 0.3,
+      "kcal": 79.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Diced Tomatoes (canned): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Tomatoes, fresh, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tomato",
+     "app": {
+      "protein": 1.08,
+      "carbs": 4.71,
+      "fat": 3.42,
+      "kcal": 50
+     },
+     "audit": {
+      "protein": 0.9,
+      "carbs": 4,
+      "fat": 0.2,
+      "kcal": 18
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Cheddar Cheese (shredded): 20g",
      "appGrams": 20,
      "auditGrams": 20,
      "matched": "Cheese, Cheddar",
@@ -478,31 +1454,186 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 5g (~1 tsp)",
-     "appGrams": 5,
-     "auditGrams": 5,
-     "matched": "Olive oil",
+     "rawLine": "Jalapeño (sliced): 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Peppers, jalapeno, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 0.1365,
+      "carbs": 0.975,
+      "fat": 0.0555,
+      "kcal": 4.35
+     },
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chili Powder & Cumin: to taste",
+     "appGrams": null,
+     "auditGrams": 0,
+     "matched": null,
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "olive oil",
-     "app": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 5,
-      "kcal": 45
-     },
+     "ref": "to taste",
+     "app": null,
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 5,
-      "kcal": 44.2
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": true,
+   "auditOnTarget": null,
+   "unparsed": [
+    "Chili Powder & Cumin: to taste"
+   ],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Spicy Beef Fajita Bowl",
+   "lines": [
+    "Sirloin Steak (raw): 240g (~8.5 oz)",
+    "Bell Peppers (sliced): 100g",
+    "Onion (sliced): 50g",
+    "Black Beans (cooked): 30g",
+    "Monterey Jack Cheese (shredded): 15g",
+    "Avocado: 20g"
+   ],
+   "app": {
+    "protein": 61,
+    "carbs": 21,
+    "fat": 22,
+    "kcal": 527
+   },
+   "audit": {
+    "protein": 59.894999999999996,
+    "carbs": 19.685,
+    "fat": 22.64,
+    "kcal": 518.6
+   },
+   "auditPartial": {
+    "protein": 59.894999999999996,
+    "carbs": 19.685,
+    "fat": 22.64,
+    "kcal": 518.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 1,
+    "c": 1,
+    "f": -8,
+    "kcal": -63
+   },
+   "auditErr": {
+    "p": -0.10500000000000398,
+    "c": -0.3150000000000013,
+    "f": -7.359999999999999,
+    "kcal": -71.39999999999998
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Sirloin Steak (raw): 240g (~8.5 oz)",
+     "appGrams": 240,
+     "auditGrams": 240,
+     "matched": "Beef, top sirloin steak, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sirloin",
+     "app": {
+      "protein": 52.74,
+      "carbs": 0.5232,
+      "fat": 13.6992,
+      "kcal": 350.7912
+     },
+     "audit": {
+      "protein": 51.6,
+      "carbs": 0,
+      "fat": 14.399999999999999,
+      "kcal": 336
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Black Beans (cooked): 30g (~1 oz)",
+     "rawLine": "Bell Peppers (sliced): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Peppers, bell, red, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": {
+      "protein": 0.895625,
+      "carbs": 6.653175,
+      "fat": 0.1256,
+      "kcal": 26.988
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 6,
+      "fat": 0.3,
+      "kcal": 31
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Onion (sliced): 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Onions, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "onion",
+     "app": {
+      "protein": 0.43,
+      "carbs": 4.23,
+      "fat": 0.04,
+      "kcal": 19
+     },
+     "audit": {
+      "protein": 0.55,
+      "carbs": 4.65,
+      "fat": 0.05,
+      "kcal": 20
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 30g",
      "appGrams": 30,
      "auditGrams": 30,
      "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
@@ -526,26 +1657,50 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Hot Sauce (sriracha): 15g (~1 tbsp)",
+     "rawLine": "Monterey Jack Cheese (shredded): 15g",
      "appGrams": 15,
      "auditGrams": 15,
-     "matched": "Sauce, hot chile, sriracha",
+     "matched": "Cheese, monterey jack, solid",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "vinegar",
+     "ref": "cheddar",
      "app": {
-      "protein": 0.2895,
-      "carbs": 2.874,
-      "fat": 0.1395,
-      "kcal": 13.95
+      "protein": 3.392565,
+      "carbs": 0.28468499999999997,
+      "fat": 4.8945,
+      "kcal": 58.610699999999994
      },
      "audit": {
-      "protein": 0.3,
-      "carbs": 1.2,
-      "fat": 0.15,
-      "kcal": 7.5
+      "protein": 3.675,
+      "carbs": 0.22499999999999998,
+      "fat": 4.8,
+      "kcal": 60
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.4,
+      "carbs": 1.706,
+      "fat": 2.9320000000000004,
+      "kcal": 32
+     },
+     "audit": {
+      "protein": 0.4,
+      "carbs": 1.7000000000000002,
+      "fat": 2.94,
+      "kcal": 32
      },
      "wrongFood": false
     }
@@ -561,34 +1716,28 @@
    "minorUnpriced": []
   },
   {
-   "name": "Spicy Beef & Egg Skillet",
+   "name": "Spicy Korean Beef Bowl",
    "lines": [
-    "Ground Beef 90/10 (raw): 200g (~7 oz)",
-    "Eggs: 2 large",
-    "Shredded Pepper Jack Cheese: 20g (~0.7 oz)",
-    "Diced Tomatoes with Green Chilies: 50g (~1.8 oz)",
-    "Yellow Onion (raw): 30g (~1 oz)",
-    "Black Beans (cooked): 40g (~1.4 oz)"
+    "Ground Beef (93% lean, raw): 270g (~9.5 oz)",
+    "Gochujang Sauce: 40g",
+    "Cauliflower Rice: 150g",
+    "Sesame Seeds: 5g",
+    "Shredded Carrots: 50g"
    ],
    "app": {
-    "protein": 57,
-    "carbs": 15,
-    "fat": 42,
-    "kcal": 673
+    "protein": 61,
+    "carbs": 13,
+    "fat": 23,
+    "kcal": 501
    },
-   "audit": {
-    "protein": 61.84,
-    "carbs": 15.22,
-    "fat": 36.230000000000004,
-    "kcal": 648.8
-   },
+   "audit": null,
    "auditPartial": {
-    "protein": 61.84,
-    "carbs": 15.22,
-    "fat": 36.230000000000004,
-    "kcal": 648.8
+    "protein": 60.615,
+    "carbs": 13.475000000000001,
+    "fat": 21.935000000000002,
+    "kcal": 497.05
    },
-   "coverage": 1,
+   "coverage": 0.8,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
@@ -597,166 +1746,122 @@
     "f": false,
     "kcal": false
    },
-   "auditWithin10": {
-    "p": true,
-    "c": false,
-    "f": false,
-    "kcal": true
-   },
+   "auditWithin10": null,
    "appErr": {
-    "p": -3,
-    "c": -5,
-    "f": 12,
-    "kcal": 83
+    "p": 1,
+    "c": -7,
+    "f": -7,
+    "kcal": -89
    },
-   "auditErr": {
-    "p": 1.8400000000000034,
-    "c": -4.779999999999999,
-    "f": 6.230000000000004,
-    "kcal": 58.799999999999955
-   },
+   "auditErr": null,
    "lineChecks": [
     {
-     "rawLine": "Ground Beef 90/10 (raw): 200g (~7 oz)",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": "Beef, ground, 90% lean meat / 10% fat, raw",
+     "rawLine": "Ground Beef (93% lean, raw): 270g (~9.5 oz)",
+     "appGrams": 270,
+     "auditGrams": 270,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "ground beef 90",
+     "ref": "ground beef 93",
      "app": {
-      "protein": 36.3125,
+      "protein": 56.29500000000001,
       "carbs": 0,
-      "fat": 25.7,
-      "kcal": 380.27
+      "fat": 18.900000000000002,
+      "kcal": 410.40000000000003
      },
      "audit": {
-      "protein": 40,
+      "protein": 56.43,
       "carbs": 0,
-      "fat": 20,
-      "kcal": 352
+      "fat": 18.900000000000002,
+      "kcal": 410.40000000000003
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Eggs: 2 large",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Egg, whole, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "egg",
-     "app": {
-      "protein": 12.4,
-      "carbs": 0.96,
-      "fat": 9.96,
-      "kcal": 143
-     },
-     "audit": {
-      "protein": 12.6,
-      "carbs": 0.7,
-      "fat": 9.5,
-      "kcal": 143
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Shredded Pepper Jack Cheese: 20g (~0.7 oz)",
-     "appGrams": 20,
-     "auditGrams": 20,
-     "matched": "Cheese, Monterey",
+     "rawLine": "Gochujang Sauce: 40g",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": null,
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "cheddar",
-     "app": {
-      "protein": 4.524,
-      "carbs": 0.38,
-      "fat": 6.526000000000001,
-      "kcal": 78.4
-     },
-     "audit": {
-      "protein": 4.9,
-      "carbs": 0.30000000000000004,
-      "fat": 6.4,
-      "kcal": 80
-     },
+     "ref": null,
+     "app": null,
+     "audit": null,
      "wrongFood": false
     },
     {
-     "rawLine": "Diced Tomatoes with Green Chilies: 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Tomatoes, red, ripe, canned, with green chilies",
+     "rawLine": "Cauliflower Rice: 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Cauliflower, raw",
      "lineState": null,
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "tomato",
-     "app": {
-      "protein": 0.345,
-      "carbs": 1.81,
-      "fat": 0.04,
-      "kcal": 7.5
-     },
-     "audit": {
-      "protein": 0.45,
-      "carbs": 1.95,
-      "fat": 0.1,
-      "kcal": 9
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Yellow Onion (raw): 30g (~1 oz)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Onions, yellow, raw",
-     "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "onion",
+     "ref": "cauliflower rice",
      "app": {
-      "protein": 0.24899999999999997,
-      "carbs": 2.5829999999999997,
-      "fat": 0.015,
-      "kcal": 11.4
+      "protein": 2.88,
+      "carbs": 7.455,
+      "fat": 0.42000000000000004,
+      "kcal": 37.5
      },
      "audit": {
-      "protein": 0.33,
-      "carbs": 2.79,
-      "fat": 0.03,
-      "kcal": 12
+      "protein": 2.8499999999999996,
+      "carbs": 7.5,
+      "fat": 0.44999999999999996,
+      "kcal": 37.5
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Black Beans (cooked): 40g (~1.4 oz)",
-     "appGrams": 40,
-     "auditGrams": 40,
-     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Sesame Seeds: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Sesame seeds",
+     "lineState": null,
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "black beans",
+     "ref": "sesame",
      "app": {
-      "protein": 3.544,
-      "carbs": 9.484,
-      "fat": 0.21600000000000003,
-      "kcal": 52.800000000000004
+      "protein": 1.0225,
+      "carbs": 0.5865,
+      "fat": 3.0605,
+      "kcal": 31.55
      },
      "audit": {
-      "protein": 3.5600000000000005,
-      "carbs": 9.48,
-      "fat": 0.2,
-      "kcal": 52.800000000000004
+      "protein": 0.885,
+      "carbs": 1.175,
+      "fat": 2.4850000000000003,
+      "kcal": 28.650000000000002
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Shredded Carrots: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Carrots, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "carrots",
+     "app": {
+      "protein": 0.435,
+      "carbs": 4.84,
+      "fat": 0.12,
+      "kcal": 22
+     },
+     "audit": {
+      "protein": 0.45,
+      "carbs": 4.8,
+      "fat": 0.1,
+      "kcal": 20.5
      },
      "wrongFood": false
     }
@@ -764,16 +1869,109 @@
    "hits": [],
    "certainHits": [],
    "favoriteHit": true,
-   "confident": true,
+   "confident": false,
    "appOnTarget": false,
-   "auditOnTarget": false,
+   "auditOnTarget": null,
    "unparsed": [],
-   "unmatched": [],
+   "unmatched": [
+    "Gochujang Sauce: 40g"
+   ],
    "minorUnpriced": []
   }
  ],
  "clarkKent": [],
  "rawGrade": {
-  "error": "Unexpected non-whitespace character after JSON at position 326 (line 3 column 1)"
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "260g raw ground beef (~9oz) is a very large single portion of meat, even for a high-protein target."
+     },
+     {
+      "severity": "LOW",
+      "text": "Only salsa provides heat; may be mild unless a hot variety is used."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "25g cooked rice is a token amount (~2 tbsp), an unusual and awkward serving size."
+     },
+     {
+      "severity": "LOW",
+      "text": "10g sesame oil is a fairly heavy pour for a stir-fry, could make dish greasy."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "250g raw ground beef is a very large portion for one sitting."
+     },
+     {
+      "severity": "LOW",
+      "text": "Chili powder/cumin 'to taste' is vague for a structured meal plan."
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 3,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "No explicit spicy ingredient (hot sauce, chili, jalapeño) despite the coach's spicy request and dish name."
+     },
+     {
+      "severity": "LOW",
+      "text": "240g raw sirloin is a sizeable portion, though plausible for the protein target."
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "realDish": 5,
+    "portions": 3,
+    "appetizing": 5,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "40g gochujang adds noticeable sugar/carbs, likely pushing carbs well past the 20g target."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "270g raw ground beef (~9.5oz) is an oversized single portion of meat."
+     }
+    ]
+   }
+  ]
  }
 }

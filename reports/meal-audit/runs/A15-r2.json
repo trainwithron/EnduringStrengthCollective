@@ -27,231 +27,363 @@
  },
  "call": {
   "status": 200,
-  "ms": 29066,
+  "ms": 68607,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Chicken, Rice & Broccoli Bowl",
+    "recipeName": "Grilled Chicken and Rice Bowl",
     "ingredients": [
-     "Chicken Breast (raw): 170g (~6.0 oz)",
-     "White Rice (cooked): 170g (~6.0 oz)",
-     "Broccoli: 80g (~2.8 oz)",
-     "Avocado: 30g (~1.0 oz)",
-     "Olive Oil: 8g (~1.5 tsp)"
+     "Chicken Breast (raw): 170g",
+     "Gluten-free rice (cooked): 170g",
+     "Broccoli (steamed): 80g",
+     "Olive Oil: 12g"
     ]
    },
    {
-    "recipeName": "Shrimp & Rice Noodle Stir-Fry",
+    "recipeName": "Baked Salmon with Sweet Potato and Green Beans",
     "ingredients": [
-     "Shrimp (raw): 150g (~5.3 oz)",
-     "Rice Noodles (cooked): 200g (~7.1 oz)",
-     "Bell Pepper: 70g (~2.5 oz)",
-     "Snap Peas: 30g (~1.0 oz)",
-     "Sesame Oil: 5g (~1 tsp)",
-     "Cashews: 15g (~0.5 oz)"
+     "Salmon (raw): 120g",
+     "Sweet Potato (cooked): 200g",
+     "Green Beans: 100g",
+     "Cottage Cheese (low-fat): 150g"
     ]
    },
    {
-    "recipeName": "Beef, Black Bean & Rice Bowl",
+    "recipeName": "Turkey Quinoa Bowl",
     "ingredients": [
-     "Ground Beef (93% lean, raw): 140g (~5.0 oz)",
-     "Black Beans (cooked): 130g (~4.6 oz)",
-     "Brown Rice (cooked): 80g (~2.8 oz)",
-     "Corn (cooked): 50g (~1.8 oz)",
-     "Cheddar Cheese (shredded): 15g (~0.5 oz)"
+     "Turkey Breast (raw): 140g",
+     "Gluten-free quinoa (cooked): 150g",
+     "Gluten-free black beans (cooked): 100g",
+     "Olive Oil: 10g"
+    ]
+   },
+   {
+    "recipeName": "Beef and Shrimp Stir-Fry with Rice Noodles",
+    "ingredients": [
+     "Beef (93% lean, raw): 150g",
+     "Shrimp (raw): 60g",
+     "Gluten-free rice noodles (cooked): 180g",
+     "Bell Peppers and Onion (mixed): 100g",
+     "Sesame Oil: 5g"
+    ]
+   },
+   {
+    "recipeName": "Baked Cod with Lentils and Roasted Potatoes",
+    "ingredients": [
+     "Cod (raw): 170g",
+     "Gluten-free lentils (cooked): 150g",
+     "Baby Potatoes (cooked): 100g",
+     "Spinach: 100g",
+     "Olive Oil: 15g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 2651,
-    "text": "[blocks thinking:0,text:730]\n{\"options\":[{\"recipeName\":\"Chicken, Rice & Broccoli Bowl\",\"ingredients\":[\"Chicken Breast (raw): 170g (~6.0 oz)\",\"White Rice (cooked): 170g (~6.0 oz)\",\"Broccoli: 80g (~2.8 oz)\",\"Avocado: 30g (~1.0 oz)\",\"Olive Oil: 8g (~1.5 tsp)\"]},{\"recipeName\":\"Shrimp & Rice Noodle Stir-Fry\",\"ingredients\":[\"Shrimp (raw): 150g (~5.3 oz)\",\"Rice Noodles (cooked): 200g (~7.1 oz)\",\"Bell Pepper: 70g (~2.5 oz)\",\"Snap Peas: 30g (~1.0 oz)\",\"Sesame Oil: 5g (~1 tsp)\",\"Cashews: 15g (~0.5 oz)\"]},{\"recipeName\":\"Beef, Black Bean & Rice Bowl\",\"ingredients\":[\"Ground Beef (93% lean, raw): 140g (~5.0 oz)\",\"Black Beans (cooked): 130g (~4.6 oz)\",\"Brown Rice (cooked): 80g (~2.8 oz)\",\"Corn (cooked): 50g (~1.8 oz)\",\"Cheddar Cheese (shredded): 15g (~0.5 oz)\"]}]}"
+    "outputTokens": 6210,
+    "text": "[blocks thinking:0,text:1330]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Grilled Chicken and Rice Bowl\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 170g\",\n        \"Gluten-free rice (cooked): 170g\",\n        \"Broccoli (steamed): 80g\",\n        \"Olive Oil: 12g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Baked Salmon with Sweet Potato and Green Beans\",\n      \"ingredients\": [\n        \"Salmon (raw): 120g\",\n        \"Sweet Potato (cooked): 200g\",\n        \"Green Beans: 100g\",\n        \"Cottage Cheese (low-fat): 150g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey Quinoa Bowl\",\n      \"ingredients\": [\n        \"Turkey Breast (raw): 140g\",\n        \"Gluten-free quinoa (cooked): 150g\",\n        \"Gluten-free black beans (cooked): 100g\",\n        \"Olive Oil: 10g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Beef and Shrimp Stir-Fry with Rice Noodles\",\n      \"ingredients\": [\n        \"Beef (93% lean, raw): 150g\",\n        \"Shrimp (raw): 60g\",\n        \"Gluten-free rice noodles (cooked): 180g\",\n        \"Bell Peppers and Onion (mixed): 100g\",\n        \"Sesame Oil: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Baked Cod with Lentils and Roasted Potatoes\",\n      \"ingredients\": [\n        \"Cod (raw): 170g\",\n        \"Gluten-free lentils (cooked): 150g\",\n        \"Baby Potatoes (cooked): 100g\",\n        \"Spinach: 100g\",\n        \"Olive Oil: 15g\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Chicken, Rice & Broccoli Bowl",
+    "recipeName": "Turkey Quinoa Bowl",
     "ingredients": [
      {
-      "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
-      "name": "Chicken Breast (raw)",
-      "grams": 170,
-      "matchedFdcId": 2646170,
-      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
+      "rawLine": "Turkey Breast (raw): 140g",
+      "name": "Turkey Breast (raw)",
+      "grams": 140,
+      "matchedFdcId": 171098,
+      "matchedDescription": "Turkey, whole, breast, meat only, raw",
       "matchScore": 1,
-      "protein": 38.2925,
-      "carbs": 0,
-      "fat": 3.2878,
-      "kcal": 190.74339999999998
+      "protein": 33.123999999999995,
+      "carbs": 0.196,
+      "fat": 2.072,
+      "kcal": 159.6
      },
      {
-      "rawLine": "White Rice (cooked): 170g (~6.0 oz)",
-      "name": "White Rice (cooked)",
-      "grams": 170,
-      "matchedFdcId": 2708408,
-      "matchedDescription": "Rice, white, cooked, no added fat",
+      "rawLine": "Gluten-free quinoa (cooked): 150g",
+      "name": "Gluten-free quinoa (cooked)",
+      "grams": 150,
+      "matchedFdcId": 168917,
+      "matchedDescription": "Quinoa, cooked",
       "matchScore": 1,
-      "protein": 4.539,
-      "carbs": 47.583,
-      "fat": 0.47600000000000003,
-      "kcal": 219.29999999999998
+      "protein": 6.6000000000000005,
+      "carbs": 31.950000000000003,
+      "fat": 2.88,
+      "kcal": 180
      },
      {
-      "rawLine": "Broccoli: 80g (~2.8 oz)",
-      "name": "Broccoli",
-      "grams": 80,
-      "matchedFdcId": 2709643,
-      "matchedDescription": "Broccoli, raw",
+      "rawLine": "Gluten-free black beans (cooked): 100g",
+      "name": "Gluten-free black beans (cooked)",
+      "grams": 100,
+      "matchedFdcId": 173735,
+      "matchedDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
       "matchScore": 1,
-      "protein": 2.056,
-      "carbs": 5.016,
-      "fat": 0.272,
-      "kcal": 31.200000000000003
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
      },
      {
-      "rawLine": "Avocado: 30g (~1.0 oz)",
-      "name": "Avocado",
-      "grams": 30,
-      "matchedFdcId": 2709223,
-      "matchedDescription": "Avocado, raw",
-      "matchScore": 1,
-      "protein": 0.6,
-      "carbs": 2.5589999999999997,
-      "fat": 4.398,
-      "kcal": 48
-     },
-     {
-      "rawLine": "Olive Oil: 8g (~1.5 tsp)",
+      "rawLine": "Olive Oil: 10g",
       "name": "Olive Oil",
-      "grams": 8,
+      "grams": 10,
       "matchedFdcId": 2710186,
       "matchedDescription": "Olive oil",
       "matchScore": 1,
       "protein": 0,
       "carbs": 0,
-      "fat": 8,
-      "kcal": 72
+      "fat": 10,
+      "kcal": 90
      }
     ],
-    "totalProtein": 45,
-    "totalCarbs": 55,
-    "totalFat": 16,
-    "totalKcal": 561,
+    "totalProtein": 49,
+    "totalCarbs": 56,
+    "totalFat": 15,
+    "totalKcal": 562,
+    "confident": true
+   },
+   {
+    "recipeName": "Baked Cod with Lentils and Roasted Potatoes",
+    "ingredients": [
+     {
+      "rawLine": "Cod (raw): 170g",
+      "name": "Cod (raw)",
+      "grams": 170,
+      "matchedFdcId": 171955,
+      "matchedDescription": "Fish, cod, Atlantic, raw",
+      "matchScore": 1,
+      "protein": 30.276999999999997,
+      "carbs": 0,
+      "fat": 1.139,
+      "kcal": 139.4
+     },
+     {
+      "rawLine": "Gluten-free lentils (cooked): 150g",
+      "name": "Gluten-free lentils (cooked)",
+      "grams": 150,
+      "matchedFdcId": 172421,
+      "matchedDescription": "Lentils, mature seeds, cooked, boiled, without salt",
+      "matchScore": 1,
+      "protein": 13.53,
+      "carbs": 30.195,
+      "fat": 0.5700000000000001,
+      "kcal": 174
+     },
+     {
+      "rawLine": "Baby Potatoes (cooked): 100g",
+      "name": "Baby Potatoes (cooked)",
+      "grams": 100,
+      "matchedFdcId": 170438,
+      "matchedDescription": "Potatoes, boiled, cooked in skin, flesh, without salt",
+      "matchScore": 1,
+      "protein": 1.87,
+      "carbs": 20.13,
+      "fat": 0.1,
+      "kcal": 87
+     },
+     {
+      "rawLine": "Spinach: 100g",
+      "name": "Spinach",
+      "grams": 100,
+      "matchedFdcId": 2709614,
+      "matchedDescription": "Spinach, raw",
+      "matchScore": 1,
+      "protein": 2.85,
+      "carbs": 2.41,
+      "fat": 0.62,
+      "kcal": 27
+     },
+     {
+      "rawLine": "Olive Oil: 15g",
+      "name": "Olive Oil",
+      "grams": 15,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 15,
+      "kcal": 135
+     }
+    ],
+    "totalProtein": 49,
+    "totalCarbs": 53,
+    "totalFat": 17,
+    "totalKcal": 562,
     "confident": true
    }
   ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 2,
-  "droppedUnverified": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 2,
   "seen": [
    {
-    "recipeName": "Chicken, Rice & Broccoli Bowl",
+    "recipeName": "Turkey Quinoa Bowl",
     "ingredients": [
      {
-      "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
-      "name": "Chicken Breast (raw)",
-      "grams": 170,
-      "matchedFdcId": 2646170,
-      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
+      "rawLine": "Turkey Breast (raw): 140g",
+      "name": "Turkey Breast (raw)",
+      "grams": 140,
+      "matchedFdcId": 171098,
+      "matchedDescription": "Turkey, whole, breast, meat only, raw",
       "matchScore": 1,
-      "protein": 38.2925,
-      "carbs": 0,
-      "fat": 3.2878,
-      "kcal": 190.74339999999998
+      "protein": 33.123999999999995,
+      "carbs": 0.196,
+      "fat": 2.072,
+      "kcal": 159.6
      },
      {
-      "rawLine": "White Rice (cooked): 170g (~6.0 oz)",
-      "name": "White Rice (cooked)",
-      "grams": 170,
-      "matchedFdcId": 2708408,
-      "matchedDescription": "Rice, white, cooked, no added fat",
+      "rawLine": "Gluten-free quinoa (cooked): 150g",
+      "name": "Gluten-free quinoa (cooked)",
+      "grams": 150,
+      "matchedFdcId": 168917,
+      "matchedDescription": "Quinoa, cooked",
       "matchScore": 1,
-      "protein": 4.539,
-      "carbs": 47.583,
-      "fat": 0.47600000000000003,
-      "kcal": 219.29999999999998
+      "protein": 6.6000000000000005,
+      "carbs": 31.950000000000003,
+      "fat": 2.88,
+      "kcal": 180
      },
      {
-      "rawLine": "Broccoli: 80g (~2.8 oz)",
-      "name": "Broccoli",
-      "grams": 80,
-      "matchedFdcId": 2709643,
-      "matchedDescription": "Broccoli, raw",
+      "rawLine": "Gluten-free black beans (cooked): 100g",
+      "name": "Gluten-free black beans (cooked)",
+      "grams": 100,
+      "matchedFdcId": 173735,
+      "matchedDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
       "matchScore": 1,
-      "protein": 2.056,
-      "carbs": 5.016,
-      "fat": 0.272,
-      "kcal": 31.200000000000003
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
      },
      {
-      "rawLine": "Avocado: 30g (~1.0 oz)",
-      "name": "Avocado",
-      "grams": 30,
-      "matchedFdcId": 2709223,
-      "matchedDescription": "Avocado, raw",
-      "matchScore": 1,
-      "protein": 0.6,
-      "carbs": 2.5589999999999997,
-      "fat": 4.398,
-      "kcal": 48
-     },
-     {
-      "rawLine": "Olive Oil: 8g (~1.5 tsp)",
+      "rawLine": "Olive Oil: 10g",
       "name": "Olive Oil",
-      "grams": 8,
+      "grams": 10,
       "matchedFdcId": 2710186,
       "matchedDescription": "Olive oil",
       "matchScore": 1,
       "protein": 0,
       "carbs": 0,
-      "fat": 8,
-      "kcal": 72
+      "fat": 10,
+      "kcal": 90
      }
     ],
-    "totalProtein": 45,
-    "totalCarbs": 55,
-    "totalFat": 16,
-    "totalKcal": 561,
+    "totalProtein": 49,
+    "totalCarbs": 56,
+    "totalFat": 15,
+    "totalKcal": 562,
+    "confident": true
+   },
+   {
+    "recipeName": "Baked Cod with Lentils and Roasted Potatoes",
+    "ingredients": [
+     {
+      "rawLine": "Cod (raw): 170g",
+      "name": "Cod (raw)",
+      "grams": 170,
+      "matchedFdcId": 171955,
+      "matchedDescription": "Fish, cod, Atlantic, raw",
+      "matchScore": 1,
+      "protein": 30.276999999999997,
+      "carbs": 0,
+      "fat": 1.139,
+      "kcal": 139.4
+     },
+     {
+      "rawLine": "Gluten-free lentils (cooked): 150g",
+      "name": "Gluten-free lentils (cooked)",
+      "grams": 150,
+      "matchedFdcId": 172421,
+      "matchedDescription": "Lentils, mature seeds, cooked, boiled, without salt",
+      "matchScore": 1,
+      "protein": 13.53,
+      "carbs": 30.195,
+      "fat": 0.5700000000000001,
+      "kcal": 174
+     },
+     {
+      "rawLine": "Baby Potatoes (cooked): 100g",
+      "name": "Baby Potatoes (cooked)",
+      "grams": 100,
+      "matchedFdcId": 170438,
+      "matchedDescription": "Potatoes, boiled, cooked in skin, flesh, without salt",
+      "matchScore": 1,
+      "protein": 1.87,
+      "carbs": 20.13,
+      "fat": 0.1,
+      "kcal": 87
+     },
+     {
+      "rawLine": "Spinach: 100g",
+      "name": "Spinach",
+      "grams": 100,
+      "matchedFdcId": 2709614,
+      "matchedDescription": "Spinach, raw",
+      "matchScore": 1,
+      "protein": 2.85,
+      "carbs": 2.41,
+      "fat": 0.62,
+      "kcal": 27
+     },
+     {
+      "rawLine": "Olive Oil: 15g",
+      "name": "Olive Oil",
+      "grams": 15,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 15,
+      "kcal": 135
+     }
+    ],
+    "totalProtein": 49,
+    "totalCarbs": 53,
+    "totalFat": 17,
+    "totalKcal": 562,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 802,
-   "outputTokens": 2651,
-   "costUsd": 0.028114,
-   "ms": 27031
-  }
+   "inputTokens": 1047,
+   "outputTokens": 6210,
+   "costUsd": 0.064194,
+   "ms": 65129
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
-   "name": "Chicken, Rice & Broccoli Bowl",
+   "name": "Turkey Quinoa Bowl",
    "lines": [
-    "Chicken Breast (raw): 170g (~6.0 oz)",
-    "White Rice (cooked): 170g (~6.0 oz)",
-    "Broccoli: 80g (~2.8 oz)",
-    "Avocado: 30g (~1.0 oz)",
-    "Olive Oil: 8g (~1.5 tsp)"
+    "Turkey Breast (raw): 140g",
+    "Gluten-free quinoa (cooked): 150g",
+    "Gluten-free black beans (cooked): 100g",
+    "Olive Oil: 10g"
    ],
    "app": {
-    "protein": 45,
-    "carbs": 55,
-    "fat": 16,
-    "kcal": 561
+    "protein": 49,
+    "carbs": 56,
+    "fat": 15,
+    "kcal": 562
    },
    "audit": {
-    "protein": 45.68000000000001,
-    "carbs": 55.769999999999996,
-    "fat": 17.66,
-    "kcal": 570.92
+    "protein": 48.68,
+    "carbs": 55.650000000000006,
+    "fat": 15.45,
+    "kcal": 555.8
    },
    "auditPartial": {
-    "protein": 45.68000000000001,
-    "carbs": 55.769999999999996,
-    "fat": 17.66,
-    "kcal": 570.92
+    "protein": 48.68,
+    "carbs": 55.650000000000006,
+    "fat": 15.45,
+    "kcal": 555.8
    },
    "coverage": 1,
    "auditAlt": null,
@@ -265,122 +397,98 @@
    "auditWithin10": {
     "p": true,
     "c": true,
-    "f": false,
+    "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": 0,
-    "c": 0,
-    "f": 1,
-    "kcal": 26
+    "p": 4,
+    "c": 1,
+    "f": 0,
+    "kcal": 27
    },
    "auditErr": {
-    "p": 0.6800000000000068,
-    "c": 0.769999999999996,
-    "f": 2.66,
-    "kcal": 35.91999999999996
+    "p": 3.6799999999999997,
+    "c": 0.6500000000000057,
+    "f": 0.4499999999999993,
+    "kcal": 20.799999999999955
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
-     "appGrams": 170,
-     "auditGrams": 170,
-     "matched": "Chicken, breast, boneless, skinless, raw",
+     "rawLine": "Turkey Breast (raw): 140g",
+     "appGrams": 140,
+     "auditGrams": 140,
+     "matched": "Turkey, whole, breast, meat only, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "chicken breast",
+     "ref": "turkey breast",
      "app": {
-      "protein": 38.2925,
-      "carbs": 0,
-      "fat": 3.2878,
-      "kcal": 190.74339999999998
+      "protein": 33.123999999999995,
+      "carbs": 0.196,
+      "fat": 2.072,
+      "kcal": 159.6
      },
      "audit": {
-      "protein": 38.25,
+      "protein": 33.18,
       "carbs": 0,
-      "fat": 4.42,
-      "kcal": 204
+      "fat": 2.0999999999999996,
+      "kcal": 155.39999999999998
      },
      "wrongFood": false
     },
     {
-     "rawLine": "White Rice (cooked): 170g (~6.0 oz)",
-     "appGrams": 170,
-     "auditGrams": 170,
-     "matched": "Rice, white, cooked, no added fat",
+     "rawLine": "Gluten-free quinoa (cooked): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Quinoa, cooked",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "white rice",
+     "ref": "quinoa",
      "app": {
-      "protein": 4.539,
-      "carbs": 47.583,
-      "fat": 0.47600000000000003,
-      "kcal": 219.29999999999998
+      "protein": 6.6000000000000005,
+      "carbs": 31.950000000000003,
+      "fat": 2.88,
+      "kcal": 180
      },
      "audit": {
-      "protein": 4.59,
-      "carbs": 47.94,
-      "fat": 0.51,
-      "kcal": 221
+      "protein": 6.6000000000000005,
+      "carbs": 31.950000000000003,
+      "fat": 2.8499999999999996,
+      "kcal": 180
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Broccoli: 80g (~2.8 oz)",
-     "appGrams": 80,
-     "auditGrams": 80,
-     "matched": "Broccoli, raw",
-     "lineState": null,
-     "matchedState": "raw",
+     "rawLine": "Gluten-free black beans (cooked): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "broccoli",
+     "ref": "black beans",
      "app": {
-      "protein": 2.056,
-      "carbs": 5.016,
-      "fat": 0.272,
-      "kcal": 31.200000000000003
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
      },
      "audit": {
-      "protein": 2.2399999999999998,
-      "carbs": 5.28,
-      "fat": 0.32000000000000006,
-      "kcal": 27.200000000000003
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Avocado: 30g (~1.0 oz)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 0.6,
-      "carbs": 2.5589999999999997,
-      "fat": 4.398,
-      "kcal": 48
-     },
-     "audit": {
-      "protein": 0.6,
-      "carbs": 2.55,
-      "fat": 4.409999999999999,
-      "kcal": 48
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Olive Oil: 8g (~1.5 tsp)",
-     "appGrams": 8,
-     "auditGrams": 8,
+     "rawLine": "Olive Oil: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -390,14 +498,194 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 8,
-      "kcal": 72
+      "fat": 10,
+      "kcal": 90
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 8,
-      "kcal": 70.72
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Baked Cod with Lentils and Roasted Potatoes",
+   "lines": [
+    "Cod (raw): 170g",
+    "Gluten-free lentils (cooked): 150g",
+    "Baby Potatoes (cooked): 100g",
+    "Spinach: 100g",
+    "Olive Oil: 15g"
+   ],
+   "app": {
+    "protein": 49,
+    "carbs": 53,
+    "fat": 17,
+    "kcal": 562
+   },
+   "audit": {
+    "protein": 50.35,
+    "carbs": 54.75000000000001,
+    "fat": 18.14,
+    "kcal": 575.6
+   },
+   "auditPartial": {
+    "protein": 50.35,
+    "carbs": 54.75000000000001,
+    "fat": 18.14,
+    "kcal": 575.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 4,
+    "c": -2,
+    "f": 2,
+    "kcal": 27
+   },
+   "auditErr": {
+    "p": 5.350000000000001,
+    "c": -0.2499999999999929,
+    "f": 3.1400000000000006,
+    "kcal": 40.60000000000002
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Cod (raw): 170g",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Fish, cod, Atlantic, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cod",
+     "app": {
+      "protein": 30.276999999999997,
+      "carbs": 0,
+      "fat": 1.139,
+      "kcal": 139.4
+     },
+     "audit": {
+      "protein": 31.45,
+      "carbs": 0,
+      "fat": 2.04,
+      "kcal": 153
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Gluten-free lentils (cooked): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Lentils, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lentils",
+     "app": {
+      "protein": 13.53,
+      "carbs": 30.195,
+      "fat": 0.5700000000000001,
+      "kcal": 174
+     },
+     "audit": {
+      "protein": 13.5,
+      "carbs": 30.150000000000002,
+      "fat": 0.6000000000000001,
+      "kcal": 174
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Baby Potatoes (cooked): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Potatoes, boiled, cooked in skin, flesh, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "potato",
+     "app": {
+      "protein": 1.87,
+      "carbs": 20.13,
+      "fat": 0.1,
+      "kcal": 87
+     },
+     "audit": {
+      "protein": 2.5,
+      "carbs": 21,
+      "fat": 0.1,
+      "kcal": 93
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 2.85,
+      "carbs": 2.41,
+      "fat": 0.62,
+      "kcal": 27
+     },
+     "audit": {
+      "protein": 2.9,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 23
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 15,
+      "kcal": 135
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 15,
+      "kcal": 132.6
      },
      "wrongFood": false
     }
@@ -409,68 +697,83 @@
  ],
  "rawHits": [
   {
-   "name": "Chicken, Rice & Broccoli Bowl",
+   "name": "Grilled Chicken and Rice Bowl",
    "hits": []
   },
   {
-   "name": "Shrimp & Rice Noodle Stir-Fry",
+   "name": "Baked Salmon with Sweet Potato and Green Beans",
    "hits": []
   },
   {
-   "name": "Beef, Black Bean & Rice Bowl",
+   "name": "Turkey Quinoa Bowl",
+   "hits": []
+  },
+  {
+   "name": "Beef and Shrimp Stir-Fry with Rice Noodles",
+   "hits": []
+  },
+  {
+   "name": "Baked Cod with Lentils and Roasted Potatoes",
    "hits": []
   }
  ],
  "rawAppHits": [
   {
-   "name": "Chicken, Rice & Broccoli Bowl",
+   "name": "Grilled Chicken and Rice Bowl",
    "hits": 0
   },
   {
-   "name": "Shrimp & Rice Noodle Stir-Fry",
+   "name": "Baked Salmon with Sweet Potato and Green Beans",
    "hits": 0
   },
   {
-   "name": "Beef, Black Bean & Rice Bowl",
+   "name": "Turkey Quinoa Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Beef and Shrimp Stir-Fry with Rice Noodles",
+   "hits": 0
+  },
+  {
+   "name": "Baked Cod with Lentils and Roasted Potatoes",
    "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Chicken, Rice & Broccoli Bowl",
+   "name": "Grilled Chicken and Rice Bowl",
    "lines": [
-    "Chicken Breast (raw): 170g (~6.0 oz)",
-    "White Rice (cooked): 170g (~6.0 oz)",
-    "Broccoli: 80g (~2.8 oz)",
-    "Avocado: 30g (~1.0 oz)",
-    "Olive Oil: 8g (~1.5 tsp)"
+    "Chicken Breast (raw): 170g",
+    "Gluten-free rice (cooked): 170g",
+    "Broccoli (steamed): 80g",
+    "Olive Oil: 12g"
    ],
    "app": {
-    "protein": 45,
-    "carbs": 55,
+    "protein": 40,
+    "carbs": 5,
     "fat": 16,
-    "kcal": 561
+    "kcal": 332
    },
    "audit": {
-    "protein": 45.68000000000001,
-    "carbs": 55.769999999999996,
-    "fat": 17.66,
-    "kcal": 570.92
+    "protein": 44.760000000000005,
+    "carbs": 53.699999999999996,
+    "fat": 17.25,
+    "kcal": 559.08
    },
    "auditPartial": {
-    "protein": 45.68000000000001,
-    "carbs": 55.769999999999996,
-    "fat": 17.66,
-    "kcal": 570.92
+    "protein": 44.760000000000005,
+    "carbs": 53.699999999999996,
+    "fat": 17.25,
+    "kcal": 559.08
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": true,
-    "c": true,
+    "p": false,
+    "c": false,
     "f": true,
-    "kcal": true
+    "kcal": false
    },
    "auditWithin10": {
     "p": true,
@@ -479,20 +782,20 @@
     "kcal": true
    },
    "appErr": {
-    "p": 0,
-    "c": 0,
+    "p": -5,
+    "c": -50,
     "f": 1,
-    "kcal": 26
+    "kcal": -203
    },
    "auditErr": {
-    "p": 0.6800000000000068,
-    "c": 0.769999999999996,
-    "f": 2.66,
-    "kcal": 35.91999999999996
+    "p": -0.23999999999999488,
+    "c": -1.3000000000000043,
+    "f": 2.25,
+    "kcal": 24.08000000000004
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
+     "rawLine": "Chicken Breast (raw): 170g",
      "appGrams": 170,
      "auditGrams": 170,
      "matched": "Chicken, breast, boneless, skinless, raw",
@@ -516,21 +819,16 @@
      "wrongFood": false
     },
     {
-     "rawLine": "White Rice (cooked): 170g (~6.0 oz)",
+     "rawLine": "Gluten-free rice (cooked): 170g",
      "appGrams": 170,
      "auditGrams": 170,
-     "matched": "Rice, white, cooked, no added fat",
+     "matched": null,
      "lineState": "cooked",
-     "matchedState": "cooked",
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "white rice",
-     "app": {
-      "protein": 4.539,
-      "carbs": 47.583,
-      "fat": 0.47600000000000003,
-      "kcal": 219.29999999999998
-     },
+     "app": null,
      "audit": {
       "protein": 4.59,
       "carbs": 47.94,
@@ -540,57 +838,33 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Broccoli: 80g (~2.8 oz)",
+     "rawLine": "Broccoli (steamed): 80g",
      "appGrams": 80,
      "auditGrams": 80,
-     "matched": "Broccoli, raw",
-     "lineState": null,
-     "matchedState": "raw",
+     "matched": "Broccoli, fresh, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "broccoli",
      "app": {
-      "protein": 2.056,
-      "carbs": 5.016,
-      "fat": 0.272,
-      "kcal": 31.200000000000003
+      "protein": 2.136,
+      "carbs": 5.208,
+      "fat": 0.27999999999999997,
+      "kcal": 32.800000000000004
      },
      "audit": {
-      "protein": 2.2399999999999998,
-      "carbs": 5.28,
+      "protein": 1.92,
+      "carbs": 5.760000000000001,
       "fat": 0.32000000000000006,
-      "kcal": 27.200000000000003
+      "kcal": 28
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Avocado: 30g (~1.0 oz)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 0.6,
-      "carbs": 2.5589999999999997,
-      "fat": 4.398,
-      "kcal": 48
-     },
-     "audit": {
-      "protein": 0.6,
-      "carbs": 2.55,
-      "fat": 4.409999999999999,
-      "kcal": 48
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Olive Oil: 8g (~1.5 tsp)",
-     "appGrams": 8,
-     "auditGrams": 8,
+     "rawLine": "Olive Oil: 12g",
+     "appGrams": 12,
+     "auditGrams": 12,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -600,14 +874,338 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 8,
-      "kcal": 72
+      "fat": 12,
+      "kcal": 108
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 8,
-      "kcal": 70.72
+      "fat": 12,
+      "kcal": 106.08
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Gluten-free rice (cooked): 170g"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Baked Salmon with Sweet Potato and Green Beans",
+   "lines": [
+    "Salmon (raw): 120g",
+    "Sweet Potato (cooked): 200g",
+    "Green Beans: 100g",
+    "Cottage Cheese (low-fat): 150g"
+   ],
+   "app": {
+    "protein": 46,
+    "carbs": 50,
+    "fat": 20,
+    "kcal": 571
+   },
+   "audit": {
+    "protein": 46.78,
+    "carbs": 54.849999999999994,
+    "fat": 20.129999999999995,
+    "kcal": 586.6
+   },
+   "auditPartial": {
+    "protein": 46.78,
+    "carbs": 54.849999999999994,
+    "fat": 20.129999999999995,
+    "kcal": 586.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 1,
+    "c": -5,
+    "f": 5,
+    "kcal": 36
+   },
+   "auditErr": {
+    "p": 1.7800000000000011,
+    "c": -0.15000000000000568,
+    "f": 5.1299999999999955,
+    "kcal": 51.60000000000002
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Salmon (raw): 120g",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Fish, salmon, Atlantic, farm raised, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salmon",
+     "app": {
+      "protein": 24.3825,
+      "carbs": 0,
+      "fat": 15.732,
+      "kcal": 243.72719999999998
+     },
+     "audit": {
+      "protein": 24.479999999999997,
+      "carbs": 0,
+      "fat": 16.08,
+      "kcal": 249.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato (cooked): 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Sweet potato, cooked, as ingredient",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 3.3,
+      "carbs": 36.1,
+      "fat": 0.8,
+      "kcal": 164
+     },
+     "audit": {
+      "protein": 4,
+      "carbs": 41.4,
+      "fat": 0.4,
+      "kcal": 180
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Green Beans: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Green beans, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "green beans",
+     "app": {
+      "protein": 1.97,
+      "carbs": 7.41,
+      "fat": 0.28,
+      "kcal": 40
+     },
+     "audit": {
+      "protein": 1.8,
+      "carbs": 7,
+      "fat": 0.2,
+      "kcal": 31
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cottage Cheese (low-fat): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 16.5,
+      "carbs": 6.465,
+      "fat": 3.4499999999999997,
+      "kcal": 123
+     },
+     "audit": {
+      "protein": 16.5,
+      "carbs": 6.449999999999999,
+      "fat": 3.4499999999999997,
+      "kcal": 126
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Turkey Quinoa Bowl",
+   "lines": [
+    "Turkey Breast (raw): 140g",
+    "Gluten-free quinoa (cooked): 150g",
+    "Gluten-free black beans (cooked): 100g",
+    "Olive Oil: 10g"
+   ],
+   "app": {
+    "protein": 49,
+    "carbs": 56,
+    "fat": 15,
+    "kcal": 562
+   },
+   "audit": {
+    "protein": 48.68,
+    "carbs": 55.650000000000006,
+    "fat": 15.45,
+    "kcal": 555.8
+   },
+   "auditPartial": {
+    "protein": 48.68,
+    "carbs": 55.650000000000006,
+    "fat": 15.45,
+    "kcal": 555.8
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 4,
+    "c": 1,
+    "f": 0,
+    "kcal": 27
+   },
+   "auditErr": {
+    "p": 3.6799999999999997,
+    "c": 0.6500000000000057,
+    "f": 0.4499999999999993,
+    "kcal": 20.799999999999955
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Turkey Breast (raw): 140g",
+     "appGrams": 140,
+     "auditGrams": 140,
+     "matched": "Turkey, whole, breast, meat only, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast",
+     "app": {
+      "protein": 33.123999999999995,
+      "carbs": 0.196,
+      "fat": 2.072,
+      "kcal": 159.6
+     },
+     "audit": {
+      "protein": 33.18,
+      "carbs": 0,
+      "fat": 2.0999999999999996,
+      "kcal": 155.39999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Gluten-free quinoa (cooked): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 6.6000000000000005,
+      "carbs": 31.950000000000003,
+      "fat": 2.88,
+      "kcal": 180
+     },
+     "audit": {
+      "protein": 6.6000000000000005,
+      "carbs": 31.950000000000003,
+      "fat": 2.8499999999999996,
+      "kcal": 180
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Gluten-free black beans (cooked): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 90
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
      },
      "wrongFood": false
     }
@@ -623,65 +1221,68 @@
    "minorUnpriced": []
   },
   {
-   "name": "Shrimp & Rice Noodle Stir-Fry",
+   "name": "Beef and Shrimp Stir-Fry with Rice Noodles",
    "lines": [
-    "Shrimp (raw): 150g (~5.3 oz)",
-    "Rice Noodles (cooked): 200g (~7.1 oz)",
-    "Bell Pepper: 70g (~2.5 oz)",
-    "Snap Peas: 30g (~1.0 oz)",
-    "Sesame Oil: 5g (~1 tsp)",
-    "Cashews: 15g (~0.5 oz)"
+    "Beef (93% lean, raw): 150g",
+    "Shrimp (raw): 60g",
+    "Gluten-free rice noodles (cooked): 180g",
+    "Bell Peppers and Onion (mixed): 100g",
+    "Sesame Oil: 5g"
    ],
    "app": {
-    "protein": 31,
-    "carbs": 61,
-    "fat": 13,
-    "kcal": 483
+    "protein": 42,
+    "carbs": 9,
+    "fat": 16,
+    "kcal": 355
    },
-   "audit": {
-    "protein": 38.8,
-    "carbs": 61.080000000000005,
-    "fat": 13.065000000000001,
-    "kcal": 516.65
-   },
+   "audit": null,
    "auditPartial": {
-    "protein": 38.8,
-    "carbs": 61.080000000000005,
-    "fat": 13.065000000000001,
-    "kcal": 516.65
+    "protein": 16.3,
+    "carbs": 49.2,
+    "fat": 5.96,
+    "kcal": 320.59999999999997
    },
-   "coverage": 1,
+   "coverage": 0.8,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
+    "p": true,
     "c": false,
-    "f": false,
-    "kcal": true
+    "f": true,
+    "kcal": false
    },
-   "auditWithin10": {
-    "p": false,
-    "c": false,
-    "f": false,
-    "kcal": true
-   },
+   "auditWithin10": null,
    "appErr": {
-    "p": -14,
-    "c": 6,
-    "f": -2,
-    "kcal": -52
+    "p": -3,
+    "c": -46,
+    "f": 1,
+    "kcal": -180
    },
-   "auditErr": {
-    "p": -6.200000000000003,
-    "c": 6.080000000000005,
-    "f": -1.9349999999999987,
-    "kcal": -18.350000000000023
-   },
+   "auditErr": null,
    "lineChecks": [
     {
-     "rawLine": "Shrimp (raw): 150g (~5.3 oz)",
+     "rawLine": "Beef (93% lean, raw): 150g",
      "appGrams": 150,
      "auditGrams": 150,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 31.275000000000002,
+      "carbs": 0,
+      "fat": 10.5,
+      "kcal": 228
+     },
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Shrimp (raw): 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
      "matched": "Crustaceans, shrimp, farm raised, raw",
      "lineState": "raw",
      "matchedState": "raw",
@@ -689,93 +1290,64 @@
      "ambiguous": false,
      "ref": "shrimp",
      "app": {
-      "protein": 23.353125,
-      "carbs": 0.727425,
-      "fat": 1.20195,
-      "kcal": 113.54849999999999
+      "protein": 9.341249999999999,
+      "carbs": 0.29097,
+      "fat": 0.48078,
+      "kcal": 45.419399999999996
      },
      "audit": {
-      "protein": 30.150000000000002,
+      "protein": 12.06,
       "carbs": 0,
-      "fat": 0.75,
-      "kcal": 127.5
+      "fat": 0.3,
+      "kcal": 51
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Rice Noodles (cooked): 200g (~7.1 oz)",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": "Rice noodles, cooked",
+     "rawLine": "Gluten-free rice noodles (cooked): 180g",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": null,
      "lineState": "cooked",
-     "matchedState": "cooked",
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "rice noodles",
-     "app": {
-      "protein": 3.56,
-      "carbs": 47.74,
-      "fat": 0.4,
-      "kcal": 214
-     },
+     "app": null,
      "audit": {
-      "protein": 3.6,
-      "carbs": 48,
-      "fat": 0.4,
-      "kcal": 216
+      "protein": 3.24,
+      "carbs": 43.2,
+      "fat": 0.36000000000000004,
+      "kcal": 194.4
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Bell Pepper: 70g (~2.5 oz)",
-     "appGrams": 70,
-     "auditGrams": 70,
-     "matched": "Peppers, bell, red, raw",
+     "rawLine": "Bell Peppers and Onion (mixed): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Peppers and onions, cooked, no added fat",
      "lineState": null,
-     "matchedState": "raw",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "bell pepper",
      "app": {
-      "protein": 0.6269374999999999,
-      "carbs": 4.6572225,
-      "fat": 0.08791999999999998,
-      "kcal": 18.891599999999997
-     },
-     "audit": {
-      "protein": 0.7,
-      "carbs": 4.199999999999999,
-      "fat": 0.21,
-      "kcal": 21.7
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Snap Peas: 30g (~1.0 oz)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Peas, edible-podded, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "peas",
-     "app": {
-      "protein": 0.84,
-      "carbs": 2.2649999999999997,
-      "fat": 0.06,
-      "kcal": 12.6
-     },
-     "audit": {
-      "protein": 1.62,
-      "carbs": 4.35,
+      "protein": 1.06,
+      "carbs": 8.38,
       "fat": 0.12,
-      "kcal": 24.3
+      "kcal": 37
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 6,
+      "fat": 0.3,
+      "kcal": 31
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Sesame Oil: 5g (~1 tsp)",
+     "rawLine": "Sesame Oil: 5g",
      "appGrams": 5,
      "auditGrams": 5,
      "matched": "Sesame oil",
@@ -797,214 +1369,192 @@
       "kcal": 44.2
      },
      "wrongFood": false
-    },
-    {
-     "rawLine": "Cashews: 15g (~0.5 oz)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Nuts, cashew nuts, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "cashews",
-     "app": {
-      "protein": 2.616345,
-      "carbs": 5.443305,
-      "fat": 5.829,
-      "kcal": 80.0217
-     },
-     "audit": {
-      "protein": 2.73,
-      "carbs": 4.529999999999999,
-      "fat": 6.585,
-      "kcal": 82.95
-     },
-     "wrongFood": false
     }
    ],
    "hits": [],
    "certainHits": [],
    "favoriteHit": null,
-   "confident": true,
+   "confident": false,
    "appOnTarget": false,
-   "auditOnTarget": false,
+   "auditOnTarget": null,
    "unparsed": [],
-   "unmatched": [],
+   "unmatched": [
+    "Gluten-free rice noodles (cooked): 180g"
+   ],
    "minorUnpriced": []
   },
   {
-   "name": "Beef, Black Bean & Rice Bowl",
+   "name": "Baked Cod with Lentils and Roasted Potatoes",
    "lines": [
-    "Ground Beef (93% lean, raw): 140g (~5.0 oz)",
-    "Black Beans (cooked): 130g (~4.6 oz)",
-    "Brown Rice (cooked): 80g (~2.8 oz)",
-    "Corn (cooked): 50g (~1.8 oz)",
-    "Cheddar Cheese (shredded): 15g (~0.5 oz)"
+    "Cod (raw): 170g",
+    "Gluten-free lentils (cooked): 150g",
+    "Baby Potatoes (cooked): 100g",
+    "Spinach: 100g",
+    "Olive Oil: 15g"
    ],
    "app": {
-    "protein": 48,
-    "carbs": 61,
+    "protein": 49,
+    "carbs": 53,
     "fat": 17,
-    "kcal": 587
+    "kcal": 562
    },
    "audit": {
-    "protein": 48.285,
-    "carbs": 59.935,
-    "fat": 16.72,
-    "kcal": 582
+    "protein": 50.35,
+    "carbs": 54.75000000000001,
+    "fat": 18.14,
+    "kcal": 575.6
    },
    "auditPartial": {
-    "protein": 48.285,
-    "carbs": 59.935,
-    "fat": 16.72,
-    "kcal": 582
+    "protein": 50.35,
+    "carbs": 54.75000000000001,
+    "fat": 18.14,
+    "kcal": 575.6
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": true,
-    "c": false,
+    "c": true,
     "f": false,
     "kcal": true
    },
    "auditWithin10": {
-    "p": true,
+    "p": false,
     "c": true,
     "f": false,
     "kcal": true
    },
    "appErr": {
-    "p": 3,
-    "c": 6,
+    "p": 4,
+    "c": -2,
     "f": 2,
-    "kcal": 52
+    "kcal": 27
    },
    "auditErr": {
-    "p": 3.2849999999999966,
-    "c": 4.935000000000002,
-    "f": 1.7199999999999989,
-    "kcal": 47
+    "p": 5.350000000000001,
+    "c": -0.2499999999999929,
+    "f": 3.1400000000000006,
+    "kcal": 40.60000000000002
    },
    "lineChecks": [
     {
-     "rawLine": "Ground Beef (93% lean, raw): 140g (~5.0 oz)",
-     "appGrams": 140,
-     "auditGrams": 140,
-     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "rawLine": "Cod (raw): 170g",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Fish, cod, Atlantic, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "ground beef 93",
+     "ref": "cod",
      "app": {
-      "protein": 29.19,
+      "protein": 30.276999999999997,
       "carbs": 0,
-      "fat": 9.799999999999999,
-      "kcal": 212.79999999999998
+      "fat": 1.139,
+      "kcal": 139.4
      },
      "audit": {
-      "protein": 29.259999999999994,
+      "protein": 31.45,
       "carbs": 0,
-      "fat": 9.799999999999999,
-      "kcal": 212.79999999999998
+      "fat": 2.04,
+      "kcal": 153
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Black Beans (cooked): 130g (~4.6 oz)",
-     "appGrams": 130,
-     "auditGrams": 130,
-     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "rawLine": "Gluten-free lentils (cooked): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Lentils, mature seeds, cooked, boiled, without salt",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "black beans",
+     "ref": "lentils",
      "app": {
-      "protein": 11.517999999999999,
-      "carbs": 30.823,
-      "fat": 0.7020000000000001,
-      "kcal": 171.6
+      "protein": 13.53,
+      "carbs": 30.195,
+      "fat": 0.5700000000000001,
+      "kcal": 174
      },
      "audit": {
-      "protein": 11.57,
-      "carbs": 30.81,
-      "fat": 0.65,
-      "kcal": 171.6
+      "protein": 13.5,
+      "carbs": 30.150000000000002,
+      "fat": 0.6000000000000001,
+      "kcal": 174
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Brown Rice (cooked): 80g (~2.8 oz)",
-     "appGrams": 80,
-     "auditGrams": 80,
-     "matched": "Rice, brown, cooked, no added fat",
+     "rawLine": "Baby Potatoes (cooked): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Potatoes, boiled, cooked in skin, flesh, without salt",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "brown rice",
+     "ref": "potato",
      "app": {
-      "protein": 1.9440000000000002,
-      "carbs": 20.608000000000004,
-      "fat": 0.8880000000000001,
-      "kcal": 98.4
+      "protein": 1.87,
+      "carbs": 20.13,
+      "fat": 0.1,
+      "kcal": 87
      },
      "audit": {
-      "protein": 2.08,
-      "carbs": 18.400000000000002,
-      "fat": 0.7200000000000001,
-      "kcal": 89.60000000000001
+      "protein": 2.5,
+      "carbs": 21,
+      "fat": 0.1,
+      "kcal": 93
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Corn (cooked): 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Corn, fresh, cooked, no added fat",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Spinach: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "corn",
+     "ref": "spinach",
      "app": {
-      "protein": 1.63,
-      "carbs": 9.32,
-      "fat": 0.675,
-      "kcal": 43
+      "protein": 2.85,
+      "carbs": 2.41,
+      "fat": 0.62,
+      "kcal": 27
      },
      "audit": {
-      "protein": 1.7,
-      "carbs": 10.5,
-      "fat": 0.75,
-      "kcal": 48
+      "protein": 2.9,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 23
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Cheddar Cheese (shredded): 15g (~0.5 oz)",
+     "rawLine": "Olive Oil: 15g",
      "appGrams": 15,
      "auditGrams": 15,
-     "matched": "Cheese, Cheddar",
+     "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "cheddar",
+     "ref": "olive oil",
      "app": {
-      "protein": 3.495,
-      "carbs": 0.366,
-      "fat": 5.1,
-      "kcal": 61.349999999999994
+      "protein": 0,
+      "carbs": 0,
+      "fat": 15,
+      "kcal": 135
      },
      "audit": {
-      "protein": 3.675,
-      "carbs": 0.22499999999999998,
-      "fat": 4.8,
-      "kcal": 60
+      "protein": 0,
+      "carbs": 0,
+      "fat": 15,
+      "kcal": 132.6
      },
      "wrongFood": false
     }
@@ -1013,70 +1563,12 @@
    "certainHits": [],
    "favoriteHit": null,
    "confident": true,
-   "appOnTarget": false,
-   "auditOnTarget": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
   }
  ],
- "clarkKent": [],
- "rawGrade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 3,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "No seasoning, herbs, or sauce specified beyond olive oil—risk of blandness."
-     },
-     {
-      "severity": "LOW",
-      "text": "Chicken portion (170g raw) slightly oversized relative to protein target, though offset by rest of bowl."
-     }
-    ]
-   },
-   {
-    "index": 1,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 4,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Protein total (shrimp + cashews) likely falls a bit short of the 45g target."
-     },
-     {
-      "severity": "LOW",
-      "text": "No stir-fry sauce specified (e.g., tamari for gluten-free) which would improve flavor and cohesion."
-     }
-    ]
-   },
-   {
-    "index": 2,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 3,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Lacks seasoning or sauce (e.g., cumin, lime, salsa) typical of this dish, risking a bland result."
-     },
-     {
-      "severity": "LOW",
-      "text": "Could use fresh element (cilantro, lime) for appetizing balance."
-     }
-    ]
-   }
-  ]
- }
+ "clarkKent": []
 }

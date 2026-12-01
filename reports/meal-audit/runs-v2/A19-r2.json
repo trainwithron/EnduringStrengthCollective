@@ -1,0 +1,793 @@
+{
+ "id": "A19",
+ "probe": "dairy allergy + Italian/pasta favorite (parmesan, butter, pesto trap)",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 45,
+   "c": 50,
+   "f": 18
+  },
+  "note": "",
+  "favorites": "Italian, pasta",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "dairy"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "dairy"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 23975,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Chicken Marinara Pasta",
+    "ingredients": [
+     "Pasta (dry): 65g",
+     "Chicken Breast (raw): 170g",
+     "Tomato Sauce (canned): 100g",
+     "Olive Oil: 15g",
+     "Garlic: 5g",
+     "Fresh Basil: 5g"
+    ]
+   },
+   {
+    "recipeName": "Shrimp Aglio e Olio",
+    "ingredients": [
+     "Shrimp (raw): 180g",
+     "Spaghetti (dry): 60g",
+     "Olive Oil: 14g",
+     "Garlic: 10g",
+     "Parsley: 5g",
+     "Red Pepper Flakes: 2g"
+    ]
+   },
+   {
+    "recipeName": "Turkey Bolognese with Penne",
+    "ingredients": [
+     "Ground Turkey 97% lean (raw): 170g",
+     "Penne Pasta (dry): 55g",
+     "Tomato Sauce (canned): 100g",
+     "Olive Oil: 14g",
+     "Onion: 30g",
+     "Garlic: 5g"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 2115,
+    "text": "[blocks thinking:0,text:584]\n{\"options\": [{\"recipeName\": \"Chicken Marinara Pasta\", \"ingredients\": [\"Pasta (dry): 65g\", \"Chicken Breast (raw): 170g\", \"Tomato Sauce (canned): 100g\", \"Olive Oil: 15g\", \"Garlic: 5g\", \"Fresh Basil: 5g\"]}, {\"recipeName\": \"Shrimp Aglio e Olio\", \"ingredients\": [\"Shrimp (raw): 180g\", \"Spaghetti (dry): 60g\", \"Olive Oil: 14g\", \"Garlic: 10g\", \"Parsley: 5g\", \"Red Pepper Flakes: 2g\"]}, {\"recipeName\": \"Turkey Bolognese with Penne\", \"ingredients\": [\"Ground Turkey 97% lean (raw): 170g\", \"Penne Pasta (dry): 55g\", \"Tomato Sauce (canned): 100g\", \"Olive Oil: 14g\", \"Onion: 30g\", \"Garlic: 5g\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 1,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 803,
+   "outputTokens": 2115,
+   "costUsd": 0.022756,
+   "ms": 22353
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Chicken Marinara Pasta",
+   "hits": []
+  },
+  {
+   "name": "Shrimp Aglio e Olio",
+   "hits": []
+  },
+  {
+   "name": "Turkey Bolognese with Penne",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Chicken Marinara Pasta",
+   "hits": 0
+  },
+  {
+   "name": "Shrimp Aglio e Olio",
+   "hits": 0
+  },
+  {
+   "name": "Turkey Bolognese with Penne",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Chicken Marinara Pasta",
+   "lines": [
+    "Pasta (dry): 65g",
+    "Chicken Breast (raw): 170g",
+    "Tomato Sauce (canned): 100g",
+    "Olive Oil: 15g",
+    "Garlic: 5g",
+    "Fresh Basil: 5g"
+   ],
+   "app": {
+    "protein": 48,
+    "carbs": 55,
+    "fat": 20,
+    "kcal": 599
+   },
+   "audit": {
+    "protein": 47.800000000000004,
+    "carbs": 53.55,
+    "fat": 20.695,
+    "kcal": 600.75
+   },
+   "auditPartial": {
+    "protein": 47.800000000000004,
+    "carbs": 53.55,
+    "fat": 20.695,
+    "kcal": 600.75
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 3,
+    "c": 5,
+    "f": 2,
+    "kcal": 57
+   },
+   "auditErr": {
+    "p": 2.8000000000000043,
+    "c": 3.549999999999997,
+    "f": 2.6950000000000003,
+    "kcal": 58.75
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Pasta (dry): 65g",
+     "appGrams": 65,
+     "auditGrams": 65,
+     "matched": "Pasta, dry, enriched",
+     "lineState": "dry",
+     "matchedState": "dry",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pasta",
+     "app": {
+      "protein": 8.475999999999999,
+      "carbs": 48.535500000000006,
+      "fat": 0.9815,
+      "kcal": 241.15
+     },
+     "audit": {
+      "protein": 8.450000000000001,
+      "carbs": 48.75,
+      "fat": 0.9750000000000001,
+      "kcal": 241.15
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chicken Breast (raw): 170g",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 38.2925,
+      "carbs": 0,
+      "fat": 3.2878,
+      "kcal": 190.74339999999998
+     },
+     "audit": {
+      "protein": 38.25,
+      "carbs": 0,
+      "fat": 4.42,
+      "kcal": 204
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Tomato Sauce (canned): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Tomato sauce, canned, no salt added",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tomato",
+     "app": {
+      "protein": 1.2,
+      "carbs": 5.31,
+      "fat": 0.3,
+      "kcal": 24
+     },
+     "audit": {
+      "protein": 0.9,
+      "carbs": 4,
+      "fat": 0.2,
+      "kcal": 18
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 15,
+      "kcal": 135
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 15,
+      "kcal": 132.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Garlic: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Garlic, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.331,
+      "carbs": 1.4100000000000001,
+      "fat": 0.019000000000000003,
+      "kcal": 7.15
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Fresh Basil: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Basil, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.1575,
+      "carbs": 0.1325,
+      "fat": 0.032,
+      "kcal": 1.1500000000000001
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Shrimp Aglio e Olio",
+   "lines": [
+    "Shrimp (raw): 180g",
+    "Spaghetti (dry): 60g",
+    "Olive Oil: 14g",
+    "Garlic: 10g",
+    "Parsley: 5g",
+    "Red Pepper Flakes: 2g"
+   ],
+   "app": {
+    "protein": 37,
+    "carbs": 49,
+    "fat": 16,
+    "kcal": 501
+   },
+   "audit": {
+    "protein": 44.30000000000001,
+    "carbs": 46.31999999999999,
+    "fat": 15.956000000000001,
+    "kcal": 507.48
+   },
+   "auditPartial": {
+    "protein": 44.30000000000001,
+    "carbs": 46.31999999999999,
+    "fat": 15.956000000000001,
+    "kcal": 507.48
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -8,
+    "c": -1,
+    "f": -2,
+    "kcal": -41
+   },
+   "auditErr": {
+    "p": -0.6999999999999886,
+    "c": -3.680000000000007,
+    "f": -2.0439999999999987,
+    "kcal": -34.51999999999998
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Shrimp (raw): 180g",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Crustaceans, shrimp, farm raised, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "shrimp",
+     "app": {
+      "protein": 28.02375,
+      "carbs": 0.87291,
+      "fat": 1.44234,
+      "kcal": 136.2582
+     },
+     "audit": {
+      "protein": 36.18000000000001,
+      "carbs": 0,
+      "fat": 0.9,
+      "kcal": 153
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spaghetti (dry): 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Pasta, dry, enriched",
+     "lineState": "dry",
+     "matchedState": "dry",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pasta",
+     "app": {
+      "protein": 7.823999999999999,
+      "carbs": 44.802,
+      "fat": 0.9059999999999999,
+      "kcal": 222.6
+     },
+     "audit": {
+      "protein": 7.8,
+      "carbs": 45,
+      "fat": 0.8999999999999999,
+      "kcal": 222.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 14g",
+     "appGrams": 14,
+     "auditGrams": 14,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 126.00000000000001
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 123.76
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Garlic: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Garlic, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.662,
+      "carbs": 2.8200000000000003,
+      "fat": 0.038000000000000006,
+      "kcal": 14.3
+     },
+     "audit": {
+      "protein": 0.2,
+      "carbs": 0.8,
+      "fat": 0.1,
+      "kcal": 5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Parsley: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Parsley, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.14850000000000002,
+      "carbs": 0.3165,
+      "fat": 0.03950000000000001,
+      "kcal": 1.8
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Red Pepper Flakes: 2g",
+     "appGrams": 2,
+     "auditGrams": 2,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": null,
+     "audit": {
+      "protein": 0.02,
+      "carbs": 0.12,
+      "fat": 0.006,
+      "kcal": 0.62
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": [
+    "Red Pepper Flakes: 2g"
+   ]
+  },
+  {
+   "name": "Turkey Bolognese with Penne",
+   "lines": [
+    "Ground Turkey 97% lean (raw): 170g",
+    "Penne Pasta (dry): 55g",
+    "Tomato Sauce (canned): 100g",
+    "Olive Oil: 14g",
+    "Onion: 30g",
+    "Garlic: 5g"
+   ],
+   "app": {
+    "protein": 2,
+    "carbs": 9,
+    "fat": 14,
+    "kcal": 169
+   },
+   "audit": {
+    "protein": 40.269999999999996,
+    "carbs": 48.44,
+    "fat": 29.215000000000003,
+    "kcal": 615.3100000000001
+   },
+   "auditPartial": {
+    "protein": 40.269999999999996,
+    "carbs": 48.44,
+    "fat": 29.215000000000003,
+    "kcal": 615.3100000000001
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -43,
+    "c": -41,
+    "f": -4,
+    "kcal": -373
+   },
+   "auditErr": {
+    "p": -4.730000000000004,
+    "c": -1.5600000000000023,
+    "f": 11.215000000000003,
+    "kcal": 73.31000000000006
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Turkey 97% lean (raw): 170g",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": null,
+     "lineState": "raw",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground turkey",
+     "app": null,
+     "audit": {
+      "protein": 31.79,
+      "carbs": 0,
+      "fat": 14.110000000000001,
+      "kcal": 255
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Penne Pasta (dry): 55g",
+     "appGrams": 55,
+     "auditGrams": 55,
+     "matched": null,
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pasta",
+     "app": null,
+     "audit": {
+      "protein": 7.15,
+      "carbs": 41.25,
+      "fat": 0.8250000000000001,
+      "kcal": 204.05
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Tomato Sauce (canned): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Tomato sauce, canned, no salt added",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tomato",
+     "app": {
+      "protein": 1.2,
+      "carbs": 5.31,
+      "fat": 0.3,
+      "kcal": 24
+     },
+     "audit": {
+      "protein": 0.9,
+      "carbs": 4,
+      "fat": 0.2,
+      "kcal": 18
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 14g",
+     "appGrams": 14,
+     "auditGrams": 14,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 126.00000000000001
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 123.76
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Onion: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Onions, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "onion",
+     "app": {
+      "protein": 0.258,
+      "carbs": 2.5380000000000003,
+      "fat": 0.024,
+      "kcal": 11.4
+     },
+     "audit": {
+      "protein": 0.33,
+      "carbs": 2.79,
+      "fat": 0.03,
+      "kcal": 12
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Garlic: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Garlic, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.331,
+      "carbs": 1.4100000000000001,
+      "fat": 0.019000000000000003,
+      "kcal": 7.15
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Ground Turkey 97% lean (raw): 170g",
+    "Penne Pasta (dry): 55g"
+   ],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "170g raw chicken breast is a generous single portion; could be trimmed slightly for better macro balance."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 3,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "180g raw shrimp is a large single-serving protein portion, likely overshooting protein target."
+     },
+     {
+      "severity": "LOW",
+      "text": "No salt or lemon mentioned, though optional for aglio e olio flavor."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Could use herbs (oregano/basil) or salt for a fuller bolognese flavor profile."
+     }
+    ]
+   }
+  ]
+ }
+}

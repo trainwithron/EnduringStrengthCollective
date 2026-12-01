@@ -106,7 +106,7 @@
     }
    ],
    "shortfall": 0,
-   "leftOutForRules": 3
+   "leftOutForRules": 4
   },
   {
    "bucket": "daily",
@@ -147,7 +147,7 @@
      "source": "library",
      "key": "t:l_turkey_quinoa_broccoli_bowl",
      "lines": [
-      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil.",
+      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil. Use certified gluten-free quinoa.",
       "Turkey Breast: 108g (~3.8 oz)",
       "Quinoa (Dry): 63g",
       "Broccoli Florets: 150g",
@@ -236,7 +236,7 @@
      "source": "library",
      "key": "t:l_sirloin_quinoa_slaw",
      "lines": [
-      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with olive oil and vinegar.",
+      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with olive oil and vinegar. Use certified gluten-free quinoa.",
       "Top Sirloin (Raw): 120g (~4.2 oz)",
       "Quinoa (Dry): 61g",
       "Green Cabbage (Shredded): 100g",
@@ -526,15 +526,15 @@
      "protein": 154,
      "carbs": 202,
      "fat": 68,
-     "kcal": 2039
+     "kcal": 2041
     },
     "featuredAudit": {
-     "protein": 152.72199999999998,
-     "carbs": 200.91,
-     "fat": 68.315,
-     "kcal": 2012.24
+     "protein": 152.581,
+     "carbs": 200.753,
+     "fat": 67.473,
+     "kcal": 2007.5800000000002
     },
-    "kcalPct": 0.0195,
+    "kcalPct": 0.0205,
     "proteinPct": 0.02666666666666667,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -550,19 +550,19 @@
      "fats": 67
     },
     "featured": {
-     "protein": 156,
-     "carbs": 210,
+     "protein": 155,
+     "carbs": 211,
      "fat": 68,
-     "kcal": 2071
+     "kcal": 2075
     },
     "featuredAudit": {
-     "protein": 153.224,
-     "carbs": 211.107,
-     "fat": 65.838,
-     "kcal": 1996.69
+     "protein": 154.848,
+     "carbs": 210.32899999999998,
+     "fat": 66.116,
+     "kcal": 2012.5500000000002
     },
-    "kcalPct": 0.0355,
-    "proteinPct": 0.04,
+    "kcalPct": 0.0375,
+    "proteinPct": 0.03333333333333333,
     "emptyMeals": 0,
     "shortMeals": 0
    },
@@ -647,7 +647,7 @@
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_chicken_sweet_potato_apple_hash",
-     "t:b_cottage_cheese_walnut_berry_bowl"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -691,7 +691,7 @@
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_chicken_thigh_rice_bowl",
-     "t:b_sourdough_almond_berry_toast"
+     "t:b_cottage_cheese_walnut_berry_bowl"
     ]
    },
    {
@@ -775,11 +775,11 @@
     "date": "2026-12-03",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_cottage_cheese_walnut_berry_bowl",
+    "featured": "t:b_shrimp_egg_scramble_potatoes",
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_chicken_sweet_potato_apple_hash",
-     "t:b_cottage_cheese_walnut_berry_bowl"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -819,11 +819,11 @@
     "date": "2026-12-04",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_sourdough_almond_berry_toast",
+    "featured": "t:b_cottage_cheese_walnut_berry_bowl",
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_chicken_thigh_rice_bowl",
-     "t:b_sourdough_almond_berry_toast"
+     "t:b_cottage_cheese_walnut_berry_bowl"
     ]
    },
    {
@@ -920,7 +920,7 @@
   "mismatches": []
  },
  "weekGrocery": {
-  "items": 40,
+  "items": 37,
   "unstructured": [],
   "splitUnstructured": [],
   "mismatches": []
@@ -929,12 +929,12 @@
  "youthWording": [],
  "usage": {
   "calls": 1,
-  "inputTokens": 2822,
-  "outputTokens": 2531,
-  "costUsd": 0.030954,
-  "ms": 21565
+  "inputTokens": 2850,
+  "outputTokens": 2934,
+  "costUsd": 0.03504,
+  "ms": 26170
  },
- "ms": 23892,
+ "ms": 27823,
  "retry": {
   "understood": true,
   "summary": "fish (never offered) · likes chicken",
@@ -952,43 +952,43 @@
   "fishBefore": 0,
   "fishAfter": 0,
   "chickenBefore": 28,
-  "chickenAfter": 28
+  "chickenAfter": 27
  },
  "grade": {
   "options": [
    {
     "index": 0,
-    "realDish": 4,
+    "realDish": 5,
     "portions": 3,
     "appetizing": 3,
-    "slotFit": 4,
-    "overall": 3,
+    "slotFit": 5,
+    "overall": 4,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "224g liquid egg whites (~8 egg whites) is a very large single-meal amount, even for a high-protein target"
+      "text": "224g liquid egg whites (~8 eggs worth) is a large single-sitting volume; could cause GI discomfort."
      },
      {
       "severity": "LOW",
-      "text": "No seasoning/salsa mentioned; plain egg white wrap will taste bland"
+      "text": "No seasoning, salsa, or spice mentioned for the beans/eggs, risking a bland wrap."
      }
     ]
    },
    {
     "index": 1,
-    "realDish": 3,
+    "realDish": 4,
     "portions": 3,
     "appetizing": 3,
     "slotFit": 3,
     "overall": 3,
     "issues": [
      {
-      "severity": "LOW",
-      "text": "Chicken breast as a breakfast protein is non-traditional, though workable for high-protein plans"
+      "severity": "MEDIUM",
+      "text": "249g raw sweet potato is a large single-meal starch portion."
      },
      {
-      "severity": "MEDIUM",
-      "text": "249g diced sweet potato is a large single-serving carb portion for breakfast"
+      "severity": "LOW",
+      "text": "Chicken breast hash is an atypical breakfast protein choice without sauce/egg for richness."
      }
     ]
    },
@@ -1002,21 +1002,21 @@
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "249g sweet potato is a lot for one plate, especially paired with turkey and an egg"
+      "text": "249g raw sweet potato is large for a breakfast portion."
      }
     ]
    },
    {
     "index": 3,
     "realDish": 5,
-    "portions": 4,
+    "portions": 3,
     "appetizing": 4,
     "slotFit": 5,
     "overall": 4,
     "issues": [
      {
-      "severity": "LOW",
-      "text": "249g raw sweet potato is on the higher end for a single plate"
+      "severity": "MEDIUM",
+      "text": "249g raw sweet potato is a sizable carb portion for one plate."
      }
     ]
    },
@@ -1027,23 +1027,28 @@
     "appetizing": 4,
     "slotFit": 5,
     "overall": 5,
-    "issues": []
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No seasoning beyond olive oil; could use lemon or herbs for flavor."
+     }
+    ]
    },
    {
     "index": 5,
-    "realDish": 4,
+    "realDish": 3,
     "portions": 3,
-    "appetizing": 4,
+    "appetizing": 3,
     "slotFit": 4,
-    "overall": 4,
+    "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "229g raw russet potato plus stir-fried vegetables is a heavy carb/veg load for one plate"
+      "text": "Stir-fried pork/peppers served with boiled potatoes is a mismatched flavor pairing (unusual for a stir-fry)."
      },
      {
       "severity": "LOW",
-      "text": "Serving stir-fry over boiled potatoes instead of rice is a slightly unusual pairing"
+      "text": "229g raw potato is a fairly large starch portion."
      }
     ]
    },
@@ -1088,16 +1093,20 @@
     "realDish": 4,
     "portions": 3,
     "appetizing": 3,
-    "slotFit": 4,
+    "slotFit": 3,
     "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "No dressing or seasoning specified for the spinach-plum salad, likely bland/acidic without fat or acid balance"
+      "text": "No dressing/vinaigrette specified for the spinach-plum salad, risking blandness."
      },
      {
       "severity": "LOW",
-      "text": "200g fresh plums (roughly 4 whole plums) is a large fruit portion for one plate"
+      "text": "200g of plums is a large fruit portion for one meal."
+     },
+     {
+      "severity": "LOW",
+      "text": "Steak with raw spinach and plums is an unconventional flavor combination that may not appeal to all clients."
      }
     ]
    },

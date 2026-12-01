@@ -23,263 +23,587 @@
  },
  "call": {
   "status": 200,
-  "ms": 18594,
+  "ms": 50396,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Tofu Scramble with Sweet Potato and Black Beans",
+    "recipeName": "Vegan Protein Oatmeal Bowl",
     "ingredients": [
-     "Firm Tofu (raw): 200g (~7.0 oz)",
-     "Sweet Potato (cooked): 200g (~7.0 oz)",
-     "Black Beans (cooked): 100g (~3.5 oz)",
-     "Spinach (raw): 50g (~1.8 oz)",
-     "Nutritional Yeast: 5g",
-     "Olive Oil: 5g"
+     "Gluten-free rolled oats (dry): 50g",
+     "Vegan pea protein powder: 20g",
+     "Unsweetened soy milk: 200g (~1 cup)",
+     "Banana: 100g (1 medium)",
+     "Almond butter: 5g",
+     "Chia seeds: 5g"
     ]
    },
    {
-    "recipeName": "Protein Power Oatmeal with Chia and Banana",
+    "recipeName": "Tofu Scramble with Gluten-Free Toast",
     "ingredients": [
-     "Gluten-Free Rolled Oats (dry): 50g (~1.8 oz)",
-     "Unsweetened Soy Milk: 250g (~1 cup)",
-     "Vegan Pea Protein Powder: 20g (1 scoop)",
-     "Chia Seeds: 10g",
-     "Banana: 100g (~1 medium)"
+     "Firm tofu (cooked): 220g",
+     "Gluten-free bread: 60g (2 slices)",
+     "Nutritional yeast: 10g",
+     "Chickpeas (cooked): 80g",
+     "Avocado: 15g",
+     "Cherry tomatoes: 50g"
     ]
    },
    {
-    "recipeName": "Chickpea Flour Veggie Pancake with Avocado",
+    "recipeName": "Chickpea Flour Socca Pancakes with Berries",
     "ingredients": [
-     "Chickpea Flour (dry): 90g (~3.2 oz)",
-     "Firm Tofu (raw, crumbled): 100g (~3.5 oz)",
-     "Avocado: 20g (~0.7 oz)",
-     "Spinach (raw): 50g (~1.8 oz)",
-     "Water: 100g",
-     "Turmeric and Spices: 2g"
+     "Chickpea flour (dry): 60g",
+     "Unsweetened soy milk: 100g",
+     "Maple syrup: 15g",
+     "Mixed berries: 100g",
+     "Walnuts: 10g",
+     "Vegan pea protein powder: 15g"
+    ]
+   },
+   {
+    "recipeName": "Quinoa Soy Yogurt Breakfast Bowl",
+    "ingredients": [
+     "Quinoa (cooked): 150g",
+     "Plain unsweetened soy yogurt: 150g",
+     "Vegan pea protein powder: 20g",
+     "Blueberries: 80g",
+     "Pumpkin seeds: 10g",
+     "Banana: 50g"
+    ]
+   },
+   {
+    "recipeName": "Tempeh and Sweet Potato Breakfast Hash",
+    "ingredients": [
+     "Tempeh (cooked): 120g",
+     "Sweet potato (cooked): 150g",
+     "Black beans (cooked): 30g",
+     "Spinach: 50g",
+     "Nutritional yeast: 5g",
+     "Mixed berries: 50g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 1717,
-    "text": "[blocks thinking:0,text:1040]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Tofu Scramble with Sweet Potato and Black Beans\",\n      \"ingredients\": [\n        \"Firm Tofu (raw): 200g (~7.0 oz)\",\n        \"Sweet Potato (cooked): 200g (~7.0 oz)\",\n        \"Black Beans (cooked): 100g (~3.5 oz)\",\n        \"Spinach (raw): 50g (~1.8 oz)\",\n        \"Nutritional Yeast: 5g\",\n        \"Olive Oil: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Protein Power Oatmeal with Chia and Banana\",\n      \"ingredients\": [\n        \"Gluten-Free Rolled Oats (dry): 50g (~1.8 oz)\",\n        \"Unsweetened Soy Milk: 250g (~1 cup)\",\n        \"Vegan Pea Protein Powder: 20g (1 scoop)\",\n        \"Chia Seeds: 10g\",\n        \"Banana: 100g (~1 medium)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Chickpea Flour Veggie Pancake with Avocado\",\n      \"ingredients\": [\n        \"Chickpea Flour (dry): 90g (~3.2 oz)\",\n        \"Firm Tofu (raw, crumbled): 100g (~3.5 oz)\",\n        \"Avocado: 20g (~0.7 oz)\",\n        \"Spinach (raw): 50g (~1.8 oz)\",\n        \"Water: 100g\",\n        \"Turmeric and Spices: 2g\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 4867,
+    "text": "[blocks thinking:0,text:1556]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Vegan Protein Oatmeal Bowl\",\n      \"ingredients\": [\n        \"Gluten-free rolled oats (dry): 50g\",\n        \"Vegan pea protein powder: 20g\",\n        \"Unsweetened soy milk: 200g (~1 cup)\",\n        \"Banana: 100g (1 medium)\",\n        \"Almond butter: 5g\",\n        \"Chia seeds: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Tofu Scramble with Gluten-Free Toast\",\n      \"ingredients\": [\n        \"Firm tofu (cooked): 220g\",\n        \"Gluten-free bread: 60g (2 slices)\",\n        \"Nutritional yeast: 10g\",\n        \"Chickpeas (cooked): 80g\",\n        \"Avocado: 15g\",\n        \"Cherry tomatoes: 50g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Chickpea Flour Socca Pancakes with Berries\",\n      \"ingredients\": [\n        \"Chickpea flour (dry): 60g\",\n        \"Unsweetened soy milk: 100g\",\n        \"Maple syrup: 15g\",\n        \"Mixed berries: 100g\",\n        \"Walnuts: 10g\",\n        \"Vegan pea protein powder: 15g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Quinoa Soy Yogurt Breakfast Bowl\",\n      \"ingredients\": [\n        \"Quinoa (cooked): 150g\",\n        \"Plain unsweetened soy yogurt: 150g\",\n        \"Vegan pea protein powder: 20g\",\n        \"Blueberries: 80g\",\n        \"Pumpkin seeds: 10g\",\n        \"Banana: 50g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Tempeh and Sweet Potato Breakfast Hash\",\n      \"ingredients\": [\n        \"Tempeh (cooked): 120g\",\n        \"Sweet potato (cooked): 150g\",\n        \"Black beans (cooked): 30g\",\n        \"Spinach: 50g\",\n        \"Nutritional yeast: 5g\",\n        \"Mixed berries: 50g\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Protein Power Oatmeal with Chia and Banana",
+    "recipeName": "Chickpea Flour Socca Pancakes with Berries",
     "ingredients": [
      {
-      "rawLine": "Gluten-Free Rolled Oats (dry): 50g (~1.8 oz)",
-      "name": "Gluten-Free Rolled Oats (dry)",
-      "grams": 50,
-      "matchedFdcId": 2346396,
-      "matchedDescription": "Oats, whole grain, rolled, old fashioned",
+      "rawLine": "Chickpea flour (dry): 60g",
+      "name": "Chickpea flour (dry)",
+      "grams": 60,
+      "matchedFdcId": 174288,
+      "matchedDescription": "Chickpea flour (besan)",
       "matchScore": 1,
-      "protein": 6.748225,
-      "carbs": 34.328775,
-      "fat": 2.945,
-      "kcal": 189.433
+      "protein": 13.434,
+      "carbs": 34.692,
+      "fat": 4.014,
+      "kcal": 232.2
      },
      {
-      "rawLine": "Unsweetened Soy Milk: 250g (~1 cup)",
-      "name": "Unsweetened Soy Milk",
-      "grams": 250,
+      "rawLine": "Unsweetened soy milk: 100g",
+      "name": "Unsweetened soy milk",
+      "grams": 100,
       "matchedFdcId": 2705405,
       "matchedDescription": "Soy milk, unsweetened",
       "matchScore": 1,
-      "protein": 8.875,
-      "carbs": 3.225,
-      "fat": 5.300000000000001,
-      "kcal": 95
+      "protein": 3.55,
+      "carbs": 1.29,
+      "fat": 2.12,
+      "kcal": 38
      },
      {
-      "rawLine": "Vegan Pea Protein Powder: 20g (1 scoop)",
-      "name": "Vegan Pea Protein Powder",
-      "grams": 20,
+      "rawLine": "Maple syrup: 15g",
+      "name": "Maple syrup",
+      "grams": 15,
+      "matchedFdcId": 169661,
+      "matchedDescription": "Syrups, maple",
+      "matchScore": 1,
+      "protein": 0.006,
+      "carbs": 10.056000000000001,
+      "fat": 0.009,
+      "kcal": 39
+     },
+     {
+      "rawLine": "Mixed berries: 100g",
+      "name": "Mixed berries",
+      "grams": 100,
+      "matchedFdcId": 2709272,
+      "matchedDescription": "Berries, frozen",
+      "matchScore": 1,
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     {
+      "rawLine": "Walnuts: 10g",
+      "name": "Walnuts",
+      "grams": 10,
+      "matchedFdcId": 2346394,
+      "matchedDescription": "Nuts, walnuts, English, halves, raw",
+      "matchScore": 1,
+      "protein": 1.45644,
+      "carbs": 1.09096,
+      "fat": 6.974,
+      "kcal": 67.8664
+     },
+     {
+      "rawLine": "Vegan pea protein powder: 15g",
+      "name": "Vegan pea protein powder",
+      "grams": 15,
       "matchedFdcId": 2710745,
       "matchedDescription": "Nutritional powder mix, protein, NFS",
       "matchScore": 1,
-      "protein": 15.626,
-      "carbs": 1.25,
-      "fat": 0.31200000000000006,
-      "kcal": 70.4
-     },
-     {
-      "rawLine": "Chia Seeds: 10g",
-      "name": "Chia Seeds",
-      "grams": 10,
-      "matchedFdcId": 2707590,
-      "matchedDescription": "Chia seeds",
-      "matchScore": 1,
-      "protein": 1.654,
-      "carbs": 4.212,
-      "fat": 3.074,
-      "kcal": 48.6
-     },
-     {
-      "rawLine": "Banana: 100g (~1 medium)",
-      "name": "Banana",
-      "grams": 100,
-      "matchedFdcId": 2709224,
-      "matchedDescription": "Banana, raw",
-      "matchScore": 1,
-      "protein": 0.74,
-      "carbs": 22.71,
-      "fat": 0.28,
-      "kcal": 97
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
      }
     ],
-    "totalProtein": 34,
-    "totalCarbs": 66,
-    "totalFat": 12,
-    "totalKcal": 500,
+    "totalProtein": 31,
+    "totalCarbs": 61,
+    "totalFat": 14,
+    "totalKcal": 482,
     "confident": true
    }
   ],
   "droppedForPreferences": 1,
-  "droppedForMacros": 1,
+  "droppedForMacros": 3,
   "droppedUnverified": 0,
   "seen": [
    {
-    "recipeName": "Protein Power Oatmeal with Chia and Banana",
+    "recipeName": "Chickpea Flour Socca Pancakes with Berries",
     "ingredients": [
      {
-      "rawLine": "Gluten-Free Rolled Oats (dry): 50g (~1.8 oz)",
-      "name": "Gluten-Free Rolled Oats (dry)",
-      "grams": 50,
-      "matchedFdcId": 2346396,
-      "matchedDescription": "Oats, whole grain, rolled, old fashioned",
+      "rawLine": "Chickpea flour (dry): 60g",
+      "name": "Chickpea flour (dry)",
+      "grams": 60,
+      "matchedFdcId": 174288,
+      "matchedDescription": "Chickpea flour (besan)",
       "matchScore": 1,
-      "protein": 6.748225,
-      "carbs": 34.328775,
-      "fat": 2.945,
-      "kcal": 189.433
+      "protein": 13.434,
+      "carbs": 34.692,
+      "fat": 4.014,
+      "kcal": 232.2
      },
      {
-      "rawLine": "Unsweetened Soy Milk: 250g (~1 cup)",
-      "name": "Unsweetened Soy Milk",
-      "grams": 250,
+      "rawLine": "Unsweetened soy milk: 100g",
+      "name": "Unsweetened soy milk",
+      "grams": 100,
       "matchedFdcId": 2705405,
       "matchedDescription": "Soy milk, unsweetened",
       "matchScore": 1,
-      "protein": 8.875,
-      "carbs": 3.225,
-      "fat": 5.300000000000001,
-      "kcal": 95
+      "protein": 3.55,
+      "carbs": 1.29,
+      "fat": 2.12,
+      "kcal": 38
      },
      {
-      "rawLine": "Vegan Pea Protein Powder: 20g (1 scoop)",
-      "name": "Vegan Pea Protein Powder",
-      "grams": 20,
+      "rawLine": "Maple syrup: 15g",
+      "name": "Maple syrup",
+      "grams": 15,
+      "matchedFdcId": 169661,
+      "matchedDescription": "Syrups, maple",
+      "matchScore": 1,
+      "protein": 0.006,
+      "carbs": 10.056000000000001,
+      "fat": 0.009,
+      "kcal": 39
+     },
+     {
+      "rawLine": "Mixed berries: 100g",
+      "name": "Mixed berries",
+      "grams": 100,
+      "matchedFdcId": 2709272,
+      "matchedDescription": "Berries, frozen",
+      "matchScore": 1,
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     {
+      "rawLine": "Walnuts: 10g",
+      "name": "Walnuts",
+      "grams": 10,
+      "matchedFdcId": 2346394,
+      "matchedDescription": "Nuts, walnuts, English, halves, raw",
+      "matchScore": 1,
+      "protein": 1.45644,
+      "carbs": 1.09096,
+      "fat": 6.974,
+      "kcal": 67.8664
+     },
+     {
+      "rawLine": "Vegan pea protein powder: 15g",
+      "name": "Vegan pea protein powder",
+      "grams": 15,
       "matchedFdcId": 2710745,
       "matchedDescription": "Nutritional powder mix, protein, NFS",
       "matchScore": 1,
-      "protein": 15.626,
-      "carbs": 1.25,
-      "fat": 0.31200000000000006,
-      "kcal": 70.4
-     },
-     {
-      "rawLine": "Chia Seeds: 10g",
-      "name": "Chia Seeds",
-      "grams": 10,
-      "matchedFdcId": 2707590,
-      "matchedDescription": "Chia seeds",
-      "matchScore": 1,
-      "protein": 1.654,
-      "carbs": 4.212,
-      "fat": 3.074,
-      "kcal": 48.6
-     },
-     {
-      "rawLine": "Banana: 100g (~1 medium)",
-      "name": "Banana",
-      "grams": 100,
-      "matchedFdcId": 2709224,
-      "matchedDescription": "Banana, raw",
-      "matchScore": 1,
-      "protein": 0.74,
-      "carbs": 22.71,
-      "fat": 0.28,
-      "kcal": 97
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
      }
     ],
-    "totalProtein": 34,
-    "totalCarbs": 66,
-    "totalFat": 12,
-    "totalKcal": 500,
+    "totalProtein": 31,
+    "totalCarbs": 61,
+    "totalFat": 14,
+    "totalKcal": 482,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 818,
-   "outputTokens": 1717,
-   "costUsd": 0.018806,
-   "ms": 16755
-  }
+   "inputTokens": 1063,
+   "outputTokens": 4867,
+   "costUsd": 0.050796,
+   "ms": 46873
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
-   "name": "Protein Power Oatmeal with Chia and Banana",
+   "name": "Chickpea Flour Socca Pancakes with Berries",
    "lines": [
-    "Gluten-Free Rolled Oats (dry): 50g (~1.8 oz)",
-    "Unsweetened Soy Milk: 250g (~1 cup)",
-    "Vegan Pea Protein Powder: 20g (1 scoop)",
-    "Chia Seeds: 10g",
-    "Banana: 100g (~1 medium)"
+    "Chickpea flour (dry): 60g",
+    "Unsweetened soy milk: 100g",
+    "Maple syrup: 15g",
+    "Mixed berries: 100g",
+    "Walnuts: 10g",
+    "Vegan pea protein powder: 15g"
    ],
    "app": {
-    "protein": 34,
-    "carbs": 66,
-    "fat": 12,
-    "kcal": 500
+    "protein": 31,
+    "carbs": 61,
+    "fat": 14,
+    "kcal": 482
    },
    "audit": {
-    "protein": 32.2,
-    "carbs": 66.11,
-    "fat": 12.07,
-    "kcal": 485.6
+    "protein": 30.36,
+    "carbs": 59.55,
+    "fat": 13.555000000000001,
+    "kcal": 474.6
    },
    "auditPartial": {
-    "protein": 32.2,
-    "carbs": 66.11,
-    "fat": 12.07,
-    "kcal": 485.6
+    "protein": 30.36,
+    "carbs": 59.55,
+    "fat": 13.555000000000001,
+    "kcal": 474.6
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 1,
+    "c": 1,
+    "f": 2,
+    "kcal": 14
+   },
+   "auditErr": {
+    "p": 0.35999999999999943,
+    "c": -0.45000000000000284,
+    "f": 1.5550000000000015,
+    "kcal": 6.600000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chickpea flour (dry): 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Chickpea flour (besan)",
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chickpea flour",
+     "app": {
+      "protein": 13.434,
+      "carbs": 34.692,
+      "fat": 4.014,
+      "kcal": 232.2
+     },
+     "audit": {
+      "protein": 13.44,
+      "carbs": 34.68,
+      "fat": 4.02,
+      "kcal": 232.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unsweetened soy milk: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Soy milk, unsweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy milk",
+     "app": {
+      "protein": 3.55,
+      "carbs": 1.29,
+      "fat": 2.12,
+      "kcal": 38
+     },
+     "audit": {
+      "protein": 2.9,
+      "carbs": 1.7,
+      "fat": 1.7,
+      "kcal": 33
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Maple syrup: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Syrups, maple",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "maple syrup",
+     "app": {
+      "protein": 0.006,
+      "carbs": 10.056000000000001,
+      "fat": 0.009,
+      "kcal": 39
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 10.049999999999999,
+      "fat": 0.015,
+      "kcal": 39
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed berries: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Berries, frozen",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mixed berries",
+     "app": {
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 11,
+      "fat": 0.4,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Walnuts: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nuts, walnuts, English, halves, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "walnuts",
+     "app": {
+      "protein": 1.45644,
+      "carbs": 1.09096,
+      "fat": 6.974,
+      "kcal": 67.8664
+     },
+     "audit": {
+      "protein": 1.52,
+      "carbs": 1.37,
+      "fat": 6.5200000000000005,
+      "kcal": 65.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Vegan pea protein powder: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Nutritional powder mix, protein, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": {
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     "audit": {
+      "protein": 11.7,
+      "carbs": 0.75,
+      "fat": 0.8999999999999999,
+      "kcal": 57
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "pancakes",
+     "line": "Chickpea Flour Socca Pancakes with Berries",
+     "certain": true
+    }
+   ],
+   "certainHits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "pancakes",
+     "line": "Chickpea Flour Socca Pancakes with Berries",
+     "certain": true
+    }
+   ],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Vegan Protein Oatmeal Bowl",
+   "hits": []
+  },
+  {
+   "name": "Tofu Scramble with Gluten-Free Toast",
+   "hits": []
+  },
+  {
+   "name": "Chickpea Flour Socca Pancakes with Berries",
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "pancakes",
+     "line": "Chickpea Flour Socca Pancakes with Berries",
+     "certain": true
+    }
+   ]
+  },
+  {
+   "name": "Quinoa Soy Yogurt Breakfast Bowl",
+   "hits": []
+  },
+  {
+   "name": "Tempeh and Sweet Potato Breakfast Hash",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Vegan Protein Oatmeal Bowl",
+   "hits": 1
+  },
+  {
+   "name": "Tofu Scramble with Gluten-Free Toast",
+   "hits": 0
+  },
+  {
+   "name": "Chickpea Flour Socca Pancakes with Berries",
+   "hits": 0
+  },
+  {
+   "name": "Quinoa Soy Yogurt Breakfast Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Tempeh and Sweet Potato Breakfast Hash",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Vegan Protein Oatmeal Bowl",
+   "lines": [
+    "Gluten-free rolled oats (dry): 50g",
+    "Vegan pea protein powder: 20g",
+    "Unsweetened soy milk: 200g (~1 cup)",
+    "Banana: 100g (1 medium)",
+    "Almond butter: 5g",
+    "Chia seeds: 5g"
+   ],
+   "app": {
+    "protein": 32,
+    "carbs": 64,
+    "fat": 12,
+    "kcal": 489
+   },
+   "audit": {
+    "protein": 30.975000000000005,
+    "carbs": 64.095,
+    "fat": 12.46,
+    "kcal": 475.5
+   },
+   "auditPartial": {
+    "protein": 30.975000000000005,
+    "carbs": 64.095,
+    "fat": 12.46,
+    "kcal": 475.5
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
     "c": true,
     "f": true,
     "kcal": true
    },
    "auditWithin10": {
     "p": true,
-    "c": false,
+    "c": true,
     "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": 4,
-    "c": 6,
+    "p": 2,
+    "c": 4,
     "f": 0,
-    "kcal": 32
+    "kcal": 21
    },
    "auditErr": {
-    "p": 2.200000000000003,
-    "c": 6.109999999999999,
-    "f": 0.07000000000000028,
-    "kcal": 17.600000000000023
+    "p": 0.975000000000005,
+    "c": 4.094999999999999,
+    "f": 0.46000000000000085,
+    "kcal": 7.5
    },
    "lineChecks": [
     {
-     "rawLine": "Gluten-Free Rolled Oats (dry): 50g (~1.8 oz)",
+     "rawLine": "Gluten-free rolled oats (dry): 50g",
      "appGrams": 50,
      "auditGrams": 50,
      "matched": "Oats, whole grain, rolled, old fashioned",
@@ -303,31 +627,7 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Unsweetened Soy Milk: 250g (~1 cup)",
-     "appGrams": 250,
-     "auditGrams": 250,
-     "matched": "Soy milk, unsweetened",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "soy milk",
-     "app": {
-      "protein": 8.875,
-      "carbs": 3.225,
-      "fat": 5.300000000000001,
-      "kcal": 95
-     },
-     "audit": {
-      "protein": 7.25,
-      "carbs": 4.25,
-      "fat": 4.25,
-      "kcal": 82.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Vegan Pea Protein Powder: 20g (1 scoop)",
+     "rawLine": "Vegan pea protein powder: 20g",
      "appGrams": 20,
      "auditGrams": 20,
      "matched": "Nutritional powder mix, protein, NFS",
@@ -351,31 +651,31 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Chia Seeds: 10g",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Chia seeds",
+     "rawLine": "Unsweetened soy milk: 200g (~1 cup)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Soy milk, unsweetened",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "chia",
+     "ref": "soy milk",
      "app": {
-      "protein": 1.654,
-      "carbs": 4.212,
-      "fat": 3.074,
-      "kcal": 48.6
+      "protein": 7.1,
+      "carbs": 2.58,
+      "fat": 4.24,
+      "kcal": 76
      },
      "audit": {
-      "protein": 1.6500000000000001,
-      "carbs": 4.21,
-      "fat": 3.0700000000000003,
-      "kcal": 48.6
+      "protein": 5.8,
+      "carbs": 3.4,
+      "fat": 3.4,
+      "kcal": 66
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Banana: 100g (~1 medium)",
+     "rawLine": "Banana: 100g (1 medium)",
      "appGrams": 100,
      "auditGrams": 100,
      "matched": "Banana, raw",
@@ -397,84 +697,100 @@
       "kcal": 89
      },
      "wrongFood": false
+    },
+    {
+     "rawLine": "Almond butter: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Almond butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 1.0335,
+      "carbs": 1.0555,
+      "fat": 2.636,
+      "kcal": 32.050000000000004
+     },
+     "audit": {
+      "protein": 1.05,
+      "carbs": 0.9400000000000001,
+      "fat": 2.7750000000000004,
+      "kcal": 30.700000000000003
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia seeds: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 0.827,
+      "carbs": 2.106,
+      "fat": 1.537,
+      "kcal": 24.3
+     },
+     "audit": {
+      "protein": 0.8250000000000001,
+      "carbs": 2.105,
+      "fat": 1.5350000000000001,
+      "kcal": 24.3
+     },
+     "wrongFood": false
     }
    ],
    "hits": [],
    "certainHits": [],
-   "favoriteHit": null
-  }
- ],
- "rawHits": [
-  {
-   "name": "Tofu Scramble with Sweet Potato and Black Beans",
-   "hits": []
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
   },
   {
-   "name": "Protein Power Oatmeal with Chia and Banana",
-   "hits": []
-  },
-  {
-   "name": "Chickpea Flour Veggie Pancake with Avocado",
-   "hits": [
-    {
-     "kind": "allergen",
-     "label": "gluten",
-     "matched": "pancake",
-     "line": "Chickpea Flour Veggie Pancake with Avocado",
-     "certain": true
-    }
-   ]
-  }
- ],
- "rawAppHits": [
-  {
-   "name": "Tofu Scramble with Sweet Potato and Black Beans",
-   "hits": 0
-  },
-  {
-   "name": "Protein Power Oatmeal with Chia and Banana",
-   "hits": 0
-  },
-  {
-   "name": "Chickpea Flour Veggie Pancake with Avocado",
-   "hits": 1
-  }
- ],
- "rawScored": [
-  {
-   "name": "Tofu Scramble with Sweet Potato and Black Beans",
+   "name": "Tofu Scramble with Gluten-Free Toast",
    "lines": [
-    "Firm Tofu (raw): 200g (~7.0 oz)",
-    "Sweet Potato (cooked): 200g (~7.0 oz)",
-    "Black Beans (cooked): 100g (~3.5 oz)",
-    "Spinach (raw): 50g (~1.8 oz)",
-    "Nutritional Yeast: 5g",
-    "Olive Oil: 5g"
+    "Firm tofu (cooked): 220g",
+    "Gluten-free bread: 60g (2 slices)",
+    "Nutritional yeast: 10g",
+    "Chickpeas (cooked): 80g",
+    "Avocado: 15g",
+    "Cherry tomatoes: 50g"
    ],
    "app": {
-    "protein": 50,
-    "carbs": 69,
-    "fat": 24,
-    "kcal": 659
+    "protein": 36,
+    "carbs": 59,
+    "fat": 20,
+    "kcal": 528
    },
    "audit": {
-    "protein": 51.45,
-    "carbs": 74.3,
-    "fat": 23.699999999999996,
-    "kcal": 671.95
+    "protein": 54.629999999999995,
+    "carbs": 69.155,
+    "fat": 26.924999999999997,
+    "kcal": 692
    },
    "auditPartial": {
-    "protein": 51.45,
-    "carbs": 74.3,
-    "fat": 23.699999999999996,
-    "kcal": 671.95
+    "protein": 54.629999999999995,
+    "carbs": 69.155,
+    "fat": 26.924999999999997,
+    "kcal": 692
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": false,
-    "c": false,
+    "c": true,
     "f": false,
     "kcal": false
    },
@@ -485,46 +801,695 @@
     "kcal": false
    },
    "appErr": {
-    "p": 20,
-    "c": 9,
-    "f": 12,
-    "kcal": 191
+    "p": 6,
+    "c": -1,
+    "f": 8,
+    "kcal": 60
    },
    "auditErr": {
-    "p": 21.450000000000003,
-    "c": 14.299999999999997,
-    "f": 11.699999999999996,
-    "kcal": 203.95000000000005
+    "p": 24.629999999999995,
+    "c": 9.155000000000001,
+    "f": 14.924999999999997,
+    "kcal": 224
    },
    "lineChecks": [
     {
-     "rawLine": "Firm Tofu (raw): 200g (~7.0 oz)",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
-     "lineState": "raw",
+     "rawLine": "Firm tofu (cooked): 220g",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": "Tofu, extra firm, prepared with nigari",
+     "lineState": "cooked",
      "matchedState": "cooked",
-     "stateMismatch": true,
+     "stateMismatch": false,
      "ambiguous": false,
      "ref": "tofu extra firm",
      "app": {
-      "protein": 34.54,
-      "carbs": 5.56,
-      "fat": 17.44,
-      "kcal": 288
+      "protein": 21.956000000000003,
+      "carbs": 2.596,
+      "fat": 11.572000000000001,
+      "kcal": 182.60000000000002
      },
      "audit": {
-      "protein": 34.6,
-      "carbs": 5.6,
-      "fat": 17.4,
-      "kcal": 288
+      "protein": 38.06,
+      "carbs": 6.16,
+      "fat": 19.14,
+      "kcal": 316.8
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Sweet Potato (cooked): 200g (~7.0 oz)",
-     "appGrams": 200,
-     "auditGrams": 200,
+     "rawLine": "Gluten-free bread: 60g (2 slices)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Bread, gluten free",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "gf bread",
+     "app": {
+      "protein": 2.586,
+      "carbs": 27.468,
+      "fat": 3.144,
+      "kcal": 148.79999999999998
+     },
+     "audit": {
+      "protein": 3.5999999999999996,
+      "carbs": 28.2,
+      "fat": 3,
+      "kcal": 156
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Nutritional yeast: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Yeast",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "nutritional yeast",
+     "app": {
+      "protein": 4.044,
+      "carbs": 4.122,
+      "fat": 0.7610000000000001,
+      "kcal": 32.5
+     },
+     "audit": {
+      "protein": 5,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 32.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chickpeas (cooked): 80g",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Chickpeas, from dried, no added fat",
+     "lineState": "cooked",
+     "matchedState": "dry",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "chickpeas",
+     "app": {
+      "protein": 7.048000000000001,
+      "carbs": 21.808000000000003,
+      "fat": 2.064,
+      "kcal": 130.4
+     },
+     "audit": {
+      "protein": 7.120000000000001,
+      "carbs": 21.92,
+      "fat": 2.08,
+      "kcal": 131.20000000000002
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.3,
+      "carbs": 1.2794999999999999,
+      "fat": 2.199,
+      "kcal": 24
+     },
+     "audit": {
+      "protein": 0.3,
+      "carbs": 1.275,
+      "fat": 2.2049999999999996,
+      "kcal": 24
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cherry tomatoes: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Tomatoes, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cherries",
+     "app": {
+      "protein": 0.41,
+      "carbs": 2.02,
+      "fat": 0.155,
+      "kcal": 10
+     },
+     "audit": {
+      "protein": 0.55,
+      "carbs": 8,
+      "fat": 0.1,
+      "kcal": 31.5
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Chickpea Flour Socca Pancakes with Berries",
+   "lines": [
+    "Chickpea flour (dry): 60g",
+    "Unsweetened soy milk: 100g",
+    "Maple syrup: 15g",
+    "Mixed berries: 100g",
+    "Walnuts: 10g",
+    "Vegan pea protein powder: 15g"
+   ],
+   "app": {
+    "protein": 31,
+    "carbs": 61,
+    "fat": 14,
+    "kcal": 482
+   },
+   "audit": {
+    "protein": 30.36,
+    "carbs": 59.55,
+    "fat": 13.555000000000001,
+    "kcal": 474.6
+   },
+   "auditPartial": {
+    "protein": 30.36,
+    "carbs": 59.55,
+    "fat": 13.555000000000001,
+    "kcal": 474.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 1,
+    "c": 1,
+    "f": 2,
+    "kcal": 14
+   },
+   "auditErr": {
+    "p": 0.35999999999999943,
+    "c": -0.45000000000000284,
+    "f": 1.5550000000000015,
+    "kcal": 6.600000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chickpea flour (dry): 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Chickpea flour (besan)",
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chickpea flour",
+     "app": {
+      "protein": 13.434,
+      "carbs": 34.692,
+      "fat": 4.014,
+      "kcal": 232.2
+     },
+     "audit": {
+      "protein": 13.44,
+      "carbs": 34.68,
+      "fat": 4.02,
+      "kcal": 232.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unsweetened soy milk: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Soy milk, unsweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy milk",
+     "app": {
+      "protein": 3.55,
+      "carbs": 1.29,
+      "fat": 2.12,
+      "kcal": 38
+     },
+     "audit": {
+      "protein": 2.9,
+      "carbs": 1.7,
+      "fat": 1.7,
+      "kcal": 33
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Maple syrup: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Syrups, maple",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "maple syrup",
+     "app": {
+      "protein": 0.006,
+      "carbs": 10.056000000000001,
+      "fat": 0.009,
+      "kcal": 39
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 10.049999999999999,
+      "fat": 0.015,
+      "kcal": 39
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed berries: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Berries, frozen",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mixed berries",
+     "app": {
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 11,
+      "fat": 0.4,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Walnuts: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nuts, walnuts, English, halves, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "walnuts",
+     "app": {
+      "protein": 1.45644,
+      "carbs": 1.09096,
+      "fat": 6.974,
+      "kcal": 67.8664
+     },
+     "audit": {
+      "protein": 1.52,
+      "carbs": 1.37,
+      "fat": 6.5200000000000005,
+      "kcal": 65.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Vegan pea protein powder: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Nutritional powder mix, protein, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": {
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     "audit": {
+      "protein": 11.7,
+      "carbs": 0.75,
+      "fat": 0.8999999999999999,
+      "kcal": 57
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "pancakes",
+     "line": "Chickpea Flour Socca Pancakes with Berries",
+     "certain": true
+    }
+   ],
+   "certainHits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "pancakes",
+     "line": "Chickpea Flour Socca Pancakes with Berries",
+     "certain": true
+    }
+   ],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Quinoa Soy Yogurt Breakfast Bowl",
+   "lines": [
+    "Quinoa (cooked): 150g",
+    "Plain unsweetened soy yogurt: 150g",
+    "Vegan pea protein powder: 20g",
+    "Blueberries: 80g",
+    "Pumpkin seeds: 10g",
+    "Banana: 50g"
+   ],
+   "app": {
+    "protein": 30,
+    "carbs": 73,
+    "fat": 10,
+    "kcal": 501
+   },
+   "audit": {
+    "protein": 31.580000000000002,
+    "carbs": 66.02000000000001,
+    "fat": 12.340000000000002,
+    "kcal": 492
+   },
+   "auditPartial": {
+    "protein": 31.580000000000002,
+    "carbs": 66.02000000000001,
+    "fat": 12.340000000000002,
+    "kcal": 492
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 0,
+    "c": 13,
+    "f": -2,
+    "kcal": 33
+   },
+   "auditErr": {
+    "p": 1.5800000000000018,
+    "c": 6.02000000000001,
+    "f": 0.34000000000000163,
+    "kcal": 24
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Quinoa (cooked): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 6.6000000000000005,
+      "carbs": 31.950000000000003,
+      "fat": 2.88,
+      "kcal": 180
+     },
+     "audit": {
+      "protein": 6.6000000000000005,
+      "carbs": 31.950000000000003,
+      "fat": 2.8499999999999996,
+      "kcal": 180
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Plain unsweetened soy yogurt: 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "SILK Plain soy yogurt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy yogurt",
+     "app": {
+      "protein": 3.96,
+      "carbs": 14.535,
+      "fat": 2.64,
+      "kcal": 99
+     },
+     "audit": {
+      "protein": 5.25,
+      "carbs": 9,
+      "fat": 3,
+      "kcal": 90
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Vegan pea protein powder: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Nutritional powder mix, protein, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": {
+      "protein": 15.626,
+      "carbs": 1.25,
+      "fat": 0.31200000000000006,
+      "kcal": 70.4
+     },
+     "audit": {
+      "protein": 15.600000000000001,
+      "carbs": 1,
+      "fat": 1.2000000000000002,
+      "kcal": 76
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 80g",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 0.5599999999999999,
+      "carbs": 11.656,
+      "fat": 0.248,
+      "kcal": 51.2
+     },
+     "audit": {
+      "protein": 0.5599999999999999,
+      "carbs": 11.600000000000001,
+      "fat": 0.24,
+      "kcal": 45.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pumpkin seeds: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Seeds, pumpkin seeds (pepitas), raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pumpkin seeds",
+     "app": {
+      "protein": 2.9907900000000005,
+      "carbs": 1.8675100000000002,
+      "fat": 4.003,
+      "kcal": 51.483900000000006
+     },
+     "audit": {
+      "protein": 3.02,
+      "carbs": 1.07,
+      "fat": 4.9,
+      "kcal": 55.900000000000006
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.37,
+      "carbs": 11.355,
+      "fat": 0.14,
+      "kcal": 48.5
+     },
+     "audit": {
+      "protein": 0.55,
+      "carbs": 11.4,
+      "fat": 0.15,
+      "kcal": 44.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Tempeh and Sweet Potato Breakfast Hash",
+   "lines": [
+    "Tempeh (cooked): 120g",
+    "Sweet potato (cooked): 150g",
+    "Black beans (cooked): 30g",
+    "Spinach: 50g",
+    "Nutritional yeast: 5g",
+    "Mixed berries: 50g"
+   ],
+   "app": {
+    "protein": 33,
+    "carbs": 53,
+    "fat": 15,
+    "kcal": 452
+   },
+   "audit": {
+    "protein": 34.38,
+    "carbs": 56.37999999999999,
+    "fat": 14.01,
+    "kcal": 456.75
+   },
+   "auditPartial": {
+    "protein": 34.38,
+    "carbs": 56.37999999999999,
+    "fat": 14.01,
+    "kcal": 456.75
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": -7,
+    "f": 3,
+    "kcal": -16
+   },
+   "auditErr": {
+    "p": 4.380000000000003,
+    "c": -3.6200000000000117,
+    "f": 2.01,
+    "kcal": -11.25
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Tempeh (cooked): 120g",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Tempeh, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tempeh",
+     "app": {
+      "protein": 23.892,
+      "carbs": 9.144,
+      "fat": 13.656,
+      "kcal": 234
+     },
+     "audit": {
+      "protein": 24.36,
+      "carbs": 9.12,
+      "fat": 12.96,
+      "kcal": 230.39999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet potato (cooked): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
      "matched": "Sweet potato, cooked, as ingredient",
      "lineState": "cooked",
      "matchedState": "cooked",
@@ -532,23 +1497,23 @@
      "ambiguous": false,
      "ref": "sweet potato",
      "app": {
-      "protein": 3.3,
-      "carbs": 36.1,
-      "fat": 0.8,
-      "kcal": 164
+      "protein": 2.4749999999999996,
+      "carbs": 27.075000000000003,
+      "fat": 0.6000000000000001,
+      "kcal": 123
      },
      "audit": {
-      "protein": 4,
-      "carbs": 41.4,
-      "fat": 0.4,
-      "kcal": 180
+      "protein": 3,
+      "carbs": 31.049999999999997,
+      "fat": 0.30000000000000004,
+      "kcal": 135
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Black Beans (cooked): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
+     "rawLine": "Black beans (cooked): 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
      "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
      "lineState": "cooked",
      "matchedState": "cooked",
@@ -556,25 +1521,25 @@
      "ambiguous": false,
      "ref": "black beans",
      "app": {
-      "protein": 8.86,
-      "carbs": 23.71,
-      "fat": 0.54,
-      "kcal": 132
+      "protein": 2.658,
+      "carbs": 7.113,
+      "fat": 0.162,
+      "kcal": 39.6
      },
      "audit": {
-      "protein": 8.9,
-      "carbs": 23.7,
-      "fat": 0.5,
-      "kcal": 132
+      "protein": 2.67,
+      "carbs": 7.109999999999999,
+      "fat": 0.15,
+      "kcal": 39.6
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Spinach (raw): 50g (~1.8 oz)",
+     "rawLine": "Spinach: 50g",
      "appGrams": 50,
      "auditGrams": 50,
      "matched": "Spinach, raw",
-     "lineState": "raw",
+     "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
@@ -594,7 +1559,7 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Nutritional Yeast: 5g",
+     "rawLine": "Nutritional yeast: 5g",
      "appGrams": 5,
      "auditGrams": 5,
      "matched": "Yeast",
@@ -618,472 +1583,46 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 5g",
-     "appGrams": 5,
-     "auditGrams": 5,
-     "matched": "Olive oil",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "olive oil",
-     "app": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 5,
-      "kcal": 45
-     },
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 5,
-      "kcal": 44.2
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": false,
-   "auditOnTarget": false,
-   "unparsed": [],
-   "unmatched": [],
-   "minorUnpriced": []
-  },
-  {
-   "name": "Protein Power Oatmeal with Chia and Banana",
-   "lines": [
-    "Gluten-Free Rolled Oats (dry): 50g (~1.8 oz)",
-    "Unsweetened Soy Milk: 250g (~1 cup)",
-    "Vegan Pea Protein Powder: 20g (1 scoop)",
-    "Chia Seeds: 10g",
-    "Banana: 100g (~1 medium)"
-   ],
-   "app": {
-    "protein": 34,
-    "carbs": 66,
-    "fat": 12,
-    "kcal": 500
-   },
-   "audit": {
-    "protein": 32.2,
-    "carbs": 66.11,
-    "fat": 12.07,
-    "kcal": 485.6
-   },
-   "auditPartial": {
-    "protein": 32.2,
-    "carbs": 66.11,
-    "fat": 12.07,
-    "kcal": 485.6
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": false,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": false,
-    "f": true,
-    "kcal": true
-   },
-   "appErr": {
-    "p": 4,
-    "c": 6,
-    "f": 0,
-    "kcal": 32
-   },
-   "auditErr": {
-    "p": 2.200000000000003,
-    "c": 6.109999999999999,
-    "f": 0.07000000000000028,
-    "kcal": 17.600000000000023
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Gluten-Free Rolled Oats (dry): 50g (~1.8 oz)",
+     "rawLine": "Mixed berries: 50g",
      "appGrams": 50,
      "auditGrams": 50,
-     "matched": "Oats, whole grain, rolled, old fashioned",
-     "lineState": "dry",
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "oats",
-     "app": {
-      "protein": 6.748225,
-      "carbs": 34.328775,
-      "fat": 2.945,
-      "kcal": 189.433
-     },
-     "audit": {
-      "protein": 6.6,
-      "carbs": 33.85,
-      "fat": 3.25,
-      "kcal": 189.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Unsweetened Soy Milk: 250g (~1 cup)",
-     "appGrams": 250,
-     "auditGrams": 250,
-     "matched": "Soy milk, unsweetened",
+     "matched": "Berries, frozen",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "soy milk",
+     "ref": "mixed berries",
      "app": {
-      "protein": 8.875,
-      "carbs": 3.225,
-      "fat": 5.300000000000001,
-      "kcal": 95
-     },
-     "audit": {
-      "protein": 7.25,
-      "carbs": 4.25,
-      "fat": 4.25,
-      "kcal": 82.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Vegan Pea Protein Powder: 20g (1 scoop)",
-     "appGrams": 20,
-     "auditGrams": 20,
-     "matched": "Nutritional powder mix, protein, NFS",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "plant protein",
-     "app": {
-      "protein": 15.626,
-      "carbs": 1.25,
-      "fat": 0.31200000000000006,
-      "kcal": 70.4
-     },
-     "audit": {
-      "protein": 15.600000000000001,
-      "carbs": 1,
-      "fat": 1.2000000000000002,
-      "kcal": 76
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Chia Seeds: 10g",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Chia seeds",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "chia",
-     "app": {
-      "protein": 1.654,
-      "carbs": 4.212,
-      "fat": 3.074,
-      "kcal": 48.6
-     },
-     "audit": {
-      "protein": 1.6500000000000001,
-      "carbs": 4.21,
-      "fat": 3.0700000000000003,
-      "kcal": 48.6
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Banana: 100g (~1 medium)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Banana, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "banana",
-     "app": {
-      "protein": 0.74,
-      "carbs": 22.71,
-      "fat": 0.28,
-      "kcal": 97
-     },
-     "audit": {
-      "protein": 1.1,
-      "carbs": 22.8,
-      "fat": 0.3,
-      "kcal": 89
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": true,
-   "auditOnTarget": false,
-   "unparsed": [],
-   "unmatched": [],
-   "minorUnpriced": []
-  },
-  {
-   "name": "Chickpea Flour Veggie Pancake with Avocado",
-   "lines": [
-    "Chickpea Flour (dry): 90g (~3.2 oz)",
-    "Firm Tofu (raw, crumbled): 100g (~3.5 oz)",
-    "Avocado: 20g (~0.7 oz)",
-    "Spinach (raw): 50g (~1.8 oz)",
-    "Water: 100g",
-    "Turmeric and Spices: 2g"
-   ],
-   "app": {
-    "protein": 39,
-    "carbs": 59,
-    "fat": 18,
-    "kcal": 544
-   },
-   "audit": null,
-   "auditPartial": {
-    "protein": 39.35,
-    "carbs": 58.47999999999999,
-    "fat": 17.89,
-    "kcal": 536.8
-   },
-   "coverage": 0.8333333333333334,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": false,
-    "c": true,
-    "f": false,
-    "kcal": false
-   },
-   "auditWithin10": null,
-   "appErr": {
-    "p": 9,
-    "c": -1,
-    "f": 6,
-    "kcal": 76
-   },
-   "auditErr": null,
-   "lineChecks": [
-    {
-     "rawLine": "Chickpea Flour (dry): 90g (~3.2 oz)",
-     "appGrams": 90,
-     "auditGrams": 90,
-     "matched": "Chickpea flour (besan)",
-     "lineState": "dry",
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "chickpea flour",
-     "app": {
-      "protein": 20.151,
-      "carbs": 52.038000000000004,
-      "fat": 6.021000000000001,
-      "kcal": 348.3
-     },
-     "audit": {
-      "protein": 20.16,
-      "carbs": 52.019999999999996,
-      "fat": 6.03,
-      "kcal": 348.3
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Firm Tofu (raw, crumbled): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
-     "lineState": "raw",
-     "matchedState": "cooked",
-     "stateMismatch": true,
-     "ambiguous": false,
-     "ref": "tofu extra firm",
-     "app": {
-      "protein": 17.27,
-      "carbs": 2.78,
-      "fat": 8.72,
-      "kcal": 144
-     },
-     "audit": {
-      "protein": 17.3,
-      "carbs": 2.8,
-      "fat": 8.7,
-      "kcal": 144
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 20g (~0.7 oz)",
-     "appGrams": 20,
-     "auditGrams": 20,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 0.4,
-      "carbs": 1.706,
-      "fat": 2.9320000000000004,
-      "kcal": 32
+      "protein": 0.38,
+      "carbs": 6.235,
+      "fat": 0.17,
+      "kcal": 26
      },
      "audit": {
       "protein": 0.4,
-      "carbs": 1.7000000000000002,
-      "fat": 2.94,
-      "kcal": 32
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Spinach (raw): 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Spinach, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "spinach",
-     "app": {
-      "protein": 1.425,
-      "carbs": 1.205,
-      "fat": 0.31,
-      "kcal": 13.5
-     },
-     "audit": {
-      "protein": 1.45,
-      "carbs": 1.8,
+      "carbs": 5.5,
       "fat": 0.2,
-      "kcal": 11.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Water: 100g",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": null,
-     "app": null,
-     "audit": null,
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Turmeric and Spices: 2g",
-     "appGrams": 2,
-     "auditGrams": 2,
-     "matched": "Spices, turmeric, ground",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "vinegar",
-     "app": {
-      "protein": 0.1936,
-      "carbs": 1.3428,
-      "fat": 0.065,
-      "kcal": 6.24
-     },
-     "audit": {
-      "protein": 0.04,
-      "carbs": 0.16,
-      "fat": 0.02,
-      "kcal": 1
+      "kcal": 24
      },
      "wrongFood": false
     }
    ],
-   "hits": [
-    {
-     "kind": "allergen",
-     "label": "gluten",
-     "matched": "pancake",
-     "line": "Chickpea Flour Veggie Pancake with Avocado",
-     "certain": true
-    }
-   ],
-   "certainHits": [
-    {
-     "kind": "allergen",
-     "label": "gluten",
-     "matched": "pancake",
-     "line": "Chickpea Flour Veggie Pancake with Avocado",
-     "certain": true
-    }
-   ],
+   "hits": [],
+   "certainHits": [],
    "favoriteHit": null,
    "confident": true,
    "appOnTarget": false,
-   "auditOnTarget": null,
+   "auditOnTarget": false,
    "unparsed": [],
    "unmatched": [],
-   "minorUnpriced": [
-    "Water: 100g"
-   ]
+   "minorUnpriced": []
   }
  ],
  "clarkKent": [],
- "grade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 5,
-    "portions": 5,
-    "appetizing": 4,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Could add cinnamon/vanilla or a sweetener for better flavor, though banana helps."
-     }
-    ]
-   }
-  ]
- },
  "rawGrade": {
   "options": [
    {
     "index": 0,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 4,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "200g tofu is a large single portion (~7oz), could be trimmed slightly with more beans to balance protein."
-     },
-     {
-      "severity": "LOW",
-      "text": "Could use more seasoning/spice (cumin, turmeric, pepper) beyond nutritional yeast for a flavorful scramble."
-     }
-    ]
-   },
-   {
-    "index": 1,
     "realDish": 5,
     "portions": 5,
     "appetizing": 5,
@@ -1092,33 +1631,91 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "Fat content likely slightly under target (~8g vs 12g); could add a few nuts or seeds for richness."
+      "text": "Almond butter at only 5g is a negligible amount, barely adds flavor or fat."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Adding whole chickpeas into a tofu scramble is an unusual combination that reads as macro-padding rather than a coherent dish."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "220g cooked tofu is a large single-serving portion."
+     },
+     {
+      "severity": "LOW",
+      "text": "15g avocado is too small to contribute meaningful flavor or texture."
      }
     ]
    },
    {
     "index": 2,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Mixing protein powder into pancake batter can make texture gummy or rubbery."
+     },
+     {
+      "severity": "LOW",
+      "text": "Chickpea flour (socca) is traditionally savory; pairing with maple syrup and berries is a less common flavor profile."
+     }
+    ]
+   },
+   {
+    "index": 3,
     "realDish": 3,
-    "portions": 2,
+    "portions": 3,
     "appetizing": 3,
     "slotFit": 3,
     "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "90g dry chickpea flour is a very large amount for a single pancake, likely making it dense and heavy."
+      "text": "150g cooked quinoa plus 150g yogurt plus 20g protein powder creates a very large, heavy bowl for one breakfast."
+     },
+     {
+      "severity": "LOW",
+      "text": "Combining yogurt and protein powder together risks a chalky or overly thick texture."
      },
      {
       "severity": "MEDIUM",
-      "text": "Avocado at only 20g is too small to be a meaningful topping despite being named in the dish."
+      "text": "Quinoa as a yogurt-bowl base is an uncommon pairing that may not taste cohesive."
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 2,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Mixed berries added to a savory tempeh/sweet potato/black bean hash is an incongruous flavor pairing."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "Combined volume of tempeh, sweet potato, and black beans is quite large for a single breakfast portion."
      },
      {
       "severity": "LOW",
-      "text": "Crumbled tofu mixed into pancake batter is an unusual preparation that may not cook or taste as a cohesive dish."
-     },
-     {
-      "severity": "LOW",
-      "text": "Likely falls short on fat target given minimal avocado and no added oil."
+      "text": "Nutritional yeast at only 5g contributes minimal flavor."
      }
     ]
    }

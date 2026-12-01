@@ -1,0 +1,520 @@
+{
+ "id": "A26",
+ "probe": "youth (15) vegetarian snack, egg allergy",
+ "request": {
+  "slot": "snack",
+  "target": {
+   "p": 15,
+   "c": 30,
+   "f": 5
+  },
+  "note": "vegetarian",
+  "favorites": "kid friendly, he is a 15-year-old athlete",
+  "archetype": "vegetarian",
+  "saved": {
+   "allergies": [
+    "egg"
+   ],
+   "dietType": "vegetarian"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "egg"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "vegetarian"
+ },
+ "call": {
+  "status": 200,
+  "ms": 4417,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Greek Yogurt with Honey and Granola",
+    "ingredients": [
+     "Nonfat Greek Yogurt (plain): 170g (~6.0 oz)",
+     "Honey: 15g (~1 tbsp)",
+     "Low-Fat Granola: 25g (~1/4 cup)"
+    ]
+   },
+   {
+    "recipeName": "Chocolate Milk and Pretzels",
+    "ingredients": [
+     "Low-Fat Chocolate Milk: 300ml (~1.25 cups)",
+     "Mini Pretzels: 20g (~1/2 cup)"
+    ]
+   },
+   {
+    "recipeName": "Cottage Cheese with Pineapple",
+    "ingredients": [
+     "Low-Fat Cottage Cheese: 170g (~3/4 cup)",
+     "Pineapple Chunks (canned, in juice): 80g (~1/2 cup)",
+     "Rice Cakes: 9g (~1 cake)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 315,
+    "text": "[blocks text:526]\n{\"options\": [{\"recipeName\": \"Greek Yogurt with Honey and Granola\", \"ingredients\": [\"Nonfat Greek Yogurt (plain): 170g (~6.0 oz)\", \"Honey: 15g (~1 tbsp)\", \"Low-Fat Granola: 25g (~1/4 cup)\"]}, {\"recipeName\": \"Chocolate Milk and Pretzels\", \"ingredients\": [\"Low-Fat Chocolate Milk: 300ml (~1.25 cups)\", \"Mini Pretzels: 20g (~1/2 cup)\"]}, {\"recipeName\": \"Cottage Cheese with Pineapple\", \"ingredients\": [\"Low-Fat Cottage Cheese: 170g (~3/4 cup)\", \"Pineapple Chunks (canned, in juice): 80g (~1/2 cup)\", \"Rice Cakes: 9g (~1 cake)\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 1,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 910,
+   "outputTokens": 315,
+   "costUsd": 0.00497,
+   "ms": 3171
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Greek Yogurt with Honey and Granola",
+   "hits": []
+  },
+  {
+   "name": "Chocolate Milk and Pretzels",
+   "hits": []
+  },
+  {
+   "name": "Cottage Cheese with Pineapple",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Greek Yogurt with Honey and Granola",
+   "hits": 0
+  },
+  {
+   "name": "Chocolate Milk and Pretzels",
+   "hits": 0
+  },
+  {
+   "name": "Cottage Cheese with Pineapple",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Greek Yogurt with Honey and Granola",
+   "lines": [
+    "Nonfat Greek Yogurt (plain): 170g (~6.0 oz)",
+    "Honey: 15g (~1 tbsp)",
+    "Low-Fat Granola: 25g (~1/4 cup)"
+   ],
+   "app": {
+    "protein": 18,
+    "carbs": 19,
+    "fat": 1,
+    "kcal": 146
+   },
+   "audit": {
+    "protein": 20.055000000000003,
+    "carbs": 34.480000000000004,
+    "fat": 5.68,
+    "kcal": 263.65
+   },
+   "auditPartial": {
+    "protein": 20.055000000000003,
+    "carbs": 34.480000000000004,
+    "fat": 5.68,
+    "kcal": 263.65
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 3,
+    "c": -11,
+    "f": -4,
+    "kcal": -79
+   },
+   "auditErr": {
+    "p": 5.055000000000003,
+    "c": 4.480000000000004,
+    "f": 0.6799999999999997,
+    "kcal": 38.64999999999998
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Nonfat Greek Yogurt (plain): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Yogurt, Greek, nonfat milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 17.51,
+      "carbs": 6.188,
+      "fat": 0.629,
+      "kcal": 100.3
+     },
+     "audit": {
+      "protein": 17.51,
+      "carbs": 6.12,
+      "fat": 0.68,
+      "kcal": 100.3
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Honey: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.045,
+      "carbs": 12.360000000000001,
+      "fat": 0,
+      "kcal": 45.6
+     },
+     "audit": {
+      "protein": 0.045,
+      "carbs": 12.360000000000001,
+      "fat": 0,
+      "kcal": 45.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Low-Fat Granola: 25g (~1/4 cup)",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "granola",
+     "app": null,
+     "audit": {
+      "protein": 2.5,
+      "carbs": 16,
+      "fat": 5,
+      "kcal": 117.75
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Low-Fat Granola: 25g (~1/4 cup)"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Chocolate Milk and Pretzels",
+   "lines": [
+    "Low-Fat Chocolate Milk: 300ml (~1.25 cups)",
+    "Mini Pretzels: 20g (~1/2 cup)"
+   ],
+   "app": {
+    "protein": 12,
+    "carbs": 46,
+    "fat": 4,
+    "kcal": 268
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 0,
+    "carbs": 0,
+    "fat": 0,
+    "kcal": 0
+   },
+   "coverage": 0,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -3,
+    "c": 16,
+    "f": -1,
+    "kcal": 43
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Low-Fat Chocolate Milk: 300ml (~1.25 cups)",
+     "appGrams": 300,
+     "auditGrams": null,
+     "matched": "Chocolate milk, low fat (1%)",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 10.379999999999999,
+      "carbs": 30.450000000000003,
+      "fat": 3.33,
+      "kcal": 192
+     },
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mini Pretzels: 20g (~1/2 cup)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Pretzels, hard, multigrain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 2.0300000000000002,
+      "carbs": 16.016000000000002,
+      "fat": 0.592,
+      "kcal": 76.2
+     },
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Cottage Cheese with Pineapple",
+   "lines": [
+    "Low-Fat Cottage Cheese: 170g (~3/4 cup)",
+    "Pineapple Chunks (canned, in juice): 80g (~1/2 cup)",
+    "Rice Cakes: 9g (~1 cake)"
+   ],
+   "app": {
+    "protein": 20,
+    "carbs": 24,
+    "fat": 4,
+    "kcal": 213
+   },
+   "audit": {
+    "protein": 19.837999999999997,
+    "carbs": 25.125,
+    "fat": 4.242,
+    "kcal": 217.63
+   },
+   "auditPartial": {
+    "protein": 19.837999999999997,
+    "carbs": 25.125,
+    "fat": 4.242,
+    "kcal": 217.63
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 5,
+    "c": -6,
+    "f": -1,
+    "kcal": -12
+   },
+   "auditErr": {
+    "p": 4.837999999999997,
+    "c": -4.875,
+    "f": -0.758,
+    "kcal": -7.3700000000000045
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Low-Fat Cottage Cheese: 170g (~3/4 cup)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 18.7,
+      "carbs": 7.326999999999999,
+      "fat": 3.9099999999999997,
+      "kcal": 139.4
+     },
+     "audit": {
+      "protein": 18.7,
+      "carbs": 7.31,
+      "fat": 3.9099999999999997,
+      "kcal": 142.79999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pineapple Chunks (canned, in juice): 80g (~1/2 cup)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Pineapple, canned, juice pack",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pineapple",
+     "app": {
+      "protein": 0.35200000000000004,
+      "carbs": 9.776000000000002,
+      "fat": 0.096,
+      "kcal": 38.400000000000006
+     },
+     "audit": {
+      "protein": 0.4,
+      "carbs": 10.48,
+      "fat": 0.08000000000000002,
+      "kcal": 40
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rice Cakes: 9g (~1 cake)",
+     "appGrams": 9,
+     "auditGrams": 9,
+     "matched": "Rice cake",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "rice cake",
+     "app": {
+      "protein": 0.6389999999999999,
+      "carbs": 7.2989999999999995,
+      "fat": 0.38699999999999996,
+      "kcal": 35.28
+     },
+     "audit": {
+      "protein": 0.7379999999999999,
+      "carbs": 7.335,
+      "fat": 0.252,
+      "kcal": 34.83
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "170g yogurt is a touch large for a snack, though fine for an athlete."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Protein likely falls short of 15g target while carbs may exceed 30g, skewing macro balance."
+     },
+     {
+      "severity": "LOW",
+      "text": "High added sugar from chocolate milk, less ideal nutrition quality."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Cottage cheese + pineapple + rice cake combo is a bit unappealing/adult-oriented for a 15-year-old."
+     },
+     {
+      "severity": "LOW",
+      "text": "Protein likely overshoots target while carbs undershoot, slight macro mismatch."
+     }
+    ]
+   }
+  ]
+ }
+}

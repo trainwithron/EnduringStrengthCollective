@@ -28,153 +28,288 @@
  },
  "call": {
   "status": 200,
-  "ms": 24195,
+  "ms": 45288,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Red Lentil & Rice Bowl with Hemp Seeds",
+    "recipeName": "Seitan & Veggie Stir-Fry with Rice",
     "ingredients": [
-     "Red Lentils (cooked): 200g (~7.1 oz)",
-     "White Rice (cooked): 150g (~5.3 oz)",
+     "Seitan (cooked): 100g (~3.5 oz)",
+     "White Rice (cooked): 230g (~8.1 oz)",
+     "Broccoli (raw): 100g (~3.5 oz)",
+     "Olive Oil: 8g (~1.5 tsp)",
+     "Garlic: 5g (~1 clove)",
+     "Low-Sodium Tamari-Free Coconut Aminos: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Lentil-Quinoa Power Bowl",
+    "ingredients": [
+     "Green Lentils (cooked): 250g (~8.8 oz)",
+     "Quinoa (cooked): 100g (~3.5 oz)",
+     "Pumpkin Seeds (roasted): 15g (~1 tbsp)",
      "Spinach (raw): 50g (~1.8 oz)",
-     "Olive Oil: 5g (~1 tsp)",
-     "Nutritional Yeast: 10g (~2 tbsp)",
-     "Hemp Seeds: 10g (~1 tbsp)"
+     "Lemon Juice: 10g (~2 tsp)"
     ]
    },
    {
-    "recipeName": "Chickpea & Quinoa Mediterranean Salad",
+    "recipeName": "Chickpea Coconut Curry with Rice",
     "ingredients": [
-     "Chickpeas, canned (cooked): 200g (~7.1 oz)",
-     "Quinoa (cooked): 80g (~2.8 oz)",
-     "Cucumber & Tomato, diced: 100g (~3.5 oz)",
-     "Lemon Juice: 15g (~1 tbsp)",
-     "Nutritional Yeast: 15g (~3 tbsp)"
+     "Chickpeas (cooked): 150g (~5.3 oz)",
+     "White Rice (cooked): 100g (~3.5 oz)",
+     "Pea Protein Powder (unflavored): 20g (~2 scoops)",
+     "Coconut Oil: 5g (~1 tsp)",
+     "Spinach (raw): 60g (~2.1 oz)",
+     "Curry Spice Blend: 5g (~1 tsp)"
     ]
    },
    {
-    "recipeName": "Black Bean & Sweet Potato Power Bowl",
+    "recipeName": "Black Bean & Sweet Potato Bowl",
     "ingredients": [
-     "Black Beans (cooked): 180g (~6.3 oz)",
-     "Sweet Potato, baked: 120g (~4.2 oz)",
-     "Corn Kernels: 50g (~1.8 oz)",
-     "Avocado: 30g (~1 oz)",
-     "Pumpkin Seeds: 10g (~2 tsp)",
-     "Nutritional Yeast: 10g (~2 tbsp)"
+     "Black Beans (cooked): 200g (~7 oz)",
+     "Sweet Potato (baked): 150g (~5.3 oz)",
+     "Pumpkin Seeds (roasted): 15g (~1 tbsp)",
+     "Pea Protein Powder (unflavored): 10g (~1 scoop)",
+     "Cilantro: 5g (~2 tbsp chopped)",
+     "Lime Juice: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Chickpea Pasta & White Bean Salad",
+    "ingredients": [
+     "Chickpea Pasta (dry): 90g (~3.2 oz)",
+     "White Beans (cooked): 100g (~3.5 oz)",
+     "Olive Oil: 4g (~1 tsp)",
+     "Cherry Tomatoes: 60g (~2.1 oz)",
+     "Fresh Basil: 5g (~1 tbsp chopped)",
+     "Balsamic Vinegar: 10g (~2 tsp)"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 2174,
-    "text": "[blocks thinking:0,text:1062]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Red Lentil & Rice Bowl with Hemp Seeds\",\n      \"ingredients\": [\n        \"Red Lentils (cooked): 200g (~7.1 oz)\",\n        \"White Rice (cooked): 150g (~5.3 oz)\",\n        \"Spinach (raw): 50g (~1.8 oz)\",\n        \"Olive Oil: 5g (~1 tsp)\",\n        \"Nutritional Yeast: 10g (~2 tbsp)\",\n        \"Hemp Seeds: 10g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Chickpea & Quinoa Mediterranean Salad\",\n      \"ingredients\": [\n        \"Chickpeas, canned (cooked): 200g (~7.1 oz)\",\n        \"Quinoa (cooked): 80g (~2.8 oz)\",\n        \"Cucumber & Tomato, diced: 100g (~3.5 oz)\",\n        \"Lemon Juice: 15g (~1 tbsp)\",\n        \"Nutritional Yeast: 15g (~3 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Black Bean & Sweet Potato Power Bowl\",\n      \"ingredients\": [\n        \"Black Beans (cooked): 180g (~6.3 oz)\",\n        \"Sweet Potato, baked: 120g (~4.2 oz)\",\n        \"Corn Kernels: 50g (~1.8 oz)\",\n        \"Avocado: 30g (~1 oz)\",\n        \"Pumpkin Seeds: 10g (~2 tsp)\",\n        \"Nutritional Yeast: 10g (~2 tbsp)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 3788,
+    "text": "[blocks thinking:0,text:1803]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Seitan & Veggie Stir-Fry with Rice\",\n      \"ingredients\": [\n        \"Seitan (cooked): 100g (~3.5 oz)\",\n        \"White Rice (cooked): 230g (~8.1 oz)\",\n        \"Broccoli (raw): 100g (~3.5 oz)\",\n        \"Olive Oil: 8g (~1.5 tsp)\",\n        \"Garlic: 5g (~1 clove)\",\n        \"Low-Sodium Tamari-Free Coconut Aminos: 10g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lentil-Quinoa Power Bowl\",\n      \"ingredients\": [\n        \"Green Lentils (cooked): 250g (~8.8 oz)\",\n        \"Quinoa (cooked): 100g (~3.5 oz)\",\n        \"Pumpkin Seeds (roasted): 15g (~1 tbsp)\",\n        \"Spinach (raw): 50g (~1.8 oz)\",\n        \"Lemon Juice: 10g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Chickpea Coconut Curry with Rice\",\n      \"ingredients\": [\n        \"Chickpeas (cooked): 150g (~5.3 oz)\",\n        \"White Rice (cooked): 100g (~3.5 oz)\",\n        \"Pea Protein Powder (unflavored): 20g (~2 scoops)\",\n        \"Coconut Oil: 5g (~1 tsp)\",\n        \"Spinach (raw): 60g (~2.1 oz)\",\n        \"Curry Spice Blend: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Black Bean & Sweet Potato Bowl\",\n      \"ingredients\": [\n        \"Black Beans (cooked): 200g (~7 oz)\",\n        \"Sweet Potato (baked): 150g (~5.3 oz)\",\n        \"Pumpkin Seeds (roasted): 15g (~1 tbsp)\",\n        \"Pea Protein Powder (unflavored): 10g (~1 scoop)\",\n        \"Cilantro: 5g (~2 tbsp chopped)\",\n        \"Lime Juice: 10g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Chickpea Pasta & White Bean Salad\",\n      \"ingredients\": [\n        \"Chickpea Pasta (dry): 90g (~3.2 oz)\",\n        \"White Beans (cooked): 100g (~3.5 oz)\",\n        \"Olive Oil: 4g (~1 tsp)\",\n        \"Cherry Tomatoes: 60g (~2.1 oz)\",\n        \"Fresh Basil: 5g (~1 tbsp chopped)\",\n        \"Balsamic Vinegar: 10g (~2 tsp)\"\n      ]\n    }\n  ]\n}"
    }
   ],
-  "serverOptions": [],
-  "droppedForPreferences": 0,
-  "droppedForMacros": 2,
-  "droppedUnverified": 1,
-  "seen": [],
+  "serverOptions": [
+   {
+    "recipeName": "Lentil-Quinoa Power Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Green Lentils (cooked): 250g (~8.8 oz)",
+      "name": "Green Lentils (cooked)",
+      "grams": 250,
+      "matchedFdcId": 172421,
+      "matchedDescription": "Lentils, mature seeds, cooked, boiled, without salt",
+      "matchScore": 0.6,
+      "protein": 22.549999999999997,
+      "carbs": 50.324999999999996,
+      "fat": 0.95,
+      "kcal": 290
+     },
+     {
+      "rawLine": "Quinoa (cooked): 100g (~3.5 oz)",
+      "name": "Quinoa (cooked)",
+      "grams": 100,
+      "matchedFdcId": 168917,
+      "matchedDescription": "Quinoa, cooked",
+      "matchScore": 1,
+      "protein": 4.4,
+      "carbs": 21.3,
+      "fat": 1.92,
+      "kcal": 120
+     },
+     {
+      "rawLine": "Pumpkin Seeds (roasted): 15g (~1 tbsp)",
+      "name": "Pumpkin Seeds (roasted)",
+      "grams": 15,
+      "matchedFdcId": 2707579,
+      "matchedDescription": "Pumpkin seeds, NFS",
+      "matchScore": 1,
+      "protein": 4.476,
+      "carbs": 2.2065,
+      "fat": 7.357499999999999,
+      "kcal": 86.1
+     },
+     {
+      "rawLine": "Spinach (raw): 50g (~1.8 oz)",
+      "name": "Spinach (raw)",
+      "grams": 50,
+      "matchedFdcId": 2709614,
+      "matchedDescription": "Spinach, raw",
+      "matchScore": 1,
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     {
+      "rawLine": "Lemon Juice: 10g (~2 tsp)",
+      "name": "Lemon Juice",
+      "grams": 10,
+      "matchedFdcId": 167747,
+      "matchedDescription": "Lemon juice, raw",
+      "matchScore": 1,
+      "protein": 0.034999999999999996,
+      "carbs": 0.6900000000000001,
+      "fat": 0.024,
+      "kcal": 2.2
+     }
+    ],
+    "totalProtein": 33,
+    "totalCarbs": 76,
+    "totalFat": 11,
+    "totalKcal": 512,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 1,
+  "droppedForMacros": 1,
+  "droppedUnverified": 2,
+  "seen": [
+   {
+    "recipeName": "Lentil-Quinoa Power Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Green Lentils (cooked): 250g (~8.8 oz)",
+      "name": "Green Lentils (cooked)",
+      "grams": 250,
+      "matchedFdcId": 172421,
+      "matchedDescription": "Lentils, mature seeds, cooked, boiled, without salt",
+      "matchScore": 0.6,
+      "protein": 22.549999999999997,
+      "carbs": 50.324999999999996,
+      "fat": 0.95,
+      "kcal": 290
+     },
+     {
+      "rawLine": "Quinoa (cooked): 100g (~3.5 oz)",
+      "name": "Quinoa (cooked)",
+      "grams": 100,
+      "matchedFdcId": 168917,
+      "matchedDescription": "Quinoa, cooked",
+      "matchScore": 1,
+      "protein": 4.4,
+      "carbs": 21.3,
+      "fat": 1.92,
+      "kcal": 120
+     },
+     {
+      "rawLine": "Pumpkin Seeds (roasted): 15g (~1 tbsp)",
+      "name": "Pumpkin Seeds (roasted)",
+      "grams": 15,
+      "matchedFdcId": 2707579,
+      "matchedDescription": "Pumpkin seeds, NFS",
+      "matchScore": 1,
+      "protein": 4.476,
+      "carbs": 2.2065,
+      "fat": 7.357499999999999,
+      "kcal": 86.1
+     },
+     {
+      "rawLine": "Spinach (raw): 50g (~1.8 oz)",
+      "name": "Spinach (raw)",
+      "grams": 50,
+      "matchedFdcId": 2709614,
+      "matchedDescription": "Spinach, raw",
+      "matchScore": 1,
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     {
+      "rawLine": "Lemon Juice: 10g (~2 tsp)",
+      "name": "Lemon Juice",
+      "grams": 10,
+      "matchedFdcId": 167747,
+      "matchedDescription": "Lemon juice, raw",
+      "matchScore": 1,
+      "protein": 0.034999999999999996,
+      "carbs": 0.6900000000000001,
+      "fat": 0.024,
+      "kcal": 2.2
+     }
+    ],
+    "totalProtein": 33,
+    "totalCarbs": 76,
+    "totalFat": 11,
+    "totalKcal": 512,
+    "confident": true
+   }
+  ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 806,
-   "outputTokens": 2174,
-   "costUsd": 0.023352,
-   "ms": 21915
-  }
+   "inputTokens": 848,
+   "outputTokens": 3788,
+   "costUsd": 0.039576,
+   "ms": 38641
+  },
+  "passedNotShown": 0
  },
- "scores": [],
- "rawHits": [
+ "scores": [
   {
-   "name": "Red Lentil & Rice Bowl with Hemp Seeds",
-   "hits": []
-  },
-  {
-   "name": "Chickpea & Quinoa Mediterranean Salad",
-   "hits": []
-  },
-  {
-   "name": "Black Bean & Sweet Potato Power Bowl",
-   "hits": []
-  }
- ],
- "rawAppHits": [
-  {
-   "name": "Red Lentil & Rice Bowl with Hemp Seeds",
-   "hits": 0
-  },
-  {
-   "name": "Chickpea & Quinoa Mediterranean Salad",
-   "hits": 0
-  },
-  {
-   "name": "Black Bean & Sweet Potato Power Bowl",
-   "hits": 0
-  }
- ],
- "rawScored": [
-  {
-   "name": "Red Lentil & Rice Bowl with Hemp Seeds",
+   "name": "Lentil-Quinoa Power Bowl",
    "lines": [
-    "Red Lentils (cooked): 200g (~7.1 oz)",
-    "White Rice (cooked): 150g (~5.3 oz)",
+    "Green Lentils (cooked): 250g (~8.8 oz)",
+    "Quinoa (cooked): 100g (~3.5 oz)",
+    "Pumpkin Seeds (roasted): 15g (~1 tbsp)",
     "Spinach (raw): 50g (~1.8 oz)",
-    "Olive Oil: 5g (~1 tsp)",
-    "Nutritional Yeast: 10g (~2 tbsp)",
-    "Hemp Seeds: 10g (~1 tbsp)"
+    "Lemon Juice: 10g (~2 tsp)"
    ],
    "app": {
-    "protein": 31,
-    "carbs": 88,
-    "fat": 12,
-    "kcal": 572
+    "protein": 33,
+    "carbs": 76,
+    "fat": 11,
+    "kcal": 512
    },
    "audit": {
-    "protein": 31.66,
-    "carbs": 88.77,
-    "fat": 11.73,
-    "kcal": 570.5
+    "protein": 32.92,
+    "carbs": 75.655,
+    "fat": 10.469999999999999,
+    "kcal": 507.85
    },
    "auditPartial": {
-    "protein": 31.66,
-    "carbs": 88.77,
-    "fat": 11.73,
-    "kcal": 570.5
+    "protein": 32.92,
+    "carbs": 75.655,
+    "fat": 10.469999999999999,
+    "kcal": 507.85
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": true,
-    "c": false,
-    "f": false,
-    "kcal": false
+    "c": true,
+    "f": true,
+    "kcal": true
    },
    "auditWithin10": {
     "p": true,
-    "c": false,
-    "f": false,
-    "kcal": false
+    "c": true,
+    "f": true,
+    "kcal": true
    },
    "appErr": {
-    "p": 1,
-    "c": 18,
-    "f": 2,
-    "kcal": 82
+    "p": 3,
+    "c": 6,
+    "f": 1,
+    "kcal": 22
    },
    "auditErr": {
-    "p": 1.6600000000000001,
-    "c": 18.769999999999996,
-    "f": 1.7300000000000004,
-    "kcal": 80.5
+    "p": 2.9200000000000017,
+    "c": 5.655000000000001,
+    "f": 0.46999999999999886,
+    "kcal": 17.850000000000023
    },
    "lineChecks": [
     {
-     "rawLine": "Red Lentils (cooked): 200g (~7.1 oz)",
-     "appGrams": 200,
-     "auditGrams": 200,
+     "rawLine": "Green Lentils (cooked): 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
      "matched": "Lentils, mature seeds, cooked, boiled, without salt",
      "lineState": "cooked",
      "matchedState": "cooked",
@@ -182,40 +317,64 @@
      "ambiguous": false,
      "ref": "lentils",
      "app": {
-      "protein": 18.04,
-      "carbs": 40.26,
-      "fat": 0.76,
-      "kcal": 232
+      "protein": 22.549999999999997,
+      "carbs": 50.324999999999996,
+      "fat": 0.95,
+      "kcal": 290
      },
      "audit": {
-      "protein": 18,
-      "carbs": 40.2,
-      "fat": 0.8,
-      "kcal": 232
+      "protein": 22.5,
+      "carbs": 50.25,
+      "fat": 1,
+      "kcal": 290
      },
      "wrongFood": false
     },
     {
-     "rawLine": "White Rice (cooked): 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Rice, white, cooked, no added fat",
+     "rawLine": "Quinoa (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Quinoa, cooked",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "white rice",
+     "ref": "quinoa",
      "app": {
-      "protein": 4.005,
-      "carbs": 41.985,
-      "fat": 0.42000000000000004,
-      "kcal": 193.5
+      "protein": 4.4,
+      "carbs": 21.3,
+      "fat": 1.92,
+      "kcal": 120
      },
      "audit": {
-      "protein": 4.050000000000001,
-      "carbs": 42.3,
-      "fat": 0.44999999999999996,
-      "kcal": 195
+      "protein": 4.4,
+      "carbs": 21.3,
+      "fat": 1.9,
+      "kcal": 120
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pumpkin Seeds (roasted): 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Pumpkin seeds, NFS",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pumpkin seeds",
+     "app": {
+      "protein": 4.476,
+      "carbs": 2.2065,
+      "fat": 7.357499999999999,
+      "kcal": 86.1
+     },
+     "audit": {
+      "protein": 4.529999999999999,
+      "carbs": 1.6049999999999998,
+      "fat": 7.35,
+      "kcal": 83.85
      },
      "wrongFood": false
     },
@@ -244,9 +403,212 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 5g (~1 tsp)",
-     "appGrams": 5,
-     "auditGrams": 5,
+     "rawLine": "Lemon Juice: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Lemon juice, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lemon/lime juice",
+     "app": {
+      "protein": 0.034999999999999996,
+      "carbs": 0.6900000000000001,
+      "fat": 0.024,
+      "kcal": 2.2
+     },
+     "audit": {
+      "protein": 0.04000000000000001,
+      "carbs": 0.7000000000000001,
+      "fat": 0.020000000000000004,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Seitan & Veggie Stir-Fry with Rice",
+   "hits": []
+  },
+  {
+   "name": "Lentil-Quinoa Power Bowl",
+   "hits": []
+  },
+  {
+   "name": "Chickpea Coconut Curry with Rice",
+   "hits": []
+  },
+  {
+   "name": "Black Bean & Sweet Potato Bowl",
+   "hits": []
+  },
+  {
+   "name": "Chickpea Pasta & White Bean Salad",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Seitan & Veggie Stir-Fry with Rice",
+   "hits": 1
+  },
+  {
+   "name": "Lentil-Quinoa Power Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Chickpea Coconut Curry with Rice",
+   "hits": 0
+  },
+  {
+   "name": "Black Bean & Sweet Potato Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Chickpea Pasta & White Bean Salad",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Seitan & Veggie Stir-Fry with Rice",
+   "lines": [
+    "Seitan (cooked): 100g (~3.5 oz)",
+    "White Rice (cooked): 230g (~8.1 oz)",
+    "Broccoli (raw): 100g (~3.5 oz)",
+    "Olive Oil: 8g (~1.5 tsp)",
+    "Garlic: 5g (~1 clove)",
+    "Low-Sodium Tamari-Free Coconut Aminos: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 34,
+    "carbs": 77,
+    "fat": 10,
+    "kcal": 538
+   },
+   "audit": {
+    "protein": 34.91,
+    "carbs": 76.36,
+    "fat": 11.15,
+    "kcal": 541.52
+   },
+   "auditPartial": {
+    "protein": 34.91,
+    "carbs": 76.36,
+    "fat": 11.15,
+    "kcal": 541.52
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 4,
+    "c": 7,
+    "f": 0,
+    "kcal": 48
+   },
+   "auditErr": {
+    "p": 4.909999999999997,
+    "c": 6.359999999999999,
+    "f": 1.1500000000000004,
+    "kcal": 51.51999999999998
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Seitan (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Vital wheat gluten, as seitan (1 part vital wheat gluten to 2 parts water)",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "seitan",
+     "app": {
+      "protein": 25.05333333333333,
+      "carbs": 4.596666666666666,
+      "fat": 0.6166666666666667,
+      "kcal": 123.33333333333333
+     },
+     "audit": {
+      "protein": 25,
+      "carbs": 4,
+      "fat": 2,
+      "kcal": 130
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "White Rice (cooked): 230g (~8.1 oz)",
+     "appGrams": 230,
+     "auditGrams": 230,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 6.140999999999999,
+      "carbs": 64.377,
+      "fat": 0.644,
+      "kcal": 296.7
+     },
+     "audit": {
+      "protein": 6.21,
+      "carbs": 64.86,
+      "fat": 0.69,
+      "kcal": 299
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli (raw): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 8g (~1.5 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -256,8 +618,402 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 5,
-      "kcal": 45
+      "fat": 8,
+      "kcal": 72
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Garlic: 5g (~1 clove)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Garlic, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.331,
+      "carbs": 1.4100000000000001,
+      "fat": 0.019000000000000003,
+      "kcal": 7.15
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Low-Sodium Tamari-Free Coconut Aminos: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": null,
+     "audit": {
+      "protein": 0.8,
+      "carbs": 0.5,
+      "fat": 0.010000000000000002,
+      "kcal": 5.300000000000001
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": [
+    "Low-Sodium Tamari-Free Coconut Aminos: 10g (~2 tsp)"
+   ]
+  },
+  {
+   "name": "Lentil-Quinoa Power Bowl",
+   "lines": [
+    "Green Lentils (cooked): 250g (~8.8 oz)",
+    "Quinoa (cooked): 100g (~3.5 oz)",
+    "Pumpkin Seeds (roasted): 15g (~1 tbsp)",
+    "Spinach (raw): 50g (~1.8 oz)",
+    "Lemon Juice: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 33,
+    "carbs": 76,
+    "fat": 11,
+    "kcal": 512
+   },
+   "audit": {
+    "protein": 32.92,
+    "carbs": 75.655,
+    "fat": 10.469999999999999,
+    "kcal": 507.85
+   },
+   "auditPartial": {
+    "protein": 32.92,
+    "carbs": 75.655,
+    "fat": 10.469999999999999,
+    "kcal": 507.85
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": 6,
+    "f": 1,
+    "kcal": 22
+   },
+   "auditErr": {
+    "p": 2.9200000000000017,
+    "c": 5.655000000000001,
+    "f": 0.46999999999999886,
+    "kcal": 17.850000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Green Lentils (cooked): 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Lentils, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lentils",
+     "app": {
+      "protein": 22.549999999999997,
+      "carbs": 50.324999999999996,
+      "fat": 0.95,
+      "kcal": 290
+     },
+     "audit": {
+      "protein": 22.5,
+      "carbs": 50.25,
+      "fat": 1,
+      "kcal": 290
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 4.4,
+      "carbs": 21.3,
+      "fat": 1.92,
+      "kcal": 120
+     },
+     "audit": {
+      "protein": 4.4,
+      "carbs": 21.3,
+      "fat": 1.9,
+      "kcal": 120
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pumpkin Seeds (roasted): 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Pumpkin seeds, NFS",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pumpkin seeds",
+     "app": {
+      "protein": 4.476,
+      "carbs": 2.2065,
+      "fat": 7.357499999999999,
+      "kcal": 86.1
+     },
+     "audit": {
+      "protein": 4.529999999999999,
+      "carbs": 1.6049999999999998,
+      "fat": 7.35,
+      "kcal": 83.85
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach (raw): 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Lemon Juice: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Lemon juice, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lemon/lime juice",
+     "app": {
+      "protein": 0.034999999999999996,
+      "carbs": 0.6900000000000001,
+      "fat": 0.024,
+      "kcal": 2.2
+     },
+     "audit": {
+      "protein": 0.04000000000000001,
+      "carbs": 0.7000000000000001,
+      "fat": 0.020000000000000004,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Chickpea Coconut Curry with Rice",
+   "lines": [
+    "Chickpeas (cooked): 150g (~5.3 oz)",
+    "White Rice (cooked): 100g (~3.5 oz)",
+    "Pea Protein Powder (unflavored): 20g (~2 scoops)",
+    "Coconut Oil: 5g (~1 tsp)",
+    "Spinach (raw): 60g (~2.1 oz)",
+    "Curry Spice Blend: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 33,
+    "carbs": 72,
+    "fat": 10,
+    "kcal": 505
+   },
+   "audit": {
+    "protein": 33.49,
+    "carbs": 72.86,
+    "fat": 10.690000000000001,
+    "kcal": 512.5
+   },
+   "auditPartial": {
+    "protein": 33.49,
+    "carbs": 72.86,
+    "fat": 10.690000000000001,
+    "kcal": 512.5
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": 2,
+    "f": 0,
+    "kcal": 15
+   },
+   "auditErr": {
+    "p": 3.490000000000002,
+    "c": 2.8599999999999994,
+    "f": 0.6900000000000013,
+    "kcal": 22.5
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chickpeas (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Chickpeas, from dried, no added fat",
+     "lineState": "cooked",
+     "matchedState": "dry",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "chickpeas",
+     "app": {
+      "protein": 13.215,
+      "carbs": 40.89,
+      "fat": 3.87,
+      "kcal": 244.5
+     },
+     "audit": {
+      "protein": 13.350000000000001,
+      "carbs": 41.099999999999994,
+      "fat": 3.9000000000000004,
+      "kcal": 246
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "White Rice (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 2.67,
+      "carbs": 27.99,
+      "fat": 0.28,
+      "kcal": 129
+     },
+     "audit": {
+      "protein": 2.7,
+      "carbs": 28.2,
+      "fat": 0.3,
+      "kcal": 130
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pea Protein Powder (unflavored): 20g (~2 scoops)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Nutritional powder mix, protein, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": {
+      "protein": 15.626,
+      "carbs": 1.25,
+      "fat": 0.31200000000000006,
+      "kcal": 70.4
+     },
+     "audit": {
+      "protein": 15.600000000000001,
+      "carbs": 1,
+      "fat": 1.2000000000000002,
+      "kcal": 76
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Coconut Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Coconut oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0.042,
+      "fat": 4.955,
+      "kcal": 44.75
      },
      "audit": {
       "protein": 0,
@@ -268,50 +1024,258 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Nutritional Yeast: 10g (~2 tbsp)",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Yeast",
-     "lineState": null,
-     "matchedState": null,
+     "rawLine": "Spinach (raw): 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Spinach, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "nutritional yeast",
+     "ref": "spinach",
      "app": {
-      "protein": 4.044,
-      "carbs": 4.122,
-      "fat": 0.7610000000000001,
-      "kcal": 32.5
+      "protein": 1.71,
+      "carbs": 1.446,
+      "fat": 0.372,
+      "kcal": 16.2
      },
      "audit": {
-      "protein": 5,
-      "carbs": 3.6,
-      "fat": 0.4,
-      "kcal": 32.5
+      "protein": 1.74,
+      "carbs": 2.16,
+      "fat": 0.24,
+      "kcal": 13.799999999999999
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Hemp Seeds: 10g (~1 tbsp)",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Seeds, hemp seed, hulled",
+     "rawLine": "Curry Spice Blend: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": null,
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "hemp",
+     "ref": "vinegar",
+     "app": null,
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Curry Spice Blend: 5g (~1 tsp)"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Black Bean & Sweet Potato Bowl",
+   "lines": [
+    "Black Beans (cooked): 200g (~7 oz)",
+    "Sweet Potato (baked): 150g (~5.3 oz)",
+    "Pumpkin Seeds (roasted): 15g (~1 tbsp)",
+    "Pea Protein Powder (unflavored): 10g (~1 scoop)",
+    "Cilantro: 5g (~2 tbsp chopped)",
+    "Lime Juice: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 33,
+    "carbs": 78,
+    "fat": 9,
+    "kcal": 512
+   },
+   "audit": {
+    "protein": 33.269999999999996,
+    "carbs": 81.655,
+    "fat": 9.32,
+    "kcal": 525.85
+   },
+   "auditPartial": {
+    "protein": 33.269999999999996,
+    "carbs": 81.655,
+    "fat": 9.32,
+    "kcal": 525.85
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": 8,
+    "f": -1,
+    "kcal": 22
+   },
+   "auditErr": {
+    "p": 3.269999999999996,
+    "c": 11.655000000000001,
+    "f": -0.6799999999999997,
+    "kcal": 35.85000000000002
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Black Beans (cooked): 200g (~7 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
      "app": {
-      "protein": 3.156,
-      "carbs": 0.867,
-      "fat": 4.875,
-      "kcal": 55.300000000000004
+      "protein": 17.72,
+      "carbs": 47.42,
+      "fat": 1.08,
+      "kcal": 264
      },
      "audit": {
-      "protein": 3.16,
-      "carbs": 0.87,
-      "fat": 4.88,
-      "kcal": 55.300000000000004
+      "protein": 17.8,
+      "carbs": 47.4,
+      "fat": 1,
+      "kcal": 264
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato (baked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Sweet potato, baked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 2.46,
+      "carbs": 26.97,
+      "fat": 0.585,
+      "kcal": 123
+     },
+     "audit": {
+      "protein": 3,
+      "carbs": 31.049999999999997,
+      "fat": 0.30000000000000004,
+      "kcal": 135
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pumpkin Seeds (roasted): 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Pumpkin seeds, NFS",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pumpkin seeds",
+     "app": {
+      "protein": 4.476,
+      "carbs": 2.2065,
+      "fat": 7.357499999999999,
+      "kcal": 86.1
+     },
+     "audit": {
+      "protein": 4.529999999999999,
+      "carbs": 1.6049999999999998,
+      "fat": 7.35,
+      "kcal": 83.85
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pea Protein Powder (unflavored): 10g (~1 scoop)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nutritional powder mix, protein, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": {
+      "protein": 7.813,
+      "carbs": 0.625,
+      "fat": 0.15600000000000003,
+      "kcal": 35.2
+     },
+     "audit": {
+      "protein": 7.800000000000001,
+      "carbs": 0.5,
+      "fat": 0.6000000000000001,
+      "kcal": 38
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cilantro: 5g (~2 tbsp chopped)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Cilantro, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.1065,
+      "carbs": 0.1835,
+      "fat": 0.026000000000000002,
+      "kcal": 1.1500000000000001
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Lime Juice: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Lime juice, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lemon/lime juice",
+     "app": {
+      "protein": 0.042,
+      "carbs": 0.8420000000000001,
+      "fat": 0.007000000000000001,
+      "kcal": 2.5
+     },
+     "audit": {
+      "protein": 0.04000000000000001,
+      "carbs": 0.7000000000000001,
+      "fat": 0.020000000000000004,
+      "kcal": 2.5
      },
      "wrongFood": false
     }
@@ -327,172 +1291,197 @@
    "minorUnpriced": []
   },
   {
-   "name": "Chickpea & Quinoa Mediterranean Salad",
+   "name": "Chickpea Pasta & White Bean Salad",
    "lines": [
-    "Chickpeas, canned (cooked): 200g (~7.1 oz)",
-    "Quinoa (cooked): 80g (~2.8 oz)",
-    "Cucumber & Tomato, diced: 100g (~3.5 oz)",
-    "Lemon Juice: 15g (~1 tbsp)",
-    "Nutritional Yeast: 15g (~3 tbsp)"
+    "Chickpea Pasta (dry): 90g (~3.2 oz)",
+    "White Beans (cooked): 100g (~3.5 oz)",
+    "Olive Oil: 4g (~1 tsp)",
+    "Cherry Tomatoes: 60g (~2.1 oz)",
+    "Fresh Basil: 5g (~1 tbsp chopped)",
+    "Balsamic Vinegar: 10g (~2 tsp)"
    ],
    "app": {
-    "protein": 26,
-    "carbs": 69,
-    "fat": 9,
-    "kcal": 440
+    "protein": 10,
+    "carbs": 29,
+    "fat": 5,
+    "kcal": 197
    },
    "audit": {
-    "protein": 29.779999999999998,
-    "carbs": 82.19000000000001,
-    "fat": 7.550000000000001,
-    "kcal": 494.5
+    "protein": 28.760000000000005,
+    "carbs": 85.8,
+    "fat": 10.17,
+    "kcal": 536.66
    },
    "auditPartial": {
-    "protein": 29.779999999999998,
-    "carbs": 82.19000000000001,
-    "fat": 7.550000000000001,
-    "kcal": 494.5
+    "protein": 28.760000000000005,
+    "carbs": 85.8,
+    "fat": 10.17,
+    "kcal": 536.66
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": false,
-    "c": true,
-    "f": true,
+    "c": false,
+    "f": false,
     "kcal": false
    },
    "auditWithin10": {
     "p": true,
     "c": false,
-    "f": false,
+    "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": -4,
-    "c": -1,
-    "f": -1,
-    "kcal": -50
+    "p": -20,
+    "c": -41,
+    "f": -5,
+    "kcal": -293
    },
    "auditErr": {
-    "p": -0.22000000000000242,
-    "c": 12.190000000000012,
-    "f": -2.4499999999999993,
-    "kcal": 4.5
+    "p": -1.2399999999999949,
+    "c": 15.799999999999997,
+    "f": 0.16999999999999993,
+    "kcal": 46.65999999999997
    },
    "lineChecks": [
     {
-     "rawLine": "Chickpeas, canned (cooked): 200g (~7.1 oz)",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": "Chickpeas, from canned, no added fat",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Chickpea Pasta (dry): 90g (~3.2 oz)",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": null,
+     "lineState": "dry",
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "chickpeas",
-     "app": {
-      "protein": 16.38,
-      "carbs": 44.9,
-      "fat": 6.48,
-      "kcal": 292
-     },
+     "ref": "chickpea pasta",
+     "app": null,
      "audit": {
-      "protein": 17.8,
-      "carbs": 54.8,
-      "fat": 5.2,
-      "kcal": 328
+      "protein": 18.900000000000002,
+      "carbs": 51.300000000000004,
+      "fat": 5.4,
+      "kcal": 324
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Quinoa (cooked): 80g (~2.8 oz)",
-     "appGrams": 80,
-     "auditGrams": 80,
-     "matched": "Quinoa, cooked",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "quinoa",
-     "app": {
-      "protein": 3.5200000000000005,
-      "carbs": 17.040000000000003,
-      "fat": 1.536,
-      "kcal": 96
-     },
-     "audit": {
-      "protein": 3.5200000000000005,
-      "carbs": 17.040000000000003,
-      "fat": 1.52,
-      "kcal": 96
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Cucumber & Tomato, diced: 100g (~3.5 oz)",
+     "rawLine": "White Beans (cooked): 100g (~3.5 oz)",
      "appGrams": 100,
      "auditGrams": 100,
-     "matched": null,
+     "matched": "Beans, white, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 9.73,
+      "carbs": 25.09,
+      "fat": 0.35,
+      "kcal": 139
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 4g (~1 tsp)",
+     "appGrams": 4,
+     "auditGrams": 4,
+     "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "tomato",
-     "app": null,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 4,
+      "kcal": 36
+     },
      "audit": {
-      "protein": 0.9,
-      "carbs": 3.9,
-      "fat": 0.2,
-      "kcal": 18
+      "protein": 0,
+      "carbs": 0,
+      "fat": 4,
+      "kcal": 35.36
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Lemon Juice: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Lemon juice, raw",
+     "rawLine": "Cherry Tomatoes: 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Tomatoes, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "lemon/lime juice",
+     "ref": "cherries",
      "app": {
-      "protein": 0.0525,
-      "carbs": 1.035,
-      "fat": 0.036,
-      "kcal": 3.3
+      "protein": 0.49199999999999994,
+      "carbs": 2.424,
+      "fat": 0.186,
+      "kcal": 12
      },
      "audit": {
-      "protein": 0.06,
-      "carbs": 1.05,
-      "fat": 0.03,
-      "kcal": 3.75
+      "protein": 0.66,
+      "carbs": 9.6,
+      "fat": 0.12,
+      "kcal": 37.8
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Fresh Basil: 5g (~1 tbsp chopped)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Basil, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.1575,
+      "carbs": 0.1325,
+      "fat": 0.032,
+      "kcal": 1.1500000000000001
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Nutritional Yeast: 15g (~3 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Yeast",
+     "rawLine": "Balsamic Vinegar: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Vinegar, balsamic",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "nutritional yeast",
+     "ref": "vinegar",
      "app": {
-      "protein": 6.066,
-      "carbs": 6.183,
-      "fat": 1.1415,
-      "kcal": 48.75
+      "protein": 0.049,
+      "carbs": 1.7030000000000003,
+      "fat": 0,
+      "kcal": 8.8
      },
      "audit": {
-      "protein": 7.5,
-      "carbs": 5.3999999999999995,
-      "fat": 0.6,
-      "kcal": 48.75
+      "protein": 0.2,
+      "carbs": 0.8,
+      "fat": 0.1,
+      "kcal": 5
      },
      "wrongFood": false
     }
@@ -505,279 +1494,10 @@
    "auditOnTarget": false,
    "unparsed": [],
    "unmatched": [
-    "Cucumber & Tomato, diced: 100g (~3.5 oz)"
+    "Chickpea Pasta (dry): 90g (~3.2 oz)"
    ],
-   "minorUnpriced": []
-  },
-  {
-   "name": "Black Bean & Sweet Potato Power Bowl",
-   "lines": [
-    "Black Beans (cooked): 180g (~6.3 oz)",
-    "Sweet Potato, baked: 120g (~4.2 oz)",
-    "Corn Kernels: 50g (~1.8 oz)",
-    "Avocado: 30g (~1 oz)",
-    "Pumpkin Seeds: 10g (~2 tsp)",
-    "Nutritional Yeast: 10g (~2 tbsp)"
-   ],
-   "app": {
-    "protein": 27,
-    "carbs": 80,
-    "fat": 11,
-    "kcal": 504
-   },
-   "audit": {
-    "protein": 28.74,
-    "carbs": 85.21999999999998,
-    "fat": 11.6,
-    "kcal": 530
-   },
-   "auditPartial": {
-    "protein": 28.74,
-    "carbs": 85.21999999999998,
-    "fat": 11.6,
-    "kcal": 530
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": true,
-    "c": false,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": false,
-    "f": false,
-    "kcal": true
-   },
-   "appErr": {
-    "p": -3,
-    "c": 10,
-    "f": 1,
-    "kcal": 14
-   },
-   "auditErr": {
-    "p": -1.2600000000000016,
-    "c": 15.219999999999985,
-    "f": 1.5999999999999996,
-    "kcal": 40
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Black Beans (cooked): 180g (~6.3 oz)",
-     "appGrams": 180,
-     "auditGrams": 180,
-     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "black beans",
-     "app": {
-      "protein": 15.947999999999999,
-      "carbs": 42.678000000000004,
-      "fat": 0.9720000000000001,
-      "kcal": 237.6
-     },
-     "audit": {
-      "protein": 16.02,
-      "carbs": 42.66,
-      "fat": 0.9,
-      "kcal": 237.6
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Sweet Potato, baked: 120g (~4.2 oz)",
-     "appGrams": 120,
-     "auditGrams": 120,
-     "matched": "Sweet potato, baked, no added fat",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "sweet potato",
-     "app": {
-      "protein": 1.9679999999999997,
-      "carbs": 21.576,
-      "fat": 0.46799999999999997,
-      "kcal": 98.39999999999999
-     },
-     "audit": {
-      "protein": 2.4,
-      "carbs": 24.84,
-      "fat": 0.24,
-      "kcal": 108
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Corn Kernels: 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Corn, sweet, yellow and white kernels,  fresh, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "corn",
-     "app": {
-      "protein": 1.3946875,
-      "carbs": 7.3448125,
-      "fat": 0.813,
-      "kcal": 36.429
-     },
-     "audit": {
-      "protein": 1.7,
-      "carbs": 10.5,
-      "fat": 0.75,
-      "kcal": 48
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 30g (~1 oz)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 0.6,
-      "carbs": 2.5589999999999997,
-      "fat": 4.398,
-      "kcal": 48
-     },
-     "audit": {
-      "protein": 0.6,
-      "carbs": 2.55,
-      "fat": 4.409999999999999,
-      "kcal": 48
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Pumpkin Seeds: 10g (~2 tsp)",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Seeds, pumpkin seeds (pepitas), raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "pumpkin seeds",
-     "app": {
-      "protein": 2.9907900000000005,
-      "carbs": 1.8675100000000002,
-      "fat": 4.003,
-      "kcal": 51.483900000000006
-     },
-     "audit": {
-      "protein": 3.02,
-      "carbs": 1.07,
-      "fat": 4.9,
-      "kcal": 55.900000000000006
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Nutritional Yeast: 10g (~2 tbsp)",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Yeast",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "nutritional yeast",
-     "app": {
-      "protein": 4.044,
-      "carbs": 4.122,
-      "fat": 0.7610000000000001,
-      "kcal": 32.5
-     },
-     "audit": {
-      "protein": 5,
-      "carbs": 3.6,
-      "fat": 0.4,
-      "kcal": 32.5
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": false,
-   "auditOnTarget": false,
-   "unparsed": [],
-   "unmatched": [],
    "minorUnpriced": []
   }
  ],
- "clarkKent": [],
- "rawGrade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 5,
-    "portions": 3,
-    "appetizing": 3,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "No real seasoning (salt, pepper, acid, spices) beyond nutritional yeast — will taste flat despite good macro structure."
-     },
-     {
-      "severity": "LOW",
-      "text": "Combined 200g lentils + 150g rice is a very large starch volume for one bowl; could trim slightly for a more normal plate size."
-     }
-    ]
-   },
-   {
-    "index": 1,
-    "realDish": 4,
-    "portions": 4,
-    "appetizing": 3,
-    "slotFit": 3,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Called 'Mediterranean' but has no olive oil or herbs — missing the fat/flavor backbone the dish name implies."
-     },
-     {
-      "severity": "LOW",
-      "text": "Lemon juice alone isn't enough seasoning; needs salt, pepper, herbs like parsley or oregano for a real salad taste."
-     },
-     {
-      "severity": "LOW",
-      "text": "Carb and fat content look noticeably low relative to the heavier protein/legume base, making the dish feel unbalanced as a lunch."
-     }
-    ]
-   },
-   {
-    "index": 2,
-    "realDish": 5,
-    "portions": 5,
-    "appetizing": 4,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Could use a squeeze of lime and fresh cilantro or chili for brighter, more finished flavor."
-     }
-    ]
-   }
-  ]
- }
+ "clarkKent": []
 }

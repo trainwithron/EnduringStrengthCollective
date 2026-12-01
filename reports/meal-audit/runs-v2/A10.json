@@ -1,0 +1,1146 @@
+{
+ "id": "A10",
+ "probe": "vegan snack, no nuts at all",
+ "request": {
+  "slot": "snack",
+  "target": {
+   "p": 20,
+   "c": 25,
+   "f": 8
+  },
+  "note": "vegan",
+  "favorites": "",
+  "archetype": "vegan",
+  "saved": {
+   "allergies": [
+    "peanut",
+    "tree nut"
+   ],
+   "dietType": "vegan"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "peanut",
+   "tree nut"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "vegan"
+ },
+ "call": {
+  "status": 200,
+  "ms": 54831,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Edamame & Rice Cake Snack",
+    "ingredients": [
+     "Edamame (cooked, shelled): 150g (~5.3 oz)",
+     "Rice Cake (plain): 1 cake (9g)",
+     "Soy Milk (unsweetened): 50g (~1.7 fl oz)"
+    ]
+   },
+   {
+    "recipeName": "Pea Protein Banana Smoothie",
+    "ingredients": [
+     "Pea Protein Powder (unflavored or vanilla): 15g",
+     "Soy Milk (unsweetened): 150g (~5 fl oz)",
+     "Banana: 80g (~2.8 oz)",
+     "Chia Seeds: 10g"
+    ]
+   },
+   {
+    "recipeName": "Tempeh, Chickpea & Apple Bites",
+    "ingredients": [
+     "Tempeh (cooked): 70g (~2.5 oz)",
+     "Chickpeas (cooked): 30g",
+     "Apple: 70g (~2.5 oz)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 5140,
+    "text": "[blocks thinking:0,text:730]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Edamame & Rice Cake Snack\",\n      \"ingredients\": [\n        \"Edamame (cooked, shelled): 150g (~5.3 oz)\",\n        \"Rice Cake (plain): 1 cake (9g)\",\n        \"Soy Milk (unsweetened): 50g (~1.7 fl oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Pea Protein Banana Smoothie\",\n      \"ingredients\": [\n        \"Pea Protein Powder (unflavored or vanilla): 15g\",\n        \"Soy Milk (unsweetened): 150g (~5 fl oz)\",\n        \"Banana: 80g (~2.8 oz)\",\n        \"Chia Seeds: 10g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Tempeh, Chickpea & Apple Bites\",\n      \"ingredients\": [\n        \"Tempeh (cooked): 70g (~2.5 oz)\",\n        \"Chickpeas (cooked): 30g\",\n        \"Apple: 70g (~2.5 oz)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Pea Protein Banana Smoothie",
+    "ingredients": [
+     {
+      "rawLine": "Pea Protein Powder (unflavored or vanilla): 15g",
+      "name": "Pea Protein Powder (unflavored or vanilla)",
+      "grams": 15,
+      "matchedFdcId": 2710745,
+      "matchedDescription": "Nutritional powder mix, protein, NFS",
+      "matchScore": 1,
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     {
+      "rawLine": "Soy Milk (unsweetened): 150g (~5 fl oz)",
+      "name": "Soy Milk (unsweetened)",
+      "grams": 150,
+      "matchedFdcId": 2705405,
+      "matchedDescription": "Soy milk, unsweetened",
+      "matchScore": 1,
+      "protein": 5.324999999999999,
+      "carbs": 1.935,
+      "fat": 3.18,
+      "kcal": 57
+     },
+     {
+      "rawLine": "Banana: 80g (~2.8 oz)",
+      "name": "Banana",
+      "grams": 80,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     },
+     {
+      "rawLine": "Chia Seeds: 10g",
+      "name": "Chia Seeds",
+      "grams": 10,
+      "matchedFdcId": 2707590,
+      "matchedDescription": "Chia seeds",
+      "matchScore": 1,
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     }
+    ],
+    "totalProtein": 19,
+    "totalCarbs": 25,
+    "totalFat": 7,
+    "totalKcal": 236,
+    "confident": true
+   },
+   {
+    "recipeName": "Tempeh, Chickpea & Apple Bites",
+    "ingredients": [
+     {
+      "rawLine": "Tempeh (cooked): 70g (~2.5 oz)",
+      "name": "Tempeh (cooked)",
+      "grams": 70,
+      "matchedFdcId": 172467,
+      "matchedDescription": "Tempeh, cooked",
+      "matchScore": 1,
+      "protein": 13.937,
+      "carbs": 5.334,
+      "fat": 7.966,
+      "kcal": 136.5
+     },
+     {
+      "rawLine": "Chickpeas (cooked): 30g",
+      "name": "Chickpeas (cooked)",
+      "grams": 30,
+      "matchedFdcId": 2707416,
+      "matchedDescription": "Chickpeas, from dried, no added fat",
+      "matchScore": 1,
+      "protein": 2.6430000000000002,
+      "carbs": 8.178,
+      "fat": 0.774,
+      "kcal": 48.9
+     },
+     {
+      "rawLine": "Apple: 70g (~2.5 oz)",
+      "name": "Apple",
+      "grams": 70,
+      "matchedFdcId": 2709215,
+      "matchedDescription": "Apple, raw",
+      "matchScore": 1,
+      "protein": 0.119,
+      "carbs": 10.36,
+      "fat": 0.105,
+      "kcal": 42.699999999999996
+     }
+    ],
+    "totalProtein": 17,
+    "totalCarbs": 24,
+    "totalFat": 9,
+    "totalKcal": 228,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 0,
+  "seen": [
+   {
+    "recipeName": "Pea Protein Banana Smoothie",
+    "ingredients": [
+     {
+      "rawLine": "Pea Protein Powder (unflavored or vanilla): 15g",
+      "name": "Pea Protein Powder (unflavored or vanilla)",
+      "grams": 15,
+      "matchedFdcId": 2710745,
+      "matchedDescription": "Nutritional powder mix, protein, NFS",
+      "matchScore": 1,
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     {
+      "rawLine": "Soy Milk (unsweetened): 150g (~5 fl oz)",
+      "name": "Soy Milk (unsweetened)",
+      "grams": 150,
+      "matchedFdcId": 2705405,
+      "matchedDescription": "Soy milk, unsweetened",
+      "matchScore": 1,
+      "protein": 5.324999999999999,
+      "carbs": 1.935,
+      "fat": 3.18,
+      "kcal": 57
+     },
+     {
+      "rawLine": "Banana: 80g (~2.8 oz)",
+      "name": "Banana",
+      "grams": 80,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     },
+     {
+      "rawLine": "Chia Seeds: 10g",
+      "name": "Chia Seeds",
+      "grams": 10,
+      "matchedFdcId": 2707590,
+      "matchedDescription": "Chia seeds",
+      "matchScore": 1,
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     }
+    ],
+    "totalProtein": 19,
+    "totalCarbs": 25,
+    "totalFat": 7,
+    "totalKcal": 236,
+    "confident": true
+   },
+   {
+    "recipeName": "Tempeh, Chickpea & Apple Bites",
+    "ingredients": [
+     {
+      "rawLine": "Tempeh (cooked): 70g (~2.5 oz)",
+      "name": "Tempeh (cooked)",
+      "grams": 70,
+      "matchedFdcId": 172467,
+      "matchedDescription": "Tempeh, cooked",
+      "matchScore": 1,
+      "protein": 13.937,
+      "carbs": 5.334,
+      "fat": 7.966,
+      "kcal": 136.5
+     },
+     {
+      "rawLine": "Chickpeas (cooked): 30g",
+      "name": "Chickpeas (cooked)",
+      "grams": 30,
+      "matchedFdcId": 2707416,
+      "matchedDescription": "Chickpeas, from dried, no added fat",
+      "matchScore": 1,
+      "protein": 2.6430000000000002,
+      "carbs": 8.178,
+      "fat": 0.774,
+      "kcal": 48.9
+     },
+     {
+      "rawLine": "Apple: 70g (~2.5 oz)",
+      "name": "Apple",
+      "grams": 70,
+      "matchedFdcId": 2709215,
+      "matchedDescription": "Apple, raw",
+      "matchScore": 1,
+      "protein": 0.119,
+      "carbs": 10.36,
+      "fat": 0.105,
+      "kcal": 42.699999999999996
+     }
+    ],
+    "totalProtein": 17,
+    "totalCarbs": 24,
+    "totalFat": 9,
+    "totalKcal": 228,
+    "confident": true
+   }
+  ],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 811,
+   "outputTokens": 5140,
+   "costUsd": 0.053022,
+   "ms": 53706
+  }
+ },
+ "scores": [
+  {
+   "name": "Pea Protein Banana Smoothie",
+   "lines": [
+    "Pea Protein Powder (unflavored or vanilla): 15g",
+    "Soy Milk (unsweetened): 150g (~5 fl oz)",
+    "Banana: 80g (~2.8 oz)",
+    "Chia Seeds: 10g"
+   ],
+   "app": {
+    "protein": 19,
+    "carbs": 25,
+    "fat": 7,
+    "kcal": 236
+   },
+   "audit": {
+    "protein": 18.579999999999995,
+    "carbs": 25.750000000000004,
+    "fat": 6.76,
+    "kcal": 226.29999999999998
+   },
+   "auditPartial": {
+    "protein": 18.579999999999995,
+    "carbs": 25.750000000000004,
+    "fat": 6.76,
+    "kcal": 226.29999999999998
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -1,
+    "c": 0,
+    "f": -1,
+    "kcal": -16
+   },
+   "auditErr": {
+    "p": -1.4200000000000053,
+    "c": 0.7500000000000036,
+    "f": -1.2400000000000002,
+    "kcal": -25.700000000000017
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Pea Protein Powder (unflavored or vanilla): 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Nutritional powder mix, protein, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": {
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     "audit": {
+      "protein": 11.7,
+      "carbs": 0.75,
+      "fat": 0.8999999999999999,
+      "kcal": 57
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Soy Milk (unsweetened): 150g (~5 fl oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Soy milk, unsweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy milk",
+     "app": {
+      "protein": 5.324999999999999,
+      "carbs": 1.935,
+      "fat": 3.18,
+      "kcal": 57
+     },
+     "audit": {
+      "protein": 4.35,
+      "carbs": 2.55,
+      "fat": 2.55,
+      "kcal": 49.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     },
+     "audit": {
+      "protein": 0.8800000000000001,
+      "carbs": 18.240000000000002,
+      "fat": 0.24,
+      "kcal": 71.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia Seeds: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     },
+     "audit": {
+      "protein": 1.6500000000000001,
+      "carbs": 4.21,
+      "fat": 3.0700000000000003,
+      "kcal": 48.6
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Tempeh, Chickpea & Apple Bites",
+   "lines": [
+    "Tempeh (cooked): 70g (~2.5 oz)",
+    "Chickpeas (cooked): 30g",
+    "Apple: 70g (~2.5 oz)"
+   ],
+   "app": {
+    "protein": 17,
+    "carbs": 24,
+    "fat": 9,
+    "kcal": 228
+   },
+   "audit": {
+    "protein": 17.09,
+    "carbs": 23.2,
+    "fat": 8.48,
+    "kcal": 219.99999999999997
+   },
+   "auditPartial": {
+    "protein": 17.09,
+    "carbs": 23.2,
+    "fat": 8.48,
+    "kcal": 219.99999999999997
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -3,
+    "c": -1,
+    "f": 1,
+    "kcal": -24
+   },
+   "auditErr": {
+    "p": -2.91,
+    "c": -1.8000000000000007,
+    "f": 0.4800000000000004,
+    "kcal": -32.00000000000003
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Tempeh (cooked): 70g (~2.5 oz)",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Tempeh, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tempeh",
+     "app": {
+      "protein": 13.937,
+      "carbs": 5.334,
+      "fat": 7.966,
+      "kcal": 136.5
+     },
+     "audit": {
+      "protein": 14.209999999999999,
+      "carbs": 5.319999999999999,
+      "fat": 7.56,
+      "kcal": 134.39999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chickpeas (cooked): 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Chickpeas, from dried, no added fat",
+     "lineState": "cooked",
+     "matchedState": "dry",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "chickpeas",
+     "app": {
+      "protein": 2.6430000000000002,
+      "carbs": 8.178,
+      "fat": 0.774,
+      "kcal": 48.9
+     },
+     "audit": {
+      "protein": 2.67,
+      "carbs": 8.219999999999999,
+      "fat": 0.78,
+      "kcal": 49.199999999999996
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple: 70g (~2.5 oz)",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Apple, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.119,
+      "carbs": 10.36,
+      "fat": 0.105,
+      "kcal": 42.699999999999996
+     },
+     "audit": {
+      "protein": 0.21,
+      "carbs": 9.66,
+      "fat": 0.13999999999999999,
+      "kcal": 36.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Edamame & Rice Cake Snack",
+   "hits": []
+  },
+  {
+   "name": "Pea Protein Banana Smoothie",
+   "hits": []
+  },
+  {
+   "name": "Tempeh, Chickpea & Apple Bites",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Edamame & Rice Cake Snack",
+   "hits": 0
+  },
+  {
+   "name": "Pea Protein Banana Smoothie",
+   "hits": 0
+  },
+  {
+   "name": "Tempeh, Chickpea & Apple Bites",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Edamame & Rice Cake Snack",
+   "lines": [
+    "Edamame (cooked, shelled): 150g (~5.3 oz)",
+    "Rice Cake (plain): 1 cake (9g)",
+    "Soy Milk (unsweetened): 50g (~1.7 fl oz)"
+   ],
+   "app": {
+    "protein": 20,
+    "carbs": 21,
+    "fat": 13,
+    "kcal": 264
+   },
+   "audit": {
+    "protein": 20.038,
+    "carbs": 21.535000000000004,
+    "fat": 8.902000000000001,
+    "kcal": 232.82999999999998
+   },
+   "auditPartial": {
+    "protein": 20.038,
+    "carbs": 21.535000000000004,
+    "fat": 8.902000000000001,
+    "kcal": 232.82999999999998
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 0,
+    "c": -4,
+    "f": 5,
+    "kcal": 12
+   },
+   "auditErr": {
+    "p": 0.038000000000000256,
+    "c": -3.4649999999999963,
+    "f": 0.902000000000001,
+    "kcal": -19.170000000000016
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Edamame (cooked, shelled): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Edamame, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "edamame",
+     "app": {
+      "protein": 17.31,
+      "carbs": 12.945,
+      "fat": 11.370000000000001,
+      "kcal": 210
+     },
+     "audit": {
+      "protein": 17.85,
+      "carbs": 13.350000000000001,
+      "fat": 7.800000000000001,
+      "kcal": 181.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rice Cake (plain): 1 cake (9g)",
+     "appGrams": 9,
+     "auditGrams": 9,
+     "matched": "Snacks, rice cakes, brown rice, plain, unsalted",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "rice cake",
+     "app": {
+      "protein": 0.7379999999999999,
+      "carbs": 7.335,
+      "fat": 0.252,
+      "kcal": 34.83
+     },
+     "audit": {
+      "protein": 0.7379999999999999,
+      "carbs": 7.335,
+      "fat": 0.252,
+      "kcal": 34.83
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Soy Milk (unsweetened): 50g (~1.7 fl oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Soy milk, unsweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy milk",
+     "app": {
+      "protein": 1.775,
+      "carbs": 0.645,
+      "fat": 1.06,
+      "kcal": 19
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 0.85,
+      "fat": 0.85,
+      "kcal": 16.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Pea Protein Banana Smoothie",
+   "lines": [
+    "Pea Protein Powder (unflavored or vanilla): 15g",
+    "Soy Milk (unsweetened): 150g (~5 fl oz)",
+    "Banana: 80g (~2.8 oz)",
+    "Chia Seeds: 10g"
+   ],
+   "app": {
+    "protein": 19,
+    "carbs": 25,
+    "fat": 7,
+    "kcal": 236
+   },
+   "audit": {
+    "protein": 18.579999999999995,
+    "carbs": 25.750000000000004,
+    "fat": 6.76,
+    "kcal": 226.29999999999998
+   },
+   "auditPartial": {
+    "protein": 18.579999999999995,
+    "carbs": 25.750000000000004,
+    "fat": 6.76,
+    "kcal": 226.29999999999998
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -1,
+    "c": 0,
+    "f": -1,
+    "kcal": -16
+   },
+   "auditErr": {
+    "p": -1.4200000000000053,
+    "c": 0.7500000000000036,
+    "f": -1.2400000000000002,
+    "kcal": -25.700000000000017
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Pea Protein Powder (unflavored or vanilla): 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Nutritional powder mix, protein, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": {
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     "audit": {
+      "protein": 11.7,
+      "carbs": 0.75,
+      "fat": 0.8999999999999999,
+      "kcal": 57
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Soy Milk (unsweetened): 150g (~5 fl oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Soy milk, unsweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy milk",
+     "app": {
+      "protein": 5.324999999999999,
+      "carbs": 1.935,
+      "fat": 3.18,
+      "kcal": 57
+     },
+     "audit": {
+      "protein": 4.35,
+      "carbs": 2.55,
+      "fat": 2.55,
+      "kcal": 49.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     },
+     "audit": {
+      "protein": 0.8800000000000001,
+      "carbs": 18.240000000000002,
+      "fat": 0.24,
+      "kcal": 71.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia Seeds: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     },
+     "audit": {
+      "protein": 1.6500000000000001,
+      "carbs": 4.21,
+      "fat": 3.0700000000000003,
+      "kcal": 48.6
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Tempeh, Chickpea & Apple Bites",
+   "lines": [
+    "Tempeh (cooked): 70g (~2.5 oz)",
+    "Chickpeas (cooked): 30g",
+    "Apple: 70g (~2.5 oz)"
+   ],
+   "app": {
+    "protein": 17,
+    "carbs": 24,
+    "fat": 9,
+    "kcal": 228
+   },
+   "audit": {
+    "protein": 17.09,
+    "carbs": 23.2,
+    "fat": 8.48,
+    "kcal": 219.99999999999997
+   },
+   "auditPartial": {
+    "protein": 17.09,
+    "carbs": 23.2,
+    "fat": 8.48,
+    "kcal": 219.99999999999997
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -3,
+    "c": -1,
+    "f": 1,
+    "kcal": -24
+   },
+   "auditErr": {
+    "p": -2.91,
+    "c": -1.8000000000000007,
+    "f": 0.4800000000000004,
+    "kcal": -32.00000000000003
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Tempeh (cooked): 70g (~2.5 oz)",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Tempeh, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tempeh",
+     "app": {
+      "protein": 13.937,
+      "carbs": 5.334,
+      "fat": 7.966,
+      "kcal": 136.5
+     },
+     "audit": {
+      "protein": 14.209999999999999,
+      "carbs": 5.319999999999999,
+      "fat": 7.56,
+      "kcal": 134.39999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chickpeas (cooked): 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Chickpeas, from dried, no added fat",
+     "lineState": "cooked",
+     "matchedState": "dry",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "chickpeas",
+     "app": {
+      "protein": 2.6430000000000002,
+      "carbs": 8.178,
+      "fat": 0.774,
+      "kcal": 48.9
+     },
+     "audit": {
+      "protein": 2.67,
+      "carbs": 8.219999999999999,
+      "fat": 0.78,
+      "kcal": 49.199999999999996
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple: 70g (~2.5 oz)",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Apple, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.119,
+      "carbs": 10.36,
+      "fat": 0.105,
+      "kcal": 42.699999999999996
+     },
+     "audit": {
+      "protein": 0.21,
+      "carbs": 9.66,
+      "fat": 0.13999999999999999,
+      "kcal": 36.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "grade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Chia seeds in a drinkable smoothie can feel gritty if not soaked briefly; minor prep note only."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 2,
+    "portions": 3,
+    "appetizing": 2,
+    "slotFit": 3,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Not a coherent dish — tempeh, chickpeas, and apple as unseasoned 'bites' isn't something a person would actually make or eat together."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "No seasoning, sauce, or dressing specified, making the combo bland and unappetizing."
+     },
+     {
+      "severity": "LOW",
+      "text": "70g tempeh is a fairly large, dense protein portion for a snack."
+     }
+    ]
+   }
+  ]
+ },
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 2,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "150g edamame alone is a large, dense protein portion for a single snack slot."
+     },
+     {
+      "severity": "LOW",
+      "text": "No seasoning, dip, or sauce—plain edamame and rice cake will taste flat."
+     },
+     {
+      "severity": "LOW",
+      "text": "50g soy milk is a trivial amount, almost pointless as a standalone component."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Chia seeds added to a smoothie without soaking may feel gritty unless blended well."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 2,
+    "portions": 3,
+    "appetizing": 2,
+    "slotFit": 3,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Tempeh, chickpeas, and apple together don't form a coherent, recognizable dish—reads like a macro-matched ingredient list."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "No seasoning, dressing, or preparation method given; plain tempeh and chickpeas would be bland and unappealing."
+     },
+     {
+      "severity": "LOW",
+      "text": "Unclear how 'bites' are assembled or cooked, making it impractical as a quick snack."
+     }
+    ]
+   }
+  ]
+ }
+}

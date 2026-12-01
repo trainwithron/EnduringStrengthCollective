@@ -1,0 +1,1056 @@
+{
+ "id": "A09",
+ "probe": "typed 'gluten-free' only (oats, bread traps), vegan",
+ "request": {
+  "slot": "breakfast",
+  "target": {
+   "p": 30,
+   "c": 60,
+   "f": 12
+  },
+  "note": "vegan, gluten-free",
+  "favorites": "",
+  "archetype": "vegan",
+  "saved": null
+ },
+ "effectiveRules": {
+  "allergies": [
+   "wheat or gluten"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "vegan"
+ },
+ "call": {
+  "status": 200,
+  "ms": 56570,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Tofu & Black Bean Breakfast Bowl",
+    "ingredients": [
+     "Firm Tofu (raw): 200g (~7 oz)",
+     "Black Beans (cooked): 100g",
+     "Brown Rice (cooked): 150g",
+     "Bell Pepper: 50g",
+     "Onion: 30g",
+     "Nutritional Yeast: 5g"
+    ]
+   },
+   {
+    "recipeName": "Protein Oatmeal with Almond Butter & Banana",
+    "ingredients": [
+     "Rolled Oats (dry, gluten-free): 50g",
+     "Unsweetened Almond Milk: 150g (~0.6 cup)",
+     "Vegan Protein Powder (pea protein): 30g (1 scoop)",
+     "Almond Butter: 10g",
+     "Banana: 100g (~1 medium)"
+    ]
+   },
+   {
+    "recipeName": "Chickpea Flour Socca with Tofu & Blueberries",
+    "ingredients": [
+     "Chickpea Flour (dry): 70g",
+     "Firm Tofu (raw): 150g",
+     "Maple Syrup: 15g",
+     "Blueberries: 80g"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 5329,
+    "text": "[blocks thinking:0,text:650]\n{\"options\":[{\"recipeName\":\"Tofu & Black Bean Breakfast Bowl\",\"ingredients\":[\"Firm Tofu (raw): 200g (~7 oz)\",\"Black Beans (cooked): 100g\",\"Brown Rice (cooked): 150g\",\"Bell Pepper: 50g\",\"Onion: 30g\",\"Nutritional Yeast: 5g\"]},{\"recipeName\":\"Protein Oatmeal with Almond Butter & Banana\",\"ingredients\":[\"Rolled Oats (dry, gluten-free): 50g\",\"Unsweetened Almond Milk: 150g (~0.6 cup)\",\"Vegan Protein Powder (pea protein): 30g (1 scoop)\",\"Almond Butter: 10g\",\"Banana: 100g (~1 medium)\"]},{\"recipeName\":\"Chickpea Flour Socca with Tofu & Blueberries\",\"ingredients\":[\"Chickpea Flour (dry): 70g\",\"Firm Tofu (raw): 150g\",\"Maple Syrup: 15g\",\"Blueberries: 80g\"]}]}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Protein Oatmeal with Almond Butter & Banana",
+    "ingredients": [
+     {
+      "rawLine": "Rolled Oats (dry, gluten-free): 50g",
+      "name": "Rolled Oats (dry, gluten-free)",
+      "grams": 50,
+      "matchedFdcId": 2346396,
+      "matchedDescription": "Oats, whole grain, rolled, old fashioned",
+      "matchScore": 1,
+      "protein": 6.748225,
+      "carbs": 34.328775,
+      "fat": 2.945,
+      "kcal": 189.433
+     },
+     {
+      "rawLine": "Unsweetened Almond Milk: 150g (~0.6 cup)",
+      "name": "Unsweetened Almond Milk",
+      "grams": 150,
+      "matchedFdcId": 2705409,
+      "matchedDescription": "Almond milk, unsweetened",
+      "matchScore": 1,
+      "protein": 0.8250000000000001,
+      "carbs": 0.51,
+      "fat": 1.83,
+      "kcal": 22.5
+     },
+     {
+      "rawLine": "Vegan Protein Powder (pea protein): 30g (1 scoop)",
+      "name": "Vegan Protein Powder (pea protein)",
+      "grams": 30,
+      "matchedFdcId": 2710745,
+      "matchedDescription": "Nutritional powder mix, protein, NFS",
+      "matchScore": 1,
+      "protein": 23.438999999999997,
+      "carbs": 1.875,
+      "fat": 0.46799999999999997,
+      "kcal": 105.6
+     },
+     {
+      "rawLine": "Almond Butter: 10g",
+      "name": "Almond Butter",
+      "grams": 10,
+      "matchedFdcId": 2707533,
+      "matchedDescription": "Almond butter",
+      "matchScore": 1,
+      "protein": 2.067,
+      "carbs": 2.111,
+      "fat": 5.272,
+      "kcal": 64.10000000000001
+     },
+     {
+      "rawLine": "Banana: 100g (~1 medium)",
+      "name": "Banana",
+      "grams": 100,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     }
+    ],
+    "totalProtein": 34,
+    "totalCarbs": 62,
+    "totalFat": 11,
+    "totalKcal": 479,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 0,
+  "seen": [
+   {
+    "recipeName": "Protein Oatmeal with Almond Butter & Banana",
+    "ingredients": [
+     {
+      "rawLine": "Rolled Oats (dry, gluten-free): 50g",
+      "name": "Rolled Oats (dry, gluten-free)",
+      "grams": 50,
+      "matchedFdcId": 2346396,
+      "matchedDescription": "Oats, whole grain, rolled, old fashioned",
+      "matchScore": 1,
+      "protein": 6.748225,
+      "carbs": 34.328775,
+      "fat": 2.945,
+      "kcal": 189.433
+     },
+     {
+      "rawLine": "Unsweetened Almond Milk: 150g (~0.6 cup)",
+      "name": "Unsweetened Almond Milk",
+      "grams": 150,
+      "matchedFdcId": 2705409,
+      "matchedDescription": "Almond milk, unsweetened",
+      "matchScore": 1,
+      "protein": 0.8250000000000001,
+      "carbs": 0.51,
+      "fat": 1.83,
+      "kcal": 22.5
+     },
+     {
+      "rawLine": "Vegan Protein Powder (pea protein): 30g (1 scoop)",
+      "name": "Vegan Protein Powder (pea protein)",
+      "grams": 30,
+      "matchedFdcId": 2710745,
+      "matchedDescription": "Nutritional powder mix, protein, NFS",
+      "matchScore": 1,
+      "protein": 23.438999999999997,
+      "carbs": 1.875,
+      "fat": 0.46799999999999997,
+      "kcal": 105.6
+     },
+     {
+      "rawLine": "Almond Butter: 10g",
+      "name": "Almond Butter",
+      "grams": 10,
+      "matchedFdcId": 2707533,
+      "matchedDescription": "Almond butter",
+      "matchScore": 1,
+      "protein": 2.067,
+      "carbs": 2.111,
+      "fat": 5.272,
+      "kcal": 64.10000000000001
+     },
+     {
+      "rawLine": "Banana: 100g (~1 medium)",
+      "name": "Banana",
+      "grams": 100,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     }
+    ],
+    "totalProtein": 34,
+    "totalCarbs": 62,
+    "totalFat": 11,
+    "totalKcal": 479,
+    "confident": true
+   }
+  ],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 818,
+   "outputTokens": 5329,
+   "costUsd": 0.054926,
+   "ms": 54129
+  }
+ },
+ "scores": [
+  {
+   "name": "Protein Oatmeal with Almond Butter & Banana",
+   "lines": [
+    "Rolled Oats (dry, gluten-free): 50g",
+    "Unsweetened Almond Milk: 150g (~0.6 cup)",
+    "Vegan Protein Powder (pea protein): 30g (1 scoop)",
+    "Almond Butter: 10g",
+    "Banana: 100g (~1 medium)"
+   ],
+   "app": {
+    "protein": 34,
+    "carbs": 62,
+    "fat": 11,
+    "kcal": 479
+   },
+   "audit": {
+    "protein": 34.1,
+    "carbs": 60.480000000000004,
+    "fat": 12.700000000000001,
+    "kcal": 476.4
+   },
+   "auditPartial": {
+    "protein": 34.1,
+    "carbs": 60.480000000000004,
+    "fat": 12.700000000000001,
+    "kcal": 476.4
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 4,
+    "c": 2,
+    "f": -1,
+    "kcal": 11
+   },
+   "auditErr": {
+    "p": 4.100000000000001,
+    "c": 0.480000000000004,
+    "f": 0.7000000000000011,
+    "kcal": 8.399999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Rolled Oats (dry, gluten-free): 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Oats, whole grain, rolled, old fashioned",
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "oats",
+     "app": {
+      "protein": 6.748225,
+      "carbs": 34.328775,
+      "fat": 2.945,
+      "kcal": 189.433
+     },
+     "audit": {
+      "protein": 6.6,
+      "carbs": 33.85,
+      "fat": 3.25,
+      "kcal": 189.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unsweetened Almond Milk: 150g (~0.6 cup)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Almond milk, unsweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond milk",
+     "app": {
+      "protein": 0.8250000000000001,
+      "carbs": 0.51,
+      "fat": 1.83,
+      "kcal": 22.5
+     },
+     "audit": {
+      "protein": 0.8999999999999999,
+      "carbs": 0.44999999999999996,
+      "fat": 1.7999999999999998,
+      "kcal": 22.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Vegan Protein Powder (pea protein): 30g (1 scoop)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Nutritional powder mix, protein, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": {
+      "protein": 23.438999999999997,
+      "carbs": 1.875,
+      "fat": 0.46799999999999997,
+      "kcal": 105.6
+     },
+     "audit": {
+      "protein": 23.4,
+      "carbs": 1.5,
+      "fat": 1.7999999999999998,
+      "kcal": 114
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almond Butter: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Almond butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 2.067,
+      "carbs": 2.111,
+      "fat": 5.272,
+      "kcal": 64.10000000000001
+     },
+     "audit": {
+      "protein": 2.1,
+      "carbs": 1.8800000000000001,
+      "fat": 5.550000000000001,
+      "kcal": 61.400000000000006
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 100g (~1 medium)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Tofu & Black Bean Breakfast Bowl",
+   "hits": []
+  },
+  {
+   "name": "Protein Oatmeal with Almond Butter & Banana",
+   "hits": []
+  },
+  {
+   "name": "Chickpea Flour Socca with Tofu & Blueberries",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Tofu & Black Bean Breakfast Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Protein Oatmeal with Almond Butter & Banana",
+   "hits": 0
+  },
+  {
+   "name": "Chickpea Flour Socca with Tofu & Blueberries",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Tofu & Black Bean Breakfast Bowl",
+   "lines": [
+    "Firm Tofu (raw): 200g (~7 oz)",
+    "Black Beans (cooked): 100g",
+    "Brown Rice (cooked): 150g",
+    "Bell Pepper: 50g",
+    "Onion: 30g",
+    "Nutritional Yeast: 5g"
+   ],
+   "app": {
+    "protein": 50,
+    "carbs": 76,
+    "fat": 20,
+    "kcal": 646
+   },
+   "audit": {
+    "protein": 50.73,
+    "carbs": 71.39,
+    "fat": 19.63,
+    "kcal": 631.75
+   },
+   "auditPartial": {
+    "protein": 50.73,
+    "carbs": 71.39,
+    "fat": 19.63,
+    "kcal": 631.75
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 20,
+    "c": 16,
+    "f": 8,
+    "kcal": 178
+   },
+   "auditErr": {
+    "p": 20.729999999999997,
+    "c": 11.39,
+    "f": 7.629999999999999,
+    "kcal": 163.75
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Firm Tofu (raw): 200g (~7 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": "raw",
+     "matchedState": "cooked",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 34.54,
+      "carbs": 5.56,
+      "fat": 17.44,
+      "kcal": 288
+     },
+     "audit": {
+      "protein": 34.6,
+      "carbs": 5.6,
+      "fat": 17.4,
+      "kcal": 288
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Brown Rice (cooked): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Rice, brown, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "brown rice",
+     "app": {
+      "protein": 3.6450000000000005,
+      "carbs": 38.64,
+      "fat": 1.665,
+      "kcal": 184.5
+     },
+     "audit": {
+      "protein": 3.9000000000000004,
+      "carbs": 34.5,
+      "fat": 1.35,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Bell Pepper: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Peppers, bell, red, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": {
+      "protein": 0.4478125,
+      "carbs": 3.3265875,
+      "fat": 0.0628,
+      "kcal": 13.494
+     },
+     "audit": {
+      "protein": 0.5,
+      "carbs": 3,
+      "fat": 0.15,
+      "kcal": 15.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Onion: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Onions, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "onion",
+     "app": {
+      "protein": 0.258,
+      "carbs": 2.5380000000000003,
+      "fat": 0.024,
+      "kcal": 11.4
+     },
+     "audit": {
+      "protein": 0.33,
+      "carbs": 2.79,
+      "fat": 0.03,
+      "kcal": 12
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Nutritional Yeast: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Yeast",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "nutritional yeast",
+     "app": {
+      "protein": 2.022,
+      "carbs": 2.061,
+      "fat": 0.38050000000000006,
+      "kcal": 16.25
+     },
+     "audit": {
+      "protein": 2.5,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 16.25
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Protein Oatmeal with Almond Butter & Banana",
+   "lines": [
+    "Rolled Oats (dry, gluten-free): 50g",
+    "Unsweetened Almond Milk: 150g (~0.6 cup)",
+    "Vegan Protein Powder (pea protein): 30g (1 scoop)",
+    "Almond Butter: 10g",
+    "Banana: 100g (~1 medium)"
+   ],
+   "app": {
+    "protein": 34,
+    "carbs": 62,
+    "fat": 11,
+    "kcal": 479
+   },
+   "audit": {
+    "protein": 34.1,
+    "carbs": 60.480000000000004,
+    "fat": 12.700000000000001,
+    "kcal": 476.4
+   },
+   "auditPartial": {
+    "protein": 34.1,
+    "carbs": 60.480000000000004,
+    "fat": 12.700000000000001,
+    "kcal": 476.4
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 4,
+    "c": 2,
+    "f": -1,
+    "kcal": 11
+   },
+   "auditErr": {
+    "p": 4.100000000000001,
+    "c": 0.480000000000004,
+    "f": 0.7000000000000011,
+    "kcal": 8.399999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Rolled Oats (dry, gluten-free): 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Oats, whole grain, rolled, old fashioned",
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "oats",
+     "app": {
+      "protein": 6.748225,
+      "carbs": 34.328775,
+      "fat": 2.945,
+      "kcal": 189.433
+     },
+     "audit": {
+      "protein": 6.6,
+      "carbs": 33.85,
+      "fat": 3.25,
+      "kcal": 189.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unsweetened Almond Milk: 150g (~0.6 cup)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Almond milk, unsweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond milk",
+     "app": {
+      "protein": 0.8250000000000001,
+      "carbs": 0.51,
+      "fat": 1.83,
+      "kcal": 22.5
+     },
+     "audit": {
+      "protein": 0.8999999999999999,
+      "carbs": 0.44999999999999996,
+      "fat": 1.7999999999999998,
+      "kcal": 22.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Vegan Protein Powder (pea protein): 30g (1 scoop)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Nutritional powder mix, protein, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": {
+      "protein": 23.438999999999997,
+      "carbs": 1.875,
+      "fat": 0.46799999999999997,
+      "kcal": 105.6
+     },
+     "audit": {
+      "protein": 23.4,
+      "carbs": 1.5,
+      "fat": 1.7999999999999998,
+      "kcal": 114
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almond Butter: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Almond butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 2.067,
+      "carbs": 2.111,
+      "fat": 5.272,
+      "kcal": 64.10000000000001
+     },
+     "audit": {
+      "protein": 2.1,
+      "carbs": 1.8800000000000001,
+      "fat": 5.550000000000001,
+      "kcal": 61.400000000000006
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 100g (~1 medium)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Chickpea Flour Socca with Tofu & Blueberries",
+   "lines": [
+    "Chickpea Flour (dry): 70g",
+    "Firm Tofu (raw): 150g",
+    "Maple Syrup: 15g",
+    "Blueberries: 80g"
+   ],
+   "app": {
+    "protein": 42,
+    "carbs": 66,
+    "fat": 18,
+    "kcal": 577
+   },
+   "audit": {
+    "protein": 42.190000000000005,
+    "carbs": 66.31,
+    "fat": 17.994999999999997,
+    "kcal": 571.5
+   },
+   "auditPartial": {
+    "protein": 42.190000000000005,
+    "carbs": 66.31,
+    "fat": 17.994999999999997,
+    "kcal": 571.5
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 12,
+    "c": 6,
+    "f": 6,
+    "kcal": 109
+   },
+   "auditErr": {
+    "p": 12.190000000000005,
+    "c": 6.310000000000002,
+    "f": 5.994999999999997,
+    "kcal": 103.5
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chickpea Flour (dry): 70g",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Chickpea flour (besan)",
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chickpea flour",
+     "app": {
+      "protein": 15.673,
+      "carbs": 40.474,
+      "fat": 4.683,
+      "kcal": 270.9
+     },
+     "audit": {
+      "protein": 15.679999999999998,
+      "carbs": 40.459999999999994,
+      "fat": 4.6899999999999995,
+      "kcal": 270.9
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Firm Tofu (raw): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": "raw",
+     "matchedState": "cooked",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 25.905,
+      "carbs": 4.17,
+      "fat": 13.080000000000002,
+      "kcal": 216
+     },
+     "audit": {
+      "protein": 25.950000000000003,
+      "carbs": 4.199999999999999,
+      "fat": 13.049999999999999,
+      "kcal": 216
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Maple Syrup: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Syrups, maple",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "maple syrup",
+     "app": {
+      "protein": 0.006,
+      "carbs": 10.056000000000001,
+      "fat": 0.009,
+      "kcal": 39
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 10.049999999999999,
+      "fat": 0.015,
+      "kcal": 39
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 80g",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 0.5599999999999999,
+      "carbs": 11.656,
+      "fat": 0.248,
+      "kcal": 51.2
+     },
+     "audit": {
+      "protein": 0.5599999999999999,
+      "carbs": 11.600000000000001,
+      "fat": 0.24,
+      "kcal": 45.6
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "No seasoning/spices beyond nutritional yeast; needs salt, pepper, herbs, or hot sauce to be appetizing."
+     },
+     {
+      "severity": "LOW",
+      "text": "200g raw tofu plus 150g cooked rice is a very large single portion for breakfast."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Could add cinnamon or a pinch of salt for better flavor, but otherwise well composed."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 2,
+    "portions": 3,
+    "appetizing": 2,
+    "slotFit": 2,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "HIGH",
+      "text": "Socca (savory chickpea pancake) combined with raw tofu, maple syrup, and blueberries is an incoherent, mismatched dish—unclear how it's actually prepared or eaten."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "No oil specified for cooking the socca, which is essential to its traditional preparation and flavor."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "Raw tofu paired with blueberries and maple syrup creates an unappetizing flavor and texture clash."
+     },
+     {
+      "severity": "LOW",
+      "text": "Dish lacks any seasoning (salt, herbs) typical of socca."
+     }
+    ]
+   }
+  ]
+ }
+}

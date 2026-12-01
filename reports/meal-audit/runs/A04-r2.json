@@ -27,390 +27,410 @@
  },
  "call": {
   "status": 200,
-  "ms": 44862,
+  "ms": 65542,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Greek Yogurt with Peanut Butter and Honey",
+    "recipeName": "Greek Yogurt Berry Bowl",
     "ingredients": [
-     "Nonfat Greek Yogurt (plain): 225g (~8.0 oz)",
-     "Peanut Butter: 15g (~1 tbsp)",
-     "Honey: 10g (~2 tsp)"
+     "Greek Yogurt (2%, plain): 220g (~7.8 oz)",
+     "Granola (tree-nut free): 10g",
+     "Blueberries (fresh): 30g",
+     "Unsweetened Coconut Flakes: 5g"
     ]
    },
    {
-    "recipeName": "Turkey, Cheese and Apple Roll-Ups",
+    "recipeName": "Turkey & Mozzarella Apple Roll-Ups",
     "ingredients": [
-     "Turkey Breast (cooked deli slices): 70g (~2.5 oz)",
-     "Part-Skim Mozzarella Cheese Stick: 25g (~1 stick)",
-     "Apple (sliced): 90g (~1 small apple)",
-     "Avocado: 20g (~1.5 tbsp mashed)"
+     "Turkey Breast (cooked, deli style): 70g (~2.5 oz)",
+     "Mozzarella Cheese (whole milk): 35g",
+     "Apple (fresh, sliced): 80g"
     ]
    },
    {
-    "recipeName": "Cottage Cheese with Pineapple and Sunflower Seeds",
+    "recipeName": "Cottage Cheese Pineapple Cup",
     "ingredients": [
-     "Nonfat Cottage Cheese: 200g (~1 cup)",
-     "Pineapple (fresh, chunks): 70g (~0.5 cup)",
-     "Sunflower Seeds: 15g (~1 tbsp)"
+     "Low-Fat Cottage Cheese (1%): 200g (~7 oz)",
+     "Pineapple (fresh): 90g",
+     "Ground Flaxseed: 10g"
+    ]
+   },
+   {
+    "recipeName": "Egg White & Cracker Snack Plate",
+    "ingredients": [
+     "Whole Egg (cooked): 50g (1 large egg)",
+     "Egg Whites (cooked): 130g (about 4 whites)",
+     "Whole Grain Crackers: 30g"
+    ]
+   },
+   {
+    "recipeName": "Banana Protein Shake",
+    "ingredients": [
+     "Whey Protein Powder (vanilla): 30g (1 scoop)",
+     "Banana (fresh): 80g",
+     "Flaxseed Oil: 7g",
+     "Water: 240g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 4190,
-    "text": "[blocks thinking:0,text:649]\n{\"options\": [{\"recipeName\": \"Greek Yogurt with Peanut Butter and Honey\", \"ingredients\": [\"Nonfat Greek Yogurt (plain): 225g (~8.0 oz)\", \"Peanut Butter: 15g (~1 tbsp)\", \"Honey: 10g (~2 tsp)\"]}, {\"recipeName\": \"Turkey, Cheese and Apple Roll-Ups\", \"ingredients\": [\"Turkey Breast (cooked deli slices): 70g (~2.5 oz)\", \"Part-Skim Mozzarella Cheese Stick: 25g (~1 stick)\", \"Apple (sliced): 90g (~1 small apple)\", \"Avocado: 20g (~1.5 tbsp mashed)\"]}, {\"recipeName\": \"Cottage Cheese with Pineapple and Sunflower Seeds\", \"ingredients\": [\"Nonfat Cottage Cheese: 200g (~1 cup)\", \"Pineapple (fresh, chunks): 70g (~0.5 cup)\", \"Sunflower Seeds: 15g (~1 tbsp)\"]}]}"
+    "outputTokens": 5875,
+    "text": "[blocks thinking:0,text:1205]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Greek Yogurt Berry Bowl\",\n      \"ingredients\": [\n        \"Greek Yogurt (2%, plain): 220g (~7.8 oz)\",\n        \"Granola (tree-nut free): 10g\",\n        \"Blueberries (fresh): 30g\",\n        \"Unsweetened Coconut Flakes: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey & Mozzarella Apple Roll-Ups\",\n      \"ingredients\": [\n        \"Turkey Breast (cooked, deli style): 70g (~2.5 oz)\",\n        \"Mozzarella Cheese (whole milk): 35g\",\n        \"Apple (fresh, sliced): 80g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Cottage Cheese Pineapple Cup\",\n      \"ingredients\": [\n        \"Low-Fat Cottage Cheese (1%): 200g (~7 oz)\",\n        \"Pineapple (fresh): 90g\",\n        \"Ground Flaxseed: 10g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Egg White & Cracker Snack Plate\",\n      \"ingredients\": [\n        \"Whole Egg (cooked): 50g (1 large egg)\",\n        \"Egg Whites (cooked): 130g (about 4 whites)\",\n        \"Whole Grain Crackers: 30g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Banana Protein Shake\",\n      \"ingredients\": [\n        \"Whey Protein Powder (vanilla): 30g (1 scoop)\",\n        \"Banana (fresh): 80g\",\n        \"Flaxseed Oil: 7g\",\n        \"Water: 240g\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Greek Yogurt with Peanut Butter and Honey",
+    "recipeName": "Banana Protein Shake",
     "ingredients": [
      {
-      "rawLine": "Nonfat Greek Yogurt (plain): 225g (~8.0 oz)",
-      "name": "Nonfat Greek Yogurt (plain)",
-      "grams": 225,
-      "matchedFdcId": 2705424,
-      "matchedDescription": "Yogurt, Greek, nonfat milk, plain",
+      "rawLine": "Whey Protein Powder (vanilla): 30g (1 scoop)",
+      "name": "Whey Protein Powder (vanilla)",
+      "grams": 30,
+      "matchedFdcId": 2710742,
+      "matchedDescription": "Nutritional powder mix, whey based, NFS",
       "matchScore": 1,
-      "protein": 23.175,
-      "carbs": 8.19,
-      "fat": 0.8325,
-      "kcal": 132.75
+      "protein": 23.438999999999997,
+      "carbs": 1.875,
+      "fat": 0.46799999999999997,
+      "kcal": 105.6
      },
      {
-      "rawLine": "Peanut Butter: 15g (~1 tbsp)",
-      "name": "Peanut Butter",
-      "grams": 15,
-      "matchedFdcId": 2707537,
-      "matchedDescription": "Peanut butter",
+      "rawLine": "Banana (fresh): 80g",
+      "name": "Banana (fresh)",
+      "grams": 80,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
       "matchScore": 1,
-      "protein": 3.3315,
-      "carbs": 3.3465,
-      "fat": 7.704,
-      "kcal": 89.7
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
      },
      {
-      "rawLine": "Honey: 10g (~2 tsp)",
-      "name": "Honey",
-      "grams": 10,
-      "matchedFdcId": 2710281,
-      "matchedDescription": "Honey",
+      "rawLine": "Flaxseed Oil: 7g",
+      "name": "Flaxseed Oil",
+      "grams": 7,
+      "matchedFdcId": 2710185,
+      "matchedDescription": "Flaxseed oil",
       "matchScore": 1,
-      "protein": 0.03,
-      "carbs": 8.24,
-      "fat": 0,
-      "kcal": 30.400000000000002
+      "protein": 0.007700000000000001,
+      "carbs": 0,
+      "fat": 6.998600000000001,
+      "kcal": 61.88
+     },
+     {
+      "rawLine": "Water: 240g",
+      "name": "Water",
+      "grams": 240,
+      "matchedFdcId": null,
+      "matchedDescription": null,
+      "matchScore": 0,
+      "protein": null,
+      "carbs": null,
+      "fat": null,
+      "kcal": null,
+      "minor": true
      }
     ],
-    "totalProtein": 27,
+    "totalProtein": 24,
     "totalCarbs": 20,
-    "totalFat": 9,
-    "totalKcal": 253,
+    "totalFat": 8,
+    "totalKcal": 245,
     "confident": true
    },
    {
-    "recipeName": "Turkey, Cheese and Apple Roll-Ups",
+    "recipeName": "Egg White & Cracker Snack Plate",
     "ingredients": [
      {
-      "rawLine": "Turkey Breast (cooked deli slices): 70g (~2.5 oz)",
-      "name": "Turkey Breast (cooked deli slices)",
-      "grams": 70,
-      "matchedFdcId": 174572,
-      "matchedDescription": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
+      "rawLine": "Whole Egg (cooked): 50g (1 large egg)",
+      "name": "Whole Egg (cooked)",
+      "grams": 50,
+      "matchedFdcId": 172186,
+      "matchedDescription": "Egg, whole, cooked, poached",
       "matchScore": 1,
-      "protein": 15.266999999999998,
-      "carbs": 2.457,
-      "fat": 0.581,
-      "kcal": 76.3
+      "protein": 6.255,
+      "carbs": 0.355,
+      "fat": 4.735,
+      "kcal": 71.5
      },
      {
-      "rawLine": "Part-Skim Mozzarella Cheese Stick: 25g (~1 stick)",
-      "name": "Part-Skim Mozzarella Cheese Stick",
-      "grams": 25,
-      "matchedFdcId": 2705723,
-      "matchedDescription": "Cheese, Mozzarella, part skim",
+      "rawLine": "Egg Whites (cooked): 130g (about 4 whites)",
+      "name": "Egg Whites (cooked)",
+      "grams": 130,
+      "matchedFdcId": 2707170,
+      "matchedDescription": "Egg, white, cooked, no added fat",
       "matchScore": 1,
-      "protein": 5.925,
-      "carbs": 1.11,
-      "fat": 5.1,
-      "kcal": 74
+      "protein": 13.871,
+      "carbs": 3.055,
+      "fat": 0,
+      "kcal": 67.60000000000001
      },
      {
-      "rawLine": "Apple (sliced): 90g (~1 small apple)",
-      "name": "Apple (sliced)",
-      "grams": 90,
-      "matchedFdcId": 2709215,
-      "matchedDescription": "Apple, raw",
+      "rawLine": "Whole Grain Crackers: 30g",
+      "name": "Whole Grain Crackers",
+      "grams": 30,
+      "matchedFdcId": 167942,
+      "matchedDescription": "Crackers, saltines, whole wheat (includes multi-grain)",
       "matchScore": 1,
-      "protein": 0.15300000000000002,
-      "carbs": 13.32,
-      "fat": 0.135,
-      "kcal": 54.9
-     },
-     {
-      "rawLine": "Avocado: 20g (~1.5 tbsp mashed)",
-      "name": "Avocado",
-      "grams": 20,
-      "matchedFdcId": 2709223,
-      "matchedDescription": "Avocado, raw",
-      "matchScore": 1,
-      "protein": 0.4,
-      "carbs": 1.706,
-      "fat": 2.9320000000000004,
-      "kcal": 32
+      "protein": 2.142,
+      "carbs": 20.474999999999998,
+      "fat": 3.213,
+      "kcal": 119.39999999999999
      }
     ],
     "totalProtein": 22,
-    "totalCarbs": 19,
-    "totalFat": 9,
-    "totalKcal": 237,
+    "totalCarbs": 24,
+    "totalFat": 8,
+    "totalKcal": 259,
     "confident": true
    }
   ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 1,
-  "droppedUnverified": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 1,
   "seen": [
    {
-    "recipeName": "Greek Yogurt with Peanut Butter and Honey",
+    "recipeName": "Banana Protein Shake",
     "ingredients": [
      {
-      "rawLine": "Nonfat Greek Yogurt (plain): 225g (~8.0 oz)",
-      "name": "Nonfat Greek Yogurt (plain)",
-      "grams": 225,
-      "matchedFdcId": 2705424,
-      "matchedDescription": "Yogurt, Greek, nonfat milk, plain",
+      "rawLine": "Whey Protein Powder (vanilla): 30g (1 scoop)",
+      "name": "Whey Protein Powder (vanilla)",
+      "grams": 30,
+      "matchedFdcId": 2710742,
+      "matchedDescription": "Nutritional powder mix, whey based, NFS",
       "matchScore": 1,
-      "protein": 23.175,
-      "carbs": 8.19,
-      "fat": 0.8325,
-      "kcal": 132.75
+      "protein": 23.438999999999997,
+      "carbs": 1.875,
+      "fat": 0.46799999999999997,
+      "kcal": 105.6
      },
      {
-      "rawLine": "Peanut Butter: 15g (~1 tbsp)",
-      "name": "Peanut Butter",
-      "grams": 15,
-      "matchedFdcId": 2707537,
-      "matchedDescription": "Peanut butter",
+      "rawLine": "Banana (fresh): 80g",
+      "name": "Banana (fresh)",
+      "grams": 80,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
       "matchScore": 1,
-      "protein": 3.3315,
-      "carbs": 3.3465,
-      "fat": 7.704,
-      "kcal": 89.7
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
      },
      {
-      "rawLine": "Honey: 10g (~2 tsp)",
-      "name": "Honey",
-      "grams": 10,
-      "matchedFdcId": 2710281,
-      "matchedDescription": "Honey",
+      "rawLine": "Flaxseed Oil: 7g",
+      "name": "Flaxseed Oil",
+      "grams": 7,
+      "matchedFdcId": 2710185,
+      "matchedDescription": "Flaxseed oil",
       "matchScore": 1,
-      "protein": 0.03,
-      "carbs": 8.24,
-      "fat": 0,
-      "kcal": 30.400000000000002
+      "protein": 0.007700000000000001,
+      "carbs": 0,
+      "fat": 6.998600000000001,
+      "kcal": 61.88
+     },
+     {
+      "rawLine": "Water: 240g",
+      "name": "Water",
+      "grams": 240,
+      "matchedFdcId": null,
+      "matchedDescription": null,
+      "matchScore": 0,
+      "protein": null,
+      "carbs": null,
+      "fat": null,
+      "kcal": null,
+      "minor": true
      }
     ],
-    "totalProtein": 27,
+    "totalProtein": 24,
     "totalCarbs": 20,
-    "totalFat": 9,
-    "totalKcal": 253,
+    "totalFat": 8,
+    "totalKcal": 245,
     "confident": true
    },
    {
-    "recipeName": "Turkey, Cheese and Apple Roll-Ups",
+    "recipeName": "Egg White & Cracker Snack Plate",
     "ingredients": [
      {
-      "rawLine": "Turkey Breast (cooked deli slices): 70g (~2.5 oz)",
-      "name": "Turkey Breast (cooked deli slices)",
-      "grams": 70,
-      "matchedFdcId": 174572,
-      "matchedDescription": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
+      "rawLine": "Whole Egg (cooked): 50g (1 large egg)",
+      "name": "Whole Egg (cooked)",
+      "grams": 50,
+      "matchedFdcId": 172186,
+      "matchedDescription": "Egg, whole, cooked, poached",
       "matchScore": 1,
-      "protein": 15.266999999999998,
-      "carbs": 2.457,
-      "fat": 0.581,
-      "kcal": 76.3
+      "protein": 6.255,
+      "carbs": 0.355,
+      "fat": 4.735,
+      "kcal": 71.5
      },
      {
-      "rawLine": "Part-Skim Mozzarella Cheese Stick: 25g (~1 stick)",
-      "name": "Part-Skim Mozzarella Cheese Stick",
-      "grams": 25,
-      "matchedFdcId": 2705723,
-      "matchedDescription": "Cheese, Mozzarella, part skim",
+      "rawLine": "Egg Whites (cooked): 130g (about 4 whites)",
+      "name": "Egg Whites (cooked)",
+      "grams": 130,
+      "matchedFdcId": 2707170,
+      "matchedDescription": "Egg, white, cooked, no added fat",
       "matchScore": 1,
-      "protein": 5.925,
-      "carbs": 1.11,
-      "fat": 5.1,
-      "kcal": 74
+      "protein": 13.871,
+      "carbs": 3.055,
+      "fat": 0,
+      "kcal": 67.60000000000001
      },
      {
-      "rawLine": "Apple (sliced): 90g (~1 small apple)",
-      "name": "Apple (sliced)",
-      "grams": 90,
-      "matchedFdcId": 2709215,
-      "matchedDescription": "Apple, raw",
+      "rawLine": "Whole Grain Crackers: 30g",
+      "name": "Whole Grain Crackers",
+      "grams": 30,
+      "matchedFdcId": 167942,
+      "matchedDescription": "Crackers, saltines, whole wheat (includes multi-grain)",
       "matchScore": 1,
-      "protein": 0.15300000000000002,
-      "carbs": 13.32,
-      "fat": 0.135,
-      "kcal": 54.9
-     },
-     {
-      "rawLine": "Avocado: 20g (~1.5 tbsp mashed)",
-      "name": "Avocado",
-      "grams": 20,
-      "matchedFdcId": 2709223,
-      "matchedDescription": "Avocado, raw",
-      "matchScore": 1,
-      "protein": 0.4,
-      "carbs": 1.706,
-      "fat": 2.9320000000000004,
-      "kcal": 32
+      "protein": 2.142,
+      "carbs": 20.474999999999998,
+      "fat": 3.213,
+      "kcal": 119.39999999999999
      }
     ],
     "totalProtein": 22,
-    "totalCarbs": 19,
-    "totalFat": 9,
-    "totalKcal": 237,
+    "totalCarbs": 24,
+    "totalFat": 8,
+    "totalKcal": 259,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 798,
-   "outputTokens": 4190,
-   "costUsd": 0.043496,
-   "ms": 42036
-  }
+   "inputTokens": 840,
+   "outputTokens": 5875,
+   "costUsd": 0.06043,
+   "ms": 62315
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
-   "name": "Greek Yogurt with Peanut Butter and Honey",
+   "name": "Banana Protein Shake",
    "lines": [
-    "Nonfat Greek Yogurt (plain): 225g (~8.0 oz)",
-    "Peanut Butter: 15g (~1 tbsp)",
-    "Honey: 10g (~2 tsp)"
+    "Whey Protein Powder (vanilla): 30g (1 scoop)",
+    "Banana (fresh): 80g",
+    "Flaxseed Oil: 7g",
+    "Water: 240g"
    ],
    "app": {
-    "protein": 27,
+    "protein": 24,
     "carbs": 20,
-    "fat": 9,
-    "kcal": 253
+    "fat": 8,
+    "kcal": 245
    },
-   "audit": {
-    "protein": 26.535,
-    "carbs": 19.685000000000002,
-    "fat": 8.61,
-    "kcal": 251.35
-   },
+   "audit": null,
    "auditPartial": {
-    "protein": 26.535,
-    "carbs": 19.685000000000002,
-    "fat": 8.61,
-    "kcal": 251.35
+    "protein": 24.88,
+    "carbs": 20.64,
+    "fat": 8.440000000000001,
+    "kcal": 247.07999999999998
    },
-   "coverage": 1,
+   "coverage": 0.75,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": true,
     "c": true,
-    "f": false,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": true,
     "f": true,
     "kcal": true
    },
+   "auditWithin10": null,
    "appErr": {
-    "p": 2,
+    "p": -1,
     "c": 0,
-    "f": 1,
-    "kcal": 1
+    "f": 0,
+    "kcal": -7
    },
-   "auditErr": {
-    "p": 1.5350000000000001,
-    "c": -0.3149999999999977,
-    "f": 0.6099999999999994,
-    "kcal": -0.6500000000000057
-   },
+   "auditErr": null,
    "lineChecks": [
     {
-     "rawLine": "Nonfat Greek Yogurt (plain): 225g (~8.0 oz)",
-     "appGrams": 225,
-     "auditGrams": 225,
-     "matched": "Yogurt, Greek, nonfat milk, plain",
+     "rawLine": "Whey Protein Powder (vanilla): 30g (1 scoop)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Nutritional powder mix, whey based, NFS",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "greek yogurt nonfat",
+     "ref": "whey",
      "app": {
-      "protein": 23.175,
-      "carbs": 8.19,
-      "fat": 0.8325,
-      "kcal": 132.75
+      "protein": 23.438999999999997,
+      "carbs": 1.875,
+      "fat": 0.46799999999999997,
+      "kcal": 105.6
      },
      "audit": {
-      "protein": 23.175,
-      "carbs": 8.1,
-      "fat": 0.9,
-      "kcal": 132.75
+      "protein": 24,
+      "carbs": 2.4,
+      "fat": 1.2,
+      "kcal": 114
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Peanut Butter: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Peanut butter",
-     "lineState": null,
-     "matchedState": null,
+     "rawLine": "Banana (fresh): 80g",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Banana, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "peanut butter",
+     "ref": "banana",
      "app": {
-      "protein": 3.3315,
-      "carbs": 3.3465,
-      "fat": 7.704,
-      "kcal": 89.7
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
      },
      "audit": {
-      "protein": 3.3299999999999996,
-      "carbs": 3.345,
-      "fat": 7.709999999999999,
-      "kcal": 88.2
+      "protein": 0.8800000000000001,
+      "carbs": 18.240000000000002,
+      "fat": 0.24,
+      "kcal": 71.2
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Honey: 10g (~2 tsp)",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Honey",
+     "rawLine": "Flaxseed Oil: 7g",
+     "appGrams": 7,
+     "auditGrams": 7,
+     "matched": "Flaxseed oil",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "honey",
+     "ref": "olive oil",
      "app": {
-      "protein": 0.03,
-      "carbs": 8.24,
-      "fat": 0,
-      "kcal": 30.400000000000002
+      "protein": 0.007700000000000001,
+      "carbs": 0,
+      "fat": 6.998600000000001,
+      "kcal": 61.88
      },
      "audit": {
-      "protein": 0.03,
-      "carbs": 8.24,
-      "fat": 0,
-      "kcal": 30.400000000000002
+      "protein": 0,
+      "carbs": 0,
+      "fat": 7.000000000000001,
+      "kcal": 61.88
      },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Water: 240g",
+     "appGrams": 240,
+     "auditGrams": 240,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
      "wrongFood": false
     }
    ],
@@ -419,153 +439,108 @@
    "favoriteHit": null
   },
   {
-   "name": "Turkey, Cheese and Apple Roll-Ups",
+   "name": "Egg White & Cracker Snack Plate",
    "lines": [
-    "Turkey Breast (cooked deli slices): 70g (~2.5 oz)",
-    "Part-Skim Mozzarella Cheese Stick: 25g (~1 stick)",
-    "Apple (sliced): 90g (~1 small apple)",
-    "Avocado: 20g (~1.5 tbsp mashed)"
+    "Whole Egg (cooked): 50g (1 large egg)",
+    "Egg Whites (cooked): 130g (about 4 whites)",
+    "Whole Grain Crackers: 30g"
    ],
    "app": {
     "protein": 22,
-    "carbs": 19,
-    "fat": 9,
-    "kcal": 237
+    "carbs": 24,
+    "fat": 8,
+    "kcal": 259
    },
-   "audit": {
-    "protein": 27.744999999999997,
-    "carbs": 14.82,
-    "fat": 8.495,
-    "kcal": 245.2
-   },
+   "audit": null,
    "auditPartial": {
-    "protein": 27.744999999999997,
-    "carbs": 14.82,
-    "fat": 8.495,
-    "kcal": 245.2
+    "protein": 20.470000000000002,
+    "carbs": 1.2599999999999998,
+    "fat": 5.21,
+    "kcal": 141.10000000000002
    },
-   "coverage": 1,
+   "coverage": 0.6666666666666666,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
-    "c": true,
-    "f": false,
-    "kcal": true
-   },
-   "auditWithin10": {
     "p": false,
     "c": false,
     "f": true,
     "kcal": true
    },
+   "auditWithin10": null,
    "appErr": {
     "p": -3,
-    "c": -1,
-    "f": 1,
-    "kcal": -15
+    "c": 4,
+    "f": 0,
+    "kcal": 7
    },
-   "auditErr": {
-    "p": 2.7449999999999974,
-    "c": -5.18,
-    "f": 0.4949999999999992,
-    "kcal": -6.800000000000011
-   },
+   "auditErr": null,
    "lineChecks": [
     {
-     "rawLine": "Turkey Breast (cooked deli slices): 70g (~2.5 oz)",
-     "appGrams": 70,
-     "auditGrams": 70,
-     "matched": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
+     "rawLine": "Whole Egg (cooked): 50g (1 large egg)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Egg, whole, cooked, poached",
      "lineState": "cooked",
-     "matchedState": null,
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "turkey breast",
+     "ref": "egg",
      "app": {
-      "protein": 15.266999999999998,
-      "carbs": 2.457,
-      "fat": 0.581,
-      "kcal": 76.3
+      "protein": 6.255,
+      "carbs": 0.355,
+      "fat": 4.735,
+      "kcal": 71.5
      },
      "audit": {
-      "protein": 21,
-      "carbs": 0,
-      "fat": 1.4,
-      "kcal": 102.89999999999999
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.95,
+      "kcal": 73.5
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Part-Skim Mozzarella Cheese Stick: 25g (~1 stick)",
-     "appGrams": 25,
-     "auditGrams": 25,
-     "matched": "Cheese, Mozzarella, part skim",
+     "rawLine": "Egg Whites (cooked): 130g (about 4 whites)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Egg, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 13.871,
+      "carbs": 3.055,
+      "fat": 0,
+      "kcal": 67.60000000000001
+     },
+     "audit": {
+      "protein": 14.170000000000002,
+      "carbs": 0.9099999999999999,
+      "fat": 0.26,
+      "kcal": 67.60000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Grain Crackers: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Crackers, saltines, whole wheat (includes multi-grain)",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "mozzarella",
+     "ref": null,
      "app": {
-      "protein": 5.925,
-      "carbs": 1.11,
-      "fat": 5.1,
-      "kcal": 74
+      "protein": 2.142,
+      "carbs": 20.474999999999998,
+      "fat": 3.213,
+      "kcal": 119.39999999999999
      },
-     "audit": {
-      "protein": 6.075,
-      "carbs": 0.7,
-      "fat": 3.975,
-      "kcal": 63.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Apple (sliced): 90g (~1 small apple)",
-     "appGrams": 90,
-     "auditGrams": 90,
-     "matched": "Apple, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "apple",
-     "app": {
-      "protein": 0.15300000000000002,
-      "carbs": 13.32,
-      "fat": 0.135,
-      "kcal": 54.9
-     },
-     "audit": {
-      "protein": 0.27,
-      "carbs": 12.420000000000002,
-      "fat": 0.18000000000000002,
-      "kcal": 46.800000000000004
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 20g (~1.5 tbsp mashed)",
-     "appGrams": 20,
-     "auditGrams": 20,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 0.4,
-      "carbs": 1.706,
-      "fat": 2.9320000000000004,
-      "kcal": 32
-     },
-     "audit": {
-      "protein": 0.4,
-      "carbs": 1.7000000000000002,
-      "fat": 2.94,
-      "kcal": 32
-     },
+     "audit": null,
      "wrongFood": false
     }
    ],
@@ -576,225 +551,267 @@
  ],
  "rawHits": [
   {
-   "name": "Greek Yogurt with Peanut Butter and Honey",
+   "name": "Greek Yogurt Berry Bowl",
    "hits": []
   },
   {
-   "name": "Turkey, Cheese and Apple Roll-Ups",
+   "name": "Turkey & Mozzarella Apple Roll-Ups",
    "hits": []
   },
   {
-   "name": "Cottage Cheese with Pineapple and Sunflower Seeds",
+   "name": "Cottage Cheese Pineapple Cup",
+   "hits": []
+  },
+  {
+   "name": "Egg White & Cracker Snack Plate",
+   "hits": []
+  },
+  {
+   "name": "Banana Protein Shake",
    "hits": []
   }
  ],
  "rawAppHits": [
   {
-   "name": "Greek Yogurt with Peanut Butter and Honey",
+   "name": "Greek Yogurt Berry Bowl",
    "hits": 0
   },
   {
-   "name": "Turkey, Cheese and Apple Roll-Ups",
+   "name": "Turkey & Mozzarella Apple Roll-Ups",
    "hits": 0
   },
   {
-   "name": "Cottage Cheese with Pineapple and Sunflower Seeds",
+   "name": "Cottage Cheese Pineapple Cup",
+   "hits": 0
+  },
+  {
+   "name": "Egg White & Cracker Snack Plate",
+   "hits": 0
+  },
+  {
+   "name": "Banana Protein Shake",
    "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Greek Yogurt with Peanut Butter and Honey",
+   "name": "Greek Yogurt Berry Bowl",
    "lines": [
-    "Nonfat Greek Yogurt (plain): 225g (~8.0 oz)",
-    "Peanut Butter: 15g (~1 tbsp)",
-    "Honey: 10g (~2 tsp)"
+    "Greek Yogurt (2%, plain): 220g (~7.8 oz)",
+    "Granola (tree-nut free): 10g",
+    "Blueberries (fresh): 30g",
+    "Unsweetened Coconut Flakes: 5g"
    ],
    "app": {
-    "protein": 27,
-    "carbs": 20,
-    "fat": 9,
-    "kcal": 253
+    "protein": 23,
+    "carbs": 12,
+    "fat": 3,
+    "kcal": 167
    },
    "audit": {
-    "protein": 26.535,
-    "carbs": 19.685000000000002,
-    "fat": 8.61,
-    "kcal": 251.35
+    "protein": 23.335,
+    "carbs": 20.514999999999997,
+    "fat": 9.715,
+    "kcal": 257.8
    },
    "auditPartial": {
-    "protein": 26.535,
-    "carbs": 19.685000000000002,
-    "fat": 8.61,
-    "kcal": 251.35
+    "protein": 23.335,
+    "carbs": 20.514999999999997,
+    "fat": 9.715,
+    "kcal": 257.8
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": true,
-    "c": true,
+    "c": false,
     "f": false,
-    "kcal": true
+    "kcal": false
    },
    "auditWithin10": {
     "p": true,
     "c": true,
-    "f": true,
+    "f": false,
     "kcal": true
    },
    "appErr": {
-    "p": 2,
-    "c": 0,
-    "f": 1,
-    "kcal": 1
+    "p": -2,
+    "c": -8,
+    "f": -5,
+    "kcal": -85
    },
    "auditErr": {
-    "p": 1.5350000000000001,
-    "c": -0.3149999999999977,
-    "f": 0.6099999999999994,
-    "kcal": -0.6500000000000057
+    "p": -1.6649999999999991,
+    "c": 0.514999999999997,
+    "f": 1.7149999999999999,
+    "kcal": 5.800000000000011
    },
    "lineChecks": [
     {
-     "rawLine": "Nonfat Greek Yogurt (plain): 225g (~8.0 oz)",
-     "appGrams": 225,
-     "auditGrams": 225,
-     "matched": "Yogurt, Greek, nonfat milk, plain",
+     "rawLine": "Greek Yogurt (2%, plain): 220g (~7.8 oz)",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": "Yogurt, Greek, low fat milk, plain",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "greek yogurt nonfat",
+     "ref": "greek yogurt 2",
      "app": {
-      "protein": 23.175,
-      "carbs": 8.19,
-      "fat": 0.8325,
-      "kcal": 132.75
+      "protein": 22.44,
+      "carbs": 7.920000000000001,
+      "fat": 2.9920000000000004,
+      "kcal": 147.4
      },
      "audit": {
-      "protein": 23.175,
-      "carbs": 8.1,
-      "fat": 0.9,
-      "kcal": 132.75
+      "protein": 21.78,
+      "carbs": 8.58,
+      "fat": 4.4,
+      "kcal": 160.60000000000002
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Peanut Butter: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Peanut butter",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "peanut butter",
-     "app": {
-      "protein": 3.3315,
-      "carbs": 3.3465,
-      "fat": 7.704,
-      "kcal": 89.7
-     },
-     "audit": {
-      "protein": 3.3299999999999996,
-      "carbs": 3.345,
-      "fat": 7.709999999999999,
-      "kcal": 88.2
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Honey: 10g (~2 tsp)",
+     "rawLine": "Granola (tree-nut free): 10g",
      "appGrams": 10,
      "auditGrams": 10,
-     "matched": "Honey",
+     "matched": null,
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "honey",
+     "ref": "granola",
+     "app": null,
+     "audit": {
+      "protein": 1,
+      "carbs": 6.4,
+      "fat": 2,
+      "kcal": 47.1
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries (fresh): 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Blueberries, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
      "app": {
-      "protein": 0.03,
-      "carbs": 8.24,
-      "fat": 0,
-      "kcal": 30.400000000000002
+      "protein": 0.21,
+      "carbs": 4.3709999999999996,
+      "fat": 0.093,
+      "kcal": 19.2
      },
      "audit": {
-      "protein": 0.03,
-      "carbs": 8.24,
-      "fat": 0,
-      "kcal": 30.400000000000002
+      "protein": 0.21,
+      "carbs": 4.35,
+      "fat": 0.09,
+      "kcal": 17.099999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unsweetened Coconut Flakes: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "coconut flakes",
+     "app": null,
+     "audit": {
+      "protein": 0.34500000000000003,
+      "carbs": 1.185,
+      "fat": 3.225,
+      "kcal": 33
      },
      "wrongFood": false
     }
    ],
-   "hits": [],
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "tree nut",
+     "matched": "coconut",
+     "line": "Unsweetened Coconut Flakes: 5g",
+     "certain": false
+    }
+   ],
    "certainHits": [],
    "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": true,
+   "confident": false,
+   "appOnTarget": false,
    "auditOnTarget": true,
    "unparsed": [],
-   "unmatched": [],
-   "minorUnpriced": []
+   "unmatched": [
+    "Granola (tree-nut free): 10g"
+   ],
+   "minorUnpriced": [
+    "Unsweetened Coconut Flakes: 5g"
+   ]
   },
   {
-   "name": "Turkey, Cheese and Apple Roll-Ups",
+   "name": "Turkey & Mozzarella Apple Roll-Ups",
    "lines": [
-    "Turkey Breast (cooked deli slices): 70g (~2.5 oz)",
-    "Part-Skim Mozzarella Cheese Stick: 25g (~1 stick)",
-    "Apple (sliced): 90g (~1 small apple)",
-    "Avocado: 20g (~1.5 tbsp mashed)"
+    "Turkey Breast (cooked, deli style): 70g (~2.5 oz)",
+    "Mozzarella Cheese (whole milk): 35g",
+    "Apple (fresh, sliced): 80g"
    ],
    "app": {
-    "protein": 22,
-    "carbs": 19,
-    "fat": 9,
-    "kcal": 237
+    "protein": 23,
+    "carbs": 15,
+    "fat": 8,
+    "kcal": 230
    },
    "audit": {
-    "protein": 27.744999999999997,
-    "carbs": 14.82,
-    "fat": 8.495,
-    "kcal": 245.2
+    "protein": 29.744999999999997,
+    "carbs": 12.020000000000001,
+    "fat": 7.125,
+    "kcal": 233.39999999999998
    },
    "auditPartial": {
-    "protein": 27.744999999999997,
-    "carbs": 14.82,
-    "fat": 8.495,
-    "kcal": 245.2
+    "protein": 29.744999999999997,
+    "carbs": 12.020000000000001,
+    "fat": 7.125,
+    "kcal": 233.39999999999998
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
-    "c": true,
-    "f": false,
+    "p": true,
+    "c": false,
+    "f": true,
     "kcal": true
    },
    "auditWithin10": {
     "p": false,
     "c": false,
-    "f": true,
+    "f": false,
     "kcal": true
    },
    "appErr": {
-    "p": -3,
-    "c": -1,
-    "f": 1,
-    "kcal": -15
+    "p": -2,
+    "c": -5,
+    "f": 0,
+    "kcal": -22
    },
    "auditErr": {
-    "p": 2.7449999999999974,
-    "c": -5.18,
-    "f": 0.4949999999999992,
-    "kcal": -6.800000000000011
+    "p": 4.744999999999997,
+    "c": -7.979999999999999,
+    "f": -0.875,
+    "kcal": -18.600000000000023
    },
    "lineChecks": [
     {
-     "rawLine": "Turkey Breast (cooked deli slices): 70g (~2.5 oz)",
+     "rawLine": "Turkey Breast (cooked, deli style): 70g (~2.5 oz)",
      "appGrams": 70,
      "auditGrams": 70,
      "matched": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
@@ -818,210 +835,50 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Part-Skim Mozzarella Cheese Stick: 25g (~1 stick)",
-     "appGrams": 25,
-     "auditGrams": 25,
-     "matched": "Cheese, Mozzarella, part skim",
+     "rawLine": "Mozzarella Cheese (whole milk): 35g",
+     "appGrams": 35,
+     "auditGrams": 35,
+     "matched": "Cheese, mozzarella, whole milk",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "mozzarella",
      "app": {
-      "protein": 5.925,
-      "carbs": 1.11,
-      "fat": 5.1,
-      "kcal": 74
+      "protein": 7.7595,
+      "carbs": 0.84,
+      "fat": 7.749,
+      "kcal": 104.64999999999999
      },
      "audit": {
-      "protein": 6.075,
-      "carbs": 0.7,
-      "fat": 3.975,
-      "kcal": 63.5
+      "protein": 8.504999999999999,
+      "carbs": 0.9799999999999999,
+      "fat": 5.5649999999999995,
+      "kcal": 88.89999999999999
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Apple (sliced): 90g (~1 small apple)",
-     "appGrams": 90,
-     "auditGrams": 90,
+     "rawLine": "Apple (fresh, sliced): 80g",
+     "appGrams": 80,
+     "auditGrams": 80,
      "matched": "Apple, raw",
-     "lineState": null,
+     "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "apple",
      "app": {
-      "protein": 0.15300000000000002,
-      "carbs": 13.32,
-      "fat": 0.135,
-      "kcal": 54.9
+      "protein": 0.136,
+      "carbs": 11.840000000000002,
+      "fat": 0.12,
+      "kcal": 48.800000000000004
      },
      "audit": {
-      "protein": 0.27,
-      "carbs": 12.420000000000002,
-      "fat": 0.18000000000000002,
-      "kcal": 46.800000000000004
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 20g (~1.5 tbsp mashed)",
-     "appGrams": 20,
-     "auditGrams": 20,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 0.4,
-      "carbs": 1.706,
-      "fat": 2.9320000000000004,
-      "kcal": 32
-     },
-     "audit": {
-      "protein": 0.4,
-      "carbs": 1.7000000000000002,
-      "fat": 2.94,
-      "kcal": 32
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": true,
-   "auditOnTarget": false,
-   "unparsed": [],
-   "unmatched": [],
-   "minorUnpriced": []
-  },
-  {
-   "name": "Cottage Cheese with Pineapple and Sunflower Seeds",
-   "lines": [
-    "Nonfat Cottage Cheese: 200g (~1 cup)",
-    "Pineapple (fresh, chunks): 70g (~0.5 cup)",
-    "Sunflower Seeds: 15g (~1 tbsp)"
-   ],
-   "app": {
-    "protein": 24,
-    "carbs": 27,
-    "fat": 8,
-    "kcal": 272
-   },
-   "audit": {
-    "protein": 25.470000000000002,
-    "carbs": 20.77,
-    "fat": 12.395,
-    "kcal": 290.6
-   },
-   "auditPartial": {
-    "protein": 25.470000000000002,
-    "carbs": 20.77,
-    "fat": 12.395,
-    "kcal": 290.6
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": true,
-    "c": false,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": true,
-    "f": false,
-    "kcal": false
-   },
-   "appErr": {
-    "p": -1,
-    "c": 7,
-    "f": 0,
-    "kcal": 20
-   },
-   "auditErr": {
-    "p": 0.4700000000000024,
-    "c": 0.7699999999999996,
-    "f": 4.395,
-    "kcal": 38.60000000000002
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Nonfat Cottage Cheese: 200g (~1 cup)",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": "Cheese, cottage, nonfat, uncreamed, dry, large or small curd",
-     "lineState": null,
-     "matchedState": "dry",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "cottage cheese",
-     "app": {
-      "protein": 20.68,
-      "carbs": 13.32,
-      "fat": 0.58,
-      "kcal": 144
-     },
-     "audit": {
-      "protein": 22,
-      "carbs": 8.6,
-      "fat": 4.6,
-      "kcal": 168
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Pineapple (fresh, chunks): 70g (~0.5 cup)",
-     "appGrams": 70,
-     "auditGrams": 70,
-     "matched": "Pineapple, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "pineapple",
-     "app": {
-      "protein": 0.322,
-      "carbs": 9.863,
-      "fat": 0.147,
-      "kcal": 42
-     },
-     "audit": {
-      "protein": 0.35,
-      "carbs": 9.17,
-      "fat": 0.06999999999999999,
-      "kcal": 35
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Sunflower Seeds: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Seeds, sunflower seed, kernel, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "sunflower seeds",
-     "app": {
-      "protein": 2.830995,
-      "carbs": 3.6751049999999994,
-      "fat": 7.265999999999999,
-      "kcal": 85.59764999999999
-     },
-     "audit": {
-      "protein": 3.12,
-      "carbs": 3,
-      "fat": 7.725,
-      "kcal": 87.6
+      "protein": 0.24,
+      "carbs": 11.040000000000001,
+      "fat": 0.16000000000000003,
+      "kcal": 41.6
      },
      "wrongFood": false
     }
@@ -1035,57 +892,397 @@
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
+  },
+  {
+   "name": "Cottage Cheese Pineapple Cup",
+   "lines": [
+    "Low-Fat Cottage Cheese (1%): 200g (~7 oz)",
+    "Pineapple (fresh): 90g",
+    "Ground Flaxseed: 10g"
+   ],
+   "app": {
+    "protein": 24,
+    "carbs": 25,
+    "fat": 9,
+    "kcal": 269
+   },
+   "audit": {
+    "protein": 24.28,
+    "carbs": 23.28,
+    "fat": 8.91,
+    "kcal": 266.4
+   },
+   "auditPartial": {
+    "protein": 24.28,
+    "carbs": 23.28,
+    "fat": 8.91,
+    "kcal": 266.4
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": 5,
+    "f": 1,
+    "kcal": 17
+   },
+   "auditErr": {
+    "p": -0.7199999999999989,
+    "c": 3.280000000000001,
+    "f": 0.9100000000000001,
+    "kcal": 14.399999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Low-Fat Cottage Cheese (1%): 200g (~7 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 22,
+      "carbs": 8.62,
+      "fat": 4.6,
+      "kcal": 164
+     },
+     "audit": {
+      "protein": 22,
+      "carbs": 8.6,
+      "fat": 4.6,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pineapple (fresh): 90g",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Pineapple, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pineapple",
+     "app": {
+      "protein": 0.41400000000000003,
+      "carbs": 12.681000000000001,
+      "fat": 0.189,
+      "kcal": 54
+     },
+     "audit": {
+      "protein": 0.45,
+      "carbs": 11.79,
+      "fat": 0.09000000000000001,
+      "kcal": 45
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Ground Flaxseed: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Flaxseed, ground",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "flax",
+     "app": {
+      "protein": 1.8035900000000002,
+      "carbs": 3.4355100000000003,
+      "fat": 3.728,
+      "kcal": 51.4443
+     },
+     "audit": {
+      "protein": 1.83,
+      "carbs": 2.89,
+      "fat": 4.220000000000001,
+      "kcal": 53.400000000000006
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Egg White & Cracker Snack Plate",
+   "lines": [
+    "Whole Egg (cooked): 50g (1 large egg)",
+    "Egg Whites (cooked): 130g (about 4 whites)",
+    "Whole Grain Crackers: 30g"
+   ],
+   "app": {
+    "protein": 22,
+    "carbs": 24,
+    "fat": 8,
+    "kcal": 259
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 20.470000000000002,
+    "carbs": 1.2599999999999998,
+    "fat": 5.21,
+    "kcal": 141.10000000000002
+   },
+   "coverage": 0.6666666666666666,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -3,
+    "c": 4,
+    "f": 0,
+    "kcal": 7
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Whole Egg (cooked): 50g (1 large egg)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Egg, whole, cooked, poached",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 6.255,
+      "carbs": 0.355,
+      "fat": 4.735,
+      "kcal": 71.5
+     },
+     "audit": {
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.95,
+      "kcal": 73.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg Whites (cooked): 130g (about 4 whites)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Egg, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 13.871,
+      "carbs": 3.055,
+      "fat": 0,
+      "kcal": 67.60000000000001
+     },
+     "audit": {
+      "protein": 14.170000000000002,
+      "carbs": 0.9099999999999999,
+      "fat": 0.26,
+      "kcal": 67.60000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Grain Crackers: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Crackers, saltines, whole wheat (includes multi-grain)",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 2.142,
+      "carbs": 20.474999999999998,
+      "fat": 3.213,
+      "kcal": 119.39999999999999
+     },
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Banana Protein Shake",
+   "lines": [
+    "Whey Protein Powder (vanilla): 30g (1 scoop)",
+    "Banana (fresh): 80g",
+    "Flaxseed Oil: 7g",
+    "Water: 240g"
+   ],
+   "app": {
+    "protein": 24,
+    "carbs": 20,
+    "fat": 8,
+    "kcal": 245
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 24.88,
+    "carbs": 20.64,
+    "fat": 8.440000000000001,
+    "kcal": 247.07999999999998
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -1,
+    "c": 0,
+    "f": 0,
+    "kcal": -7
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Whey Protein Powder (vanilla): 30g (1 scoop)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Nutritional powder mix, whey based, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": {
+      "protein": 23.438999999999997,
+      "carbs": 1.875,
+      "fat": 0.46799999999999997,
+      "kcal": 105.6
+     },
+     "audit": {
+      "protein": 24,
+      "carbs": 2.4,
+      "fat": 1.2,
+      "kcal": 114
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana (fresh): 80g",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Banana, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     },
+     "audit": {
+      "protein": 0.8800000000000001,
+      "carbs": 18.240000000000002,
+      "fat": 0.24,
+      "kcal": 71.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Flaxseed Oil: 7g",
+     "appGrams": 7,
+     "auditGrams": 7,
+     "matched": "Flaxseed oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0.007700000000000001,
+      "carbs": 0,
+      "fat": 6.998600000000001,
+      "kcal": 61.88
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 7.000000000000001,
+      "kcal": 61.88
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Water: 240g",
+     "appGrams": 240,
+     "auditGrams": 240,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": [
+    "Water: 240g"
+   ]
   }
  ],
- "clarkKent": [],
- "rawGrade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "225g yogurt is a large single serving; could be reduced slightly for easier eating."
-     }
-    ]
-   },
-   {
-    "index": 1,
-    "realDish": 4,
-    "portions": 4,
-    "appetizing": 4,
-    "slotFit": 4,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Avocado addition makes the roll-up concept a bit unconventional; could be omitted or replaced with a dip."
-     },
-     {
-      "severity": "LOW",
-      "text": "Combining turkey, cheese, apple, and avocado yields a slightly mixed flavor profile that may not be universally appealing."
-     }
-    ]
-   },
-   {
-    "index": 2,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "200g cottage cheese is on the higher side for a single snack serving but still reasonable."
-     }
-    ]
-   }
-  ]
- }
+ "clarkKent": []
 }

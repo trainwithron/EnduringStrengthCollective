@@ -1,0 +1,404 @@
+[
+ {
+  "phrase": "celiac",
+  "allergies": [
+   "wheat or gluten"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Whole Wheat Pasta: 100g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "coeliac",
+  "allergies": [
+   "wheat or gluten"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Sourdough Bread: 60g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "gluten-free",
+  "allergies": [
+   "wheat or gluten"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Whole Wheat Pasta: 100g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "gluten free",
+  "allergies": [
+   "wheat or gluten"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Whole Wheat Pasta: 100g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "no gluten",
+  "allergies": [
+   "wheat or gluten"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Whole Wheat Pasta: 100g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "gluten allergy",
+  "allergies": [
+   "wheat or gluten"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Whole Wheat Pasta: 100g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "GF",
+  "allergies": [
+   "wheat or gluten"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Flour Tortilla: 60g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "dairy-free",
+  "allergies": [
+   "dairy"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Cheddar Cheese: 30g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "dairy free",
+  "allergies": [
+   "dairy"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Cheddar Cheese: 30g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "no dairy",
+  "allergies": [
+   "dairy"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Cheddar Cheese: 30g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "lactose intolerant",
+  "allergies": [
+   "dairy"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Whole Milk: 240g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "lactose-free",
+  "allergies": [
+   "dairy"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Whole Milk: 240g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "egg-free",
+  "allergies": [
+   "egg"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Whole Eggs: 100g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "no eggs",
+  "allergies": [
+   "egg"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Whole Eggs: 100g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "nut-free",
+  "allergies": [
+   "tree nut",
+   "peanut"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Almonds: 30g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "nut allergy",
+  "allergies": [
+   "tree nut",
+   "peanut"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Almonds: 30g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "no nuts",
+  "allergies": [
+   "tree nut",
+   "peanut"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Almonds: 30g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "peanut allergy",
+  "allergies": [
+   "peanut"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Almonds: 30g",
+  "probeBlocked": false
+ },
+ {
+  "phrase": "tree nut allergy",
+  "allergies": [
+   "tree nut"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Almonds: 30g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "soy-free",
+  "allergies": [
+   "soy"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Soy Sauce: 15g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "no soy",
+  "allergies": [
+   "soy"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Soy Sauce: 15g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "shellfish allergy",
+  "allergies": [
+   "shellfish"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Shrimp: 150g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "allergic to shellfish",
+  "allergies": [
+   "shellfish"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Shrimp: 150g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "no seafood",
+  "allergies": [
+   "fish",
+   "shellfish"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Shrimp: 150g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "pescatarian",
+  "allergies": [],
+  "dislikes": [],
+  "dietType": "pescatarian",
+  "likes": [],
+  "probeLine": "Chicken Breast: 150g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "vegan",
+  "allergies": [],
+  "dislikes": [],
+  "dietType": "vegan",
+  "likes": [],
+  "probeLine": "Honey: 20g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "plant-based",
+  "allergies": [],
+  "dislikes": [],
+  "dietType": "vegan",
+  "likes": [],
+  "probeLine": "Chicken Breast: 150g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "vegetarian",
+  "allergies": [],
+  "dislikes": [],
+  "dietType": "vegetarian",
+  "likes": [],
+  "probeLine": "Chicken Breast: 150g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "keto",
+  "allergies": [],
+  "dislikes": [],
+  "dietType": "keto",
+  "likes": [],
+  "probeLine": "White Rice: 200g",
+  "probeBlocked": false
+ },
+ {
+  "phrase": "no pork",
+  "allergies": [],
+  "dislikes": [
+   "pork"
+  ],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Bacon: 30g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "kosher",
+  "allergies": [],
+  "dislikes": [
+   "pork",
+   "shellfish"
+  ],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Bacon: 30g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "halal",
+  "allergies": [],
+  "dislikes": [
+   "pork",
+   "alcohol",
+   "wine",
+   "beer",
+   "rum",
+   "bourbon",
+   "whiskey",
+   "vodka",
+   "brandy",
+   "sake",
+   "mirin",
+   "liqueur"
+  ],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Bacon: 30g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "no red meat",
+  "allergies": [],
+  "dislikes": [
+   "red meat"
+  ],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Sirloin Steak: 150g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "sesame allergy",
+  "allergies": [
+   "sesame"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Tahini: 15g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "fish allergy",
+  "allergies": [
+   "fish"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Salmon Fillet: 150g",
+  "probeBlocked": true
+ },
+ {
+  "phrase": "allergic to fish",
+  "allergies": [
+   "fish"
+  ],
+  "dislikes": [],
+  "dietType": null,
+  "likes": [],
+  "probeLine": "Salmon Fillet: 150g",
+  "probeBlocked": true
+ }
+]

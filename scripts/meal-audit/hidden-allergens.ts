@@ -129,7 +129,7 @@ const KETO_STARCH = [
   "rice", "oat", "oatmeal", "quinoa", "bread", "pasta", "potato", "sweet potato", "bean", "black bean", "lentil", "chickpea", "banana", "honey", "maple syrup", "sugar", "tortilla",
   "bagel", "granola", "cereal", "couscous", "corn", "juice", "mango", "pineapple", "grape", "dates", "raisin", "noodle", "wrap", "pita", "cracker", "rice cake", "jam", "agave",
 ];
-const KETO_SAFE = ["lemon juice", "lime juice", "lettuce wrap", "cauliflower rice","low carb tortilla", "low carb wrap", "keto bread", "almond flour", "coconut flour", "shirataki", "green bean", "zucchini noodle", "pea protein", "rice vinegar", "konjac"];
+const KETO_SAFE = ["no added sugar", "sugar free", "zero sugar", "lemon juice", "lime juice", "lettuce wrap", "cauliflower rice","low carb tortilla", "low carb wrap", "keto bread", "almond flour", "coconut flour", "shirataki", "green bean", "zucchini noodle", "pea protein", "rice vinegar", "konjac"];
 // Paleo: no grains, legumes, dairy (butter and ghee are generally accepted), refined sugar, or seed oils.
 const PALEO_OUT = [
   "rice", "oat", "oatmeal", "quinoa", "bread", "pasta", "wheat", "flour", "corn", "tortilla", "bean", "black bean", "lentil", "chickpea", "peanut", "soy", "tofu", "tempeh", "edamame",
@@ -229,7 +229,8 @@ export function dietHits(line: string, diet: Diet): Hit[] {
     const plant = firstHit(strip(t, CARNIVORE_OK), PLANTS);
     return hit(plant);
   }
-  if (diet === "keto") return hit(firstHit(strip(t, KETO_SAFE), KETO_STARCH));
+  // "the beans" after "green beans" in the same line is the green beans
+  if (diet === "keto") return hit(firstHit(strip(/ green bean/.test(t) ? t.replace(/ the beans? /g, " ") : t, KETO_SAFE), KETO_STARCH));
   if (diet === "paleo") {
     let m = firstHit(strip(t, PALEO_SAFE), PALEO_OUT);
     if (!m && proteinPowderIsDairy(t)) m = "whey protein";

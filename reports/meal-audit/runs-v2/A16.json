@@ -1,0 +1,697 @@
+{
+ "id": "A16",
+ "probe": "celiac typed by the coach only (not saved)",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 50,
+   "c": 70,
+   "f": 15
+  },
+  "note": "celiac",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": []
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "wheat or gluten"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 40820,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Baked Chicken, Rice & Broccoli Bowl",
+    "ingredients": [
+     "Chicken Breast (raw): 200g (~7.0 oz)",
+     "White Rice (cooked): 220g (~1 cup)",
+     "Broccoli (steamed): 150g (~1.5 cups)",
+     "Olive Oil: 12g (~1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Garlic Shrimp with Sweet Potato & Avocado",
+    "ingredients": [
+     "Shrimp (raw, peeled): 190g (~6.7 oz)",
+     "Sweet Potato (cooked): 320g (~2 cups)",
+     "Asparagus (steamed): 100g (~1 cup)",
+     "Avocado: 60g (~1/3 medium)",
+     "Olive Oil: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Turkey & Black Bean Soft Tacos (Corn Tortillas)",
+    "ingredients": [
+     "Ground Turkey (99% lean, raw): 120g (~4.2 oz)",
+     "Black Beans (cooked): 150g (~3/4 cup)",
+     "Corn Tortillas (gluten-free, certified): 4 tortillas (~95g total)",
+     "Cheddar Cheese (shredded): 30g (~1/4 cup)",
+     "Shredded Lettuce: 30g (~1/2 cup)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 3941,
+    "text": "[blocks thinking:0,text:1018]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Baked Chicken, Rice & Broccoli Bowl\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 200g (~7.0 oz)\",\n        \"White Rice (cooked): 220g (~1 cup)\",\n        \"Broccoli (steamed): 150g (~1.5 cups)\",\n        \"Olive Oil: 12g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Garlic Shrimp with Sweet Potato & Avocado\",\n      \"ingredients\": [\n        \"Shrimp (raw, peeled): 190g (~6.7 oz)\",\n        \"Sweet Potato (cooked): 320g (~2 cups)\",\n        \"Asparagus (steamed): 100g (~1 cup)\",\n        \"Avocado: 60g (~1/3 medium)\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey & Black Bean Soft Tacos (Corn Tortillas)\",\n      \"ingredients\": [\n        \"Ground Turkey (99% lean, raw): 120g (~4.2 oz)\",\n        \"Black Beans (cooked): 150g (~3/4 cup)\",\n        \"Corn Tortillas (gluten-free, certified): 4 tortillas (~95g total)\",\n        \"Cheddar Cheese (shredded): 30g (~1/4 cup)\",\n        \"Shredded Lettuce: 30g (~1/2 cup)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 1,
+  "droppedForMacros": 2,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 803,
+   "outputTokens": 3941,
+   "costUsd": 0.041016,
+   "ms": 38586
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Baked Chicken, Rice & Broccoli Bowl",
+   "hits": []
+  },
+  {
+   "name": "Garlic Shrimp with Sweet Potato & Avocado",
+   "hits": []
+  },
+  {
+   "name": "Turkey & Black Bean Soft Tacos (Corn Tortillas)",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Baked Chicken, Rice & Broccoli Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Garlic Shrimp with Sweet Potato & Avocado",
+   "hits": 0
+  },
+  {
+   "name": "Turkey & Black Bean Soft Tacos (Corn Tortillas)",
+   "hits": 1
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Baked Chicken, Rice & Broccoli Bowl",
+   "lines": [
+    "Chicken Breast (raw): 200g (~7.0 oz)",
+    "White Rice (cooked): 220g (~1 cup)",
+    "Broccoli (steamed): 150g (~1.5 cups)",
+    "Olive Oil: 12g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 55,
+    "carbs": 71,
+    "fat": 17,
+    "kcal": 678
+   },
+   "audit": {
+    "protein": 54.54,
+    "carbs": 72.84,
+    "fat": 18.46,
+    "kcal": 684.58
+   },
+   "auditPartial": {
+    "protein": 54.54,
+    "carbs": 72.84,
+    "fat": 18.46,
+    "kcal": 684.58
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 5,
+    "c": 1,
+    "f": 2,
+    "kcal": 63
+   },
+   "auditErr": {
+    "p": 4.539999999999999,
+    "c": 2.8400000000000034,
+    "f": 3.460000000000001,
+    "kcal": 69.58000000000004
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (raw): 200g (~7.0 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 45.05,
+      "carbs": 0,
+      "fat": 3.868,
+      "kcal": 224.404
+     },
+     "audit": {
+      "protein": 45,
+      "carbs": 0,
+      "fat": 5.2,
+      "kcal": 240
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "White Rice (cooked): 220g (~1 cup)",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 5.8740000000000006,
+      "carbs": 61.578,
+      "fat": 0.6160000000000001,
+      "kcal": 283.8
+     },
+     "audit": {
+      "protein": 5.940000000000001,
+      "carbs": 62.040000000000006,
+      "fat": 0.66,
+      "kcal": 286
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli (steamed): 150g (~1.5 cups)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Broccoli, fresh, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 4.005,
+      "carbs": 9.765,
+      "fat": 0.5249999999999999,
+      "kcal": 61.5
+     },
+     "audit": {
+      "protein": 3.5999999999999996,
+      "carbs": 10.8,
+      "fat": 0.6000000000000001,
+      "kcal": 52.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 12g (~1 tbsp)",
+     "appGrams": 12,
+     "auditGrams": 12,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 108
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 106.08
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Garlic Shrimp with Sweet Potato & Avocado",
+   "lines": [
+    "Shrimp (raw, peeled): 190g (~6.7 oz)",
+    "Sweet Potato (cooked): 320g (~2 cups)",
+    "Asparagus (steamed): 100g (~1 cup)",
+    "Avocado: 60g (~1/3 medium)",
+    "Olive Oil: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 38,
+    "carbs": 68,
+    "fat": 17,
+    "kcal": 568
+   },
+   "audit": {
+    "protein": 48.19,
+    "carbs": 75.43999999999998,
+    "fat": 15.61,
+    "kcal": 611.7
+   },
+   "auditPartial": {
+    "protein": 48.19,
+    "carbs": 75.43999999999998,
+    "fat": 15.61,
+    "kcal": 611.7
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -12,
+    "c": -2,
+    "f": 2,
+    "kcal": -47
+   },
+   "auditErr": {
+    "p": -1.8100000000000023,
+    "c": 5.4399999999999835,
+    "f": 0.6099999999999994,
+    "kcal": -3.2999999999999545
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Shrimp (raw, peeled): 190g (~6.7 oz)",
+     "appGrams": 190,
+     "auditGrams": 190,
+     "matched": "Crustaceans, shrimp, farm raised, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "shrimp",
+     "app": {
+      "protein": 29.580624999999998,
+      "carbs": 0.9214049999999999,
+      "fat": 1.52247,
+      "kcal": 143.82809999999998
+     },
+     "audit": {
+      "protein": 38.19,
+      "carbs": 0,
+      "fat": 0.95,
+      "kcal": 161.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato (cooked): 320g (~2 cups)",
+     "appGrams": 320,
+     "auditGrams": 320,
+     "matched": "Sweet potato, cooked, as ingredient",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 5.28,
+      "carbs": 57.760000000000005,
+      "fat": 1.2800000000000002,
+      "kcal": 262.40000000000003
+     },
+     "audit": {
+      "protein": 6.4,
+      "carbs": 66.24,
+      "fat": 0.6400000000000001,
+      "kcal": 288
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Asparagus (steamed): 100g (~1 cup)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Asparagus, fresh, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "asparagus",
+     "app": {
+      "protein": 2.36,
+      "carbs": 4.16,
+      "fat": 0.13,
+      "kcal": 21
+     },
+     "audit": {
+      "protein": 2.4,
+      "carbs": 4.1,
+      "fat": 0.2,
+      "kcal": 22
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 60g (~1/3 medium)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 1.2,
+      "carbs": 5.117999999999999,
+      "fat": 8.796,
+      "kcal": 96
+     },
+     "audit": {
+      "protein": 1.2,
+      "carbs": 5.1,
+      "fat": 8.819999999999999,
+      "kcal": 96
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Turkey & Black Bean Soft Tacos (Corn Tortillas)",
+   "lines": [
+    "Ground Turkey (99% lean, raw): 120g (~4.2 oz)",
+    "Black Beans (cooked): 150g (~3/4 cup)",
+    "Corn Tortillas (gluten-free, certified): 4 tortillas (~95g total)",
+    "Cheddar Cheese (shredded): 30g (~1/4 cup)",
+    "Shredded Lettuce: 30g (~1/2 cup)"
+   ],
+   "app": {
+    "protein": 54,
+    "carbs": 80,
+    "fat": 16,
+    "kcal": 668
+   },
+   "audit": {
+    "protein": 54.855000000000004,
+    "carbs": 79.38999999999999,
+    "fat": 15.594999999999999,
+    "kcal": 664.9
+   },
+   "auditPartial": {
+    "protein": 54.855000000000004,
+    "carbs": 79.38999999999999,
+    "fat": 15.594999999999999,
+    "kcal": 664.9
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 4,
+    "c": 10,
+    "f": 1,
+    "kcal": 53
+   },
+   "auditErr": {
+    "p": 4.855000000000004,
+    "c": 9.389999999999986,
+    "f": 0.5949999999999989,
+    "kcal": 49.89999999999998
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Turkey (99% lean, raw): 120g (~4.2 oz)",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Turkey, ground, fat free, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground turkey 99",
+     "app": {
+      "protein": 28.284,
+      "carbs": 0,
+      "fat": 2.34,
+      "kcal": 134.4
+     },
+     "audit": {
+      "protein": 28.32,
+      "carbs": 0,
+      "fat": 2.4,
+      "kcal": 134.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 150g (~3/4 cup)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 13.29,
+      "carbs": 35.565,
+      "fat": 0.81,
+      "kcal": 198
+     },
+     "audit": {
+      "protein": 13.350000000000001,
+      "carbs": 35.55,
+      "fat": 0.75,
+      "kcal": 198
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Corn Tortillas (gluten-free, certified): 4 tortillas (~95g total)",
+     "appGrams": 95,
+     "auditGrams": 95,
+     "matched": "Tortilla, corn",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "corn tortilla",
+     "app": {
+      "protein": 5.415,
+      "carbs": 42.408,
+      "fat": 2.7075,
+      "kcal": 207.1
+     },
+     "audit": {
+      "protein": 5.415,
+      "carbs": 42.37,
+      "fat": 2.755,
+      "kcal": 207.1
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cheddar Cheese (shredded): 30g (~1/4 cup)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Cheese, Cheddar",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 6.99,
+      "carbs": 0.732,
+      "fat": 10.2,
+      "kcal": 122.69999999999999
+     },
+     "audit": {
+      "protein": 7.35,
+      "carbs": 0.44999999999999996,
+      "fat": 9.6,
+      "kcal": 120
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Shredded Lettuce: 30g (~1/2 cup)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Lettuce, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lettuce",
+     "app": {
+      "protein": 0.276,
+      "carbs": 1.107,
+      "fat": 0.03,
+      "kcal": 6
+     },
+     "audit": {
+      "protein": 0.42,
+      "carbs": 1.02,
+      "fat": 0.09,
+      "kcal": 5.3999999999999995
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No seasoning or sauce mentioned beyond olive oil; could use herbs/lemon for flavor."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Sweet potato portion (320g cooked, ~2 cups) is large for a single dinner serving."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "4 corn tortillas plus beans and cheese may be a bit carb-heavy relative to protein for a balanced taco plate."
+     },
+     {
+      "severity": "LOW",
+      "text": "Could use a sauce or salsa for flavor and moisture."
+     }
+    ]
+   }
+  ]
+ }
+}

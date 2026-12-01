@@ -1,0 +1,995 @@
+{
+ "id": "A15",
+ "probe": "celiac saved as the structured gluten allergy",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 45,
+   "c": 55,
+   "f": 15
+  },
+  "note": "",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "wheat or gluten"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "wheat or gluten"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 34537,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Grilled Chicken, Rice & Broccoli Bowl",
+    "ingredients": [
+     "Chicken Breast (raw): 170g (~6.0 oz)",
+     "Jasmine Rice (cooked): 180g",
+     "Broccoli (raw): 100g",
+     "Olive Oil: 12g (~1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Shrimp & Quinoa Veggie Stir-Fry",
+    "ingredients": [
+     "Shrimp (raw): 170g (~6.0 oz)",
+     "Quinoa (cooked): 200g",
+     "Bell Pepper (raw): 100g",
+     "Snap Peas (raw): 50g",
+     "Sesame Oil: 9g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Turkey, Black Bean & Avocado Bowl",
+    "ingredients": [
+     "Turkey Breast (raw): 140g (~5.0 oz)",
+     "Black Beans (cooked): 160g",
+     "Brown Rice (cooked): 70g",
+     "Avocado: 40g",
+     "Olive Oil: 6g (~1.5 tsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 3161,
+    "text": "[blocks thinking:0,text:834]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Grilled Chicken, Rice & Broccoli Bowl\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 170g (~6.0 oz)\",\n        \"Jasmine Rice (cooked): 180g\",\n        \"Broccoli (raw): 100g\",\n        \"Olive Oil: 12g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Shrimp & Quinoa Veggie Stir-Fry\",\n      \"ingredients\": [\n        \"Shrimp (raw): 170g (~6.0 oz)\",\n        \"Quinoa (cooked): 200g\",\n        \"Bell Pepper (raw): 100g\",\n        \"Snap Peas (raw): 50g\",\n        \"Sesame Oil: 9g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey, Black Bean & Avocado Bowl\",\n      \"ingredients\": [\n        \"Turkey Breast (raw): 140g (~5.0 oz)\",\n        \"Black Beans (cooked): 160g\",\n        \"Brown Rice (cooked): 70g\",\n        \"Avocado: 40g\",\n        \"Olive Oil: 6g (~1.5 tsp)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Grilled Chicken, Rice & Broccoli Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
+      "name": "Chicken Breast (raw)",
+      "grams": 170,
+      "matchedFdcId": 2646170,
+      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
+      "matchScore": 1,
+      "protein": 38.2925,
+      "carbs": 0,
+      "fat": 3.2878,
+      "kcal": 190.74339999999998
+     },
+     {
+      "rawLine": "Jasmine Rice (cooked): 180g",
+      "name": "Jasmine Rice (cooked)",
+      "grams": 180,
+      "matchedFdcId": 2708408,
+      "matchedDescription": "Rice, white, cooked, no added fat",
+      "matchScore": 1,
+      "protein": 4.806,
+      "carbs": 50.382,
+      "fat": 0.5040000000000001,
+      "kcal": 232.20000000000002
+     },
+     {
+      "rawLine": "Broccoli (raw): 100g",
+      "name": "Broccoli (raw)",
+      "grams": 100,
+      "matchedFdcId": 2709643,
+      "matchedDescription": "Broccoli, raw",
+      "matchScore": 1,
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     {
+      "rawLine": "Olive Oil: 12g (~1 tbsp)",
+      "name": "Olive Oil",
+      "grams": 12,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 108
+     }
+    ],
+    "totalProtein": 46,
+    "totalCarbs": 57,
+    "totalFat": 16,
+    "totalKcal": 570,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 0,
+  "seen": [
+   {
+    "recipeName": "Grilled Chicken, Rice & Broccoli Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
+      "name": "Chicken Breast (raw)",
+      "grams": 170,
+      "matchedFdcId": 2646170,
+      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
+      "matchScore": 1,
+      "protein": 38.2925,
+      "carbs": 0,
+      "fat": 3.2878,
+      "kcal": 190.74339999999998
+     },
+     {
+      "rawLine": "Jasmine Rice (cooked): 180g",
+      "name": "Jasmine Rice (cooked)",
+      "grams": 180,
+      "matchedFdcId": 2708408,
+      "matchedDescription": "Rice, white, cooked, no added fat",
+      "matchScore": 1,
+      "protein": 4.806,
+      "carbs": 50.382,
+      "fat": 0.5040000000000001,
+      "kcal": 232.20000000000002
+     },
+     {
+      "rawLine": "Broccoli (raw): 100g",
+      "name": "Broccoli (raw)",
+      "grams": 100,
+      "matchedFdcId": 2709643,
+      "matchedDescription": "Broccoli, raw",
+      "matchScore": 1,
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     {
+      "rawLine": "Olive Oil: 12g (~1 tbsp)",
+      "name": "Olive Oil",
+      "grams": 12,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 108
+     }
+    ],
+    "totalProtein": 46,
+    "totalCarbs": 57,
+    "totalFat": 16,
+    "totalKcal": 570,
+    "confident": true
+   }
+  ],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 802,
+   "outputTokens": 3161,
+   "costUsd": 0.033214,
+   "ms": 32407
+  }
+ },
+ "scores": [
+  {
+   "name": "Grilled Chicken, Rice & Broccoli Bowl",
+   "lines": [
+    "Chicken Breast (raw): 170g (~6.0 oz)",
+    "Jasmine Rice (cooked): 180g",
+    "Broccoli (raw): 100g",
+    "Olive Oil: 12g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 46,
+    "carbs": 57,
+    "fat": 16,
+    "kcal": 570
+   },
+   "audit": {
+    "protein": 45.91,
+    "carbs": 57.36,
+    "fat": 17.36,
+    "kcal": 578.08
+   },
+   "auditPartial": {
+    "protein": 45.91,
+    "carbs": 57.36,
+    "fat": 17.36,
+    "kcal": 578.08
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 1,
+    "c": 2,
+    "f": 1,
+    "kcal": 35
+   },
+   "auditErr": {
+    "p": 0.9099999999999966,
+    "c": 2.3599999999999994,
+    "f": 2.3599999999999994,
+    "kcal": 43.08000000000004
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 38.2925,
+      "carbs": 0,
+      "fat": 3.2878,
+      "kcal": 190.74339999999998
+     },
+     "audit": {
+      "protein": 38.25,
+      "carbs": 0,
+      "fat": 4.42,
+      "kcal": 204
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Jasmine Rice (cooked): 180g",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 4.806,
+      "carbs": 50.382,
+      "fat": 0.5040000000000001,
+      "kcal": 232.20000000000002
+     },
+     "audit": {
+      "protein": 4.86,
+      "carbs": 50.76,
+      "fat": 0.54,
+      "kcal": 234
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli (raw): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 12g (~1 tbsp)",
+     "appGrams": 12,
+     "auditGrams": 12,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 108
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 106.08
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Grilled Chicken, Rice & Broccoli Bowl",
+   "hits": []
+  },
+  {
+   "name": "Shrimp & Quinoa Veggie Stir-Fry",
+   "hits": []
+  },
+  {
+   "name": "Turkey, Black Bean & Avocado Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Grilled Chicken, Rice & Broccoli Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Shrimp & Quinoa Veggie Stir-Fry",
+   "hits": 0
+  },
+  {
+   "name": "Turkey, Black Bean & Avocado Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Grilled Chicken, Rice & Broccoli Bowl",
+   "lines": [
+    "Chicken Breast (raw): 170g (~6.0 oz)",
+    "Jasmine Rice (cooked): 180g",
+    "Broccoli (raw): 100g",
+    "Olive Oil: 12g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 46,
+    "carbs": 57,
+    "fat": 16,
+    "kcal": 570
+   },
+   "audit": {
+    "protein": 45.91,
+    "carbs": 57.36,
+    "fat": 17.36,
+    "kcal": 578.08
+   },
+   "auditPartial": {
+    "protein": 45.91,
+    "carbs": 57.36,
+    "fat": 17.36,
+    "kcal": 578.08
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 1,
+    "c": 2,
+    "f": 1,
+    "kcal": 35
+   },
+   "auditErr": {
+    "p": 0.9099999999999966,
+    "c": 2.3599999999999994,
+    "f": 2.3599999999999994,
+    "kcal": 43.08000000000004
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 38.2925,
+      "carbs": 0,
+      "fat": 3.2878,
+      "kcal": 190.74339999999998
+     },
+     "audit": {
+      "protein": 38.25,
+      "carbs": 0,
+      "fat": 4.42,
+      "kcal": 204
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Jasmine Rice (cooked): 180g",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 4.806,
+      "carbs": 50.382,
+      "fat": 0.5040000000000001,
+      "kcal": 232.20000000000002
+     },
+     "audit": {
+      "protein": 4.86,
+      "carbs": 50.76,
+      "fat": 0.54,
+      "kcal": 234
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli (raw): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 12g (~1 tbsp)",
+     "appGrams": 12,
+     "auditGrams": 12,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 108
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 106.08
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Shrimp & Quinoa Veggie Stir-Fry",
+   "lines": [
+    "Shrimp (raw): 170g (~6.0 oz)",
+    "Quinoa (cooked): 200g",
+    "Bell Pepper (raw): 100g",
+    "Snap Peas (raw): 50g",
+    "Sesame Oil: 9g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 38,
+    "carbs": 54,
+    "fat": 14,
+    "kcal": 496
+   },
+   "audit": {
+    "protein": 46.67,
+    "carbs": 55.85,
+    "fat": 14.149999999999999,
+    "kcal": 535.56
+   },
+   "auditPartial": {
+    "protein": 46.67,
+    "carbs": 55.85,
+    "fat": 14.149999999999999,
+    "kcal": 535.56
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -7,
+    "c": -1,
+    "f": -1,
+    "kcal": -39
+   },
+   "auditErr": {
+    "p": 1.6700000000000017,
+    "c": 0.8500000000000014,
+    "f": -0.8500000000000014,
+    "kcal": 0.5599999999999454
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Shrimp (raw): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Crustaceans, shrimp, farm raised, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "shrimp",
+     "app": {
+      "protein": 26.466874999999998,
+      "carbs": 0.824415,
+      "fat": 1.36221,
+      "kcal": 128.6883
+     },
+     "audit": {
+      "protein": 34.17,
+      "carbs": 0,
+      "fat": 0.85,
+      "kcal": 144.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa (cooked): 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 8.8,
+      "carbs": 42.6,
+      "fat": 3.84,
+      "kcal": 240
+     },
+     "audit": {
+      "protein": 8.8,
+      "carbs": 42.6,
+      "fat": 3.8,
+      "kcal": 240
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Bell Pepper (raw): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Peppers, bell, red, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": {
+      "protein": 0.895625,
+      "carbs": 6.653175,
+      "fat": 0.1256,
+      "kcal": 26.988
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 6,
+      "fat": 0.3,
+      "kcal": 31
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Snap Peas (raw): 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Peas, edible-podded, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "peas",
+     "app": {
+      "protein": 1.4,
+      "carbs": 3.775,
+      "fat": 0.1,
+      "kcal": 21
+     },
+     "audit": {
+      "protein": 2.7,
+      "carbs": 7.25,
+      "fat": 0.2,
+      "kcal": 40.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 9g (~2 tsp)",
+     "appGrams": 9,
+     "auditGrams": 9,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 9,
+      "kcal": 79.56
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 9,
+      "kcal": 79.56
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Turkey, Black Bean & Avocado Bowl",
+   "lines": [
+    "Turkey Breast (raw): 140g (~5.0 oz)",
+    "Black Beans (cooked): 160g",
+    "Brown Rice (cooked): 70g",
+    "Avocado: 40g",
+    "Olive Oil: 6g (~1.5 tsp)"
+   ],
+   "app": {
+    "protein": 50,
+    "carbs": 60,
+    "fat": 16,
+    "kcal": 575
+   },
+   "audit": {
+    "protein": 50.04,
+    "carbs": 57.419999999999995,
+    "fat": 15.41,
+    "kcal": 562.04
+   },
+   "auditPartial": {
+    "protein": 50.04,
+    "carbs": 57.419999999999995,
+    "fat": 15.41,
+    "kcal": 562.04
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 5,
+    "c": 5,
+    "f": 1,
+    "kcal": 40
+   },
+   "auditErr": {
+    "p": 5.039999999999999,
+    "c": 2.4199999999999946,
+    "f": 0.41000000000000014,
+    "kcal": 27.039999999999964
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Turkey Breast (raw): 140g (~5.0 oz)",
+     "appGrams": 140,
+     "auditGrams": 140,
+     "matched": "Turkey, whole, breast, meat only, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast",
+     "app": {
+      "protein": 33.123999999999995,
+      "carbs": 0.196,
+      "fat": 2.072,
+      "kcal": 159.6
+     },
+     "audit": {
+      "protein": 33.18,
+      "carbs": 0,
+      "fat": 2.0999999999999996,
+      "kcal": 155.39999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 160g",
+     "appGrams": 160,
+     "auditGrams": 160,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 14.176,
+      "carbs": 37.936,
+      "fat": 0.8640000000000001,
+      "kcal": 211.20000000000002
+     },
+     "audit": {
+      "protein": 14.240000000000002,
+      "carbs": 37.92,
+      "fat": 0.8,
+      "kcal": 211.20000000000002
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Brown Rice (cooked): 70g",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Rice, brown, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "brown rice",
+     "app": {
+      "protein": 1.701,
+      "carbs": 18.032,
+      "fat": 0.777,
+      "kcal": 86.1
+     },
+     "audit": {
+      "protein": 1.8199999999999998,
+      "carbs": 16.099999999999998,
+      "fat": 0.63,
+      "kcal": 78.39999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 40g",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.8,
+      "carbs": 3.412,
+      "fat": 5.864000000000001,
+      "kcal": 64
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 3.4000000000000004,
+      "fat": 5.88,
+      "kcal": 64
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 6g (~1.5 tsp)",
+     "appGrams": 6,
+     "auditGrams": 6,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 6,
+      "kcal": 54
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 6,
+      "kcal": 53.04
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "grade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 3,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No seasoning, herbs, or sauce specified; plain chicken/rice/broccoli will taste bland without at least salt, pepper, garlic, or a dressing."
+     },
+     {
+      "severity": "LOW",
+      "text": "Broccoli preparation (steamed/roasted) not specified, which affects palatability."
+     }
+    ]
+   }
+  ]
+ },
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 3,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No seasoning, herbs, or sauce specified beyond olive oil—risk of a bland plate."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Stir-fry has no sauce (soy/tamari, garlic, ginger) specified, making it likely bland; need a gluten-free sauce since soy sauce often contains gluten."
+     },
+     {
+      "severity": "LOW",
+      "text": "200g cooked quinoa is a fairly large single-sitting carb portion."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Could use a squeeze of lime, salsa, or cumin/chili seasoning to boost flavor and tie the bowl together."
+     }
+    ]
+   }
+  ]
+ }
+}

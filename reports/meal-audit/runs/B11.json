@@ -124,7 +124,7 @@
      "source": "library",
      "key": "t:l_turkey_quinoa_broccoli_bowl",
      "lines": [
-      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil.",
+      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil. Use certified gluten-free quinoa.",
       "Turkey Breast: 91g (~3.2 oz)",
       "Quinoa (Dry): 62g",
       "Broccoli Florets: 150g",
@@ -174,7 +174,7 @@
      "source": "library",
      "key": "t:l_citrus_shrimp_quinoa",
      "lines": [
-      "Preparation: Boil quinoa and let cool. Sauté shrimp in a pan. Segment grapefruit and toss everything with chopped asparagus and olive oil.",
+      "Preparation: Boil quinoa and let cool. Sauté shrimp in a pan. Segment grapefruit and toss everything with chopped asparagus and olive oil. Use certified gluten-free quinoa.",
       "Raw Shrimp: 119g (~4.2 oz)",
       "Quinoa (Dry): 43g",
       "Grapefruit: 235g",
@@ -259,7 +259,7 @@
      "source": "library",
      "key": "t:l_sirloin_quinoa_slaw",
      "lines": [
-      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with olive oil and vinegar.",
+      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with olive oil and vinegar. Use certified gluten-free quinoa.",
       "Top Sirloin (Raw): 111g (~3.9 oz)",
       "Quinoa (Dry): 60g",
       "Green Cabbage (Shredded): 100g",
@@ -408,53 +408,52 @@
      "hits": []
     },
     {
-     "name": "String Cheese, Beef Jerky & Apple",
+     "name": "Tuna & Avocado Rice Cakes with Pineapple",
      "source": "library",
-     "key": "t:s_string_cheese_jerky_apple",
+     "key": "t:s_tuna_rice_cakes_pineapple",
      "lines": [
-      "Preparation: Ready-to-eat snack pack. Pair string cheese with beef jerky, hard-boiled egg whites, pumpkin seeds, and fresh apple slices.",
-      "String Cheese: 1 stick(s)",
-      "Beef Jerky: 19g",
-      "Hard-Boiled Egg Whites: 110g",
-      "Fresh Apple: 226g",
-      "Pumpkin Seeds: 3g"
+      "Preparation: Mix the canned tuna with a squeeze of lemon and the mashed avocado, and spoon it onto the rice cakes. Serve with pineapple. Use tuna packed in water or olive oil with no added broth (many brands add soy broth); check the label.",
+      "Canned Tuna (Drained): 81g",
+      "Plain Rice Cakes: 2 rice cakes",
+      "Avocado: 64g",
+      "Pineapple: 113g"
      ],
      "macros": {
-      "protein": 26,
+      "protein": 24,
       "carbs": 35,
-      "fat": 12,
-      "kcal": 351
+      "fat": 11,
+      "kcal": 336
      },
      "audit": {
-      "protein": 25.676000000000002,
-      "carbs": 35.041,
-      "fat": 10.822000000000001,
-      "kcal": 330.34999999999997
+      "protein": 23.976000000000003,
+      "carbs": 34.913,
+      "fat": 10.672999999999998,
+      "kcal": 322.52
      },
      "hits": []
     },
     {
-     "name": "Turkey on Sourdough & Grapes",
+     "name": "Chicken & Crispy Roasted Chickpeas with Grapes",
      "source": "library",
-     "key": "t:s_turkey_sourdough_grapes",
+     "key": "t:s_chicken_roasted_chickpeas_grapes",
      "lines": [
-      "Preparation: Roast the turkey breast and layer it, sliced, with mashed avocado on the sourdough. Serve with grapes.",
-      "Sourdough Bread: 1 slice(s)",
-      "Turkey Breast (Raw): 82g (~2.9 oz)",
-      "Grapes: 79g",
-      "Avocado: 53g"
+      "Preparation: Toss the chickpeas in olive oil with paprika and salt and roast at 400°F until crisp. Bake the chicken breast and slice it. Serve with grapes.",
+      "Chicken Breast (Raw): 76g (~2.7 oz)",
+      "Chickpeas (Cooked): 70g",
+      "Grapes: 87g",
+      "Olive Oil: 1.6 tsp"
      ],
      "macros": {
-      "protein": 25,
-      "carbs": 40,
+      "protein": 24,
+      "carbs": 35,
       "fat": 11,
-      "kcal": 359
+      "kcal": 334
      },
      "audit": {
-      "protein": 24.647,
-      "carbs": 38.804,
-      "fat": 10.499,
-      "kcal": 336.73
+      "protein": 23.939,
+      "carbs": 34.927,
+      "fat": 10.97,
+      "kcal": 327.90999999999997
      },
      "hits": []
     }
@@ -533,19 +532,19 @@
      "fats": 70
     },
     "featured": {
-     "protein": 164,
+     "protein": 162,
      "carbs": 240,
-     "fat": 74,
-     "kcal": 2279
+     "fat": 73,
+     "kcal": 2261
     },
     "featuredAudit": {
-     "protein": 164.08800000000002,
-     "carbs": 243.20600000000002,
-     "fat": 71.10499999999999,
-     "kcal": 2247.5
+     "protein": 162.725,
+     "carbs": 243.14600000000002,
+     "fat": 70.47999999999999,
+     "kcal": 2232.55
     },
-    "kcalPct": 0.03590909090909091,
-    "proteinPct": 0.025,
+    "kcalPct": 0.02772727272727273,
+    "proteinPct": 0.0125,
     "emptyMeals": 0,
     "shortMeals": 0
    },
@@ -560,19 +559,19 @@
      "fats": 70
     },
     "featured": {
-     "protein": 164,
-     "carbs": 241,
+     "protein": 163,
+     "carbs": 236,
      "fat": 72,
-     "kcal": 2261
+     "kcal": 2237
     },
     "featuredAudit": {
-     "protein": 164.32000000000002,
-     "carbs": 235.97000000000003,
-     "fat": 67.485,
-     "kcal": 2169.46
+     "protein": 163.70200000000003,
+     "carbs": 232.21000000000004,
+     "fat": 67.527,
+     "kcal": 2149.34
     },
-    "kcalPct": 0.02772727272727273,
-    "proteinPct": 0.025,
+    "kcalPct": 0.01681818181818182,
+    "proteinPct": 0.01875,
     "emptyMeals": 0,
     "shortMeals": 0
    },
@@ -587,19 +586,19 @@
      "fats": 70
     },
     "featured": {
-     "protein": 157,
-     "carbs": 227,
-     "fat": 69,
-     "kcal": 2171
+     "protein": 159,
+     "carbs": 230,
+     "fat": 70,
+     "kcal": 2198
     },
     "featuredAudit": {
-     "protein": 157.718,
-     "carbs": 226.38799999999998,
-     "fat": 70.076,
-     "kcal": 2135.6
+     "protein": 159.809,
+     "carbs": 231.123,
+     "fat": 69.892,
+     "kcal": 2165.5
     },
-    "kcalPct": -0.013181818181818182,
-    "proteinPct": -0.01875,
+    "kcalPct": -0.0009090909090909091,
+    "proteinPct": -0.00625,
     "emptyMeals": 0,
     "shortMeals": 0
    },
@@ -614,19 +613,19 @@
      "fats": 70
     },
     "featured": {
-     "protein": 167,
-     "carbs": 240,
-     "fat": 68,
-     "kcal": 2241
+     "protein": 165,
+     "carbs": 241,
+     "fat": 67,
+     "kcal": 2225
     },
     "featuredAudit": {
-     "protein": 165.53199999999998,
-     "carbs": 242.73499999999999,
-     "fat": 66.265,
-     "kcal": 2211.7799999999997
+     "protein": 162.881,
+     "carbs": 242.417,
+     "fat": 67.612,
+     "kcal": 2200.5099999999998
     },
-    "kcalPct": 0.018636363636363635,
-    "proteinPct": 0.04375,
+    "kcalPct": 0.011363636363636364,
+    "proteinPct": 0.03125,
     "emptyMeals": 0,
     "shortMeals": 0
    },
@@ -641,19 +640,19 @@
      "fats": 70
     },
     "featured": {
-     "protein": 166,
-     "carbs": 245,
+     "protein": 167,
+     "carbs": 240,
      "fat": 72,
-     "kcal": 2289
+     "kcal": 2277
     },
     "featuredAudit": {
-     "protein": 164.996,
-     "carbs": 244.149,
-     "fat": 68.969,
-     "kcal": 2224.23
+     "protein": 165.825,
+     "carbs": 238.55100000000002,
+     "fat": 69.282,
+     "kcal": 2206.33
     },
-    "kcalPct": 0.04045454545454545,
-    "proteinPct": 0.0375,
+    "kcalPct": 0.035,
+    "proteinPct": 0.04375,
     "emptyMeals": 0,
     "shortMeals": 0
    },
@@ -669,17 +668,17 @@
     },
     "featured": {
      "protein": 161,
-     "carbs": 239,
+     "carbs": 237,
      "fat": 70,
-     "kcal": 2226
+     "kcal": 2223
     },
     "featuredAudit": {
-     "protein": 159.82000000000002,
-     "carbs": 241.473,
-     "fat": 65.057,
-     "kcal": 2137.1
+     "protein": 161.24,
+     "carbs": 238.793,
+     "fat": 64.732,
+     "kcal": 2140.88
     },
-    "kcalPct": 0.011818181818181818,
+    "kcalPct": 0.010454545454545454,
     "proteinPct": 0.00625,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -737,8 +736,8 @@
     "featured": "t:s_greek_yogurt",
     "options": [
      "t:s_greek_yogurt",
-     "t:s_string_cheese_jerky_apple",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_tuna_rice_cakes_pineapple",
+     "t:s_chicken_roasted_chickpeas_grapes"
     ]
    },
    {
@@ -749,7 +748,7 @@
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_cherry_oats",
-     "t:b_turkey_sweet_potato_skillet"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -789,11 +788,11 @@
     "date": "2026-11-30",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_string_cheese_jerky_apple",
+    "featured": "t:s_turkey_rice_cakes_apple",
     "options": [
      "t:s_greek_yogurt",
-     "t:s_string_cheese_jerky_apple",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_turkey_rice_cakes_apple",
+     "t:s_berry_banana_pea_protein_seeds"
     ]
    },
    {
@@ -804,7 +803,7 @@
     "options": [
      "t:b_white_fish_scramble_toast",
      "t:b_salmon_eggs_avocado",
-     "t:b_chicken_sweet_potato_hash"
+     "t:b_salmon_egg_potato_hash"
     ]
    },
    {
@@ -844,11 +843,11 @@
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_turkey_sourdough_grapes",
+    "featured": "t:s_shrimp_pineapple_rice_cakes",
     "options": [
      "t:s_greek_yogurt",
-     "t:s_string_cheese_jerky_apple",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_shrimp_pineapple_rice_cakes",
+     "t:s_string_cheese_jerky_apple"
     ]
    },
    {
@@ -899,11 +898,11 @@
     "date": "2026-12-02",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_greek_yogurt",
+    "featured": "t:s_tuna_rice_cakes_pineapple",
     "options": [
      "t:s_greek_yogurt",
-     "t:s_string_cheese_jerky_apple",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_tuna_rice_cakes_pineapple",
+     "t:s_chicken_roasted_chickpeas_grapes"
     ]
    },
    {
@@ -914,7 +913,7 @@
     "options": [
      "t:b_cherry_oats",
      "t:b_white_fish_scramble_toast",
-     "t:b_turkey_sweet_potato_skillet"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -954,22 +953,22 @@
     "date": "2026-12-03",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_string_cheese_jerky_apple",
+    "featured": "t:s_berry_banana_pea_protein_seeds",
     "options": [
      "t:s_greek_yogurt",
-     "t:s_string_cheese_jerky_apple",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_turkey_rice_cakes_apple",
+     "t:s_berry_banana_pea_protein_seeds"
     ]
    },
    {
     "date": "2026-12-04",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_chicken_sweet_potato_hash",
+    "featured": "t:b_salmon_egg_potato_hash",
     "options": [
      "t:b_salmon_eggs_avocado",
      "t:b_white_fish_scramble_toast",
-     "t:b_chicken_sweet_potato_hash"
+     "t:b_salmon_egg_potato_hash"
     ]
    },
    {
@@ -1009,11 +1008,11 @@
     "date": "2026-12-04",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_turkey_sourdough_grapes",
+    "featured": "t:s_string_cheese_jerky_apple",
     "options": [
      "t:s_greek_yogurt",
-     "t:s_string_cheese_jerky_apple",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_shrimp_pineapple_rice_cakes",
+     "t:s_string_cheese_jerky_apple"
     ]
    },
    {
@@ -1064,18 +1063,18 @@
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_rice_cakes_banana_whey",
+    "featured": "t:s_chicken_roasted_chickpeas_grapes",
     "options": [
-     "t:s_rice_cakes_banana_whey",
      "t:s_greek_yogurt",
-     "t:s_string_cheese_jerky_apple"
+     "t:s_tuna_rice_cakes_pineapple",
+     "t:s_chicken_roasted_chickpeas_grapes"
     ]
    }
   ],
-  "distinctFeatured": 28,
+  "distinctFeatured": 31,
   "featuredSlots": 35,
   "maxSameFeatured": 2,
-  "distinctOffered": 32,
+  "distinctOffered": 35,
   "offeredSlots": 105,
   "sameFeaturedConsecutive": 0,
   "violations": [],
@@ -1088,7 +1087,7 @@
   "mismatches": []
  },
  "weekGrocery": {
-  "items": 52,
+  "items": 54,
   "unstructured": [],
   "splitUnstructured": [],
   "mismatches": []
@@ -1096,45 +1095,20 @@
  "clarkKent": [],
  "youthWording": [],
  "usage": {
-  "calls": 7,
-  "inputTokens": 8260,
-  "outputTokens": 15485,
-  "costUsd": 0.17137000000000002,
-  "ms": 160510
+  "calls": 1,
+  "inputTokens": 3485,
+  "outputTokens": 5838,
+  "costUsd": 0.06535,
+  "ms": 55320
  },
- "ms": 173013,
+ "ms": 61385,
  "allergyRebuild": {
   "daysChanged": 7,
-  "removed": 45,
-  "replaced": 24,
-  "emptyBefore": 7,
-  "aiTried": [
-   {
-    "key": "2026-11-29|daily|snack",
-    "got": 0
-   },
-   {
-    "key": "2026-11-30|daily|snack",
-    "got": 0
-   },
-   {
-    "key": "2026-12-01|daily|snack",
-    "got": 1
-   },
-   {
-    "key": "2026-12-02|daily|snack",
-    "got": 1
-   },
-   {
-    "key": "2026-12-03|daily|snack",
-    "got": 0
-   },
-   {
-    "key": "2026-12-04|daily|snack",
-    "got": 0
-   }
-  ],
-  "stillEmpty": 5,
+  "removed": 33,
+  "replaced": 33,
+  "emptyBefore": 0,
+  "aiTried": [],
+  "stillEmpty": 0,
   "safeDays": 7,
   "unsafeDays": [],
   "remainingViolations": []
@@ -1143,15 +1117,19 @@
   "options": [
    {
     "index": 0,
-    "realDish": 4,
+    "realDish": 3,
     "portions": 4,
-    "appetizing": 4,
-    "slotFit": 4,
-    "overall": 4,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
     "issues": [
      {
-      "severity": "MEDIUM",
-      "text": "Sourdough contains gluten, a listed allergen to be saved later—flag for future weeks."
+      "severity": "LOW",
+      "text": "Pan-seared cod is an unusual breakfast protein choice; may not feel 'breakfasty'."
+     },
+     {
+      "severity": "LOW",
+      "text": "Sourdough toast contains gluten, which will become a saved allergy post-rebuild week."
      }
     ]
    },
@@ -1165,15 +1143,15 @@
     "issues": [
      {
       "severity": "HIGH",
-      "text": "Salmon portion (18g raw) is negligible, barely a garnish rather than a protein source."
+      "text": "Salmon portion (18g) is negligible for a dish named after it; doesn't deliver a real salmon plate."
      },
      {
       "severity": "MEDIUM",
-      "text": "163g liquid egg whites (~6 egg whites) is excessive for one plate and unbalances the dish."
+      "text": "163g liquid egg whites (~5-6 egg whites) plus a whole egg is an excessive, unrealistic single-meal egg volume."
      },
      {
-      "severity": "MEDIUM",
-      "text": "Sourdough contains gluten, a listed allergen to be saved later."
+      "severity": "LOW",
+      "text": "Sourdough contains gluten, a future saved allergen."
      }
     ]
    },
@@ -1182,12 +1160,12 @@
     "realDish": 4,
     "portions": 4,
     "appetizing": 4,
-    "slotFit": 3,
+    "slotFit": 4,
     "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "Chicken breast at breakfast is unconventional, though nutritionally fine."
+      "text": "No seasoning mentioned beyond olive oil; could use salt/pepper or a spice for flavor."
      }
     ]
    },
@@ -1201,12 +1179,26 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "No sauce/seasoning mentioned beyond olive oil; could be bland."
+      "text": "Could use a sauce (lemon, tahini, etc.) to avoid being dry/bland."
      }
     ]
    },
    {
     "index": 4,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No seasoning or sauce specified; plain roasted plate could be bland."
+     }
+    ]
+   },
+   {
+    "index": 5,
     "realDish": 4,
     "portions": 3,
     "appetizing": 3,
@@ -1215,25 +1207,11 @@
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "244g raw sweet potato is a large single-sitting starch portion."
+      "text": "235g grapefruit is a very large, tart quantity for a salad component and may overwhelm the dish."
      },
      {
       "severity": "LOW",
-      "text": "No seasoning or sauce specified, risk of blandness."
-     }
-    ]
-   },
-   {
-    "index": 5,
-    "realDish": 4,
-    "portions": 3,
-    "appetizing": 4,
-    "slotFit": 4,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "235g grapefruit is a large citrus portion for a side salad."
+      "text": "Could use a light vinaigrette beyond citrus juice for better flavor balance."
      }
     ]
    },
@@ -1247,27 +1225,31 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "No sauce or seasoning described for the stir-fry, likely bland."
+      "text": "Pairing a stir-fry with boiled/roasted potatoes is a slightly unusual combination rather than rice."
+     },
+     {
+      "severity": "LOW",
+      "text": "No sauce specified for the stir-fry, risking blandness."
      }
     ]
    },
    {
     "index": 7,
     "realDish": 5,
-    "portions": 4,
+    "portions": 5,
     "appetizing": 4,
     "slotFit": 5,
-    "overall": 4,
+    "overall": 5,
     "issues": [
      {
       "severity": "LOW",
-      "text": "Could use a sauce (e.g., soy or teriyaki) for more flavor."
+      "text": "Could use a sauce (soy-free teriyaki, etc.) for more flavor."
      }
     ]
    },
    {
     "index": 8,
-    "realDish": 4,
+    "realDish": 5,
     "portions": 4,
     "appetizing": 4,
     "slotFit": 4,
@@ -1278,32 +1260,37 @@
     "index": 9,
     "realDish": 3,
     "portions": 3,
-    "appetizing": 4,
-    "slotFit": 3,
+    "appetizing": 3,
+    "slotFit": 4,
     "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "Adding a 'Raw Shrimp Booster' to a salmon dish is an odd, non-coherent combination."
-     },
-     {
-      "severity": "LOW",
-      "text": "Rice portion (39g dry) is small relative to the stated high-carb target."
+      "text": "'Raw Shrimp Booster' alongside salmon is an odd, non-standard addition that breaks dish coherence—reads as a macro patch rather than a real recipe."
      }
     ]
    },
    {
     "index": 10,
     "realDish": 4,
-    "portions": 4,
-    "appetizing": 4,
+    "portions": 3,
+    "appetizing": 2,
     "slotFit": 4,
-    "overall": 4,
-    "issues": []
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "No dressing or fat listed for the spinach-plum salad, leaving it dry and underseasoned."
+     },
+     {
+      "severity": "LOW",
+      "text": "199g of plums is a large quantity for a salad topping."
+     }
+    ]
    },
    {
     "index": 11,
-    "realDish": 4,
+    "realDish": 5,
     "portions": 4,
     "appetizing": 4,
     "slotFit": 4,
@@ -1315,54 +1302,36 @@
     "realDish": 4,
     "portions": 3,
     "appetizing": 4,
-    "slotFit": 4,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "HIGH",
-      "text": "Contains dairy (Greek yogurt) and tree nuts (almonds), both allergens the client will be saving."
-     },
-     {
-      "severity": "LOW",
-      "text": "185g berries is a bit large for a snack portion."
-     }
-    ]
-   },
-   {
-    "index": 13,
-    "realDish": 3,
-    "portions": 2,
-    "appetizing": 3,
     "slotFit": 3,
     "overall": 3,
     "issues": [
      {
       "severity": "HIGH",
-      "text": "String cheese introduces dairy, an allergen to be saved later."
+      "text": "Contains both dairy (Greek yogurt) and tree nuts (almonds), the two allergens the client is set to save—problematic even in a 'no rules' week given the stated rebuild goal."
      },
      {
-      "severity": "MEDIUM",
-      "text": "110g egg whites plus cheese, jerky, and 226g apple make this an oversized snack."
+      "severity": "LOW",
+      "text": "185g of berries is a large quantity for a snack."
      }
     ]
    },
    {
-    "index": 14,
-    "realDish": 4,
-    "portions": 3,
+    "index": 13,
+    "realDish": 5,
+    "portions": 4,
     "appetizing": 4,
     "slotFit": 4,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Sourdough bread contains gluten, a listed allergen to be saved later."
-     },
-     {
-      "severity": "LOW",
-      "text": "82g raw turkey breast is a fairly large protein portion for a snack."
-     }
-    ]
+    "overall": 4,
+    "issues": []
+   },
+   {
+    "index": 14,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
    }
   ]
  }

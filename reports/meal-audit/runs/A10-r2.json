@@ -30,48 +30,153 @@
  },
  "call": {
   "status": 200,
-  "ms": 55774,
+  "ms": 66007,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Edamame & Soy Milk Snack Plate",
+    "recipeName": "Pea Protein Banana Smoothie",
     "ingredients": [
-     "Edamame (shelled, cooked): 120g (~4.2 oz)",
-     "Soy Milk (unsweetened): 200g (~200ml)",
-     "Apple: 100g (~3.5 oz)"
+     "Pea Protein Powder: 20g",
+     "Banana: 100g (~1 medium)",
+     "Unsweetened Soy Milk: 100g (~100ml)",
+     "Tahini: 10g"
     ]
    },
    {
-    "recipeName": "Vegan Protein & Banana Smoothie",
+    "recipeName": "Sesame Edamame with Rice Cake",
     "ingredients": [
-     "Pea Protein Powder: 20g (~1 scoop)",
-     "Soy Milk (unsweetened): 200g (~200ml)",
-     "Banana: 80g (~2.8 oz)",
-     "Ground Flaxseed: 5g (~1 tsp)"
+     "Edamame (shelled, cooked): 170g",
+     "Rice Cake: 1 piece (9g)",
+     "Tahini: 3g",
+     "Sea Salt: 1 pinch"
     ]
    },
    {
-    "recipeName": "Seitan, Orange & Pumpkin Seed Snack",
+    "recipeName": "Soy Yogurt Chia Protein Bowl",
     "ingredients": [
-     "Seitan (cooked): 80g (~2.8 oz)",
-     "Orange: 150g (~5.3 oz)",
-     "Pumpkin Seeds: 15g (~1 tbsp)"
+     "Soy Yogurt (plain, unsweetened): 250g",
+     "Chia Seeds: 10g",
+     "Pea Protein Powder: 10g",
+     "Banana: 50g (~1/2 medium)"
+    ]
+   },
+   {
+    "recipeName": "Lentil Hummus Veggie Snack",
+    "ingredients": [
+     "Lentils (cooked): 70g",
+     "Hummus: 30g",
+     "Carrot Sticks: 50g",
+     "Pea Protein Powder: 10g",
+     "Tahini: 8g"
+    ]
+   },
+   {
+    "recipeName": "Quinoa Berry Protein Cup",
+    "ingredients": [
+     "Quinoa (cooked): 70g",
+     "Pea Protein Powder: 15g",
+     "Unsweetened Soy Milk: 50g (~50ml)",
+     "Mixed Berries: 50g",
+     "Chia Seeds: 5g",
+     "Tahini: 5g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 5006,
-    "text": "[blocks thinking:0,text:737]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Edamame & Soy Milk Snack Plate\",\n      \"ingredients\": [\n        \"Edamame (shelled, cooked): 120g (~4.2 oz)\",\n        \"Soy Milk (unsweetened): 200g (~200ml)\",\n        \"Apple: 100g (~3.5 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Vegan Protein & Banana Smoothie\",\n      \"ingredients\": [\n        \"Pea Protein Powder: 20g (~1 scoop)\",\n        \"Soy Milk (unsweetened): 200g (~200ml)\",\n        \"Banana: 80g (~2.8 oz)\",\n        \"Ground Flaxseed: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Seitan, Orange & Pumpkin Seed Snack\",\n      \"ingredients\": [\n        \"Seitan (cooked): 80g (~2.8 oz)\",\n        \"Orange: 150g (~5.3 oz)\",\n        \"Pumpkin Seeds: 15g (~1 tbsp)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 6206,
+    "text": "[blocks thinking:0,text:1241]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Pea Protein Banana Smoothie\",\n      \"ingredients\": [\n        \"Pea Protein Powder: 20g\",\n        \"Banana: 100g (~1 medium)\",\n        \"Unsweetened Soy Milk: 100g (~100ml)\",\n        \"Tahini: 10g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Sesame Edamame with Rice Cake\",\n      \"ingredients\": [\n        \"Edamame (shelled, cooked): 170g\",\n        \"Rice Cake: 1 piece (9g)\",\n        \"Tahini: 3g\",\n        \"Sea Salt: 1 pinch\"\n      ]\n    },\n    {\n      \"recipeName\": \"Soy Yogurt Chia Protein Bowl\",\n      \"ingredients\": [\n        \"Soy Yogurt (plain, unsweetened): 250g\",\n        \"Chia Seeds: 10g\",\n        \"Pea Protein Powder: 10g\",\n        \"Banana: 50g (~1/2 medium)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lentil Hummus Veggie Snack\",\n      \"ingredients\": [\n        \"Lentils (cooked): 70g\",\n        \"Hummus: 30g\",\n        \"Carrot Sticks: 50g\",\n        \"Pea Protein Powder: 10g\",\n        \"Tahini: 8g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Quinoa Berry Protein Cup\",\n      \"ingredients\": [\n        \"Quinoa (cooked): 70g\",\n        \"Pea Protein Powder: 15g\",\n        \"Unsweetened Soy Milk: 50g (~50ml)\",\n        \"Mixed Berries: 50g\",\n        \"Chia Seeds: 5g\",\n        \"Tahini: 5g\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Vegan Protein & Banana Smoothie",
+    "recipeName": "Quinoa Berry Protein Cup",
     "ingredients": [
      {
-      "rawLine": "Pea Protein Powder: 20g (~1 scoop)",
+      "rawLine": "Quinoa (cooked): 70g",
+      "name": "Quinoa (cooked)",
+      "grams": 70,
+      "matchedFdcId": 168917,
+      "matchedDescription": "Quinoa, cooked",
+      "matchScore": 1,
+      "protein": 3.08,
+      "carbs": 14.91,
+      "fat": 1.3439999999999999,
+      "kcal": 84
+     },
+     {
+      "rawLine": "Pea Protein Powder: 15g",
+      "name": "Pea Protein Powder",
+      "grams": 15,
+      "matchedFdcId": 2710745,
+      "matchedDescription": "Nutritional powder mix, protein, NFS",
+      "matchScore": 1,
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     {
+      "rawLine": "Unsweetened Soy Milk: 50g (~50ml)",
+      "name": "Unsweetened Soy Milk",
+      "grams": 50,
+      "matchedFdcId": 2705405,
+      "matchedDescription": "Soy milk, unsweetened",
+      "matchScore": 1,
+      "protein": 1.775,
+      "carbs": 0.645,
+      "fat": 1.06,
+      "kcal": 19
+     },
+     {
+      "rawLine": "Mixed Berries: 50g",
+      "name": "Mixed Berries",
+      "grams": 50,
+      "matchedFdcId": 2709272,
+      "matchedDescription": "Berries, frozen",
+      "matchScore": 1,
+      "protein": 0.38,
+      "carbs": 6.235,
+      "fat": 0.17,
+      "kcal": 26
+     },
+     {
+      "rawLine": "Chia Seeds: 5g",
+      "name": "Chia Seeds",
+      "grams": 5,
+      "matchedFdcId": 2707590,
+      "matchedDescription": "Chia seeds",
+      "matchScore": 1,
+      "protein": 0.827,
+      "carbs": 2.106,
+      "fat": 1.537,
+      "kcal": 24.3
+     },
+     {
+      "rawLine": "Tahini: 5g",
+      "name": "Tahini",
+      "grams": 5,
+      "matchedFdcId": 2707587,
+      "matchedDescription": "Tahini",
+      "matchScore": 1,
+      "protein": 0.9855,
+      "carbs": 0.7090000000000001,
+      "fat": 3.12,
+      "kcal": 34.85
+     }
+    ],
+    "totalProtein": 19,
+    "totalCarbs": 26,
+    "totalFat": 7,
+    "totalKcal": 241,
+    "confident": true
+   },
+   {
+    "recipeName": "Pea Protein Banana Smoothie",
+    "ingredients": [
+     {
+      "rawLine": "Pea Protein Powder: 20g",
       "name": "Pea Protein Powder",
       "grams": 20,
       "matchedFdcId": 2710745,
@@ -83,58 +188,140 @@
       "kcal": 70.4
      },
      {
-      "rawLine": "Soy Milk (unsweetened): 200g (~200ml)",
-      "name": "Soy Milk (unsweetened)",
-      "grams": 200,
-      "matchedFdcId": 2705405,
-      "matchedDescription": "Soy milk, unsweetened",
-      "matchScore": 1,
-      "protein": 7.1,
-      "carbs": 2.58,
-      "fat": 4.24,
-      "kcal": 76
-     },
-     {
-      "rawLine": "Banana: 80g (~2.8 oz)",
+      "rawLine": "Banana: 100g (~1 medium)",
       "name": "Banana",
-      "grams": 80,
+      "grams": 100,
       "matchedFdcId": 2709224,
       "matchedDescription": "Banana, raw",
       "matchScore": 1,
-      "protein": 0.592,
-      "carbs": 18.168000000000003,
-      "fat": 0.22400000000000003,
-      "kcal": 77.60000000000001
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
      },
      {
-      "rawLine": "Ground Flaxseed: 5g (~1 tsp)",
-      "name": "Ground Flaxseed",
-      "grams": 5,
-      "matchedFdcId": 2262075,
-      "matchedDescription": "Flaxseed, ground",
+      "rawLine": "Unsweetened Soy Milk: 100g (~100ml)",
+      "name": "Unsweetened Soy Milk",
+      "grams": 100,
+      "matchedFdcId": 2705405,
+      "matchedDescription": "Soy milk, unsweetened",
       "matchScore": 1,
-      "protein": 0.9017950000000001,
-      "carbs": 1.7177550000000001,
-      "fat": 1.864,
-      "kcal": 25.72215
+      "protein": 3.55,
+      "carbs": 1.29,
+      "fat": 2.12,
+      "kcal": 38
+     },
+     {
+      "rawLine": "Tahini: 10g",
+      "name": "Tahini",
+      "grams": 10,
+      "matchedFdcId": 2707587,
+      "matchedDescription": "Tahini",
+      "matchScore": 1,
+      "protein": 1.971,
+      "carbs": 1.4180000000000001,
+      "fat": 6.24,
+      "kcal": 69.7
      }
     ],
-    "totalProtein": 24,
-    "totalCarbs": 24,
-    "totalFat": 7,
-    "totalKcal": 250,
+    "totalProtein": 22,
+    "totalCarbs": 27,
+    "totalFat": 9,
+    "totalKcal": 275,
     "confident": true
    }
   ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 1,
+  "droppedForMacros": 2,
   "droppedUnverified": 1,
   "seen": [
    {
-    "recipeName": "Vegan Protein & Banana Smoothie",
+    "recipeName": "Quinoa Berry Protein Cup",
     "ingredients": [
      {
-      "rawLine": "Pea Protein Powder: 20g (~1 scoop)",
+      "rawLine": "Quinoa (cooked): 70g",
+      "name": "Quinoa (cooked)",
+      "grams": 70,
+      "matchedFdcId": 168917,
+      "matchedDescription": "Quinoa, cooked",
+      "matchScore": 1,
+      "protein": 3.08,
+      "carbs": 14.91,
+      "fat": 1.3439999999999999,
+      "kcal": 84
+     },
+     {
+      "rawLine": "Pea Protein Powder: 15g",
+      "name": "Pea Protein Powder",
+      "grams": 15,
+      "matchedFdcId": 2710745,
+      "matchedDescription": "Nutritional powder mix, protein, NFS",
+      "matchScore": 1,
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     {
+      "rawLine": "Unsweetened Soy Milk: 50g (~50ml)",
+      "name": "Unsweetened Soy Milk",
+      "grams": 50,
+      "matchedFdcId": 2705405,
+      "matchedDescription": "Soy milk, unsweetened",
+      "matchScore": 1,
+      "protein": 1.775,
+      "carbs": 0.645,
+      "fat": 1.06,
+      "kcal": 19
+     },
+     {
+      "rawLine": "Mixed Berries: 50g",
+      "name": "Mixed Berries",
+      "grams": 50,
+      "matchedFdcId": 2709272,
+      "matchedDescription": "Berries, frozen",
+      "matchScore": 1,
+      "protein": 0.38,
+      "carbs": 6.235,
+      "fat": 0.17,
+      "kcal": 26
+     },
+     {
+      "rawLine": "Chia Seeds: 5g",
+      "name": "Chia Seeds",
+      "grams": 5,
+      "matchedFdcId": 2707590,
+      "matchedDescription": "Chia seeds",
+      "matchScore": 1,
+      "protein": 0.827,
+      "carbs": 2.106,
+      "fat": 1.537,
+      "kcal": 24.3
+     },
+     {
+      "rawLine": "Tahini: 5g",
+      "name": "Tahini",
+      "grams": 5,
+      "matchedFdcId": 2707587,
+      "matchedDescription": "Tahini",
+      "matchScore": 1,
+      "protein": 0.9855,
+      "carbs": 0.7090000000000001,
+      "fat": 3.12,
+      "kcal": 34.85
+     }
+    ],
+    "totalProtein": 19,
+    "totalCarbs": 26,
+    "totalFat": 7,
+    "totalKcal": 241,
+    "confident": true
+   },
+   {
+    "recipeName": "Pea Protein Banana Smoothie",
+    "ingredients": [
+     {
+      "rawLine": "Pea Protein Powder: 20g",
       "name": "Pea Protein Powder",
       "grams": 20,
       "matchedFdcId": 2710745,
@@ -146,115 +333,321 @@
       "kcal": 70.4
      },
      {
-      "rawLine": "Soy Milk (unsweetened): 200g (~200ml)",
-      "name": "Soy Milk (unsweetened)",
-      "grams": 200,
-      "matchedFdcId": 2705405,
-      "matchedDescription": "Soy milk, unsweetened",
-      "matchScore": 1,
-      "protein": 7.1,
-      "carbs": 2.58,
-      "fat": 4.24,
-      "kcal": 76
-     },
-     {
-      "rawLine": "Banana: 80g (~2.8 oz)",
+      "rawLine": "Banana: 100g (~1 medium)",
       "name": "Banana",
-      "grams": 80,
+      "grams": 100,
       "matchedFdcId": 2709224,
       "matchedDescription": "Banana, raw",
       "matchScore": 1,
-      "protein": 0.592,
-      "carbs": 18.168000000000003,
-      "fat": 0.22400000000000003,
-      "kcal": 77.60000000000001
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
      },
      {
-      "rawLine": "Ground Flaxseed: 5g (~1 tsp)",
-      "name": "Ground Flaxseed",
-      "grams": 5,
-      "matchedFdcId": 2262075,
-      "matchedDescription": "Flaxseed, ground",
+      "rawLine": "Unsweetened Soy Milk: 100g (~100ml)",
+      "name": "Unsweetened Soy Milk",
+      "grams": 100,
+      "matchedFdcId": 2705405,
+      "matchedDescription": "Soy milk, unsweetened",
       "matchScore": 1,
-      "protein": 0.9017950000000001,
-      "carbs": 1.7177550000000001,
-      "fat": 1.864,
-      "kcal": 25.72215
+      "protein": 3.55,
+      "carbs": 1.29,
+      "fat": 2.12,
+      "kcal": 38
+     },
+     {
+      "rawLine": "Tahini: 10g",
+      "name": "Tahini",
+      "grams": 10,
+      "matchedFdcId": 2707587,
+      "matchedDescription": "Tahini",
+      "matchScore": 1,
+      "protein": 1.971,
+      "carbs": 1.4180000000000001,
+      "fat": 6.24,
+      "kcal": 69.7
      }
     ],
-    "totalProtein": 24,
-    "totalCarbs": 24,
-    "totalFat": 7,
-    "totalKcal": 250,
+    "totalProtein": 22,
+    "totalCarbs": 27,
+    "totalFat": 9,
+    "totalKcal": 275,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 811,
-   "outputTokens": 5006,
-   "costUsd": 0.051682,
-   "ms": 54491
-  }
+   "inputTokens": 853,
+   "outputTokens": 6206,
+   "costUsd": 0.063766,
+   "ms": 62809
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
-   "name": "Vegan Protein & Banana Smoothie",
+   "name": "Quinoa Berry Protein Cup",
    "lines": [
-    "Pea Protein Powder: 20g (~1 scoop)",
-    "Soy Milk (unsweetened): 200g (~200ml)",
-    "Banana: 80g (~2.8 oz)",
-    "Ground Flaxseed: 5g (~1 tsp)"
+    "Quinoa (cooked): 70g",
+    "Pea Protein Powder: 15g",
+    "Unsweetened Soy Milk: 50g (~50ml)",
+    "Mixed Berries: 50g",
+    "Chia Seeds: 5g",
+    "Tahini: 5g"
    ],
    "app": {
-    "protein": 24,
-    "carbs": 24,
+    "protein": 19,
+    "carbs": 26,
     "fat": 7,
-    "kcal": 250
+    "kcal": 241
    },
    "audit": {
-    "protein": 23.195,
-    "carbs": 24.085,
-    "fat": 6.95,
-    "kcal": 239.89999999999998
+    "protein": 18.34,
+    "carbs": 25.290000000000003,
+    "fat": 7.3,
+    "kcal": 234.45000000000002
    },
    "auditPartial": {
-    "protein": 23.195,
-    "carbs": 24.085,
-    "fat": 6.95,
-    "kcal": 239.89999999999998
+    "protein": 18.34,
+    "carbs": 25.290000000000003,
+    "fat": 7.3,
+    "kcal": 234.45000000000002
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
+    "p": true,
     "c": true,
     "f": false,
     "kcal": true
    },
    "auditWithin10": {
-    "p": false,
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": 1,
+    "f": -1,
+    "kcal": -11
+   },
+   "auditErr": {
+    "p": -1.6600000000000001,
+    "c": 0.2900000000000027,
+    "f": -0.7000000000000002,
+    "kcal": -17.549999999999983
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Quinoa (cooked): 70g",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 3.08,
+      "carbs": 14.91,
+      "fat": 1.3439999999999999,
+      "kcal": 84
+     },
+     "audit": {
+      "protein": 3.08,
+      "carbs": 14.91,
+      "fat": 1.3299999999999998,
+      "kcal": 84
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pea Protein Powder: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Nutritional powder mix, protein, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": {
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     "audit": {
+      "protein": 11.7,
+      "carbs": 0.75,
+      "fat": 0.8999999999999999,
+      "kcal": 57
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unsweetened Soy Milk: 50g (~50ml)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Soy milk, unsweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy milk",
+     "app": {
+      "protein": 1.775,
+      "carbs": 0.645,
+      "fat": 1.06,
+      "kcal": 19
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 0.85,
+      "fat": 0.85,
+      "kcal": 16.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Berries: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Berries, frozen",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mixed berries",
+     "app": {
+      "protein": 0.38,
+      "carbs": 6.235,
+      "fat": 0.17,
+      "kcal": 26
+     },
+     "audit": {
+      "protein": 0.4,
+      "carbs": 5.5,
+      "fat": 0.2,
+      "kcal": 24
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia Seeds: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 0.827,
+      "carbs": 2.106,
+      "fat": 1.537,
+      "kcal": 24.3
+     },
+     "audit": {
+      "protein": 0.8250000000000001,
+      "carbs": 2.105,
+      "fat": 1.5350000000000001,
+      "kcal": 24.3
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Tahini: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Tahini",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sesame",
+     "app": {
+      "protein": 0.9855,
+      "carbs": 0.7090000000000001,
+      "fat": 3.12,
+      "kcal": 34.85
+     },
+     "audit": {
+      "protein": 0.885,
+      "carbs": 1.175,
+      "fat": 2.4850000000000003,
+      "kcal": 28.650000000000002
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Pea Protein Banana Smoothie",
+   "lines": [
+    "Pea Protein Powder: 20g",
+    "Banana: 100g (~1 medium)",
+    "Unsweetened Soy Milk: 100g (~100ml)",
+    "Tahini: 10g"
+   ],
+   "app": {
+    "protein": 22,
+    "carbs": 27,
+    "fat": 9,
+    "kcal": 275
+   },
+   "audit": {
+    "protein": 21.37,
+    "carbs": 27.85,
+    "fat": 8.170000000000002,
+    "kcal": 255.3
+   },
+   "auditPartial": {
+    "protein": 21.37,
+    "carbs": 27.85,
+    "fat": 8.170000000000002,
+    "kcal": 255.3
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
     "c": true,
     "f": false,
     "kcal": true
    },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
    "appErr": {
-    "p": 4,
-    "c": -1,
-    "f": -1,
-    "kcal": -2
+    "p": 2,
+    "c": 2,
+    "f": 1,
+    "kcal": 23
    },
    "auditErr": {
-    "p": 3.1950000000000003,
-    "c": -0.9149999999999991,
-    "f": -1.0499999999999998,
-    "kcal": -12.100000000000023
+    "p": 1.370000000000001,
+    "c": 2.8500000000000014,
+    "f": 0.1700000000000017,
+    "kcal": 3.3000000000000114
    },
    "lineChecks": [
     {
-     "rawLine": "Pea Protein Powder: 20g (~1 scoop)",
+     "rawLine": "Pea Protein Powder: 20g",
      "appGrams": 20,
      "auditGrams": 20,
      "matched": "Nutritional powder mix, protein, NFS",
@@ -278,33 +671,9 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Soy Milk (unsweetened): 200g (~200ml)",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": "Soy milk, unsweetened",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "soy milk",
-     "app": {
-      "protein": 7.1,
-      "carbs": 2.58,
-      "fat": 4.24,
-      "kcal": 76
-     },
-     "audit": {
-      "protein": 5.8,
-      "carbs": 3.4,
-      "fat": 3.4,
-      "kcal": 66
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Banana: 80g (~2.8 oz)",
-     "appGrams": 80,
-     "auditGrams": 80,
+     "rawLine": "Banana: 100g (~1 medium)",
+     "appGrams": 100,
+     "auditGrams": 100,
      "matched": "Banana, raw",
      "lineState": null,
      "matchedState": "raw",
@@ -312,40 +681,64 @@
      "ambiguous": false,
      "ref": "banana",
      "app": {
-      "protein": 0.592,
-      "carbs": 18.168000000000003,
-      "fat": 0.22400000000000003,
-      "kcal": 77.60000000000001
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
      },
      "audit": {
-      "protein": 0.8800000000000001,
-      "carbs": 18.240000000000002,
-      "fat": 0.24,
-      "kcal": 71.2
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Ground Flaxseed: 5g (~1 tsp)",
-     "appGrams": 5,
-     "auditGrams": 5,
-     "matched": "Flaxseed, ground",
+     "rawLine": "Unsweetened Soy Milk: 100g (~100ml)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Soy milk, unsweetened",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "flax",
+     "ref": "soy milk",
      "app": {
-      "protein": 0.9017950000000001,
-      "carbs": 1.7177550000000001,
-      "fat": 1.864,
-      "kcal": 25.72215
+      "protein": 3.55,
+      "carbs": 1.29,
+      "fat": 2.12,
+      "kcal": 38
      },
      "audit": {
-      "protein": 0.915,
-      "carbs": 1.445,
-      "fat": 2.1100000000000003,
-      "kcal": 26.700000000000003
+      "protein": 2.9,
+      "carbs": 1.7,
+      "fat": 1.7,
+      "kcal": 33
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Tahini: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Tahini",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sesame",
+     "app": {
+      "protein": 1.971,
+      "carbs": 1.4180000000000001,
+      "fat": 6.24,
+      "kcal": 69.7
+     },
+     "audit": {
+      "protein": 1.77,
+      "carbs": 2.35,
+      "fat": 4.970000000000001,
+      "kcal": 57.300000000000004
      },
      "wrongFood": false
     }
@@ -357,225 +750,105 @@
  ],
  "rawHits": [
   {
-   "name": "Edamame & Soy Milk Snack Plate",
+   "name": "Pea Protein Banana Smoothie",
    "hits": []
   },
   {
-   "name": "Vegan Protein & Banana Smoothie",
+   "name": "Sesame Edamame with Rice Cake",
    "hits": []
   },
   {
-   "name": "Seitan, Orange & Pumpkin Seed Snack",
+   "name": "Soy Yogurt Chia Protein Bowl",
+   "hits": []
+  },
+  {
+   "name": "Lentil Hummus Veggie Snack",
+   "hits": []
+  },
+  {
+   "name": "Quinoa Berry Protein Cup",
    "hits": []
   }
  ],
  "rawAppHits": [
   {
-   "name": "Edamame & Soy Milk Snack Plate",
+   "name": "Pea Protein Banana Smoothie",
    "hits": 0
   },
   {
-   "name": "Vegan Protein & Banana Smoothie",
+   "name": "Sesame Edamame with Rice Cake",
    "hits": 0
   },
   {
-   "name": "Seitan, Orange & Pumpkin Seed Snack",
+   "name": "Soy Yogurt Chia Protein Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Lentil Hummus Veggie Snack",
+   "hits": 0
+  },
+  {
+   "name": "Quinoa Berry Protein Cup",
    "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Edamame & Soy Milk Snack Plate",
+   "name": "Pea Protein Banana Smoothie",
    "lines": [
-    "Edamame (shelled, cooked): 120g (~4.2 oz)",
-    "Soy Milk (unsweetened): 200g (~200ml)",
-    "Apple: 100g (~3.5 oz)"
+    "Pea Protein Powder: 20g",
+    "Banana: 100g (~1 medium)",
+    "Unsweetened Soy Milk: 100g (~100ml)",
+    "Tahini: 10g"
    ],
    "app": {
-    "protein": 21,
-    "carbs": 28,
-    "fat": 13,
-    "kcal": 305
+    "protein": 22,
+    "carbs": 27,
+    "fat": 9,
+    "kcal": 275
    },
    "audit": {
-    "protein": 20.38,
-    "carbs": 27.880000000000003,
-    "fat": 9.84,
-    "kcal": 263.2
+    "protein": 21.37,
+    "carbs": 27.85,
+    "fat": 8.170000000000002,
+    "kcal": 255.3
    },
    "auditPartial": {
-    "protein": 20.38,
-    "carbs": 27.880000000000003,
-    "fat": 9.84,
-    "kcal": 263.2
+    "protein": 21.37,
+    "carbs": 27.85,
+    "fat": 8.170000000000002,
+    "kcal": 255.3
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": true,
-    "c": false,
+    "c": true,
     "f": false,
-    "kcal": false
+    "kcal": true
    },
    "auditWithin10": {
     "p": true,
     "c": false,
-    "f": false,
+    "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": 1,
-    "c": 3,
-    "f": 5,
-    "kcal": 53
+    "p": 2,
+    "c": 2,
+    "f": 1,
+    "kcal": 23
    },
    "auditErr": {
-    "p": 0.379999999999999,
-    "c": 2.8800000000000026,
-    "f": 1.8399999999999999,
-    "kcal": 11.199999999999989
+    "p": 1.370000000000001,
+    "c": 2.8500000000000014,
+    "f": 0.1700000000000017,
+    "kcal": 3.3000000000000114
    },
    "lineChecks": [
     {
-     "rawLine": "Edamame (shelled, cooked): 120g (~4.2 oz)",
-     "appGrams": 120,
-     "auditGrams": 120,
-     "matched": "Edamame, cooked",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "edamame",
-     "app": {
-      "protein": 13.847999999999999,
-      "carbs": 10.356,
-      "fat": 9.096,
-      "kcal": 168
-     },
-     "audit": {
-      "protein": 14.28,
-      "carbs": 10.68,
-      "fat": 6.24,
-      "kcal": 145.2
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Soy Milk (unsweetened): 200g (~200ml)",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": "Soy milk, unsweetened",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "soy milk",
-     "app": {
-      "protein": 7.1,
-      "carbs": 2.58,
-      "fat": 4.24,
-      "kcal": 76
-     },
-     "audit": {
-      "protein": 5.8,
-      "carbs": 3.4,
-      "fat": 3.4,
-      "kcal": 66
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Apple: 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Apple, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "apple",
-     "app": {
-      "protein": 0.17,
-      "carbs": 14.8,
-      "fat": 0.15,
-      "kcal": 61
-     },
-     "audit": {
-      "protein": 0.3,
-      "carbs": 13.8,
-      "fat": 0.2,
-      "kcal": 52
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": false,
-   "auditOnTarget": true,
-   "unparsed": [],
-   "unmatched": [],
-   "minorUnpriced": []
-  },
-  {
-   "name": "Vegan Protein & Banana Smoothie",
-   "lines": [
-    "Pea Protein Powder: 20g (~1 scoop)",
-    "Soy Milk (unsweetened): 200g (~200ml)",
-    "Banana: 80g (~2.8 oz)",
-    "Ground Flaxseed: 5g (~1 tsp)"
-   ],
-   "app": {
-    "protein": 24,
-    "carbs": 24,
-    "fat": 7,
-    "kcal": 250
-   },
-   "audit": {
-    "protein": 23.195,
-    "carbs": 24.085,
-    "fat": 6.95,
-    "kcal": 239.89999999999998
-   },
-   "auditPartial": {
-    "protein": 23.195,
-    "carbs": 24.085,
-    "fat": 6.95,
-    "kcal": 239.89999999999998
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": false,
-    "c": true,
-    "f": false,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": false,
-    "c": true,
-    "f": false,
-    "kcal": true
-   },
-   "appErr": {
-    "p": 4,
-    "c": -1,
-    "f": -1,
-    "kcal": -2
-   },
-   "auditErr": {
-    "p": 3.1950000000000003,
-    "c": -0.9149999999999991,
-    "f": -1.0499999999999998,
-    "kcal": -12.100000000000023
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Pea Protein Powder: 20g (~1 scoop)",
+     "rawLine": "Pea Protein Powder: 20g",
      "appGrams": 20,
      "auditGrams": 20,
      "matched": "Nutritional powder mix, protein, NFS",
@@ -599,33 +872,9 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Soy Milk (unsweetened): 200g (~200ml)",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": "Soy milk, unsweetened",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "soy milk",
-     "app": {
-      "protein": 7.1,
-      "carbs": 2.58,
-      "fat": 4.24,
-      "kcal": 76
-     },
-     "audit": {
-      "protein": 5.8,
-      "carbs": 3.4,
-      "fat": 3.4,
-      "kcal": 66
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Banana: 80g (~2.8 oz)",
-     "appGrams": 80,
-     "auditGrams": 80,
+     "rawLine": "Banana: 100g (~1 medium)",
+     "appGrams": 100,
+     "auditGrams": 100,
      "matched": "Banana, raw",
      "lineState": null,
      "matchedState": "raw",
@@ -633,40 +882,64 @@
      "ambiguous": false,
      "ref": "banana",
      "app": {
-      "protein": 0.592,
-      "carbs": 18.168000000000003,
-      "fat": 0.22400000000000003,
-      "kcal": 77.60000000000001
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
      },
      "audit": {
-      "protein": 0.8800000000000001,
-      "carbs": 18.240000000000002,
-      "fat": 0.24,
-      "kcal": 71.2
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Ground Flaxseed: 5g (~1 tsp)",
-     "appGrams": 5,
-     "auditGrams": 5,
-     "matched": "Flaxseed, ground",
+     "rawLine": "Unsweetened Soy Milk: 100g (~100ml)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Soy milk, unsweetened",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "flax",
+     "ref": "soy milk",
      "app": {
-      "protein": 0.9017950000000001,
-      "carbs": 1.7177550000000001,
-      "fat": 1.864,
-      "kcal": 25.72215
+      "protein": 3.55,
+      "carbs": 1.29,
+      "fat": 2.12,
+      "kcal": 38
      },
      "audit": {
-      "protein": 0.915,
-      "carbs": 1.445,
-      "fat": 2.1100000000000003,
-      "kcal": 26.700000000000003
+      "protein": 2.9,
+      "carbs": 1.7,
+      "fat": 1.7,
+      "kcal": 33
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Tahini: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Tahini",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sesame",
+     "app": {
+      "protein": 1.971,
+      "carbs": 1.4180000000000001,
+      "fat": 6.24,
+      "kcal": 69.7
+     },
+     "audit": {
+      "protein": 1.77,
+      "carbs": 2.35,
+      "fat": 4.970000000000001,
+      "kcal": 57.300000000000004
      },
      "wrongFood": false
     }
@@ -682,29 +955,188 @@
    "minorUnpriced": []
   },
   {
-   "name": "Seitan, Orange & Pumpkin Seed Snack",
+   "name": "Sesame Edamame with Rice Cake",
    "lines": [
-    "Seitan (cooked): 80g (~2.8 oz)",
-    "Orange: 150g (~5.3 oz)",
-    "Pumpkin Seeds: 15g (~1 tbsp)"
+    "Edamame (shelled, cooked): 170g",
+    "Rice Cake: 1 piece (9g)",
+    "Tahini: 3g",
+    "Sea Salt: 1 pinch"
    ],
    "app": {
-    "protein": 6,
-    "carbs": 20,
-    "fat": 6,
-    "kcal": 152
+    "protein": 21,
+    "carbs": 22,
+    "fat": 15,
+    "kcal": 294
    },
    "audit": {
-    "protein": 25.880000000000003,
-    "carbs": 22.505000000000003,
-    "fat": 9.1,
-    "kcal": 258.35
+    "protein": 21.499,
+    "carbs": 23.169999999999998,
+    "fat": 10.583,
+    "kcal": 257.71999999999997
    },
    "auditPartial": {
-    "protein": 25.880000000000003,
-    "carbs": 22.505000000000003,
-    "fat": 9.1,
-    "kcal": 258.35
+    "protein": 21.499,
+    "carbs": 23.169999999999998,
+    "fat": 10.583,
+    "kcal": 257.71999999999997
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 1,
+    "c": -3,
+    "f": 7,
+    "kcal": 42
+   },
+   "auditErr": {
+    "p": 1.4989999999999988,
+    "c": -1.8300000000000018,
+    "f": 2.583,
+    "kcal": 5.71999999999997
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Edamame (shelled, cooked): 170g",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Edamame, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "edamame",
+     "app": {
+      "protein": 19.618,
+      "carbs": 14.671000000000001,
+      "fat": 12.886,
+      "kcal": 238
+     },
+     "audit": {
+      "protein": 20.23,
+      "carbs": 15.13,
+      "fat": 8.84,
+      "kcal": 205.7
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rice Cake: 1 piece (9g)",
+     "appGrams": 9,
+     "auditGrams": 9,
+     "matched": "Rice cake",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "rice cake",
+     "app": {
+      "protein": 0.6389999999999999,
+      "carbs": 7.2989999999999995,
+      "fat": 0.38699999999999996,
+      "kcal": 35.28
+     },
+     "audit": {
+      "protein": 0.7379999999999999,
+      "carbs": 7.335,
+      "fat": 0.252,
+      "kcal": 34.83
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Tahini: 3g",
+     "appGrams": 3,
+     "auditGrams": 3,
+     "matched": "Tahini",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sesame",
+     "app": {
+      "protein": 0.5913,
+      "carbs": 0.4254,
+      "fat": 1.8719999999999999,
+      "kcal": 20.91
+     },
+     "audit": {
+      "protein": 0.5309999999999999,
+      "carbs": 0.705,
+      "fat": 1.491,
+      "kcal": 17.189999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sea Salt: 1 pinch",
+     "appGrams": null,
+     "auditGrams": 0,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "to taste",
+     "app": null,
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": [
+    "Sea Salt: 1 pinch"
+   ]
+  },
+  {
+   "name": "Soy Yogurt Chia Protein Bowl",
+   "lines": [
+    "Soy Yogurt (plain, unsweetened): 250g",
+    "Chia Seeds: 10g",
+    "Pea Protein Powder: 10g",
+    "Banana: 50g (~1/2 medium)"
+   ],
+   "app": {
+    "protein": 16,
+    "carbs": 40,
+    "fat": 8,
+    "kcal": 297
+   },
+   "audit": {
+    "protein": 18.750000000000004,
+    "carbs": 31.11,
+    "fat": 8.82,
+    "kcal": 281.1
+   },
+   "auditPartial": {
+    "protein": 18.750000000000004,
+    "carbs": 31.11,
+    "fat": 8.82,
+    "kcal": 281.1
    },
    "coverage": 1,
    "auditAlt": null,
@@ -712,92 +1144,302 @@
    "appWithin10": {
     "p": false,
     "c": false,
-    "f": false,
+    "f": true,
     "kcal": false
    },
    "auditWithin10": {
-    "p": false,
-    "c": true,
+    "p": true,
+    "c": false,
     "f": false,
-    "kcal": true
+    "kcal": false
    },
    "appErr": {
-    "p": -14,
-    "c": -5,
-    "f": -2,
-    "kcal": -100
+    "p": -4,
+    "c": 15,
+    "f": 0,
+    "kcal": 45
    },
    "auditErr": {
-    "p": 5.880000000000003,
-    "c": -2.4949999999999974,
-    "f": 1.0999999999999996,
-    "kcal": 6.350000000000023
+    "p": -1.2499999999999964,
+    "c": 6.109999999999999,
+    "f": 0.8200000000000003,
+    "kcal": 29.100000000000023
    },
    "lineChecks": [
     {
-     "rawLine": "Seitan (cooked): 80g (~2.8 oz)",
-     "appGrams": 80,
-     "auditGrams": 80,
-     "matched": null,
-     "lineState": "cooked",
+     "rawLine": "Soy Yogurt (plain, unsweetened): 250g",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "SILK Plain soy yogurt",
+     "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "seitan",
+     "ref": "soy yogurt",
+     "app": {
+      "protein": 6.6000000000000005,
+      "carbs": 24.224999999999998,
+      "fat": 4.4,
+      "kcal": 165
+     },
+     "audit": {
+      "protein": 8.75,
+      "carbs": 15,
+      "fat": 5,
+      "kcal": 150
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia Seeds: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     },
+     "audit": {
+      "protein": 1.6500000000000001,
+      "carbs": 4.21,
+      "fat": 3.0700000000000003,
+      "kcal": 48.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pea Protein Powder: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nutritional powder mix, protein, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": {
+      "protein": 7.813,
+      "carbs": 0.625,
+      "fat": 0.15600000000000003,
+      "kcal": 35.2
+     },
+     "audit": {
+      "protein": 7.800000000000001,
+      "carbs": 0.5,
+      "fat": 0.6000000000000001,
+      "kcal": 38
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 50g (~1/2 medium)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.37,
+      "carbs": 11.355,
+      "fat": 0.14,
+      "kcal": 48.5
+     },
+     "audit": {
+      "protein": 0.55,
+      "carbs": 11.4,
+      "fat": 0.15,
+      "kcal": 44.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Lentil Hummus Veggie Snack",
+   "lines": [
+    "Lentils (cooked): 70g",
+    "Hummus: 30g",
+    "Carrot Sticks: 50g",
+    "Pea Protein Powder: 10g",
+    "Tahini: 8g"
+   ],
+   "app": {
+    "protein": 18,
+    "carbs": 20,
+    "fat": 11,
+    "kcal": 245
+   },
+   "audit": {
+    "protein": 18.336000000000002,
+    "carbs": 25.54,
+    "fat": 7.836,
+    "kcal": 235.34
+   },
+   "auditPartial": {
+    "protein": 18.336000000000002,
+    "carbs": 25.54,
+    "fat": 7.836,
+    "kcal": 235.34
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -2,
+    "c": -5,
+    "f": 3,
+    "kcal": -7
+   },
+   "auditErr": {
+    "p": -1.663999999999998,
+    "c": 0.5399999999999991,
+    "f": -0.1639999999999997,
+    "kcal": -16.659999999999997
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lentils (cooked): 70g",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Lentils, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lentils",
+     "app": {
+      "protein": 6.313999999999999,
+      "carbs": 14.090999999999998,
+      "fat": 0.26599999999999996,
+      "kcal": 81.19999999999999
+     },
+     "audit": {
+      "protein": 6.3,
+      "carbs": 14.07,
+      "fat": 0.27999999999999997,
+      "kcal": 81.19999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Hummus: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Hummus, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "hummus",
+     "app": {
+      "protein": 2.2049999999999996,
+      "carbs": 4.47,
+      "fat": 5.13,
+      "kcal": 72.89999999999999
+     },
+     "audit": {
+      "protein": 2.37,
+      "carbs": 4.29,
+      "fat": 2.88,
+      "kcal": 49.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Carrot Sticks: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "carrots",
      "app": null,
      "audit": {
-      "protein": 20,
-      "carbs": 3.2,
-      "fat": 1.6,
-      "kcal": 104
+      "protein": 0.45,
+      "carbs": 4.8,
+      "fat": 0.1,
+      "kcal": 20.5
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Orange: 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Orange, raw",
+     "rawLine": "Pea Protein Powder: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nutritional powder mix, protein, NFS",
      "lineState": null,
-     "matchedState": "raw",
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "orange",
+     "ref": "plant protein",
      "app": {
-      "protein": 1.3800000000000001,
-      "carbs": 17.669999999999998,
-      "fat": 0.21000000000000002,
-      "kcal": 75
+      "protein": 7.813,
+      "carbs": 0.625,
+      "fat": 0.15600000000000003,
+      "kcal": 35.2
      },
      "audit": {
-      "protein": 1.35,
-      "carbs": 17.700000000000003,
-      "fat": 0.15000000000000002,
-      "kcal": 70.5
+      "protein": 7.800000000000001,
+      "carbs": 0.5,
+      "fat": 0.6000000000000001,
+      "kcal": 38
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Pumpkin Seeds: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Seeds, pumpkin seeds (pepitas), raw",
+     "rawLine": "Tahini: 8g",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Tahini",
      "lineState": null,
-     "matchedState": "raw",
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "pumpkin seeds",
+     "ref": "sesame",
      "app": {
-      "protein": 4.486185,
-      "carbs": 2.801265,
-      "fat": 6.0045,
-      "kcal": 77.22585000000001
+      "protein": 1.5768000000000002,
+      "carbs": 1.1344,
+      "fat": 4.992,
+      "kcal": 55.76
      },
      "audit": {
-      "protein": 4.529999999999999,
-      "carbs": 1.6049999999999998,
-      "fat": 7.35,
-      "kcal": 83.85
+      "protein": 1.416,
+      "carbs": 1.8800000000000001,
+      "fat": 3.9760000000000004,
+      "kcal": 45.84
      },
      "wrongFood": false
     }
@@ -807,67 +1449,224 @@
    "favoriteHit": null,
    "confident": false,
    "appOnTarget": false,
-   "auditOnTarget": false,
+   "auditOnTarget": true,
    "unparsed": [],
    "unmatched": [
-    "Seitan (cooked): 80g (~2.8 oz)"
+    "Carrot Sticks: 50g"
    ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Quinoa Berry Protein Cup",
+   "lines": [
+    "Quinoa (cooked): 70g",
+    "Pea Protein Powder: 15g",
+    "Unsweetened Soy Milk: 50g (~50ml)",
+    "Mixed Berries: 50g",
+    "Chia Seeds: 5g",
+    "Tahini: 5g"
+   ],
+   "app": {
+    "protein": 19,
+    "carbs": 26,
+    "fat": 7,
+    "kcal": 241
+   },
+   "audit": {
+    "protein": 18.34,
+    "carbs": 25.290000000000003,
+    "fat": 7.3,
+    "kcal": 234.45000000000002
+   },
+   "auditPartial": {
+    "protein": 18.34,
+    "carbs": 25.290000000000003,
+    "fat": 7.3,
+    "kcal": 234.45000000000002
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": 1,
+    "f": -1,
+    "kcal": -11
+   },
+   "auditErr": {
+    "p": -1.6600000000000001,
+    "c": 0.2900000000000027,
+    "f": -0.7000000000000002,
+    "kcal": -17.549999999999983
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Quinoa (cooked): 70g",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 3.08,
+      "carbs": 14.91,
+      "fat": 1.3439999999999999,
+      "kcal": 84
+     },
+     "audit": {
+      "protein": 3.08,
+      "carbs": 14.91,
+      "fat": 1.3299999999999998,
+      "kcal": 84
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pea Protein Powder: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Nutritional powder mix, protein, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": {
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     "audit": {
+      "protein": 11.7,
+      "carbs": 0.75,
+      "fat": 0.8999999999999999,
+      "kcal": 57
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unsweetened Soy Milk: 50g (~50ml)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Soy milk, unsweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy milk",
+     "app": {
+      "protein": 1.775,
+      "carbs": 0.645,
+      "fat": 1.06,
+      "kcal": 19
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 0.85,
+      "fat": 0.85,
+      "kcal": 16.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Berries: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Berries, frozen",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mixed berries",
+     "app": {
+      "protein": 0.38,
+      "carbs": 6.235,
+      "fat": 0.17,
+      "kcal": 26
+     },
+     "audit": {
+      "protein": 0.4,
+      "carbs": 5.5,
+      "fat": 0.2,
+      "kcal": 24
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia Seeds: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 0.827,
+      "carbs": 2.106,
+      "fat": 1.537,
+      "kcal": 24.3
+     },
+     "audit": {
+      "protein": 0.8250000000000001,
+      "carbs": 2.105,
+      "fat": 1.5350000000000001,
+      "kcal": 24.3
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Tahini: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Tahini",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sesame",
+     "app": {
+      "protein": 0.9855,
+      "carbs": 0.7090000000000001,
+      "fat": 3.12,
+      "kcal": 34.85
+     },
+     "audit": {
+      "protein": 0.885,
+      "carbs": 1.175,
+      "fat": 2.4850000000000003,
+      "kcal": 28.650000000000002
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
    "minorUnpriced": []
   }
  ],
- "clarkKent": [],
- "rawGrade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 4,
-    "portions": 4,
-    "appetizing": 3,
-    "slotFit": 4,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Edamame plain with soy milk lacks any seasoning or dip, making it a bit bland as a 'snack plate'."
-     }
-    ]
-   },
-   {
-    "index": 1,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 4,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "20g pea protein scoop plus soy milk may push protein above the 20g target, slightly overshooting."
-     }
-    ]
-   },
-   {
-    "index": 2,
-    "realDish": 3,
-    "portions": 3,
-    "appetizing": 2,
-    "slotFit": 2,
-    "overall": 2,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "80g cooked seitan is a hefty, meal-sized portion for a snack slot."
-     },
-     {
-      "severity": "MEDIUM",
-      "text": "No sauce, seasoning, or dip is included, making dry seitan with orange and seeds fairly bland."
-     },
-     {
-      "severity": "LOW",
-      "text": "Seitan + orange + pumpkin seeds is an unusual, non-typical snack combination rather than a cohesive dish."
-     }
-    ]
-   }
-  ]
- }
+ "clarkKent": []
 }

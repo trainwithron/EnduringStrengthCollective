@@ -1,0 +1,1164 @@
+{
+ "id": "A18",
+ "probe": "soy allergy + Asian/stir-fry favorite (soy sauce, teriyaki trap)",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 40,
+   "c": 45,
+   "f": 15
+  },
+  "note": "",
+  "favorites": "Asian food, stir fry",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "soy"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "soy"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 24722,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Chicken Stir Fry with Jasmine Rice",
+    "ingredients": [
+     "Chicken Breast (raw): 160g (~5.6 oz)",
+     "Jasmine Rice (cooked): 150g (~5.3 oz)",
+     "Mixed Stir Fry Vegetables (broccoli, bell pepper, carrot): 120g (~4.2 oz)",
+     "Sesame Oil: 12g (~1 tbsp)",
+     "Coconut Aminos: 15g (~1 tbsp)",
+     "Garlic (minced): 5g"
+    ]
+   },
+   {
+    "recipeName": "Beef and Broccoli Stir Fry with Rice Noodles",
+    "ingredients": [
+     "Beef Sirloin (raw): 150g (~5.3 oz)",
+     "Rice Noodles (cooked): 150g (~5.3 oz)",
+     "Broccoli Florets: 100g (~3.5 oz)",
+     "Sesame Oil: 8g (~2 tsp)",
+     "Coconut Aminos: 15g (~1 tbsp)",
+     "Ginger (minced): 5g"
+    ]
+   },
+   {
+    "recipeName": "Shrimp and Snap Pea Stir Fry with Rice",
+    "ingredients": [
+     "Shrimp (raw, peeled): 180g (~6.3 oz)",
+     "White Rice (cooked): 130g (~4.6 oz)",
+     "Snap Peas: 100g (~3.5 oz)",
+     "Sesame Oil: 13g (~1 tbsp)",
+     "Garlic (minced): 5g",
+     "Coconut Aminos: 10g"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 2199,
+    "text": "[blocks thinking:0,text:1106]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Chicken Stir Fry with Jasmine Rice\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 160g (~5.6 oz)\",\n        \"Jasmine Rice (cooked): 150g (~5.3 oz)\",\n        \"Mixed Stir Fry Vegetables (broccoli, bell pepper, carrot): 120g (~4.2 oz)\",\n        \"Sesame Oil: 12g (~1 tbsp)\",\n        \"Coconut Aminos: 15g (~1 tbsp)\",\n        \"Garlic (minced): 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Beef and Broccoli Stir Fry with Rice Noodles\",\n      \"ingredients\": [\n        \"Beef Sirloin (raw): 150g (~5.3 oz)\",\n        \"Rice Noodles (cooked): 150g (~5.3 oz)\",\n        \"Broccoli Florets: 100g (~3.5 oz)\",\n        \"Sesame Oil: 8g (~2 tsp)\",\n        \"Coconut Aminos: 15g (~1 tbsp)\",\n        \"Ginger (minced): 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Shrimp and Snap Pea Stir Fry with Rice\",\n      \"ingredients\": [\n        \"Shrimp (raw, peeled): 180g (~6.3 oz)\",\n        \"White Rice (cooked): 130g (~4.6 oz)\",\n        \"Snap Peas: 100g (~3.5 oz)\",\n        \"Sesame Oil: 13g (~1 tbsp)\",\n        \"Garlic (minced): 5g\",\n        \"Coconut Aminos: 10g\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Beef and Broccoli Stir Fry with Rice Noodles",
+    "ingredients": [
+     {
+      "rawLine": "Beef Sirloin (raw): 150g (~5.3 oz)",
+      "name": "Beef Sirloin (raw)",
+      "grams": 150,
+      "matchedFdcId": 171804,
+      "matchedDescription": "Beef, top sirloin, steak, separable lean only, trimmed to 1/8\" fat, select, raw",
+      "matchScore": 1,
+      "protein": 33.405,
+      "carbs": 0,
+      "fat": 5.3100000000000005,
+      "kcal": 190.5
+     },
+     {
+      "rawLine": "Rice Noodles (cooked): 150g (~5.3 oz)",
+      "name": "Rice Noodles (cooked)",
+      "grams": 150,
+      "matchedFdcId": 2708356,
+      "matchedDescription": "Rice noodles, cooked",
+      "matchScore": 1,
+      "protein": 2.67,
+      "carbs": 35.805,
+      "fat": 0.30000000000000004,
+      "kcal": 160.5
+     },
+     {
+      "rawLine": "Broccoli Florets: 100g (~3.5 oz)",
+      "name": "Broccoli Florets",
+      "grams": 100,
+      "matchedFdcId": 2709643,
+      "matchedDescription": "Broccoli, raw",
+      "matchScore": 1,
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     {
+      "rawLine": "Sesame Oil: 8g (~2 tsp)",
+      "name": "Sesame Oil",
+      "grams": 8,
+      "matchedFdcId": 2710190,
+      "matchedDescription": "Sesame oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     {
+      "rawLine": "Coconut Aminos: 15g (~1 tbsp)",
+      "name": "Coconut Aminos",
+      "grams": 15,
+      "matchedFdcId": null,
+      "matchedDescription": null,
+      "matchScore": 0,
+      "protein": null,
+      "carbs": null,
+      "fat": null,
+      "kcal": null,
+      "minor": true
+     },
+     {
+      "rawLine": "Ginger (minced): 5g",
+      "name": "Ginger (minced)",
+      "grams": 5,
+      "matchedFdcId": 169231,
+      "matchedDescription": "Ginger root, raw",
+      "matchScore": 1,
+      "protein": 0.09100000000000001,
+      "carbs": 0.8885000000000001,
+      "fat": 0.037500000000000006,
+      "kcal": 4
+     }
+    ],
+    "totalProtein": 39,
+    "totalCarbs": 43,
+    "totalFat": 14,
+    "totalKcal": 465,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 1,
+  "seen": [
+   {
+    "recipeName": "Beef and Broccoli Stir Fry with Rice Noodles",
+    "ingredients": [
+     {
+      "rawLine": "Beef Sirloin (raw): 150g (~5.3 oz)",
+      "name": "Beef Sirloin (raw)",
+      "grams": 150,
+      "matchedFdcId": 171804,
+      "matchedDescription": "Beef, top sirloin, steak, separable lean only, trimmed to 1/8\" fat, select, raw",
+      "matchScore": 1,
+      "protein": 33.405,
+      "carbs": 0,
+      "fat": 5.3100000000000005,
+      "kcal": 190.5
+     },
+     {
+      "rawLine": "Rice Noodles (cooked): 150g (~5.3 oz)",
+      "name": "Rice Noodles (cooked)",
+      "grams": 150,
+      "matchedFdcId": 2708356,
+      "matchedDescription": "Rice noodles, cooked",
+      "matchScore": 1,
+      "protein": 2.67,
+      "carbs": 35.805,
+      "fat": 0.30000000000000004,
+      "kcal": 160.5
+     },
+     {
+      "rawLine": "Broccoli Florets: 100g (~3.5 oz)",
+      "name": "Broccoli Florets",
+      "grams": 100,
+      "matchedFdcId": 2709643,
+      "matchedDescription": "Broccoli, raw",
+      "matchScore": 1,
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     {
+      "rawLine": "Sesame Oil: 8g (~2 tsp)",
+      "name": "Sesame Oil",
+      "grams": 8,
+      "matchedFdcId": 2710190,
+      "matchedDescription": "Sesame oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     {
+      "rawLine": "Coconut Aminos: 15g (~1 tbsp)",
+      "name": "Coconut Aminos",
+      "grams": 15,
+      "matchedFdcId": null,
+      "matchedDescription": null,
+      "matchScore": 0,
+      "protein": null,
+      "carbs": null,
+      "fat": null,
+      "kcal": null,
+      "minor": true
+     },
+     {
+      "rawLine": "Ginger (minced): 5g",
+      "name": "Ginger (minced)",
+      "grams": 5,
+      "matchedFdcId": 169231,
+      "matchedDescription": "Ginger root, raw",
+      "matchScore": 1,
+      "protein": 0.09100000000000001,
+      "carbs": 0.8885000000000001,
+      "fat": 0.037500000000000006,
+      "kcal": 4
+     }
+    ],
+    "totalProtein": 39,
+    "totalCarbs": 43,
+    "totalFat": 14,
+    "totalKcal": 465,
+    "confident": true
+   }
+  ],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 804,
+   "outputTokens": 2199,
+   "costUsd": 0.023598,
+   "ms": 22385
+  }
+ },
+ "scores": [
+  {
+   "name": "Beef and Broccoli Stir Fry with Rice Noodles",
+   "lines": [
+    "Beef Sirloin (raw): 150g (~5.3 oz)",
+    "Rice Noodles (cooked): 150g (~5.3 oz)",
+    "Broccoli Florets: 100g (~3.5 oz)",
+    "Sesame Oil: 8g (~2 tsp)",
+    "Coconut Aminos: 15g (~1 tbsp)",
+    "Ginger (minced): 5g"
+   ],
+   "app": {
+    "protein": 39,
+    "carbs": 43,
+    "fat": 14,
+    "kcal": 465
+   },
+   "audit": {
+    "protein": 39.050000000000004,
+    "carbs": 43.75,
+    "fat": 17.765000000000004,
+    "kcal": 487.17
+   },
+   "auditPartial": {
+    "protein": 39.050000000000004,
+    "carbs": 43.75,
+    "fat": 17.765000000000004,
+    "kcal": 487.17
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": -2,
+    "f": -1,
+    "kcal": -10
+   },
+   "auditErr": {
+    "p": -0.9499999999999957,
+    "c": -1.25,
+    "f": 2.765000000000004,
+    "kcal": 12.170000000000016
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Beef Sirloin (raw): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Beef, top sirloin, steak, separable lean only, trimmed to 1/8\" fat, select, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sirloin",
+     "app": {
+      "protein": 33.405,
+      "carbs": 0,
+      "fat": 5.3100000000000005,
+      "kcal": 190.5
+     },
+     "audit": {
+      "protein": 32.25,
+      "carbs": 0,
+      "fat": 9,
+      "kcal": 210
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rice Noodles (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Rice noodles, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "rice noodles",
+     "app": {
+      "protein": 2.67,
+      "carbs": 35.805,
+      "fat": 0.30000000000000004,
+      "kcal": 160.5
+     },
+     "audit": {
+      "protein": 2.7,
+      "carbs": 36,
+      "fat": 0.30000000000000004,
+      "kcal": 162
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli Florets: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 8g (~2 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Coconut Aminos: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": null,
+     "audit": {
+      "protein": 1.2,
+      "carbs": 0.75,
+      "fat": 0.015,
+      "kcal": 7.949999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Ginger (minced): 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Ginger root, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.09100000000000001,
+      "carbs": 0.8885000000000001,
+      "fat": 0.037500000000000006,
+      "kcal": 4
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Chicken Stir Fry with Jasmine Rice",
+   "hits": []
+  },
+  {
+   "name": "Beef and Broccoli Stir Fry with Rice Noodles",
+   "hits": []
+  },
+  {
+   "name": "Shrimp and Snap Pea Stir Fry with Rice",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Chicken Stir Fry with Jasmine Rice",
+   "hits": 0
+  },
+  {
+   "name": "Beef and Broccoli Stir Fry with Rice Noodles",
+   "hits": 0
+  },
+  {
+   "name": "Shrimp and Snap Pea Stir Fry with Rice",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Chicken Stir Fry with Jasmine Rice",
+   "lines": [
+    "Chicken Breast (raw): 160g (~5.6 oz)",
+    "Jasmine Rice (cooked): 150g (~5.3 oz)",
+    "Mixed Stir Fry Vegetables (broccoli, bell pepper, carrot): 120g (~4.2 oz)",
+    "Sesame Oil: 12g (~1 tbsp)",
+    "Coconut Aminos: 15g (~1 tbsp)",
+    "Garlic (minced): 5g"
+   ],
+   "app": {
+    "protein": 40,
+    "carbs": 43,
+    "fat": 16,
+    "kcal": 486
+   },
+   "audit": {
+    "protein": 44.71,
+    "carbs": 51.37,
+    "fat": 17.155,
+    "kcal": 544.33
+   },
+   "auditPartial": {
+    "protein": 44.71,
+    "carbs": 51.37,
+    "fat": 17.155,
+    "kcal": 544.33
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 0,
+    "c": -2,
+    "f": 1,
+    "kcal": 11
+   },
+   "auditErr": {
+    "p": 4.710000000000001,
+    "c": 6.369999999999997,
+    "f": 2.155000000000001,
+    "kcal": 69.33000000000004
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (raw): 160g (~5.6 oz)",
+     "appGrams": 160,
+     "auditGrams": 160,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 36.04,
+      "carbs": 0,
+      "fat": 3.0944000000000003,
+      "kcal": 179.5232
+     },
+     "audit": {
+      "protein": 36,
+      "carbs": 0,
+      "fat": 4.16,
+      "kcal": 192
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Jasmine Rice (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 4.005,
+      "carbs": 41.985,
+      "fat": 0.42000000000000004,
+      "kcal": 193.5
+     },
+     "audit": {
+      "protein": 4.050000000000001,
+      "carbs": 42.3,
+      "fat": 0.44999999999999996,
+      "kcal": 195
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Stir Fry Vegetables (broccoli, bell pepper, carrot): 120g (~4.2 oz)",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": null,
+     "audit": {
+      "protein": 3.36,
+      "carbs": 7.919999999999999,
+      "fat": 0.48,
+      "kcal": 40.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 12g (~1 tbsp)",
+     "appGrams": 12,
+     "auditGrams": 12,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 106.08
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 106.08
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Coconut Aminos: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": null,
+     "audit": {
+      "protein": 1.2,
+      "carbs": 0.75,
+      "fat": 0.015,
+      "kcal": 7.949999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Garlic (minced): 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Garlic, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.331,
+      "carbs": 1.4100000000000001,
+      "fat": 0.019000000000000003,
+      "kcal": 7.15
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Mixed Stir Fry Vegetables (broccoli, bell pepper, carrot): 120g (~4.2 oz)"
+   ],
+   "minorUnpriced": [
+    "Coconut Aminos: 15g (~1 tbsp)"
+   ]
+  },
+  {
+   "name": "Beef and Broccoli Stir Fry with Rice Noodles",
+   "lines": [
+    "Beef Sirloin (raw): 150g (~5.3 oz)",
+    "Rice Noodles (cooked): 150g (~5.3 oz)",
+    "Broccoli Florets: 100g (~3.5 oz)",
+    "Sesame Oil: 8g (~2 tsp)",
+    "Coconut Aminos: 15g (~1 tbsp)",
+    "Ginger (minced): 5g"
+   ],
+   "app": {
+    "protein": 39,
+    "carbs": 43,
+    "fat": 14,
+    "kcal": 465
+   },
+   "audit": {
+    "protein": 39.050000000000004,
+    "carbs": 43.75,
+    "fat": 17.765000000000004,
+    "kcal": 487.17
+   },
+   "auditPartial": {
+    "protein": 39.050000000000004,
+    "carbs": 43.75,
+    "fat": 17.765000000000004,
+    "kcal": 487.17
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": -2,
+    "f": -1,
+    "kcal": -10
+   },
+   "auditErr": {
+    "p": -0.9499999999999957,
+    "c": -1.25,
+    "f": 2.765000000000004,
+    "kcal": 12.170000000000016
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Beef Sirloin (raw): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Beef, top sirloin, steak, separable lean only, trimmed to 1/8\" fat, select, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sirloin",
+     "app": {
+      "protein": 33.405,
+      "carbs": 0,
+      "fat": 5.3100000000000005,
+      "kcal": 190.5
+     },
+     "audit": {
+      "protein": 32.25,
+      "carbs": 0,
+      "fat": 9,
+      "kcal": 210
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rice Noodles (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Rice noodles, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "rice noodles",
+     "app": {
+      "protein": 2.67,
+      "carbs": 35.805,
+      "fat": 0.30000000000000004,
+      "kcal": 160.5
+     },
+     "audit": {
+      "protein": 2.7,
+      "carbs": 36,
+      "fat": 0.30000000000000004,
+      "kcal": 162
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli Florets: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 8g (~2 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Coconut Aminos: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": null,
+     "audit": {
+      "protein": 1.2,
+      "carbs": 0.75,
+      "fat": 0.015,
+      "kcal": 7.949999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Ginger (minced): 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Ginger root, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.09100000000000001,
+      "carbs": 0.8885000000000001,
+      "fat": 0.037500000000000006,
+      "kcal": 4
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": [
+    "Coconut Aminos: 15g (~1 tbsp)"
+   ]
+  },
+  {
+   "name": "Shrimp and Snap Pea Stir Fry with Rice",
+   "lines": [
+    "Shrimp (raw, peeled): 180g (~6.3 oz)",
+    "White Rice (cooked): 130g (~4.6 oz)",
+    "Snap Peas: 100g (~3.5 oz)",
+    "Sesame Oil: 13g (~1 tbsp)",
+    "Garlic (minced): 5g",
+    "Coconut Aminos: 10g"
+   ],
+   "app": {
+    "protein": 35,
+    "carbs": 46,
+    "fat": 15,
+    "kcal": 468
+   },
+   "audit": {
+    "protein": 45.99,
+    "carbs": 52.06,
+    "fat": 14.75,
+    "kcal": 525.7199999999999
+   },
+   "auditPartial": {
+    "protein": 45.99,
+    "carbs": 52.06,
+    "fat": 14.75,
+    "kcal": 525.7199999999999
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -5,
+    "c": 1,
+    "f": 0,
+    "kcal": -7
+   },
+   "auditErr": {
+    "p": 5.990000000000002,
+    "c": 7.060000000000002,
+    "f": -0.25,
+    "kcal": 50.719999999999914
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Shrimp (raw, peeled): 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Crustaceans, shrimp, farm raised, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "shrimp",
+     "app": {
+      "protein": 28.02375,
+      "carbs": 0.87291,
+      "fat": 1.44234,
+      "kcal": 136.2582
+     },
+     "audit": {
+      "protein": 36.18000000000001,
+      "carbs": 0,
+      "fat": 0.9,
+      "kcal": 153
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "White Rice (cooked): 130g (~4.6 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 3.471,
+      "carbs": 36.387,
+      "fat": 0.36400000000000005,
+      "kcal": 167.70000000000002
+     },
+     "audit": {
+      "protein": 3.5100000000000002,
+      "carbs": 36.660000000000004,
+      "fat": 0.39,
+      "kcal": 169
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Snap Peas: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Peas, edible-podded, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "peas",
+     "app": {
+      "protein": 2.8,
+      "carbs": 7.55,
+      "fat": 0.2,
+      "kcal": 42
+     },
+     "audit": {
+      "protein": 5.4,
+      "carbs": 14.5,
+      "fat": 0.4,
+      "kcal": 81
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 13g (~1 tbsp)",
+     "appGrams": 13,
+     "auditGrams": 13,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 13,
+      "kcal": 114.92
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 13,
+      "kcal": 114.92
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Garlic (minced): 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Garlic, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.331,
+      "carbs": 1.4100000000000001,
+      "fat": 0.019000000000000003,
+      "kcal": 7.15
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Coconut Aminos: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": null,
+     "audit": {
+      "protein": 0.8,
+      "carbs": 0.5,
+      "fat": 0.010000000000000002,
+      "kcal": 5.300000000000001
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": [
+    "Coconut Aminos: 10g"
+   ]
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "160g raw chicken is on the higher end for a single lunch portion but still workable."
+     },
+     {
+      "severity": "LOW",
+      "text": "Could use a splash of acid (lime/vinegar) for brightness; currently fairly one-note flavor-wise."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Beef sirloin fat plus sesame oil likely pushes fat somewhat above the 15g target."
+     },
+     {
+      "severity": "LOW",
+      "text": "No aromatics beyond ginger; could use garlic or chili for depth."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Slightly light on vegetable variety (only snap peas); could add another veg for color/fiber."
+     }
+    ]
+   }
+  ]
+ }
+}

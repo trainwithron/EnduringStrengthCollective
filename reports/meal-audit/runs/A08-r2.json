@@ -20,34 +20,625 @@
   "dietType": "vegan"
  },
  "call": {
-  "status": 502,
-  "ms": 81451,
-  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
-  "rawOptions": [],
+  "status": 200,
+  "ms": 140726,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Thai Seitan Peanut Stir-Fry with Jasmine Rice",
+    "ingredients": [
+     "Seitan (raw): 130g (~4.5 oz)",
+     "Jasmine Rice (cooked): 180g (~6.3 oz)",
+     "Peanut Sauce (peanut butter, lime, soy blend): 15g",
+     "Broccoli: 100g (~3.5 oz)",
+     "Peanut Oil: 5g"
+    ]
+   },
+   {
+    "recipeName": "Thai Tofu & Edamame Green Curry over Rice Noodles",
+    "ingredients": [
+     "Firm Tofu (raw): 200g (~7 oz)",
+     "Edamame (shelled, cooked): 120g (~4.2 oz)",
+     "Rice Noodles (cooked): 150g (~5.3 oz)",
+     "Light Coconut Milk: 50g",
+     "Green Curry Paste: 15g"
+    ]
+   },
+   {
+    "recipeName": "Thai Red Lentil Curry with Tofu and Rice",
+    "ingredients": [
+     "Red Lentils (cooked): 300g (~10.6 oz)",
+     "Firm Tofu (raw): 100g (~3.5 oz)",
+     "Light Coconut Milk: 60g",
+     "Jasmine Rice (cooked): 50g",
+     "Red Curry Paste: 15g",
+     "Spinach: 100g (~3.5 oz)"
+    ]
+   }
+  ],
   "rawTexts": [
    {
     "status": "truncated",
     "outputTokens": 8000,
     "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 5045,
+    "text": "[blocks thinking:0,text:762]\n{\"options\":[{\"recipeName\":\"Thai Seitan Peanut Stir-Fry with Jasmine Rice\",\"ingredients\":[\"Seitan (raw): 130g (~4.5 oz)\",\"Jasmine Rice (cooked): 180g (~6.3 oz)\",\"Peanut Sauce (peanut butter, lime, soy blend): 15g\",\"Broccoli: 100g (~3.5 oz)\",\"Peanut Oil: 5g\"]},{\"recipeName\":\"Thai Tofu & Edamame Green Curry over Rice Noodles\",\"ingredients\":[\"Firm Tofu (raw): 200g (~7 oz)\",\"Edamame (shelled, cooked): 120g (~4.2 oz)\",\"Rice Noodles (cooked): 150g (~5.3 oz)\",\"Light Coconut Milk: 50g\",\"Green Curry Paste: 15g\"]},{\"recipeName\":\"Thai Red Lentil Curry with Tofu and Rice\",\"ingredients\":[\"Red Lentils (cooked): 300g (~10.6 oz)\",\"Firm Tofu (raw): 100g (~3.5 oz)\",\"Light Coconut Milk: 60g\",\"Jasmine Rice (cooked): 50g\",\"Red Curry Paste: 15g\",\"Spinach: 100g (~3.5 oz)\"]}]}"
    }
   ],
   "serverOptions": [],
   "droppedForPreferences": 0,
   "droppedForMacros": 0,
-  "droppedUnverified": 0,
+  "droppedUnverified": 3,
   "seen": [],
   "droppedByBrowser": 0,
   "usage": {
-   "calls": 1,
-   "inputTokens": 786,
-   "outputTokens": 8000,
-   "costUsd": 0.081572,
-   "ms": 81450
-  }
+   "calls": 2,
+   "inputTokens": 1669,
+   "outputTokens": 13045,
+   "costUsd": 0.13378800000000002,
+   "ms": 138473
+  },
+  "passedNotShown": 0
  },
  "scores": [],
- "rawHits": [],
- "rawAppHits": [],
- "rawScored": [],
+ "rawHits": [
+  {
+   "name": "Thai Seitan Peanut Stir-Fry with Jasmine Rice",
+   "hits": []
+  },
+  {
+   "name": "Thai Tofu & Edamame Green Curry over Rice Noodles",
+   "hits": []
+  },
+  {
+   "name": "Thai Red Lentil Curry with Tofu and Rice",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Thai Seitan Peanut Stir-Fry with Jasmine Rice",
+   "hits": 0
+  },
+  {
+   "name": "Thai Tofu & Edamame Green Curry over Rice Noodles",
+   "hits": 0
+  },
+  {
+   "name": "Thai Red Lentil Curry with Tofu and Rice",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Thai Seitan Peanut Stir-Fry with Jasmine Rice",
+   "lines": [
+    "Seitan (raw): 130g (~4.5 oz)",
+    "Jasmine Rice (cooked): 180g (~6.3 oz)",
+    "Peanut Sauce (peanut butter, lime, soy blend): 15g",
+    "Broccoli: 100g (~3.5 oz)",
+    "Peanut Oil: 5g"
+   ],
+   "app": {
+    "protein": 40,
+    "carbs": 63,
+    "fat": 7,
+    "kcal": 477
+   },
+   "audit": {
+    "protein": 43.489999999999995,
+    "carbs": 65.905,
+    "fat": 16.25,
+    "kcal": 569.4000000000001
+   },
+   "auditPartial": {
+    "protein": 43.489999999999995,
+    "carbs": 65.905,
+    "fat": 16.25,
+    "kcal": 569.4000000000001
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 0,
+    "c": 3,
+    "f": -8,
+    "kcal": -58
+   },
+   "auditErr": {
+    "p": 3.489999999999995,
+    "c": 5.905000000000001,
+    "f": 1.25,
+    "kcal": 34.40000000000009
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Seitan (raw): 130g (~4.5 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Vital wheat gluten, as seitan (1 part vital wheat gluten to 2 parts water)",
+     "lineState": "raw",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "seitan",
+     "app": {
+      "protein": 32.56933333333333,
+      "carbs": 5.975666666666666,
+      "fat": 0.8016666666666667,
+      "kcal": 160.33333333333334
+     },
+     "audit": {
+      "protein": 32.5,
+      "carbs": 5.2,
+      "fat": 2.6,
+      "kcal": 169
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Jasmine Rice (cooked): 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 4.806,
+      "carbs": 50.382,
+      "fat": 0.5040000000000001,
+      "kcal": 232.20000000000002
+     },
+     "audit": {
+      "protein": 4.86,
+      "carbs": 50.76,
+      "fat": 0.54,
+      "kcal": 234
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Peanut Sauce (peanut butter, lime, soy blend): 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "peanut butter",
+     "app": null,
+     "audit": {
+      "protein": 3.3299999999999996,
+      "carbs": 3.345,
+      "fat": 7.709999999999999,
+      "kcal": 88.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Peanut Oil: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Peanut oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Peanut Sauce (peanut butter, lime, soy blend): 15g"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Thai Tofu & Edamame Green Curry over Rice Noodles",
+   "lines": [
+    "Firm Tofu (raw): 200g (~7 oz)",
+    "Edamame (shelled, cooked): 120g (~4.2 oz)",
+    "Rice Noodles (cooked): 150g (~5.3 oz)",
+    "Light Coconut Milk: 50g",
+    "Green Curry Paste: 15g"
+   ],
+   "app": {
+    "protein": 51,
+    "carbs": 52,
+    "fat": 27,
+    "kcal": 617
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 51.88,
+    "carbs": 53.68,
+    "fat": 27.19,
+    "kcal": 631.7
+   },
+   "coverage": 0.8,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": 11,
+    "c": -8,
+    "f": 12,
+    "kcal": 82
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Firm Tofu (raw): 200g (~7 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": "raw",
+     "matchedState": "cooked",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 34.54,
+      "carbs": 5.56,
+      "fat": 17.44,
+      "kcal": 288
+     },
+     "audit": {
+      "protein": 34.6,
+      "carbs": 5.6,
+      "fat": 17.4,
+      "kcal": 288
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Edamame (shelled, cooked): 120g (~4.2 oz)",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Edamame, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "edamame",
+     "app": {
+      "protein": 13.847999999999999,
+      "carbs": 10.356,
+      "fat": 9.096,
+      "kcal": 168
+     },
+     "audit": {
+      "protein": 14.28,
+      "carbs": 10.68,
+      "fat": 6.24,
+      "kcal": 145.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rice Noodles (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Rice noodles, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "rice noodles",
+     "app": {
+      "protein": 2.67,
+      "carbs": 35.805,
+      "fat": 0.30000000000000004,
+      "kcal": 160.5
+     },
+     "audit": {
+      "protein": 2.7,
+      "carbs": 36,
+      "fat": 0.30000000000000004,
+      "kcal": 162
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Light Coconut Milk: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "light coconut milk",
+     "app": null,
+     "audit": {
+      "protein": 0.3,
+      "carbs": 1.4,
+      "fat": 3.25,
+      "kcal": 36.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Green Curry Paste: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [
+    "Light Coconut Milk: 50g",
+    "Green Curry Paste: 15g"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Thai Red Lentil Curry with Tofu and Rice",
+   "lines": [
+    "Red Lentils (cooked): 300g (~10.6 oz)",
+    "Firm Tofu (raw): 100g (~3.5 oz)",
+    "Light Coconut Milk: 60g",
+    "Jasmine Rice (cooked): 50g",
+    "Red Curry Paste: 15g",
+    "Spinach: 100g (~3.5 oz)"
+   ],
+   "app": {
+    "protein": 49,
+    "carbs": 80,
+    "fat": 11,
+    "kcal": 584
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 48.91,
+    "carbs": 82.47999999999999,
+    "fat": 14.35,
+    "kcal": 623.8
+   },
+   "coverage": 0.8333333333333334,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": 9,
+    "c": 20,
+    "f": -4,
+    "kcal": 49
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Red Lentils (cooked): 300g (~10.6 oz)",
+     "appGrams": 300,
+     "auditGrams": 300,
+     "matched": "Lentils, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lentils",
+     "app": {
+      "protein": 27.06,
+      "carbs": 60.39,
+      "fat": 1.1400000000000001,
+      "kcal": 348
+     },
+     "audit": {
+      "protein": 27,
+      "carbs": 60.300000000000004,
+      "fat": 1.2000000000000002,
+      "kcal": 348
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Firm Tofu (raw): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": "raw",
+     "matchedState": "cooked",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 17.27,
+      "carbs": 2.78,
+      "fat": 8.72,
+      "kcal": 144
+     },
+     "audit": {
+      "protein": 17.3,
+      "carbs": 2.8,
+      "fat": 8.7,
+      "kcal": 144
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Light Coconut Milk: 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "light coconut milk",
+     "app": null,
+     "audit": {
+      "protein": 0.36,
+      "carbs": 1.68,
+      "fat": 3.9,
+      "kcal": 43.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Jasmine Rice (cooked): 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 1.335,
+      "carbs": 13.995,
+      "fat": 0.14,
+      "kcal": 64.5
+     },
+     "audit": {
+      "protein": 1.35,
+      "carbs": 14.1,
+      "fat": 0.15,
+      "kcal": 65
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Red Curry Paste: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 2.85,
+      "carbs": 2.41,
+      "fat": 0.62,
+      "kcal": 27
+     },
+     "audit": {
+      "protein": 2.9,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 23
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [
+    "Light Coconut Milk: 60g",
+    "Red Curry Paste: 15g"
+   ],
+   "minorUnpriced": []
+  }
+ ],
  "clarkKent": []
 }

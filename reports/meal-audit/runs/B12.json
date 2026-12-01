@@ -7,12 +7,8 @@
  "noteUsed": "celiac, dairy-free, egg-free",
  "aiWallMsAt3": 0,
  "saveBlocked": {
-  "day": [
-   "Snack: Between-Meal Fuel"
-  ],
-  "week": [
-   "Snack: Between-Meal Fuel"
-  ]
+  "day": [],
+  "week": []
  },
  "effectiveRules": {
   "allergies": [
@@ -111,7 +107,7 @@
     }
    ],
    "shortfall": 0,
-   "leftOutForRules": 14
+   "leftOutForRules": 18
   },
   {
    "bucket": "daily",
@@ -127,7 +123,7 @@
      "source": "library",
      "key": "t:l_turkey_quinoa_broccoli_bowl",
      "lines": [
-      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil.",
+      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil. Use certified gluten-free quinoa.",
       "Turkey Breast: 91g (~3.2 oz)",
       "Quinoa (Dry): 62g",
       "Broccoli Florets: 150g",
@@ -177,7 +173,7 @@
      "source": "library",
      "key": "t:l_citrus_shrimp_quinoa",
      "lines": [
-      "Preparation: Boil quinoa and let cool. Sauté shrimp in a pan. Segment grapefruit and toss everything with chopped asparagus and olive oil.",
+      "Preparation: Boil quinoa and let cool. Sauté shrimp in a pan. Segment grapefruit and toss everything with chopped asparagus and olive oil. Use certified gluten-free quinoa.",
       "Raw Shrimp: 119g (~4.2 oz)",
       "Quinoa (Dry): 43g",
       "Grapefruit: 235g",
@@ -262,7 +258,7 @@
      "source": "library",
      "key": "t:l_sirloin_quinoa_slaw",
      "lines": [
-      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with olive oil and vinegar.",
+      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with olive oil and vinegar. Use certified gluten-free quinoa.",
       "Top Sirloin (Raw): 111g (~3.9 oz)",
       "Quinoa (Dry): 60g",
       "Green Cabbage (Shredded): 100g",
@@ -385,8 +381,84 @@
     "c": 35,
     "f": 11
    },
-   "options": [],
-   "shortfall": 3,
+   "options": [
+    {
+     "name": "Tuna & Avocado Rice Cakes with Pineapple",
+     "source": "library",
+     "key": "t:s_tuna_rice_cakes_pineapple",
+     "lines": [
+      "Preparation: Mix the canned tuna with a squeeze of lemon and the mashed avocado, and spoon it onto the rice cakes. Serve with pineapple. Use tuna packed in water or olive oil with no added broth (many brands add soy broth); check the label.",
+      "Canned Tuna (Drained): 81g",
+      "Plain Rice Cakes: 2 rice cakes",
+      "Avocado: 64g",
+      "Pineapple: 113g"
+     ],
+     "macros": {
+      "protein": 24,
+      "carbs": 35,
+      "fat": 11,
+      "kcal": 336
+     },
+     "audit": {
+      "protein": 23.976000000000003,
+      "carbs": 34.913,
+      "fat": 10.672999999999998,
+      "kcal": 322.52
+     },
+     "hits": []
+    },
+    {
+     "name": "Chicken & Crispy Roasted Chickpeas with Grapes",
+     "source": "library",
+     "key": "t:s_chicken_roasted_chickpeas_grapes",
+     "lines": [
+      "Preparation: Toss the chickpeas in olive oil with paprika and salt and roast at 400°F until crisp. Bake the chicken breast and slice it. Serve with grapes.",
+      "Chicken Breast (Raw): 76g (~2.7 oz)",
+      "Chickpeas (Cooked): 70g",
+      "Grapes: 87g",
+      "Olive Oil: 1.6 tsp"
+     ],
+     "macros": {
+      "protein": 24,
+      "carbs": 35,
+      "fat": 11,
+      "kcal": 334
+     },
+     "audit": {
+      "protein": 23.939,
+      "carbs": 34.927,
+      "fat": 10.97,
+      "kcal": 327.90999999999997
+     },
+     "hits": []
+    },
+    {
+     "name": "Turkey Rice Cakes, Apple & Pumpkin Seeds",
+     "source": "library",
+     "key": "t:s_turkey_rice_cakes_apple",
+     "lines": [
+      "Preparation: Roast the turkey breast, slice it, and layer it on the rice cakes. Serve with apple slices and pumpkin seeds.",
+      "Turkey Breast (Raw): 73g (~2.6 oz)",
+      "Plain Rice Cakes: 2 rice cakes",
+      "Apple: 134g",
+      "Pumpkin Seeds: 17g"
+     ],
+     "macros": {
+      "protein": 24,
+      "carbs": 35,
+      "fat": 11,
+      "kcal": 333
+     },
+     "audit": {
+      "protein": 24.313,
+      "carbs": 34.981,
+      "fat": 10.197,
+      "kcal": 315.4
+     },
+     "hits": []
+    }
+   ],
+   "shortfall": 0,
    "leftOutForRules": 4
   }
  ],
@@ -403,21 +475,21 @@
     "fats": 70
    },
    "featured": {
-    "protein": 136,
-    "carbs": 195,
-    "fat": 58,
-    "kcal": 1853
+    "protein": 160,
+    "carbs": 230,
+    "fat": 69,
+    "kcal": 2189
    },
    "featuredAudit": {
-    "protein": 136.84199999999998,
-    "carbs": 195.471,
-    "fat": 58.814,
-    "kcal": 1845.0900000000001
+    "protein": 160.81799999999998,
+    "carbs": 230.38400000000001,
+    "fat": 69.487,
+    "kcal": 2167.61
    },
-   "kcalPct": -0.15772727272727272,
-   "proteinPct": -0.15,
-   "emptyMeals": 1,
-   "shortMeals": 1
+   "kcalPct": -0.005,
+   "proteinPct": 0,
+   "emptyMeals": 0,
+   "shortMeals": 0
   }
  ],
  "week": {
@@ -433,21 +505,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 136,
-     "carbs": 195,
-     "fat": 58,
-     "kcal": 1853
+     "protein": 160,
+     "carbs": 230,
+     "fat": 69,
+     "kcal": 2189
     },
     "featuredAudit": {
-     "protein": 136.84199999999998,
-     "carbs": 195.471,
-     "fat": 58.814,
-     "kcal": 1845.0900000000001
+     "protein": 160.81799999999998,
+     "carbs": 230.38400000000001,
+     "fat": 69.487,
+     "kcal": 2167.61
     },
-    "kcalPct": -0.15772727272727272,
-    "proteinPct": -0.15,
-    "emptyMeals": 1,
-    "shortMeals": 1
+    "kcalPct": -0.005,
+    "proteinPct": 0,
+    "emptyMeals": 0,
+    "shortMeals": 0
    },
    {
     "date": "2026-11-30",
@@ -460,21 +532,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 138,
-     "carbs": 202,
-     "fat": 62,
-     "kcal": 1914
+     "protein": 162,
+     "carbs": 238,
+     "fat": 73,
+     "kcal": 2249
     },
     "featuredAudit": {
-     "protein": 138.958,
-     "carbs": 202.988,
-     "fat": 61.239,
-     "kcal": 1929.3400000000001
+     "protein": 161.983,
+     "carbs": 237.711,
+     "fat": 73.408,
+     "kcal": 2248.42
     },
-    "kcalPct": -0.13,
-    "proteinPct": -0.1375,
-    "emptyMeals": 1,
-    "shortMeals": 1
+    "kcalPct": 0.022272727272727274,
+    "proteinPct": 0.0125,
+    "emptyMeals": 0,
+    "shortMeals": 0
    },
    {
     "date": "2026-12-01",
@@ -487,16 +559,16 @@
      "fats": 70
     },
     "featured": {
-     "protein": 137,
-     "carbs": 205,
-     "fat": 61,
-     "kcal": 1903
+     "protein": 161,
+     "carbs": 240,
+     "fat": 73,
+     "kcal": 2245
     },
     "featuredAudit": null,
-    "kcalPct": -0.135,
-    "proteinPct": -0.14375,
-    "emptyMeals": 1,
-    "shortMeals": 1
+    "kcalPct": 0.020454545454545454,
+    "proteinPct": 0.00625,
+    "emptyMeals": 0,
+    "shortMeals": 0
    },
    {
     "date": "2026-12-02",
@@ -509,21 +581,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 134,
-     "carbs": 195,
-     "fat": 58,
-     "kcal": 1852
+     "protein": 158,
+     "carbs": 230,
+     "fat": 69,
+     "kcal": 2187
     },
     "featuredAudit": {
-     "protein": 134.802,
-     "carbs": 196.406,
-     "fat": 59.062,
-     "kcal": 1840.47
+     "protein": 158.831,
+     "carbs": 231.45,
+     "fat": 69.603,
+     "kcal": 2157.08
     },
-    "kcalPct": -0.15818181818181817,
-    "proteinPct": -0.1625,
-    "emptyMeals": 1,
-    "shortMeals": 1
+    "kcalPct": -0.005909090909090909,
+    "proteinPct": -0.0125,
+    "emptyMeals": 0,
+    "shortMeals": 0
    },
    {
     "date": "2026-12-03",
@@ -536,21 +608,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 141,
-     "carbs": 199,
-     "fat": 60,
-     "kcal": 1897
+     "protein": 165,
+     "carbs": 234,
+     "fat": 71,
+     "kcal": 2231
     },
     "featuredAudit": {
-     "protein": 141.36900000000003,
-     "carbs": 198.99200000000002,
-     "fat": 59.828,
-     "kcal": 1891.9
+     "protein": 165.30800000000002,
+     "carbs": 233.919,
+     "fat": 70.798,
+     "kcal": 2219.81
     },
-    "kcalPct": -0.13772727272727273,
-    "proteinPct": -0.11875,
-    "emptyMeals": 1,
-    "shortMeals": 1
+    "kcalPct": 0.014090909090909091,
+    "proteinPct": 0.03125,
+    "emptyMeals": 0,
+    "shortMeals": 0
    },
    {
     "date": "2026-12-04",
@@ -563,21 +635,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 138,
-     "carbs": 205,
-     "fat": 61,
-     "kcal": 1915
+     "protein": 162,
+     "carbs": 240,
+     "fat": 72,
+     "kcal": 2251
     },
     "featuredAudit": {
-     "protein": 138.059,
-     "carbs": 204.505,
-     "fat": 59.63,
-     "kcal": 1897.65
+     "protein": 162.035,
+     "carbs": 239.418,
+     "fat": 70.303,
+     "kcal": 2220.17
     },
-    "kcalPct": -0.12954545454545455,
-    "proteinPct": -0.1375,
-    "emptyMeals": 1,
-    "shortMeals": 1
+    "kcalPct": 0.023181818181818182,
+    "proteinPct": 0.0125,
+    "emptyMeals": 0,
+    "shortMeals": 0
    },
    {
     "date": "2026-12-05",
@@ -590,21 +662,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 135,
-     "carbs": 195,
-     "fat": 59,
-     "kcal": 1859
+     "protein": 159,
+     "carbs": 230,
+     "fat": 70,
+     "kcal": 2192
     },
     "featuredAudit": {
-     "protein": 136.422,
-     "carbs": 196.046,
-     "fat": 59.405,
-     "kcal": 1853.99
+     "protein": 160.73499999999999,
+     "carbs": 231.027,
+     "fat": 69.602,
+     "kcal": 2169.39
     },
-    "kcalPct": -0.155,
-    "proteinPct": -0.15625,
-    "emptyMeals": 1,
-    "shortMeals": 1
+    "kcalPct": -0.0036363636363636364,
+    "proteinPct": -0.00625,
+    "emptyMeals": 0,
+    "shortMeals": 0
    }
   ],
   "meals": [
@@ -656,8 +728,12 @@
     "date": "2026-11-29",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": null,
-    "options": []
+    "featured": "t:s_tuna_rice_cakes_pineapple",
+    "options": [
+     "t:s_tuna_rice_cakes_pineapple",
+     "t:s_chicken_roasted_chickpeas_grapes",
+     "t:s_turkey_rice_cakes_apple"
+    ]
    },
    {
     "date": "2026-11-30",
@@ -707,8 +783,12 @@
     "date": "2026-11-30",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": null,
-    "options": []
+    "featured": "t:s_berry_banana_pea_protein_seeds",
+    "options": [
+     "t:s_berry_banana_pea_protein_seeds",
+     "t:s_shrimp_pineapple_rice_cakes",
+     "t:s_tuna_rice_cakes_pineapple"
+    ]
    },
    {
     "date": "2026-12-01",
@@ -758,8 +838,12 @@
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": null,
-    "options": []
+    "featured": "t:s_shrimp_mango_avocado",
+    "options": [
+     "t:s_shrimp_mango_avocado",
+     "t:s_chicken_roasted_chickpeas_grapes",
+     "t:s_turkey_rice_cakes_apple"
+    ]
    },
    {
     "date": "2026-12-02",
@@ -809,8 +893,12 @@
     "date": "2026-12-02",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": null,
-    "options": []
+    "featured": "t:s_shrimp_pineapple_rice_cakes",
+    "options": [
+     "t:s_tuna_rice_cakes_pineapple",
+     "t:s_berry_banana_pea_protein_seeds",
+     "t:s_shrimp_pineapple_rice_cakes"
+    ]
    },
    {
     "date": "2026-12-03",
@@ -860,8 +948,12 @@
     "date": "2026-12-03",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": null,
-    "options": []
+    "featured": "t:s_chicken_roasted_chickpeas_grapes",
+    "options": [
+     "t:s_chicken_roasted_chickpeas_grapes",
+     "t:s_turkey_rice_cakes_apple",
+     "t:s_shrimp_mango_avocado"
+    ]
    },
    {
     "date": "2026-12-04",
@@ -911,8 +1003,12 @@
     "date": "2026-12-04",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": null,
-    "options": []
+    "featured": "t:s_tuna_rice_cakes_pineapple",
+    "options": [
+     "t:s_tuna_rice_cakes_pineapple",
+     "t:s_berry_banana_pea_protein_seeds",
+     "t:s_shrimp_pineapple_rice_cakes"
+    ]
    },
    {
     "date": "2026-12-05",
@@ -962,27 +1058,31 @@
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": null,
-    "options": []
+    "featured": "t:s_turkey_rice_cakes_apple",
+    "options": [
+     "t:s_chicken_roasted_chickpeas_grapes",
+     "t:s_turkey_rice_cakes_apple",
+     "t:s_shrimp_mango_avocado"
+    ]
    }
   ],
-  "distinctFeatured": 20,
-  "featuredSlots": 28,
+  "distinctFeatured": 26,
+  "featuredSlots": 35,
   "maxSameFeatured": 3,
-  "distinctOffered": 20,
-  "offeredSlots": 84,
+  "distinctOffered": 26,
+  "offeredSlots": 105,
   "sameFeaturedConsecutive": 0,
   "violations": [],
   "favoriteShare": null
  },
  "savedDayGrocery": {
-  "items": 15,
+  "items": 19,
   "unstructured": [],
   "splitUnstructured": [],
   "mismatches": []
  },
  "weekGrocery": {
-  "items": 29,
+  "items": 37,
   "unstructured": [],
   "splitUnstructured": [],
   "mismatches": []
@@ -991,25 +1091,25 @@
  "youthWording": [],
  "usage": {
   "calls": 1,
-  "inputTokens": 2876,
-  "outputTokens": 2441,
-  "costUsd": 0.030162,
-  "ms": 24602
+  "inputTokens": 3486,
+  "outputTokens": 4044,
+  "costUsd": 0.047412,
+  "ms": 36906
  },
- "ms": 27681,
+ "ms": 42282,
  "grade": {
   "options": [
    {
     "index": 0,
     "realDish": 4,
     "portions": 4,
-    "appetizing": 3,
+    "appetizing": 4,
     "slotFit": 3,
     "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "Chicken-sweet potato-apple hash is atypical for breakfast and lacks any seasoning beyond oil."
+      "text": "Savory chicken-potato hash is atypical breakfast fare, though plausible for a high-protein meal plan."
      }
     ]
    },
@@ -1017,17 +1117,17 @@
     "index": 1,
     "realDish": 4,
     "portions": 3,
-    "appetizing": 4,
+    "appetizing": 3,
     "slotFit": 3,
-    "overall": 4,
+    "overall": 3,
     "issues": [
      {
-      "severity": "LOW",
-      "text": "244g raw sweet potato is a large single-meal starch portion."
+      "severity": "MEDIUM",
+      "text": "244g sweet potato is a large single-dish carb portion for breakfast with no other veg/fruit balance."
      },
      {
       "severity": "LOW",
-      "text": "Savory chicken hash is non-traditional for breakfast but reasonable for a high-protein diet."
+      "text": "Only paprika/pepper seasoning, fairly plain for a breakfast hash."
      }
     ]
    },
@@ -1041,53 +1141,12 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "Rice-and-avocado bowl reads more like lunch than breakfast."
+      "text": "Rice and seared thigh is more lunch-style than typical breakfast, though acceptable for athletic plans."
      }
     ]
    },
    {
     "index": 3,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 3,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "No seasoning beyond oil listed—could be bland."
-     }
-    ]
-   },
-   {
-    "index": 4,
-    "realDish": 4,
-    "portions": 3,
-    "appetizing": 3,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "244g raw sweet potato is a large starch portion for one plate."
-     },
-     {
-      "severity": "LOW",
-      "text": "No sauce or seasoning mentioned beyond oil."
-     }
-    ]
-   },
-   {
-    "index": 5,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": []
-   },
-   {
-    "index": 6,
     "realDish": 5,
     "portions": 4,
     "appetizing": 4,
@@ -1096,9 +1155,51 @@
     "issues": []
    },
    {
-    "index": 7,
+    "index": 4,
     "realDish": 5,
     "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "244g raw sweet potato is a generous single-plate carb portion."
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "235g grapefruit is nearly a whole fruit, slightly large as a salad component."
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "223g raw potato is a sizable portion but within reason for a main meal."
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "realDish": 5,
+    "portions": 5,
     "appetizing": 4,
     "slotFit": 5,
     "overall": 5,
@@ -1107,7 +1208,7 @@
    {
     "index": 8,
     "realDish": 5,
-    "portions": 4,
+    "portions": 5,
     "appetizing": 4,
     "slotFit": 5,
     "overall": 5,
@@ -1115,33 +1216,37 @@
    },
    {
     "index": 9,
-    "realDish": 3,
+    "realDish": 2,
     "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Adding a 'Raw Shrimp Booster' to a salmon dish is not a coherent recognizable dish, reads as macro-padding."
+     },
+     {
+      "severity": "LOW",
+      "text": "Mixing two distinct seafood proteins in one bowl is unusual and may be off-putting."
+     }
+    ]
+   },
+   {
+    "index": 10,
+    "realDish": 3,
+    "portions": 4,
     "appetizing": 3,
     "slotFit": 4,
     "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "Adding a separate 'shrimp booster' alongside salmon is an unnatural combination, not a coherent single dish."
+      "text": "Plums tossed into a spinach-steak salad is an unconventional flavor pairing a dietitian would likely tweak."
      },
      {
       "severity": "LOW",
-      "text": "Portion of rice (39g dry) is small relative to the two proteins."
-     }
-    ]
-   },
-   {
-    "index": 10,
-    "realDish": 4,
-    "portions": 4,
-    "appetizing": 4,
-    "slotFit": 4,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Combination of steak, plums, and potatoes is unusual but plausible as a composed plate."
+      "text": "No dressing/oil specified for the salad, risking blandness."
      }
     ]
    },
@@ -1149,9 +1254,41 @@
     "index": 11,
     "realDish": 5,
     "portions": 4,
-    "appetizing": 5,
+    "appetizing": 4,
     "slotFit": 5,
-    "overall": 5,
+    "overall": 4,
+    "issues": []
+   },
+   {
+    "index": 12,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 4,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "81g tuna + 64g avocado + 113g pineapple + rice cakes is sizeable for a 'snack', closer to a small meal."
+     }
+    ]
+   },
+   {
+    "index": 13,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
+   },
+   {
+    "index": 14,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
     "issues": []
    }
   ]

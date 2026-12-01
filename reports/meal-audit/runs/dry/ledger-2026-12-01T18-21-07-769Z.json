@@ -1,0 +1,100 @@
+{
+ "summary": {
+  "dry": true,
+  "at": "2026-12-01T18:21:07.769Z",
+  "models": [
+   "claude-sonnet-5"
+  ],
+  "capUsd": 0.5,
+  "totalUsd": 0.340426,
+  "calls": 6,
+  "byFeature": {
+   "meal_plan_slot": {
+    "calls": 6,
+    "in": 4903,
+    "out": 33062,
+    "usd": 0.340426
+   }
+  },
+  "slots": [
+   "A01"
+  ],
+  "plans": [
+   "B01"
+  ]
+ },
+ "calls": [
+  {
+   "feature": "meal_plan_slot",
+   "tag": "A01",
+   "model": "claude-sonnet-5",
+   "inputTokens": 818,
+   "outputTokens": 6844,
+   "status": "ok",
+   "costUsd": 0.070076,
+   "ms": 68686,
+   "requestChars": 2151,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "meal_plan_slot",
+   "tag": "B01-1",
+   "model": "claude-sonnet-5",
+   "inputTokens": 818,
+   "outputTokens": 5572,
+   "status": "ok",
+   "costUsd": 0.057356,
+   "ms": 55443,
+   "requestChars": 2151,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "meal_plan_slot",
+   "tag": "B01-2",
+   "model": "claude-sonnet-5",
+   "inputTokens": 817,
+   "outputTokens": 6764,
+   "status": "ok",
+   "costUsd": 0.069274,
+   "ms": 70910,
+   "requestChars": 2147,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "meal_plan_slot",
+   "tag": "B01-3",
+   "model": "claude-sonnet-5",
+   "inputTokens": 817,
+   "outputTokens": 5922,
+   "status": "ok",
+   "costUsd": 0.060854,
+   "ms": 61245,
+   "requestChars": 2147,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "meal_plan_slot",
+   "tag": "B01-4",
+   "model": "claude-sonnet-5",
+   "inputTokens": 817,
+   "outputTokens": 5084,
+   "status": "ok",
+   "costUsd": 0.052474,
+   "ms": 48492,
+   "requestChars": 2148,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "meal_plan_slot",
+   "tag": "B01-snack",
+   "model": "claude-sonnet-5",
+   "inputTokens": 816,
+   "outputTokens": 2876,
+   "status": "ok",
+   "costUsd": 0.030392,
+   "ms": 31126,
+   "requestChars": 2147,
+   "maxTokens": 8000
+  }
+ ]
+}

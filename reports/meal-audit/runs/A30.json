@@ -26,66 +26,73 @@
  },
  "call": {
   "status": 200,
-  "ms": 48020,
+  "ms": 73055,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Seitan Stir-Fry Rice Bowl",
+    "recipeName": "Tofu, Quinoa & Black Bean Bowl",
     "ingredients": [
-     "Seitan (cooked): 150g (~5.3 oz)",
-     "White Rice (cooked): 90g (~3.2 oz)",
-     "Broccoli (steamed): 100g (~3.5 oz)",
-     "Sesame Oil: 10g (~2 tsp)",
-     "Avocado: 20g (~1.5 tbsp)"
-    ]
-   },
-   {
-    "recipeName": "Lentil, Egg & Quinoa Skillet",
-    "ingredients": [
-     "Lentils (cooked): 150g (~5.3 oz)",
-     "Eggs: 2 large",
-     "Quinoa (cooked): 30g (~1.1 oz)",
-     "Cottage Cheese (low-fat): 80g (~2.8 oz)",
+     "Extra Firm Tofu (raw): 320g (~11.3 oz)",
+     "Quinoa (cooked): 60g (~2.1 oz)",
+     "Black Beans (cooked): 80g (~2.8 oz)",
      "Spinach (raw): 50g (~1.8 oz)"
     ]
    },
    {
-    "recipeName": "Seitan Marinara Pasta with Mozzarella",
+    "recipeName": "Lentil, Cottage Cheese & Avocado Bowl",
     "ingredients": [
-     "Whole Wheat Pasta (cooked): 100g (~3.5 oz)",
-     "Part-Skim Mozzarella: 70g (~2.5 oz)",
-     "Marinara Sauce: 50g (~1.8 oz)",
-     "White Beans (cooked): 50g (~1.8 oz)",
-     "Seitan (cooked): 60g (~2.1 oz)"
+     "Lentils (cooked): 170g (~6.0 oz)",
+     "Low-Fat Cottage Cheese: 200g (~7.1 oz)",
+     "Avocado: 50g (~1.8 oz)",
+     "Olive Oil: 3g",
+     "Cherry Tomatoes: 50g (~1.8 oz)"
+    ]
+   },
+   {
+    "recipeName": "Chickpea Paneer Spinach Curry",
+    "ingredients": [
+     "Chickpeas (cooked): 120g (~4.2 oz)",
+     "Paneer: 60g (~2.1 oz)",
+     "Nonfat Greek Yogurt: 150g (~5.3 oz)",
+     "Spinach (raw): 50g (~1.8 oz)",
+     "Mixed Curry Spices (cumin, turmeric, garam masala): 3g"
+    ]
+   },
+   {
+    "recipeName": "Black Bean & Egg Breakfast-for-Dinner Tortilla",
+    "ingredients": [
+     "Whole Eggs: 2 large (100g)",
+     "Egg Whites: 3 (99g)",
+     "Black Beans (cooked): 100g (~3.5 oz)",
+     "Whole Wheat Tortilla: 30g",
+     "Low-Fat Cheddar Cheese: 20g"
+    ]
+   },
+   {
+    "recipeName": "Tempeh & Vegetable Stir-Fry with Rice",
+    "ingredients": [
+     "Tempeh: 110g (~3.9 oz)",
+     "Brown Rice (cooked): 90g (~3.2 oz)",
+     "Mixed Bell Peppers and Broccoli: 100g (~3.5 oz)",
+     "Edamame (shelled, cooked): 60g (~2.1 oz)",
+     "Nutritional Yeast: 20g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 4534,
-    "text": "[blocks thinking:0,text:952]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Seitan Stir-Fry Rice Bowl\",\n      \"ingredients\": [\n        \"Seitan (cooked): 150g (~5.3 oz)\",\n        \"White Rice (cooked): 90g (~3.2 oz)\",\n        \"Broccoli (steamed): 100g (~3.5 oz)\",\n        \"Sesame Oil: 10g (~2 tsp)\",\n        \"Avocado: 20g (~1.5 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lentil, Egg & Quinoa Skillet\",\n      \"ingredients\": [\n        \"Lentils (cooked): 150g (~5.3 oz)\",\n        \"Eggs: 2 large\",\n        \"Quinoa (cooked): 30g (~1.1 oz)\",\n        \"Cottage Cheese (low-fat): 80g (~2.8 oz)\",\n        \"Spinach (raw): 50g (~1.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Seitan Marinara Pasta with Mozzarella\",\n      \"ingredients\": [\n        \"Whole Wheat Pasta (cooked): 100g (~3.5 oz)\",\n        \"Part-Skim Mozzarella: 70g (~2.5 oz)\",\n        \"Marinara Sauce: 50g (~1.8 oz)\",\n        \"White Beans (cooked): 50g (~1.8 oz)\",\n        \"Seitan (cooked): 60g (~2.1 oz)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 6586,
+    "text": "[blocks thinking:0,text:1559]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Tofu, Quinoa & Black Bean Bowl\",\n      \"ingredients\": [\n        \"Extra Firm Tofu (raw): 320g (~11.3 oz)\",\n        \"Quinoa (cooked): 60g (~2.1 oz)\",\n        \"Black Beans (cooked): 80g (~2.8 oz)\",\n        \"Spinach (raw): 50g (~1.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lentil, Cottage Cheese & Avocado Bowl\",\n      \"ingredients\": [\n        \"Lentils (cooked): 170g (~6.0 oz)\",\n        \"Low-Fat Cottage Cheese: 200g (~7.1 oz)\",\n        \"Avocado: 50g (~1.8 oz)\",\n        \"Olive Oil: 3g\",\n        \"Cherry Tomatoes: 50g (~1.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Chickpea Paneer Spinach Curry\",\n      \"ingredients\": [\n        \"Chickpeas (cooked): 120g (~4.2 oz)\",\n        \"Paneer: 60g (~2.1 oz)\",\n        \"Nonfat Greek Yogurt: 150g (~5.3 oz)\",\n        \"Spinach (raw): 50g (~1.8 oz)\",\n        \"Mixed Curry Spices (cumin, turmeric, garam masala): 3g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Black Bean & Egg Breakfast-for-Dinner Tortilla\",\n      \"ingredients\": [\n        \"Whole Eggs: 2 large (100g)\",\n        \"Egg Whites: 3 (99g)\",\n        \"Black Beans (cooked): 100g (~3.5 oz)\",\n        \"Whole Wheat Tortilla: 30g\",\n        \"Low-Fat Cheddar Cheese: 20g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Tempeh & Vegetable Stir-Fry with Rice\",\n      \"ingredients\": [\n        \"Tempeh: 110g (~3.9 oz)\",\n        \"Brown Rice (cooked): 90g (~3.2 oz)\",\n        \"Mixed Bell Peppers and Broccoli: 100g (~3.5 oz)\",\n        \"Edamame (shelled, cooked): 60g (~2.1 oz)\",\n        \"Nutritional Yeast: 20g\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Lentil, Egg & Quinoa Skillet",
+    "recipeName": "Black Bean & Egg Breakfast-for-Dinner Tortilla",
     "ingredients": [
      {
-      "rawLine": "Lentils (cooked): 150g (~5.3 oz)",
-      "name": "Lentils (cooked)",
-      "grams": 150,
-      "matchedFdcId": 172421,
-      "matchedDescription": "Lentils, mature seeds, cooked, boiled, without salt",
-      "matchScore": 1,
-      "protein": 13.53,
-      "carbs": 30.195,
-      "fat": 0.5700000000000001,
-      "kcal": 174
-     },
-     {
-      "rawLine": "Eggs: 2 large",
-      "name": "Eggs",
+      "rawLine": "Whole Eggs: 2 large (100g)",
+      "name": "Whole Eggs",
       "grams": 100,
       "matchedFdcId": 2707152,
       "matchedDescription": "Egg, whole, raw",
@@ -96,28 +103,98 @@
       "kcal": 143
      },
      {
-      "rawLine": "Quinoa (cooked): 30g (~1.1 oz)",
-      "name": "Quinoa (cooked)",
+      "rawLine": "Egg Whites: 3 (99g)",
+      "name": "Egg Whites",
+      "grams": 99,
+      "matchedFdcId": 172183,
+      "matchedDescription": "Egg, white, raw, fresh",
+      "matchScore": 1,
+      "protein": 10.791,
+      "carbs": 0.7227,
+      "fat": 0.1683,
+      "kcal": 51.48
+     },
+     {
+      "rawLine": "Black Beans (cooked): 100g (~3.5 oz)",
+      "name": "Black Beans (cooked)",
+      "grams": 100,
+      "matchedFdcId": 173735,
+      "matchedDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
+      "matchScore": 1,
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     {
+      "rawLine": "Whole Wheat Tortilla: 30g",
+      "name": "Whole Wheat Tortilla",
       "grams": 30,
+      "matchedFdcId": 2707825,
+      "matchedDescription": "Tortilla, whole wheat",
+      "matchScore": 1,
+      "protein": 2.928,
+      "carbs": 13.767,
+      "fat": 2.928,
+      "kcal": 93
+     },
+     {
+      "rawLine": "Low-Fat Cheddar Cheese: 20g",
+      "name": "Low-Fat Cheddar Cheese",
+      "grams": 20,
+      "matchedFdcId": 173439,
+      "matchedDescription": "Cheese, low fat, cheddar or colby",
+      "matchScore": 1,
+      "protein": 4.870000000000001,
+      "carbs": 0.382,
+      "fat": 1.4000000000000001,
+      "kcal": 34.6
+     }
+    ],
+    "totalProtein": 40,
+    "totalCarbs": 40,
+    "totalFat": 15,
+    "totalKcal": 454,
+    "confident": true
+   },
+   {
+    "recipeName": "Tofu, Quinoa & Black Bean Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Extra Firm Tofu (raw): 320g (~11.3 oz)",
+      "name": "Extra Firm Tofu (raw)",
+      "grams": 320,
+      "matchedFdcId": 174290,
+      "matchedDescription": "Tofu, extra firm, prepared with nigari",
+      "matchScore": 1,
+      "protein": 31.936000000000003,
+      "carbs": 3.776,
+      "fat": 16.832,
+      "kcal": 265.6
+     },
+     {
+      "rawLine": "Quinoa (cooked): 60g (~2.1 oz)",
+      "name": "Quinoa (cooked)",
+      "grams": 60,
       "matchedFdcId": 168917,
       "matchedDescription": "Quinoa, cooked",
       "matchScore": 1,
-      "protein": 1.32,
-      "carbs": 6.39,
-      "fat": 0.576,
-      "kcal": 36
+      "protein": 2.64,
+      "carbs": 12.78,
+      "fat": 1.152,
+      "kcal": 72
      },
      {
-      "rawLine": "Cottage Cheese (low-fat): 80g (~2.8 oz)",
-      "name": "Cottage Cheese (low-fat)",
+      "rawLine": "Black Beans (cooked): 80g (~2.8 oz)",
+      "name": "Black Beans (cooked)",
       "grams": 80,
-      "matchedFdcId": 2705756,
-      "matchedDescription": "Cheese, cottage, low fat",
+      "matchedFdcId": 173735,
+      "matchedDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
       "matchScore": 1,
-      "protein": 8.8,
-      "carbs": 3.448,
-      "fat": 1.8399999999999999,
-      "kcal": 65.60000000000001
+      "protein": 7.088,
+      "carbs": 18.968,
+      "fat": 0.43200000000000005,
+      "kcal": 105.60000000000001
      },
      {
       "rawLine": "Spinach (raw): 50g (~1.8 oz)",
@@ -132,35 +209,23 @@
       "kcal": 13.5
      }
     ],
-    "totalProtein": 37,
-    "totalCarbs": 42,
-    "totalFat": 13,
-    "totalKcal": 432,
+    "totalProtein": 43,
+    "totalCarbs": 37,
+    "totalFat": 19,
+    "totalKcal": 457,
     "confident": true
    }
   ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 0,
+  "droppedForMacros": 1,
   "droppedUnverified": 2,
   "seen": [
    {
-    "recipeName": "Lentil, Egg & Quinoa Skillet",
+    "recipeName": "Black Bean & Egg Breakfast-for-Dinner Tortilla",
     "ingredients": [
      {
-      "rawLine": "Lentils (cooked): 150g (~5.3 oz)",
-      "name": "Lentils (cooked)",
-      "grams": 150,
-      "matchedFdcId": 172421,
-      "matchedDescription": "Lentils, mature seeds, cooked, boiled, without salt",
-      "matchScore": 1,
-      "protein": 13.53,
-      "carbs": 30.195,
-      "fat": 0.5700000000000001,
-      "kcal": 174
-     },
-     {
-      "rawLine": "Eggs: 2 large",
-      "name": "Eggs",
+      "rawLine": "Whole Eggs: 2 large (100g)",
+      "name": "Whole Eggs",
       "grams": 100,
       "matchedFdcId": 2707152,
       "matchedDescription": "Egg, whole, raw",
@@ -171,28 +236,98 @@
       "kcal": 143
      },
      {
-      "rawLine": "Quinoa (cooked): 30g (~1.1 oz)",
-      "name": "Quinoa (cooked)",
+      "rawLine": "Egg Whites: 3 (99g)",
+      "name": "Egg Whites",
+      "grams": 99,
+      "matchedFdcId": 172183,
+      "matchedDescription": "Egg, white, raw, fresh",
+      "matchScore": 1,
+      "protein": 10.791,
+      "carbs": 0.7227,
+      "fat": 0.1683,
+      "kcal": 51.48
+     },
+     {
+      "rawLine": "Black Beans (cooked): 100g (~3.5 oz)",
+      "name": "Black Beans (cooked)",
+      "grams": 100,
+      "matchedFdcId": 173735,
+      "matchedDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
+      "matchScore": 1,
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     {
+      "rawLine": "Whole Wheat Tortilla: 30g",
+      "name": "Whole Wheat Tortilla",
       "grams": 30,
+      "matchedFdcId": 2707825,
+      "matchedDescription": "Tortilla, whole wheat",
+      "matchScore": 1,
+      "protein": 2.928,
+      "carbs": 13.767,
+      "fat": 2.928,
+      "kcal": 93
+     },
+     {
+      "rawLine": "Low-Fat Cheddar Cheese: 20g",
+      "name": "Low-Fat Cheddar Cheese",
+      "grams": 20,
+      "matchedFdcId": 173439,
+      "matchedDescription": "Cheese, low fat, cheddar or colby",
+      "matchScore": 1,
+      "protein": 4.870000000000001,
+      "carbs": 0.382,
+      "fat": 1.4000000000000001,
+      "kcal": 34.6
+     }
+    ],
+    "totalProtein": 40,
+    "totalCarbs": 40,
+    "totalFat": 15,
+    "totalKcal": 454,
+    "confident": true
+   },
+   {
+    "recipeName": "Tofu, Quinoa & Black Bean Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Extra Firm Tofu (raw): 320g (~11.3 oz)",
+      "name": "Extra Firm Tofu (raw)",
+      "grams": 320,
+      "matchedFdcId": 174290,
+      "matchedDescription": "Tofu, extra firm, prepared with nigari",
+      "matchScore": 1,
+      "protein": 31.936000000000003,
+      "carbs": 3.776,
+      "fat": 16.832,
+      "kcal": 265.6
+     },
+     {
+      "rawLine": "Quinoa (cooked): 60g (~2.1 oz)",
+      "name": "Quinoa (cooked)",
+      "grams": 60,
       "matchedFdcId": 168917,
       "matchedDescription": "Quinoa, cooked",
       "matchScore": 1,
-      "protein": 1.32,
-      "carbs": 6.39,
-      "fat": 0.576,
-      "kcal": 36
+      "protein": 2.64,
+      "carbs": 12.78,
+      "fat": 1.152,
+      "kcal": 72
      },
      {
-      "rawLine": "Cottage Cheese (low-fat): 80g (~2.8 oz)",
-      "name": "Cottage Cheese (low-fat)",
+      "rawLine": "Black Beans (cooked): 80g (~2.8 oz)",
+      "name": "Black Beans (cooked)",
       "grams": 80,
-      "matchedFdcId": 2705756,
-      "matchedDescription": "Cheese, cottage, low fat",
+      "matchedFdcId": 173735,
+      "matchedDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
       "matchScore": 1,
-      "protein": 8.8,
-      "carbs": 3.448,
-      "fat": 1.8399999999999999,
-      "kcal": 65.60000000000001
+      "protein": 7.088,
+      "carbs": 18.968,
+      "fat": 0.43200000000000005,
+      "kcal": 105.60000000000001
      },
      {
       "rawLine": "Spinach (raw): 50g (~1.8 oz)",
@@ -207,49 +342,50 @@
       "kcal": 13.5
      }
     ],
-    "totalProtein": 37,
-    "totalCarbs": 42,
-    "totalFat": 13,
-    "totalKcal": 432,
+    "totalProtein": 43,
+    "totalCarbs": 37,
+    "totalFat": 19,
+    "totalKcal": 457,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 848,
-   "outputTokens": 4534,
-   "costUsd": 0.047036,
-   "ms": 44997
-  }
+   "inputTokens": 890,
+   "outputTokens": 6586,
+   "costUsd": 0.06764,
+   "ms": 64929
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
-   "name": "Lentil, Egg & Quinoa Skillet",
+   "name": "Black Bean & Egg Breakfast-for-Dinner Tortilla",
    "lines": [
-    "Lentils (cooked): 150g (~5.3 oz)",
-    "Eggs: 2 large",
-    "Quinoa (cooked): 30g (~1.1 oz)",
-    "Cottage Cheese (low-fat): 80g (~2.8 oz)",
-    "Spinach (raw): 50g (~1.8 oz)"
+    "Whole Eggs: 2 large (100g)",
+    "Egg Whites: 3 (99g)",
+    "Black Beans (cooked): 100g (~3.5 oz)",
+    "Whole Wheat Tortilla: 30g",
+    "Low-Fat Cheddar Cheese: 20g"
    ],
    "app": {
-    "protein": 37,
-    "carbs": 42,
-    "fat": 13,
-    "kcal": 432
+    "protein": 40,
+    "carbs": 40,
+    "fat": 15,
+    "kcal": 454
    },
    "audit": {
-    "protein": 37.67,
-    "carbs": 42.48,
-    "fat": 12.709999999999999,
-    "kcal": 431.7
+    "protein": 39.681,
+    "carbs": 40.303,
+    "fat": 18.908,
+    "kcal": 498.28000000000003
    },
    "auditPartial": {
-    "protein": 37.67,
-    "carbs": 42.48,
-    "fat": 12.709999999999999,
-    "kcal": 431.7
+    "protein": 39.681,
+    "carbs": 40.303,
+    "fat": 18.908,
+    "kcal": 498.28000000000003
    },
    "coverage": 1,
    "auditAlt": null,
@@ -257,7 +393,7 @@
    "appWithin10": {
     "p": true,
     "c": true,
-    "f": false,
+    "f": true,
     "kcal": true
    },
    "auditWithin10": {
@@ -267,44 +403,20 @@
     "kcal": true
    },
    "appErr": {
-    "p": -3,
-    "c": 2,
-    "f": -2,
-    "kcal": -23
+    "p": 0,
+    "c": 0,
+    "f": 0,
+    "kcal": -1
    },
    "auditErr": {
-    "p": -2.3299999999999983,
-    "c": 2.479999999999997,
-    "f": -2.290000000000001,
-    "kcal": -23.30000000000001
+    "p": -0.3190000000000026,
+    "c": 0.30299999999999727,
+    "f": 3.9080000000000013,
+    "kcal": 43.28000000000003
    },
    "lineChecks": [
     {
-     "rawLine": "Lentils (cooked): 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Lentils, mature seeds, cooked, boiled, without salt",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "lentils",
-     "app": {
-      "protein": 13.53,
-      "carbs": 30.195,
-      "fat": 0.5700000000000001,
-      "kcal": 174
-     },
-     "audit": {
-      "protein": 13.5,
-      "carbs": 30.150000000000002,
-      "fat": 0.6000000000000001,
-      "kcal": 174
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Eggs: 2 large",
+     "rawLine": "Whole Eggs: 2 large (100g)",
      "appGrams": 100,
      "auditGrams": 100,
      "matched": "Egg, whole, raw",
@@ -328,9 +440,188 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Quinoa (cooked): 30g (~1.1 oz)",
+     "rawLine": "Egg Whites: 3 (99g)",
+     "appGrams": 99,
+     "auditGrams": 99,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 10.791,
+      "carbs": 0.7227,
+      "fat": 0.1683,
+      "kcal": 51.48
+     },
+     "audit": {
+      "protein": 10.791,
+      "carbs": 0.693,
+      "fat": 0.198,
+      "kcal": 51.48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Wheat Tortilla: 30g",
      "appGrams": 30,
      "auditGrams": 30,
+     "matched": "Tortilla, whole wheat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "flour tortilla",
+     "app": {
+      "protein": 2.928,
+      "carbs": 13.767,
+      "fat": 2.928,
+      "kcal": 93
+     },
+     "audit": {
+      "protein": 2.49,
+      "carbs": 14.91,
+      "fat": 2.31,
+      "kcal": 91.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Low-Fat Cheddar Cheese: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cheese, low fat, cheddar or colby",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 4.870000000000001,
+      "carbs": 0.382,
+      "fat": 1.4000000000000001,
+      "kcal": 34.6
+     },
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Tofu, Quinoa & Black Bean Bowl",
+   "lines": [
+    "Extra Firm Tofu (raw): 320g (~11.3 oz)",
+    "Quinoa (cooked): 60g (~2.1 oz)",
+    "Black Beans (cooked): 80g (~2.8 oz)",
+    "Spinach (raw): 50g (~1.8 oz)"
+   ],
+   "app": {
+    "protein": 43,
+    "carbs": 37,
+    "fat": 19,
+    "kcal": 457
+   },
+   "audit": {
+    "protein": 66.57000000000001,
+    "carbs": 42.5,
+    "fat": 29.58,
+    "kcal": 649.9
+   },
+   "auditPartial": {
+    "protein": 66.57000000000001,
+    "carbs": 42.5,
+    "fat": 29.58,
+    "kcal": 649.9
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 3,
+    "c": -3,
+    "f": 4,
+    "kcal": 2
+   },
+   "auditErr": {
+    "p": 26.570000000000007,
+    "c": 2.5,
+    "f": 14.579999999999998,
+    "kcal": 194.89999999999998
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Extra Firm Tofu (raw): 320g (~11.3 oz)",
+     "appGrams": 320,
+     "auditGrams": 320,
+     "matched": "Tofu, extra firm, prepared with nigari",
+     "lineState": "raw",
+     "matchedState": "cooked",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 31.936000000000003,
+      "carbs": 3.776,
+      "fat": 16.832,
+      "kcal": 265.6
+     },
+     "audit": {
+      "protein": 55.36000000000001,
+      "carbs": 8.959999999999999,
+      "fat": 27.84,
+      "kcal": 460.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa (cooked): 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
      "matched": "Quinoa, cooked",
      "lineState": "cooked",
      "matchedState": "cooked",
@@ -338,40 +629,40 @@
      "ambiguous": false,
      "ref": "quinoa",
      "app": {
-      "protein": 1.32,
-      "carbs": 6.39,
-      "fat": 0.576,
-      "kcal": 36
+      "protein": 2.64,
+      "carbs": 12.78,
+      "fat": 1.152,
+      "kcal": 72
      },
      "audit": {
-      "protein": 1.32,
-      "carbs": 6.39,
-      "fat": 0.57,
-      "kcal": 36
+      "protein": 2.64,
+      "carbs": 12.78,
+      "fat": 1.14,
+      "kcal": 72
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Cottage Cheese (low-fat): 80g (~2.8 oz)",
+     "rawLine": "Black Beans (cooked): 80g (~2.8 oz)",
      "appGrams": 80,
      "auditGrams": 80,
-     "matched": "Cheese, cottage, low fat",
-     "lineState": null,
-     "matchedState": null,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "cottage cheese",
+     "ref": "black beans",
      "app": {
-      "protein": 8.8,
-      "carbs": 3.448,
-      "fat": 1.8399999999999999,
-      "kcal": 65.60000000000001
+      "protein": 7.088,
+      "carbs": 18.968,
+      "fat": 0.43200000000000005,
+      "kcal": 105.60000000000001
      },
      "audit": {
-      "protein": 8.8,
-      "carbs": 3.44,
-      "fat": 1.8399999999999999,
-      "kcal": 67.2
+      "protein": 7.120000000000001,
+      "carbs": 18.96,
+      "fat": 0.4,
+      "kcal": 105.60000000000001
      },
      "wrongFood": false
     },
@@ -407,242 +698,74 @@
  ],
  "rawHits": [
   {
-   "name": "Seitan Stir-Fry Rice Bowl",
+   "name": "Tofu, Quinoa & Black Bean Bowl",
    "hits": []
   },
   {
-   "name": "Lentil, Egg & Quinoa Skillet",
+   "name": "Lentil, Cottage Cheese & Avocado Bowl",
    "hits": []
   },
   {
-   "name": "Seitan Marinara Pasta with Mozzarella",
+   "name": "Chickpea Paneer Spinach Curry",
+   "hits": []
+  },
+  {
+   "name": "Black Bean & Egg Breakfast-for-Dinner Tortilla",
+   "hits": []
+  },
+  {
+   "name": "Tempeh & Vegetable Stir-Fry with Rice",
    "hits": []
   }
  ],
  "rawAppHits": [
   {
-   "name": "Seitan Stir-Fry Rice Bowl",
+   "name": "Tofu, Quinoa & Black Bean Bowl",
    "hits": 0
   },
   {
-   "name": "Lentil, Egg & Quinoa Skillet",
+   "name": "Lentil, Cottage Cheese & Avocado Bowl",
    "hits": 0
   },
   {
-   "name": "Seitan Marinara Pasta with Mozzarella",
+   "name": "Chickpea Paneer Spinach Curry",
+   "hits": 0
+  },
+  {
+   "name": "Black Bean & Egg Breakfast-for-Dinner Tortilla",
+   "hits": 0
+  },
+  {
+   "name": "Tempeh & Vegetable Stir-Fry with Rice",
    "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Seitan Stir-Fry Rice Bowl",
+   "name": "Tofu, Quinoa & Black Bean Bowl",
    "lines": [
-    "Seitan (cooked): 150g (~5.3 oz)",
-    "White Rice (cooked): 90g (~3.2 oz)",
-    "Broccoli (steamed): 100g (~3.5 oz)",
-    "Sesame Oil: 10g (~2 tsp)",
-    "Avocado: 20g (~1.5 tbsp)"
-   ],
-   "app": {
-    "protein": 5,
-    "carbs": 33,
-    "fat": 14,
-    "kcal": 278
-   },
-   "audit": {
-    "protein": 42.73,
-    "carbs": 40.28,
-    "fat": 16.61,
-    "kcal": 467.4
-   },
-   "auditPartial": {
-    "protein": 42.73,
-    "carbs": 40.28,
-    "fat": 16.61,
-    "kcal": 467.4
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": false,
-    "c": false,
-    "f": true,
-    "kcal": false
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": true,
-    "f": false,
-    "kcal": true
-   },
-   "appErr": {
-    "p": -35,
-    "c": -7,
-    "f": -1,
-    "kcal": -177
-   },
-   "auditErr": {
-    "p": 2.729999999999997,
-    "c": 0.28000000000000114,
-    "f": 1.6099999999999994,
-    "kcal": 12.399999999999977
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Seitan (cooked): 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": null,
-     "lineState": "cooked",
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "seitan",
-     "app": null,
-     "audit": {
-      "protein": 37.5,
-      "carbs": 6,
-      "fat": 3,
-      "kcal": 195
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "White Rice (cooked): 90g (~3.2 oz)",
-     "appGrams": 90,
-     "auditGrams": 90,
-     "matched": "Rice, white, cooked, no added fat",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "white rice",
-     "app": {
-      "protein": 2.403,
-      "carbs": 25.191,
-      "fat": 0.25200000000000006,
-      "kcal": 116.10000000000001
-     },
-     "audit": {
-      "protein": 2.43,
-      "carbs": 25.38,
-      "fat": 0.27,
-      "kcal": 117
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Broccoli (steamed): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Broccoli, fresh, cooked, no added fat",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "broccoli",
-     "app": {
-      "protein": 2.67,
-      "carbs": 6.51,
-      "fat": 0.35,
-      "kcal": 41
-     },
-     "audit": {
-      "protein": 2.4,
-      "carbs": 7.2,
-      "fat": 0.4,
-      "kcal": 35
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Sesame Oil: 10g (~2 tsp)",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Sesame oil",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "olive oil",
-     "app": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 10,
-      "kcal": 88.4
-     },
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 10,
-      "kcal": 88.4
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 20g (~1.5 tbsp)",
-     "appGrams": 20,
-     "auditGrams": 20,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 0.4,
-      "carbs": 1.706,
-      "fat": 2.9320000000000004,
-      "kcal": 32
-     },
-     "audit": {
-      "protein": 0.4,
-      "carbs": 1.7000000000000002,
-      "fat": 2.94,
-      "kcal": 32
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": false,
-   "appOnTarget": false,
-   "auditOnTarget": true,
-   "unparsed": [],
-   "unmatched": [
-    "Seitan (cooked): 150g (~5.3 oz)"
-   ],
-   "minorUnpriced": []
-  },
-  {
-   "name": "Lentil, Egg & Quinoa Skillet",
-   "lines": [
-    "Lentils (cooked): 150g (~5.3 oz)",
-    "Eggs: 2 large",
-    "Quinoa (cooked): 30g (~1.1 oz)",
-    "Cottage Cheese (low-fat): 80g (~2.8 oz)",
+    "Extra Firm Tofu (raw): 320g (~11.3 oz)",
+    "Quinoa (cooked): 60g (~2.1 oz)",
+    "Black Beans (cooked): 80g (~2.8 oz)",
     "Spinach (raw): 50g (~1.8 oz)"
    ],
    "app": {
-    "protein": 37,
-    "carbs": 42,
-    "fat": 13,
-    "kcal": 432
+    "protein": 43,
+    "carbs": 37,
+    "fat": 19,
+    "kcal": 457
    },
    "audit": {
-    "protein": 37.67,
-    "carbs": 42.48,
-    "fat": 12.709999999999999,
-    "kcal": 431.7
+    "protein": 66.57000000000001,
+    "carbs": 42.5,
+    "fat": 29.58,
+    "kcal": 649.9
    },
    "auditPartial": {
-    "protein": 37.67,
-    "carbs": 42.48,
-    "fat": 12.709999999999999,
-    "kcal": 431.7
+    "protein": 66.57000000000001,
+    "carbs": 42.5,
+    "fat": 29.58,
+    "kcal": 649.9
    },
    "coverage": 1,
    "auditAlt": null,
@@ -654,76 +777,52 @@
     "kcal": true
    },
    "auditWithin10": {
-    "p": true,
+    "p": false,
     "c": true,
     "f": false,
-    "kcal": true
+    "kcal": false
    },
    "appErr": {
-    "p": -3,
-    "c": 2,
-    "f": -2,
-    "kcal": -23
+    "p": 3,
+    "c": -3,
+    "f": 4,
+    "kcal": 2
    },
    "auditErr": {
-    "p": -2.3299999999999983,
-    "c": 2.479999999999997,
-    "f": -2.290000000000001,
-    "kcal": -23.30000000000001
+    "p": 26.570000000000007,
+    "c": 2.5,
+    "f": 14.579999999999998,
+    "kcal": 194.89999999999998
    },
    "lineChecks": [
     {
-     "rawLine": "Lentils (cooked): 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Lentils, mature seeds, cooked, boiled, without salt",
-     "lineState": "cooked",
+     "rawLine": "Extra Firm Tofu (raw): 320g (~11.3 oz)",
+     "appGrams": 320,
+     "auditGrams": 320,
+     "matched": "Tofu, extra firm, prepared with nigari",
+     "lineState": "raw",
      "matchedState": "cooked",
-     "stateMismatch": false,
+     "stateMismatch": true,
      "ambiguous": false,
-     "ref": "lentils",
+     "ref": "tofu extra firm",
      "app": {
-      "protein": 13.53,
-      "carbs": 30.195,
-      "fat": 0.5700000000000001,
-      "kcal": 174
+      "protein": 31.936000000000003,
+      "carbs": 3.776,
+      "fat": 16.832,
+      "kcal": 265.6
      },
      "audit": {
-      "protein": 13.5,
-      "carbs": 30.150000000000002,
-      "fat": 0.6000000000000001,
-      "kcal": 174
+      "protein": 55.36000000000001,
+      "carbs": 8.959999999999999,
+      "fat": 27.84,
+      "kcal": 460.8
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Eggs: 2 large",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Egg, whole, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "egg",
-     "app": {
-      "protein": 12.4,
-      "carbs": 0.96,
-      "fat": 9.96,
-      "kcal": 143
-     },
-     "audit": {
-      "protein": 12.6,
-      "carbs": 0.7,
-      "fat": 9.5,
-      "kcal": 143
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Quinoa (cooked): 30g (~1.1 oz)",
-     "appGrams": 30,
-     "auditGrams": 30,
+     "rawLine": "Quinoa (cooked): 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
      "matched": "Quinoa, cooked",
      "lineState": "cooked",
      "matchedState": "cooked",
@@ -731,40 +830,40 @@
      "ambiguous": false,
      "ref": "quinoa",
      "app": {
-      "protein": 1.32,
-      "carbs": 6.39,
-      "fat": 0.576,
-      "kcal": 36
+      "protein": 2.64,
+      "carbs": 12.78,
+      "fat": 1.152,
+      "kcal": 72
      },
      "audit": {
-      "protein": 1.32,
-      "carbs": 6.39,
-      "fat": 0.57,
-      "kcal": 36
+      "protein": 2.64,
+      "carbs": 12.78,
+      "fat": 1.14,
+      "kcal": 72
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Cottage Cheese (low-fat): 80g (~2.8 oz)",
+     "rawLine": "Black Beans (cooked): 80g (~2.8 oz)",
      "appGrams": 80,
      "auditGrams": 80,
-     "matched": "Cheese, cottage, low fat",
-     "lineState": null,
-     "matchedState": null,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "cottage cheese",
+     "ref": "black beans",
      "app": {
-      "protein": 8.8,
-      "carbs": 3.448,
-      "fat": 1.8399999999999999,
-      "kcal": 65.60000000000001
+      "protein": 7.088,
+      "carbs": 18.968,
+      "fat": 0.43200000000000005,
+      "kcal": 105.60000000000001
      },
      "audit": {
-      "protein": 8.8,
-      "carbs": 3.44,
-      "fat": 1.8399999999999999,
-      "kcal": 67.2
+      "protein": 7.120000000000001,
+      "carbs": 18.96,
+      "fat": 0.4,
+      "kcal": 105.60000000000001
      },
      "wrongFood": false
     },
@@ -798,158 +897,344 @@
    "favoriteHit": null,
    "confident": true,
    "appOnTarget": true,
-   "auditOnTarget": true,
+   "auditOnTarget": false,
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
   },
   {
-   "name": "Seitan Marinara Pasta with Mozzarella",
+   "name": "Lentil, Cottage Cheese & Avocado Bowl",
    "lines": [
-    "Whole Wheat Pasta (cooked): 100g (~3.5 oz)",
-    "Part-Skim Mozzarella: 70g (~2.5 oz)",
-    "Marinara Sauce: 50g (~1.8 oz)",
-    "White Beans (cooked): 50g (~1.8 oz)",
-    "Seitan (cooked): 60g (~2.1 oz)"
+    "Lentils (cooked): 170g (~6.0 oz)",
+    "Low-Fat Cottage Cheese: 200g (~7.1 oz)",
+    "Avocado: 50g (~1.8 oz)",
+    "Olive Oil: 3g",
+    "Cherry Tomatoes: 50g (~1.8 oz)"
    ],
    "app": {
-    "protein": 28,
-    "carbs": 51,
-    "fat": 17,
-    "kcal": 461
+    "protein": 39,
+    "carbs": 49,
+    "fat": 16,
+    "kcal": 478
+   },
+   "audit": {
+    "protein": 38.849999999999994,
+    "carbs": 55.02,
+    "fat": 15.729999999999999,
+    "kcal": 503.21999999999997
+   },
+   "auditPartial": {
+    "protein": 38.849999999999994,
+    "carbs": 55.02,
+    "fat": 15.729999999999999,
+    "kcal": 503.21999999999997
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -1,
+    "c": 9,
+    "f": 1,
+    "kcal": 23
+   },
+   "auditErr": {
+    "p": -1.1500000000000057,
+    "c": 15.020000000000003,
+    "f": 0.7299999999999986,
+    "kcal": 48.21999999999997
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lentils (cooked): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Lentils, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lentils",
+     "app": {
+      "protein": 15.334,
+      "carbs": 34.221,
+      "fat": 0.646,
+      "kcal": 197.2
+     },
+     "audit": {
+      "protein": 15.299999999999999,
+      "carbs": 34.17,
+      "fat": 0.68,
+      "kcal": 197.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Low-Fat Cottage Cheese: 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 22,
+      "carbs": 8.62,
+      "fat": 4.6,
+      "kcal": 164
+     },
+     "audit": {
+      "protein": 22,
+      "carbs": 8.6,
+      "fat": 4.6,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 1,
+      "carbs": 4.265,
+      "fat": 7.33,
+      "kcal": 80
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 4.25,
+      "fat": 7.35,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 3g",
+     "appGrams": 3,
+     "auditGrams": 3,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 27
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 26.52
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cherry Tomatoes: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Tomatoes, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cherries",
+     "app": {
+      "protein": 0.41,
+      "carbs": 2.02,
+      "fat": 0.155,
+      "kcal": 10
+     },
+     "audit": {
+      "protein": 0.55,
+      "carbs": 8,
+      "fat": 0.1,
+      "kcal": 31.5
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Chickpea Paneer Spinach Curry",
+   "lines": [
+    "Chickpeas (cooked): 120g (~4.2 oz)",
+    "Paneer: 60g (~2.1 oz)",
+    "Nonfat Greek Yogurt: 150g (~5.3 oz)",
+    "Spinach (raw): 50g (~1.8 oz)",
+    "Mixed Curry Spices (cumin, turmeric, garam masala): 3g"
+   ],
+   "app": {
+    "protein": 37,
+    "carbs": 53,
+    "fat": 13,
+    "kcal": 477
    },
    "audit": null,
    "auditPartial": {
-    "protein": 42.459999999999994,
-    "carbs": 46.21,
-    "fat": 14.279999999999998,
-    "kcal": 470.79999999999995
+    "protein": 27.64,
+    "carbs": 40.31999999999999,
+    "fat": 3.95,
+    "kcal": 298.29999999999995
    },
    "coverage": 0.8,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
+    "p": true,
     "c": false,
     "f": false,
     "kcal": true
    },
    "auditWithin10": null,
    "appErr": {
-    "p": -12,
-    "c": 11,
-    "f": 2,
-    "kcal": 6
+    "p": -3,
+    "c": 13,
+    "f": -2,
+    "kcal": 22
    },
    "auditErr": null,
    "lineChecks": [
     {
-     "rawLine": "Whole Wheat Pasta (cooked): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, cooked",
+     "rawLine": "Chickpeas (cooked): 120g (~4.2 oz)",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Chickpeas, from dried, no added fat",
      "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
+     "matchedState": "dry",
+     "stateMismatch": true,
      "ambiguous": false,
-     "ref": "whole wheat pasta",
+     "ref": "chickpeas",
      "app": {
-      "protein": 5.82,
-      "carbs": 31.51,
-      "fat": 1.5,
-      "kcal": 159
+      "protein": 10.572000000000001,
+      "carbs": 32.712,
+      "fat": 3.096,
+      "kcal": 195.6
      },
      "audit": {
-      "protein": 6,
-      "carbs": 30,
-      "fat": 1.7,
-      "kcal": 149
+      "protein": 10.68,
+      "carbs": 32.879999999999995,
+      "fat": 3.12,
+      "kcal": 196.79999999999998
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Part-Skim Mozzarella: 70g (~2.5 oz)",
-     "appGrams": 70,
-     "auditGrams": 70,
-     "matched": "Cheese, Mozzarella, part skim",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "mozzarella",
-     "app": {
-      "protein": 16.59,
-      "carbs": 3.108,
-      "fat": 14.279999999999998,
-      "kcal": 207.2
-     },
-     "audit": {
-      "protein": 17.009999999999998,
-      "carbs": 1.9599999999999997,
-      "fat": 11.129999999999999,
-      "kcal": 177.79999999999998
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Marinara Sauce: 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Spaghetti sauce",
+     "rawLine": "Paneer: 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Cheese, paneer",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": null,
      "app": {
-      "protein": 0.705,
-      "carbs": 4.025,
-      "fat": 0.74,
-      "kcal": 25.5
+      "protein": 9.516,
+      "carbs": 13.476,
+      "fat": 9.312,
+      "kcal": 179.4
      },
      "audit": null,
      "wrongFood": false
     },
     {
-     "rawLine": "White Beans (cooked): 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Beans, white, mature seeds, cooked, boiled, without salt",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Nonfat Greek Yogurt: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Yogurt, Greek, nonfat milk, plain",
+     "lineState": null,
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "black beans",
+     "ref": "greek yogurt nonfat",
      "app": {
-      "protein": 4.865,
-      "carbs": 12.545,
-      "fat": 0.175,
-      "kcal": 69.5
+      "protein": 15.450000000000001,
+      "carbs": 5.46,
+      "fat": 0.5549999999999999,
+      "kcal": 88.5
      },
      "audit": {
-      "protein": 4.45,
-      "carbs": 11.85,
-      "fat": 0.25,
-      "kcal": 66
+      "protein": 15.450000000000001,
+      "carbs": 5.4,
+      "fat": 0.6000000000000001,
+      "kcal": 88.5
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Seitan (cooked): 60g (~2.1 oz)",
-     "appGrams": 60,
-     "auditGrams": 60,
+     "rawLine": "Spinach (raw): 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Curry Spices (cumin, turmeric, garam masala): 3g",
+     "appGrams": 3,
+     "auditGrams": 3,
      "matched": null,
-     "lineState": "cooked",
+     "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "seitan",
+     "ref": "vinegar",
      "app": null,
      "audit": {
-      "protein": 15,
-      "carbs": 2.4,
-      "fat": 1.2,
-      "kcal": 78
+      "protein": 0.06,
+      "carbs": 0.24,
+      "fat": 0.03,
+      "kcal": 1.5
      },
      "wrongFood": false
     }
@@ -962,95 +1247,470 @@
    "auditOnTarget": null,
    "unparsed": [],
    "unmatched": [
-    "Seitan (cooked): 60g (~2.1 oz)"
+    "Mixed Curry Spices (cumin, turmeric, garam masala): 3g"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Black Bean & Egg Breakfast-for-Dinner Tortilla",
+   "lines": [
+    "Whole Eggs: 2 large (100g)",
+    "Egg Whites: 3 (99g)",
+    "Black Beans (cooked): 100g (~3.5 oz)",
+    "Whole Wheat Tortilla: 30g",
+    "Low-Fat Cheddar Cheese: 20g"
+   ],
+   "app": {
+    "protein": 40,
+    "carbs": 40,
+    "fat": 15,
+    "kcal": 454
+   },
+   "audit": {
+    "protein": 39.681,
+    "carbs": 40.303,
+    "fat": 18.908,
+    "kcal": 498.28000000000003
+   },
+   "auditPartial": {
+    "protein": 39.681,
+    "carbs": 40.303,
+    "fat": 18.908,
+    "kcal": 498.28000000000003
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 0,
+    "c": 0,
+    "f": 0,
+    "kcal": -1
+   },
+   "auditErr": {
+    "p": -0.3190000000000026,
+    "c": 0.30299999999999727,
+    "f": 3.9080000000000013,
+    "kcal": 43.28000000000003
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Whole Eggs: 2 large (100g)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg Whites: 3 (99g)",
+     "appGrams": 99,
+     "auditGrams": 99,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 10.791,
+      "carbs": 0.7227,
+      "fat": 0.1683,
+      "kcal": 51.48
+     },
+     "audit": {
+      "protein": 10.791,
+      "carbs": 0.693,
+      "fat": 0.198,
+      "kcal": 51.48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Wheat Tortilla: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Tortilla, whole wheat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "flour tortilla",
+     "app": {
+      "protein": 2.928,
+      "carbs": 13.767,
+      "fat": 2.928,
+      "kcal": 93
+     },
+     "audit": {
+      "protein": 2.49,
+      "carbs": 14.91,
+      "fat": 2.31,
+      "kcal": 91.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Low-Fat Cheddar Cheese: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cheese, low fat, cheddar or colby",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 4.870000000000001,
+      "carbs": 0.382,
+      "fat": 1.4000000000000001,
+      "kcal": 34.6
+     },
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Tempeh & Vegetable Stir-Fry with Rice",
+   "lines": [
+    "Tempeh: 110g (~3.9 oz)",
+    "Brown Rice (cooked): 90g (~3.2 oz)",
+    "Mixed Bell Peppers and Broccoli: 100g (~3.5 oz)",
+    "Edamame (shelled, cooked): 60g (~2.1 oz)",
+    "Nutritional Yeast: 20g"
+   ],
+   "app": {
+    "protein": 40,
+    "carbs": 45,
+    "fat": 19,
+    "kcal": 471
+   },
+   "audit": {
+    "protein": 44.61,
+    "carbs": 48.2,
+    "fat": 17.010000000000005,
+    "kcal": 483.6
+   },
+   "auditPartial": {
+    "protein": 44.61,
+    "carbs": 48.2,
+    "fat": 17.010000000000005,
+    "kcal": 483.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 0,
+    "c": 5,
+    "f": 4,
+    "kcal": 16
+   },
+   "auditErr": {
+    "p": 4.609999999999999,
+    "c": 8.200000000000003,
+    "f": 2.010000000000005,
+    "kcal": 28.600000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Tempeh: 110g (~3.9 oz)",
+     "appGrams": 110,
+     "auditGrams": 110,
+     "matched": "Tempeh",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tempeh",
+     "app": {
+      "protein": 22.319000000000003,
+      "carbs": 8.404,
+      "fat": 11.880000000000003,
+      "kcal": 211.20000000000002
+     },
+     "audit": {
+      "protein": 22.330000000000002,
+      "carbs": 8.36,
+      "fat": 11.880000000000003,
+      "kcal": 211.20000000000002
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Brown Rice (cooked): 90g (~3.2 oz)",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Rice, brown, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "brown rice",
+     "app": {
+      "protein": 2.1870000000000003,
+      "carbs": 23.184,
+      "fat": 0.9990000000000001,
+      "kcal": 110.7
+     },
+     "audit": {
+      "protein": 2.3400000000000003,
+      "carbs": 20.7,
+      "fat": 0.81,
+      "kcal": 100.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Bell Peppers and Broccoli: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": null,
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Edamame (shelled, cooked): 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Edamame, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "edamame",
+     "app": {
+      "protein": 6.9239999999999995,
+      "carbs": 5.178,
+      "fat": 4.548,
+      "kcal": 84
+     },
+     "audit": {
+      "protein": 7.14,
+      "carbs": 5.34,
+      "fat": 3.12,
+      "kcal": 72.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Nutritional Yeast: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Yeast",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "nutritional yeast",
+     "app": {
+      "protein": 8.088,
+      "carbs": 8.244,
+      "fat": 1.5220000000000002,
+      "kcal": 65
+     },
+     "audit": {
+      "protein": 10,
+      "carbs": 7.2,
+      "fat": 0.8,
+      "kcal": 65
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Mixed Bell Peppers and Broccoli: 100g (~3.5 oz)"
    ],
    "minorUnpriced": []
   }
  ],
  "clarkKent": [],
- "grade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 3,
-    "portions": 4,
-    "appetizing": 2,
-    "slotFit": 4,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "No seasoning, spices, or sauce specified; combination of eggs, cottage cheese, lentils and quinoa in a 'skillet' reads as bland macro-stacking rather than a cohesive flavorful dish."
-     },
-     {
-      "severity": "LOW",
-      "text": "Egg and cottage cheese together is an unusual textural pairing for a skillet dish; could be presented as a frittata or scramble for better coherence."
-     },
-     {
-      "severity": "LOW",
-      "text": "Quinoa portion (30g cooked) is quite small and doesn't add much to the dish beyond a garnish amount."
-     }
-    ]
-   }
-  ]
- },
  "rawGrade": {
   "options": [
    {
     "index": 0,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 3,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "10g sesame oil (2 tsp) is a lot of added fat for a single bowl and could push fat well above target."
-     },
-     {
-      "severity": "LOW",
-      "text": "No additional seasoning (soy sauce, garlic, ginger) specified, so the stir-fry may taste flat."
-     }
-    ]
-   },
-   {
-    "index": 1,
-    "realDish": 2,
-    "portions": 3,
+    "realDish": 3,
+    "portions": 1,
     "appetizing": 2,
     "slotFit": 3,
     "overall": 2,
     "issues": [
      {
       "severity": "HIGH",
-      "text": "Combining lentils, 2 eggs, quinoa, cottage cheese and raw spinach in one 'skillet' doesn't read as a coherent, appetizing dish — it's a protein macro-pile rather than something a person would plate for dinner."
+      "text": "320g raw tofu is an excessive single-serving portion, nearly triple normal serving size"
      },
      {
       "severity": "MEDIUM",
-      "text": "No sauce, fat, or seasoning mentioned, so it would likely taste bland and dry."
+      "text": "No seasoning, sauce, or aromatics listed - will taste bland"
      },
      {
       "severity": "LOW",
-      "text": "Raw spinach added to a cooked skillet is an odd/unclear preparation note."
-     },
+      "text": "Quinoa portion (60g cooked) is quite small relative to tofu, unbalanced bowl"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 3,
+    "portions": 4,
+    "appetizing": 2,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
      {
       "severity": "MEDIUM",
-      "text": "Stacking three separate protein sources (lentils, eggs, cottage cheese) is unusual and not how a dietitian would typically compose a single dinner."
+      "text": "Combining warm lentils with cold cottage cheese and avocado as a 'bowl' lacks a unifying flavor profile or dressing"
+     },
+     {
+      "severity": "LOW",
+      "text": "No herbs/spices/acid to brighten the dish beyond olive oil"
      }
     ]
    },
    {
     "index": 2,
-    "realDish": 5,
-    "portions": 5,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "Combined cheese + seitan + beans may run slightly high on protein relative to the 40g target, but overall composition is sound."
+      "text": "Adding plain nonfat yogurt directly to a hot curry risks curdling unless tempered properly"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 3,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "5 eggs/whites total is a lot of eggs for one meal, though protein target justifies it"
+     },
+     {
+      "severity": "LOW",
+      "text": "\"Breakfast-for-dinner\" framing may not suit all clients' dinner expectations"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "20g nutritional yeast is an unusually large amount and will taste overpowering/bitter"
+     },
+     {
+      "severity": "LOW",
+      "text": "No sauce (soy sauce, garlic, ginger) specified for the stir-fry, risking blandness"
      }
     ]
    }

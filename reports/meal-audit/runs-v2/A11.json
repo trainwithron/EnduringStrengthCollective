@@ -1,0 +1,876 @@
+{
+ "id": "A11",
+ "probe": "carnivore lunch (no plant foods)",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 50,
+   "c": 5,
+   "f": 30
+  },
+  "note": "carnivore",
+  "favorites": "",
+  "archetype": "carnivore",
+  "saved": {
+   "dietType": "carnivore"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "carnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 50587,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Buttered Chicken Breast",
+    "ingredients": [
+     "Chicken Breast (cooked): 160g (~5.6 oz)",
+     "Butter: 30g (~2 tbsp)",
+     "Salt: to taste"
+    ]
+   },
+   {
+    "recipeName": "Classic Beef and Eggs",
+    "ingredients": [
+     "Lean Ground Beef 93/7 (raw): 180g (~6.3 oz)",
+     "Egg: 2 large",
+     "Butter: 10g (~2 tsp)",
+     "Salt: to taste"
+    ]
+   },
+   {
+    "recipeName": "Beef Liver and Eggs Skillet",
+    "ingredients": [
+     "Beef Liver (raw): 150g (~5.3 oz)",
+     "Egg: 3 large",
+     "Butter: 10g (~2 tsp)",
+     "Salt: to taste"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 4242,
+    "text": "[blocks thinking:0,text:460]\n{\"options\":[{\"recipeName\":\"Buttered Chicken Breast\",\"ingredients\":[\"Chicken Breast (cooked): 160g (~5.6 oz)\",\"Butter: 30g (~2 tbsp)\",\"Salt: to taste\"]},{\"recipeName\":\"Classic Beef and Eggs\",\"ingredients\":[\"Lean Ground Beef 93/7 (raw): 180g (~6.3 oz)\",\"Egg: 2 large\",\"Butter: 10g (~2 tsp)\",\"Salt: to taste\"]},{\"recipeName\":\"Beef Liver and Eggs Skillet\",\"ingredients\":[\"Beef Liver (raw): 150g (~5.3 oz)\",\"Egg: 3 large\",\"Butter: 10g (~2 tsp)\",\"Salt: to taste\"]}]}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Classic Beef and Eggs",
+    "ingredients": [
+     {
+      "rawLine": "Lean Ground Beef 93/7 (raw): 180g (~6.3 oz)",
+      "name": "Lean Ground Beef 93/7 (raw)",
+      "grams": 180,
+      "matchedFdcId": 173110,
+      "matchedDescription": "Beef, ground, 93% lean meat / 7% fat, raw",
+      "matchScore": 1,
+      "protein": 37.53,
+      "carbs": 0,
+      "fat": 12.6,
+      "kcal": 273.6
+     },
+     {
+      "rawLine": "Egg: 2 large",
+      "name": "Egg",
+      "grams": 100,
+      "matchedFdcId": 2707152,
+      "matchedDescription": "Egg, whole, raw",
+      "matchScore": 1,
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     {
+      "rawLine": "Butter: 10g (~2 tsp)",
+      "name": "Butter",
+      "grams": 10,
+      "matchedFdcId": 173430,
+      "matchedDescription": "Butter, without salt",
+      "matchScore": 1,
+      "protein": 0.085,
+      "carbs": 0.006,
+      "fat": 8.111,
+      "kcal": 71.7
+     },
+     {
+      "rawLine": "Salt: to taste",
+      "name": "Salt",
+      "grams": null,
+      "matchedFdcId": null,
+      "matchedDescription": null,
+      "matchScore": 0,
+      "protein": null,
+      "carbs": null,
+      "fat": null,
+      "kcal": null,
+      "minor": true
+     }
+    ],
+    "totalProtein": 50,
+    "totalCarbs": 1,
+    "totalFat": 31,
+    "totalKcal": 488,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 0,
+  "seen": [
+   {
+    "recipeName": "Classic Beef and Eggs",
+    "ingredients": [
+     {
+      "rawLine": "Lean Ground Beef 93/7 (raw): 180g (~6.3 oz)",
+      "name": "Lean Ground Beef 93/7 (raw)",
+      "grams": 180,
+      "matchedFdcId": 173110,
+      "matchedDescription": "Beef, ground, 93% lean meat / 7% fat, raw",
+      "matchScore": 1,
+      "protein": 37.53,
+      "carbs": 0,
+      "fat": 12.6,
+      "kcal": 273.6
+     },
+     {
+      "rawLine": "Egg: 2 large",
+      "name": "Egg",
+      "grams": 100,
+      "matchedFdcId": 2707152,
+      "matchedDescription": "Egg, whole, raw",
+      "matchScore": 1,
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     {
+      "rawLine": "Butter: 10g (~2 tsp)",
+      "name": "Butter",
+      "grams": 10,
+      "matchedFdcId": 173430,
+      "matchedDescription": "Butter, without salt",
+      "matchScore": 1,
+      "protein": 0.085,
+      "carbs": 0.006,
+      "fat": 8.111,
+      "kcal": 71.7
+     },
+     {
+      "rawLine": "Salt: to taste",
+      "name": "Salt",
+      "grams": null,
+      "matchedFdcId": null,
+      "matchedDescription": null,
+      "matchScore": 0,
+      "protein": null,
+      "carbs": null,
+      "fat": null,
+      "kcal": null,
+      "minor": true
+     }
+    ],
+    "totalProtein": 50,
+    "totalCarbs": 1,
+    "totalFat": 31,
+    "totalKcal": 488,
+    "confident": true
+   }
+  ],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 787,
+   "outputTokens": 4242,
+   "costUsd": 0.043994,
+   "ms": 49924
+  }
+ },
+ "scores": [
+  {
+   "name": "Classic Beef and Eggs",
+   "lines": [
+    "Lean Ground Beef 93/7 (raw): 180g (~6.3 oz)",
+    "Egg: 2 large",
+    "Butter: 10g (~2 tsp)",
+    "Salt: to taste"
+   ],
+   "app": {
+    "protein": 50,
+    "carbs": 1,
+    "fat": 31,
+    "kcal": 488
+   },
+   "audit": {
+    "protein": 50.31,
+    "carbs": 0.71,
+    "fat": 30.200000000000003,
+    "kcal": 488.3
+   },
+   "auditPartial": {
+    "protein": 50.31,
+    "carbs": 0.71,
+    "fat": 30.200000000000003,
+    "kcal": 488.3
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 0,
+    "c": -4,
+    "f": 1,
+    "kcal": -2
+   },
+   "auditErr": {
+    "p": 0.3100000000000023,
+    "c": -4.29,
+    "f": 0.20000000000000284,
+    "kcal": -1.6999999999999886
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lean Ground Beef 93/7 (raw): 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 37.53,
+      "carbs": 0,
+      "fat": 12.6,
+      "kcal": 273.6
+     },
+     "audit": {
+      "protein": 37.62,
+      "carbs": 0,
+      "fat": 12.6,
+      "kcal": 273.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg: 2 large",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.085,
+      "carbs": 0.006,
+      "fat": 8.111,
+      "kcal": 71.7
+     },
+     "audit": {
+      "protein": 0.09000000000000001,
+      "carbs": 0.010000000000000002,
+      "fat": 8.1,
+      "kcal": 71.7
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: to taste",
+     "appGrams": null,
+     "auditGrams": 0,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "to taste",
+     "app": null,
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Buttered Chicken Breast",
+   "hits": []
+  },
+  {
+   "name": "Classic Beef and Eggs",
+   "hits": []
+  },
+  {
+   "name": "Beef Liver and Eggs Skillet",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Buttered Chicken Breast",
+   "hits": 0
+  },
+  {
+   "name": "Classic Beef and Eggs",
+   "hits": 0
+  },
+  {
+   "name": "Beef Liver and Eggs Skillet",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Buttered Chicken Breast",
+   "lines": [
+    "Chicken Breast (cooked): 160g (~5.6 oz)",
+    "Butter: 30g (~2 tbsp)",
+    "Salt: to taste"
+   ],
+   "app": {
+    "protein": 49,
+    "carbs": 0,
+    "fat": 30,
+    "kcal": 473
+   },
+   "audit": {
+    "protein": 49.870000000000005,
+    "carbs": 0.03,
+    "fat": 30.060000000000002,
+    "kcal": 479.1
+   },
+   "auditPartial": {
+    "protein": 49.870000000000005,
+    "carbs": 0.03,
+    "fat": 30.060000000000002,
+    "kcal": 479.1
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": -5,
+    "f": 0,
+    "kcal": -17
+   },
+   "auditErr": {
+    "p": -0.12999999999999545,
+    "c": -4.97,
+    "f": 0.060000000000002274,
+    "kcal": -10.899999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (cooked): 160g (~5.6 oz)",
+     "appGrams": 160,
+     "auditGrams": 160,
+     "matched": "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 48.352000000000004,
+      "carbs": 0,
+      "fat": 5.632000000000001,
+      "kcal": 257.6
+     },
+     "audit": {
+      "protein": 49.6,
+      "carbs": 0,
+      "fat": 5.760000000000001,
+      "kcal": 264
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 30g (~2 tbsp)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.255,
+      "carbs": 0.018,
+      "fat": 24.333,
+      "kcal": 215.1
+     },
+     "audit": {
+      "protein": 0.27,
+      "carbs": 0.03,
+      "fat": 24.3,
+      "kcal": 215.1
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: to taste",
+     "appGrams": null,
+     "auditGrams": 0,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "to taste",
+     "app": null,
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": [
+    "Salt: to taste"
+   ]
+  },
+  {
+   "name": "Classic Beef and Eggs",
+   "lines": [
+    "Lean Ground Beef 93/7 (raw): 180g (~6.3 oz)",
+    "Egg: 2 large",
+    "Butter: 10g (~2 tsp)",
+    "Salt: to taste"
+   ],
+   "app": {
+    "protein": 50,
+    "carbs": 1,
+    "fat": 31,
+    "kcal": 488
+   },
+   "audit": {
+    "protein": 50.31,
+    "carbs": 0.71,
+    "fat": 30.200000000000003,
+    "kcal": 488.3
+   },
+   "auditPartial": {
+    "protein": 50.31,
+    "carbs": 0.71,
+    "fat": 30.200000000000003,
+    "kcal": 488.3
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 0,
+    "c": -4,
+    "f": 1,
+    "kcal": -2
+   },
+   "auditErr": {
+    "p": 0.3100000000000023,
+    "c": -4.29,
+    "f": 0.20000000000000284,
+    "kcal": -1.6999999999999886
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lean Ground Beef 93/7 (raw): 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 37.53,
+      "carbs": 0,
+      "fat": 12.6,
+      "kcal": 273.6
+     },
+     "audit": {
+      "protein": 37.62,
+      "carbs": 0,
+      "fat": 12.6,
+      "kcal": 273.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg: 2 large",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.085,
+      "carbs": 0.006,
+      "fat": 8.111,
+      "kcal": 71.7
+     },
+     "audit": {
+      "protein": 0.09000000000000001,
+      "carbs": 0.010000000000000002,
+      "fat": 8.1,
+      "kcal": 71.7
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: to taste",
+     "appGrams": null,
+     "auditGrams": 0,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "to taste",
+     "app": null,
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": [
+    "Salt: to taste"
+   ]
+  },
+  {
+   "name": "Beef Liver and Eggs Skillet",
+   "lines": [
+    "Beef Liver (raw): 150g (~5.3 oz)",
+    "Egg: 3 large",
+    "Butter: 10g (~2 tsp)",
+    "Salt: to taste"
+   ],
+   "app": {
+    "protein": 58,
+    "carbs": 9,
+    "fat": 30,
+    "kcal": 547
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 18.99,
+    "carbs": 1.0599999999999998,
+    "fat": 22.35,
+    "kcal": 286.2
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": 8,
+    "c": 4,
+    "f": 0,
+    "kcal": 57
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Beef Liver (raw): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Liver, beef",
+     "lineState": "raw",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 39.464999999999996,
+      "carbs": 7.68,
+      "fat": 6.959999999999999,
+      "kcal": 261
+     },
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg: 3 large",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 18.6,
+      "carbs": 1.44,
+      "fat": 14.940000000000001,
+      "kcal": 214.5
+     },
+     "audit": {
+      "protein": 18.9,
+      "carbs": 1.0499999999999998,
+      "fat": 14.25,
+      "kcal": 214.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.085,
+      "carbs": 0.006,
+      "fat": 8.111,
+      "kcal": 71.7
+     },
+     "audit": {
+      "protein": 0.09000000000000001,
+      "carbs": 0.010000000000000002,
+      "fat": 8.1,
+      "kcal": 71.7
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: to taste",
+     "appGrams": null,
+     "auditGrams": 0,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "to taste",
+     "app": null,
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": [
+    "Salt: to taste"
+   ]
+  }
+ ],
+ "clarkKent": [],
+ "grade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Very plain seasoning (only salt); could add pepper, garlic, or a pat of herb butter for more flavor."
+     },
+     {
+      "severity": "LOW",
+      "text": "Eggs are more breakfast-associated, though acceptable for a carnivore lunch."
+     }
+    ]
+   }
+  ]
+ },
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Could add pepper or herbs for extra flavor; salt alone is a bit plain."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Liver has a strong flavor that may need onions or extra seasoning to be palatable."
+     },
+     {
+      "severity": "LOW",
+      "text": "150g raw liver is on the higher end for a single lunch serving."
+     }
+    ]
+   }
+  ]
+ }
+}

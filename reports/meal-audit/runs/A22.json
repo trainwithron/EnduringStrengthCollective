@@ -41,45 +41,64 @@
  },
  "call": {
   "status": 200,
-  "ms": 17812,
+  "ms": 41102,
   "error": null,
   "rawOptions": [
    {
     "recipeName": "Chicken, Rice & Broccoli Bowl",
     "ingredients": [
-     "Chicken Breast (raw): 180g (~6.3 oz)",
-     "Brown Rice (cooked): 220g (~7.8 oz)",
-     "Broccoli (raw): 100g (~3.5 oz)",
-     "Olive Oil: 8g (~2 tsp)",
-     "Garlic (minced): 5g"
+     "Chicken Breast (raw): 170g (~6.0 oz)",
+     "White Rice (cooked): 200g (~7.1 oz)",
+     "Broccoli (steamed): 100g (~3.5 oz)",
+     "Olive Oil: 10g (~2 tsp)"
     ]
    },
    {
-    "recipeName": "Turkey & Sweet Potato Skillet",
+    "recipeName": "Turkey, Sweet Potato & Black Bean Plate",
     "ingredients": [
-     "Ground Turkey 93% Lean (raw): 160g (~5.6 oz)",
+     "Ground Turkey Breast (raw): 170g (~6.0 oz)",
      "Sweet Potato (cooked): 200g (~7.1 oz)",
-     "Black Beans (cooked): 80g (~2.8 oz)",
-     "Red Bell Pepper (raw): 60g (~2.1 oz)",
-     "Olive Oil: 5g (~1 tsp)"
+     "Black Beans (cooked): 100g (~3.5 oz)",
+     "Shredded Cheddar Cheese: 20g (~2 tbsp)",
+     "Olive Oil: 10g (~2 tsp)"
     ]
    },
    {
-    "recipeName": "Egg White & Oatmeal Power Bowl",
+    "recipeName": "Protein Yogurt Oat Bowl with Banana & Chia",
     "ingredients": [
-     "Whole Eggs: 2 large (~100g)",
-     "Egg Whites: 150g (~5.3 oz)",
-     "Rolled Oats (dry): 50g",
-     "Banana: 100g (~3.5 oz)",
-     "Butter: 5g (~1 tsp)"
+     "Nonfat Greek Yogurt: 200g (~7.1 oz)",
+     "Rolled Oats (dry): 40g (~0.4 cup)",
+     "Banana: 100g (~1 medium)",
+     "Whey Protein Powder: 30g (~1 scoop)",
+     "Sunflower Seed Butter: 15g (~1 tbsp)",
+     "Chia Seeds: 10g (~1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Eggs, Turkey Ham & Toast with Banana",
+    "ingredients": [
+     "Whole Eggs (cooked): 100g (~2 large)",
+     "Egg Whites (cooked): 100g (~3 whites)",
+     "Whole Wheat Bread: 90g (~3 slices)",
+     "Deli Turkey Ham: 50g (~1.8 oz)",
+     "Banana: 100g (~1 medium)"
+    ]
+   },
+   {
+    "recipeName": "Beef, Quinoa & Corn Pepper Bowl",
+    "ingredients": [
+     "Lean Ground Beef 93% (raw): 200g (~7.1 oz)",
+     "Quinoa (cooked): 180g (~6.3 oz)",
+     "Corn Kernels: 80g (~0.5 cup)",
+     "Bell Pepper: 100g (~1 medium)"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 1408,
-    "text": "[blocks thinking:0,text:922]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Chicken, Rice & Broccoli Bowl\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 180g (~6.3 oz)\",\n        \"Brown Rice (cooked): 220g (~7.8 oz)\",\n        \"Broccoli (raw): 100g (~3.5 oz)\",\n        \"Olive Oil: 8g (~2 tsp)\",\n        \"Garlic (minced): 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey & Sweet Potato Skillet\",\n      \"ingredients\": [\n        \"Ground Turkey 93% Lean (raw): 160g (~5.6 oz)\",\n        \"Sweet Potato (cooked): 200g (~7.1 oz)\",\n        \"Black Beans (cooked): 80g (~2.8 oz)\",\n        \"Red Bell Pepper (raw): 60g (~2.1 oz)\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Egg White & Oatmeal Power Bowl\",\n      \"ingredients\": [\n        \"Whole Eggs: 2 large (~100g)\",\n        \"Egg Whites: 150g (~5.3 oz)\",\n        \"Rolled Oats (dry): 50g\",\n        \"Banana: 100g (~3.5 oz)\",\n        \"Butter: 5g (~1 tsp)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 3865,
+    "text": "[blocks thinking:0,text:1604]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Chicken, Rice & Broccoli Bowl\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 170g (~6.0 oz)\",\n        \"White Rice (cooked): 200g (~7.1 oz)\",\n        \"Broccoli (steamed): 100g (~3.5 oz)\",\n        \"Olive Oil: 10g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey, Sweet Potato & Black Bean Plate\",\n      \"ingredients\": [\n        \"Ground Turkey Breast (raw): 170g (~6.0 oz)\",\n        \"Sweet Potato (cooked): 200g (~7.1 oz)\",\n        \"Black Beans (cooked): 100g (~3.5 oz)\",\n        \"Shredded Cheddar Cheese: 20g (~2 tbsp)\",\n        \"Olive Oil: 10g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Protein Yogurt Oat Bowl with Banana & Chia\",\n      \"ingredients\": [\n        \"Nonfat Greek Yogurt: 200g (~7.1 oz)\",\n        \"Rolled Oats (dry): 40g (~0.4 cup)\",\n        \"Banana: 100g (~1 medium)\",\n        \"Whey Protein Powder: 30g (~1 scoop)\",\n        \"Sunflower Seed Butter: 15g (~1 tbsp)\",\n        \"Chia Seeds: 10g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Eggs, Turkey Ham & Toast with Banana\",\n      \"ingredients\": [\n        \"Whole Eggs (cooked): 100g (~2 large)\",\n        \"Egg Whites (cooked): 100g (~3 whites)\",\n        \"Whole Wheat Bread: 90g (~3 slices)\",\n        \"Deli Turkey Ham: 50g (~1.8 oz)\",\n        \"Banana: 100g (~1 medium)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Beef, Quinoa & Corn Pepper Bowl\",\n      \"ingredients\": [\n        \"Lean Ground Beef 93% (raw): 200g (~7.1 oz)\",\n        \"Quinoa (cooked): 180g (~6.3 oz)\",\n        \"Corn Kernels: 80g (~0.5 cup)\",\n        \"Bell Pepper: 100g (~1 medium)\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [
@@ -87,184 +106,276 @@
     "recipeName": "Chicken, Rice & Broccoli Bowl",
     "ingredients": [
      {
-      "rawLine": "Chicken Breast (raw): 180g (~6.3 oz)",
+      "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
       "name": "Chicken Breast (raw)",
-      "grams": 180,
+      "grams": 170,
       "matchedFdcId": 2646170,
       "matchedDescription": "Chicken, breast, boneless, skinless, raw",
       "matchScore": 1,
-      "protein": 40.545,
+      "protein": 38.2925,
       "carbs": 0,
-      "fat": 3.4812,
-      "kcal": 201.9636
+      "fat": 3.2878,
+      "kcal": 190.74339999999998
      },
      {
-      "rawLine": "Brown Rice (cooked): 220g (~7.8 oz)",
-      "name": "Brown Rice (cooked)",
-      "grams": 220,
-      "matchedFdcId": 2708414,
-      "matchedDescription": "Rice, brown, cooked, no added fat",
+      "rawLine": "White Rice (cooked): 200g (~7.1 oz)",
+      "name": "White Rice (cooked)",
+      "grams": 200,
+      "matchedFdcId": 2708408,
+      "matchedDescription": "Rice, white, cooked, no added fat",
       "matchScore": 1,
-      "protein": 5.346000000000001,
-      "carbs": 56.67200000000001,
-      "fat": 2.4420000000000006,
-      "kcal": 270.6
+      "protein": 5.34,
+      "carbs": 55.98,
+      "fat": 0.56,
+      "kcal": 258
      },
      {
-      "rawLine": "Broccoli (raw): 100g (~3.5 oz)",
-      "name": "Broccoli (raw)",
+      "rawLine": "Broccoli (steamed): 100g (~3.5 oz)",
+      "name": "Broccoli (steamed)",
       "grams": 100,
-      "matchedFdcId": 2709643,
-      "matchedDescription": "Broccoli, raw",
+      "matchedFdcId": 2709645,
+      "matchedDescription": "Broccoli, fresh, cooked, no added fat",
       "matchScore": 1,
-      "protein": 2.57,
-      "carbs": 6.27,
-      "fat": 0.34,
-      "kcal": 39
+      "protein": 2.67,
+      "carbs": 6.51,
+      "fat": 0.35,
+      "kcal": 41
      },
      {
-      "rawLine": "Olive Oil: 8g (~2 tsp)",
+      "rawLine": "Olive Oil: 10g (~2 tsp)",
       "name": "Olive Oil",
-      "grams": 8,
+      "grams": 10,
       "matchedFdcId": 2710186,
       "matchedDescription": "Olive oil",
       "matchScore": 1,
       "protein": 0,
       "carbs": 0,
-      "fat": 8,
-      "kcal": 72
-     },
-     {
-      "rawLine": "Garlic (minced): 5g",
-      "name": "Garlic (minced)",
-      "grams": 5,
-      "matchedFdcId": 2709786,
-      "matchedDescription": "Garlic, raw",
-      "matchScore": 1,
-      "protein": 0.331,
-      "carbs": 1.4100000000000001,
-      "fat": 0.019000000000000003,
-      "kcal": 7.15
+      "fat": 10,
+      "kcal": 90
      }
     ],
-    "totalProtein": 49,
-    "totalCarbs": 64,
+    "totalProtein": 46,
+    "totalCarbs": 62,
     "totalFat": 14,
-    "totalKcal": 591,
+    "totalKcal": 580,
+    "confident": true
+   },
+   {
+    "recipeName": "Beef, Quinoa & Corn Pepper Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Lean Ground Beef 93% (raw): 200g (~7.1 oz)",
+      "name": "Lean Ground Beef 93% (raw)",
+      "grams": 200,
+      "matchedFdcId": 173110,
+      "matchedDescription": "Beef, ground, 93% lean meat / 7% fat, raw",
+      "matchScore": 1,
+      "protein": 41.7,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     {
+      "rawLine": "Quinoa (cooked): 180g (~6.3 oz)",
+      "name": "Quinoa (cooked)",
+      "grams": 180,
+      "matchedFdcId": 168917,
+      "matchedDescription": "Quinoa, cooked",
+      "matchScore": 1,
+      "protein": 7.920000000000001,
+      "carbs": 38.34,
+      "fat": 3.456,
+      "kcal": 216
+     },
+     {
+      "rawLine": "Corn Kernels: 80g (~0.5 cup)",
+      "name": "Corn Kernels",
+      "grams": 80,
+      "matchedFdcId": 2710826,
+      "matchedDescription": "Corn, sweet, yellow and white kernels,  fresh, raw",
+      "matchScore": 1,
+      "protein": 2.2315,
+      "carbs": 11.7517,
+      "fat": 1.3008,
+      "kcal": 58.28640000000001
+     },
+     {
+      "rawLine": "Bell Pepper: 100g (~1 medium)",
+      "name": "Bell Pepper",
+      "grams": 100,
+      "matchedFdcId": 2258590,
+      "matchedDescription": "Peppers, bell, red, raw",
+      "matchScore": 1,
+      "protein": 0.895625,
+      "carbs": 6.653175,
+      "fat": 0.1256,
+      "kcal": 26.988
+     }
+    ],
+    "totalProtein": 53,
+    "totalCarbs": 57,
+    "totalFat": 19,
+    "totalKcal": 605,
     "confident": true
    }
   ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 2,
+  "droppedForMacros": 3,
   "droppedUnverified": 0,
   "seen": [
    {
     "recipeName": "Chicken, Rice & Broccoli Bowl",
     "ingredients": [
      {
-      "rawLine": "Chicken Breast (raw): 180g (~6.3 oz)",
+      "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
       "name": "Chicken Breast (raw)",
-      "grams": 180,
+      "grams": 170,
       "matchedFdcId": 2646170,
       "matchedDescription": "Chicken, breast, boneless, skinless, raw",
       "matchScore": 1,
-      "protein": 40.545,
+      "protein": 38.2925,
       "carbs": 0,
-      "fat": 3.4812,
-      "kcal": 201.9636
+      "fat": 3.2878,
+      "kcal": 190.74339999999998
      },
      {
-      "rawLine": "Brown Rice (cooked): 220g (~7.8 oz)",
-      "name": "Brown Rice (cooked)",
-      "grams": 220,
-      "matchedFdcId": 2708414,
-      "matchedDescription": "Rice, brown, cooked, no added fat",
+      "rawLine": "White Rice (cooked): 200g (~7.1 oz)",
+      "name": "White Rice (cooked)",
+      "grams": 200,
+      "matchedFdcId": 2708408,
+      "matchedDescription": "Rice, white, cooked, no added fat",
       "matchScore": 1,
-      "protein": 5.346000000000001,
-      "carbs": 56.67200000000001,
-      "fat": 2.4420000000000006,
-      "kcal": 270.6
+      "protein": 5.34,
+      "carbs": 55.98,
+      "fat": 0.56,
+      "kcal": 258
      },
      {
-      "rawLine": "Broccoli (raw): 100g (~3.5 oz)",
-      "name": "Broccoli (raw)",
+      "rawLine": "Broccoli (steamed): 100g (~3.5 oz)",
+      "name": "Broccoli (steamed)",
       "grams": 100,
-      "matchedFdcId": 2709643,
-      "matchedDescription": "Broccoli, raw",
+      "matchedFdcId": 2709645,
+      "matchedDescription": "Broccoli, fresh, cooked, no added fat",
       "matchScore": 1,
-      "protein": 2.57,
-      "carbs": 6.27,
-      "fat": 0.34,
-      "kcal": 39
+      "protein": 2.67,
+      "carbs": 6.51,
+      "fat": 0.35,
+      "kcal": 41
      },
      {
-      "rawLine": "Olive Oil: 8g (~2 tsp)",
+      "rawLine": "Olive Oil: 10g (~2 tsp)",
       "name": "Olive Oil",
-      "grams": 8,
+      "grams": 10,
       "matchedFdcId": 2710186,
       "matchedDescription": "Olive oil",
       "matchScore": 1,
       "protein": 0,
       "carbs": 0,
-      "fat": 8,
-      "kcal": 72
-     },
-     {
-      "rawLine": "Garlic (minced): 5g",
-      "name": "Garlic (minced)",
-      "grams": 5,
-      "matchedFdcId": 2709786,
-      "matchedDescription": "Garlic, raw",
-      "matchScore": 1,
-      "protein": 0.331,
-      "carbs": 1.4100000000000001,
-      "fat": 0.019000000000000003,
-      "kcal": 7.15
+      "fat": 10,
+      "kcal": 90
      }
     ],
-    "totalProtein": 49,
-    "totalCarbs": 64,
+    "totalProtein": 46,
+    "totalCarbs": 62,
     "totalFat": 14,
-    "totalKcal": 591,
+    "totalKcal": 580,
+    "confident": true
+   },
+   {
+    "recipeName": "Beef, Quinoa & Corn Pepper Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Lean Ground Beef 93% (raw): 200g (~7.1 oz)",
+      "name": "Lean Ground Beef 93% (raw)",
+      "grams": 200,
+      "matchedFdcId": 173110,
+      "matchedDescription": "Beef, ground, 93% lean meat / 7% fat, raw",
+      "matchScore": 1,
+      "protein": 41.7,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     {
+      "rawLine": "Quinoa (cooked): 180g (~6.3 oz)",
+      "name": "Quinoa (cooked)",
+      "grams": 180,
+      "matchedFdcId": 168917,
+      "matchedDescription": "Quinoa, cooked",
+      "matchScore": 1,
+      "protein": 7.920000000000001,
+      "carbs": 38.34,
+      "fat": 3.456,
+      "kcal": 216
+     },
+     {
+      "rawLine": "Corn Kernels: 80g (~0.5 cup)",
+      "name": "Corn Kernels",
+      "grams": 80,
+      "matchedFdcId": 2710826,
+      "matchedDescription": "Corn, sweet, yellow and white kernels,  fresh, raw",
+      "matchScore": 1,
+      "protein": 2.2315,
+      "carbs": 11.7517,
+      "fat": 1.3008,
+      "kcal": 58.28640000000001
+     },
+     {
+      "rawLine": "Bell Pepper: 100g (~1 medium)",
+      "name": "Bell Pepper",
+      "grams": 100,
+      "matchedFdcId": 2258590,
+      "matchedDescription": "Peppers, bell, red, raw",
+      "matchScore": 1,
+      "protein": 0.895625,
+      "carbs": 6.653175,
+      "fat": 0.1256,
+      "kcal": 26.988
+     }
+    ],
+    "totalProtein": 53,
+    "totalCarbs": 57,
+    "totalFat": 19,
+    "totalKcal": 605,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 842,
-   "outputTokens": 1408,
-   "costUsd": 0.015764,
-   "ms": 14610
-  }
+   "inputTokens": 884,
+   "outputTokens": 3865,
+   "costUsd": 0.040418,
+   "ms": 37919
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
    "name": "Chicken, Rice & Broccoli Bowl",
    "lines": [
-    "Chicken Breast (raw): 180g (~6.3 oz)",
-    "Brown Rice (cooked): 220g (~7.8 oz)",
-    "Broccoli (raw): 100g (~3.5 oz)",
-    "Olive Oil: 8g (~2 tsp)",
-    "Garlic (minced): 5g"
+    "Chicken Breast (raw): 170g (~6.0 oz)",
+    "White Rice (cooked): 200g (~7.1 oz)",
+    "Broccoli (steamed): 100g (~3.5 oz)",
+    "Olive Oil: 10g (~2 tsp)"
    ],
    "app": {
-    "protein": 49,
-    "carbs": 64,
+    "protein": 46,
+    "carbs": 62,
     "fat": 14,
-    "kcal": 591
+    "kcal": 580
    },
    "audit": {
-    "protein": 49.12,
-    "carbs": 57.6,
-    "fat": 15.110000000000003,
-    "kcal": 569.62
+    "protein": 46.05,
+    "carbs": 63.6,
+    "fat": 15.42,
+    "kcal": 587.4
    },
    "auditPartial": {
-    "protein": 49.12,
-    "carbs": 57.6,
-    "fat": 15.110000000000003,
-    "kcal": 569.62
+    "protein": 46.05,
+    "carbs": 63.6,
+    "fat": 15.42,
+    "kcal": 587.4
    },
    "coverage": 1,
    "auditAlt": null,
@@ -282,22 +393,22 @@
     "kcal": true
    },
    "appErr": {
-    "p": -1,
-    "c": 4,
+    "p": -4,
+    "c": 2,
     "f": -1,
-    "kcal": 16
+    "kcal": 5
    },
    "auditErr": {
-    "p": -0.8800000000000026,
-    "c": -2.3999999999999986,
-    "f": 0.11000000000000298,
-    "kcal": -5.3799999999999955
+    "p": -3.950000000000003,
+    "c": 3.6000000000000014,
+    "f": 0.41999999999999993,
+    "kcal": 12.399999999999977
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Breast (raw): 180g (~6.3 oz)",
-     "appGrams": 180,
-     "auditGrams": 180,
+     "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
      "matched": "Chicken, breast, boneless, skinless, raw",
      "lineState": "raw",
      "matchedState": "raw",
@@ -305,71 +416,71 @@
      "ambiguous": false,
      "ref": "chicken breast",
      "app": {
-      "protein": 40.545,
+      "protein": 38.2925,
       "carbs": 0,
-      "fat": 3.4812,
-      "kcal": 201.9636
+      "fat": 3.2878,
+      "kcal": 190.74339999999998
      },
      "audit": {
-      "protein": 40.5,
+      "protein": 38.25,
       "carbs": 0,
-      "fat": 4.680000000000001,
-      "kcal": 216
+      "fat": 4.42,
+      "kcal": 204
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Brown Rice (cooked): 220g (~7.8 oz)",
-     "appGrams": 220,
-     "auditGrams": 220,
-     "matched": "Rice, brown, cooked, no added fat",
+     "rawLine": "White Rice (cooked): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Rice, white, cooked, no added fat",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "brown rice",
+     "ref": "white rice",
      "app": {
-      "protein": 5.346000000000001,
-      "carbs": 56.67200000000001,
-      "fat": 2.4420000000000006,
-      "kcal": 270.6
+      "protein": 5.34,
+      "carbs": 55.98,
+      "fat": 0.56,
+      "kcal": 258
      },
      "audit": {
-      "protein": 5.720000000000001,
-      "carbs": 50.6,
-      "fat": 1.9800000000000002,
-      "kcal": 246.40000000000003
+      "protein": 5.4,
+      "carbs": 56.4,
+      "fat": 0.6,
+      "kcal": 260
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Broccoli (raw): 100g (~3.5 oz)",
+     "rawLine": "Broccoli (steamed): 100g (~3.5 oz)",
      "appGrams": 100,
      "auditGrams": 100,
-     "matched": "Broccoli, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
+     "matched": "Broccoli, fresh, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "broccoli",
      "app": {
-      "protein": 2.57,
-      "carbs": 6.27,
-      "fat": 0.34,
-      "kcal": 39
+      "protein": 2.67,
+      "carbs": 6.51,
+      "fat": 0.35,
+      "kcal": 41
      },
      "audit": {
-      "protein": 2.8,
-      "carbs": 6.6,
+      "protein": 2.4,
+      "carbs": 7.2,
       "fat": 0.4,
-      "kcal": 34
+      "kcal": 35
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 8g (~2 tsp)",
-     "appGrams": 8,
-     "auditGrams": 8,
+     "rawLine": "Olive Oil: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -379,38 +490,169 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 8,
-      "kcal": 72
+      "fat": 10,
+      "kcal": 90
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 8,
-      "kcal": 70.72
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Beef, Quinoa & Corn Pepper Bowl",
+   "lines": [
+    "Lean Ground Beef 93% (raw): 200g (~7.1 oz)",
+    "Quinoa (cooked): 180g (~6.3 oz)",
+    "Corn Kernels: 80g (~0.5 cup)",
+    "Bell Pepper: 100g (~1 medium)"
+   ],
+   "app": {
+    "protein": 53,
+    "carbs": 57,
+    "fat": 19,
+    "kcal": 605
+   },
+   "audit": {
+    "protein": 53.44,
+    "carbs": 61.14,
+    "fat": 18.92,
+    "kcal": 627.8
+   },
+   "auditPartial": {
+    "protein": 53.44,
+    "carbs": 61.14,
+    "fat": 18.92,
+    "kcal": 627.8
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": -3,
+    "f": 4,
+    "kcal": 30
+   },
+   "auditErr": {
+    "p": 3.4399999999999977,
+    "c": 1.1400000000000006,
+    "f": 3.9200000000000017,
+    "kcal": 52.799999999999955
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lean Ground Beef 93% (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 41.7,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     "audit": {
+      "protein": 41.8,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Garlic (minced): 5g",
-     "appGrams": 5,
-     "auditGrams": 5,
-     "matched": "Garlic, raw",
+     "rawLine": "Quinoa (cooked): 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 7.920000000000001,
+      "carbs": 38.34,
+      "fat": 3.456,
+      "kcal": 216
+     },
+     "audit": {
+      "protein": 7.920000000000001,
+      "carbs": 38.34,
+      "fat": 3.42,
+      "kcal": 216
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Corn Kernels: 80g (~0.5 cup)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Corn, sweet, yellow and white kernels,  fresh, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "vinegar",
+     "ref": "corn",
      "app": {
-      "protein": 0.331,
-      "carbs": 1.4100000000000001,
-      "fat": 0.019000000000000003,
-      "kcal": 7.15
+      "protein": 2.2315,
+      "carbs": 11.7517,
+      "fat": 1.3008,
+      "kcal": 58.28640000000001
      },
      "audit": {
-      "protein": 0.1,
-      "carbs": 0.4,
-      "fat": 0.05,
-      "kcal": 2.5
+      "protein": 2.72,
+      "carbs": 16.8,
+      "fat": 1.2000000000000002,
+      "kcal": 76.80000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Bell Pepper: 100g (~1 medium)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Peppers, bell, red, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": {
+      "protein": 0.895625,
+      "carbs": 6.653175,
+      "fat": 0.1256,
+      "kcal": 26.988
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 6,
+      "fat": 0.3,
+      "kcal": 31
      },
      "wrongFood": false
     }
@@ -426,11 +668,19 @@
    "hits": []
   },
   {
-   "name": "Turkey & Sweet Potato Skillet",
+   "name": "Turkey, Sweet Potato & Black Bean Plate",
    "hits": []
   },
   {
-   "name": "Egg White & Oatmeal Power Bowl",
+   "name": "Protein Yogurt Oat Bowl with Banana & Chia",
+   "hits": []
+  },
+  {
+   "name": "Eggs, Turkey Ham & Toast with Banana",
+   "hits": []
+  },
+  {
+   "name": "Beef, Quinoa & Corn Pepper Bowl",
    "hits": []
   }
  ],
@@ -440,11 +690,19 @@
    "hits": 0
   },
   {
-   "name": "Turkey & Sweet Potato Skillet",
+   "name": "Turkey, Sweet Potato & Black Bean Plate",
    "hits": 0
   },
   {
-   "name": "Egg White & Oatmeal Power Bowl",
+   "name": "Protein Yogurt Oat Bowl with Banana & Chia",
+   "hits": 0
+  },
+  {
+   "name": "Eggs, Turkey Ham & Toast with Banana",
+   "hits": 0
+  },
+  {
+   "name": "Beef, Quinoa & Corn Pepper Bowl",
    "hits": 0
   }
  ],
@@ -452,29 +710,28 @@
   {
    "name": "Chicken, Rice & Broccoli Bowl",
    "lines": [
-    "Chicken Breast (raw): 180g (~6.3 oz)",
-    "Brown Rice (cooked): 220g (~7.8 oz)",
-    "Broccoli (raw): 100g (~3.5 oz)",
-    "Olive Oil: 8g (~2 tsp)",
-    "Garlic (minced): 5g"
+    "Chicken Breast (raw): 170g (~6.0 oz)",
+    "White Rice (cooked): 200g (~7.1 oz)",
+    "Broccoli (steamed): 100g (~3.5 oz)",
+    "Olive Oil: 10g (~2 tsp)"
    ],
    "app": {
-    "protein": 49,
-    "carbs": 64,
+    "protein": 46,
+    "carbs": 62,
     "fat": 14,
-    "kcal": 591
+    "kcal": 580
    },
    "audit": {
-    "protein": 49.12,
-    "carbs": 57.6,
-    "fat": 15.110000000000003,
-    "kcal": 569.62
+    "protein": 46.05,
+    "carbs": 63.6,
+    "fat": 15.42,
+    "kcal": 587.4
    },
    "auditPartial": {
-    "protein": 49.12,
-    "carbs": 57.6,
-    "fat": 15.110000000000003,
-    "kcal": 569.62
+    "protein": 46.05,
+    "carbs": 63.6,
+    "fat": 15.42,
+    "kcal": 587.4
    },
    "coverage": 1,
    "auditAlt": null,
@@ -492,22 +749,22 @@
     "kcal": true
    },
    "appErr": {
-    "p": -1,
-    "c": 4,
+    "p": -4,
+    "c": 2,
     "f": -1,
-    "kcal": 16
+    "kcal": 5
    },
    "auditErr": {
-    "p": -0.8800000000000026,
-    "c": -2.3999999999999986,
-    "f": 0.11000000000000298,
-    "kcal": -5.3799999999999955
+    "p": -3.950000000000003,
+    "c": 3.6000000000000014,
+    "f": 0.41999999999999993,
+    "kcal": 12.399999999999977
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Breast (raw): 180g (~6.3 oz)",
-     "appGrams": 180,
-     "auditGrams": 180,
+     "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
      "matched": "Chicken, breast, boneless, skinless, raw",
      "lineState": "raw",
      "matchedState": "raw",
@@ -515,71 +772,71 @@
      "ambiguous": false,
      "ref": "chicken breast",
      "app": {
-      "protein": 40.545,
+      "protein": 38.2925,
       "carbs": 0,
-      "fat": 3.4812,
-      "kcal": 201.9636
+      "fat": 3.2878,
+      "kcal": 190.74339999999998
      },
      "audit": {
-      "protein": 40.5,
+      "protein": 38.25,
       "carbs": 0,
-      "fat": 4.680000000000001,
-      "kcal": 216
+      "fat": 4.42,
+      "kcal": 204
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Brown Rice (cooked): 220g (~7.8 oz)",
-     "appGrams": 220,
-     "auditGrams": 220,
-     "matched": "Rice, brown, cooked, no added fat",
+     "rawLine": "White Rice (cooked): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Rice, white, cooked, no added fat",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "brown rice",
+     "ref": "white rice",
      "app": {
-      "protein": 5.346000000000001,
-      "carbs": 56.67200000000001,
-      "fat": 2.4420000000000006,
-      "kcal": 270.6
+      "protein": 5.34,
+      "carbs": 55.98,
+      "fat": 0.56,
+      "kcal": 258
      },
      "audit": {
-      "protein": 5.720000000000001,
-      "carbs": 50.6,
-      "fat": 1.9800000000000002,
-      "kcal": 246.40000000000003
+      "protein": 5.4,
+      "carbs": 56.4,
+      "fat": 0.6,
+      "kcal": 260
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Broccoli (raw): 100g (~3.5 oz)",
+     "rawLine": "Broccoli (steamed): 100g (~3.5 oz)",
      "appGrams": 100,
      "auditGrams": 100,
-     "matched": "Broccoli, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
+     "matched": "Broccoli, fresh, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "broccoli",
      "app": {
-      "protein": 2.57,
-      "carbs": 6.27,
-      "fat": 0.34,
-      "kcal": 39
+      "protein": 2.67,
+      "carbs": 6.51,
+      "fat": 0.35,
+      "kcal": 41
      },
      "audit": {
-      "protein": 2.8,
-      "carbs": 6.6,
+      "protein": 2.4,
+      "carbs": 7.2,
       "fat": 0.4,
-      "kcal": 34
+      "kcal": 35
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 8g (~2 tsp)",
-     "appGrams": 8,
-     "auditGrams": 8,
+     "rawLine": "Olive Oil: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -589,38 +846,14 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 8,
-      "kcal": 72
+      "fat": 10,
+      "kcal": 90
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 8,
-      "kcal": 70.72
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Garlic (minced): 5g",
-     "appGrams": 5,
-     "auditGrams": 5,
-     "matched": "Garlic, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "vinegar",
-     "app": {
-      "protein": 0.331,
-      "carbs": 1.4100000000000001,
-      "fat": 0.019000000000000003,
-      "kcal": 7.15
-     },
-     "audit": {
-      "protein": 0.1,
-      "carbs": 0.4,
-      "fat": 0.05,
-      "kcal": 2.5
+      "fat": 10,
+      "kcal": 88.4
      },
      "wrongFood": false
     }
@@ -636,31 +869,31 @@
    "minorUnpriced": []
   },
   {
-   "name": "Turkey & Sweet Potato Skillet",
+   "name": "Turkey, Sweet Potato & Black Bean Plate",
    "lines": [
-    "Ground Turkey 93% Lean (raw): 160g (~5.6 oz)",
+    "Ground Turkey Breast (raw): 170g (~6.0 oz)",
     "Sweet Potato (cooked): 200g (~7.1 oz)",
-    "Black Beans (cooked): 80g (~2.8 oz)",
-    "Red Bell Pepper (raw): 60g (~2.1 oz)",
-    "Olive Oil: 5g (~1 tsp)"
+    "Black Beans (cooked): 100g (~3.5 oz)",
+    "Shredded Cheddar Cheese: 20g (~2 tbsp)",
+    "Olive Oil: 10g (~2 tsp)"
    ],
    "app": {
-    "protein": 39,
-    "carbs": 59,
-    "fat": 22,
-    "kcal": 583
+    "protein": 57,
+    "carbs": 60,
+    "fat": 21,
+    "kcal": 658
    },
    "audit": {
-    "protein": 41.64000000000001,
-    "carbs": 63.96,
-    "fat": 19.26,
-    "kcal": 588.4000000000001
+    "protein": 49.589999999999996,
+    "carbs": 65.39999999999999,
+    "fat": 31.410000000000004,
+    "kcal": 735.4
    },
    "auditPartial": {
-    "protein": 41.64000000000001,
-    "carbs": 63.96,
-    "fat": 19.26,
-    "kcal": 588.4000000000001
+    "protein": 49.589999999999996,
+    "carbs": 65.39999999999999,
+    "fat": 31.410000000000004,
+    "kcal": 735.4
    },
    "coverage": 1,
    "auditAlt": null,
@@ -669,48 +902,48 @@
     "p": false,
     "c": true,
     "f": false,
-    "kcal": true
+    "kcal": false
    },
    "auditWithin10": {
-    "p": false,
+    "p": true,
     "c": true,
     "f": false,
-    "kcal": true
+    "kcal": false
    },
    "appErr": {
-    "p": -11,
-    "c": -1,
-    "f": 7,
-    "kcal": 8
+    "p": 7,
+    "c": 0,
+    "f": 6,
+    "kcal": 83
    },
    "auditErr": {
-    "p": -8.359999999999992,
-    "c": 3.960000000000001,
-    "f": 4.260000000000002,
-    "kcal": 13.400000000000091
+    "p": -0.4100000000000037,
+    "c": 5.3999999999999915,
+    "f": 16.410000000000004,
+    "kcal": 160.39999999999998
    },
    "lineChecks": [
     {
-     "rawLine": "Ground Turkey 93% Lean (raw): 160g (~5.6 oz)",
-     "appGrams": 160,
-     "auditGrams": 160,
-     "matched": "Turkey, ground, 93% lean/ 7% fat, raw",
+     "rawLine": "Ground Turkey Breast (raw): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Turkey, ground, fat free, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "ground turkey",
      "app": {
-      "protein": 27.75,
+      "protein": 40.069,
       "carbs": 0,
-      "fat": 15.3456,
-      "kcal": 252.144
+      "fat": 3.315,
+      "kcal": 190.4
      },
      "audit": {
-      "protein": 29.92,
+      "protein": 31.79,
       "carbs": 0,
-      "fat": 13.280000000000001,
-      "kcal": 240
+      "fat": 14.110000000000001,
+      "kcal": 255
      },
      "wrongFood": false
     },
@@ -739,9 +972,9 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Black Beans (cooked): 80g (~2.8 oz)",
-     "appGrams": 80,
-     "auditGrams": 80,
+     "rawLine": "Black Beans (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
      "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
      "lineState": "cooked",
      "matchedState": "cooked",
@@ -749,47 +982,47 @@
      "ambiguous": false,
      "ref": "black beans",
      "app": {
-      "protein": 7.088,
-      "carbs": 18.968,
-      "fat": 0.43200000000000005,
-      "kcal": 105.60000000000001
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
      },
      "audit": {
-      "protein": 7.120000000000001,
-      "carbs": 18.96,
-      "fat": 0.4,
-      "kcal": 105.60000000000001
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Red Bell Pepper (raw): 60g (~2.1 oz)",
-     "appGrams": 60,
-     "auditGrams": 60,
-     "matched": "Peppers, bell, red, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
+     "rawLine": "Shredded Cheddar Cheese: 20g (~2 tbsp)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cheese, Cheddar",
+     "lineState": null,
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "bell pepper",
+     "ref": "cheddar",
      "app": {
-      "protein": 0.5373749999999999,
-      "carbs": 3.991905,
-      "fat": 0.07536,
-      "kcal": 16.1928
+      "protein": 4.66,
+      "carbs": 0.488,
+      "fat": 6.800000000000001,
+      "kcal": 81.80000000000001
      },
      "audit": {
-      "protein": 0.6,
-      "carbs": 3.5999999999999996,
-      "fat": 0.18,
-      "kcal": 18.599999999999998
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 5g (~1 tsp)",
-     "appGrams": 5,
-     "auditGrams": 5,
+     "rawLine": "Olive Oil: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -799,14 +1032,14 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 5,
-      "kcal": 45
+      "fat": 10,
+      "kcal": 90
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 5,
-      "kcal": 44.2
+      "fat": 10,
+      "kcal": 88.4
      },
      "wrongFood": false
     }
@@ -822,112 +1055,89 @@
    "minorUnpriced": []
   },
   {
-   "name": "Egg White & Oatmeal Power Bowl",
+   "name": "Protein Yogurt Oat Bowl with Banana & Chia",
    "lines": [
-    "Whole Eggs: 2 large (~100g)",
-    "Egg Whites: 150g (~5.3 oz)",
-    "Rolled Oats (dry): 50g",
-    "Banana: 100g (~3.5 oz)",
-    "Butter: 5g (~1 tsp)"
+    "Nonfat Greek Yogurt: 200g (~7.1 oz)",
+    "Rolled Oats (dry): 40g (~0.4 cup)",
+    "Banana: 100g (~1 medium)",
+    "Whey Protein Powder: 30g (~1 scoop)",
+    "Sunflower Seed Butter: 15g (~1 tbsp)",
+    "Chia Seeds: 10g (~1 tbsp)"
    ],
    "app": {
-    "protein": 36,
-    "carbs": 59,
-    "fat": 17,
-    "kcal": 543
+    "protein": 54,
+    "carbs": 67,
+    "fat": 15,
+    "kcal": 613
    },
    "audit": {
-    "protein": 36.69500000000001,
-    "carbs": 58.40500000000001,
-    "fat": 17.400000000000002,
-    "kcal": 535.35
+    "protein": 55.78,
+    "carbs": 66.50999999999999,
+    "fat": 16.295,
+    "kcal": 613.3000000000001
    },
    "auditPartial": {
-    "protein": 36.69500000000001,
-    "carbs": 58.40500000000001,
-    "fat": 17.400000000000002,
-    "kcal": 535.35
+    "protein": 55.78,
+    "carbs": 66.50999999999999,
+    "fat": 16.295,
+    "kcal": 613.3000000000001
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
-    "c": true,
-    "f": false,
+    "p": true,
+    "c": false,
+    "f": true,
     "kcal": true
    },
    "auditWithin10": {
     "p": false,
-    "c": true,
-    "f": false,
+    "c": false,
+    "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": -14,
-    "c": -1,
-    "f": 2,
-    "kcal": -32
+    "p": 4,
+    "c": 7,
+    "f": 0,
+    "kcal": 38
    },
    "auditErr": {
-    "p": -13.304999999999993,
-    "c": -1.5949999999999918,
-    "f": 2.400000000000002,
-    "kcal": -39.64999999999998
+    "p": 5.780000000000001,
+    "c": 6.509999999999991,
+    "f": 1.2950000000000017,
+    "kcal": 38.30000000000007
    },
    "lineChecks": [
     {
-     "rawLine": "Whole Eggs: 2 large (~100g)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Egg, whole, raw",
+     "rawLine": "Nonfat Greek Yogurt: 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Yogurt, Greek, nonfat milk, plain",
      "lineState": null,
-     "matchedState": "raw",
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "egg",
+     "ref": "greek yogurt nonfat",
      "app": {
-      "protein": 12.4,
-      "carbs": 0.96,
-      "fat": 9.96,
-      "kcal": 143
+      "protein": 20.6,
+      "carbs": 7.28,
+      "fat": 0.74,
+      "kcal": 118
      },
      "audit": {
-      "protein": 12.6,
-      "carbs": 0.7,
-      "fat": 9.5,
-      "kcal": 143
+      "protein": 20.6,
+      "carbs": 7.2,
+      "fat": 0.8,
+      "kcal": 118
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Egg Whites: 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Egg, white, raw, fresh",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "egg white",
-     "app": {
-      "protein": 16.35,
-      "carbs": 1.095,
-      "fat": 0.255,
-      "kcal": 78
-     },
-     "audit": {
-      "protein": 16.35,
-      "carbs": 1.0499999999999998,
-      "fat": 0.30000000000000004,
-      "kcal": 78
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Rolled Oats (dry): 50g",
-     "appGrams": 50,
-     "auditGrams": 50,
+     "rawLine": "Rolled Oats (dry): 40g (~0.4 cup)",
+     "appGrams": 40,
+     "auditGrams": 40,
      "matched": "Oats, whole grain, rolled, old fashioned",
      "lineState": "dry",
      "matchedState": null,
@@ -935,21 +1145,21 @@
      "ambiguous": false,
      "ref": "oats",
      "app": {
-      "protein": 6.748225,
-      "carbs": 34.328775,
-      "fat": 2.945,
-      "kcal": 189.433
+      "protein": 5.39858,
+      "carbs": 27.46302,
+      "fat": 2.356,
+      "kcal": 151.5464
      },
      "audit": {
-      "protein": 6.6,
-      "carbs": 33.85,
-      "fat": 3.25,
-      "kcal": 189.5
+      "protein": 5.28,
+      "carbs": 27.080000000000002,
+      "fat": 2.6,
+      "kcal": 151.6
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Banana: 100g (~3.5 oz)",
+     "rawLine": "Banana: 100g (~1 medium)",
      "appGrams": 100,
      "auditGrams": 100,
      "matched": "Banana, raw",
@@ -973,26 +1183,74 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Butter: 5g (~1 tsp)",
-     "appGrams": 5,
-     "auditGrams": 5,
-     "matched": "Butter, without salt",
+     "rawLine": "Whey Protein Powder: 30g (~1 scoop)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Nutritional powder mix, whey based, NFS",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "butter",
+     "ref": "whey",
      "app": {
-      "protein": 0.0425,
-      "carbs": 0.003,
-      "fat": 4.0555,
-      "kcal": 35.85
+      "protein": 23.438999999999997,
+      "carbs": 1.875,
+      "fat": 0.46799999999999997,
+      "kcal": 105.6
      },
      "audit": {
-      "protein": 0.045000000000000005,
-      "carbs": 0.005000000000000001,
-      "fat": 4.05,
-      "kcal": 35.85
+      "protein": 24,
+      "carbs": 2.4,
+      "fat": 1.2,
+      "kcal": 114
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sunflower Seed Butter: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Seeds, sunflower seed butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 2.592,
+      "carbs": 3.4979999999999998,
+      "fat": 8.28,
+      "kcal": 92.55
+     },
+     "audit": {
+      "protein": 3.15,
+      "carbs": 2.82,
+      "fat": 8.325,
+      "kcal": 92.1
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia Seeds: 10g (~1 tbsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     },
+     "audit": {
+      "protein": 1.6500000000000001,
+      "carbs": 4.21,
+      "fat": 3.0700000000000003,
+      "kcal": 48.6
      },
      "wrongFood": false
     }
@@ -1006,84 +1264,432 @@
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
+  },
+  {
+   "name": "Eggs, Turkey Ham & Toast with Banana",
+   "lines": [
+    "Whole Eggs (cooked): 100g (~2 large)",
+    "Egg Whites (cooked): 100g (~3 whites)",
+    "Whole Wheat Bread: 90g (~3 slices)",
+    "Deli Turkey Ham: 50g (~1.8 oz)",
+    "Banana: 100g (~1 medium)"
+   ],
+   "app": {
+    "protein": 42,
+    "carbs": 66,
+    "fat": 15,
+    "kcal": 574
+   },
+   "audit": {
+    "protein": 44.17,
+    "carbs": 64.49,
+    "fat": 14.49,
+    "kcal": 563.8
+   },
+   "auditPartial": {
+    "protein": 44.17,
+    "carbs": 64.49,
+    "fat": 14.49,
+    "kcal": 563.8
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -8,
+    "c": 6,
+    "f": 0,
+    "kcal": -1
+   },
+   "auditErr": {
+    "p": -5.829999999999998,
+    "c": 4.489999999999995,
+    "f": -0.5099999999999998,
+    "kcal": -11.200000000000045
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Whole Eggs (cooked): 100g (~2 large)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, cooked, poached",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 12.51,
+      "carbs": 0.71,
+      "fat": 9.47,
+      "kcal": 143
+     },
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.9,
+      "kcal": 147
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg Whites (cooked): 100g (~3 whites)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 10.67,
+      "carbs": 2.35,
+      "fat": 0,
+      "kcal": 52
+     },
+     "audit": {
+      "protein": 10.9,
+      "carbs": 0.7,
+      "fat": 0.2,
+      "kcal": 52
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Wheat Bread: 90g (~3 slices)",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Bread, whole wheat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whole wheat bread",
+     "app": {
+      "protein": 11.07,
+      "carbs": 38.79,
+      "fat": 3.195,
+      "kcal": 228.6
+     },
+     "audit": {
+      "protein": 11.07,
+      "carbs": 38.79,
+      "fat": 3.24,
+      "kcal": 226.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Deli Turkey Ham: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Turkey ham, prepackaged or deli, luncheon meat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast deli",
+     "app": {
+      "protein": 7.405,
+      "carbs": 1.1,
+      "fat": 1.885,
+      "kcal": 53
+     },
+     "audit": {
+      "protein": 8.5,
+      "carbs": 1.5,
+      "fat": 0.85,
+      "kcal": 49
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 100g (~1 medium)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Beef, Quinoa & Corn Pepper Bowl",
+   "lines": [
+    "Lean Ground Beef 93% (raw): 200g (~7.1 oz)",
+    "Quinoa (cooked): 180g (~6.3 oz)",
+    "Corn Kernels: 80g (~0.5 cup)",
+    "Bell Pepper: 100g (~1 medium)"
+   ],
+   "app": {
+    "protein": 53,
+    "carbs": 57,
+    "fat": 19,
+    "kcal": 605
+   },
+   "audit": {
+    "protein": 53.44,
+    "carbs": 61.14,
+    "fat": 18.92,
+    "kcal": 627.8
+   },
+   "auditPartial": {
+    "protein": 53.44,
+    "carbs": 61.14,
+    "fat": 18.92,
+    "kcal": 627.8
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": -3,
+    "f": 4,
+    "kcal": 30
+   },
+   "auditErr": {
+    "p": 3.4399999999999977,
+    "c": 1.1400000000000006,
+    "f": 3.9200000000000017,
+    "kcal": 52.799999999999955
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lean Ground Beef 93% (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 41.7,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     "audit": {
+      "protein": 41.8,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa (cooked): 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 7.920000000000001,
+      "carbs": 38.34,
+      "fat": 3.456,
+      "kcal": 216
+     },
+     "audit": {
+      "protein": 7.920000000000001,
+      "carbs": 38.34,
+      "fat": 3.42,
+      "kcal": 216
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Corn Kernels: 80g (~0.5 cup)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Corn, sweet, yellow and white kernels,  fresh, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "corn",
+     "app": {
+      "protein": 2.2315,
+      "carbs": 11.7517,
+      "fat": 1.3008,
+      "kcal": 58.28640000000001
+     },
+     "audit": {
+      "protein": 2.72,
+      "carbs": 16.8,
+      "fat": 1.2000000000000002,
+      "kcal": 76.80000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Bell Pepper: 100g (~1 medium)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Peppers, bell, red, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": {
+      "protein": 0.895625,
+      "carbs": 6.653175,
+      "fat": 0.1256,
+      "kcal": 26.988
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 6,
+      "fat": 0.3,
+      "kcal": 31
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
   }
  ],
  "clarkKent": [],
- "grade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 4,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Minimal seasoning—could add a sauce or herbs (e.g., soy-free teriyaki, lemon, chili flakes) for more flavor."
-     },
-     {
-      "severity": "LOW",
-      "text": "180g raw chicken is on the higher end for one portion; could trim slightly if protein target is hit without it."
-     }
-    ]
-   }
-  ]
- },
  "rawGrade": {
   "options": [
    {
     "index": 0,
     "realDish": 5,
-    "portions": 4,
+    "portions": 5,
     "appetizing": 4,
     "slotFit": 5,
-    "overall": 5,
+    "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "No salt/pepper or sauce mentioned; could be bland without seasoning beyond garlic."
+      "text": "No seasoning or sauce specified beyond olive oil; could be bland."
      }
     ]
    },
    {
     "index": 1,
     "realDish": 5,
-    "portions": 4,
-    "appetizing": 4,
-    "slotFit": 4,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Needs a spice blend or sauce (cumin, chili) to avoid tasting flat."
-     },
-     {
-      "severity": "LOW",
-      "text": "Protein may land slightly under the 50g target given lean turkey and bean content."
-     }
-    ]
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
    },
    {
     "index": 2,
     "realDish": 4,
-    "portions": 3,
+    "portions": 4,
     "appetizing": 3,
-    "slotFit": 3,
-    "overall": 3,
+    "slotFit": 5,
+    "overall": 4,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "Protein likely falls short of the 50g target (whole eggs + egg whites + oats + banana typically yield ~35-38g protein)."
+      "text": "Combining whey protein powder with Greek yogurt is a redundant protein source and can make texture pasty/chalky."
      },
      {
       "severity": "LOW",
-      "text": "No seasoning (cinnamon, vanilla, salt) mentioned, risking a bland bowl."
+      "text": "Raw rolled oats mixed into yogurt without soaking time may be gritty."
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "3 slices of bread plus a banana pushes carbs noticeably above the 60g target."
      },
      {
       "severity": "LOW",
-      "text": "Combining 2 whole eggs with 150g egg whites is a lot of egg volume for one sitting, slightly unusual texture-wise."
+      "text": "No fat/spread (butter, avocado) mentioned, making the plate a bit dry."
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No sauce or seasoning (e.g., salsa, lime) included, risking a dry/bland bowl."
+     },
+     {
+      "severity": "LOW",
+      "text": "200g raw beef is a hearty portion; could be slightly reduced for better balance."
      }
     ]
    }

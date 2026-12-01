@@ -81,27 +81,29 @@
      "hits": []
     },
     {
-     "name": "Chicken, Sweet Potato & Apple Breakfast Hash",
+     "name": "Shrimp & Egg Breakfast Scramble with Potatoes",
      "source": "library",
-     "key": "t:b_chicken_sweet_potato_apple_hash",
+     "key": "t:b_shrimp_egg_scramble_potatoes",
      "lines": [
-      "Preparation: Dice the chicken breast, sweet potato, and apple, and cook them in a skillet with olive oil until the potato is tender.",
-      "Chicken Breast (Raw): 132g (~4.7 oz)",
-      "Sweet Potato (Raw): 230g",
-      "Apple: 223g",
-      "Olive Oil: 2.2 tsp"
+      "Preparation: Roast the diced potatoes in olive oil until crisp. Sauté the shrimp and spinach, then scramble in the whole eggs. Serve with mixed berries.",
+      "Shrimp (Raw): 61g (~2.2 oz)",
+      "Whole Eggs: 2 large",
+      "Russet Potatoes (Raw): 300g",
+      "Fresh Spinach: 40g",
+      "Olive Oil: 0.7 tsp",
+      "Mixed Berries: 171g"
      ],
      "macros": {
       "protein": 34,
       "carbs": 77,
-      "fat": 14,
-      "kcal": 571
+      "fat": 13,
+      "kcal": 563
      },
      "audit": {
-      "protein": 34.049,
-      "carbs": 77.00399999999999,
-      "fat": 14.108,
-      "kcal": 560.56
+      "protein": 33.389,
+      "carbs": 73.45,
+      "fat": 13.949,
+      "kcal": 543.65
      },
      "hits": []
     }
@@ -123,7 +125,7 @@
      "source": "library",
      "key": "t:l_turkey_quinoa_broccoli_bowl",
      "lines": [
-      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil.",
+      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil. Use certified gluten-free quinoa.",
       "Turkey Breast: 65g (~2.3 oz)",
       "Quinoa (Dry): 105g",
       "Broccoli Florets: 150g",
@@ -262,7 +264,7 @@
      "source": "library",
      "key": "t:l_citrus_shrimp_quinoa",
      "lines": [
-      "Preparation: Boil quinoa and let cool. Sauté shrimp in a pan. Segment grapefruit and toss everything with chopped asparagus and olive oil.",
+      "Preparation: Boil quinoa and let cool. Sauté shrimp in a pan. Segment grapefruit and toss everything with chopped asparagus and olive oil. Use certified gluten-free quinoa.",
       "Raw Shrimp: 89g (~3.1 oz)",
       "Quinoa (Dry): 76g",
       "Grapefruit: 300g",
@@ -385,7 +387,7 @@
      "source": "library",
      "key": "t:l_sirloin_quinoa_slaw",
      "lines": [
-      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with vinegar.",
+      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with vinegar. Use certified gluten-free quinoa.",
       "Top Sirloin (Raw): 73g (~2.6 oz)",
       "Quinoa (Dry): 120g",
       "Green Cabbage (Shredded): 100g",
@@ -601,7 +603,7 @@
      "source": "library",
      "key": "t:l_turkey_quinoa_broccoli_bowl",
      "lines": [
-      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil.",
+      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil. Use certified gluten-free quinoa.",
       "Turkey Breast: 98g (~3.5 oz)",
       "Quinoa (Dry): 52g",
       "Broccoli Florets: 150g",
@@ -803,7 +805,7 @@
      "source": "library",
      "key": "t:l_sirloin_quinoa_slaw",
      "lines": [
-      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with olive oil and vinegar.",
+      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with olive oil and vinegar. Use certified gluten-free quinoa.",
       "Top Sirloin (Raw): 108g (~3.8 oz)",
       "Quinoa (Dry): 50g",
       "Green Cabbage (Shredded): 100g",
@@ -918,7 +920,7 @@
      "source": "library",
      "key": "t:l_citrus_shrimp_quinoa",
      "lines": [
-      "Preparation: Boil quinoa and let cool. Sauté shrimp in a pan. Segment grapefruit and toss everything with chopped asparagus and olive oil.",
+      "Preparation: Boil quinoa and let cool. Sauté shrimp in a pan. Segment grapefruit and toss everything with chopped asparagus and olive oil. Use certified gluten-free quinoa.",
       "Raw Shrimp: 134g (~4.7 oz)",
       "Quinoa (Dry): 40g",
       "Grapefruit: 227g",
@@ -1177,16 +1179,16 @@
     "featured": {
      "protein": 200,
      "carbs": 461,
-     "fat": 75,
-     "kcal": 3325
+     "fat": 74,
+     "kcal": 3317
     },
     "featuredAudit": {
-     "protein": 202.04899999999998,
-     "carbs": 463.515,
-     "fat": 74.489,
-     "kcal": 3324.3600000000006
+     "protein": 201.389,
+     "carbs": 459.961,
+     "fat": 74.33,
+     "kcal": 3307.4500000000007
     },
-    "kcalPct": 0.004531722054380665,
+    "kcalPct": 0.0021148036253776435,
     "proteinPct": 0,
     "emptyMeals": 0,
     "shortMeals": 1
@@ -1224,19 +1226,19 @@
      "fats": 74
     },
     "featured": {
-     "protein": 206,
-     "carbs": 484,
-     "fat": 72,
-     "kcal": 3414
+     "protein": 205,
+     "carbs": 481,
+     "fat": 74,
+     "kcal": 3415
     },
     "featuredAudit": {
-     "protein": 206.42499999999998,
-     "carbs": 486.29,
-     "fat": 71.26299999999999,
-     "kcal": 3414.6600000000003
+     "protein": 205.88899999999998,
+     "carbs": 483.17900000000003,
+     "fat": 73.62299999999999,
+     "kcal": 3396.65
     },
-    "kcalPct": 0.03141993957703928,
-    "proteinPct": 0.03,
+    "kcalPct": 0.03172205438066465,
+    "proteinPct": 0.025,
     "emptyMeals": 0,
     "shortMeals": 1
    },
@@ -1384,15 +1386,15 @@
      "protein": 207,
      "carbs": 272,
      "fat": 88,
-     "kcal": 2705
+     "kcal": 2707
     },
     "featuredAudit": {
-     "protein": 204.822,
-     "carbs": 274.968,
-     "fat": 85.122,
-     "kcal": 2679.6000000000004
+     "protein": 204.039,
+     "carbs": 273.465,
+     "fat": 85.94399999999999,
+     "kcal": 2674.6400000000003
     },
-    "kcalPct": 0.03600153198008426,
+    "kcalPct": 0.036767522022213714,
     "proteinPct": 0.035,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -1409,12 +1411,12 @@
     },
     "featured": {
      "protein": 205,
-     "carbs": 260,
+     "carbs": 261,
      "fat": 86,
-     "kcal": 2650
+     "kcal": 2653
     },
     "featuredAudit": null,
-    "kcalPct": 0.01493680582152432,
+    "kcalPct": 0.0160857908847185,
     "proteinPct": 0.025,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -1456,7 +1458,7 @@
     "options": [
      "t:b_white_fish_scramble_toast",
      "t:b_cherry_oats",
-     "t:b_chicken_sweet_potato_apple_hash"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -1520,7 +1522,7 @@
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_salmon_eggs_avocado",
-     "t:b_kiwi_raspberry_yogurt"
+     "t:b_salmon_egg_potato_hash"
     ]
    },
    {
@@ -1584,7 +1586,7 @@
     "options": [
      "t:b_white_fish_scramble_toast",
      "t:b_cherry_oats",
-     "t:b_chicken_thigh_rice_bowl"
+     "t:b_chicken_sweet_potato_apple_hash"
     ]
    },
    {
@@ -1645,11 +1647,11 @@
     "date": "2026-12-02",
     "bucket": "train",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_chicken_sweet_potato_apple_hash",
+    "featured": "t:b_shrimp_egg_scramble_potatoes",
     "options": [
      "t:b_white_fish_scramble_toast",
      "t:b_cherry_oats",
-     "t:b_chicken_sweet_potato_apple_hash"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -1714,7 +1716,7 @@
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_salmon_eggs_avocado",
-     "t:b_kiwi_raspberry_yogurt"
+     "t:b_salmon_egg_potato_hash"
     ]
    },
    {
@@ -1775,11 +1777,11 @@
     "date": "2026-12-04",
     "bucket": "train",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_chicken_thigh_rice_bowl",
+    "featured": "t:b_chicken_sweet_potato_apple_hash",
     "options": [
      "t:b_white_fish_scramble_toast",
      "t:b_cherry_oats",
-     "t:b_chicken_thigh_rice_bowl"
+     "t:b_chicken_sweet_potato_apple_hash"
     ]
    },
    {
@@ -1843,7 +1845,7 @@
     "options": [
      "t:b_white_fish_scramble_toast",
      "t:b_cherry_oats",
-     "t:b_chicken_sweet_potato_apple_hash"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -1973,7 +1975,7 @@
     "options": [
      "t:b_salmon_eggs_avocado",
      "t:b_white_fish_scramble_toast",
-     "t:b_chicken_sweet_potato_hash"
+     "t:b_salmon_egg_potato_hash"
     ]
    },
    {
@@ -2039,7 +2041,7 @@
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_white_fish_scramble_toast",
-     "t:b_cottage_cheese_walnut_berry_bowl"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -2167,11 +2169,11 @@
     "date": "2026-12-03",
     "bucket": "rest",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_chicken_sweet_potato_hash",
+    "featured": "t:b_salmon_egg_potato_hash",
     "options": [
      "t:b_salmon_eggs_avocado",
      "t:b_white_fish_scramble_toast",
-     "t:b_chicken_sweet_potato_hash"
+     "t:b_salmon_egg_potato_hash"
     ]
    },
    {
@@ -2233,11 +2235,11 @@
     "date": "2026-12-04",
     "bucket": "rest",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_cottage_cheese_walnut_berry_bowl",
+    "featured": "t:b_shrimp_egg_scramble_potatoes",
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_white_fish_scramble_toast",
-     "t:b_cottage_cheese_walnut_berry_bowl"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -2362,10 +2364,10 @@
     ]
    }
   ],
-  "distinctFeatured": 29,
+  "distinctFeatured": 28,
   "featuredSlots": 84,
   "maxSameFeatured": 6,
-  "distinctOffered": 31,
+  "distinctOffered": 29,
   "offeredSlots": 241,
   "sameFeaturedConsecutive": 2,
   "violations": [],
@@ -2378,7 +2380,7 @@
   "mismatches": []
  },
  "weekGrocery": {
-  "items": 46,
+  "items": 44,
   "unstructured": [],
   "splitUnstructured": [],
   "mismatches": []
@@ -2387,67 +2389,53 @@
  "youthWording": [],
  "usage": {
   "calls": 1,
-  "inputTokens": 6862,
-  "outputTokens": 9548,
-  "costUsd": 0.109204,
-  "ms": 78423
+  "inputTokens": 6993,
+  "outputTokens": 11678,
+  "costUsd": 0.130766,
+  "ms": 105314
  },
- "ms": 78789,
+ "ms": 105818,
  "grade": {
   "options": [
    {
     "index": 0,
-    "realDish": 4,
-    "portions": 2,
+    "realDish": 3,
+    "portions": 3,
     "appetizing": 3,
-    "slotFit": 4,
+    "slotFit": 3,
     "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "19g liquid egg whites is far too small to be called a 'scramble' (less than one egg white's worth)."
+      "text": "19g liquid egg whites is a negligible amount (well under one egg white) for a 'scramble'"
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "3 slices of sourdough is a large bread portion for one meal"
      },
      {
       "severity": "LOW",
-      "text": "3 slices of sourdough is a large bread portion for one meal."
+      "text": "Cod as a breakfast protein is an unusual choice for most clients"
      }
     ]
    },
    {
     "index": 1,
     "realDish": 5,
-    "portions": 3,
+    "portions": 4,
     "appetizing": 5,
     "slotFit": 5,
-    "overall": 4,
+    "overall": 5,
     "issues": [
      {
-      "severity": "MEDIUM",
-      "text": "25g chia seeds is roughly double a normal serving, adding a large unaccounted fiber/fat load."
+      "severity": "LOW",
+      "text": "25g chia seeds is on the high side, adding significant fat/fiber that could cause GI discomfort"
      }
     ]
    },
    {
     "index": 2,
-    "realDish": 4,
-    "portions": 3,
-    "appetizing": 4,
-    "slotFit": 3,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "223g apple (~2 medium apples) is an oversized single-food portion for one meal."
-     },
-     {
-      "severity": "LOW",
-      "text": "Chicken breast as a breakfast protein is somewhat atypical, though workable for this client style."
-     }
-    ]
-   },
-   {
-    "index": 3,
-    "realDish": 4,
+    "realDish": 3,
     "portions": 2,
     "appetizing": 3,
     "slotFit": 3,
@@ -2455,25 +2443,43 @@
     "issues": [
      {
       "severity": "HIGH",
-      "text": "105g dry quinoa (~370g cooked) is an excessive single-meal carb portion."
+      "text": "300g raw russet potatoes (~2/3 lb) is an excessive single-meal carb portion"
      },
      {
+      "severity": "LOW",
+      "text": "Shrimp, eggs, potatoes, spinach, and berries together make a very large, eclectic breakfast plate"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
       "severity": "MEDIUM",
-      "text": "Only 65g turkey breast is too small relative to the large quinoa portion, unbalancing the 'power bowl'."
+      "text": "105g dry quinoa (~370g cooked) is a very large carb portion relative to only 65g turkey protein"
+     },
+     {
+      "severity": "LOW",
+      "text": "No seasoning or sauce beyond olive oil; may taste bland"
      }
     ]
    },
    {
     "index": 4,
     "realDish": 4,
-    "portions": 3,
+    "portions": 4,
     "appetizing": 4,
     "slotFit": 4,
-    "overall": 3,
+    "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "Rice and sweet potato together is a redundant double-starch combination."
+      "text": "Rice and sweet potato together is a double-starch combo, slightly unusual pairing"
      }
     ]
    },
@@ -2484,14 +2490,19 @@
     "appetizing": 4,
     "slotFit": 5,
     "overall": 4,
-    "issues": []
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Could use a sauce beyond oil/garlic for more flavor depth"
+     }
+    ]
    },
    {
     "index": 6,
-    "realDish": 5,
+    "realDish": 4,
     "portions": 4,
     "appetizing": 4,
-    "slotFit": 5,
+    "slotFit": 4,
     "overall": 4,
     "issues": []
    },
@@ -2501,52 +2512,56 @@
     "portions": 3,
     "appetizing": 4,
     "slotFit": 4,
-    "overall": 3,
+    "overall": 4,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "270g raw sweet potato is a large single-meal starch portion."
+      "text": "270g raw sweet potato is a large starch portion for a single meal"
      }
     ]
    },
    {
     "index": 8,
-    "realDish": 4,
-    "portions": 2,
+    "realDish": 3,
+    "portions": 3,
     "appetizing": 3,
     "slotFit": 3,
     "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "300g grapefruit segments is an unusually large single-meal fruit portion (nearly two whole grapefruits)."
+      "text": "300g grapefruit (~2 whole fruits) is a very large, tart portion for one meal"
+     },
+     {
+      "severity": "LOW",
+      "text": "Shrimp, asparagus, and grapefruit may need more seasoning to unify flavors"
      }
     ]
    },
    {
     "index": 9,
-    "realDish": 5,
+    "realDish": 4,
     "portions": 4,
     "appetizing": 4,
-    "slotFit": 5,
+    "slotFit": 4,
     "overall": 4,
     "issues": []
    },
    {
     "index": 10,
-    "realDish": 3,
+    "realDish": 4,
     "portions": 2,
     "appetizing": 3,
-    "slotFit": 3,
-    "overall": 2,
+    "slotFit": 4,
+    "overall": 3,
     "issues": [
      {
-      "severity": "HIGH",
-      "text": "39g raw beef is a negligible protein portion, inconsistent with the dish name and reliance on beans for protein."
+      "severity": "MEDIUM",
+      "text": "39g ground beef is a trivial amount, more garnish than main protein"
      },
      {
       "severity": "MEDIUM",
-      "text": "228g cooked black beans is a large portion that may cause GI discomfort."
+      "text": "228g black beans is an oversized portion, well beyond a typical serving"
      }
     ]
    },
@@ -2554,17 +2569,13 @@
     "index": 11,
     "realDish": 4,
     "portions": 2,
-    "appetizing": 3,
-    "slotFit": 3,
-    "overall": 2,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 3,
     "issues": [
      {
       "severity": "HIGH",
-      "text": "300g apple (~3 medium apples) is an excessive single-food fruit portion for one meal."
-     },
-     {
-      "severity": "LOW",
-      "text": "Apple inside a turkey wrap is an unusual flavor pairing but workable."
+      "text": "300g apple (~2 whole apples) is excessive for one wrap filling"
      }
     ]
    },
@@ -2572,20 +2583,24 @@
     "index": 12,
     "realDish": 4,
     "portions": 3,
-    "appetizing": 4,
+    "appetizing": 3,
     "slotFit": 4,
     "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "120g dry quinoa (~420g cooked) is very large relative to only 73g of protein source."
+      "text": "120g dry quinoa is a large carb load relative to only 73g raw sirloin"
+     },
+     {
+      "severity": "LOW",
+      "text": "Slaw dressed with vinegar only, no oil, may taste sharp/thin"
      }
     ]
    },
    {
     "index": 13,
     "realDish": 5,
-    "portions": 4,
+    "portions": 5,
     "appetizing": 5,
     "slotFit": 5,
     "overall": 5,
@@ -2601,34 +2616,38 @@
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "No oil or dressing specified for the spinach-plum salad, risking a bland dish."
+      "text": "278g raw potatoes is a large starchy side for one dinner"
      },
      {
-      "severity": "LOW",
-      "text": "278g raw potato is a sizeable starch portion."
+      "severity": "MEDIUM",
+      "text": "No oil, dressing, or seasoning mentioned, risking a bland plate"
      }
     ]
    },
    {
     "index": 15,
-    "realDish": 5,
+    "realDish": 4,
     "portions": 4,
     "appetizing": 4,
-    "slotFit": 5,
+    "slotFit": 4,
     "overall": 4,
     "issues": []
    },
    {
     "index": 16,
     "realDish": 4,
-    "portions": 3,
+    "portions": 4,
     "appetizing": 4,
     "slotFit": 4,
-    "overall": 3,
+    "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "2.9 tsp (~14g) olive oil is a high added-fat amount for this dish."
+      "text": "Fish at breakfast remains an unusual choice for many palates"
+     },
+     {
+      "severity": "LOW",
+      "text": "2.9 tsp olive oil adds notable fat for a scramble-style dish"
      }
     ]
    },
@@ -2636,13 +2655,13 @@
     "index": 17,
     "realDish": 4,
     "portions": 3,
-    "appetizing": 3,
+    "appetizing": 4,
     "slotFit": 4,
-    "overall": 3,
+    "overall": 4,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "213g liquid egg whites (~7 egg whites) is a large volume for one wrap, risking a watery texture."
+      "text": "213g liquid egg whites (~7-8 whites) is a very large volume to fit in one wrap, texture may suffer"
      }
     ]
    },
@@ -2651,48 +2670,53 @@
     "realDish": 4,
     "portions": 4,
     "appetizing": 4,
-    "slotFit": 3,
+    "slotFit": 4,
     "overall": 4,
-    "issues": []
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No seasoning beyond oil mentioned; herbs/cinnamon would improve cohesion"
+     }
+    ]
    },
    {
     "index": 19,
-    "realDish": 5,
+    "realDish": 4,
     "portions": 4,
     "appetizing": 4,
-    "slotFit": 5,
+    "slotFit": 4,
     "overall": 4,
     "issues": []
    },
    {
     "index": 20,
     "realDish": 4,
-    "portions": 3,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
+   },
+   {
+    "index": 21,
+    "realDish": 3,
+    "portions": 4,
     "appetizing": 4,
     "slotFit": 4,
     "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "214g raw sweet potato is a sizeable portion but plausible on a high-carb day."
+      "text": "Serving a stir-fry over potatoes rather than rice is an unusual, heavy pairing"
      }
     ]
    },
    {
-    "index": 21,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 4,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": []
-   },
-   {
     "index": 22,
-    "realDish": 5,
+    "realDish": 4,
     "portions": 4,
     "appetizing": 4,
-    "slotFit": 5,
+    "slotFit": 4,
     "overall": 4,
     "issues": []
    },
@@ -2707,34 +2731,34 @@
    },
    {
     "index": 24,
-    "realDish": 5,
+    "realDish": 4,
     "portions": 4,
     "appetizing": 4,
-    "slotFit": 5,
+    "slotFit": 4,
     "overall": 4,
     "issues": []
    },
    {
     "index": 25,
-    "realDish": 5,
+    "realDish": 4,
     "portions": 4,
     "appetizing": 4,
-    "slotFit": 5,
+    "slotFit": 4,
     "overall": 4,
     "issues": []
    },
    {
     "index": 26,
-    "realDish": 5,
+    "realDish": 4,
     "portions": 4,
     "appetizing": 4,
-    "slotFit": 5,
+    "slotFit": 4,
     "overall": 4,
     "issues": []
    },
    {
     "index": 27,
-    "realDish": 5,
+    "realDish": 4,
     "portions": 4,
     "appetizing": 4,
     "slotFit": 4,
@@ -2744,20 +2768,15 @@
    {
     "index": 28,
     "realDish": 4,
-    "portions": 3,
+    "portions": 4,
     "appetizing": 4,
     "slotFit": 4,
     "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "214g raw sweet potato is on the larger side for a single serving."
-     }
-    ]
+    "issues": []
    },
    {
     "index": 29,
-    "realDish": 5,
+    "realDish": 4,
     "portions": 4,
     "appetizing": 4,
     "slotFit": 4,
@@ -2766,15 +2785,15 @@
    },
    {
     "index": 30,
-    "realDish": 4,
+    "realDish": 3,
     "portions": 3,
     "appetizing": 3,
-    "slotFit": 3,
+    "slotFit": 4,
     "overall": 3,
     "issues": [
      {
-      "severity": "MEDIUM",
-      "text": "227g grapefruit is still a large fruit portion for a salad component."
+      "severity": "LOW",
+      "text": "227g grapefruit is still a sizeable, tart portion that may overwhelm the dish"
      }
     ]
    },
@@ -2788,35 +2807,35 @@
     "issues": [
      {
       "severity": "HIGH",
-      "text": "'Raw Shrimp Booster' ingredient is inconsistent with the described salmon & mango salsa dish and prep instructions never mention shrimp, suggesting a data error."
+      "text": "'Raw Shrimp Booster' ingredient is not mentioned in the prep steps or dish name, making the recipe incoherent"
      },
      {
-      "severity": "MEDIUM",
-      "text": "Zucchini listed as an unprepped 'side' feels disjointed from the tropical concept."
+      "severity": "LOW",
+      "text": "Zucchini side is listed with no seasoning or oil, likely bland"
      }
     ]
    },
    {
     "index": 32,
     "realDish": 4,
-    "portions": 3,
+    "portions": 4,
     "appetizing": 3,
     "slotFit": 4,
-    "overall": 3,
+    "overall": 4,
     "issues": [
      {
-      "severity": "MEDIUM",
-      "text": "No oil or dressing specified for the spinach-plum salad, lacking seasoning for an appetizing finish."
+      "severity": "LOW",
+      "text": "No dressing or oil mentioned for the salad, may taste dry"
      }
     ]
    },
    {
     "index": 33,
-    "realDish": 5,
+    "realDish": 4,
     "portions": 4,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
     "issues": []
    }
   ]

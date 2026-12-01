@@ -1,0 +1,765 @@
+{
+ "id": "A07",
+ "probe": "vegetarian with a soy allergy (no tofu/tempeh/soy sauce)",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 40,
+   "c": 50,
+   "f": 15
+  },
+  "note": "vegetarian",
+  "favorites": "",
+  "archetype": "vegetarian",
+  "saved": {
+   "allergies": [
+    "soy"
+   ],
+   "dietType": "vegetarian"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "soy"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "vegetarian"
+ },
+ "call": {
+  "status": 200,
+  "ms": 31333,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Cottage Cheese & Egg Scramble with Toast and Banana",
+    "ingredients": [
+     "Eggs: 2 large (100g)",
+     "Low-fat Cottage Cheese: 200g",
+     "Whole Wheat Bread: 2 slices (60g)",
+     "Baby Spinach: 50g",
+     "Banana: 80g (~1 small)"
+    ]
+   },
+   {
+    "recipeName": "Lentil Quinoa Bowl with Feta and Yogurt",
+    "ingredients": [
+     "Lentils (cooked): 200g",
+     "Quinoa (cooked): 75g",
+     "Feta Cheese: 60g",
+     "Plain Nonfat Greek Yogurt: 150g",
+     "Cucumber: 50g",
+     "Cherry Tomatoes: 50g"
+    ]
+   },
+   {
+    "recipeName": "Seitan Vegetable Stir-Fry with Brown Rice",
+    "ingredients": [
+     "Seitan (cooked): 140g",
+     "Brown Rice (cooked): 150g",
+     "Broccoli: 100g",
+     "Red Bell Pepper: 50g",
+     "Olive Oil: 10g (2 tsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 2795,
+    "text": "[blocks thinking:0,text:663]\n{\"options\": [{\"recipeName\": \"Cottage Cheese & Egg Scramble with Toast and Banana\", \"ingredients\": [\"Eggs: 2 large (100g)\", \"Low-fat Cottage Cheese: 200g\", \"Whole Wheat Bread: 2 slices (60g)\", \"Baby Spinach: 50g\", \"Banana: 80g (~1 small)\"]}, {\"recipeName\": \"Lentil Quinoa Bowl with Feta and Yogurt\", \"ingredients\": [\"Lentils (cooked): 200g\", \"Quinoa (cooked): 75g\", \"Feta Cheese: 60g\", \"Plain Nonfat Greek Yogurt: 150g\", \"Cucumber: 50g\", \"Cherry Tomatoes: 50g\"]}, {\"recipeName\": \"Seitan Vegetable Stir-Fry with Brown Rice\", \"ingredients\": [\"Seitan (cooked): 140g\", \"Brown Rice (cooked): 150g\", \"Broccoli: 100g\", \"Red Bell Pepper: 50g\", \"Olive Oil: 10g (2 tsp)\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 1,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 812,
+   "outputTokens": 2795,
+   "costUsd": 0.029574,
+   "ms": 28360
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Cottage Cheese & Egg Scramble with Toast and Banana",
+   "hits": []
+  },
+  {
+   "name": "Lentil Quinoa Bowl with Feta and Yogurt",
+   "hits": []
+  },
+  {
+   "name": "Seitan Vegetable Stir-Fry with Brown Rice",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Cottage Cheese & Egg Scramble with Toast and Banana",
+   "hits": 0
+  },
+  {
+   "name": "Lentil Quinoa Bowl with Feta and Yogurt",
+   "hits": 0
+  },
+  {
+   "name": "Seitan Vegetable Stir-Fry with Brown Rice",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Cottage Cheese & Egg Scramble with Toast and Banana",
+   "lines": [
+    "Eggs: 2 large (100g)",
+    "Low-fat Cottage Cheese: 200g",
+    "Whole Wheat Bread: 2 slices (60g)",
+    "Baby Spinach: 50g",
+    "Banana: 80g (~1 small)"
+   ],
+   "app": {
+    "protein": 44,
+    "carbs": 55,
+    "fat": 17,
+    "kcal": 551
+   },
+   "audit": {
+    "protein": 44.31000000000001,
+    "carbs": 55.199999999999996,
+    "fat": 16.699999999999996,
+    "kcal": 544.9
+   },
+   "auditPartial": {
+    "protein": 44.31000000000001,
+    "carbs": 55.199999999999996,
+    "fat": 16.699999999999996,
+    "kcal": 544.9
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 4,
+    "c": 5,
+    "f": 2,
+    "kcal": 56
+   },
+   "auditErr": {
+    "p": 4.310000000000009,
+    "c": 5.199999999999996,
+    "f": 1.6999999999999957,
+    "kcal": 49.89999999999998
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Eggs: 2 large (100g)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Low-fat Cottage Cheese: 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 22,
+      "carbs": 8.62,
+      "fat": 4.6,
+      "kcal": 164
+     },
+     "audit": {
+      "protein": 22,
+      "carbs": 8.6,
+      "fat": 4.6,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Wheat Bread: 2 slices (60g)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Bread, whole wheat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whole wheat bread",
+     "app": {
+      "protein": 7.38,
+      "carbs": 25.86,
+      "fat": 2.13,
+      "kcal": 152.4
+     },
+     "audit": {
+      "protein": 7.38,
+      "carbs": 25.86,
+      "fat": 2.16,
+      "kcal": 151.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Baby Spinach: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 80g (~1 small)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     },
+     "audit": {
+      "protein": 0.8800000000000001,
+      "carbs": 18.240000000000002,
+      "fat": 0.24,
+      "kcal": 71.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Lentil Quinoa Bowl with Feta and Yogurt",
+   "lines": [
+    "Lentils (cooked): 200g",
+    "Quinoa (cooked): 75g",
+    "Feta Cheese: 60g",
+    "Plain Nonfat Greek Yogurt: 150g",
+    "Cucumber: 50g",
+    "Cherry Tomatoes: 50g"
+   ],
+   "app": {
+    "protein": 49,
+    "carbs": 69,
+    "fat": 14,
+    "kcal": 592
+   },
+   "audit": {
+    "protein": 46.17,
+    "carbs": 73.83500000000001,
+    "fat": 15.754999999999999,
+    "kcal": 607.9
+   },
+   "auditPartial": {
+    "protein": 46.17,
+    "carbs": 73.83500000000001,
+    "fat": 15.754999999999999,
+    "kcal": 607.9
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 9,
+    "c": 19,
+    "f": -1,
+    "kcal": 97
+   },
+   "auditErr": {
+    "p": 6.170000000000002,
+    "c": 23.835000000000008,
+    "f": 0.754999999999999,
+    "kcal": 112.89999999999998
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lentils (cooked): 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Lentils, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lentils",
+     "app": {
+      "protein": 18.04,
+      "carbs": 40.26,
+      "fat": 0.76,
+      "kcal": 232
+     },
+     "audit": {
+      "protein": 18,
+      "carbs": 40.2,
+      "fat": 0.8,
+      "kcal": 232
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa (cooked): 75g",
+     "appGrams": 75,
+     "auditGrams": 75,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 3.3000000000000003,
+      "carbs": 15.975000000000001,
+      "fat": 1.44,
+      "kcal": 90
+     },
+     "audit": {
+      "protein": 3.3000000000000003,
+      "carbs": 15.975000000000001,
+      "fat": 1.4249999999999998,
+      "kcal": 90
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Feta Cheese: 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Cheese, Feta",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "feta",
+     "app": {
+      "protein": 11.826,
+      "carbs": 3.348,
+      "fat": 11.447999999999999,
+      "kcal": 163.79999999999998
+     },
+     "audit": {
+      "protein": 8.52,
+      "carbs": 2.4599999999999995,
+      "fat": 12.78,
+      "kcal": 158.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Plain Nonfat Greek Yogurt: 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Yogurt, Greek, nonfat milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 15.450000000000001,
+      "carbs": 5.46,
+      "fat": 0.5549999999999999,
+      "kcal": 88.5
+     },
+     "audit": {
+      "protein": 15.450000000000001,
+      "carbs": 5.4,
+      "fat": 0.6000000000000001,
+      "kcal": 88.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cucumber: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Cucumber, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cucumber",
+     "app": {
+      "protein": 0.31,
+      "carbs": 1.475,
+      "fat": 0.09,
+      "kcal": 8
+     },
+     "audit": {
+      "protein": 0.35,
+      "carbs": 1.8,
+      "fat": 0.05,
+      "kcal": 7.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cherry Tomatoes: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Tomatoes, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cherries",
+     "app": {
+      "protein": 0.41,
+      "carbs": 2.02,
+      "fat": 0.155,
+      "kcal": 10
+     },
+     "audit": {
+      "protein": 0.55,
+      "carbs": 8,
+      "fat": 0.1,
+      "kcal": 31.5
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Seitan Vegetable Stir-Fry with Brown Rice",
+   "lines": [
+    "Seitan (cooked): 140g",
+    "Brown Rice (cooked): 150g",
+    "Broccoli: 100g",
+    "Red Bell Pepper: 50g",
+    "Olive Oil: 10g (2 tsp)"
+   ],
+   "app": {
+    "protein": 7,
+    "carbs": 48,
+    "fat": 12,
+    "kcal": 327
+   },
+   "audit": {
+    "protein": 42.199999999999996,
+    "carbs": 49.7,
+    "fat": 14.700000000000001,
+    "kcal": 487.9
+   },
+   "auditPartial": {
+    "protein": 42.199999999999996,
+    "carbs": 49.7,
+    "fat": 14.700000000000001,
+    "kcal": 487.9
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -33,
+    "c": -2,
+    "f": -3,
+    "kcal": -168
+   },
+   "auditErr": {
+    "p": 2.1999999999999957,
+    "c": -0.29999999999999716,
+    "f": -0.29999999999999893,
+    "kcal": -7.100000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Seitan (cooked): 140g",
+     "appGrams": 140,
+     "auditGrams": 140,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "seitan",
+     "app": null,
+     "audit": {
+      "protein": 35,
+      "carbs": 5.6,
+      "fat": 2.8,
+      "kcal": 182
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Brown Rice (cooked): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Rice, brown, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "brown rice",
+     "app": {
+      "protein": 3.6450000000000005,
+      "carbs": 38.64,
+      "fat": 1.665,
+      "kcal": 184.5
+     },
+     "audit": {
+      "protein": 3.9000000000000004,
+      "carbs": 34.5,
+      "fat": 1.35,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Red Bell Pepper: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Peppers, bell, red, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": {
+      "protein": 0.4478125,
+      "carbs": 3.3265875,
+      "fat": 0.0628,
+      "kcal": 13.494
+     },
+     "audit": {
+      "protein": 0.5,
+      "carbs": 3,
+      "fat": 0.15,
+      "kcal": 15.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 10g (2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 90
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Seitan (cooked): 140g"
+   ],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "No added fat for cooking the eggs/scramble, and overall fat content is low relative to the need for a cooking medium."
+     },
+     {
+      "severity": "LOW",
+      "text": "No seasoning (salt, pepper, herbs) mentioned, could taste flat."
+     },
+     {
+      "severity": "LOW",
+      "text": "This is a breakfast-style dish being served at lunch; acceptable but not ideal fit."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No dressing, oil, or acid (lemon/vinegar) included, which would improve flavor and healthy fat balance."
+     },
+     {
+      "severity": "LOW",
+      "text": "Combining both lentils and quinoa as separate starches pushes carbs slightly high for the target."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "HIGH",
+      "text": "Pre-made seitan often contains soy sauce in its marinade/broth; must verify soy-free sourcing given the client's soy allergy."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "No sauce or seasoning specified for the stir-fry, risking a bland, under-flavored dish."
+     },
+     {
+      "severity": "LOW",
+      "text": "Could use a splash of citrus or vinegar instead of soy-based sauces to boost flavor safely."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -20,34 +20,1117 @@
   "dietType": "vegan"
  },
  "call": {
-  "status": 502,
-  "ms": 90412,
-  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
-  "rawOptions": [],
+  "status": 200,
+  "ms": 81472,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Thai Tofu & Edamame Red Curry",
+    "ingredients": [
+     "Firm Tofu (raw): 120g (~4.2 oz)",
+     "Edamame (cooked): 100g (~3.5 oz)",
+     "Light Coconut Milk: 20g (~1.5 tbsp)",
+     "Jasmine Rice (cooked): 150g (~5.3 oz)",
+     "Mixed Vegetables (bell pepper, carrot, snap peas): 100g (~3.5 oz)",
+     "Thai Red Curry Paste: 15g (~1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Seitan Thai Basil Stir-fry",
+    "ingredients": [
+     "Seitan (cooked): 130g (~4.6 oz)",
+     "Jasmine Rice (cooked): 150g (~5.3 oz)",
+     "Mixed Vegetables (onion, bell pepper, Thai basil): 100g (~3.5 oz)",
+     "Crushed Peanuts: 15g (~1 tbsp)",
+     "Sesame Oil: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Red Lentil & Tofu Thai Curry",
+    "ingredients": [
+     "Red Lentils (cooked): 250g (~8.8 oz)",
+     "Firm Tofu (raw): 100g (~3.5 oz)",
+     "Light Coconut Milk: 70g (~5 tbsp)",
+     "Spinach (raw): 50g (~1.8 oz)",
+     "Thai Red Curry Paste: 15g (~1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Thai Chickpea Tofu Stir-fry",
+    "ingredients": [
+     "Chickpeas (cooked): 200g (~7.1 oz)",
+     "Firm Tofu (raw): 120g (~4.2 oz)",
+     "Mixed Vegetables (broccoli, carrot, snap peas): 100g (~3.5 oz)",
+     "Thai Red Curry Paste: 15g (~1 tbsp)",
+     "Soy Sauce: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Thai Quinoa, Black Bean & Edamame Bowl",
+    "ingredients": [
+     "Quinoa (cooked): 80g (~2.8 oz)",
+     "Black Beans (cooked): 100g (~3.5 oz)",
+     "Edamame (cooked): 150g (~5.3 oz)",
+     "Firm Tofu (raw): 80g (~2.8 oz)",
+     "Mixed Vegetables (bell pepper, carrot): 50g (~1.8 oz)",
+     "Lime Juice: 10g (~2 tsp)"
+    ]
+   }
+  ],
   "rawTexts": [
    {
-    "status": "truncated",
-    "outputTokens": 8000,
-    "text": "[blocks thinking:0]\n"
+    "status": "ok",
+    "outputTokens": 7394,
+    "text": "[blocks thinking:0,text:1386]\n{\"options\":[{\"recipeName\":\"Thai Tofu & Edamame Red Curry\",\"ingredients\":[\"Firm Tofu (raw): 120g (~4.2 oz)\",\"Edamame (cooked): 100g (~3.5 oz)\",\"Light Coconut Milk: 20g (~1.5 tbsp)\",\"Jasmine Rice (cooked): 150g (~5.3 oz)\",\"Mixed Vegetables (bell pepper, carrot, snap peas): 100g (~3.5 oz)\",\"Thai Red Curry Paste: 15g (~1 tbsp)\"]},{\"recipeName\":\"Seitan Thai Basil Stir-fry\",\"ingredients\":[\"Seitan (cooked): 130g (~4.6 oz)\",\"Jasmine Rice (cooked): 150g (~5.3 oz)\",\"Mixed Vegetables (onion, bell pepper, Thai basil): 100g (~3.5 oz)\",\"Crushed Peanuts: 15g (~1 tbsp)\",\"Sesame Oil: 5g (~1 tsp)\"]},{\"recipeName\":\"Red Lentil & Tofu Thai Curry\",\"ingredients\":[\"Red Lentils (cooked): 250g (~8.8 oz)\",\"Firm Tofu (raw): 100g (~3.5 oz)\",\"Light Coconut Milk: 70g (~5 tbsp)\",\"Spinach (raw): 50g (~1.8 oz)\",\"Thai Red Curry Paste: 15g (~1 tbsp)\"]},{\"recipeName\":\"Thai Chickpea Tofu Stir-fry\",\"ingredients\":[\"Chickpeas (cooked): 200g (~7.1 oz)\",\"Firm Tofu (raw): 120g (~4.2 oz)\",\"Mixed Vegetables (broccoli, carrot, snap peas): 100g (~3.5 oz)\",\"Thai Red Curry Paste: 15g (~1 tbsp)\",\"Soy Sauce: 10g (~2 tsp)\"]},{\"recipeName\":\"Thai Quinoa, Black Bean & Edamame Bowl\",\"ingredients\":[\"Quinoa (cooked): 80g (~2.8 oz)\",\"Black Beans (cooked): 100g (~3.5 oz)\",\"Edamame (cooked): 150g (~5.3 oz)\",\"Firm Tofu (raw): 80g (~2.8 oz)\",\"Mixed Vegetables (bell pepper, carrot): 50g (~1.8 oz)\",\"Lime Juice: 10g (~2 tsp)\"]}]}"
    }
   ],
   "serverOptions": [],
   "droppedForPreferences": 0,
   "droppedForMacros": 0,
-  "droppedUnverified": 0,
+  "droppedUnverified": 5,
   "seen": [],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 786,
-   "outputTokens": 8000,
-   "costUsd": 0.081572,
-   "ms": 90411
-  }
+   "inputTokens": 828,
+   "outputTokens": 7394,
+   "costUsd": 0.075596,
+   "ms": 75492
+  },
+  "passedNotShown": 0
  },
  "scores": [],
- "rawHits": [],
- "rawAppHits": [],
- "rawScored": [],
- "clarkKent": []
+ "rawHits": [
+  {
+   "name": "Thai Tofu & Edamame Red Curry",
+   "hits": []
+  },
+  {
+   "name": "Seitan Thai Basil Stir-fry",
+   "hits": []
+  },
+  {
+   "name": "Red Lentil & Tofu Thai Curry",
+   "hits": []
+  },
+  {
+   "name": "Thai Chickpea Tofu Stir-fry",
+   "hits": []
+  },
+  {
+   "name": "Thai Quinoa, Black Bean & Edamame Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Thai Tofu & Edamame Red Curry",
+   "hits": 0
+  },
+  {
+   "name": "Seitan Thai Basil Stir-fry",
+   "hits": 0
+  },
+  {
+   "name": "Red Lentil & Tofu Thai Curry",
+   "hits": 0
+  },
+  {
+   "name": "Thai Chickpea Tofu Stir-fry",
+   "hits": 0
+  },
+  {
+   "name": "Thai Quinoa, Black Bean & Edamame Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Thai Tofu & Edamame Red Curry",
+   "lines": [
+    "Firm Tofu (raw): 120g (~4.2 oz)",
+    "Edamame (cooked): 100g (~3.5 oz)",
+    "Light Coconut Milk: 20g (~1.5 tbsp)",
+    "Jasmine Rice (cooked): 150g (~5.3 oz)",
+    "Mixed Vegetables (bell pepper, carrot, snap peas): 100g (~3.5 oz)",
+    "Thai Red Curry Paste: 15g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 39,
+    "carbs": 62,
+    "fat": 19,
+    "kcal": 548
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 37.83,
+    "carbs": 61.12,
+    "fat": 17.69,
+    "kcal": 534.4
+   },
+   "coverage": 0.8333333333333334,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -1,
+    "c": 2,
+    "f": 4,
+    "kcal": 13
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Firm Tofu (raw): 120g (~4.2 oz)",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": "raw",
+     "matchedState": "cooked",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 20.724,
+      "carbs": 3.336,
+      "fat": 10.464,
+      "kcal": 172.79999999999998
+     },
+     "audit": {
+      "protein": 20.76,
+      "carbs": 3.36,
+      "fat": 10.44,
+      "kcal": 172.79999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Edamame (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Edamame, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "edamame",
+     "app": {
+      "protein": 11.54,
+      "carbs": 8.63,
+      "fat": 7.58,
+      "kcal": 140
+     },
+     "audit": {
+      "protein": 11.9,
+      "carbs": 8.9,
+      "fat": 5.2,
+      "kcal": 121
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Light Coconut Milk: 20g (~1.5 tbsp)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "light coconut milk",
+     "app": null,
+     "audit": {
+      "protein": 0.12,
+      "carbs": 0.5599999999999999,
+      "fat": 1.3,
+      "kcal": 14.600000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Jasmine Rice (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 4.005,
+      "carbs": 41.985,
+      "fat": 0.42000000000000004,
+      "kcal": 193.5
+     },
+     "audit": {
+      "protein": 4.050000000000001,
+      "carbs": 42.3,
+      "fat": 0.44999999999999996,
+      "kcal": 195
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Vegetables (bell pepper, carrot, snap peas): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Peas, edible-podded, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": {
+      "protein": 2.8,
+      "carbs": 7.55,
+      "fat": 0.2,
+      "kcal": 42
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 6,
+      "fat": 0.3,
+      "kcal": 31
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Thai Red Curry Paste: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": true,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [
+    "Light Coconut Milk: 20g (~1.5 tbsp)",
+    "Thai Red Curry Paste: 15g (~1 tbsp)"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Seitan Thai Basil Stir-fry",
+   "lines": [
+    "Seitan (cooked): 130g (~4.6 oz)",
+    "Jasmine Rice (cooked): 150g (~5.3 oz)",
+    "Mixed Vegetables (onion, bell pepper, Thai basil): 100g (~3.5 oz)",
+    "Crushed Peanuts: 15g (~1 tbsp)",
+    "Sesame Oil: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 37,
+    "carbs": 48,
+    "fat": 6,
+    "kcal": 398
+   },
+   "audit": {
+    "protein": 41.419999999999995,
+    "carbs": 55.915,
+    "fat": 15.73,
+    "kcal": 524.25
+   },
+   "auditPartial": {
+    "protein": 41.419999999999995,
+    "carbs": 55.915,
+    "fat": 15.73,
+    "kcal": 524.25
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -3,
+    "c": -12,
+    "f": -9,
+    "kcal": -137
+   },
+   "auditErr": {
+    "p": 1.4199999999999946,
+    "c": -4.085000000000001,
+    "f": 0.7300000000000004,
+    "kcal": -10.75
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Seitan (cooked): 130g (~4.6 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Vital wheat gluten, as seitan (1 part vital wheat gluten to 2 parts water)",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "seitan",
+     "app": {
+      "protein": 32.56933333333333,
+      "carbs": 5.975666666666666,
+      "fat": 0.8016666666666667,
+      "kcal": 160.33333333333334
+     },
+     "audit": {
+      "protein": 32.5,
+      "carbs": 5.2,
+      "fat": 2.6,
+      "kcal": 169
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Jasmine Rice (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 4.005,
+      "carbs": 41.985,
+      "fat": 0.42000000000000004,
+      "kcal": 193.5
+     },
+     "audit": {
+      "protein": 4.050000000000001,
+      "carbs": 42.3,
+      "fat": 0.44999999999999996,
+      "kcal": 195
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Vegetables (onion, bell pepper, Thai basil): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": null,
+     "audit": {
+      "protein": 1,
+      "carbs": 6,
+      "fat": 0.3,
+      "kcal": 31
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Crushed Peanuts: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "peanuts",
+     "app": null,
+     "audit": {
+      "protein": 3.87,
+      "carbs": 2.415,
+      "fat": 7.38,
+      "kcal": 85.05
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Mixed Vegetables (onion, bell pepper, Thai basil): 100g (~3.5 oz)",
+    "Crushed Peanuts: 15g (~1 tbsp)"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Red Lentil & Tofu Thai Curry",
+   "lines": [
+    "Red Lentils (cooked): 250g (~8.8 oz)",
+    "Firm Tofu (raw): 100g (~3.5 oz)",
+    "Light Coconut Milk: 70g (~5 tbsp)",
+    "Spinach (raw): 50g (~1.8 oz)",
+    "Thai Red Curry Paste: 15g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 41,
+    "carbs": 54,
+    "fat": 10,
+    "kcal": 448
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 41.67,
+    "carbs": 56.809999999999995,
+    "fat": 14.45,
+    "kcal": 496.6
+   },
+   "coverage": 0.8,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": 1,
+    "c": -6,
+    "f": -5,
+    "kcal": -87
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Red Lentils (cooked): 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Lentils, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lentils",
+     "app": {
+      "protein": 22.549999999999997,
+      "carbs": 50.324999999999996,
+      "fat": 0.95,
+      "kcal": 290
+     },
+     "audit": {
+      "protein": 22.5,
+      "carbs": 50.25,
+      "fat": 1,
+      "kcal": 290
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Firm Tofu (raw): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": "raw",
+     "matchedState": "cooked",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 17.27,
+      "carbs": 2.78,
+      "fat": 8.72,
+      "kcal": 144
+     },
+     "audit": {
+      "protein": 17.3,
+      "carbs": 2.8,
+      "fat": 8.7,
+      "kcal": 144
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Light Coconut Milk: 70g (~5 tbsp)",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "light coconut milk",
+     "app": null,
+     "audit": {
+      "protein": 0.42,
+      "carbs": 1.9599999999999997,
+      "fat": 4.55,
+      "kcal": 51.099999999999994
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach (raw): 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Thai Red Curry Paste: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [
+    "Light Coconut Milk: 70g (~5 tbsp)",
+    "Thai Red Curry Paste: 15g (~1 tbsp)"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Thai Chickpea Tofu Stir-fry",
+   "lines": [
+    "Chickpeas (cooked): 200g (~7.1 oz)",
+    "Firm Tofu (raw): 120g (~4.2 oz)",
+    "Mixed Vegetables (broccoli, carrot, snap peas): 100g (~3.5 oz)",
+    "Thai Red Curry Paste: 15g (~1 tbsp)",
+    "Soy Sauce: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 42,
+    "carbs": 66,
+    "fat": 16,
+    "kcal": 546
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 42.16,
+    "carbs": 65.25999999999999,
+    "fat": 16.05,
+    "kcal": 540.0999999999999
+   },
+   "coverage": 0.8,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": 2,
+    "c": 6,
+    "f": 1,
+    "kcal": 11
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Chickpeas (cooked): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Chickpeas, from dried, no added fat",
+     "lineState": "cooked",
+     "matchedState": "dry",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "chickpeas",
+     "app": {
+      "protein": 17.62,
+      "carbs": 54.52,
+      "fat": 5.16,
+      "kcal": 326
+     },
+     "audit": {
+      "protein": 17.8,
+      "carbs": 54.8,
+      "fat": 5.2,
+      "kcal": 328
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Firm Tofu (raw): 120g (~4.2 oz)",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": "raw",
+     "matchedState": "cooked",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 20.724,
+      "carbs": 3.336,
+      "fat": 10.464,
+      "kcal": 172.79999999999998
+     },
+     "audit": {
+      "protein": 20.76,
+      "carbs": 3.36,
+      "fat": 10.44,
+      "kcal": 172.79999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Vegetables (broccoli, carrot, snap peas): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Peas, edible-podded, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.8,
+      "carbs": 7.55,
+      "fat": 0.2,
+      "kcal": 42
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Thai Red Curry Paste: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Soy Sauce: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Soy sauce",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": {
+      "protein": 0.8140000000000001,
+      "carbs": 0.493,
+      "fat": 0.056999999999999995,
+      "kcal": 5.300000000000001
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 0.5,
+      "fat": 0.010000000000000002,
+      "kcal": 5.300000000000001
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": true,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [
+    "Thai Red Curry Paste: 15g (~1 tbsp)"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Thai Quinoa, Black Bean & Edamame Bowl",
+   "lines": [
+    "Quinoa (cooked): 80g (~2.8 oz)",
+    "Black Beans (cooked): 100g (~3.5 oz)",
+    "Edamame (cooked): 150g (~5.3 oz)",
+    "Firm Tofu (raw): 80g (~2.8 oz)",
+    "Mixed Vegetables (bell pepper, carrot): 50g (~1.8 oz)",
+    "Lime Juice: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 44,
+    "carbs": 57,
+    "fat": 20,
+    "kcal": 556
+   },
+   "audit": {
+    "protein": 44.650000000000006,
+    "carbs": 60.03000000000001,
+    "fat": 16.95,
+    "kcal": 542.7
+   },
+   "auditPartial": {
+    "protein": 44.650000000000006,
+    "carbs": 60.03000000000001,
+    "fat": 16.95,
+    "kcal": 542.7
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 4,
+    "c": -3,
+    "f": 5,
+    "kcal": 21
+   },
+   "auditErr": {
+    "p": 4.650000000000006,
+    "c": 0.030000000000008242,
+    "f": 1.9499999999999993,
+    "kcal": 7.7000000000000455
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Quinoa (cooked): 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 3.5200000000000005,
+      "carbs": 17.040000000000003,
+      "fat": 1.536,
+      "kcal": 96
+     },
+     "audit": {
+      "protein": 3.5200000000000005,
+      "carbs": 17.040000000000003,
+      "fat": 1.52,
+      "kcal": 96
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Edamame (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Edamame, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "edamame",
+     "app": {
+      "protein": 17.31,
+      "carbs": 12.945,
+      "fat": 11.370000000000001,
+      "kcal": 210
+     },
+     "audit": {
+      "protein": 17.85,
+      "carbs": 13.350000000000001,
+      "fat": 7.800000000000001,
+      "kcal": 181.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Firm Tofu (raw): 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": "raw",
+     "matchedState": "cooked",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 13.816,
+      "carbs": 2.2239999999999998,
+      "fat": 6.976000000000001,
+      "kcal": 115.2
+     },
+     "audit": {
+      "protein": 13.840000000000002,
+      "carbs": 2.2399999999999998,
+      "fat": 6.96,
+      "kcal": 115.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Vegetables (bell pepper, carrot): 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": null,
+     "audit": {
+      "protein": 0.5,
+      "carbs": 3,
+      "fat": 0.15,
+      "kcal": 15.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Lime Juice: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Lime juice, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lemon/lime juice",
+     "app": {
+      "protein": 0.042,
+      "carbs": 0.8420000000000001,
+      "fat": 0.007000000000000001,
+      "kcal": 2.5
+     },
+     "audit": {
+      "protein": 0.04000000000000001,
+      "carbs": 0.7000000000000001,
+      "fat": 0.020000000000000004,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Mixed Vegetables (bell pepper, carrot): 50g (~1.8 oz)"
+   ],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Only 20g coconut milk is a thin amount for a curry sauce, may taste watery/bland without more liquid or seasoning."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 2,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "250g cooked red lentils is a very large single-component portion for one dinner plate."
+     },
+     {
+      "severity": "LOW",
+      "text": "Combining red lentils and tofu as a double protein base is unusual for a Thai curry and dilutes the dish's authenticity."
+     },
+     {
+      "severity": "LOW",
+      "text": "No rice or other starch served alongside, which is atypical for a Thai curry meal."
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "No rice or noodles included, which is unusual for a Thai stir-fry dinner and may leave the carb target unmet by unconventional means."
+     },
+     {
+      "severity": "LOW",
+      "text": "Chickpeas plus tofu together is a stacked-protein combo that feels more like macro assembly than a cohesive Thai dish."
+     },
+     {
+      "severity": "LOW",
+      "text": "Curry paste and soy sauce together is a slightly muddled flavor profile for a stir-fry."
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "realDish": 2,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 2,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "HIGH",
+      "text": "Black beans and quinoa are not Thai ingredients; this reads as a generic protein bowl rather than the requested Thai dish."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "Stacking tofu, edamame, and black beans as three separate protein sources is unusual and not how a real dish would be composed."
+     },
+     {
+      "severity": "LOW",
+      "text": "Lacks any Thai aromatics (curry paste, basil, chili, fish-sauce substitute) beyond lime juice, so it won't taste distinctly Thai."
+     }
+    ]
+   }
+  ]
+ }
 }

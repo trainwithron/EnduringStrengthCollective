@@ -1,0 +1,135 @@
+[
+ {
+  "line": "Rolled Oats (dry): 40g",
+  "gluten": [
+   "oats"
+  ],
+  "soy": []
+ },
+ {
+  "line": "Gluten-free rolled oats (dry): 40g",
+  "gluten": [],
+  "soy": []
+ },
+ {
+  "line": "Rolled Oats (dry, gluten-free): 40g",
+  "gluten": [],
+  "soy": []
+ },
+ {
+  "line": "Oat flour: 30g",
+  "gluten": [
+   "oat flour"
+  ],
+  "soy": []
+ },
+ {
+  "line": "Overnight oats",
+  "gluten": [
+   "oats"
+  ],
+  "soy": []
+ },
+ {
+  "line": "Oatmeal: 250g",
+  "gluten": [
+   "oatmeal"
+  ],
+  "soy": []
+ },
+ {
+  "line": "Oat milk: 200g",
+  "gluten": [
+   "oat milk"
+  ],
+  "soy": []
+ },
+ {
+  "line": "Soy Sauce: 15g",
+  "gluten": [
+   "soy sauce"
+  ],
+  "soy": [
+   "soy"
+  ]
+ },
+ {
+  "line": "Tamari (gluten-free soy sauce): 10g",
+  "gluten": [],
+  "soy": [
+   "soy"
+  ]
+ },
+ {
+  "line": "Corn Tortillas: 72g",
+  "gluten": [],
+  "soy": []
+ },
+ {
+  "line": "Gluten-free bread: 60g",
+  "gluten": [],
+  "soy": []
+ },
+ {
+  "line": "Chickpea Flour Pancake",
+  "gluten": [],
+  "soy": []
+ },
+ {
+  "line": "Rice noodles (cooked): 200g",
+  "gluten": [],
+  "soy": []
+ },
+ {
+  "line": "Barley (cooked): 150g",
+  "gluten": [
+   "barley"
+  ],
+  "soy": []
+ },
+ {
+  "line": "Beer-battered fish",
+  "gluten": [
+   "beer"
+  ],
+  "soy": []
+ },
+ {
+  "line": "Granola: 30g",
+  "gluten": [
+   "granola"
+  ],
+  "soy": []
+ },
+ {
+  "line": "Gluten-free granola: 30g",
+  "gluten": [],
+  "soy": []
+ },
+ {
+  "line": "Buckwheat (cooked): 150g",
+  "gluten": [],
+  "soy": []
+ },
+ {
+  "line": "Quinoa (cooked): 150g",
+  "gluten": [],
+  "soy": []
+ },
+ {
+  "line": "Teriyaki sauce: 15g",
+  "gluten": [
+   "teriyaki"
+  ],
+  "soy": [
+   "teriyaki"
+  ]
+ },
+ {
+  "line": "Canned tuna in water: 120g",
+  "gluten": [],
+  "soy": [
+   "canned tuna (often has soy in its broth)"
+  ]
+ }
+]

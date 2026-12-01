@@ -27,63 +27,140 @@
  },
  "call": {
   "status": 200,
-  "ms": 45812,
+  "ms": 59988,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Turkey Bacon & Cottage Cheese Bowl",
+    "recipeName": "Greek Yogurt Protein Bowl with Walnuts",
     "ingredients": [
-     "Turkey Bacon (cooked): 30g (~1.1 oz)",
-     "Cottage Cheese (full fat): 150g (~5.3 oz)",
-     "Avocado: 50g (~1.8 oz)",
-     "Cheddar Cheese: 20g (~0.7 oz)"
+     "Plain whole-milk Greek yogurt: 150g (~5.3 oz)",
+     "Unflavored whey protein isolate: 15g (~1/2 scoop)",
+     "Chopped walnuts: 25g",
+     "Chia seeds: 5g"
     ]
    },
    {
-    "recipeName": "Keto Yogurt & Macadamia Parfait",
+    "recipeName": "Turkey Sausage & Spinach Skillet with Avocado",
     "ingredients": [
-     "Plain Whole Milk Greek Yogurt (unsweetened): 170g (~6.0 oz)",
-     "Macadamia Nuts: 15g (~0.5 oz)",
-     "Chia Seeds: 5g (~0.2 oz)",
-     "Whey Protein Isolate (unflavored): 15g (~0.5 oz)"
+     "Turkey breakfast sausage (cooked): 100g (~3.5 oz)",
+     "Cheddar cheese: 20g",
+     "Fresh spinach: 50g",
+     "Avocado: 50g (~1/3 fruit)"
     ]
    },
    {
-    "recipeName": "Beef & Avocado Breakfast Bowl",
+    "recipeName": "Smoked Salmon & Cream Cheese Lettuce Wrap",
     "ingredients": [
-     "Ground Beef 85% Lean (cooked): 100g (~3.5 oz)",
-     "Cheddar Cheese: 20g (~0.7 oz)",
-     "Avocado: 40g (~1.4 oz)",
-     "Salsa: 60g (~2.1 oz)"
+     "Smoked salmon: 150g (~5.3 oz)",
+     "Full-fat cream cheese: 30g",
+     "Avocado: 50g (~1/3 fruit)",
+     "Sliced cucumber: 50g",
+     "Butter lettuce leaves: 20g"
+    ]
+   },
+   {
+    "recipeName": "Cottage Cheese & Macadamia Berry Bowl",
+    "ingredients": [
+     "Full-fat cottage cheese: 200g (~7 oz)",
+     "Fresh raspberries: 15g",
+     "Macadamia nuts: 20g",
+     "Unflavored whey protein isolate: 10g"
+    ]
+   },
+   {
+    "recipeName": "Keto Almond Butter Chia Protein Shake",
+    "ingredients": [
+     "Unsweetened almond milk: 240g (~1 cup)",
+     "Unflavored whey protein isolate: 25g (~1 scoop)",
+     "Almond butter: 30g (~2 tbsp)",
+     "Chia seeds: 10g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 3682,
-    "text": "[blocks thinking:0,text:864]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Turkey Bacon & Cottage Cheese Bowl\",\n      \"ingredients\": [\n        \"Turkey Bacon (cooked): 30g (~1.1 oz)\",\n        \"Cottage Cheese (full fat): 150g (~5.3 oz)\",\n        \"Avocado: 50g (~1.8 oz)\",\n        \"Cheddar Cheese: 20g (~0.7 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Keto Yogurt & Macadamia Parfait\",\n      \"ingredients\": [\n        \"Plain Whole Milk Greek Yogurt (unsweetened): 170g (~6.0 oz)\",\n        \"Macadamia Nuts: 15g (~0.5 oz)\",\n        \"Chia Seeds: 5g (~0.2 oz)\",\n        \"Whey Protein Isolate (unflavored): 15g (~0.5 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Beef & Avocado Breakfast Bowl\",\n      \"ingredients\": [\n        \"Ground Beef 85% Lean (cooked): 100g (~3.5 oz)\",\n        \"Cheddar Cheese: 20g (~0.7 oz)\",\n        \"Avocado: 40g (~1.4 oz)\",\n        \"Salsa: 60g (~2.1 oz)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 5644,
+    "text": "[blocks thinking:0,text:1413]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Greek Yogurt Protein Bowl with Walnuts\",\n      \"ingredients\": [\n        \"Plain whole-milk Greek yogurt: 150g (~5.3 oz)\",\n        \"Unflavored whey protein isolate: 15g (~1/2 scoop)\",\n        \"Chopped walnuts: 25g\",\n        \"Chia seeds: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey Sausage & Spinach Skillet with Avocado\",\n      \"ingredients\": [\n        \"Turkey breakfast sausage (cooked): 100g (~3.5 oz)\",\n        \"Cheddar cheese: 20g\",\n        \"Fresh spinach: 50g\",\n        \"Avocado: 50g (~1/3 fruit)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Smoked Salmon & Cream Cheese Lettuce Wrap\",\n      \"ingredients\": [\n        \"Smoked salmon: 150g (~5.3 oz)\",\n        \"Full-fat cream cheese: 30g\",\n        \"Avocado: 50g (~1/3 fruit)\",\n        \"Sliced cucumber: 50g\",\n        \"Butter lettuce leaves: 20g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Cottage Cheese & Macadamia Berry Bowl\",\n      \"ingredients\": [\n        \"Full-fat cottage cheese: 200g (~7 oz)\",\n        \"Fresh raspberries: 15g\",\n        \"Macadamia nuts: 20g\",\n        \"Unflavored whey protein isolate: 10g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Keto Almond Butter Chia Protein Shake\",\n      \"ingredients\": [\n        \"Unsweetened almond milk: 240g (~1 cup)\",\n        \"Unflavored whey protein isolate: 25g (~1 scoop)\",\n        \"Almond butter: 30g (~2 tbsp)\",\n        \"Chia seeds: 10g\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Beef & Avocado Breakfast Bowl",
+    "recipeName": "Greek Yogurt Protein Bowl with Walnuts",
     "ingredients": [
      {
-      "rawLine": "Ground Beef 85% Lean (cooked): 100g (~3.5 oz)",
-      "name": "Ground Beef 85% Lean (cooked)",
-      "grams": 100,
-      "matchedFdcId": 174034,
-      "matchedDescription": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
+      "rawLine": "Plain whole-milk Greek yogurt: 150g (~5.3 oz)",
+      "name": "Plain whole-milk Greek yogurt",
+      "grams": 150,
+      "matchedFdcId": 2705422,
+      "matchedDescription": "Yogurt, Greek, whole milk, plain",
       "matchScore": 1,
-      "protein": 27.73,
-      "carbs": 0,
-      "fat": 15.3,
-      "kcal": 256
+      "protein": 13.169999999999998,
+      "carbs": 7.125,
+      "fat": 6.584999999999999,
+      "kcal": 141
      },
      {
-      "rawLine": "Cheddar Cheese: 20g (~0.7 oz)",
-      "name": "Cheddar Cheese",
+      "rawLine": "Unflavored whey protein isolate: 15g (~1/2 scoop)",
+      "name": "Unflavored whey protein isolate",
+      "grams": 15,
+      "matchedFdcId": 2710742,
+      "matchedDescription": "Nutritional powder mix, whey based, NFS",
+      "matchScore": 1,
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     {
+      "rawLine": "Chopped walnuts: 25g",
+      "name": "Chopped walnuts",
+      "grams": 25,
+      "matchedFdcId": 2346394,
+      "matchedDescription": "Nuts, walnuts, English, halves, raw",
+      "matchScore": 1,
+      "protein": 3.6411,
+      "carbs": 2.7274,
+      "fat": 17.435,
+      "kcal": 169.666
+     },
+     {
+      "rawLine": "Chia seeds: 5g",
+      "name": "Chia seeds",
+      "grams": 5,
+      "matchedFdcId": 2707590,
+      "matchedDescription": "Chia seeds",
+      "matchScore": 1,
+      "protein": 0.827,
+      "carbs": 2.106,
+      "fat": 1.537,
+      "kcal": 24.3
+     }
+    ],
+    "totalProtein": 29,
+    "totalCarbs": 13,
+    "totalFat": 26,
+    "totalKcal": 388,
+    "confident": true
+   },
+   {
+    "recipeName": "Turkey Sausage & Spinach Skillet with Avocado",
+    "ingredients": [
+     {
+      "rawLine": "Turkey breakfast sausage (cooked): 100g (~3.5 oz)",
+      "name": "Turkey breakfast sausage (cooked)",
+      "grams": 100,
+      "matchedFdcId": 173871,
+      "matchedDescription": "Sausage, turkey, fresh, cooked",
+      "matchScore": 1,
+      "protein": 23.89,
+      "carbs": 0,
+      "fat": 10.44,
+      "kcal": 196
+     },
+     {
+      "rawLine": "Cheddar cheese: 20g",
+      "name": "Cheddar cheese",
       "grams": 20,
       "matchedFdcId": 2705709,
       "matchedDescription": "Cheese, Cheddar",
@@ -94,59 +171,175 @@
       "kcal": 81.80000000000001
      },
      {
-      "rawLine": "Avocado: 40g (~1.4 oz)",
+      "rawLine": "Fresh spinach: 50g",
+      "name": "Fresh spinach",
+      "grams": 50,
+      "matchedFdcId": 2709614,
+      "matchedDescription": "Spinach, raw",
+      "matchScore": 1,
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     {
+      "rawLine": "Avocado: 50g (~1/3 fruit)",
       "name": "Avocado",
-      "grams": 40,
+      "grams": 50,
       "matchedFdcId": 2709223,
       "matchedDescription": "Avocado, raw",
       "matchScore": 1,
-      "protein": 0.8,
-      "carbs": 3.412,
-      "fat": 5.864000000000001,
-      "kcal": 64
-     },
-     {
-      "rawLine": "Salsa: 60g (~2.1 oz)",
-      "name": "Salsa",
-      "grams": 60,
-      "matchedFdcId": 2709739,
-      "matchedDescription": "Salsa, red, homemade",
-      "matchScore": 1,
-      "protein": 0.864,
-      "carbs": 4.044,
-      "fat": 0.11399999999999999,
-      "kcal": 20.4
+      "protein": 1,
+      "carbs": 4.265,
+      "fat": 7.33,
+      "kcal": 80
      }
     ],
-    "totalProtein": 34,
-    "totalCarbs": 8,
-    "totalFat": 28,
-    "totalKcal": 422,
+    "totalProtein": 31,
+    "totalCarbs": 6,
+    "totalFat": 25,
+    "totalKcal": 371,
+    "confident": true
+   },
+   {
+    "recipeName": "Keto Almond Butter Chia Protein Shake",
+    "ingredients": [
+     {
+      "rawLine": "Unsweetened almond milk: 240g (~1 cup)",
+      "name": "Unsweetened almond milk",
+      "grams": 240,
+      "matchedFdcId": 2705409,
+      "matchedDescription": "Almond milk, unsweetened",
+      "matchScore": 1,
+      "protein": 1.32,
+      "carbs": 0.8160000000000001,
+      "fat": 2.928,
+      "kcal": 36
+     },
+     {
+      "rawLine": "Unflavored whey protein isolate: 25g (~1 scoop)",
+      "name": "Unflavored whey protein isolate",
+      "grams": 25,
+      "matchedFdcId": 2710742,
+      "matchedDescription": "Nutritional powder mix, whey based, NFS",
+      "matchScore": 1,
+      "protein": 19.5325,
+      "carbs": 1.5625,
+      "fat": 0.39,
+      "kcal": 88
+     },
+     {
+      "rawLine": "Almond butter: 30g (~2 tbsp)",
+      "name": "Almond butter",
+      "grams": 30,
+      "matchedFdcId": 2707533,
+      "matchedDescription": "Almond butter",
+      "matchScore": 1,
+      "protein": 6.2010000000000005,
+      "carbs": 6.332999999999999,
+      "fat": 15.815999999999999,
+      "kcal": 192.29999999999998
+     },
+     {
+      "rawLine": "Chia seeds: 10g",
+      "name": "Chia seeds",
+      "grams": 10,
+      "matchedFdcId": 2707590,
+      "matchedDescription": "Chia seeds",
+      "matchScore": 1,
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     }
+    ],
+    "totalProtein": 29,
+    "totalCarbs": 13,
+    "totalFat": 22,
+    "totalKcal": 365,
     "confident": true
    }
   ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 1,
-  "droppedUnverified": 1,
+  "droppedForMacros": 0,
+  "droppedUnverified": 2,
   "seen": [
    {
-    "recipeName": "Beef & Avocado Breakfast Bowl",
+    "recipeName": "Greek Yogurt Protein Bowl with Walnuts",
     "ingredients": [
      {
-      "rawLine": "Ground Beef 85% Lean (cooked): 100g (~3.5 oz)",
-      "name": "Ground Beef 85% Lean (cooked)",
-      "grams": 100,
-      "matchedFdcId": 174034,
-      "matchedDescription": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
+      "rawLine": "Plain whole-milk Greek yogurt: 150g (~5.3 oz)",
+      "name": "Plain whole-milk Greek yogurt",
+      "grams": 150,
+      "matchedFdcId": 2705422,
+      "matchedDescription": "Yogurt, Greek, whole milk, plain",
       "matchScore": 1,
-      "protein": 27.73,
-      "carbs": 0,
-      "fat": 15.3,
-      "kcal": 256
+      "protein": 13.169999999999998,
+      "carbs": 7.125,
+      "fat": 6.584999999999999,
+      "kcal": 141
      },
      {
-      "rawLine": "Cheddar Cheese: 20g (~0.7 oz)",
-      "name": "Cheddar Cheese",
+      "rawLine": "Unflavored whey protein isolate: 15g (~1/2 scoop)",
+      "name": "Unflavored whey protein isolate",
+      "grams": 15,
+      "matchedFdcId": 2710742,
+      "matchedDescription": "Nutritional powder mix, whey based, NFS",
+      "matchScore": 1,
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     {
+      "rawLine": "Chopped walnuts: 25g",
+      "name": "Chopped walnuts",
+      "grams": 25,
+      "matchedFdcId": 2346394,
+      "matchedDescription": "Nuts, walnuts, English, halves, raw",
+      "matchScore": 1,
+      "protein": 3.6411,
+      "carbs": 2.7274,
+      "fat": 17.435,
+      "kcal": 169.666
+     },
+     {
+      "rawLine": "Chia seeds: 5g",
+      "name": "Chia seeds",
+      "grams": 5,
+      "matchedFdcId": 2707590,
+      "matchedDescription": "Chia seeds",
+      "matchScore": 1,
+      "protein": 0.827,
+      "carbs": 2.106,
+      "fat": 1.537,
+      "kcal": 24.3
+     }
+    ],
+    "totalProtein": 29,
+    "totalCarbs": 13,
+    "totalFat": 26,
+    "totalKcal": 388,
+    "confident": true
+   },
+   {
+    "recipeName": "Turkey Sausage & Spinach Skillet with Avocado",
+    "ingredients": [
+     {
+      "rawLine": "Turkey breakfast sausage (cooked): 100g (~3.5 oz)",
+      "name": "Turkey breakfast sausage (cooked)",
+      "grams": 100,
+      "matchedFdcId": 173871,
+      "matchedDescription": "Sausage, turkey, fresh, cooked",
+      "matchScore": 1,
+      "protein": 23.89,
+      "carbs": 0,
+      "fat": 10.44,
+      "kcal": 196
+     },
+     {
+      "rawLine": "Cheddar cheese: 20g",
+      "name": "Cheddar cheese",
       "grams": 20,
       "matchedFdcId": 2705709,
       "matchedDescription": "Cheese, Cheddar",
@@ -157,127 +350,321 @@
       "kcal": 81.80000000000001
      },
      {
-      "rawLine": "Avocado: 40g (~1.4 oz)",
+      "rawLine": "Fresh spinach: 50g",
+      "name": "Fresh spinach",
+      "grams": 50,
+      "matchedFdcId": 2709614,
+      "matchedDescription": "Spinach, raw",
+      "matchScore": 1,
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     {
+      "rawLine": "Avocado: 50g (~1/3 fruit)",
       "name": "Avocado",
-      "grams": 40,
+      "grams": 50,
       "matchedFdcId": 2709223,
       "matchedDescription": "Avocado, raw",
       "matchScore": 1,
-      "protein": 0.8,
-      "carbs": 3.412,
-      "fat": 5.864000000000001,
-      "kcal": 64
-     },
-     {
-      "rawLine": "Salsa: 60g (~2.1 oz)",
-      "name": "Salsa",
-      "grams": 60,
-      "matchedFdcId": 2709739,
-      "matchedDescription": "Salsa, red, homemade",
-      "matchScore": 1,
-      "protein": 0.864,
-      "carbs": 4.044,
-      "fat": 0.11399999999999999,
-      "kcal": 20.4
+      "protein": 1,
+      "carbs": 4.265,
+      "fat": 7.33,
+      "kcal": 80
      }
     ],
-    "totalProtein": 34,
-    "totalCarbs": 8,
-    "totalFat": 28,
-    "totalKcal": 422,
+    "totalProtein": 31,
+    "totalCarbs": 6,
+    "totalFat": 25,
+    "totalKcal": 371,
+    "confident": true
+   },
+   {
+    "recipeName": "Keto Almond Butter Chia Protein Shake",
+    "ingredients": [
+     {
+      "rawLine": "Unsweetened almond milk: 240g (~1 cup)",
+      "name": "Unsweetened almond milk",
+      "grams": 240,
+      "matchedFdcId": 2705409,
+      "matchedDescription": "Almond milk, unsweetened",
+      "matchScore": 1,
+      "protein": 1.32,
+      "carbs": 0.8160000000000001,
+      "fat": 2.928,
+      "kcal": 36
+     },
+     {
+      "rawLine": "Unflavored whey protein isolate: 25g (~1 scoop)",
+      "name": "Unflavored whey protein isolate",
+      "grams": 25,
+      "matchedFdcId": 2710742,
+      "matchedDescription": "Nutritional powder mix, whey based, NFS",
+      "matchScore": 1,
+      "protein": 19.5325,
+      "carbs": 1.5625,
+      "fat": 0.39,
+      "kcal": 88
+     },
+     {
+      "rawLine": "Almond butter: 30g (~2 tbsp)",
+      "name": "Almond butter",
+      "grams": 30,
+      "matchedFdcId": 2707533,
+      "matchedDescription": "Almond butter",
+      "matchScore": 1,
+      "protein": 6.2010000000000005,
+      "carbs": 6.332999999999999,
+      "fat": 15.815999999999999,
+      "kcal": 192.29999999999998
+     },
+     {
+      "rawLine": "Chia seeds: 10g",
+      "name": "Chia seeds",
+      "grams": 10,
+      "matchedFdcId": 2707590,
+      "matchedDescription": "Chia seeds",
+      "matchScore": 1,
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     }
+    ],
+    "totalProtein": 29,
+    "totalCarbs": 13,
+    "totalFat": 22,
+    "totalKcal": 365,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 796,
-   "outputTokens": 3682,
-   "costUsd": 0.038412,
-   "ms": 39154
-  }
+   "inputTokens": 838,
+   "outputTokens": 5644,
+   "costUsd": 0.058116,
+   "ms": 57788
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
-   "name": "Beef & Avocado Breakfast Bowl",
+   "name": "Greek Yogurt Protein Bowl with Walnuts",
    "lines": [
-    "Ground Beef 85% Lean (cooked): 100g (~3.5 oz)",
-    "Cheddar Cheese: 20g (~0.7 oz)",
-    "Avocado: 40g (~1.4 oz)",
-    "Salsa: 60g (~2.1 oz)"
+    "Plain whole-milk Greek yogurt: 150g (~5.3 oz)",
+    "Unflavored whey protein isolate: 15g (~1/2 scoop)",
+    "Chopped walnuts: 25g",
+    "Chia seeds: 5g"
    ],
    "app": {
-    "protein": 34,
-    "carbs": 8,
-    "fat": 28,
-    "kcal": 422
+    "protein": 29,
+    "carbs": 13,
+    "fat": 26,
+    "kcal": 388
    },
    "audit": {
-    "protein": 32.5,
-    "carbs": 7.66,
-    "fat": 28,
-    "kcal": 415.6
+    "protein": 30.125,
+    "carbs": 12.73,
+    "fat": 25.935,
+    "kcal": 390.3
    },
    "auditPartial": {
-    "protein": 32.5,
-    "carbs": 7.66,
-    "fat": 28,
-    "kcal": 415.6
+    "protein": 30.125,
+    "carbs": 12.73,
+    "fat": 25.935,
+    "kcal": 390.3
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
+    "p": true,
     "c": false,
-    "f": false,
+    "f": true,
     "kcal": true
    },
    "auditWithin10": {
     "p": true,
     "c": false,
-    "f": false,
+    "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": 4,
-    "c": -2,
-    "f": 3,
-    "kcal": 37
+    "p": -1,
+    "c": 3,
+    "f": 1,
+    "kcal": 3
    },
    "auditErr": {
-    "p": 2.5,
-    "c": -2.34,
-    "f": 3,
-    "kcal": 30.600000000000023
+    "p": 0.125,
+    "c": 2.7300000000000004,
+    "f": 0.9349999999999987,
+    "kcal": 5.300000000000011
    },
    "lineChecks": [
     {
-     "rawLine": "Ground Beef 85% Lean (cooked): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Plain whole-milk Greek yogurt: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Yogurt, Greek, whole milk, plain",
+     "lineState": null,
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "ground beef 85",
+     "ref": "greek yogurt whole",
      "app": {
-      "protein": 27.73,
-      "carbs": 0,
-      "fat": 15.3,
-      "kcal": 256
+      "protein": 13.169999999999998,
+      "carbs": 7.125,
+      "fat": 6.584999999999999,
+      "kcal": 141
      },
      "audit": {
-      "protein": 25.9,
-      "carbs": 0,
-      "fat": 15.6,
-      "kcal": 250
+      "protein": 13.5,
+      "carbs": 6,
+      "fat": 7.5,
+      "kcal": 145.5
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Cheddar Cheese: 20g (~0.7 oz)",
+     "rawLine": "Unflavored whey protein isolate: 15g (~1/2 scoop)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Nutritional powder mix, whey based, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": {
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     "audit": {
+      "protein": 12,
+      "carbs": 1.2,
+      "fat": 0.6,
+      "kcal": 57
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chopped walnuts: 25g",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Nuts, walnuts, English, halves, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "walnuts",
+     "app": {
+      "protein": 3.6411,
+      "carbs": 2.7274,
+      "fat": 17.435,
+      "kcal": 169.666
+     },
+     "audit": {
+      "protein": 3.8,
+      "carbs": 3.425,
+      "fat": 16.3,
+      "kcal": 163.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia seeds: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 0.827,
+      "carbs": 2.106,
+      "fat": 1.537,
+      "kcal": 24.3
+     },
+     "audit": {
+      "protein": 0.8250000000000001,
+      "carbs": 2.105,
+      "fat": 1.5350000000000001,
+      "kcal": 24.3
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Turkey Sausage & Spinach Skillet with Avocado",
+   "lines": [
+    "Turkey breakfast sausage (cooked): 100g (~3.5 oz)",
+    "Cheddar cheese: 20g",
+    "Fresh spinach: 50g",
+    "Avocado: 50g (~1/3 fruit)"
+   ],
+   "app": {
+    "protein": 31,
+    "carbs": 6,
+    "fat": 25,
+    "kcal": 371
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 7.3500000000000005,
+    "carbs": 6.35,
+    "fat": 13.95,
+    "kcal": 171.5
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": 1,
+    "c": -4,
+    "f": 0,
+    "kcal": -14
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Turkey breakfast sausage (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Sausage, turkey, fresh, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 23.89,
+      "carbs": 0,
+      "fat": 10.44,
+      "kcal": 196
+     },
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cheddar cheese: 20g",
      "appGrams": 20,
      "auditGrams": 20,
      "matched": "Cheese, Cheddar",
@@ -301,9 +688,33 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Avocado: 40g (~1.4 oz)",
-     "appGrams": 40,
-     "auditGrams": 40,
+     "rawLine": "Fresh spinach: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 50g (~1/3 fruit)",
+     "appGrams": 50,
+     "auditGrams": 50,
      "matched": "Avocado, raw",
      "lineState": null,
      "matchedState": "raw",
@@ -311,40 +722,171 @@
      "ambiguous": false,
      "ref": "avocado",
      "app": {
-      "protein": 0.8,
-      "carbs": 3.412,
-      "fat": 5.864000000000001,
-      "kcal": 64
+      "protein": 1,
+      "carbs": 4.265,
+      "fat": 7.33,
+      "kcal": 80
      },
      "audit": {
-      "protein": 0.8,
-      "carbs": 3.4000000000000004,
-      "fat": 5.88,
-      "kcal": 64
+      "protein": 1,
+      "carbs": 4.25,
+      "fat": 7.35,
+      "kcal": 80
      },
      "wrongFood": false
-    },
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Keto Almond Butter Chia Protein Shake",
+   "lines": [
+    "Unsweetened almond milk: 240g (~1 cup)",
+    "Unflavored whey protein isolate: 25g (~1 scoop)",
+    "Almond butter: 30g (~2 tbsp)",
+    "Chia seeds: 10g"
+   ],
+   "app": {
+    "protein": 29,
+    "carbs": 13,
+    "fat": 22,
+    "kcal": 365
+   },
+   "audit": {
+    "protein": 29.39,
+    "carbs": 12.57,
+    "fat": 23.599999999999998,
+    "kcal": 363.8
+   },
+   "auditPartial": {
+    "protein": 29.39,
+    "carbs": 12.57,
+    "fat": 23.599999999999998,
+    "kcal": 363.8
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": 3,
+    "f": -3,
+    "kcal": -20
+   },
+   "auditErr": {
+    "p": -0.6099999999999994,
+    "c": 2.5700000000000003,
+    "f": -1.4000000000000021,
+    "kcal": -21.19999999999999
+   },
+   "lineChecks": [
     {
-     "rawLine": "Salsa: 60g (~2.1 oz)",
-     "appGrams": 60,
-     "auditGrams": 60,
-     "matched": "Salsa, red, homemade",
+     "rawLine": "Unsweetened almond milk: 240g (~1 cup)",
+     "appGrams": 240,
+     "auditGrams": 240,
+     "matched": "Almond milk, unsweetened",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "salsa",
+     "ref": "almond milk",
      "app": {
-      "protein": 0.864,
-      "carbs": 4.044,
-      "fat": 0.11399999999999999,
-      "kcal": 20.4
+      "protein": 1.32,
+      "carbs": 0.8160000000000001,
+      "fat": 2.928,
+      "kcal": 36
      },
      "audit": {
-      "protein": 0.8999999999999999,
-      "carbs": 3.9599999999999995,
-      "fat": 0.12,
-      "kcal": 21.599999999999998
+      "protein": 1.44,
+      "carbs": 0.72,
+      "fat": 2.88,
+      "kcal": 36
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unflavored whey protein isolate: 25g (~1 scoop)",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Nutritional powder mix, whey based, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": {
+      "protein": 19.5325,
+      "carbs": 1.5625,
+      "fat": 0.39,
+      "kcal": 88
+     },
+     "audit": {
+      "protein": 20,
+      "carbs": 2,
+      "fat": 1,
+      "kcal": 95
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almond butter: 30g (~2 tbsp)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Almond butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 6.2010000000000005,
+      "carbs": 6.332999999999999,
+      "fat": 15.815999999999999,
+      "kcal": 192.29999999999998
+     },
+     "audit": {
+      "protein": 6.3,
+      "carbs": 5.64,
+      "fat": 16.65,
+      "kcal": 184.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia seeds: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     },
+     "audit": {
+      "protein": 1.6500000000000001,
+      "carbs": 4.21,
+      "fat": 3.0700000000000003,
+      "kcal": 48.6
      },
      "wrongFood": false
     }
@@ -356,64 +898,383 @@
  ],
  "rawHits": [
   {
-   "name": "Turkey Bacon & Cottage Cheese Bowl",
+   "name": "Greek Yogurt Protein Bowl with Walnuts",
    "hits": []
   },
   {
-   "name": "Keto Yogurt & Macadamia Parfait",
+   "name": "Turkey Sausage & Spinach Skillet with Avocado",
    "hits": []
   },
   {
-   "name": "Beef & Avocado Breakfast Bowl",
+   "name": "Smoked Salmon & Cream Cheese Lettuce Wrap",
+   "hits": []
+  },
+  {
+   "name": "Cottage Cheese & Macadamia Berry Bowl",
+   "hits": []
+  },
+  {
+   "name": "Keto Almond Butter Chia Protein Shake",
    "hits": []
   }
  ],
  "rawAppHits": [
   {
-   "name": "Turkey Bacon & Cottage Cheese Bowl",
+   "name": "Greek Yogurt Protein Bowl with Walnuts",
    "hits": 0
   },
   {
-   "name": "Keto Yogurt & Macadamia Parfait",
+   "name": "Turkey Sausage & Spinach Skillet with Avocado",
    "hits": 0
   },
   {
-   "name": "Beef & Avocado Breakfast Bowl",
+   "name": "Smoked Salmon & Cream Cheese Lettuce Wrap",
+   "hits": 0
+  },
+  {
+   "name": "Cottage Cheese & Macadamia Berry Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Keto Almond Butter Chia Protein Shake",
    "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Turkey Bacon & Cottage Cheese Bowl",
+   "name": "Greek Yogurt Protein Bowl with Walnuts",
    "lines": [
-    "Turkey Bacon (cooked): 30g (~1.1 oz)",
-    "Cottage Cheese (full fat): 150g (~5.3 oz)",
-    "Avocado: 50g (~1.8 oz)",
-    "Cheddar Cheese: 20g (~0.7 oz)"
+    "Plain whole-milk Greek yogurt: 150g (~5.3 oz)",
+    "Unflavored whey protein isolate: 15g (~1/2 scoop)",
+    "Chopped walnuts: 25g",
+    "Chia seeds: 5g"
    ],
    "app": {
-    "protein": 15,
-    "carbs": 6,
-    "fat": 22,
-    "kcal": 272
+    "protein": 29,
+    "carbs": 13,
+    "fat": 26,
+    "kcal": 388
    },
    "audit": {
-    "protein": 33.5,
-    "carbs": 11.42,
-    "fat": 29.799999999999997,
-    "kcal": 448.29999999999995
+    "protein": 30.125,
+    "carbs": 12.73,
+    "fat": 25.935,
+    "kcal": 390.3
    },
    "auditPartial": {
-    "protein": 33.5,
-    "carbs": 11.42,
-    "fat": 29.799999999999997,
-    "kcal": 448.29999999999995
+    "protein": 30.125,
+    "carbs": 12.73,
+    "fat": 25.935,
+    "kcal": 390.3
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": 3,
+    "f": 1,
+    "kcal": 3
+   },
+   "auditErr": {
+    "p": 0.125,
+    "c": 2.7300000000000004,
+    "f": 0.9349999999999987,
+    "kcal": 5.300000000000011
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Plain whole-milk Greek yogurt: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Yogurt, Greek, whole milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt whole",
+     "app": {
+      "protein": 13.169999999999998,
+      "carbs": 7.125,
+      "fat": 6.584999999999999,
+      "kcal": 141
+     },
+     "audit": {
+      "protein": 13.5,
+      "carbs": 6,
+      "fat": 7.5,
+      "kcal": 145.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unflavored whey protein isolate: 15g (~1/2 scoop)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Nutritional powder mix, whey based, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": {
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     "audit": {
+      "protein": 12,
+      "carbs": 1.2,
+      "fat": 0.6,
+      "kcal": 57
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chopped walnuts: 25g",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Nuts, walnuts, English, halves, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "walnuts",
+     "app": {
+      "protein": 3.6411,
+      "carbs": 2.7274,
+      "fat": 17.435,
+      "kcal": 169.666
+     },
+     "audit": {
+      "protein": 3.8,
+      "carbs": 3.425,
+      "fat": 16.3,
+      "kcal": 163.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia seeds: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 0.827,
+      "carbs": 2.106,
+      "fat": 1.537,
+      "kcal": 24.3
+     },
+     "audit": {
+      "protein": 0.8250000000000001,
+      "carbs": 2.105,
+      "fat": 1.5350000000000001,
+      "kcal": 24.3
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Turkey Sausage & Spinach Skillet with Avocado",
+   "lines": [
+    "Turkey breakfast sausage (cooked): 100g (~3.5 oz)",
+    "Cheddar cheese: 20g",
+    "Fresh spinach: 50g",
+    "Avocado: 50g (~1/3 fruit)"
+   ],
+   "app": {
+    "protein": 31,
+    "carbs": 6,
+    "fat": 25,
+    "kcal": 371
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 7.3500000000000005,
+    "carbs": 6.35,
+    "fat": 13.95,
+    "kcal": 171.5
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": 1,
+    "c": -4,
+    "f": 0,
+    "kcal": -14
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Turkey breakfast sausage (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Sausage, turkey, fresh, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 23.89,
+      "carbs": 0,
+      "fat": 10.44,
+      "kcal": 196
+     },
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cheddar cheese: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cheese, Cheddar",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 4.66,
+      "carbs": 0.488,
+      "fat": 6.800000000000001,
+      "kcal": 81.80000000000001
+     },
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Fresh spinach: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 50g (~1/3 fruit)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 1,
+      "carbs": 4.265,
+      "fat": 7.33,
+      "kcal": 80
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 4.25,
+      "fat": 7.35,
+      "kcal": 80
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Smoked Salmon & Cream Cheese Lettuce Wrap",
+   "lines": [
+    "Smoked salmon: 150g (~5.3 oz)",
+    "Full-fat cream cheese: 30g",
+    "Avocado: 50g (~1/3 fruit)",
+    "Sliced cucumber: 50g",
+    "Butter lettuce leaves: 20g"
+   ],
+   "app": {
+    "protein": 29,
+    "carbs": 6,
+    "fat": 14,
+    "kcal": 266
+   },
+   "audit": {
+    "protein": 34.09,
+    "carbs": 8.38,
+    "fat": 37.76,
+    "kcal": 508.1
+   },
+   "auditPartial": {
+    "protein": 34.09,
+    "carbs": 8.38,
+    "fat": 37.76,
+    "kcal": 508.1
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
     "c": false,
     "f": false,
     "kcal": false
@@ -425,63 +1286,63 @@
     "kcal": false
    },
    "appErr": {
-    "p": -15,
+    "p": -1,
     "c": -4,
-    "f": -3,
-    "kcal": -113
+    "f": -11,
+    "kcal": -119
    },
    "auditErr": {
-    "p": 3.5,
-    "c": 1.42,
-    "f": 4.799999999999997,
-    "kcal": 63.299999999999955
+    "p": 4.090000000000003,
+    "c": -1.6199999999999992,
+    "f": 12.759999999999998,
+    "kcal": 123.10000000000002
    },
    "lineChecks": [
     {
-     "rawLine": "Turkey Bacon (cooked): 30g (~1.1 oz)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Turkey bacon, cooked",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Smoked salmon: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Fish, salmon, smoked",
+     "lineState": null,
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "bacon",
+     "ref": "salmon",
      "app": {
-      "protein": 8.85,
-      "carbs": 1.272,
-      "fat": 7.761,
-      "kcal": 110.39999999999999
+      "protein": 27.42,
+      "carbs": 0,
+      "fat": 6.48,
+      "kcal": 175.5
      },
      "audit": {
-      "protein": 11.1,
-      "carbs": 0.42,
-      "fat": 12.6,
-      "kcal": 162.29999999999998
+      "protein": 30.599999999999998,
+      "carbs": 0,
+      "fat": 20.1,
+      "kcal": 312
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Cottage Cheese (full fat): 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
+     "rawLine": "Full-fat cream cheese: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
      "matched": null,
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "cottage cheese",
+     "ref": "cream cheese",
      "app": null,
      "audit": {
-      "protein": 16.5,
-      "carbs": 6.449999999999999,
-      "fat": 3.4499999999999997,
-      "kcal": 126
+      "protein": 1.8599999999999999,
+      "carbs": 1.65,
+      "fat": 10.2,
+      "kcal": 105
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Avocado: 50g (~1.8 oz)",
+     "rawLine": "Avocado: 50g (~1/3 fruit)",
      "appGrams": 50,
      "auditGrams": 50,
      "matched": "Avocado, raw",
@@ -505,26 +1366,50 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Cheddar Cheese: 20g (~0.7 oz)",
-     "appGrams": 20,
-     "auditGrams": 20,
-     "matched": "Cheese, Cheddar",
+     "rawLine": "Sliced cucumber: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Cucumber, raw",
      "lineState": null,
-     "matchedState": null,
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "cheddar",
+     "ref": "cucumber",
      "app": {
-      "protein": 4.66,
-      "carbs": 0.488,
-      "fat": 6.800000000000001,
-      "kcal": 81.80000000000001
+      "protein": 0.31,
+      "carbs": 1.475,
+      "fat": 0.09,
+      "kcal": 8
      },
      "audit": {
-      "protein": 4.9,
-      "carbs": 0.30000000000000004,
-      "fat": 6.4,
-      "kcal": 80
+      "protein": 0.35,
+      "carbs": 1.8,
+      "fat": 0.05,
+      "kcal": 7.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter lettuce leaves: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Lettuce, butterhead (includes boston and bibb types), raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lettuce",
+     "app": {
+      "protein": 0.27,
+      "carbs": 0.446,
+      "fat": 0.044000000000000004,
+      "kcal": 2.6
+     },
+     "audit": {
+      "protein": 0.27999999999999997,
+      "carbs": 0.68,
+      "fat": 0.06,
+      "kcal": 3.6
      },
      "wrongFood": false
     }
@@ -537,41 +1422,41 @@
    "auditOnTarget": false,
    "unparsed": [],
    "unmatched": [
-    "Cottage Cheese (full fat): 150g (~5.3 oz)"
+    "Full-fat cream cheese: 30g"
    ],
    "minorUnpriced": []
   },
   {
-   "name": "Keto Yogurt & Macadamia Parfait",
+   "name": "Cottage Cheese & Macadamia Berry Bowl",
    "lines": [
-    "Plain Whole Milk Greek Yogurt (unsweetened): 170g (~6.0 oz)",
-    "Macadamia Nuts: 15g (~0.5 oz)",
-    "Chia Seeds: 5g (~0.2 oz)",
-    "Whey Protein Isolate (unflavored): 15g (~0.5 oz)"
+    "Full-fat cottage cheese: 200g (~7 oz)",
+    "Fresh raspberries: 15g",
+    "Macadamia nuts: 20g",
+    "Unflavored whey protein isolate: 10g"
    ],
    "app": {
-    "protein": 29,
-    "carbs": 15,
-    "fat": 19,
-    "kcal": 337
+    "protein": 10,
+    "carbs": 7,
+    "fat": 13,
+    "kcal": 177
    },
    "audit": {
-    "protein": 29.31,
-    "carbs": 12.174999999999999,
-    "fat": 22.005,
-    "kcal": 353.90000000000003
+    "protein": 31.759999999999998,
+    "carbs": 13.945,
+    "fat": 20.265,
+    "kcal": 357.4
    },
    "auditPartial": {
-    "protein": 29.31,
-    "carbs": 12.174999999999999,
-    "fat": 22.005,
-    "kcal": 353.90000000000003
+    "protein": 31.759999999999998,
+    "carbs": 13.945,
+    "fat": 20.265,
+    "kcal": 357.4
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": true,
+    "p": false,
     "c": false,
     "f": false,
     "kcal": false
@@ -583,46 +1468,65 @@
     "kcal": true
    },
    "appErr": {
-    "p": -1,
-    "c": 5,
-    "f": -6,
-    "kcal": -48
+    "p": -20,
+    "c": -3,
+    "f": -12,
+    "kcal": -208
    },
    "auditErr": {
-    "p": -0.6900000000000013,
-    "c": 2.174999999999999,
-    "f": -2.995000000000001,
-    "kcal": -31.099999999999966
+    "p": 1.759999999999998,
+    "c": 3.9450000000000003,
+    "f": -4.734999999999999,
+    "kcal": -27.600000000000023
    },
    "lineChecks": [
     {
-     "rawLine": "Plain Whole Milk Greek Yogurt (unsweetened): 170g (~6.0 oz)",
-     "appGrams": 170,
-     "auditGrams": 170,
-     "matched": "Yogurt, Greek, whole milk, plain",
+     "rawLine": "Full-fat cottage cheese: 200g (~7 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": null,
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "greek yogurt whole",
-     "app": {
-      "protein": 14.925999999999998,
-      "carbs": 8.075,
-      "fat": 7.462999999999999,
-      "kcal": 159.79999999999998
-     },
+     "ref": "cottage cheese",
+     "app": null,
      "audit": {
-      "protein": 15.299999999999999,
-      "carbs": 6.8,
-      "fat": 8.5,
-      "kcal": 164.9
+      "protein": 22,
+      "carbs": 8.6,
+      "fat": 4.6,
+      "kcal": 168
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Macadamia Nuts: 15g (~0.5 oz)",
+     "rawLine": "Fresh raspberries: 15g",
      "appGrams": 15,
      "auditGrams": 15,
+     "matched": "Raspberries, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "raspberries",
+     "app": {
+      "protein": 0.1515,
+      "carbs": 1.935,
+      "fat": 0.028499999999999998,
+      "kcal": 8.549999999999999
+     },
+     "audit": {
+      "protein": 0.18,
+      "carbs": 1.785,
+      "fat": 0.105,
+      "kcal": 7.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Macadamia nuts: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
      "matched": "Nuts, macadamia nuts, raw",
      "lineState": null,
      "matchedState": "raw",
@@ -630,47 +1534,23 @@
      "ambiguous": false,
      "ref": "macadamia",
      "app": {
-      "protein": 1.167855,
-      "carbs": 3.6141449999999997,
-      "fat": 9.739500000000001,
-      "kcal": 100.2816
+      "protein": 1.5571400000000002,
+      "carbs": 4.818860000000001,
+      "fat": 12.986000000000002,
+      "kcal": 133.7088
      },
      "audit": {
-      "protein": 1.185,
-      "carbs": 2.07,
-      "fat": 11.37,
-      "kcal": 107.7
+      "protein": 1.58,
+      "carbs": 2.7600000000000002,
+      "fat": 15.16,
+      "kcal": 143.6
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Chia Seeds: 5g (~0.2 oz)",
-     "appGrams": 5,
-     "auditGrams": 5,
-     "matched": "Chia seeds",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "chia",
-     "app": {
-      "protein": 0.827,
-      "carbs": 2.106,
-      "fat": 1.537,
-      "kcal": 24.3
-     },
-     "audit": {
-      "protein": 0.8250000000000001,
-      "carbs": 2.105,
-      "fat": 1.5350000000000001,
-      "kcal": 24.3
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Whey Protein Isolate (unflavored): 15g (~0.5 oz)",
-     "appGrams": 15,
-     "auditGrams": 15,
+     "rawLine": "Unflavored whey protein isolate: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
      "matched": "Nutritional powder mix, whey based, NFS",
      "lineState": null,
      "matchedState": null,
@@ -678,16 +1558,16 @@
      "ambiguous": false,
      "ref": "whey",
      "app": {
-      "protein": 11.719499999999998,
-      "carbs": 0.9375,
-      "fat": 0.23399999999999999,
-      "kcal": 52.8
+      "protein": 7.813,
+      "carbs": 0.625,
+      "fat": 0.15600000000000003,
+      "kcal": 35.2
      },
      "audit": {
-      "protein": 12,
-      "carbs": 1.2,
-      "fat": 0.6,
-      "kcal": 57
+      "protein": 8,
+      "carbs": 0.8,
+      "fat": 0.4,
+      "kcal": 38
      },
      "wrongFood": false
     }
@@ -695,44 +1575,46 @@
    "hits": [],
    "certainHits": [],
    "favoriteHit": null,
-   "confident": true,
+   "confident": false,
    "appOnTarget": false,
-   "auditOnTarget": true,
+   "auditOnTarget": false,
    "unparsed": [],
-   "unmatched": [],
+   "unmatched": [
+    "Full-fat cottage cheese: 200g (~7 oz)"
+   ],
    "minorUnpriced": []
   },
   {
-   "name": "Beef & Avocado Breakfast Bowl",
+   "name": "Keto Almond Butter Chia Protein Shake",
    "lines": [
-    "Ground Beef 85% Lean (cooked): 100g (~3.5 oz)",
-    "Cheddar Cheese: 20g (~0.7 oz)",
-    "Avocado: 40g (~1.4 oz)",
-    "Salsa: 60g (~2.1 oz)"
+    "Unsweetened almond milk: 240g (~1 cup)",
+    "Unflavored whey protein isolate: 25g (~1 scoop)",
+    "Almond butter: 30g (~2 tbsp)",
+    "Chia seeds: 10g"
    ],
    "app": {
-    "protein": 34,
-    "carbs": 8,
-    "fat": 28,
-    "kcal": 422
+    "protein": 29,
+    "carbs": 13,
+    "fat": 22,
+    "kcal": 365
    },
    "audit": {
-    "protein": 32.5,
-    "carbs": 7.66,
-    "fat": 28,
-    "kcal": 415.6
+    "protein": 29.39,
+    "carbs": 12.57,
+    "fat": 23.599999999999998,
+    "kcal": 363.8
    },
    "auditPartial": {
-    "protein": 32.5,
-    "carbs": 7.66,
-    "fat": 28,
-    "kcal": 415.6
+    "protein": 29.39,
+    "carbs": 12.57,
+    "fat": 23.599999999999998,
+    "kcal": 363.8
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
+    "p": true,
     "c": false,
     "f": false,
     "kcal": true
@@ -740,115 +1622,115 @@
    "auditWithin10": {
     "p": true,
     "c": false,
-    "f": false,
+    "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": 4,
-    "c": -2,
-    "f": 3,
-    "kcal": 37
+    "p": -1,
+    "c": 3,
+    "f": -3,
+    "kcal": -20
    },
    "auditErr": {
-    "p": 2.5,
-    "c": -2.34,
-    "f": 3,
-    "kcal": 30.600000000000023
+    "p": -0.6099999999999994,
+    "c": 2.5700000000000003,
+    "f": -1.4000000000000021,
+    "kcal": -21.19999999999999
    },
    "lineChecks": [
     {
-     "rawLine": "Ground Beef 85% Lean (cooked): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "ground beef 85",
-     "app": {
-      "protein": 27.73,
-      "carbs": 0,
-      "fat": 15.3,
-      "kcal": 256
-     },
-     "audit": {
-      "protein": 25.9,
-      "carbs": 0,
-      "fat": 15.6,
-      "kcal": 250
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Cheddar Cheese: 20g (~0.7 oz)",
-     "appGrams": 20,
-     "auditGrams": 20,
-     "matched": "Cheese, Cheddar",
+     "rawLine": "Unsweetened almond milk: 240g (~1 cup)",
+     "appGrams": 240,
+     "auditGrams": 240,
+     "matched": "Almond milk, unsweetened",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "cheddar",
+     "ref": "almond milk",
      "app": {
-      "protein": 4.66,
-      "carbs": 0.488,
-      "fat": 6.800000000000001,
-      "kcal": 81.80000000000001
+      "protein": 1.32,
+      "carbs": 0.8160000000000001,
+      "fat": 2.928,
+      "kcal": 36
      },
      "audit": {
-      "protein": 4.9,
-      "carbs": 0.30000000000000004,
-      "fat": 6.4,
-      "kcal": 80
+      "protein": 1.44,
+      "carbs": 0.72,
+      "fat": 2.88,
+      "kcal": 36
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Avocado: 40g (~1.4 oz)",
-     "appGrams": 40,
-     "auditGrams": 40,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 0.8,
-      "carbs": 3.412,
-      "fat": 5.864000000000001,
-      "kcal": 64
-     },
-     "audit": {
-      "protein": 0.8,
-      "carbs": 3.4000000000000004,
-      "fat": 5.88,
-      "kcal": 64
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Salsa: 60g (~2.1 oz)",
-     "appGrams": 60,
-     "auditGrams": 60,
-     "matched": "Salsa, red, homemade",
+     "rawLine": "Unflavored whey protein isolate: 25g (~1 scoop)",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Nutritional powder mix, whey based, NFS",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "salsa",
+     "ref": "whey",
      "app": {
-      "protein": 0.864,
-      "carbs": 4.044,
-      "fat": 0.11399999999999999,
-      "kcal": 20.4
+      "protein": 19.5325,
+      "carbs": 1.5625,
+      "fat": 0.39,
+      "kcal": 88
      },
      "audit": {
-      "protein": 0.8999999999999999,
-      "carbs": 3.9599999999999995,
-      "fat": 0.12,
-      "kcal": 21.599999999999998
+      "protein": 20,
+      "carbs": 2,
+      "fat": 1,
+      "kcal": 95
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almond butter: 30g (~2 tbsp)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Almond butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 6.2010000000000005,
+      "carbs": 6.332999999999999,
+      "fat": 15.815999999999999,
+      "kcal": 192.29999999999998
+     },
+     "audit": {
+      "protein": 6.3,
+      "carbs": 5.64,
+      "fat": 16.65,
+      "kcal": 184.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia seeds: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     },
+     "audit": {
+      "protein": 1.6500000000000001,
+      "carbs": 4.21,
+      "fat": 3.0700000000000003,
+      "kcal": 48.6
      },
      "wrongFood": false
     }
@@ -865,28 +1747,6 @@
   }
  ],
  "clarkKent": [],
- "grade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 5,
-    "portions": 5,
-    "appetizing": 4,
-    "slotFit": 4,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Ground beef as a breakfast protein is less typical than eggs/bacon but is a reasonable keto swap given the egg allergy."
-     },
-     {
-      "severity": "LOW",
-      "text": "Could use a bit of fresh herb or lime to brighten the dish, though salsa already provides seasoning."
-     }
-    ]
-   }
-  ]
- },
  "rawGrade": {
   "options": [
    {
@@ -899,30 +1759,53 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "Could use a pinch of salt/herbs or salsa for more flavor, otherwise solid."
+      "text": "Plain yogurt + unflavored whey may taste bland without a touch of vanilla or cinnamon."
      }
     ]
    },
    {
     "index": 1,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 2,
     "realDish": 4,
     "portions": 4,
-    "appetizing": 3,
+    "appetizing": 5,
     "slotFit": 4,
-    "overall": 3,
+    "overall": 4,
     "issues": [
      {
-      "severity": "MEDIUM",
-      "text": "Unflavored whey isolate stirred into plain yogurt will taste chalky/bland without a sweetener or vanilla extract."
+      "severity": "LOW",
+      "text": "150g smoked salmon plus cream cheese is fairly sodium-heavy for one sitting."
      },
      {
       "severity": "LOW",
-      "text": "Adding raw protein powder to a 'parfait' makes it less of a cohesive, appealing dish than a straightforward yogurt bowl."
+      "text": "Lettuce-wrap format is less typical for breakfast, though still workable on keto."
      }
     ]
    },
    {
-    "index": 2,
+    "index": 3,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Adding unflavored whey into cottage cheese can create a slightly gritty texture."
+     }
+    ]
+   },
+   {
+    "index": 4,
     "realDish": 4,
     "portions": 5,
     "appetizing": 4,
@@ -931,11 +1814,7 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "Ground beef as a breakfast protein is less conventional, though reasonable for a keto diner."
-     },
-     {
-      "severity": "LOW",
-      "text": "No herbs/lime beyond salsa to round out flavor, though salsa helps."
+      "text": "A straight shake is less satisfying/appetizing than a solid-food breakfast for some clients."
      }
     ]
    }

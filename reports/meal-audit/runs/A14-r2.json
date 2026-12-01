@@ -30,229 +30,220 @@
  },
  "call": {
   "status": 200,
-  "ms": 24823,
+  "ms": 42719,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Herb-Roasted Chicken Breast with Sweet Potato and Avocado",
+    "recipeName": "Grilled Chicken with Roasted Sweet Potato and Green Beans",
     "ingredients": [
-     "Chicken Breast (raw): 180g (~6.3 oz)",
-     "Sweet Potato (cooked): 200g (~7.1 oz)",
-     "Avocado: 30g (~1.1 oz)",
-     "Olive Oil: 15g (~1 tbsp)",
+     "Chicken Breast (raw): 170g (~6.0 oz)",
+     "Sweet Potato (cooked): 220g (~7.8 oz)",
+     "Green Beans (raw): 100g (~3.5 oz)",
+     "Olive Oil: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Beef and Butternut Squash Skillet with Spinach",
+    "ingredients": [
+     "Grass-Fed Ground Beef 90% lean (raw): 200g (~7.1 oz)",
+     "Butternut Squash (cooked): 350g (~12.3 oz)",
      "Spinach (raw): 50g (~1.8 oz)"
     ]
    },
    {
-    "recipeName": "Grass-Fed Beef with Roasted Butternut Squash",
+    "recipeName": "Herb Pork Tenderloin with Glazed Carrots and Apple",
     "ingredients": [
-     "Ground Beef 95% Lean (raw): 200g (~7.1 oz)",
-     "Butternut Squash (cooked): 250g (~8.8 oz)",
-     "Olive Oil: 10g (~2 tsp)",
-     "Baby Spinach (raw): 50g (~1.8 oz)"
+     "Pork Tenderloin (raw): 200g (~7.1 oz)",
+     "Carrots (cooked): 200g (~7.1 oz)",
+     "Apple: 150g (~1 medium)",
+     "Olive Oil: 13g (~1 tbsp)"
     ]
    },
    {
-    "recipeName": "Turkey and Plantain Skillet with Avocado",
+    "recipeName": "Turkey Patties with Mashed Sweet Potato and Sautéed Spinach",
     "ingredients": [
-     "Turkey Breast (raw): 190g (~6.7 oz)",
-     "Ripe Plantain (cooked): 120g (~4.2 oz)",
-     "Avocado: 40g (~1.4 oz)",
-     "Coconut Oil: 15g (~1 tbsp)",
-     "Red Bell Pepper (raw): 50g (~1.8 oz)"
+     "Ground Turkey 93% lean (raw): 200g (~7.1 oz)",
+     "Sweet Potato (cooked, mashed): 200g (~7.1 oz)",
+     "Spinach (raw): 50g (~1.8 oz)",
+     "Ghee: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Lamb Loin Chops with Roasted Butternut Squash and Kale",
+    "ingredients": [
+     "Lamb Loin Chops (raw): 200g (~7.1 oz)",
+     "Butternut Squash (cooked): 300g (~10.6 oz)",
+     "Kale (raw): 50g (~1.8 oz)",
+     "Olive Oil: 5g (~1 tsp)"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 2192,
-    "text": "[blocks thinking:0,text:974]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Herb-Roasted Chicken Breast with Sweet Potato and Avocado\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 180g (~6.3 oz)\",\n        \"Sweet Potato (cooked): 200g (~7.1 oz)\",\n        \"Avocado: 30g (~1.1 oz)\",\n        \"Olive Oil: 15g (~1 tbsp)\",\n        \"Spinach (raw): 50g (~1.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Grass-Fed Beef with Roasted Butternut Squash\",\n      \"ingredients\": [\n        \"Ground Beef 95% Lean (raw): 200g (~7.1 oz)\",\n        \"Butternut Squash (cooked): 250g (~8.8 oz)\",\n        \"Olive Oil: 10g (~2 tsp)\",\n        \"Baby Spinach (raw): 50g (~1.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey and Plantain Skillet with Avocado\",\n      \"ingredients\": [\n        \"Turkey Breast (raw): 190g (~6.7 oz)\",\n        \"Ripe Plantain (cooked): 120g (~4.2 oz)\",\n        \"Avocado: 40g (~1.4 oz)\",\n        \"Coconut Oil: 15g (~1 tbsp)\",\n        \"Red Bell Pepper (raw): 50g (~1.8 oz)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 3772,
+    "text": "[blocks thinking:0,text:1477]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Grilled Chicken with Roasted Sweet Potato and Green Beans\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 170g (~6.0 oz)\",\n        \"Sweet Potato (cooked): 220g (~7.8 oz)\",\n        \"Green Beans (raw): 100g (~3.5 oz)\",\n        \"Olive Oil: 10g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Beef and Butternut Squash Skillet with Spinach\",\n      \"ingredients\": [\n        \"Grass-Fed Ground Beef 90% lean (raw): 200g (~7.1 oz)\",\n        \"Butternut Squash (cooked): 350g (~12.3 oz)\",\n        \"Spinach (raw): 50g (~1.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Herb Pork Tenderloin with Glazed Carrots and Apple\",\n      \"ingredients\": [\n        \"Pork Tenderloin (raw): 200g (~7.1 oz)\",\n        \"Carrots (cooked): 200g (~7.1 oz)\",\n        \"Apple: 150g (~1 medium)\",\n        \"Olive Oil: 13g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey Patties with Mashed Sweet Potato and Sautéed Spinach\",\n      \"ingredients\": [\n        \"Ground Turkey 93% lean (raw): 200g (~7.1 oz)\",\n        \"Sweet Potato (cooked, mashed): 200g (~7.1 oz)\",\n        \"Spinach (raw): 50g (~1.8 oz)\",\n        \"Ghee: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lamb Loin Chops with Roasted Butternut Squash and Kale\",\n      \"ingredients\": [\n        \"Lamb Loin Chops (raw): 200g (~7.1 oz)\",\n        \"Butternut Squash (cooked): 300g (~10.6 oz)\",\n        \"Kale (raw): 50g (~1.8 oz)\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Herb-Roasted Chicken Breast with Sweet Potato and Avocado",
+    "recipeName": "Herb Pork Tenderloin with Glazed Carrots and Apple",
     "ingredients": [
      {
-      "rawLine": "Chicken Breast (raw): 180g (~6.3 oz)",
-      "name": "Chicken Breast (raw)",
-      "grams": 180,
-      "matchedFdcId": 2646170,
-      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
-      "matchScore": 1,
-      "protein": 40.545,
-      "carbs": 0,
-      "fat": 3.4812,
-      "kcal": 201.9636
-     },
-     {
-      "rawLine": "Sweet Potato (cooked): 200g (~7.1 oz)",
-      "name": "Sweet Potato (cooked)",
+      "rawLine": "Pork Tenderloin (raw): 200g (~7.1 oz)",
+      "name": "Pork Tenderloin (raw)",
       "grams": 200,
-      "matchedFdcId": 2710794,
-      "matchedDescription": "Sweet potato, cooked, as ingredient",
+      "matchedFdcId": 168249,
+      "matchedDescription": "Pork, fresh, loin, tenderloin, separable lean only, raw",
       "matchScore": 1,
-      "protein": 3.3,
-      "carbs": 36.1,
-      "fat": 0.8,
-      "kcal": 164
+      "protein": 41.9,
+      "carbs": 0,
+      "fat": 4.34,
+      "kcal": 218
      },
      {
-      "rawLine": "Avocado: 30g (~1.1 oz)",
-      "name": "Avocado",
-      "grams": 30,
-      "matchedFdcId": 2709223,
-      "matchedDescription": "Avocado, raw",
+      "rawLine": "Carrots (cooked): 200g (~7.1 oz)",
+      "name": "Carrots (cooked)",
+      "grams": 200,
+      "matchedFdcId": 2709664,
+      "matchedDescription": "Carrots, fresh, cooked, no added fat",
       "matchScore": 1,
-      "protein": 0.6,
-      "carbs": 2.5589999999999997,
-      "fat": 4.398,
-      "kcal": 48
+      "protein": 1.96,
+      "carbs": 21.34,
+      "fat": 0.72,
+      "kcal": 100
      },
      {
-      "rawLine": "Olive Oil: 15g (~1 tbsp)",
+      "rawLine": "Apple: 150g (~1 medium)",
+      "name": "Apple",
+      "grams": 150,
+      "matchedFdcId": 2709215,
+      "matchedDescription": "Apple, raw",
+      "matchScore": 1,
+      "protein": 0.255,
+      "carbs": 22.200000000000003,
+      "fat": 0.22499999999999998,
+      "kcal": 91.5
+     },
+     {
+      "rawLine": "Olive Oil: 13g (~1 tbsp)",
       "name": "Olive Oil",
-      "grams": 15,
+      "grams": 13,
       "matchedFdcId": 2710186,
       "matchedDescription": "Olive oil",
       "matchScore": 1,
       "protein": 0,
       "carbs": 0,
-      "fat": 15,
-      "kcal": 135
-     },
-     {
-      "rawLine": "Spinach (raw): 50g (~1.8 oz)",
-      "name": "Spinach (raw)",
-      "grams": 50,
-      "matchedFdcId": 2709614,
-      "matchedDescription": "Spinach, raw",
-      "matchScore": 1,
-      "protein": 1.425,
-      "carbs": 1.205,
-      "fat": 0.31,
-      "kcal": 13.5
+      "fat": 13,
+      "kcal": 117
      }
     ],
-    "totalProtein": 46,
-    "totalCarbs": 40,
-    "totalFat": 24,
-    "totalKcal": 562,
+    "totalProtein": 44,
+    "totalCarbs": 44,
+    "totalFat": 18,
+    "totalKcal": 527,
     "confident": true
    }
   ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 2,
+  "droppedForMacros": 4,
   "droppedUnverified": 0,
   "seen": [
    {
-    "recipeName": "Herb-Roasted Chicken Breast with Sweet Potato and Avocado",
+    "recipeName": "Herb Pork Tenderloin with Glazed Carrots and Apple",
     "ingredients": [
      {
-      "rawLine": "Chicken Breast (raw): 180g (~6.3 oz)",
-      "name": "Chicken Breast (raw)",
-      "grams": 180,
-      "matchedFdcId": 2646170,
-      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
-      "matchScore": 1,
-      "protein": 40.545,
-      "carbs": 0,
-      "fat": 3.4812,
-      "kcal": 201.9636
-     },
-     {
-      "rawLine": "Sweet Potato (cooked): 200g (~7.1 oz)",
-      "name": "Sweet Potato (cooked)",
+      "rawLine": "Pork Tenderloin (raw): 200g (~7.1 oz)",
+      "name": "Pork Tenderloin (raw)",
       "grams": 200,
-      "matchedFdcId": 2710794,
-      "matchedDescription": "Sweet potato, cooked, as ingredient",
+      "matchedFdcId": 168249,
+      "matchedDescription": "Pork, fresh, loin, tenderloin, separable lean only, raw",
       "matchScore": 1,
-      "protein": 3.3,
-      "carbs": 36.1,
-      "fat": 0.8,
-      "kcal": 164
+      "protein": 41.9,
+      "carbs": 0,
+      "fat": 4.34,
+      "kcal": 218
      },
      {
-      "rawLine": "Avocado: 30g (~1.1 oz)",
-      "name": "Avocado",
-      "grams": 30,
-      "matchedFdcId": 2709223,
-      "matchedDescription": "Avocado, raw",
+      "rawLine": "Carrots (cooked): 200g (~7.1 oz)",
+      "name": "Carrots (cooked)",
+      "grams": 200,
+      "matchedFdcId": 2709664,
+      "matchedDescription": "Carrots, fresh, cooked, no added fat",
       "matchScore": 1,
-      "protein": 0.6,
-      "carbs": 2.5589999999999997,
-      "fat": 4.398,
-      "kcal": 48
+      "protein": 1.96,
+      "carbs": 21.34,
+      "fat": 0.72,
+      "kcal": 100
      },
      {
-      "rawLine": "Olive Oil: 15g (~1 tbsp)",
+      "rawLine": "Apple: 150g (~1 medium)",
+      "name": "Apple",
+      "grams": 150,
+      "matchedFdcId": 2709215,
+      "matchedDescription": "Apple, raw",
+      "matchScore": 1,
+      "protein": 0.255,
+      "carbs": 22.200000000000003,
+      "fat": 0.22499999999999998,
+      "kcal": 91.5
+     },
+     {
+      "rawLine": "Olive Oil: 13g (~1 tbsp)",
       "name": "Olive Oil",
-      "grams": 15,
+      "grams": 13,
       "matchedFdcId": 2710186,
       "matchedDescription": "Olive oil",
       "matchScore": 1,
       "protein": 0,
       "carbs": 0,
-      "fat": 15,
-      "kcal": 135
-     },
-     {
-      "rawLine": "Spinach (raw): 50g (~1.8 oz)",
-      "name": "Spinach (raw)",
-      "grams": 50,
-      "matchedFdcId": 2709614,
-      "matchedDescription": "Spinach, raw",
-      "matchScore": 1,
-      "protein": 1.425,
-      "carbs": 1.205,
-      "fat": 0.31,
-      "kcal": 13.5
+      "fat": 13,
+      "kcal": 117
      }
     ],
-    "totalProtein": 46,
-    "totalCarbs": 40,
-    "totalFat": 24,
-    "totalKcal": 562,
+    "totalProtein": 44,
+    "totalCarbs": 44,
+    "totalFat": 18,
+    "totalKcal": 527,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 809,
-   "outputTokens": 2192,
-   "costUsd": 0.023538,
-   "ms": 23692
-  }
+   "inputTokens": 851,
+   "outputTokens": 3772,
+   "costUsd": 0.039422,
+   "ms": 39777
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
-   "name": "Herb-Roasted Chicken Breast with Sweet Potato and Avocado",
+   "name": "Herb Pork Tenderloin with Glazed Carrots and Apple",
    "lines": [
-    "Chicken Breast (raw): 180g (~6.3 oz)",
-    "Sweet Potato (cooked): 200g (~7.1 oz)",
-    "Avocado: 30g (~1.1 oz)",
-    "Olive Oil: 15g (~1 tbsp)",
-    "Spinach (raw): 50g (~1.8 oz)"
+    "Pork Tenderloin (raw): 200g (~7.1 oz)",
+    "Carrots (cooked): 200g (~7.1 oz)",
+    "Apple: 150g (~1 medium)",
+    "Olive Oil: 13g (~1 tbsp)"
    ],
    "app": {
-    "protein": 46,
-    "carbs": 40,
-    "fat": 24,
-    "kcal": 562
+    "protein": 44,
+    "carbs": 44,
+    "fat": 18,
+    "kcal": 527
    },
    "audit": {
-    "protein": 46.550000000000004,
-    "carbs": 45.74999999999999,
-    "fat": 24.69,
-    "kcal": 588.1
+    "protein": 43.45,
+    "carbs": 37.1,
+    "fat": 20.7,
+    "kcal": 502.92
    },
    "auditPartial": {
-    "protein": 46.550000000000004,
-    "carbs": 45.74999999999999,
-    "fat": 24.69,
-    "kcal": 588.1
+    "protein": 43.45,
+    "carbs": 37.1,
+    "fat": 20.7,
+    "kcal": 502.92
    },
    "coverage": 1,
    "auditAlt": null,
@@ -260,104 +251,104 @@
    "appWithin10": {
     "p": true,
     "c": true,
-    "f": false,
+    "f": true,
     "kcal": true
    },
    "auditWithin10": {
     "p": true,
-    "c": false,
-    "f": false,
-    "kcal": false
+    "c": true,
+    "f": true,
+    "kcal": true
    },
    "appErr": {
-    "p": 1,
-    "c": 0,
-    "f": 4,
-    "kcal": 42
+    "p": -1,
+    "c": 4,
+    "f": -2,
+    "kcal": 7
    },
    "auditErr": {
-    "p": 1.5500000000000043,
-    "c": 5.749999999999993,
-    "f": 4.690000000000001,
-    "kcal": 68.10000000000002
+    "p": -1.5499999999999972,
+    "c": -2.8999999999999986,
+    "f": 0.6999999999999993,
+    "kcal": -17.079999999999984
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Breast (raw): 180g (~6.3 oz)",
-     "appGrams": 180,
-     "auditGrams": 180,
-     "matched": "Chicken, breast, boneless, skinless, raw",
+     "rawLine": "Pork Tenderloin (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Pork, fresh, loin, tenderloin, separable lean only, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "chicken breast",
+     "ref": "pork tenderloin",
      "app": {
-      "protein": 40.545,
+      "protein": 41.9,
       "carbs": 0,
-      "fat": 3.4812,
-      "kcal": 201.9636
+      "fat": 4.34,
+      "kcal": 218
      },
      "audit": {
-      "protein": 40.5,
+      "protein": 41.4,
       "carbs": 0,
-      "fat": 4.680000000000001,
-      "kcal": 216
+      "fat": 7,
+      "kcal": 240
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Sweet Potato (cooked): 200g (~7.1 oz)",
+     "rawLine": "Carrots (cooked): 200g (~7.1 oz)",
      "appGrams": 200,
      "auditGrams": 200,
-     "matched": "Sweet potato, cooked, as ingredient",
+     "matched": "Carrots, fresh, cooked, no added fat",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "sweet potato",
+     "ref": "carrots",
      "app": {
-      "protein": 3.3,
-      "carbs": 36.1,
-      "fat": 0.8,
-      "kcal": 164
+      "protein": 1.96,
+      "carbs": 21.34,
+      "fat": 0.72,
+      "kcal": 100
      },
      "audit": {
-      "protein": 4,
-      "carbs": 41.4,
+      "protein": 1.6,
+      "carbs": 16.4,
       "fat": 0.4,
-      "kcal": 180
+      "kcal": 70
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Avocado: 30g (~1.1 oz)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Avocado, raw",
+     "rawLine": "Apple: 150g (~1 medium)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Apple, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "avocado",
+     "ref": "apple",
      "app": {
-      "protein": 0.6,
-      "carbs": 2.5589999999999997,
-      "fat": 4.398,
-      "kcal": 48
+      "protein": 0.255,
+      "carbs": 22.200000000000003,
+      "fat": 0.22499999999999998,
+      "kcal": 91.5
      },
      "audit": {
-      "protein": 0.6,
-      "carbs": 2.55,
-      "fat": 4.409999999999999,
-      "kcal": 48
+      "protein": 0.44999999999999996,
+      "carbs": 20.700000000000003,
+      "fat": 0.30000000000000004,
+      "kcal": 78
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
+     "rawLine": "Olive Oil: 13g (~1 tbsp)",
+     "appGrams": 13,
+     "auditGrams": 13,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -367,38 +358,14 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 15,
-      "kcal": 135
+      "fat": 13,
+      "kcal": 117
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 15,
-      "kcal": 132.6
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Spinach (raw): 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Spinach, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "spinach",
-     "app": {
-      "protein": 1.425,
-      "carbs": 1.205,
-      "fat": 0.31,
-      "kcal": 13.5
-     },
-     "audit": {
-      "protein": 1.45,
-      "carbs": 1.8,
-      "fat": 0.2,
-      "kcal": 11.5
+      "fat": 13,
+      "kcal": 114.92
      },
      "wrongFood": false
     }
@@ -410,66 +377,81 @@
  ],
  "rawHits": [
   {
-   "name": "Herb-Roasted Chicken Breast with Sweet Potato and Avocado",
+   "name": "Grilled Chicken with Roasted Sweet Potato and Green Beans",
    "hits": []
   },
   {
-   "name": "Grass-Fed Beef with Roasted Butternut Squash",
+   "name": "Beef and Butternut Squash Skillet with Spinach",
    "hits": []
   },
   {
-   "name": "Turkey and Plantain Skillet with Avocado",
+   "name": "Herb Pork Tenderloin with Glazed Carrots and Apple",
+   "hits": []
+  },
+  {
+   "name": "Turkey Patties with Mashed Sweet Potato and Sautéed Spinach",
+   "hits": []
+  },
+  {
+   "name": "Lamb Loin Chops with Roasted Butternut Squash and Kale",
    "hits": []
   }
  ],
  "rawAppHits": [
   {
-   "name": "Herb-Roasted Chicken Breast with Sweet Potato and Avocado",
+   "name": "Grilled Chicken with Roasted Sweet Potato and Green Beans",
    "hits": 0
   },
   {
-   "name": "Grass-Fed Beef with Roasted Butternut Squash",
+   "name": "Beef and Butternut Squash Skillet with Spinach",
    "hits": 0
   },
   {
-   "name": "Turkey and Plantain Skillet with Avocado",
+   "name": "Herb Pork Tenderloin with Glazed Carrots and Apple",
+   "hits": 0
+  },
+  {
+   "name": "Turkey Patties with Mashed Sweet Potato and Sautéed Spinach",
+   "hits": 0
+  },
+  {
+   "name": "Lamb Loin Chops with Roasted Butternut Squash and Kale",
    "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Herb-Roasted Chicken Breast with Sweet Potato and Avocado",
+   "name": "Grilled Chicken with Roasted Sweet Potato and Green Beans",
    "lines": [
-    "Chicken Breast (raw): 180g (~6.3 oz)",
-    "Sweet Potato (cooked): 200g (~7.1 oz)",
-    "Avocado: 30g (~1.1 oz)",
-    "Olive Oil: 15g (~1 tbsp)",
-    "Spinach (raw): 50g (~1.8 oz)"
+    "Chicken Breast (raw): 170g (~6.0 oz)",
+    "Sweet Potato (cooked): 220g (~7.8 oz)",
+    "Green Beans (raw): 100g (~3.5 oz)",
+    "Olive Oil: 10g (~2 tsp)"
    ],
    "app": {
-    "protein": 46,
-    "carbs": 40,
-    "fat": 24,
-    "kcal": 562
+    "protein": 44,
+    "carbs": 47,
+    "fat": 14,
+    "kcal": 501
    },
    "audit": {
-    "protein": 46.550000000000004,
-    "carbs": 45.74999999999999,
-    "fat": 24.69,
-    "kcal": 588.1
+    "protein": 44.449999999999996,
+    "carbs": 52.54,
+    "fat": 15.06,
+    "kcal": 521.4
    },
    "auditPartial": {
-    "protein": 46.550000000000004,
-    "carbs": 45.74999999999999,
-    "fat": 24.69,
-    "kcal": 588.1
+    "protein": 44.449999999999996,
+    "carbs": 52.54,
+    "fat": 15.06,
+    "kcal": 521.4
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": true,
-    "c": true,
+    "c": false,
     "f": false,
     "kcal": true
    },
@@ -477,25 +459,25 @@
     "p": true,
     "c": false,
     "f": false,
-    "kcal": false
+    "kcal": true
    },
    "appErr": {
-    "p": 1,
-    "c": 0,
-    "f": 4,
-    "kcal": 42
+    "p": -1,
+    "c": 7,
+    "f": -6,
+    "kcal": -19
    },
    "auditErr": {
-    "p": 1.5500000000000043,
-    "c": 5.749999999999993,
-    "f": 4.690000000000001,
-    "kcal": 68.10000000000002
+    "p": -0.5500000000000043,
+    "c": 12.54,
+    "f": -4.9399999999999995,
+    "kcal": 1.3999999999999773
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Breast (raw): 180g (~6.3 oz)",
-     "appGrams": 180,
-     "auditGrams": 180,
+     "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
      "matched": "Chicken, breast, boneless, skinless, raw",
      "lineState": "raw",
      "matchedState": "raw",
@@ -503,23 +485,23 @@
      "ambiguous": false,
      "ref": "chicken breast",
      "app": {
-      "protein": 40.545,
+      "protein": 38.2925,
       "carbs": 0,
-      "fat": 3.4812,
-      "kcal": 201.9636
+      "fat": 3.2878,
+      "kcal": 190.74339999999998
      },
      "audit": {
-      "protein": 40.5,
+      "protein": 38.25,
       "carbs": 0,
-      "fat": 4.680000000000001,
-      "kcal": 216
+      "fat": 4.42,
+      "kcal": 204
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Sweet Potato (cooked): 200g (~7.1 oz)",
-     "appGrams": 200,
-     "auditGrams": 200,
+     "rawLine": "Sweet Potato (cooked): 220g (~7.8 oz)",
+     "appGrams": 220,
+     "auditGrams": 220,
      "matched": "Sweet potato, cooked, as ingredient",
      "lineState": "cooked",
      "matchedState": "cooked",
@@ -527,201 +509,40 @@
      "ambiguous": false,
      "ref": "sweet potato",
      "app": {
-      "protein": 3.3,
-      "carbs": 36.1,
-      "fat": 0.8,
-      "kcal": 164
+      "protein": 3.63,
+      "carbs": 39.71000000000001,
+      "fat": 0.8800000000000001,
+      "kcal": 180.4
      },
      "audit": {
-      "protein": 4,
-      "carbs": 41.4,
-      "fat": 0.4,
-      "kcal": 180
+      "protein": 4.4,
+      "carbs": 45.54,
+      "fat": 0.44000000000000006,
+      "kcal": 198.00000000000003
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Avocado: 30g (~1.1 oz)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 0.6,
-      "carbs": 2.5589999999999997,
-      "fat": 4.398,
-      "kcal": 48
-     },
-     "audit": {
-      "protein": 0.6,
-      "carbs": 2.55,
-      "fat": 4.409999999999999,
-      "kcal": 48
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Olive Oil: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Olive oil",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "olive oil",
-     "app": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 15,
-      "kcal": 135
-     },
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 15,
-      "kcal": 132.6
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Spinach (raw): 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Spinach, raw",
+     "rawLine": "Green Beans (raw): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Green beans, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "spinach",
+     "ref": "green beans",
      "app": {
-      "protein": 1.425,
-      "carbs": 1.205,
-      "fat": 0.31,
-      "kcal": 13.5
+      "protein": 1.97,
+      "carbs": 7.41,
+      "fat": 0.28,
+      "kcal": 40
      },
      "audit": {
-      "protein": 1.45,
-      "carbs": 1.8,
+      "protein": 1.8,
+      "carbs": 7,
       "fat": 0.2,
-      "kcal": 11.5
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": true,
-   "auditOnTarget": false,
-   "unparsed": [],
-   "unmatched": [],
-   "minorUnpriced": []
-  },
-  {
-   "name": "Grass-Fed Beef with Roasted Butternut Squash",
-   "lines": [
-    "Ground Beef 95% Lean (raw): 200g (~7.1 oz)",
-    "Butternut Squash (cooked): 250g (~8.8 oz)",
-    "Olive Oil: 10g (~2 tsp)",
-    "Baby Spinach (raw): 50g (~1.8 oz)"
-   ],
-   "app": {
-    "protein": 46,
-    "carbs": 27,
-    "fat": 21,
-    "kcal": 478
-   },
-   "audit": {
-    "protein": 46.5,
-    "carbs": 28.05,
-    "fat": 20.45,
-    "kcal": 473.9
-   },
-   "auditPartial": {
-    "protein": 46.5,
-    "carbs": 28.05,
-    "fat": 20.45,
-    "kcal": 473.9
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": true,
-    "c": false,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": false,
-    "f": true,
-    "kcal": true
-   },
-   "appErr": {
-    "p": 1,
-    "c": -13,
-    "f": 1,
-    "kcal": -42
-   },
-   "auditErr": {
-    "p": 1.5,
-    "c": -11.95,
-    "f": 0.4499999999999993,
-    "kcal": -46.10000000000002
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Ground Beef 95% Lean (raw): 200g (~7.1 oz)",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": "Beef, ground, 95% lean meat / 5% fat, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "ground beef 95",
-     "app": {
-      "protein": 42.82,
-      "carbs": 0,
-      "fat": 10,
-      "kcal": 274
-     },
-     "audit": {
-      "protein": 42.8,
-      "carbs": 0,
-      "fat": 10,
-      "kcal": 274
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Butternut Squash (cooked): 250g (~8.8 oz)",
-     "appGrams": 250,
-     "auditGrams": 250,
-     "matched": "Squash, winter, butternut, cooked, baked, without salt",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "squash",
-     "app": {
-      "protein": 2.25,
-      "carbs": 26.225,
-      "fat": 0.22499999999999998,
-      "kcal": 100
-     },
-     "audit": {
-      "protein": 2.25,
-      "carbs": 26.25,
-      "fat": 0.25,
-      "kcal": 100
+      "kcal": 31
      },
      "wrongFood": false
     },
@@ -748,9 +569,121 @@
       "kcal": 88.4
      },
      "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Beef and Butternut Squash Skillet with Spinach",
+   "lines": [
+    "Grass-Fed Ground Beef 90% lean (raw): 200g (~7.1 oz)",
+    "Butternut Squash (cooked): 350g (~12.3 oz)",
+    "Spinach (raw): 50g (~1.8 oz)"
+   ],
+   "app": {
+    "protein": 41,
+    "carbs": 38,
+    "fat": 26,
+    "kcal": 534
+   },
+   "audit": {
+    "protein": 44.6,
+    "carbs": 38.55,
+    "fat": 20.55,
+    "kcal": 503.5
+   },
+   "auditPartial": {
+    "protein": 44.6,
+    "carbs": 38.55,
+    "fat": 20.55,
+    "kcal": 503.5
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -4,
+    "c": -2,
+    "f": 6,
+    "kcal": 14
+   },
+   "auditErr": {
+    "p": -0.3999999999999986,
+    "c": -1.4500000000000028,
+    "f": 0.5500000000000007,
+    "kcal": -16.5
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Grass-Fed Ground Beef 90% lean (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Beef, ground, 90% lean meat / 10% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 90",
+     "app": {
+      "protein": 36.3125,
+      "carbs": 0,
+      "fat": 25.7,
+      "kcal": 380.27
+     },
+     "audit": {
+      "protein": 40,
+      "carbs": 0,
+      "fat": 20,
+      "kcal": 352
+     },
+     "wrongFood": false
     },
     {
-     "rawLine": "Baby Spinach (raw): 50g (~1.8 oz)",
+     "rawLine": "Butternut Squash (cooked): 350g (~12.3 oz)",
+     "appGrams": 350,
+     "auditGrams": 350,
+     "matched": "Squash, winter, butternut, cooked, baked, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "squash",
+     "app": {
+      "protein": 3.15,
+      "carbs": 36.715,
+      "fat": 0.315,
+      "kcal": 140
+     },
+     "audit": {
+      "protein": 3.15,
+      "carbs": 36.75,
+      "fat": 0.35000000000000003,
+      "kcal": 140
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach (raw): 50g (~1.8 oz)",
      "appGrams": 50,
      "auditGrams": 50,
      "matched": "Spinach, raw",
@@ -779,123 +712,142 @@
    "favoriteHit": null,
    "confident": true,
    "appOnTarget": false,
-   "auditOnTarget": false,
+   "auditOnTarget": true,
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
   },
   {
-   "name": "Turkey and Plantain Skillet with Avocado",
+   "name": "Herb Pork Tenderloin with Glazed Carrots and Apple",
    "lines": [
-    "Turkey Breast (raw): 190g (~6.7 oz)",
-    "Ripe Plantain (cooked): 120g (~4.2 oz)",
-    "Avocado: 40g (~1.4 oz)",
-    "Coconut Oil: 15g (~1 tbsp)",
-    "Red Bell Pepper (raw): 50g (~1.8 oz)"
+    "Pork Tenderloin (raw): 200g (~7.1 oz)",
+    "Carrots (cooked): 200g (~7.1 oz)",
+    "Apple: 150g (~1 medium)",
+    "Olive Oil: 13g (~1 tbsp)"
    ],
    "app": {
-    "protein": 48,
-    "carbs": 45,
-    "fat": 24,
-    "kcal": 575
+    "protein": 44,
+    "carbs": 44,
+    "fat": 18,
+    "kcal": 527
    },
-   "audit": null,
+   "audit": {
+    "protein": 43.45,
+    "carbs": 37.1,
+    "fat": 20.7,
+    "kcal": 502.92
+   },
    "auditPartial": {
-    "protein": 46.32999999999999,
-    "carbs": 6.4,
-    "fat": 23.88,
-    "kcal": 423
+    "protein": 43.45,
+    "carbs": 37.1,
+    "fat": 20.7,
+    "kcal": 502.92
    },
-   "coverage": 0.8,
+   "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": true,
-    "c": false,
-    "f": false,
-    "kcal": false
+    "c": true,
+    "f": true,
+    "kcal": true
    },
-   "auditWithin10": null,
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
    "appErr": {
-    "p": 3,
-    "c": 5,
-    "f": 4,
-    "kcal": 55
+    "p": -1,
+    "c": 4,
+    "f": -2,
+    "kcal": 7
    },
-   "auditErr": null,
+   "auditErr": {
+    "p": -1.5499999999999972,
+    "c": -2.8999999999999986,
+    "f": 0.6999999999999993,
+    "kcal": -17.079999999999984
+   },
    "lineChecks": [
     {
-     "rawLine": "Turkey Breast (raw): 190g (~6.7 oz)",
-     "appGrams": 190,
-     "auditGrams": 190,
-     "matched": "Turkey, whole, breast, meat only, raw",
+     "rawLine": "Pork Tenderloin (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Pork, fresh, loin, tenderloin, separable lean only, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "turkey breast",
+     "ref": "pork tenderloin",
      "app": {
-      "protein": 44.954,
-      "carbs": 0.266,
-      "fat": 2.812,
-      "kcal": 216.6
+      "protein": 41.9,
+      "carbs": 0,
+      "fat": 4.34,
+      "kcal": 218
      },
      "audit": {
-      "protein": 45.029999999999994,
+      "protein": 41.4,
       "carbs": 0,
-      "fat": 2.8499999999999996,
-      "kcal": 210.89999999999998
+      "fat": 7,
+      "kcal": 240
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Ripe Plantain (cooked): 120g (~4.2 oz)",
-     "appGrams": 120,
-     "auditGrams": 120,
-     "matched": "Plantain, cooked, no added fat",
+     "rawLine": "Carrots (cooked): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Carrots, fresh, cooked, no added fat",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": null,
+     "ref": "carrots",
      "app": {
-      "protein": 1.56,
-      "carbs": 38.16,
-      "fat": 0.42,
-      "kcal": 146.4
+      "protein": 1.96,
+      "carbs": 21.34,
+      "fat": 0.72,
+      "kcal": 100
      },
-     "audit": null,
+     "audit": {
+      "protein": 1.6,
+      "carbs": 16.4,
+      "fat": 0.4,
+      "kcal": 70
+     },
      "wrongFood": false
     },
     {
-     "rawLine": "Avocado: 40g (~1.4 oz)",
-     "appGrams": 40,
-     "auditGrams": 40,
-     "matched": "Avocado, raw",
+     "rawLine": "Apple: 150g (~1 medium)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Apple, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "avocado",
+     "ref": "apple",
      "app": {
-      "protein": 0.8,
-      "carbs": 3.412,
-      "fat": 5.864000000000001,
-      "kcal": 64
+      "protein": 0.255,
+      "carbs": 22.200000000000003,
+      "fat": 0.22499999999999998,
+      "kcal": 91.5
      },
      "audit": {
-      "protein": 0.8,
-      "carbs": 3.4000000000000004,
-      "fat": 5.88,
-      "kcal": 64
+      "protein": 0.44999999999999996,
+      "carbs": 20.700000000000003,
+      "fat": 0.30000000000000004,
+      "kcal": 78
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Coconut Oil: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Coconut oil",
+     "rawLine": "Olive Oil: 13g (~1 tbsp)",
+     "appGrams": 13,
+     "auditGrams": 13,
+     "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
@@ -903,39 +855,176 @@
      "ref": "olive oil",
      "app": {
       "protein": 0,
-      "carbs": 0.126,
-      "fat": 14.864999999999998,
-      "kcal": 134.25
+      "carbs": 0,
+      "fat": 13,
+      "kcal": 117
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 15,
-      "kcal": 132.6
+      "fat": 13,
+      "kcal": 114.92
      },
      "wrongFood": false
-    },
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Turkey Patties with Mashed Sweet Potato and Sautéed Spinach",
+   "lines": [
+    "Ground Turkey 93% lean (raw): 200g (~7.1 oz)",
+    "Sweet Potato (cooked, mashed): 200g (~7.1 oz)",
+    "Spinach (raw): 50g (~1.8 oz)",
+    "Ghee: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 40,
+    "carbs": 48,
+    "fat": 25,
+    "kcal": 574
+   },
+   "audit": {
+    "protein": 42.865,
+    "carbs": 43.199999999999996,
+    "fat": 22.175,
+    "kcal": 535.3
+   },
+   "auditPartial": {
+    "protein": 42.865,
+    "carbs": 43.199999999999996,
+    "fat": 22.175,
+    "kcal": 535.3
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -5,
+    "c": 8,
+    "f": 5,
+    "kcal": 54
+   },
+   "auditErr": {
+    "p": -2.134999999999998,
+    "c": 3.1999999999999957,
+    "f": 2.1750000000000007,
+    "kcal": 15.299999999999955
+   },
+   "lineChecks": [
     {
-     "rawLine": "Red Bell Pepper (raw): 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Peppers, bell, red, raw",
+     "rawLine": "Ground Turkey 93% lean (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Turkey, ground, 93% lean/ 7% fat, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "bell pepper",
+     "ref": "ground turkey",
      "app": {
-      "protein": 0.4478125,
-      "carbs": 3.3265875,
-      "fat": 0.0628,
-      "kcal": 13.494
+      "protein": 34.6875,
+      "carbs": 0,
+      "fat": 19.182,
+      "kcal": 315.18
      },
      "audit": {
-      "protein": 0.5,
-      "carbs": 3,
-      "fat": 0.15,
-      "kcal": 15.5
+      "protein": 37.4,
+      "carbs": 0,
+      "fat": 16.6,
+      "kcal": 300
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato (cooked, mashed): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Sweet potato, canned, mashed",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 3.96,
+      "carbs": 46.38,
+      "fat": 0.4,
+      "kcal": 202
+     },
+     "audit": {
+      "protein": 4,
+      "carbs": 41.4,
+      "fat": 0.4,
+      "kcal": 180
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach (raw): 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Ghee: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Ghee, clarified butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ghee",
+     "app": {
+      "protein": 0.014000000000000002,
+      "carbs": 0,
+      "fat": 4.974,
+      "kcal": 43.800000000000004
+     },
+     "audit": {
+      "protein": 0.015,
+      "carbs": 0,
+      "fat": 4.9750000000000005,
+      "kcal": 43.800000000000004
      },
      "wrongFood": false
     }
@@ -945,65 +1034,172 @@
    "favoriteHit": null,
    "confident": true,
    "appOnTarget": false,
-   "auditOnTarget": null,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Lamb Loin Chops with Roasted Butternut Squash and Kale",
+   "lines": [
+    "Lamb Loin Chops (raw): 200g (~7.1 oz)",
+    "Butternut Squash (cooked): 300g (~10.6 oz)",
+    "Kale (raw): 50g (~1.8 oz)",
+    "Olive Oil: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 45,
+    "carbs": 34,
+    "fat": 16,
+    "kcal": 451
+   },
+   "audit": {
+    "protein": 44.150000000000006,
+    "carbs": 33.7,
+    "fat": 34.05,
+    "kcal": 601.7
+   },
+   "auditPartial": {
+    "protein": 44.150000000000006,
+    "carbs": 33.7,
+    "fat": 34.05,
+    "kcal": 601.7
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 0,
+    "c": -6,
+    "f": -4,
+    "kcal": -69
+   },
+   "auditErr": {
+    "p": -0.8499999999999943,
+    "c": -6.299999999999997,
+    "f": 14.049999999999997,
+    "kcal": 81.70000000000005
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lamb Loin Chops (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Lamb, Australian, imported, fresh, leg, sirloin chops, boneless, separable lean only, trimmed to 1/8\" fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lamb",
+     "app": {
+      "protein": 40.86,
+      "carbs": 0,
+      "fat": 9.82,
+      "kcal": 264
+     },
+     "audit": {
+      "protein": 40,
+      "carbs": 0,
+      "fat": 28,
+      "kcal": 420
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butternut Squash (cooked): 300g (~10.6 oz)",
+     "appGrams": 300,
+     "auditGrams": 300,
+     "matched": "Squash, winter, butternut, cooked, baked, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "squash",
+     "app": {
+      "protein": 2.7,
+      "carbs": 31.47,
+      "fat": 0.27,
+      "kcal": 120
+     },
+     "audit": {
+      "protein": 2.7,
+      "carbs": 31.5,
+      "fat": 0.30000000000000004,
+      "kcal": 120
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Kale (raw): 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Kale, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "kale",
+     "app": {
+      "protein": 1.46,
+      "carbs": 2.21,
+      "fat": 0.745,
+      "kcal": 21.5
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 2.2,
+      "fat": 0.75,
+      "kcal": 17.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
   }
  ],
- "clarkKent": [],
- "rawGrade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Sweet potato portion (200g) pushes carbs a bit above the 40g target."
-     }
-    ]
-   },
-   {
-    "index": 1,
-    "realDish": 4,
-    "portions": 3,
-    "appetizing": 4,
-    "slotFit": 4,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "250g cooked butternut squash adds excess carbs beyond the 40g target."
-     },
-     {
-      "severity": "LOW",
-      "text": "95% lean beef plus olive oil may push fat slightly over target."
-     },
-     {
-      "severity": "LOW",
-      "text": "Ground beef with roasted squash is a slightly unusual pairing; more of a bake/stir-fry than a classic dish."
-     }
-    ]
-   },
-   {
-    "index": 2,
-    "realDish": 5,
-    "portions": 5,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Carbs land a touch below target (~34g vs 40g), though close enough to be acceptable."
-     }
-    ]
-   }
-  ]
- }
+ "clarkKent": []
 }

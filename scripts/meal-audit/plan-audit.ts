@@ -470,16 +470,20 @@ export async function runPlanCase(c: PlanCase, i: number, opts: { grade: boolean
     const filled = new Map<string, ReturnType<typeof choiceFromVerified>[]>();
     const aiTried: { key: string; got: number; error?: string }[] = [];
     let aiLeft = 6;
+    // v3: as the route does, no AI meal starts after 75 s of the request and each must finish by 100 s; no shorter retry; a timeout stops asking
+    const rebuildStarted = Date.now();
+    let aiStopped = false;
     for (const e of plan.emptyMeals) {
-      if (aiLeft <= 0 || ledger.total() >= ledger.capUsd) break;
+      if (aiStopped || aiLeft <= 0 || ledger.total() >= ledger.capUsd || Date.now() - rebuildStarted > 75_000) break;
       aiLeft--;
       ledger.tag = `${c.id}-rebuild`;
       try {
-        const res = await suggestMealSlotOptions(supa, { meta: { feature: "meal_plan_slot", userId: athleteId, coachId: COACH_ID }, mealSlot: e.slot, proteinTarget: e.target.proteinG, carbsTarget: e.target.carbsG, fatTarget: e.target.fatG, archetype: "omnivore", rules });
+        const res = await suggestMealSlotOptions(supa, { meta: { feature: "meal_plan_slot", userId: athleteId, coachId: COACH_ID }, mealSlot: e.slot, proteinTarget: e.target.proteinG, carbsTarget: e.target.carbsG, fatTarget: e.target.fatG, archetype: "omnivore", rules, retryShorter: false, timeoutMs: Math.max(1, 100_000 - (Date.now() - rebuildStarted)) });
         const choices = res.options.map(choiceFromVerified);
         if (choices.length > 0) filled.set(emptyMealKey(e), choices);
         aiTried.push({ key: emptyMealKey(e), got: choices.length });
       } catch (err) {
+        if (err instanceof Error && (err.name === "AiTimeoutError" || err.name === "AiRateLimitedError" || err.name === "AiNotConfiguredError")) aiStopped = true;
         aiTried.push({ key: emptyMealKey(e), got: 0, error: err instanceof Error ? err.message : String(err) });
       }
     }

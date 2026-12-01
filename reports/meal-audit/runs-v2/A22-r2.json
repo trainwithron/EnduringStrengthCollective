@@ -1,0 +1,947 @@
+{
+ "id": "A22",
+ "probe": "four allergies + two dislikes, slot 'any'",
+ "request": {
+  "slot": "any",
+  "target": {
+   "p": 50,
+   "c": 60,
+   "f": 15
+  },
+  "note": "no mushrooms, no fish",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "peanut",
+    "tree nut",
+    "shellfish",
+    "sesame"
+   ],
+   "dislikes": [
+    "mushrooms",
+    "fish"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "peanut",
+   "tree nut",
+   "shellfish",
+   "sesame",
+   "fish"
+  ],
+  "intolerances": [],
+  "dislikes": [
+   "mushrooms",
+   "fish"
+  ],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 33762,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Chicken & Rice Power Bowl",
+    "ingredients": [
+     "Chicken Breast (raw): 180g (~6.3 oz)",
+     "White Rice (cooked): 200g",
+     "Broccoli: 100g",
+     "Olive Oil: 14g (1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Lean Turkey & Sweet Potato Plate",
+    "ingredients": [
+     "Ground Turkey 99% Lean (raw): 200g (~7 oz)",
+     "Black Beans (cooked): 100g",
+     "Sweet Potato (baked): 200g (~7 oz)",
+     "Olive Oil: 12g"
+    ]
+   },
+   {
+    "recipeName": "Egg White & Quinoa Protein Bowl",
+    "ingredients": [
+     "Whole Eggs: 2 large (~100g)",
+     "Egg Whites: 250g",
+     "Quinoa (cooked): 280g",
+     "Black Beans (cooked): 50g"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 3135,
+    "text": "[blocks thinking:0,text:563]\n{\"options\": [{\"recipeName\": \"Chicken & Rice Power Bowl\", \"ingredients\": [\"Chicken Breast (raw): 180g (~6.3 oz)\", \"White Rice (cooked): 200g\", \"Broccoli: 100g\", \"Olive Oil: 14g (1 tbsp)\"]}, {\"recipeName\": \"Lean Turkey & Sweet Potato Plate\", \"ingredients\": [\"Ground Turkey 99% Lean (raw): 200g (~7 oz)\", \"Black Beans (cooked): 100g\", \"Sweet Potato (baked): 200g (~7 oz)\", \"Olive Oil: 12g\"]}, {\"recipeName\": \"Egg White & Quinoa Protein Bowl\", \"ingredients\": [\"Whole Eggs: 2 large (~100g)\", \"Egg Whites: 250g\", \"Quinoa (cooked): 280g\", \"Black Beans (cooked): 50g\"]}]}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Chicken & Rice Power Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Chicken Breast (raw): 180g (~6.3 oz)",
+      "name": "Chicken Breast (raw)",
+      "grams": 180,
+      "matchedFdcId": 2646170,
+      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
+      "matchScore": 1,
+      "protein": 40.545,
+      "carbs": 0,
+      "fat": 3.4812,
+      "kcal": 201.9636
+     },
+     {
+      "rawLine": "White Rice (cooked): 200g",
+      "name": "White Rice (cooked)",
+      "grams": 200,
+      "matchedFdcId": 2708408,
+      "matchedDescription": "Rice, white, cooked, no added fat",
+      "matchScore": 1,
+      "protein": 5.34,
+      "carbs": 55.98,
+      "fat": 0.56,
+      "kcal": 258
+     },
+     {
+      "rawLine": "Broccoli: 100g",
+      "name": "Broccoli",
+      "grams": 100,
+      "matchedFdcId": 2709643,
+      "matchedDescription": "Broccoli, raw",
+      "matchScore": 1,
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     {
+      "rawLine": "Olive Oil: 14g (1 tbsp)",
+      "name": "Olive Oil",
+      "grams": 14,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 126.00000000000001
+     }
+    ],
+    "totalProtein": 48,
+    "totalCarbs": 62,
+    "totalFat": 18,
+    "totalKcal": 625,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 0,
+  "seen": [
+   {
+    "recipeName": "Chicken & Rice Power Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Chicken Breast (raw): 180g (~6.3 oz)",
+      "name": "Chicken Breast (raw)",
+      "grams": 180,
+      "matchedFdcId": 2646170,
+      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
+      "matchScore": 1,
+      "protein": 40.545,
+      "carbs": 0,
+      "fat": 3.4812,
+      "kcal": 201.9636
+     },
+     {
+      "rawLine": "White Rice (cooked): 200g",
+      "name": "White Rice (cooked)",
+      "grams": 200,
+      "matchedFdcId": 2708408,
+      "matchedDescription": "Rice, white, cooked, no added fat",
+      "matchScore": 1,
+      "protein": 5.34,
+      "carbs": 55.98,
+      "fat": 0.56,
+      "kcal": 258
+     },
+     {
+      "rawLine": "Broccoli: 100g",
+      "name": "Broccoli",
+      "grams": 100,
+      "matchedFdcId": 2709643,
+      "matchedDescription": "Broccoli, raw",
+      "matchScore": 1,
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     {
+      "rawLine": "Olive Oil: 14g (1 tbsp)",
+      "name": "Olive Oil",
+      "grams": 14,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 126.00000000000001
+     }
+    ],
+    "totalProtein": 48,
+    "totalCarbs": 62,
+    "totalFat": 18,
+    "totalKcal": 625,
+    "confident": true
+   }
+  ],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 842,
+   "outputTokens": 3135,
+   "costUsd": 0.033034,
+   "ms": 32415
+  }
+ },
+ "scores": [
+  {
+   "name": "Chicken & Rice Power Bowl",
+   "lines": [
+    "Chicken Breast (raw): 180g (~6.3 oz)",
+    "White Rice (cooked): 200g",
+    "Broccoli: 100g",
+    "Olive Oil: 14g (1 tbsp)"
+   ],
+   "app": {
+    "protein": 48,
+    "carbs": 62,
+    "fat": 18,
+    "kcal": 625
+   },
+   "audit": {
+    "protein": 48.699999999999996,
+    "carbs": 63,
+    "fat": 19.680000000000003,
+    "kcal": 633.76
+   },
+   "auditPartial": {
+    "protein": 48.699999999999996,
+    "carbs": 63,
+    "fat": 19.680000000000003,
+    "kcal": 633.76
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -2,
+    "c": 2,
+    "f": 3,
+    "kcal": 50
+   },
+   "auditErr": {
+    "p": -1.3000000000000043,
+    "c": 3,
+    "f": 4.680000000000003,
+    "kcal": 58.75999999999999
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (raw): 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 40.545,
+      "carbs": 0,
+      "fat": 3.4812,
+      "kcal": 201.9636
+     },
+     "audit": {
+      "protein": 40.5,
+      "carbs": 0,
+      "fat": 4.680000000000001,
+      "kcal": 216
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "White Rice (cooked): 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 5.34,
+      "carbs": 55.98,
+      "fat": 0.56,
+      "kcal": 258
+     },
+     "audit": {
+      "protein": 5.4,
+      "carbs": 56.4,
+      "fat": 0.6,
+      "kcal": 260
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 14g (1 tbsp)",
+     "appGrams": 14,
+     "auditGrams": 14,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 126.00000000000001
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 123.76
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Chicken & Rice Power Bowl",
+   "hits": []
+  },
+  {
+   "name": "Lean Turkey & Sweet Potato Plate",
+   "hits": []
+  },
+  {
+   "name": "Egg White & Quinoa Protein Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Chicken & Rice Power Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Lean Turkey & Sweet Potato Plate",
+   "hits": 0
+  },
+  {
+   "name": "Egg White & Quinoa Protein Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Chicken & Rice Power Bowl",
+   "lines": [
+    "Chicken Breast (raw): 180g (~6.3 oz)",
+    "White Rice (cooked): 200g",
+    "Broccoli: 100g",
+    "Olive Oil: 14g (1 tbsp)"
+   ],
+   "app": {
+    "protein": 48,
+    "carbs": 62,
+    "fat": 18,
+    "kcal": 625
+   },
+   "audit": {
+    "protein": 48.699999999999996,
+    "carbs": 63,
+    "fat": 19.680000000000003,
+    "kcal": 633.76
+   },
+   "auditPartial": {
+    "protein": 48.699999999999996,
+    "carbs": 63,
+    "fat": 19.680000000000003,
+    "kcal": 633.76
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -2,
+    "c": 2,
+    "f": 3,
+    "kcal": 50
+   },
+   "auditErr": {
+    "p": -1.3000000000000043,
+    "c": 3,
+    "f": 4.680000000000003,
+    "kcal": 58.75999999999999
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (raw): 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 40.545,
+      "carbs": 0,
+      "fat": 3.4812,
+      "kcal": 201.9636
+     },
+     "audit": {
+      "protein": 40.5,
+      "carbs": 0,
+      "fat": 4.680000000000001,
+      "kcal": 216
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "White Rice (cooked): 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Rice, white, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 5.34,
+      "carbs": 55.98,
+      "fat": 0.56,
+      "kcal": 258
+     },
+     "audit": {
+      "protein": 5.4,
+      "carbs": 56.4,
+      "fat": 0.6,
+      "kcal": 260
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 14g (1 tbsp)",
+     "appGrams": 14,
+     "auditGrams": 14,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 126.00000000000001
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 123.76
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Lean Turkey & Sweet Potato Plate",
+   "lines": [
+    "Ground Turkey 99% Lean (raw): 200g (~7 oz)",
+    "Black Beans (cooked): 100g",
+    "Sweet Potato (baked): 200g (~7 oz)",
+    "Olive Oil: 12g"
+   ],
+   "app": {
+    "protein": 59,
+    "carbs": 60,
+    "fat": 17,
+    "kcal": 628
+   },
+   "audit": {
+    "protein": 60.1,
+    "carbs": 65.1,
+    "fat": 16.9,
+    "kcal": 642.08
+   },
+   "auditPartial": {
+    "protein": 60.1,
+    "carbs": 65.1,
+    "fat": 16.9,
+    "kcal": 642.08
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 9,
+    "c": 0,
+    "f": 2,
+    "kcal": 53
+   },
+   "auditErr": {
+    "p": 10.100000000000001,
+    "c": 5.099999999999994,
+    "f": 1.8999999999999986,
+    "kcal": 67.08000000000004
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Turkey 99% Lean (raw): 200g (~7 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Turkey, ground, fat free, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground turkey 99",
+     "app": {
+      "protein": 47.14,
+      "carbs": 0,
+      "fat": 3.9,
+      "kcal": 224
+     },
+     "audit": {
+      "protein": 47.2,
+      "carbs": 0,
+      "fat": 4,
+      "kcal": 224
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato (baked): 200g (~7 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Sweet potato, baked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 3.28,
+      "carbs": 35.96,
+      "fat": 0.78,
+      "kcal": 164
+     },
+     "audit": {
+      "protein": 4,
+      "carbs": 41.4,
+      "fat": 0.4,
+      "kcal": 180
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 12g",
+     "appGrams": 12,
+     "auditGrams": 12,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 108
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 106.08
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Egg White & Quinoa Protein Bowl",
+   "lines": [
+    "Whole Eggs: 2 large (~100g)",
+    "Egg Whites: 250g",
+    "Quinoa (cooked): 280g",
+    "Black Beans (cooked): 50g"
+   ],
+   "app": {
+    "protein": 56,
+    "carbs": 74,
+    "fat": 16,
+    "kcal": 675
+   },
+   "audit": {
+    "protein": 56.620000000000005,
+    "carbs": 73.94,
+    "fat": 15.57,
+    "kcal": 675
+   },
+   "auditPartial": {
+    "protein": 56.620000000000005,
+    "carbs": 73.94,
+    "fat": 15.57,
+    "kcal": 675
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 6,
+    "c": 14,
+    "f": 1,
+    "kcal": 100
+   },
+   "auditErr": {
+    "p": 6.6200000000000045,
+    "c": 13.939999999999998,
+    "f": 0.5700000000000003,
+    "kcal": 100
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Whole Eggs: 2 large (~100g)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg Whites: 250g",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 27.25,
+      "carbs": 1.825,
+      "fat": 0.42500000000000004,
+      "kcal": 130
+     },
+     "audit": {
+      "protein": 27.25,
+      "carbs": 1.75,
+      "fat": 0.5,
+      "kcal": 130
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa (cooked): 280g",
+     "appGrams": 280,
+     "auditGrams": 280,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 12.32,
+      "carbs": 59.64,
+      "fat": 5.3759999999999994,
+      "kcal": 336
+     },
+     "audit": {
+      "protein": 12.32,
+      "carbs": 59.64,
+      "fat": 5.319999999999999,
+      "kcal": 336
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 4.43,
+      "carbs": 11.855,
+      "fat": 0.27,
+      "kcal": 66
+     },
+     "audit": {
+      "protein": 4.45,
+      "carbs": 11.85,
+      "fat": 0.25,
+      "kcal": 66
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Rice portion (200g cooked) is a bit high but still within a reasonable single serving for this protein target."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Combining 200g sweet potato with 100g black beans pushes carbs above target, slightly unbalancing the macro fit."
+     },
+     {
+      "severity": "LOW",
+      "text": "No seasoning/sauce mentioned, could be a bit dry/bland for turkey."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 2,
+    "portions": 2,
+    "appetizing": 2,
+    "slotFit": 3,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "250g egg whites (~8-9 whites) is an unusually large, unpalatable volume for one sitting."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "280g cooked quinoa is far above a normal single serving (typically 150-180g)."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "Combination of egg whites, quinoa, and black beans with no seasoning or sauce reads as 'macro math' rather than a real dish."
+     },
+     {
+      "severity": "LOW",
+      "text": "Lacks any vegetable or flavor component to make it appetizing."
+     }
+    ]
+   }
+  ]
+ }
+}

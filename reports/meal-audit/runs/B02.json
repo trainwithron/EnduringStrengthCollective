@@ -122,7 +122,7 @@
      "source": "library",
      "key": "t:l_turkey_quinoa_broccoli_bowl",
      "lines": [
-      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil.",
+      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil. Use certified gluten-free quinoa.",
       "Turkey Breast: 122g (~4.3 oz)",
       "Quinoa (Dry): 76g",
       "Broccoli Florets: 150g",
@@ -172,7 +172,7 @@
      "source": "library",
      "key": "t:l_sirloin_quinoa_slaw",
      "lines": [
-      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with olive oil and vinegar.",
+      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with olive oil and vinegar. Use certified gluten-free quinoa.",
       "Top Sirloin (Raw): 144g (~5.1 oz)",
       "Quinoa (Dry): 74g",
       "Green Cabbage (Shredded): 100g",
@@ -443,15 +443,15 @@
      "protein": 131,
      "carbs": 177,
      "fat": 66,
-     "kcal": 1830
+     "kcal": 1829
     },
     "featuredAudit": {
-     "protein": 132.00900000000001,
-     "carbs": 177.839,
-     "fat": 65.28,
-     "kcal": 1830.75
+     "protein": 131.462,
+     "carbs": 175,
+     "fat": 66.64,
+     "kcal": 1826.06
     },
-    "kcalPct": 0.016666666666666666,
+    "kcalPct": 0.01611111111111111,
     "proteinPct": 0.007692307692307693,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -469,16 +469,16 @@
     "featured": {
      "protein": 129,
      "carbs": 174,
-     "fat": 65,
-     "kcal": 1792
+     "fat": 64,
+     "kcal": 1791
     },
     "featuredAudit": {
-     "protein": 129.45,
-     "carbs": 174.77200000000002,
-     "fat": 64.15700000000001,
-     "kcal": 1786.05
+     "protein": 129.559,
+     "carbs": 172.425,
+     "fat": 64.58800000000001,
+     "kcal": 1778.43
     },
-    "kcalPct": -0.0044444444444444444,
+    "kcalPct": -0.005,
     "proteinPct": -0.007692307692307693,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -553,7 +553,7 @@
     "options": [
      "t:b_salmon_eggs_avocado",
      "t:b_white_fish_scramble_toast",
-     "t:b_turkey_sweet_potato_skillet"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -586,7 +586,7 @@
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_white_fish_scramble_toast",
-     "t:b_chicken_sweet_potato_hash"
+     "t:b_salmon_egg_potato_hash"
     ]
    },
    {
@@ -648,11 +648,11 @@
     "date": "2026-12-03",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_turkey_sweet_potato_skillet",
+    "featured": "t:b_shrimp_egg_scramble_potatoes",
     "options": [
      "t:b_salmon_eggs_avocado",
      "t:b_white_fish_scramble_toast",
-     "t:b_turkey_sweet_potato_skillet"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -681,11 +681,11 @@
     "date": "2026-12-04",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_chicken_sweet_potato_hash",
+    "featured": "t:b_salmon_egg_potato_hash",
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_white_fish_scramble_toast",
-     "t:b_chicken_sweet_potato_hash"
+     "t:b_salmon_egg_potato_hash"
     ]
    },
    {
@@ -769,29 +769,33 @@
  "youthWording": [],
  "usage": {
   "calls": 1,
-  "inputTokens": 2316,
-  "outputTokens": 4137,
-  "costUsd": 0.046002,
-  "ms": 42048
+  "inputTokens": 2344,
+  "outputTokens": 4792,
+  "costUsd": 0.052608,
+  "ms": 45720
  },
- "ms": 42936,
+ "ms": 46536,
  "grade": {
   "options": [
    {
     "index": 0,
-    "realDish": 4,
-    "portions": 3,
-    "appetizing": 4,
-    "slotFit": 3,
+    "realDish": 2,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 2,
     "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "4.2 tsp olive oil (~19g fat) is excessive for pan-searing a single fillet of cod and egg whites."
+      "text": "Cod is an unusual, uncommon protein choice for a breakfast dish."
      },
      {
       "severity": "LOW",
-      "text": "Cod as a breakfast protein is less conventional than eggs/dairy, though workable for a high-protein plan."
+      "text": "Fish, toast, and berries don't form a cohesive flavor profile or need a unifying element."
+     },
+     {
+      "severity": "LOW",
+      "text": "4.2 tsp olive oil is a bit much for simply searing fish and scrambling egg whites."
      }
     ]
    },
@@ -805,47 +809,47 @@
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "250g liquid egg whites (~8 eggs worth) is a very large single-meal volume, likely to feel excessive/watery."
+      "text": "250g liquid egg whites (~8-9 egg whites) is a very large volume for one sitting."
      },
      {
       "severity": "LOW",
-      "text": "No seasoning, salsa, or cheese mentioned; will taste bland without extra flavoring."
+      "text": "No seasoning, salsa, or sauce mentioned, risking blandness."
      }
     ]
    },
    {
     "index": 2,
     "realDish": 3,
-    "portions": 3,
+    "portions": 4,
     "appetizing": 3,
-    "slotFit": 2,
+    "slotFit": 3,
     "overall": 3,
     "issues": [
      {
-      "severity": "MEDIUM",
-      "text": "Chicken breast as a breakfast protein with apple is unconventional and may not suit typical breakfast preferences."
-     },
-     {
-      "severity": "MEDIUM",
-      "text": "3.8 tsp olive oil (~17g fat) is more than needed to sauté diced chicken, potato, and apple."
+      "severity": "LOW",
+      "text": "Chicken breast hash is more lunch/dinner-typical than a classic breakfast dish."
      },
      {
       "severity": "LOW",
-      "text": "Apple mixed into a savory chicken hash is an unusual flavor pairing."
+      "text": "No spices or herbs mentioned beyond olive oil, likely bland."
      }
     ]
    },
    {
     "index": 3,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 4,
     "issues": [
      {
+      "severity": "MEDIUM",
+      "text": "76g dry quinoa (~270 kcal, large cooked volume) is a sizable carb portion for one bowl."
+     },
+     {
       "severity": "LOW",
-      "text": "76g dry quinoa yields a fairly large cooked portion (~210g) for one lunch."
+      "text": "No dressing or sauce mentioned, risking a dry bowl."
      }
     ]
    },
@@ -853,28 +857,33 @@
     "index": 4,
     "realDish": 4,
     "portions": 3,
-    "appetizing": 4,
+    "appetizing": 3,
     "slotFit": 4,
-    "overall": 4,
+    "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "289g raw sweet potato is a large single-serving starch portion."
+      "text": "289g raw sweet potato is a large single-plate portion."
      },
      {
       "severity": "LOW",
-      "text": "4.0 tsp olive oil is slightly more than needed for roasting this amount of vegetables."
+      "text": "No sauce or seasoning beyond basic roast described."
      }
     ]
    },
    {
     "index": 5,
     "realDish": 5,
-    "portions": 5,
-    "appetizing": 5,
+    "portions": 4,
+    "appetizing": 4,
     "slotFit": 5,
-    "overall": 5,
-    "issues": []
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Olive oil and vinegar ratio for the slaw dressing isn't fully specified."
+     }
+    ]
    },
    {
     "index": 6,
@@ -886,11 +895,11 @@
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "3.6 tsp sesame oil is far more than a teriyaki stir-fry needs and would make the dish overly oily/strong-flavored."
+      "text": "3.6 tsp sesame oil is excessive; sesame oil is potent and typically used in small amounts (1-2 tsp)."
      },
      {
       "severity": "LOW",
-      "text": "No mention of fresh aromatics (ginger, garlic) despite being an Asian-style dish."
+      "text": "42g dry rice is relatively small compared to the protein load, may feel carb-light."
      }
     ]
    },
@@ -900,15 +909,15 @@
     "portions": 3,
     "appetizing": 3,
     "slotFit": 3,
-    "overall": 3,
+    "overall": 2,
     "issues": [
      {
-      "severity": "MEDIUM",
-      "text": "Adding a separate 'Raw Shrimp Booster' to a salmon dish is an unnatural macro-patch, not something a cook would actually combine."
+      "severity": "HIGH",
+      "text": "\"Raw Shrimp Booster\" is tacked on but not mentioned in prep steps, making the dish incoherent (salmon+shrimp+mango isn't a real recognizable dish as described)."
      },
      {
       "severity": "LOW",
-      "text": "Zucchini side has no seasoning or preparation instructions, risking a bland component."
+      "text": "Zucchini side has no cooking instructions."
      }
     ]
    },
@@ -916,13 +925,13 @@
     "index": 8,
     "realDish": 5,
     "portions": 4,
-    "appetizing": 5,
+    "appetizing": 4,
     "slotFit": 5,
-    "overall": 5,
+    "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "3.3 tsp olive oil is slightly generous for roasting this amount of pork and vegetables."
+      "text": "Fresh pineapple served alongside a savory roast is a slightly unusual pairing but still workable and appetizing."
      }
     ]
    }

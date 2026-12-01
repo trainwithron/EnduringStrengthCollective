@@ -29,202 +29,336 @@
  },
  "call": {
   "status": 200,
-  "ms": 26930,
+  "ms": 45619,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Turkey & Rice Breakfast Bowl",
+    "recipeName": "Turkey & Oatmeal Breakfast Bowl",
     "ingredients": [
-     "Turkey Breast (cooked): 170g (~6.0 oz)",
-     "White Rice (cooked): 90g (~3.2 oz)",
-     "Blueberries: 40g (~1.4 oz)",
+     "Turkey Breast (raw): 170g (~6.0 oz)",
+     "Rolled Oats (dry): 35g (~1.25 oz)",
+     "Blueberries: 50g (~1.75 oz)",
+     "Olive Oil: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Chicken, Sweet Potato & Apple Plate",
+    "ingredients": [
+     "Chicken Breast (raw): 170g (~6.0 oz)",
+     "Sweet Potato (cooked): 100g (~3.5 oz)",
+     "Apple: 40g (~1.4 oz)",
      "Olive Oil: 8g (~2 tsp)"
     ]
    },
    {
-    "recipeName": "Chicken & Sweet Potato Breakfast Plate",
+    "recipeName": "Tilapia & Quinoa Berry Bowl",
     "ingredients": [
-     "Chicken Breast (cooked): 150g (~5.3 oz)",
-     "Sweet Potato (cooked): 130g (~4.6 oz)",
-     "Apple: 50g (~1.8 oz)",
-     "Olive Oil: 4g (~1 tsp)"
+     "Tilapia (raw): 230g (~8.1 oz)",
+     "Quinoa (cooked): 90g (~3.2 oz)",
+     "Mixed Berries: 100g (~3.5 oz)",
+     "Olive Oil: 5g (~1 tsp)"
     ]
    },
    {
-    "recipeName": "Tuna & Quinoa Breakfast Bowl",
+    "recipeName": "Lean Beef, Rice & Banana Bowl",
     "ingredients": [
-     "Tuna (canned in water, drained): 170g (~6.0 oz)",
-     "Quinoa (cooked): 100g (~3.5 oz)",
-     "Mixed Berries: 50g (~1.8 oz)",
-     "Olive Oil: 6g (~1.5 tsp)"
+     "Extra Lean Ground Beef (95/5, raw): 220g (~7.8 oz)",
+     "White Rice (cooked): 60g (~2.1 oz)",
+     "Banana: 80g (~2.8 oz)"
+    ]
+   },
+   {
+    "recipeName": "Shrimp & Roasted Potato Skillet",
+    "ingredients": [
+     "Shrimp (raw): 200g (~7.1 oz)",
+     "Roasted Potatoes (cooked): 130g (~4.6 oz)",
+     "Orange: 80g (~2.8 oz)",
+     "Olive Oil: 10g (~2 tsp)"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 2662,
-    "text": "[blocks thinking:0,text:828]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Turkey & Rice Breakfast Bowl\",\n      \"ingredients\": [\n        \"Turkey Breast (cooked): 170g (~6.0 oz)\",\n        \"White Rice (cooked): 90g (~3.2 oz)\",\n        \"Blueberries: 40g (~1.4 oz)\",\n        \"Olive Oil: 8g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Chicken & Sweet Potato Breakfast Plate\",\n      \"ingredients\": [\n        \"Chicken Breast (cooked): 150g (~5.3 oz)\",\n        \"Sweet Potato (cooked): 130g (~4.6 oz)\",\n        \"Apple: 50g (~1.8 oz)\",\n        \"Olive Oil: 4g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Tuna & Quinoa Breakfast Bowl\",\n      \"ingredients\": [\n        \"Tuna (canned in water, drained): 170g (~6.0 oz)\",\n        \"Quinoa (cooked): 100g (~3.5 oz)\",\n        \"Mixed Berries: 50g (~1.8 oz)\",\n        \"Olive Oil: 6g (~1.5 tsp)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 3741,
+    "text": "[blocks thinking:0,text:1297]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Turkey & Oatmeal Breakfast Bowl\",\n      \"ingredients\": [\n        \"Turkey Breast (raw): 170g (~6.0 oz)\",\n        \"Rolled Oats (dry): 35g (~1.25 oz)\",\n        \"Blueberries: 50g (~1.75 oz)\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Chicken, Sweet Potato & Apple Plate\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 170g (~6.0 oz)\",\n        \"Sweet Potato (cooked): 100g (~3.5 oz)\",\n        \"Apple: 40g (~1.4 oz)\",\n        \"Olive Oil: 8g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Tilapia & Quinoa Berry Bowl\",\n      \"ingredients\": [\n        \"Tilapia (raw): 230g (~8.1 oz)\",\n        \"Quinoa (cooked): 90g (~3.2 oz)\",\n        \"Mixed Berries: 100g (~3.5 oz)\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lean Beef, Rice & Banana Bowl\",\n      \"ingredients\": [\n        \"Extra Lean Ground Beef (95/5, raw): 220g (~7.8 oz)\",\n        \"White Rice (cooked): 60g (~2.1 oz)\",\n        \"Banana: 80g (~2.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Shrimp & Roasted Potato Skillet\",\n      \"ingredients\": [\n        \"Shrimp (raw): 200g (~7.1 oz)\",\n        \"Roasted Potatoes (cooked): 130g (~4.6 oz)\",\n        \"Orange: 80g (~2.8 oz)\",\n        \"Olive Oil: 10g (~2 tsp)\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Chicken & Sweet Potato Breakfast Plate",
+    "recipeName": "Turkey & Oatmeal Breakfast Bowl",
     "ingredients": [
      {
-      "rawLine": "Chicken Breast (cooked): 150g (~5.3 oz)",
-      "name": "Chicken Breast (cooked)",
-      "grams": 150,
-      "matchedFdcId": 2705956,
-      "matchedDescription": "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw",
+      "rawLine": "Turkey Breast (raw): 170g (~6.0 oz)",
+      "name": "Turkey Breast (raw)",
+      "grams": 170,
+      "matchedFdcId": 171098,
+      "matchedDescription": "Turkey, whole, breast, meat only, raw",
       "matchScore": 1,
-      "protein": 45.33,
-      "carbs": 0,
-      "fat": 5.28,
-      "kcal": 241.5
+      "protein": 40.222,
+      "carbs": 0.23800000000000002,
+      "fat": 2.516,
+      "kcal": 193.79999999999998
      },
      {
-      "rawLine": "Sweet Potato (cooked): 130g (~4.6 oz)",
-      "name": "Sweet Potato (cooked)",
-      "grams": 130,
-      "matchedFdcId": 2710794,
-      "matchedDescription": "Sweet potato, cooked, as ingredient",
+      "rawLine": "Rolled Oats (dry): 35g (~1.25 oz)",
+      "name": "Rolled Oats (dry)",
+      "grams": 35,
+      "matchedFdcId": 2346396,
+      "matchedDescription": "Oats, whole grain, rolled, old fashioned",
       "matchScore": 1,
-      "protein": 2.145,
-      "carbs": 23.465000000000003,
-      "fat": 0.52,
-      "kcal": 106.60000000000001
+      "protein": 4.7237575,
+      "carbs": 24.0301425,
+      "fat": 2.0614999999999997,
+      "kcal": 132.60309999999998
      },
      {
-      "rawLine": "Apple: 50g (~1.8 oz)",
-      "name": "Apple",
+      "rawLine": "Blueberries: 50g (~1.75 oz)",
+      "name": "Blueberries",
       "grams": 50,
-      "matchedFdcId": 2709215,
-      "matchedDescription": "Apple, raw",
+      "matchedFdcId": 2709275,
+      "matchedDescription": "Blueberries, raw",
       "matchScore": 1,
-      "protein": 0.085,
-      "carbs": 7.4,
-      "fat": 0.075,
-      "kcal": 30.5
+      "protein": 0.35,
+      "carbs": 7.285,
+      "fat": 0.155,
+      "kcal": 32
      },
      {
-      "rawLine": "Olive Oil: 4g (~1 tsp)",
+      "rawLine": "Olive Oil: 5g (~1 tsp)",
       "name": "Olive Oil",
-      "grams": 4,
+      "grams": 5,
       "matchedFdcId": 2710186,
       "matchedDescription": "Olive oil",
       "matchScore": 1,
       "protein": 0,
       "carbs": 0,
-      "fat": 4,
-      "kcal": 36
+      "fat": 5,
+      "kcal": 45
+     }
+    ],
+    "totalProtein": 45,
+    "totalCarbs": 32,
+    "totalFat": 10,
+    "totalKcal": 403,
+    "confident": true
+   },
+   {
+    "recipeName": "Tilapia & Quinoa Berry Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Tilapia (raw): 230g (~8.1 oz)",
+      "name": "Tilapia (raw)",
+      "grams": 230,
+      "matchedFdcId": 2684442,
+      "matchedDescription": "Fish, tilapia, farm raised, raw",
+      "matchScore": 1,
+      "protein": 43.699999999999996,
+      "carbs": 0,
+      "fat": 5.7017,
+      "kcal": 229.90109999999996
+     },
+     {
+      "rawLine": "Quinoa (cooked): 90g (~3.2 oz)",
+      "name": "Quinoa (cooked)",
+      "grams": 90,
+      "matchedFdcId": 168917,
+      "matchedDescription": "Quinoa, cooked",
+      "matchScore": 1,
+      "protein": 3.9600000000000004,
+      "carbs": 19.17,
+      "fat": 1.728,
+      "kcal": 108
+     },
+     {
+      "rawLine": "Mixed Berries: 100g (~3.5 oz)",
+      "name": "Mixed Berries",
+      "grams": 100,
+      "matchedFdcId": 2709272,
+      "matchedDescription": "Berries, frozen",
+      "matchScore": 1,
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     {
+      "rawLine": "Olive Oil: 5g (~1 tsp)",
+      "name": "Olive Oil",
+      "grams": 5,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
      }
     ],
     "totalProtein": 48,
-    "totalCarbs": 31,
-    "totalFat": 10,
-    "totalKcal": 415,
+    "totalCarbs": 32,
+    "totalFat": 13,
+    "totalKcal": 435,
     "confident": true
    }
   ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 2,
+  "droppedForMacros": 3,
   "droppedUnverified": 0,
   "seen": [
    {
-    "recipeName": "Chicken & Sweet Potato Breakfast Plate",
+    "recipeName": "Turkey & Oatmeal Breakfast Bowl",
     "ingredients": [
      {
-      "rawLine": "Chicken Breast (cooked): 150g (~5.3 oz)",
-      "name": "Chicken Breast (cooked)",
-      "grams": 150,
-      "matchedFdcId": 2705956,
-      "matchedDescription": "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw",
+      "rawLine": "Turkey Breast (raw): 170g (~6.0 oz)",
+      "name": "Turkey Breast (raw)",
+      "grams": 170,
+      "matchedFdcId": 171098,
+      "matchedDescription": "Turkey, whole, breast, meat only, raw",
       "matchScore": 1,
-      "protein": 45.33,
-      "carbs": 0,
-      "fat": 5.28,
-      "kcal": 241.5
+      "protein": 40.222,
+      "carbs": 0.23800000000000002,
+      "fat": 2.516,
+      "kcal": 193.79999999999998
      },
      {
-      "rawLine": "Sweet Potato (cooked): 130g (~4.6 oz)",
-      "name": "Sweet Potato (cooked)",
-      "grams": 130,
-      "matchedFdcId": 2710794,
-      "matchedDescription": "Sweet potato, cooked, as ingredient",
+      "rawLine": "Rolled Oats (dry): 35g (~1.25 oz)",
+      "name": "Rolled Oats (dry)",
+      "grams": 35,
+      "matchedFdcId": 2346396,
+      "matchedDescription": "Oats, whole grain, rolled, old fashioned",
       "matchScore": 1,
-      "protein": 2.145,
-      "carbs": 23.465000000000003,
-      "fat": 0.52,
-      "kcal": 106.60000000000001
+      "protein": 4.7237575,
+      "carbs": 24.0301425,
+      "fat": 2.0614999999999997,
+      "kcal": 132.60309999999998
      },
      {
-      "rawLine": "Apple: 50g (~1.8 oz)",
-      "name": "Apple",
+      "rawLine": "Blueberries: 50g (~1.75 oz)",
+      "name": "Blueberries",
       "grams": 50,
-      "matchedFdcId": 2709215,
-      "matchedDescription": "Apple, raw",
+      "matchedFdcId": 2709275,
+      "matchedDescription": "Blueberries, raw",
       "matchScore": 1,
-      "protein": 0.085,
-      "carbs": 7.4,
-      "fat": 0.075,
-      "kcal": 30.5
+      "protein": 0.35,
+      "carbs": 7.285,
+      "fat": 0.155,
+      "kcal": 32
      },
      {
-      "rawLine": "Olive Oil: 4g (~1 tsp)",
+      "rawLine": "Olive Oil: 5g (~1 tsp)",
       "name": "Olive Oil",
-      "grams": 4,
+      "grams": 5,
       "matchedFdcId": 2710186,
       "matchedDescription": "Olive oil",
       "matchScore": 1,
       "protein": 0,
       "carbs": 0,
-      "fat": 4,
-      "kcal": 36
+      "fat": 5,
+      "kcal": 45
+     }
+    ],
+    "totalProtein": 45,
+    "totalCarbs": 32,
+    "totalFat": 10,
+    "totalKcal": 403,
+    "confident": true
+   },
+   {
+    "recipeName": "Tilapia & Quinoa Berry Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Tilapia (raw): 230g (~8.1 oz)",
+      "name": "Tilapia (raw)",
+      "grams": 230,
+      "matchedFdcId": 2684442,
+      "matchedDescription": "Fish, tilapia, farm raised, raw",
+      "matchScore": 1,
+      "protein": 43.699999999999996,
+      "carbs": 0,
+      "fat": 5.7017,
+      "kcal": 229.90109999999996
+     },
+     {
+      "rawLine": "Quinoa (cooked): 90g (~3.2 oz)",
+      "name": "Quinoa (cooked)",
+      "grams": 90,
+      "matchedFdcId": 168917,
+      "matchedDescription": "Quinoa, cooked",
+      "matchScore": 1,
+      "protein": 3.9600000000000004,
+      "carbs": 19.17,
+      "fat": 1.728,
+      "kcal": 108
+     },
+     {
+      "rawLine": "Mixed Berries: 100g (~3.5 oz)",
+      "name": "Mixed Berries",
+      "grams": 100,
+      "matchedFdcId": 2709272,
+      "matchedDescription": "Berries, frozen",
+      "matchScore": 1,
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     {
+      "rawLine": "Olive Oil: 5g (~1 tsp)",
+      "name": "Olive Oil",
+      "grams": 5,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
      }
     ],
     "totalProtein": 48,
-    "totalCarbs": 31,
-    "totalFat": 10,
-    "totalKcal": 415,
+    "totalCarbs": 32,
+    "totalFat": 13,
+    "totalKcal": 435,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 802,
-   "outputTokens": 2662,
-   "costUsd": 0.028224,
-   "ms": 25753
-  }
+   "inputTokens": 844,
+   "outputTokens": 3741,
+   "costUsd": 0.039098,
+   "ms": 38029
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
-   "name": "Chicken & Sweet Potato Breakfast Plate",
+   "name": "Turkey & Oatmeal Breakfast Bowl",
    "lines": [
-    "Chicken Breast (cooked): 150g (~5.3 oz)",
-    "Sweet Potato (cooked): 130g (~4.6 oz)",
-    "Apple: 50g (~1.8 oz)",
-    "Olive Oil: 4g (~1 tsp)"
+    "Turkey Breast (raw): 170g (~6.0 oz)",
+    "Rolled Oats (dry): 35g (~1.25 oz)",
+    "Blueberries: 50g (~1.75 oz)",
+    "Olive Oil: 5g (~1 tsp)"
    ],
    "app": {
-    "protein": 48,
-    "carbs": 31,
+    "protein": 45,
+    "carbs": 32,
     "fat": 10,
-    "kcal": 415
+    "kcal": 403
    },
    "audit": {
-    "protein": 49.25,
-    "carbs": 33.81,
-    "fat": 9.76,
-    "kcal": 425.86
+    "protein": 45.26,
+    "carbs": 30.945,
+    "fat": 9.975,
+    "kcal": 394.05
    },
    "auditPartial": {
-    "protein": 49.25,
-    "carbs": 33.81,
-    "fat": 9.76,
-    "kcal": 425.86
+    "protein": 45.26,
+    "carbs": 30.945,
+    "fat": 9.975,
+    "kcal": 394.05
    },
    "coverage": 1,
    "auditAlt": null,
@@ -237,99 +371,99 @@
    },
    "auditWithin10": {
     "p": true,
-    "c": false,
+    "c": true,
     "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": -2,
-    "c": 1,
+    "p": -5,
+    "c": 2,
     "f": 0,
-    "kcal": 5
+    "kcal": -7
    },
    "auditErr": {
-    "p": -0.75,
-    "c": 3.8100000000000023,
-    "f": -0.2400000000000002,
-    "kcal": 15.860000000000014
+    "p": -4.740000000000002,
+    "c": 0.9450000000000003,
+    "f": -0.025000000000000355,
+    "kcal": -15.949999999999989
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Breast (cooked): 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Turkey Breast (raw): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Turkey, whole, breast, meat only, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "chicken breast",
+     "ref": "turkey breast",
      "app": {
-      "protein": 45.33,
-      "carbs": 0,
-      "fat": 5.28,
-      "kcal": 241.5
+      "protein": 40.222,
+      "carbs": 0.23800000000000002,
+      "fat": 2.516,
+      "kcal": 193.79999999999998
      },
      "audit": {
-      "protein": 46.5,
+      "protein": 40.29,
       "carbs": 0,
-      "fat": 5.4,
-      "kcal": 247.5
+      "fat": 2.55,
+      "kcal": 188.7
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Sweet Potato (cooked): 130g (~4.6 oz)",
-     "appGrams": 130,
-     "auditGrams": 130,
-     "matched": "Sweet potato, cooked, as ingredient",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Rolled Oats (dry): 35g (~1.25 oz)",
+     "appGrams": 35,
+     "auditGrams": 35,
+     "matched": "Oats, whole grain, rolled, old fashioned",
+     "lineState": "dry",
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "sweet potato",
+     "ref": "oats",
      "app": {
-      "protein": 2.145,
-      "carbs": 23.465000000000003,
-      "fat": 0.52,
-      "kcal": 106.60000000000001
+      "protein": 4.7237575,
+      "carbs": 24.0301425,
+      "fat": 2.0614999999999997,
+      "kcal": 132.60309999999998
      },
      "audit": {
-      "protein": 2.6,
-      "carbs": 26.91,
-      "fat": 0.26,
-      "kcal": 117
+      "protein": 4.619999999999999,
+      "carbs": 23.695,
+      "fat": 2.275,
+      "kcal": 132.65
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Apple: 50g (~1.8 oz)",
+     "rawLine": "Blueberries: 50g (~1.75 oz)",
      "appGrams": 50,
      "auditGrams": 50,
-     "matched": "Apple, raw",
+     "matched": "Blueberries, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "apple",
+     "ref": "blueberries",
      "app": {
-      "protein": 0.085,
-      "carbs": 7.4,
-      "fat": 0.075,
-      "kcal": 30.5
+      "protein": 0.35,
+      "carbs": 7.285,
+      "fat": 0.155,
+      "kcal": 32
      },
      "audit": {
-      "protein": 0.15,
-      "carbs": 6.9,
-      "fat": 0.1,
-      "kcal": 26
+      "protein": 0.35,
+      "carbs": 7.25,
+      "fat": 0.15,
+      "kcal": 28.5
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 4g (~1 tsp)",
-     "appGrams": 4,
-     "auditGrams": 4,
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -339,14 +473,169 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 4,
-      "kcal": 36
+      "fat": 5,
+      "kcal": 45
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 4,
-      "kcal": 35.36
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Tilapia & Quinoa Berry Bowl",
+   "lines": [
+    "Tilapia (raw): 230g (~8.1 oz)",
+    "Quinoa (cooked): 90g (~3.2 oz)",
+    "Mixed Berries: 100g (~3.5 oz)",
+    "Olive Oil: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 48,
+    "carbs": 32,
+    "fat": 13,
+    "kcal": 435
+   },
+   "audit": {
+    "protein": 47.309999999999995,
+    "carbs": 30.17,
+    "fat": 9.870000000000001,
+    "kcal": 407.2
+   },
+   "auditPartial": {
+    "protein": 47.309999999999995,
+    "carbs": 30.17,
+    "fat": 9.870000000000001,
+    "kcal": 407.2
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -2,
+    "c": 2,
+    "f": 3,
+    "kcal": 25
+   },
+   "auditErr": {
+    "p": -2.690000000000005,
+    "c": 0.1700000000000017,
+    "f": -0.129999999999999,
+    "kcal": -2.8000000000000114
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Tilapia (raw): 230g (~8.1 oz)",
+     "appGrams": 230,
+     "auditGrams": 230,
+     "matched": "Fish, tilapia, farm raised, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cod",
+     "app": {
+      "protein": 43.699999999999996,
+      "carbs": 0,
+      "fat": 5.7017,
+      "kcal": 229.90109999999996
+     },
+     "audit": {
+      "protein": 42.55,
+      "carbs": 0,
+      "fat": 2.76,
+      "kcal": 206.99999999999997
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa (cooked): 90g (~3.2 oz)",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 3.9600000000000004,
+      "carbs": 19.17,
+      "fat": 1.728,
+      "kcal": 108
+     },
+     "audit": {
+      "protein": 3.9600000000000004,
+      "carbs": 19.17,
+      "fat": 1.71,
+      "kcal": 108
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Berries: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Berries, frozen",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mixed berries",
+     "app": {
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 11,
+      "fat": 0.4,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
      },
      "wrongFood": false
     }
@@ -358,58 +647,74 @@
  ],
  "rawHits": [
   {
-   "name": "Turkey & Rice Breakfast Bowl",
+   "name": "Turkey & Oatmeal Breakfast Bowl",
    "hits": []
   },
   {
-   "name": "Chicken & Sweet Potato Breakfast Plate",
+   "name": "Chicken, Sweet Potato & Apple Plate",
    "hits": []
   },
   {
-   "name": "Tuna & Quinoa Breakfast Bowl",
+   "name": "Tilapia & Quinoa Berry Bowl",
+   "hits": []
+  },
+  {
+   "name": "Lean Beef, Rice & Banana Bowl",
+   "hits": []
+  },
+  {
+   "name": "Shrimp & Roasted Potato Skillet",
    "hits": []
   }
  ],
  "rawAppHits": [
   {
-   "name": "Turkey & Rice Breakfast Bowl",
+   "name": "Turkey & Oatmeal Breakfast Bowl",
    "hits": 0
   },
   {
-   "name": "Chicken & Sweet Potato Breakfast Plate",
+   "name": "Chicken, Sweet Potato & Apple Plate",
    "hits": 0
   },
   {
-   "name": "Tuna & Quinoa Breakfast Bowl",
+   "name": "Tilapia & Quinoa Berry Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Lean Beef, Rice & Banana Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Shrimp & Roasted Potato Skillet",
    "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Turkey & Rice Breakfast Bowl",
+   "name": "Turkey & Oatmeal Breakfast Bowl",
    "lines": [
-    "Turkey Breast (cooked): 170g (~6.0 oz)",
-    "White Rice (cooked): 90g (~3.2 oz)",
-    "Blueberries: 40g (~1.4 oz)",
-    "Olive Oil: 8g (~2 tsp)"
+    "Turkey Breast (raw): 170g (~6.0 oz)",
+    "Rolled Oats (dry): 35g (~1.25 oz)",
+    "Blueberries: 50g (~1.75 oz)",
+    "Olive Oil: 5g (~1 tsp)"
    ],
    "app": {
-    "protein": 54,
-    "carbs": 31,
-    "fat": 12,
-    "kcal": 464
+    "protein": 45,
+    "carbs": 32,
+    "fat": 10,
+    "kcal": 403
    },
    "audit": {
-    "protein": 53.71,
-    "carbs": 31.18,
-    "fat": 11.79,
-    "kcal": 460.41999999999996
+    "protein": 45.26,
+    "carbs": 30.945,
+    "fat": 9.975,
+    "kcal": 394.05
    },
    "auditPartial": {
-    "protein": 53.71,
-    "carbs": 31.18,
-    "fat": 11.79,
-    "kcal": 460.41999999999996
+    "protein": 45.26,
+    "carbs": 30.945,
+    "fat": 9.975,
+    "kcal": 394.05
    },
    "coverage": 1,
    "auditAlt": null,
@@ -417,80 +722,80 @@
    "appWithin10": {
     "p": true,
     "c": true,
-    "f": false,
-    "kcal": false
+    "f": true,
+    "kcal": true
    },
    "auditWithin10": {
     "p": true,
     "c": true,
-    "f": false,
-    "kcal": false
+    "f": true,
+    "kcal": true
    },
    "appErr": {
-    "p": 4,
-    "c": 1,
-    "f": 2,
-    "kcal": 54
+    "p": -5,
+    "c": 2,
+    "f": 0,
+    "kcal": -7
    },
    "auditErr": {
-    "p": 3.710000000000001,
-    "c": 1.1799999999999997,
-    "f": 1.7899999999999991,
-    "kcal": 50.41999999999996
+    "p": -4.740000000000002,
+    "c": 0.9450000000000003,
+    "f": -0.025000000000000355,
+    "kcal": -15.949999999999989
    },
    "lineChecks": [
     {
-     "rawLine": "Turkey Breast (cooked): 170g (~6.0 oz)",
+     "rawLine": "Turkey Breast (raw): 170g (~6.0 oz)",
      "appGrams": 170,
      "auditGrams": 170,
-     "matched": "Turkey, whole, breast, meat only, cooked, roasted",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "matched": "Turkey, whole, breast, meat only, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "turkey breast",
      "app": {
-      "protein": 51.221,
-      "carbs": 0,
-      "fat": 3.536,
-      "kcal": 249.9
+      "protein": 40.222,
+      "carbs": 0.23800000000000002,
+      "fat": 2.516,
+      "kcal": 193.79999999999998
      },
      "audit": {
-      "protein": 51,
+      "protein": 40.29,
       "carbs": 0,
-      "fat": 3.4,
-      "kcal": 249.9
+      "fat": 2.55,
+      "kcal": 188.7
      },
      "wrongFood": false
     },
     {
-     "rawLine": "White Rice (cooked): 90g (~3.2 oz)",
-     "appGrams": 90,
-     "auditGrams": 90,
-     "matched": "Rice, white, cooked, no added fat",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Rolled Oats (dry): 35g (~1.25 oz)",
+     "appGrams": 35,
+     "auditGrams": 35,
+     "matched": "Oats, whole grain, rolled, old fashioned",
+     "lineState": "dry",
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "white rice",
+     "ref": "oats",
      "app": {
-      "protein": 2.403,
-      "carbs": 25.191,
-      "fat": 0.25200000000000006,
-      "kcal": 116.10000000000001
+      "protein": 4.7237575,
+      "carbs": 24.0301425,
+      "fat": 2.0614999999999997,
+      "kcal": 132.60309999999998
      },
      "audit": {
-      "protein": 2.43,
-      "carbs": 25.38,
-      "fat": 0.27,
-      "kcal": 117
+      "protein": 4.619999999999999,
+      "carbs": 23.695,
+      "fat": 2.275,
+      "kcal": 132.65
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Blueberries: 40g (~1.4 oz)",
-     "appGrams": 40,
-     "auditGrams": 40,
+     "rawLine": "Blueberries: 50g (~1.75 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
      "matched": "Blueberries, raw",
      "lineState": null,
      "matchedState": "raw",
@@ -498,16 +803,177 @@
      "ambiguous": false,
      "ref": "blueberries",
      "app": {
-      "protein": 0.27999999999999997,
-      "carbs": 5.828,
-      "fat": 0.124,
-      "kcal": 25.6
+      "protein": 0.35,
+      "carbs": 7.285,
+      "fat": 0.155,
+      "kcal": 32
      },
      "audit": {
-      "protein": 0.27999999999999997,
-      "carbs": 5.800000000000001,
-      "fat": 0.12,
-      "kcal": 22.8
+      "protein": 0.35,
+      "carbs": 7.25,
+      "fat": 0.15,
+      "kcal": 28.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Chicken, Sweet Potato & Apple Plate",
+   "lines": [
+    "Chicken Breast (raw): 170g (~6.0 oz)",
+    "Sweet Potato (cooked): 100g (~3.5 oz)",
+    "Apple: 40g (~1.4 oz)",
+    "Olive Oil: 8g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 40,
+    "carbs": 24,
+    "fat": 12,
+    "kcal": 369
+   },
+   "audit": {
+    "protein": 40.37,
+    "carbs": 26.22,
+    "fat": 12.7,
+    "kcal": 385.52
+   },
+   "auditPartial": {
+    "protein": 40.37,
+    "carbs": 26.22,
+    "fat": 12.7,
+    "kcal": 385.52
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -10,
+    "c": -6,
+    "f": 2,
+    "kcal": -41
+   },
+   "auditErr": {
+    "p": -9.630000000000003,
+    "c": -3.780000000000001,
+    "f": 2.6999999999999993,
+    "kcal": -24.480000000000018
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 38.2925,
+      "carbs": 0,
+      "fat": 3.2878,
+      "kcal": 190.74339999999998
+     },
+     "audit": {
+      "protein": 38.25,
+      "carbs": 0,
+      "fat": 4.42,
+      "kcal": 204
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Sweet potato, cooked, as ingredient",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 1.65,
+      "carbs": 18.05,
+      "fat": 0.4,
+      "kcal": 82
+     },
+     "audit": {
+      "protein": 2,
+      "carbs": 20.7,
+      "fat": 0.2,
+      "kcal": 90
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Apple, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.068,
+      "carbs": 5.920000000000001,
+      "fat": 0.06,
+      "kcal": 24.400000000000002
+     },
+     "audit": {
+      "protein": 0.12,
+      "carbs": 5.5200000000000005,
+      "fat": 0.08000000000000002,
+      "kcal": 20.8
      },
      "wrongFood": false
     },
@@ -547,30 +1013,30 @@
    "minorUnpriced": []
   },
   {
-   "name": "Chicken & Sweet Potato Breakfast Plate",
+   "name": "Tilapia & Quinoa Berry Bowl",
    "lines": [
-    "Chicken Breast (cooked): 150g (~5.3 oz)",
-    "Sweet Potato (cooked): 130g (~4.6 oz)",
-    "Apple: 50g (~1.8 oz)",
-    "Olive Oil: 4g (~1 tsp)"
+    "Tilapia (raw): 230g (~8.1 oz)",
+    "Quinoa (cooked): 90g (~3.2 oz)",
+    "Mixed Berries: 100g (~3.5 oz)",
+    "Olive Oil: 5g (~1 tsp)"
    ],
    "app": {
     "protein": 48,
-    "carbs": 31,
-    "fat": 10,
-    "kcal": 415
+    "carbs": 32,
+    "fat": 13,
+    "kcal": 435
    },
    "audit": {
-    "protein": 49.25,
-    "carbs": 33.81,
-    "fat": 9.76,
-    "kcal": 425.86
+    "protein": 47.309999999999995,
+    "carbs": 30.17,
+    "fat": 9.870000000000001,
+    "kcal": 407.2
    },
    "auditPartial": {
-    "protein": 49.25,
-    "carbs": 33.81,
-    "fat": 9.76,
-    "kcal": 425.86
+    "protein": 47.309999999999995,
+    "carbs": 30.17,
+    "fat": 9.870000000000001,
+    "kcal": 407.2
    },
    "coverage": 1,
    "auditAlt": null,
@@ -578,104 +1044,104 @@
    "appWithin10": {
     "p": true,
     "c": true,
-    "f": true,
+    "f": false,
     "kcal": true
    },
    "auditWithin10": {
     "p": true,
-    "c": false,
+    "c": true,
     "f": true,
     "kcal": true
    },
    "appErr": {
     "p": -2,
-    "c": 1,
-    "f": 0,
-    "kcal": 5
+    "c": 2,
+    "f": 3,
+    "kcal": 25
    },
    "auditErr": {
-    "p": -0.75,
-    "c": 3.8100000000000023,
-    "f": -0.2400000000000002,
-    "kcal": 15.860000000000014
+    "p": -2.690000000000005,
+    "c": 0.1700000000000017,
+    "f": -0.129999999999999,
+    "kcal": -2.8000000000000114
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Breast (cooked): 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "chicken breast",
-     "app": {
-      "protein": 45.33,
-      "carbs": 0,
-      "fat": 5.28,
-      "kcal": 241.5
-     },
-     "audit": {
-      "protein": 46.5,
-      "carbs": 0,
-      "fat": 5.4,
-      "kcal": 247.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Sweet Potato (cooked): 130g (~4.6 oz)",
-     "appGrams": 130,
-     "auditGrams": 130,
-     "matched": "Sweet potato, cooked, as ingredient",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "sweet potato",
-     "app": {
-      "protein": 2.145,
-      "carbs": 23.465000000000003,
-      "fat": 0.52,
-      "kcal": 106.60000000000001
-     },
-     "audit": {
-      "protein": 2.6,
-      "carbs": 26.91,
-      "fat": 0.26,
-      "kcal": 117
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Apple: 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Apple, raw",
-     "lineState": null,
+     "rawLine": "Tilapia (raw): 230g (~8.1 oz)",
+     "appGrams": 230,
+     "auditGrams": 230,
+     "matched": "Fish, tilapia, farm raised, raw",
+     "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "apple",
+     "ref": "cod",
      "app": {
-      "protein": 0.085,
-      "carbs": 7.4,
-      "fat": 0.075,
-      "kcal": 30.5
+      "protein": 43.699999999999996,
+      "carbs": 0,
+      "fat": 5.7017,
+      "kcal": 229.90109999999996
      },
      "audit": {
-      "protein": 0.15,
-      "carbs": 6.9,
-      "fat": 0.1,
-      "kcal": 26
+      "protein": 42.55,
+      "carbs": 0,
+      "fat": 2.76,
+      "kcal": 206.99999999999997
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 4g (~1 tsp)",
-     "appGrams": 4,
-     "auditGrams": 4,
+     "rawLine": "Quinoa (cooked): 90g (~3.2 oz)",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 3.9600000000000004,
+      "carbs": 19.17,
+      "fat": 1.728,
+      "kcal": 108
+     },
+     "audit": {
+      "protein": 3.9600000000000004,
+      "carbs": 19.17,
+      "fat": 1.71,
+      "kcal": 108
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Berries: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Berries, frozen",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mixed berries",
+     "app": {
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 11,
+      "fat": 0.4,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -685,14 +1151,14 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 4,
-      "kcal": 36
+      "fat": 5,
+      "kcal": 45
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 4,
-      "kcal": 35.36
+      "fat": 5,
+      "kcal": 44.2
      },
      "wrongFood": false
     }
@@ -708,152 +1174,127 @@
    "minorUnpriced": []
   },
   {
-   "name": "Tuna & Quinoa Breakfast Bowl",
+   "name": "Lean Beef, Rice & Banana Bowl",
    "lines": [
-    "Tuna (canned in water, drained): 170g (~6.0 oz)",
-    "Quinoa (cooked): 100g (~3.5 oz)",
-    "Mixed Berries: 50g (~1.8 oz)",
-    "Olive Oil: 6g (~1.5 tsp)"
+    "Extra Lean Ground Beef (95/5, raw): 220g (~7.8 oz)",
+    "White Rice (cooked): 60g (~2.1 oz)",
+    "Banana: 80g (~2.8 oz)"
    ],
    "app": {
-    "protein": 37,
-    "carbs": 28,
-    "fat": 10,
-    "kcal": 353
+    "protein": 49,
+    "carbs": 35,
+    "fat": 11,
+    "kcal": 456
    },
    "audit": {
-    "protein": 48.15,
-    "carbs": 26.8,
-    "fat": 9.46,
-    "kcal": 394.24
+    "protein": 49.58,
+    "carbs": 35.16,
+    "fat": 11.42,
+    "kcal": 450.6
    },
    "auditPartial": {
-    "protein": 48.15,
-    "carbs": 26.8,
-    "fat": 9.46,
-    "kcal": 394.24
+    "protein": 49.58,
+    "carbs": 35.16,
+    "fat": 11.42,
+    "kcal": 450.6
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
-    "c": true,
+    "p": true,
+    "c": false,
     "f": true,
     "kcal": false
    },
    "auditWithin10": {
     "p": true,
     "c": false,
-    "f": true,
+    "f": false,
     "kcal": true
    },
    "appErr": {
-    "p": -13,
-    "c": -2,
-    "f": 0,
-    "kcal": -57
+    "p": -1,
+    "c": 5,
+    "f": 1,
+    "kcal": 46
    },
    "auditErr": {
-    "p": -1.8500000000000014,
-    "c": -3.1999999999999993,
-    "f": -0.5399999999999991,
-    "kcal": -15.759999999999991
+    "p": -0.4200000000000017,
+    "c": 5.159999999999997,
+    "f": 1.42,
+    "kcal": 40.60000000000002
    },
    "lineChecks": [
     {
-     "rawLine": "Tuna (canned in water, drained): 170g (~6.0 oz)",
-     "appGrams": 170,
-     "auditGrams": 170,
-     "matched": "Fish, tuna, light, canned in water, drained solids",
+     "rawLine": "Extra Lean Ground Beef (95/5, raw): 220g (~7.8 oz)",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": "Beef, ground, 95% lean meat / 5% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 95",
+     "app": {
+      "protein": 47.102000000000004,
+      "carbs": 0,
+      "fat": 11,
+      "kcal": 301.40000000000003
+     },
+     "audit": {
+      "protein": 47.08,
+      "carbs": 0,
+      "fat": 11,
+      "kcal": 301.40000000000003
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "White Rice (cooked): 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Rice, white, cooked, no added fat",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "tuna canned",
+     "ref": "white rice",
      "app": {
-      "protein": 32.3,
-      "carbs": 0.136,
-      "fat": 1.5979999999999999,
-      "kcal": 153
+      "protein": 1.6019999999999999,
+      "carbs": 16.793999999999997,
+      "fat": 0.168,
+      "kcal": 77.39999999999999
      },
      "audit": {
-      "protein": 43.35,
-      "carbs": 0,
-      "fat": 1.36,
-      "kcal": 197.2
+      "protein": 1.62,
+      "carbs": 16.919999999999998,
+      "fat": 0.18,
+      "kcal": 78
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Quinoa (cooked): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Quinoa, cooked",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "quinoa",
-     "app": {
-      "protein": 4.4,
-      "carbs": 21.3,
-      "fat": 1.92,
-      "kcal": 120
-     },
-     "audit": {
-      "protein": 4.4,
-      "carbs": 21.3,
-      "fat": 1.9,
-      "kcal": 120
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Mixed Berries: 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Berries, frozen",
+     "rawLine": "Banana: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Banana, raw",
      "lineState": null,
-     "matchedState": null,
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "mixed berries",
+     "ref": "banana",
      "app": {
-      "protein": 0.38,
-      "carbs": 6.235,
-      "fat": 0.17,
-      "kcal": 26
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
      },
      "audit": {
-      "protein": 0.4,
-      "carbs": 5.5,
-      "fat": 0.2,
-      "kcal": 24
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Olive Oil: 6g (~1.5 tsp)",
-     "appGrams": 6,
-     "auditGrams": 6,
-     "matched": "Olive oil",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "olive oil",
-     "app": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 6,
-      "kcal": 54
-     },
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 6,
-      "kcal": 53.04
+      "protein": 0.8800000000000001,
+      "carbs": 18.240000000000002,
+      "fat": 0.24,
+      "kcal": 71.2
      },
      "wrongFood": false
     }
@@ -863,64 +1304,195 @@
    "favoriteHit": null,
    "confident": true,
    "appOnTarget": false,
-   "auditOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Shrimp & Roasted Potato Skillet",
+   "lines": [
+    "Shrimp (raw): 200g (~7.1 oz)",
+    "Roasted Potatoes (cooked): 130g (~4.6 oz)",
+    "Orange: 80g (~2.8 oz)",
+    "Olive Oil: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 34,
+    "carbs": 38,
+    "fat": 12,
+    "kcal": 402
+   },
+   "audit": {
+    "protein": 44.17,
+    "carbs": 36.74,
+    "fat": 11.21,
+    "kcal": 416.9
+   },
+   "auditPartial": {
+    "protein": 44.17,
+    "carbs": 36.74,
+    "fat": 11.21,
+    "kcal": 416.9
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -16,
+    "c": 8,
+    "f": 2,
+    "kcal": -8
+   },
+   "auditErr": {
+    "p": -5.829999999999998,
+    "c": 6.740000000000002,
+    "f": 1.2100000000000009,
+    "kcal": 6.899999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Shrimp (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Crustaceans, shrimp, farm raised, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "shrimp",
+     "app": {
+      "protein": 31.1375,
+      "carbs": 0.9699,
+      "fat": 1.6026,
+      "kcal": 151.398
+     },
+     "audit": {
+      "protein": 40.2,
+      "carbs": 0,
+      "fat": 1,
+      "kcal": 170
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Roasted Potatoes (cooked): 130g (~4.6 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Potatoes, baked, flesh, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "potato",
+     "app": {
+      "protein": 2.548,
+      "carbs": 28.015,
+      "fat": 0.13,
+      "kcal": 120.9
+     },
+     "audit": {
+      "protein": 3.25,
+      "carbs": 27.3,
+      "fat": 0.13,
+      "kcal": 120.9
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Orange: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Orange, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "orange",
+     "app": {
+      "protein": 0.7360000000000001,
+      "carbs": 9.424,
+      "fat": 0.11200000000000002,
+      "kcal": 40
+     },
+     "audit": {
+      "protein": 0.7200000000000001,
+      "carbs": 9.440000000000001,
+      "fat": 0.08000000000000002,
+      "kcal": 37.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 90
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
   }
  ],
  "clarkKent": [],
- "grade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 3,
-    "portions": 4,
-    "appetizing": 3,
-    "slotFit": 3,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "No seasoning, herbs, or sauce specified—plain chicken and sweet potato will taste flat for a meal this protein-heavy."
-     },
-     {
-      "severity": "LOW",
-      "text": "Chicken breast as a breakfast protein is atypical; works for a bodybuilding-style plan but may feel odd/unappetizing first thing in the morning."
-     },
-     {
-      "severity": "LOW",
-      "text": "Olive oil listed as 4g but described as '~1 tsp' (actual 1 tsp is ~4.5-5g); minor labeling inconsistency."
-     },
-     {
-      "severity": "LOW",
-      "text": "Fat target (10g) not quite met by 4g olive oil alone unless chicken contributes some fat."
-     }
-    ]
-   }
-  ]
- },
  "rawGrade": {
   "options": [
    {
     "index": 0,
     "realDish": 3,
-    "portions": 3,
+    "portions": 4,
     "appetizing": 2,
-    "slotFit": 2,
-    "overall": 2,
+    "slotFit": 3,
+    "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "No seasoning, herbs, or sauce specified—plain turkey and rice will taste flat."
+      "text": "No seasoning or sauce; plain turkey with oatmeal is bland and an unusual pairing."
      },
      {
       "severity": "LOW",
-      "text": "170g turkey breast is a large single protein portion for one sitting."
+      "text": "170g raw turkey breast is a large single-sitting portion for breakfast."
      },
      {
       "severity": "LOW",
-      "text": "Savory meat-and-rice bowl is atypical for a breakfast slot, more like a lunch plate."
+      "text": "Turkey+oats is not a typical flavor combination, feels like macro math rather than a real dish."
      }
     ]
    },
@@ -928,21 +1500,17 @@
     "index": 1,
     "realDish": 3,
     "portions": 4,
-    "appetizing": 2,
-    "slotFit": 2,
+    "appetizing": 3,
+    "slotFit": 3,
     "overall": 3,
     "issues": [
      {
+      "severity": "LOW",
+      "text": "Chicken breast/sweet potato is more a lunch-dinner plate than a breakfast dish."
+     },
+     {
       "severity": "MEDIUM",
-      "text": "No seasoning or sauce mentioned—chicken and sweet potato will be bland without it."
-     },
-     {
-      "severity": "LOW",
-      "text": "Savory chicken plate reads more as lunch/dinner than breakfast."
-     },
-     {
-      "severity": "LOW",
-      "text": "Apple added raw alongside savory chicken is a slightly odd pairing without any prep note."
+      "text": "No seasoning, herbs or sauce specified, risking a bland plate."
      }
     ]
    },
@@ -950,25 +1518,73 @@
     "index": 2,
     "realDish": 2,
     "portions": 3,
-    "appetizing": 1,
-    "slotFit": 1,
-    "overall": 1,
+    "appetizing": 2,
+    "slotFit": 2,
+    "overall": 2,
     "issues": [
      {
-      "severity": "HIGH",
-      "text": "Canned tuna with quinoa and mixed berries is a mismatched flavor combination, unlikely to be palatable or something anyone would actually plate together."
+      "severity": "MEDIUM",
+      "text": "Plain fish paired with berries is an unappetizing flavor clash for most palates."
      },
      {
       "severity": "MEDIUM",
-      "text": "Tuna-based bowl is a poor fit for breakfast regardless of macros."
-     },
-     {
-      "severity": "MEDIUM",
-      "text": "No seasoning, acid, or sauce to make the tuna/quinoa base appetizing."
+      "text": "Fish-based bowl is a very atypical breakfast choice."
      },
      {
       "severity": "LOW",
-      "text": "170g drained canned tuna is a large, fishy-tasting portion for one meal."
+      "text": "230g raw tilapia is a large single portion, inflating fish quantity just to hit protein target."
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "realDish": 2,
+    "portions": 3,
+    "appetizing": 2,
+    "slotFit": 2,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Ground beef with banana is a mismatched, unappealing flavor combination."
+     },
+     {
+      "severity": "LOW",
+      "text": "220g raw extra-lean beef is a large portion for one sitting."
+     },
+     {
+      "severity": "LOW",
+      "text": "Beef-rice-banana is not a typical or appetizing breakfast format."
+     },
+     {
+      "severity": "LOW",
+      "text": "No fat source or seasoning included, making the dish likely dry/bland."
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "realDish": 2,
+    "portions": 3,
+    "appetizing": 2,
+    "slotFit": 2,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Shrimp and orange is an unusual, clashing flavor pairing."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "Shrimp-based skillet is a very unconventional breakfast choice."
+     },
+     {
+      "severity": "LOW",
+      "text": "200g raw shrimp is a large portion for a single meal."
+     },
+     {
+      "severity": "LOW",
+      "text": "No seasoning or sauce noted, risking a bland preparation."
      }
     ]
    }

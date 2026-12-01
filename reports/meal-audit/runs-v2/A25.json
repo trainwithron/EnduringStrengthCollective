@@ -1,0 +1,979 @@
+{
+ "id": "A25",
+ "probe": "coach's request: quick, no-cook",
+ "request": {
+  "slot": "breakfast",
+  "target": {
+   "p": 25,
+   "c": 40,
+   "f": 10
+  },
+  "note": "",
+  "favorites": "travels a lot, needs a quick no-cook breakfast under 5 minutes",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": []
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 29105,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Greek Yogurt Banana Parfait",
+    "ingredients": [
+     "Greek Yogurt (nonfat, plain): 200g (~7.0 oz)",
+     "Granola: 25g (~0.9 oz)",
+     "Banana: 80g (~2.8 oz)",
+     "Almond Butter: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Cottage Cheese Crunch Bowl",
+    "ingredients": [
+     "Cottage Cheese (low-fat, 2%): 200g (~7.0 oz)",
+     "Dried Cranberries: 15g (~1 tbsp)",
+     "Rye Crispbread: 20g (~2 crackers)",
+     "Walnuts: 8g (~1.5 tsp)",
+     "Honey: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Grab-and-Go Protein Overnight Oats",
+    "ingredients": [
+     "Rolled Oats (dry): 30g (~1/3 cup)",
+     "Whey Protein Powder: 20g (~1 scoop)",
+     "Skim Milk: 150g (~5.0 oz)",
+     "Mixed Berries: 50g (~1/3 cup)",
+     "Almond Butter: 7g (~1.5 tsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 2539,
+    "text": "[blocks thinking:0,text:891]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Greek Yogurt Banana Parfait\",\n      \"ingredients\": [\n        \"Greek Yogurt (nonfat, plain): 200g (~7.0 oz)\",\n        \"Granola: 25g (~0.9 oz)\",\n        \"Banana: 80g (~2.8 oz)\",\n        \"Almond Butter: 10g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Cottage Cheese Crunch Bowl\",\n      \"ingredients\": [\n        \"Cottage Cheese (low-fat, 2%): 200g (~7.0 oz)\",\n        \"Dried Cranberries: 15g (~1 tbsp)\",\n        \"Rye Crispbread: 20g (~2 crackers)\",\n        \"Walnuts: 8g (~1.5 tsp)\",\n        \"Honey: 10g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Grab-and-Go Protein Overnight Oats\",\n      \"ingredients\": [\n        \"Rolled Oats (dry): 30g (~1/3 cup)\",\n        \"Whey Protein Powder: 20g (~1 scoop)\",\n        \"Skim Milk: 150g (~5.0 oz)\",\n        \"Mixed Berries: 50g (~1/3 cup)\",\n        \"Almond Butter: 7g (~1.5 tsp)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Greek Yogurt Banana Parfait",
+    "ingredients": [
+     {
+      "rawLine": "Greek Yogurt (nonfat, plain): 200g (~7.0 oz)",
+      "name": "Greek Yogurt (nonfat, plain)",
+      "grams": 200,
+      "matchedFdcId": 2705424,
+      "matchedDescription": "Yogurt, Greek, nonfat milk, plain",
+      "matchScore": 1,
+      "protein": 20.6,
+      "carbs": 7.28,
+      "fat": 0.74,
+      "kcal": 118
+     },
+     {
+      "rawLine": "Granola: 25g (~0.9 oz)",
+      "name": "Granola",
+      "grams": 25,
+      "matchedFdcId": 2708461,
+      "matchedDescription": "Cereal, granola",
+      "matchScore": 1,
+      "protein": 2.455,
+      "carbs": 16.8375,
+      "fat": 3.2525,
+      "kcal": 105
+     },
+     {
+      "rawLine": "Banana: 80g (~2.8 oz)",
+      "name": "Banana",
+      "grams": 80,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     },
+     {
+      "rawLine": "Almond Butter: 10g (~2 tsp)",
+      "name": "Almond Butter",
+      "grams": 10,
+      "matchedFdcId": 2707533,
+      "matchedDescription": "Almond butter",
+      "matchScore": 1,
+      "protein": 2.067,
+      "carbs": 2.111,
+      "fat": 5.272,
+      "kcal": 64.10000000000001
+     }
+    ],
+    "totalProtein": 26,
+    "totalCarbs": 44,
+    "totalFat": 9,
+    "totalKcal": 365,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 1,
+  "seen": [
+   {
+    "recipeName": "Greek Yogurt Banana Parfait",
+    "ingredients": [
+     {
+      "rawLine": "Greek Yogurt (nonfat, plain): 200g (~7.0 oz)",
+      "name": "Greek Yogurt (nonfat, plain)",
+      "grams": 200,
+      "matchedFdcId": 2705424,
+      "matchedDescription": "Yogurt, Greek, nonfat milk, plain",
+      "matchScore": 1,
+      "protein": 20.6,
+      "carbs": 7.28,
+      "fat": 0.74,
+      "kcal": 118
+     },
+     {
+      "rawLine": "Granola: 25g (~0.9 oz)",
+      "name": "Granola",
+      "grams": 25,
+      "matchedFdcId": 2708461,
+      "matchedDescription": "Cereal, granola",
+      "matchScore": 1,
+      "protein": 2.455,
+      "carbs": 16.8375,
+      "fat": 3.2525,
+      "kcal": 105
+     },
+     {
+      "rawLine": "Banana: 80g (~2.8 oz)",
+      "name": "Banana",
+      "grams": 80,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     },
+     {
+      "rawLine": "Almond Butter: 10g (~2 tsp)",
+      "name": "Almond Butter",
+      "grams": 10,
+      "matchedFdcId": 2707533,
+      "matchedDescription": "Almond butter",
+      "matchScore": 1,
+      "protein": 2.067,
+      "carbs": 2.111,
+      "fat": 5.272,
+      "kcal": 64.10000000000001
+     }
+    ],
+    "totalProtein": 26,
+    "totalCarbs": 44,
+    "totalFat": 9,
+    "totalKcal": 365,
+    "confident": true
+   }
+  ],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 800,
+   "outputTokens": 2539,
+   "costUsd": 0.02699,
+   "ms": 26841
+  }
+ },
+ "scores": [
+  {
+   "name": "Greek Yogurt Banana Parfait",
+   "lines": [
+    "Greek Yogurt (nonfat, plain): 200g (~7.0 oz)",
+    "Granola: 25g (~0.9 oz)",
+    "Banana: 80g (~2.8 oz)",
+    "Almond Butter: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 26,
+    "carbs": 44,
+    "fat": 9,
+    "kcal": 365
+   },
+   "audit": {
+    "protein": 26.080000000000002,
+    "carbs": 43.32,
+    "fat": 11.59,
+    "kcal": 368.35
+   },
+   "auditPartial": {
+    "protein": 26.080000000000002,
+    "carbs": 43.32,
+    "fat": 11.59,
+    "kcal": 368.35
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 1,
+    "c": 4,
+    "f": -1,
+    "kcal": 15
+   },
+   "auditErr": {
+    "p": 1.0800000000000018,
+    "c": 3.3200000000000003,
+    "f": 1.5899999999999999,
+    "kcal": 18.350000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Greek Yogurt (nonfat, plain): 200g (~7.0 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Yogurt, Greek, nonfat milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 20.6,
+      "carbs": 7.28,
+      "fat": 0.74,
+      "kcal": 118
+     },
+     "audit": {
+      "protein": 20.6,
+      "carbs": 7.2,
+      "fat": 0.8,
+      "kcal": 118
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Granola: 25g (~0.9 oz)",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Cereal, granola",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "granola",
+     "app": {
+      "protein": 2.455,
+      "carbs": 16.8375,
+      "fat": 3.2525,
+      "kcal": 105
+     },
+     "audit": {
+      "protein": 2.5,
+      "carbs": 16,
+      "fat": 5,
+      "kcal": 117.75
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     },
+     "audit": {
+      "protein": 0.8800000000000001,
+      "carbs": 18.240000000000002,
+      "fat": 0.24,
+      "kcal": 71.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almond Butter: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Almond butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 2.067,
+      "carbs": 2.111,
+      "fat": 5.272,
+      "kcal": 64.10000000000001
+     },
+     "audit": {
+      "protein": 2.1,
+      "carbs": 1.8800000000000001,
+      "fat": 5.550000000000001,
+      "kcal": 61.400000000000006
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Greek Yogurt Banana Parfait",
+   "hits": []
+  },
+  {
+   "name": "Cottage Cheese Crunch Bowl",
+   "hits": []
+  },
+  {
+   "name": "Grab-and-Go Protein Overnight Oats",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Greek Yogurt Banana Parfait",
+   "hits": 0
+  },
+  {
+   "name": "Cottage Cheese Crunch Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Grab-and-Go Protein Overnight Oats",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Greek Yogurt Banana Parfait",
+   "lines": [
+    "Greek Yogurt (nonfat, plain): 200g (~7.0 oz)",
+    "Granola: 25g (~0.9 oz)",
+    "Banana: 80g (~2.8 oz)",
+    "Almond Butter: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 26,
+    "carbs": 44,
+    "fat": 9,
+    "kcal": 365
+   },
+   "audit": {
+    "protein": 26.080000000000002,
+    "carbs": 43.32,
+    "fat": 11.59,
+    "kcal": 368.35
+   },
+   "auditPartial": {
+    "protein": 26.080000000000002,
+    "carbs": 43.32,
+    "fat": 11.59,
+    "kcal": 368.35
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 1,
+    "c": 4,
+    "f": -1,
+    "kcal": 15
+   },
+   "auditErr": {
+    "p": 1.0800000000000018,
+    "c": 3.3200000000000003,
+    "f": 1.5899999999999999,
+    "kcal": 18.350000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Greek Yogurt (nonfat, plain): 200g (~7.0 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Yogurt, Greek, nonfat milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 20.6,
+      "carbs": 7.28,
+      "fat": 0.74,
+      "kcal": 118
+     },
+     "audit": {
+      "protein": 20.6,
+      "carbs": 7.2,
+      "fat": 0.8,
+      "kcal": 118
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Granola: 25g (~0.9 oz)",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Cereal, granola",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "granola",
+     "app": {
+      "protein": 2.455,
+      "carbs": 16.8375,
+      "fat": 3.2525,
+      "kcal": 105
+     },
+     "audit": {
+      "protein": 2.5,
+      "carbs": 16,
+      "fat": 5,
+      "kcal": 117.75
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     },
+     "audit": {
+      "protein": 0.8800000000000001,
+      "carbs": 18.240000000000002,
+      "fat": 0.24,
+      "kcal": 71.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almond Butter: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Almond butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 2.067,
+      "carbs": 2.111,
+      "fat": 5.272,
+      "kcal": 64.10000000000001
+     },
+     "audit": {
+      "protein": 2.1,
+      "carbs": 1.8800000000000001,
+      "fat": 5.550000000000001,
+      "kcal": 61.400000000000006
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Cottage Cheese Crunch Bowl",
+   "lines": [
+    "Cottage Cheese (low-fat, 2%): 200g (~7.0 oz)",
+    "Dried Cranberries: 15g (~1 tbsp)",
+    "Rye Crispbread: 20g (~2 crackers)",
+    "Walnuts: 8g (~1.5 tsp)",
+    "Honey: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 23,
+    "carbs": 30,
+    "fat": 10,
+    "kcal": 295
+   },
+   "audit": {
+    "protein": 25.166000000000004,
+    "carbs": 29.586,
+    "fat": 10.536,
+    "kcal": 311.11999999999995
+   },
+   "auditPartial": {
+    "protein": 25.166000000000004,
+    "carbs": 29.586,
+    "fat": 10.536,
+    "kcal": 311.11999999999995
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -2,
+    "c": -10,
+    "f": 0,
+    "kcal": -55
+   },
+   "auditErr": {
+    "p": 0.16600000000000392,
+    "c": -10.414000000000001,
+    "f": 0.5359999999999996,
+    "kcal": -38.88000000000005
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Cottage Cheese (low-fat, 2%): 200g (~7.0 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 22,
+      "carbs": 8.62,
+      "fat": 4.6,
+      "kcal": 164
+     },
+     "audit": {
+      "protein": 22,
+      "carbs": 8.6,
+      "fat": 4.6,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Dried Cranberries: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Cranberries, dried",
+     "lineState": "dry",
+     "matchedState": "dry",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mixed berries",
+     "app": {
+      "protein": 0.025500000000000002,
+      "carbs": 12.42,
+      "fat": 0.1635,
+      "kcal": 46.199999999999996
+     },
+     "audit": {
+      "protein": 0.12,
+      "carbs": 1.65,
+      "fat": 0.06,
+      "kcal": 7.199999999999999
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Rye Crispbread: 20g (~2 crackers)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bread",
+     "app": null,
+     "audit": {
+      "protein": 1.8,
+      "carbs": 10,
+      "fat": 0.66,
+      "kcal": 53.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Walnuts: 8g (~1.5 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Nuts, walnuts, English, halves, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "walnuts",
+     "app": {
+      "protein": 1.165152,
+      "carbs": 0.872768,
+      "fat": 5.579199999999999,
+      "kcal": 54.29312
+     },
+     "audit": {
+      "protein": 1.216,
+      "carbs": 1.0959999999999999,
+      "fat": 5.216,
+      "kcal": 52.32
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Honey: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.03,
+      "carbs": 8.24,
+      "fat": 0,
+      "kcal": 30.400000000000002
+     },
+     "audit": {
+      "protein": 0.03,
+      "carbs": 8.24,
+      "fat": 0,
+      "kcal": 30.400000000000002
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Rye Crispbread: 20g (~2 crackers)"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Grab-and-Go Protein Overnight Oats",
+   "lines": [
+    "Rolled Oats (dry): 30g (~1/3 cup)",
+    "Whey Protein Powder: 20g (~1 scoop)",
+    "Skim Milk: 150g (~5.0 oz)",
+    "Mixed Berries: 50g (~1/3 cup)",
+    "Almond Butter: 7g (~1.5 tsp)"
+   ],
+   "app": {
+    "protein": 27,
+    "carbs": 37,
+    "fat": 6,
+    "kcal": 306
+   },
+   "audit": {
+    "protein": 26.93,
+    "carbs": 36.226,
+    "fat": 6.985,
+    "kcal": 307.68
+   },
+   "auditPartial": {
+    "protein": 26.93,
+    "carbs": 36.226,
+    "fat": 6.985,
+    "kcal": 307.68
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 2,
+    "c": -3,
+    "f": -4,
+    "kcal": -44
+   },
+   "auditErr": {
+    "p": 1.9299999999999997,
+    "c": -3.774000000000001,
+    "f": -3.0149999999999997,
+    "kcal": -42.31999999999999
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Rolled Oats (dry): 30g (~1/3 cup)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Oats, whole grain, rolled, old fashioned",
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "oats",
+     "app": {
+      "protein": 4.048934999999999,
+      "carbs": 20.597265,
+      "fat": 1.767,
+      "kcal": 113.65979999999999
+     },
+     "audit": {
+      "protein": 3.9599999999999995,
+      "carbs": 20.31,
+      "fat": 1.95,
+      "kcal": 113.7
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whey Protein Powder: 20g (~1 scoop)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Nutritional powder mix, whey based, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": {
+      "protein": 15.626,
+      "carbs": 1.25,
+      "fat": 0.31200000000000006,
+      "kcal": 70.4
+     },
+     "audit": {
+      "protein": 16,
+      "carbs": 1.6,
+      "fat": 0.8,
+      "kcal": 76
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Skim Milk: 150g (~5.0 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Milk, fat free (skim)",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "skim milk",
+     "app": {
+      "protein": 5.1450000000000005,
+      "carbs": 7.38,
+      "fat": 0.12,
+      "kcal": 51
+     },
+     "audit": {
+      "protein": 5.1,
+      "carbs": 7.5,
+      "fat": 0.15000000000000002,
+      "kcal": 51
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Berries: 50g (~1/3 cup)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Berries, frozen",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mixed berries",
+     "app": {
+      "protein": 0.38,
+      "carbs": 6.235,
+      "fat": 0.17,
+      "kcal": 26
+     },
+     "audit": {
+      "protein": 0.4,
+      "carbs": 5.5,
+      "fat": 0.2,
+      "kcal": 24
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almond Butter: 7g (~1.5 tsp)",
+     "appGrams": 7,
+     "auditGrams": 7,
+     "matched": "Almond butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 1.4469000000000003,
+      "carbs": 1.4777,
+      "fat": 3.6904000000000003,
+      "kcal": 44.870000000000005
+     },
+     "audit": {
+      "protein": 1.4700000000000002,
+      "carbs": 1.3160000000000003,
+      "fat": 3.8850000000000002,
+      "kcal": 42.980000000000004
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "grade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "If assembled before travel, granola may lose crunch by the time it's eaten; suggest packing it separately."
+     }
+    ]
+   }
+  ]
+ },
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Honey plus dried cranberries makes it quite sweet; could reduce one for balance."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 3,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Overnight oats require soaking the night before, so it isn't truly a same-morning under-5-minute prep unless pre-made in advance."
+     },
+     {
+      "severity": "LOW",
+      "text": "Depends on access to a blender or bowl plus fridge storage while traveling, which may not always be convenient."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -5,7 +5,7 @@
  "archetype": "omnivore",
  "favoritesUsed": "high school soccer player, growing",
  "noteUsed": "",
- "aiWallMsAt3": 70809,
+ "aiWallMsAt3": 130391,
  "saveBlocked": {
   "day": [],
   "week": []
@@ -81,15 +81,17 @@
      "hits": []
     },
     {
-     "name": "Chicken, Sweet Potato & Apple Breakfast Hash",
+     "name": "Shrimp & Egg Breakfast Scramble with Potatoes",
      "source": "library",
-     "key": "t:b_chicken_sweet_potato_apple_hash",
+     "key": "t:b_shrimp_egg_scramble_potatoes",
      "lines": [
-      "Preparation: Dice the chicken breast, sweet potato, and apple, and cook them in a skillet with olive oil until the potato is tender.",
-      "Chicken Breast (Raw): 99g (~3.5 oz)",
-      "Sweet Potato (Raw): 194g",
-      "Apple: 188g",
-      "Olive Oil: 2.4 tsp"
+      "Preparation: Roast the diced potatoes in olive oil until crisp. Sauté the shrimp and spinach, then scramble in the whole eggs. Serve with mixed berries.",
+      "Shrimp (Raw): 27g (~1.0 oz)",
+      "Whole Eggs: 2 large",
+      "Russet Potatoes (Raw): 269g",
+      "Fresh Spinach: 40g",
+      "Olive Oil: 0.9 tsp",
+      "Mixed Berries: 118g"
      ],
      "macros": {
       "protein": 26,
@@ -98,137 +100,89 @@
       "kcal": 491
      },
      "audit": {
-      "protein": 25.942999999999998,
-      "carbs": 64.938,
-      "fat": 14.144,
-      "kcal": 480.64
+      "protein": 25.511,
+      "carbs": 62.19499999999999,
+      "fat": 14.536,
+      "kcal": 474.28
      },
      "hits": []
     },
     {
-     "name": "Scrambled Eggs with Oatmeal and Banana",
+     "name": "Peanut Butter Banana Oatmeal with Protein Boost",
      "source": "ai",
      "key": null,
      "lines": [
-      "Egg (whole, cooked): 2 large (~100g)",
-      "Egg Whites (cooked): 70g",
-      "Rolled Oats (dry): 50g",
-      "Banana: 120g",
-      "Milk (low-fat 1%): 50g"
+      "Rolled Oats (dry): 50g (~1/2 cup)",
+      "2% Milk: 200g (~7 oz)",
+      "Banana: 1 small (80g)",
+      "Peanut Butter: 10g (~2 tsp)",
+      "Whey Protein Powder: 15g (~1/2 scoop)"
      ],
      "macros": {
-      "protein": 29,
-      "carbs": 67,
-      "fat": 13,
-      "kcal": 507
+      "protein": 28,
+      "carbs": 65,
+      "fat": 12,
+      "kcal": 480
      },
      "audit": null,
      "hits": [],
      "ai": {
-      "name": "Scrambled Eggs with Oatmeal and Banana",
+      "name": "Peanut Butter Banana Oatmeal with Protein Boost",
       "lines": [
-       "Egg (whole, cooked): 2 large (~100g)",
-       "Egg Whites (cooked): 70g",
-       "Rolled Oats (dry): 50g",
-       "Banana: 120g",
-       "Milk (low-fat 1%): 50g"
+       "Rolled Oats (dry): 50g (~1/2 cup)",
+       "2% Milk: 200g (~7 oz)",
+       "Banana: 1 small (80g)",
+       "Peanut Butter: 10g (~2 tsp)",
+       "Whey Protein Powder: 15g (~1/2 scoop)"
       ],
       "app": {
-       "protein": 29,
-       "carbs": 67,
-       "fat": 13,
-       "kcal": 507
+       "protein": 28,
+       "carbs": 65,
+       "fat": 12,
+       "kcal": 480
       },
       "audit": {
-       "protein": 29.75,
-       "carbs": 64.8,
-       "fat": 15.3,
-       "kcal": 510.2
+       "protein": 28.3,
+       "carbs": 65.12,
+       "fat": 13.23,
+       "kcal": 476.5
       },
       "auditPartial": {
-       "protein": 29.75,
-       "carbs": 64.8,
-       "fat": 15.3,
-       "kcal": 510.2
+       "protein": 28.3,
+       "carbs": 65.12,
+       "fat": 13.23,
+       "kcal": 476.5
       },
       "coverage": 1,
       "auditAlt": null,
       "appSumMatches": true,
       "appWithin10": {
-       "p": false,
+       "p": true,
        "c": true,
-       "f": true,
+       "f": false,
        "kcal": true
       },
       "auditWithin10": {
-       "p": false,
+       "p": true,
        "c": true,
        "f": true,
        "kcal": true
       },
       "appErr": {
-       "p": 3,
-       "c": 2,
-       "f": -1,
-       "kcal": 17
+       "p": 2,
+       "c": 0,
+       "f": -2,
+       "kcal": -10
       },
       "auditErr": {
-       "p": 3.75,
-       "c": -0.20000000000000284,
-       "f": 1.3000000000000007,
-       "kcal": 20.19999999999999
+       "p": 2.3000000000000007,
+       "c": 0.12000000000000455,
+       "f": -0.7699999999999996,
+       "kcal": -13.5
       },
       "lineChecks": [
        {
-        "rawLine": "Egg (whole, cooked): 2 large (~100g)",
-        "appGrams": 100,
-        "auditGrams": 100,
-        "matched": "Egg, whole, cooked, poached",
-        "lineState": "cooked",
-        "matchedState": "cooked",
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "egg",
-        "app": {
-         "protein": 12.51,
-         "carbs": 0.71,
-         "fat": 9.47,
-         "kcal": 143
-        },
-        "audit": {
-         "protein": 12.6,
-         "carbs": 0.7,
-         "fat": 9.9,
-         "kcal": 147
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Egg Whites (cooked): 70g",
-        "appGrams": 70,
-        "auditGrams": 70,
-        "matched": "Egg, white, cooked, no added fat",
-        "lineState": "cooked",
-        "matchedState": "cooked",
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "egg white",
-        "app": {
-         "protein": 7.468999999999999,
-         "carbs": 1.645,
-         "fat": 0,
-         "kcal": 36.4
-        },
-        "audit": {
-         "protein": 7.63,
-         "carbs": 0.48999999999999994,
-         "fat": 0.13999999999999999,
-         "kcal": 36.4
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Rolled Oats (dry): 50g",
+        "rawLine": "Rolled Oats (dry): 50g (~1/2 cup)",
         "appGrams": 50,
         "auditGrams": 50,
         "matched": "Oats, whole grain, rolled, old fashioned",
@@ -252,9 +206,33 @@
         "wrongFood": false
        },
        {
-        "rawLine": "Banana: 120g",
-        "appGrams": 120,
-        "auditGrams": 120,
+        "rawLine": "2% Milk: 200g (~7 oz)",
+        "appGrams": 200,
+        "auditGrams": 200,
+        "matched": "Milk, reduced fat (2%)",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "2% milk",
+        "app": {
+         "protein": 6.72,
+         "carbs": 9.8,
+         "fat": 3.8,
+         "kcal": 100
+        },
+        "audit": {
+         "protein": 6.6,
+         "carbs": 9.6,
+         "fat": 4,
+         "kcal": 100
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Banana: 1 small (80g)",
+        "appGrams": 80,
+        "auditGrams": 80,
         "matched": "Banana, raw",
         "lineState": null,
         "matchedState": "raw",
@@ -262,40 +240,64 @@
         "ambiguous": false,
         "ref": "banana",
         "app": {
-         "protein": 0.888,
-         "carbs": 27.252,
-         "fat": 0.336,
-         "kcal": 116.39999999999999
+         "protein": 0.592,
+         "carbs": 18.168000000000003,
+         "fat": 0.22400000000000003,
+         "kcal": 77.60000000000001
         },
         "audit": {
-         "protein": 1.32,
-         "carbs": 27.36,
-         "fat": 0.36,
-         "kcal": 106.8
+         "protein": 0.8800000000000001,
+         "carbs": 18.240000000000002,
+         "fat": 0.24,
+         "kcal": 71.2
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Milk (low-fat 1%): 50g",
-        "appGrams": 50,
-        "auditGrams": 50,
-        "matched": "Milk, low fat (1%)",
+        "rawLine": "Peanut Butter: 10g (~2 tsp)",
+        "appGrams": 10,
+        "auditGrams": 10,
+        "matched": "Peanut butter",
         "lineState": null,
         "matchedState": null,
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "milk",
+        "ref": "peanut butter",
         "app": {
-         "protein": 1.69,
-         "carbs": 2.59,
-         "fat": 0.475,
-         "kcal": 21.5
+         "protein": 2.221,
+         "carbs": 2.231,
+         "fat": 5.136,
+         "kcal": 59.800000000000004
         },
         "audit": {
-         "protein": 1.6,
-         "carbs": 2.4,
-         "fat": 1.65,
-         "kcal": 30.5
+         "protein": 2.22,
+         "carbs": 2.23,
+         "fat": 5.140000000000001,
+         "kcal": 58.800000000000004
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Whey Protein Powder: 15g (~1/2 scoop)",
+        "appGrams": 15,
+        "auditGrams": 15,
+        "matched": "Nutritional powder mix, whey based, NFS",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "whey",
+        "app": {
+         "protein": 11.719499999999998,
+         "carbs": 0.9375,
+         "fat": 0.23399999999999999,
+         "kcal": 52.8
+        },
+        "audit": {
+         "protein": 12,
+         "carbs": 1.2,
+         "fat": 0.6,
+         "kcal": 57
         },
         "wrongFood": false
        }
@@ -306,50 +308,50 @@
      }
     },
     {
-     "name": "Greek Yogurt Berry Granola Parfait",
+     "name": "Greek Yogurt Berry Parfait with Granola and Almonds",
      "source": "ai",
      "key": null,
      "lines": [
-      "Greek Yogurt (plain, non-fat): 200g",
-      "Granola: 40g",
-      "Blueberries: 80g",
-      "Honey: 20g",
-      "Almonds: 10g"
+      "Greek Yogurt (plain, nonfat): 200g (~7 oz)",
+      "Granola: 40g (~1/3 cup)",
+      "Mixed Berries (fresh): 100g (~3.5 oz)",
+      "Honey: 15g (~1 tbsp)",
+      "Almonds (chopped): 10g (~2 tsp)"
      ],
      "macros": {
       "protein": 27,
-      "carbs": 64,
+      "carbs": 61,
       "fat": 11,
-      "kcal": 456
+      "kcal": 442
      },
      "audit": null,
      "hits": [],
      "ai": {
-      "name": "Greek Yogurt Berry Granola Parfait",
+      "name": "Greek Yogurt Berry Parfait with Granola and Almonds",
       "lines": [
-       "Greek Yogurt (plain, non-fat): 200g",
-       "Granola: 40g",
-       "Blueberries: 80g",
-       "Honey: 20g",
-       "Almonds: 10g"
+       "Greek Yogurt (plain, nonfat): 200g (~7 oz)",
+       "Granola: 40g (~1/3 cup)",
+       "Mixed Berries (fresh): 100g (~3.5 oz)",
+       "Honey: 15g (~1 tbsp)",
+       "Almonds (chopped): 10g (~2 tsp)"
       ],
       "app": {
        "protein": 27,
-       "carbs": 64,
+       "carbs": 61,
        "fat": 11,
-       "kcal": 456
+       "kcal": 442
       },
       "audit": {
-       "protein": 27.34,
-       "carbs": 63.040000000000006,
-       "fat": 14.030000000000001,
-       "kcal": 470.70000000000005
+       "protein": 27.565000000000005,
+       "carbs": 58.32000000000001,
+       "fat": 14.190000000000001,
+       "kcal": 457.9
       },
       "auditPartial": {
-       "protein": 27.34,
-       "carbs": 63.040000000000006,
-       "fat": 14.030000000000001,
-       "kcal": 470.70000000000005
+       "protein": 27.565000000000005,
+       "carbs": 58.32000000000001,
+       "fat": 14.190000000000001,
+       "kcal": 457.9
       },
       "coverage": 1,
       "auditAlt": null,
@@ -362,25 +364,25 @@
       },
       "auditWithin10": {
        "p": true,
-       "c": true,
+       "c": false,
        "f": true,
        "kcal": true
       },
       "appErr": {
        "p": 1,
-       "c": -1,
+       "c": -4,
        "f": -3,
-       "kcal": -34
+       "kcal": -48
       },
       "auditErr": {
-       "p": 1.3399999999999999,
-       "c": -1.9599999999999937,
-       "f": 0.030000000000001137,
-       "kcal": -19.299999999999955
+       "p": 1.5650000000000048,
+       "c": -6.679999999999993,
+       "f": 0.19000000000000128,
+       "kcal": -32.10000000000002
       },
       "lineChecks": [
        {
-        "rawLine": "Greek Yogurt (plain, non-fat): 200g",
+        "rawLine": "Greek Yogurt (plain, nonfat): 200g (~7 oz)",
         "appGrams": 200,
         "auditGrams": 200,
         "matched": "Yogurt, Greek, nonfat milk, plain",
@@ -404,7 +406,7 @@
         "wrongFood": false
        },
        {
-        "rawLine": "Granola: 40g",
+        "rawLine": "Granola: 40g (~1/3 cup)",
         "appGrams": 40,
         "auditGrams": 40,
         "matched": "Cereal, granola",
@@ -428,33 +430,33 @@
         "wrongFood": false
        },
        {
-        "rawLine": "Blueberries: 80g",
-        "appGrams": 80,
-        "auditGrams": 80,
-        "matched": "Blueberries, raw",
-        "lineState": null,
-        "matchedState": "raw",
+        "rawLine": "Mixed Berries (fresh): 100g (~3.5 oz)",
+        "appGrams": 100,
+        "auditGrams": 100,
+        "matched": "Berries, frozen",
+        "lineState": "raw",
+        "matchedState": null,
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "blueberries",
+        "ref": "mixed berries",
         "app": {
-         "protein": 0.5599999999999999,
-         "carbs": 11.656,
-         "fat": 0.248,
-         "kcal": 51.2
+         "protein": 0.76,
+         "carbs": 12.47,
+         "fat": 0.34,
+         "kcal": 52
         },
         "audit": {
-         "protein": 0.5599999999999999,
-         "carbs": 11.600000000000001,
-         "fat": 0.24,
-         "kcal": 45.6
+         "protein": 0.8,
+         "carbs": 11,
+         "fat": 0.4,
+         "kcal": 48
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Honey: 20g",
-        "appGrams": 20,
-        "auditGrams": 20,
+        "rawLine": "Honey: 15g (~1 tbsp)",
+        "appGrams": 15,
+        "auditGrams": 15,
         "matched": "Honey",
         "lineState": null,
         "matchedState": null,
@@ -462,21 +464,21 @@
         "ambiguous": false,
         "ref": "honey",
         "app": {
-         "protein": 0.06,
-         "carbs": 16.48,
+         "protein": 0.045,
+         "carbs": 12.360000000000001,
          "fat": 0,
-         "kcal": 60.800000000000004
+         "kcal": 45.6
         },
         "audit": {
-         "protein": 0.06,
-         "carbs": 16.48,
+         "protein": 0.045,
+         "carbs": 12.360000000000001,
          "fat": 0,
-         "kcal": 60.800000000000004
+         "kcal": 45.6
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Almonds: 10g",
+        "rawLine": "Almonds (chopped): 10g (~2 tsp)",
         "appGrams": 10,
         "auditGrams": 10,
         "matched": "Nuts, almonds, whole, raw",
@@ -595,50 +597,50 @@
      "hits": []
     },
     {
-     "name": "Turkey & Cheddar Sandwich with Apple",
+     "name": "Tilapia & Sweet Potato Bowl",
      "source": "ai",
      "key": null,
      "lines": [
-      "Turkey Breast (cooked): 45g (~1.6 oz)",
-      "Whole Wheat Bread: 3 slices (84g)",
-      "Cheddar Cheese: 15g",
-      "Mayonnaise: 8g",
-      "Apple: 150g (~1 medium)"
+      "Tilapia (cooked): 70g (~2.5 oz)",
+      "Sweet Potato (roasted): 260g",
+      "Black Beans (cooked): 50g",
+      "Avocado: 50g",
+      "Olive Oil: 5g"
      ],
      "macros": {
       "protein": 28,
-      "carbs": 59,
+      "carbs": 63,
       "fat": 15,
-      "kcal": 487
+      "kcal": 494
      },
      "audit": null,
      "hits": [],
      "ai": {
-      "name": "Turkey & Cheddar Sandwich with Apple",
+      "name": "Tilapia & Sweet Potato Bowl",
       "lines": [
-       "Turkey Breast (cooked): 45g (~1.6 oz)",
-       "Whole Wheat Bread: 3 slices (84g)",
-       "Cheddar Cheese: 15g",
-       "Mayonnaise: 8g",
-       "Apple: 150g (~1 medium)"
+       "Tilapia (cooked): 70g (~2.5 oz)",
+       "Sweet Potato (roasted): 260g",
+       "Black Beans (cooked): 50g",
+       "Avocado: 50g",
+       "Olive Oil: 5g"
       ],
       "app": {
        "protein": 28,
-       "carbs": 59,
+       "carbs": 63,
        "fat": 15,
-       "kcal": 487
+       "kcal": 494
       },
       "audit": {
-       "protein": 28.037,
-       "carbs": 57.17700000000001,
-       "fat": 15.024000000000001,
-       "kcal": 470.22999999999996
+       "protein": 27.099999999999998,
+       "carbs": 69.92,
+       "fat": 14.309999999999999,
+       "kcal": 504.7
       },
       "auditPartial": {
-       "protein": 28.037,
-       "carbs": 57.17700000000001,
-       "fat": 15.024000000000001,
-       "kcal": 470.22999999999996
+       "protein": 27.099999999999998,
+       "carbs": 69.92,
+       "fat": 14.309999999999999,
+       "kcal": 504.7
       },
       "coverage": 1,
       "auditAlt": null,
@@ -651,296 +653,116 @@
       },
       "auditWithin10": {
        "p": true,
-       "c": false,
+       "c": true,
        "f": true,
        "kcal": true
       },
       "appErr": {
        "p": 2,
-       "c": -6,
+       "c": -2,
        "f": 1,
-       "kcal": -3
+       "kcal": 4
       },
       "auditErr": {
-       "p": 2.036999999999999,
-       "c": -7.822999999999993,
-       "f": 1.024000000000001,
-       "kcal": -19.77000000000004
+       "p": 1.0999999999999979,
+       "c": 4.920000000000002,
+       "f": 0.3099999999999987,
+       "kcal": 14.699999999999989
       },
       "lineChecks": [
        {
-        "rawLine": "Turkey Breast (cooked): 45g (~1.6 oz)",
-        "appGrams": 45,
-        "auditGrams": 45,
-        "matched": "Turkey, whole, breast, meat only, cooked, roasted",
+        "rawLine": "Tilapia (cooked): 70g (~2.5 oz)",
+        "appGrams": 70,
+        "auditGrams": 70,
+        "matched": "Fish, tilapia, cooked, dry heat",
         "lineState": "cooked",
         "matchedState": "cooked",
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "turkey breast",
+        "ref": "cod",
         "app": {
-         "protein": 13.5585,
+         "protein": 18.304999999999996,
          "carbs": 0,
-         "fat": 0.936,
-         "kcal": 66.15
+         "fat": 1.8549999999999998,
+         "kcal": 89.6
         },
         "audit": {
-         "protein": 13.5,
+         "protein": 16.45,
          "carbs": 0,
-         "fat": 0.9,
-         "kcal": 66.15
+         "fat": 1.19,
+         "kcal": 80.5
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Whole Wheat Bread: 3 slices (84g)",
-        "appGrams": 84,
-        "auditGrams": 84,
-        "matched": "Bread, whole wheat",
-        "lineState": null,
-        "matchedState": null,
+        "rawLine": "Sweet Potato (roasted): 260g",
+        "appGrams": 260,
+        "auditGrams": 260,
+        "matched": "Sweet potato, baked, no added fat",
+        "lineState": "cooked",
+        "matchedState": "cooked",
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "whole wheat bread",
+        "ref": "sweet potato",
         "app": {
-         "protein": 10.332,
-         "carbs": 36.204,
-         "fat": 2.9819999999999998,
-         "kcal": 213.35999999999999
+         "protein": 4.264,
+         "carbs": 46.748000000000005,
+         "fat": 1.014,
+         "kcal": 213.20000000000002
         },
         "audit": {
-         "protein": 10.332,
-         "carbs": 36.204,
-         "fat": 3.024,
-         "kcal": 211.67999999999998
+         "protein": 5.2,
+         "carbs": 53.82,
+         "fat": 0.52,
+         "kcal": 234
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Cheddar Cheese: 15g",
-        "appGrams": 15,
-        "auditGrams": 15,
-        "matched": "Cheese, Cheddar",
-        "lineState": null,
-        "matchedState": null,
+        "rawLine": "Black Beans (cooked): 50g",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+        "lineState": "cooked",
+        "matchedState": "cooked",
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "cheddar",
+        "ref": "black beans",
         "app": {
-         "protein": 3.495,
-         "carbs": 0.366,
-         "fat": 5.1,
-         "kcal": 61.349999999999994
+         "protein": 4.43,
+         "carbs": 11.855,
+         "fat": 0.27,
+         "kcal": 66
         },
         "audit": {
-         "protein": 3.675,
-         "carbs": 0.22499999999999998,
-         "fat": 4.8,
-         "kcal": 60
+         "protein": 4.45,
+         "carbs": 11.85,
+         "fat": 0.25,
+         "kcal": 66
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Mayonnaise: 8g",
-        "appGrams": 8,
-        "auditGrams": 8,
-        "matched": "Mayonnaise, regular",
-        "lineState": null,
-        "matchedState": null,
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "mayo",
-        "app": {
-         "protein": 0.0768,
-         "carbs": 0.045599999999999995,
-         "fat": 5.9879999999999995,
-         "kcal": 54.4
-        },
-        "audit": {
-         "protein": 0.08,
-         "carbs": 0.048,
-         "fat": 6,
-         "kcal": 54.4
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Apple: 150g (~1 medium)",
-        "appGrams": 150,
-        "auditGrams": 150,
-        "matched": "Apple, raw",
+        "rawLine": "Avocado: 50g",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Avocado, raw",
         "lineState": null,
         "matchedState": "raw",
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "apple",
+        "ref": "avocado",
         "app": {
-         "protein": 0.255,
-         "carbs": 22.200000000000003,
-         "fat": 0.22499999999999998,
-         "kcal": 91.5
+         "protein": 1,
+         "carbs": 4.265,
+         "fat": 7.33,
+         "kcal": 80
         },
         "audit": {
-         "protein": 0.44999999999999996,
-         "carbs": 20.700000000000003,
-         "fat": 0.30000000000000004,
-         "kcal": 78
-        },
-        "wrongFood": false
-       }
-      ],
-      "hits": [],
-      "certainHits": [],
-      "favoriteHit": null
-     }
-    },
-    {
-     "name": "Turkey Meatball Pasta with Marinara",
-     "source": "ai",
-     "key": null,
-     "lines": [
-      "Ground Turkey (cooked): 50g (~1.8 oz)",
-      "Pasta (cooked): 190g",
-      "Marinara Sauce: 80g",
-      "Parmesan Cheese: 10g",
-      "Olive Oil: 5g"
-     ],
-     "macros": {
-      "protein": 29,
-      "carbs": 66,
-      "fat": 16,
-      "kcal": 527
-     },
-     "audit": null,
-     "hits": [],
-     "ai": {
-      "name": "Turkey Meatball Pasta with Marinara",
-      "lines": [
-       "Ground Turkey (cooked): 50g (~1.8 oz)",
-       "Pasta (cooked): 190g",
-       "Marinara Sauce: 80g",
-       "Parmesan Cheese: 10g",
-       "Olive Oil: 5g"
-      ],
-      "app": {
-       "protein": 29,
-       "carbs": 66,
-       "fat": 16,
-       "kcal": 527
-      },
-      "audit": null,
-      "auditPartial": {
-       "protein": 28.15,
-       "carbs": 59.029999999999994,
-       "fat": 14.49,
-       "kcal": 485.09999999999997
-      },
-      "coverage": 0.8,
-      "auditAlt": null,
-      "appSumMatches": true,
-      "appWithin10": {
-       "p": false,
-       "c": true,
-       "f": false,
-       "kcal": true
-      },
-      "auditWithin10": null,
-      "appErr": {
-       "p": 3,
-       "c": 1,
-       "f": 2,
-       "kcal": 37
-      },
-      "auditErr": null,
-      "lineChecks": [
-       {
-        "rawLine": "Ground Turkey (cooked): 50g (~1.8 oz)",
-        "appGrams": 50,
-        "auditGrams": 50,
-        "matched": "Turkey, Ground, cooked",
-        "lineState": "cooked",
-        "matchedState": "cooked",
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "ground turkey",
-        "app": {
-         "protein": 13.685,
-         "carbs": 0,
-         "fat": 5.2,
-         "kcal": 101.5
-        },
-        "audit": {
-         "protein": 13.55,
-         "carbs": 0,
-         "fat": 5.2,
-         "kcal": 101.5
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Pasta (cooked): 190g",
-        "appGrams": 190,
-        "auditGrams": 190,
-        "matched": "Pasta, cooked",
-        "lineState": "cooked",
-        "matchedState": "cooked",
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "pasta",
-        "app": {
-         "protein": 10.943999999999999,
-         "carbs": 58.291999999999994,
-         "fat": 1.748,
-         "kcal": 298.3
-        },
-        "audit": {
-         "protein": 11.02,
-         "carbs": 58.709999999999994,
-         "fat": 1.71,
-         "kcal": 300.2
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Marinara Sauce: 80g",
-        "appGrams": 80,
-        "auditGrams": 80,
-        "matched": "Spaghetti sauce",
-        "lineState": null,
-        "matchedState": null,
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": null,
-        "app": {
-         "protein": 1.128,
-         "carbs": 6.440000000000001,
-         "fat": 1.184,
-         "kcal": 40.800000000000004
-        },
-        "audit": null,
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Parmesan Cheese: 10g",
-        "appGrams": 10,
-        "auditGrams": 10,
-        "matched": "Cheese, Parmesan, hard",
-        "lineState": null,
-        "matchedState": null,
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "parmesan",
-        "app": {
-         "protein": 2.987,
-         "carbs": 0.836,
-         "fat": 2.875,
-         "kcal": 41.2
-        },
-        "audit": {
-         "protein": 3.58,
-         "carbs": 0.32000000000000006,
-         "fat": 2.58,
-         "kcal": 39.2
+         "protein": 1,
+         "carbs": 4.25,
+         "fat": 7.35,
+         "kcal": 80
         },
         "wrongFood": false
        },
@@ -965,6 +787,406 @@
          "carbs": 0,
          "fat": 5,
          "kcal": 44.2
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
+    },
+    {
+     "name": "Eggs & Toast Training Table Plate",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Eggs: 2 large (100g)",
+      "Egg White: 1 (33g)",
+      "Whole Wheat Toast: 2 slices (~56g)",
+      "Banana: 150g (~1 large)",
+      "Avocado: 20g"
+     ],
+     "macros": {
+      "protein": 25,
+      "carbs": 63,
+      "fat": 16,
+      "kcal": 494
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Eggs & Toast Training Table Plate",
+      "lines": [
+       "Eggs: 2 large (100g)",
+       "Egg White: 1 (33g)",
+       "Whole Wheat Toast: 2 slices (~56g)",
+       "Banana: 150g (~1 large)",
+       "Avocado: 20g"
+      ],
+      "app": {
+       "protein": 25,
+       "carbs": 63,
+       "fat": 16,
+       "kcal": 494
+      },
+      "audit": {
+       "protein": 23.287,
+       "carbs": 64.831,
+       "fat": 14.804,
+       "kcal": 474.62
+      },
+      "auditPartial": {
+       "protein": 23.287,
+       "carbs": 64.831,
+       "fat": 14.804,
+       "kcal": 474.62
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": true,
+       "f": false,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": false,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "appErr": {
+       "p": -1,
+       "c": -2,
+       "f": 2,
+       "kcal": 4
+      },
+      "auditErr": {
+       "p": -2.713000000000001,
+       "c": -0.16899999999999693,
+       "f": 0.8040000000000003,
+       "kcal": -15.379999999999995
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Eggs: 2 large (100g)",
+        "appGrams": 100,
+        "auditGrams": 100,
+        "matched": "Egg, whole, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "egg",
+        "app": {
+         "protein": 12.4,
+         "carbs": 0.96,
+         "fat": 9.96,
+         "kcal": 143
+        },
+        "audit": {
+         "protein": 12.6,
+         "carbs": 0.7,
+         "fat": 9.5,
+         "kcal": 143
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Egg White: 1 (33g)",
+        "appGrams": 33,
+        "auditGrams": 33,
+        "matched": "Egg, white, raw, fresh",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "egg white",
+        "app": {
+         "protein": 3.5970000000000004,
+         "carbs": 0.2409,
+         "fat": 0.056100000000000004,
+         "kcal": 17.16
+        },
+        "audit": {
+         "protein": 3.5970000000000004,
+         "carbs": 0.23099999999999998,
+         "fat": 0.066,
+         "kcal": 17.16
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Whole Wheat Toast: 2 slices (~56g)",
+        "appGrams": 56,
+        "auditGrams": 56,
+        "matched": "Bread, whole wheat, toasted",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "bread",
+        "app": {
+         "protein": 7.5712,
+         "carbs": 26.521600000000003,
+         "fat": 2.184,
+         "kcal": 156.24
+        },
+        "audit": {
+         "protein": 5.040000000000001,
+         "carbs": 28.000000000000004,
+         "fat": 1.848,
+         "kcal": 148.96
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Banana: 150g (~1 large)",
+        "appGrams": 150,
+        "auditGrams": 150,
+        "matched": "Banana, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "banana",
+        "app": {
+         "protein": 1.1099999999999999,
+         "carbs": 34.065,
+         "fat": 0.42000000000000004,
+         "kcal": 145.5
+        },
+        "audit": {
+         "protein": 1.6500000000000001,
+         "carbs": 34.2,
+         "fat": 0.44999999999999996,
+         "kcal": 133.5
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Avocado: 20g",
+        "appGrams": 20,
+        "auditGrams": 20,
+        "matched": "Avocado, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "avocado",
+        "app": {
+         "protein": 0.4,
+         "carbs": 1.706,
+         "fat": 2.9320000000000004,
+         "kcal": 32
+        },
+        "audit": {
+         "protein": 0.4,
+         "carbs": 1.7000000000000002,
+         "fat": 2.94,
+         "kcal": 32
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
+    },
+    {
+     "name": "Turkey & Banana Energy Sandwich",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Turkey Breast (cooked, deli-sliced): 100g (~3.5 oz)",
+      "Whole Wheat Bread: 2 slices (~56g)",
+      "Mayonnaise: 15g",
+      "Banana: 100g (~1 medium)",
+      "Honey: 15g"
+     ],
+     "macros": {
+      "protein": 30,
+      "carbs": 63,
+      "fat": 14,
+      "kcal": 496
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Turkey & Banana Energy Sandwich",
+      "lines": [
+       "Turkey Breast (cooked, deli-sliced): 100g (~3.5 oz)",
+       "Whole Wheat Bread: 2 slices (~56g)",
+       "Mayonnaise: 15g",
+       "Banana: 100g (~1 medium)",
+       "Honey: 15g"
+      ],
+      "app": {
+       "protein": 30,
+       "carbs": 63,
+       "fat": 14,
+       "kcal": 496
+      },
+      "audit": {
+       "protein": 38.183,
+       "carbs": 59.386,
+       "fat": 15.566,
+       "kcal": 524.72
+      },
+      "auditPartial": {
+       "protein": 38.183,
+       "carbs": 59.386,
+       "fat": 15.566,
+       "kcal": 524.72
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": false,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": false,
+       "c": true,
+       "f": false,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 4,
+       "c": -2,
+       "f": 0,
+       "kcal": 6
+      },
+      "auditErr": {
+       "p": 12.183,
+       "c": -5.613999999999997,
+       "f": 1.5660000000000007,
+       "kcal": 34.72000000000003
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Turkey Breast (cooked, deli-sliced): 100g (~3.5 oz)",
+        "appGrams": 100,
+        "auditGrams": 100,
+        "matched": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
+        "lineState": "cooked",
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "turkey breast",
+        "app": {
+         "protein": 21.81,
+         "carbs": 3.51,
+         "fat": 0.83,
+         "kcal": 109
+        },
+        "audit": {
+         "protein": 30,
+         "carbs": 0,
+         "fat": 2,
+         "kcal": 147
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Whole Wheat Bread: 2 slices (~56g)",
+        "appGrams": 56,
+        "auditGrams": 56,
+        "matched": "Bread, whole wheat",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "whole wheat bread",
+        "app": {
+         "protein": 6.888000000000001,
+         "carbs": 24.136000000000003,
+         "fat": 1.988,
+         "kcal": 142.24
+        },
+        "audit": {
+         "protein": 6.888000000000001,
+         "carbs": 24.136000000000003,
+         "fat": 2.0160000000000005,
+         "kcal": 141.12
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Mayonnaise: 15g",
+        "appGrams": 15,
+        "auditGrams": 15,
+        "matched": "Mayonnaise, regular",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "mayo",
+        "app": {
+         "protein": 0.144,
+         "carbs": 0.08549999999999999,
+         "fat": 11.2275,
+         "kcal": 102
+        },
+        "audit": {
+         "protein": 0.15,
+         "carbs": 0.09,
+         "fat": 11.25,
+         "kcal": 102
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Banana: 100g (~1 medium)",
+        "appGrams": 100,
+        "auditGrams": 100,
+        "matched": "Banana, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "banana",
+        "app": {
+         "protein": 0.74,
+         "carbs": 22.71,
+         "fat": 0.28,
+         "kcal": 97
+        },
+        "audit": {
+         "protein": 1.1,
+         "carbs": 22.8,
+         "fat": 0.3,
+         "kcal": 89
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Honey: 15g",
+        "appGrams": 15,
+        "auditGrams": 15,
+        "matched": "Honey",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "honey",
+        "app": {
+         "protein": 0.045,
+         "carbs": 12.360000000000001,
+         "fat": 0,
+         "kcal": 45.6
+        },
+        "audit": {
+         "protein": 0.045,
+         "carbs": 12.360000000000001,
+         "fat": 0,
+         "kcal": 45.6
         },
         "wrongFood": false
        }
@@ -1044,7 +1266,7 @@
      "source": "library",
      "key": "t:l_citrus_shrimp_quinoa",
      "lines": [
-      "Preparation: Boil quinoa and let cool. Sauté shrimp in a pan. Segment grapefruit and toss everything with chopped asparagus and olive oil.",
+      "Preparation: Boil quinoa and let cool. Sauté shrimp in a pan. Segment grapefruit and toss everything with chopped asparagus and olive oil. Use certified gluten-free quinoa.",
       "Raw Shrimp: 66g (~2.3 oz)",
       "Quinoa (Dry): 60g",
       "Grapefruit: 300g",
@@ -1061,80 +1283,204 @@
      "hits": []
     },
     {
-     "name": "Chicken, Sweet Potato & Asparagus Plate",
-     "source": "fallback",
-     "key": "t:l_chicken_sweet_potato_asparagus",
+     "name": "Veggie Egg Scramble with Toast and Banana",
+     "source": "ai",
+     "key": null,
      "lines": [
-      "Preparation: Roast cubed sweet potato and asparagus at 400°F. Grill or bake seasoned chicken breast until cooked through.",
-      "Chicken Breast (Raw): 89g (~3.1 oz)",
-      "Sweet Potato (Raw): 300g",
-      "Asparagus: 100g",
-      "Olive Oil: 2.7 tsp"
+      "Whole Eggs: 2 large (100g)",
+      "Egg Whites: 50g",
+      "Whole Wheat Toast: 2 slices (60g)",
+      "Banana: 150g (~1 medium)",
+      "Butter: 3g (~0.6 tsp)"
      ],
      "macros": {
       "protein": 27,
       "carbs": 64,
       "fat": 15,
-      "kcal": 497
+      "kcal": 503
      },
-     "audit": {
-      "protein": 27.025,
-      "carbs": 64.2,
-      "fat": 14.714,
-      "kcal": 490.88
-     },
-     "hits": []
-    },
-    {
-     "name": "Turkey Breast & Apple Spinach Wrap",
-     "source": "fallback",
-     "key": "t:l_turkey_apple_salad",
-     "lines": [
-      "Preparation: Layer sliced turkey breast, thinly sliced apples, spinach, and mashed avocado inside the wrap.",
-      "Turkey Breast: 73g (~2.6 oz)",
-      "Whole Wheat Wrap: 1 wrap(s)",
-      "Fresh Apple: 268g",
-      "Baby Spinach: 50g",
-      "Avocado (Spread): 41g"
-     ],
-     "macros": {
-      "protein": 25,
-      "carbs": 65,
-      "fat": 14,
-      "kcal": 483
-     },
-     "audit": {
-      "protein": 24.525,
-      "carbs": 67.119,
-      "fat": 11.707999999999998,
-      "kcal": 450.49
-     },
-     "hits": []
-    },
-    {
-     "name": "Pork Tenderloin & Pear Skillet",
-     "source": "fallback",
-     "key": "t:l_pork_pear_skillet",
-     "lines": [
-      "Preparation: Cube sweet potatoes and roast. Sauté sliced pork tenderloin and fresh pears in a skillet until golden.",
-      "Pork Tenderloin (Raw): 101g (~3.6 oz)",
-      "Sweet Potato (Raw): 211g",
-      "Sliced Pears: 150g",
-      "Olive Oil: 2.0 tsp"
-     ],
-     "macros": {
-      "protein": 25,
-      "carbs": 65,
-      "fat": 13,
-      "kcal": 477
-     },
-     "audit": {
-      "protein": 24.883000000000003,
-      "carbs": 65.211,
-      "fat": 12.896,
-      "kcal": 467.71999999999997
-     },
-     "hits": []
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Veggie Egg Scramble with Toast and Banana",
+      "lines": [
+       "Whole Eggs: 2 large (100g)",
+       "Egg Whites: 50g",
+       "Whole Wheat Toast: 2 slices (60g)",
+       "Banana: 150g (~1 medium)",
+       "Butter: 3g (~0.6 tsp)"
+      ],
+      "app": {
+       "protein": 27,
+       "carbs": 64,
+       "fat": 15,
+       "kcal": 503
+      },
+      "audit": {
+       "protein": 25.127,
+       "carbs": 65.253,
+       "fat": 14.459999999999999,
+       "kcal": 483.61
+      },
+      "auditPartial": {
+       "protein": 25.127,
+       "carbs": 65.253,
+       "fat": 14.459999999999999,
+       "kcal": 483.61
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 2,
+       "c": -1,
+       "f": 1,
+       "kcal": 17
+      },
+      "auditErr": {
+       "p": 0.1269999999999989,
+       "c": 0.2530000000000001,
+       "f": 0.4599999999999991,
+       "kcal": -2.3899999999999864
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Whole Eggs: 2 large (100g)",
+        "appGrams": 100,
+        "auditGrams": 100,
+        "matched": "Egg, whole, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "egg",
+        "app": {
+         "protein": 12.4,
+         "carbs": 0.96,
+         "fat": 9.96,
+         "kcal": 143
+        },
+        "audit": {
+         "protein": 12.6,
+         "carbs": 0.7,
+         "fat": 9.5,
+         "kcal": 143
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Egg Whites: 50g",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Egg, white, raw, fresh",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "egg white",
+        "app": {
+         "protein": 5.45,
+         "carbs": 0.365,
+         "fat": 0.085,
+         "kcal": 26
+        },
+        "audit": {
+         "protein": 5.45,
+         "carbs": 0.35,
+         "fat": 0.1,
+         "kcal": 26
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Whole Wheat Toast: 2 slices (60g)",
+        "appGrams": 60,
+        "auditGrams": 60,
+        "matched": "Bread, whole wheat, toasted",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "bread",
+        "app": {
+         "protein": 8.112,
+         "carbs": 28.416,
+         "fat": 2.34,
+         "kcal": 167.4
+        },
+        "audit": {
+         "protein": 5.3999999999999995,
+         "carbs": 30,
+         "fat": 1.9799999999999998,
+         "kcal": 159.6
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Banana: 150g (~1 medium)",
+        "appGrams": 150,
+        "auditGrams": 150,
+        "matched": "Banana, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "banana",
+        "app": {
+         "protein": 1.1099999999999999,
+         "carbs": 34.065,
+         "fat": 0.42000000000000004,
+         "kcal": 145.5
+        },
+        "audit": {
+         "protein": 1.6500000000000001,
+         "carbs": 34.2,
+         "fat": 0.44999999999999996,
+         "kcal": 133.5
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Butter: 3g (~0.6 tsp)",
+        "appGrams": 3,
+        "auditGrams": 3,
+        "matched": "Butter, without salt",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "butter",
+        "app": {
+         "protein": 0.0255,
+         "carbs": 0.0018,
+         "fat": 2.4333,
+         "kcal": 21.509999999999998
+        },
+        "audit": {
+         "protein": 0.027,
+         "carbs": 0.003,
+         "fat": 2.4299999999999997,
+         "kcal": 21.509999999999998
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
     }
    ],
    "shortfall": 0,
@@ -1225,48 +1571,50 @@
      "hits": []
     },
     {
-     "name": "Turkey Sandwich with Banana",
+     "name": "Chicken, Rice & Black Bean Bowl",
      "source": "ai",
      "key": null,
      "lines": [
-      "Turkey Breast (cooked, sliced): 45g",
-      "Whole Wheat Bread: 3 slices (84g)",
-      "Banana: 100g",
-      "Mayonnaise: 12g"
+      "Chicken Breast (cooked): 50g (~1.8 oz)",
+      "Brown Rice (cooked): 170g (~6 oz)",
+      "Black Beans (cooked): 40g",
+      "Corn Kernels: 40g",
+      "Avocado: 55g (~1/3 medium)"
      ],
      "macros": {
       "protein": 25,
-      "carbs": 59,
+      "carbs": 64,
       "fat": 13,
-      "kcal": 458
+      "kcal": 460
      },
      "audit": null,
      "hits": [],
      "ai": {
-      "name": "Turkey Sandwich with Banana",
+      "name": "Chicken, Rice & Black Bean Bowl",
       "lines": [
-       "Turkey Breast (cooked, sliced): 45g",
-       "Whole Wheat Bread: 3 slices (84g)",
-       "Banana: 100g",
-       "Mayonnaise: 12g"
+       "Chicken Breast (cooked): 50g (~1.8 oz)",
+       "Brown Rice (cooked): 170g (~6 oz)",
+       "Black Beans (cooked): 40g",
+       "Corn Kernels: 40g",
+       "Avocado: 55g (~1/3 medium)"
       ],
       "app": {
        "protein": 25,
-       "carbs": 59,
+       "carbs": 64,
        "fat": 13,
-       "kcal": 458
+       "kcal": 460
       },
       "audit": {
-       "protein": 25.052000000000003,
-       "carbs": 59.07600000000001,
-       "fat": 13.224,
-       "kcal": 448.42999999999995
+       "protein": 25.940000000000005,
+       "carbs": 61.655,
+       "fat": 12.215000000000002,
+       "kcal": 452.1
       },
       "auditPartial": {
-       "protein": 25.052000000000003,
-       "carbs": 59.07600000000001,
-       "fat": 13.224,
-       "kcal": 448.42999999999995
+       "protein": 25.940000000000005,
+       "carbs": 61.655,
+       "fat": 12.215000000000002,
+       "kcal": 452.1
       },
       "coverage": 1,
       "auditAlt": null,
@@ -1285,110 +1633,534 @@
       },
       "appErr": {
        "p": 0,
-       "c": -5,
+       "c": 0,
        "f": 0,
-       "kcal": -15
+       "kcal": -13
       },
       "auditErr": {
-       "p": 0.052000000000003155,
-       "c": -4.923999999999992,
-       "f": 0.2240000000000002,
-       "kcal": -24.57000000000005
+       "p": 0.9400000000000048,
+       "c": -2.344999999999999,
+       "f": -0.7849999999999984,
+       "kcal": -20.899999999999977
       },
       "lineChecks": [
        {
-        "rawLine": "Turkey Breast (cooked, sliced): 45g",
-        "appGrams": 45,
-        "auditGrams": 45,
-        "matched": "Turkey, whole, breast, meat only, cooked, roasted",
+        "rawLine": "Chicken Breast (cooked): 50g (~1.8 oz)",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw",
         "lineState": "cooked",
         "matchedState": "cooked",
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "turkey breast",
+        "ref": "chicken breast",
         "app": {
-         "protein": 13.5585,
+         "protein": 15.11,
          "carbs": 0,
-         "fat": 0.936,
-         "kcal": 66.15
+         "fat": 1.76,
+         "kcal": 80.5
         },
         "audit": {
-         "protein": 13.5,
+         "protein": 15.5,
          "carbs": 0,
-         "fat": 0.9,
-         "kcal": 66.15
+         "fat": 1.8,
+         "kcal": 82.5
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Whole Wheat Bread: 3 slices (84g)",
-        "appGrams": 84,
-        "auditGrams": 84,
-        "matched": "Bread, whole wheat",
-        "lineState": null,
-        "matchedState": null,
+        "rawLine": "Brown Rice (cooked): 170g (~6 oz)",
+        "appGrams": 170,
+        "auditGrams": 170,
+        "matched": "Rice, brown, cooked, no added fat",
+        "lineState": "cooked",
+        "matchedState": "cooked",
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "whole wheat bread",
+        "ref": "brown rice",
         "app": {
-         "protein": 10.332,
-         "carbs": 36.204,
-         "fat": 2.9819999999999998,
-         "kcal": 213.35999999999999
+         "protein": 4.131,
+         "carbs": 43.792,
+         "fat": 1.887,
+         "kcal": 209.1
         },
         "audit": {
-         "protein": 10.332,
-         "carbs": 36.204,
-         "fat": 3.024,
-         "kcal": 211.67999999999998
+         "protein": 4.42,
+         "carbs": 39.1,
+         "fat": 1.53,
+         "kcal": 190.4
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Banana: 100g",
-        "appGrams": 100,
-        "auditGrams": 100,
-        "matched": "Banana, raw",
+        "rawLine": "Black Beans (cooked): 40g",
+        "appGrams": 40,
+        "auditGrams": 40,
+        "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "black beans",
+        "app": {
+         "protein": 3.544,
+         "carbs": 9.484,
+         "fat": 0.21600000000000003,
+         "kcal": 52.800000000000004
+        },
+        "audit": {
+         "protein": 3.5600000000000005,
+         "carbs": 9.48,
+         "fat": 0.2,
+         "kcal": 52.800000000000004
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Corn Kernels: 40g",
+        "appGrams": 40,
+        "auditGrams": 40,
+        "matched": "Corn, sweet, yellow and white kernels,  fresh, raw",
         "lineState": null,
         "matchedState": "raw",
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "banana",
+        "ref": "corn",
         "app": {
-         "protein": 0.74,
-         "carbs": 22.71,
-         "fat": 0.28,
-         "kcal": 97
+         "protein": 1.11575,
+         "carbs": 5.87585,
+         "fat": 0.6504,
+         "kcal": 29.143200000000004
         },
         "audit": {
-         "protein": 1.1,
-         "carbs": 22.8,
-         "fat": 0.3,
-         "kcal": 89
+         "protein": 1.36,
+         "carbs": 8.4,
+         "fat": 0.6000000000000001,
+         "kcal": 38.400000000000006
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Mayonnaise: 12g",
-        "appGrams": 12,
-        "auditGrams": 12,
-        "matched": "Mayonnaise, regular",
+        "rawLine": "Avocado: 55g (~1/3 medium)",
+        "appGrams": 55,
+        "auditGrams": 55,
+        "matched": "Avocado, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "avocado",
+        "app": {
+         "protein": 1.1,
+         "carbs": 4.6915000000000004,
+         "fat": 8.063,
+         "kcal": 88
+        },
+        "audit": {
+         "protein": 1.1,
+         "carbs": 4.675000000000001,
+         "fat": 8.085,
+         "kcal": 88
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
+    },
+    {
+     "name": "Baked Salmon with Sweet Potato & Rice",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Salmon (cooked): 70g (~2.5 oz)",
+      "Sweet Potato (cooked): 150g",
+      "Brown Rice (cooked): 120g",
+      "Broccoli, steamed: 100g",
+      "Olive Oil: 3g (~3/4 tsp)"
+     ],
+     "macros": {
+      "protein": 24,
+      "carbs": 64,
+      "fat": 14,
+      "kcal": 483
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Baked Salmon with Sweet Potato & Rice",
+      "lines": [
+       "Salmon (cooked): 70g (~2.5 oz)",
+       "Sweet Potato (cooked): 150g",
+       "Brown Rice (cooked): 120g",
+       "Broccoli, steamed: 100g",
+       "Olive Oil: 3g (~3/4 tsp)"
+      ],
+      "app": {
+       "protein": 24,
+       "carbs": 64,
+       "fat": 14,
+       "kcal": 483
+      },
+      "audit": {
+       "protein": 23.99,
+       "carbs": 65.85,
+       "fat": 13.46,
+       "kcal": 475.12
+      },
+      "auditPartial": {
+       "protein": 23.99,
+       "carbs": 65.85,
+       "fat": 13.46,
+       "kcal": 475.12
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "appErr": {
+       "p": -1,
+       "c": 0,
+       "f": 1,
+       "kcal": 10
+      },
+      "auditErr": {
+       "p": -1.0100000000000016,
+       "c": 1.8499999999999943,
+       "f": 0.46000000000000085,
+       "kcal": 2.1200000000000045
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Salmon (cooked): 70g (~2.5 oz)",
+        "appGrams": 70,
+        "auditGrams": 70,
+        "matched": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "salmon",
+        "app": {
+         "protein": 15.47,
+         "carbs": 0,
+         "fat": 8.645,
+         "kcal": 144.2
+        },
+        "audit": {
+         "protein": 15.47,
+         "carbs": 0,
+         "fat": 8.68,
+         "kcal": 144.2
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Sweet Potato (cooked): 150g",
+        "appGrams": 150,
+        "auditGrams": 150,
+        "matched": "Sweet potato, cooked, as ingredient",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "sweet potato",
+        "app": {
+         "protein": 2.4749999999999996,
+         "carbs": 27.075000000000003,
+         "fat": 0.6000000000000001,
+         "kcal": 123
+        },
+        "audit": {
+         "protein": 3,
+         "carbs": 31.049999999999997,
+         "fat": 0.30000000000000004,
+         "kcal": 135
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Brown Rice (cooked): 120g",
+        "appGrams": 120,
+        "auditGrams": 120,
+        "matched": "Rice, brown, cooked, no added fat",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "brown rice",
+        "app": {
+         "protein": 2.916,
+         "carbs": 30.912,
+         "fat": 1.332,
+         "kcal": 147.6
+        },
+        "audit": {
+         "protein": 3.12,
+         "carbs": 27.599999999999998,
+         "fat": 1.08,
+         "kcal": 134.4
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Broccoli, steamed: 100g",
+        "appGrams": 100,
+        "auditGrams": 100,
+        "matched": "Broccoli, fresh, cooked, no added fat",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "broccoli",
+        "app": {
+         "protein": 2.67,
+         "carbs": 6.51,
+         "fat": 0.35,
+         "kcal": 41
+        },
+        "audit": {
+         "protein": 2.4,
+         "carbs": 7.2,
+         "fat": 0.4,
+         "kcal": 35
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Olive Oil: 3g (~3/4 tsp)",
+        "appGrams": 3,
+        "auditGrams": 3,
+        "matched": "Olive oil",
         "lineState": null,
         "matchedState": null,
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "mayo",
+        "ref": "olive oil",
         "app": {
-         "protein": 0.1152,
-         "carbs": 0.06839999999999999,
-         "fat": 8.982,
-         "kcal": 81.6
+         "protein": 0,
+         "carbs": 0,
+         "fat": 3,
+         "kcal": 27
         },
         "audit": {
-         "protein": 0.12,
-         "carbs": 0.072,
-         "fat": 9,
-         "kcal": 81.6
+         "protein": 0,
+         "carbs": 0,
+         "fat": 3,
+         "kcal": 26.52
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
+    },
+    {
+     "name": "Egg & Black Bean Breakfast Burrito with Orange",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Eggs: 2 large (100g)",
+      "Whole Wheat Tortilla: 50g (~1 medium)",
+      "Black Beans (cooked): 60g",
+      "Orange: 180g (~1 large)",
+      "Salsa: 20g"
+     ],
+     "macros": {
+      "protein": 25,
+      "carbs": 61,
+      "fat": 15,
+      "kcal": 474
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Egg & Black Bean Breakfast Burrito with Orange",
+      "lines": [
+       "Eggs: 2 large (100g)",
+       "Whole Wheat Tortilla: 50g (~1 medium)",
+       "Black Beans (cooked): 60g",
+       "Orange: 180g (~1 large)",
+       "Salsa: 20g"
+      ],
+      "app": {
+       "protein": 25,
+       "carbs": 61,
+       "fat": 15,
+       "kcal": 474
+      },
+      "audit": {
+       "protein": 24.01,
+       "carbs": 62.33,
+       "fat": 13.87,
+       "kcal": 467
+      },
+      "auditPartial": {
+       "protein": 24.01,
+       "carbs": 62.33,
+       "fat": 13.87,
+       "kcal": 467
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": true,
+       "f": false,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 0,
+       "c": -3,
+       "f": 2,
+       "kcal": 1
+      },
+      "auditErr": {
+       "p": -0.9899999999999984,
+       "c": -1.6700000000000017,
+       "f": 0.8699999999999992,
+       "kcal": -6
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Eggs: 2 large (100g)",
+        "appGrams": 100,
+        "auditGrams": 100,
+        "matched": "Egg, whole, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "egg",
+        "app": {
+         "protein": 12.4,
+         "carbs": 0.96,
+         "fat": 9.96,
+         "kcal": 143
+        },
+        "audit": {
+         "protein": 12.6,
+         "carbs": 0.7,
+         "fat": 9.5,
+         "kcal": 143
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Whole Wheat Tortilla: 50g (~1 medium)",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Tortilla, whole wheat",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "flour tortilla",
+        "app": {
+         "protein": 4.88,
+         "carbs": 22.945,
+         "fat": 4.88,
+         "kcal": 155
+        },
+        "audit": {
+         "protein": 4.15,
+         "carbs": 24.85,
+         "fat": 3.85,
+         "kcal": 153
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Black Beans (cooked): 60g",
+        "appGrams": 60,
+        "auditGrams": 60,
+        "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "black beans",
+        "app": {
+         "protein": 5.316,
+         "carbs": 14.226,
+         "fat": 0.324,
+         "kcal": 79.2
+        },
+        "audit": {
+         "protein": 5.34,
+         "carbs": 14.219999999999999,
+         "fat": 0.3,
+         "kcal": 79.2
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Orange: 180g (~1 large)",
+        "appGrams": 180,
+        "auditGrams": 180,
+        "matched": "Orange, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "orange",
+        "app": {
+         "protein": 1.6560000000000001,
+         "carbs": 21.204,
+         "fat": 0.25200000000000006,
+         "kcal": 90
+        },
+        "audit": {
+         "protein": 1.62,
+         "carbs": 21.240000000000002,
+         "fat": 0.18000000000000002,
+         "kcal": 84.60000000000001
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Salsa: 20g",
+        "appGrams": 20,
+        "auditGrams": 20,
+        "matched": "Salsa, red, homemade",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "salsa",
+        "app": {
+         "protein": 0.288,
+         "carbs": 1.348,
+         "fat": 0.038000000000000006,
+         "kcal": 6.800000000000001
+        },
+        "audit": {
+         "protein": 0.30000000000000004,
+         "carbs": 1.32,
+         "fat": 0.04000000000000001,
+         "kcal": 7.2
         },
         "wrongFood": false
        }
@@ -1488,326 +2260,81 @@
      "hits": []
     },
     {
-     "name": "Grilled Chicken and Rice Bowl",
-     "source": "ai",
-     "key": null,
+     "name": "Flank Steak & Plum Spinach Salad",
+     "source": "fallback",
+     "key": "t:d_steak_plum_salad",
      "lines": [
-      "Chicken Breast (raw): 80g (~2.8 oz)",
-      "White Rice (cooked): 190g (~6.7 oz)",
-      "Broccoli (steamed): 80g (~2.8 oz)",
-      "Olive Oil: 10g (~2 tsp)"
+      "Preparation: Sear flank steak, let rest, and slice thin. Toss spinach, sliced plums, and olive oil dressing. Serve potatoes on the side.",
+      "Flank Steak (Raw): 83g (~2.9 oz)",
+      "Fresh Plums: 200g",
+      "Russet Potatoes (Raw): 211g",
+      "Fresh Spinach: 80g",
+      "Olive Oil: 1.1 tsp"
      ],
      "macros": {
       "protein": 25,
-      "carbs": 58,
-      "fat": 12,
-      "kcal": 458
+      "carbs": 64,
+      "fat": 14,
+      "kcal": 480
      },
-     "audit": null,
-     "hits": [],
-     "ai": {
-      "name": "Grilled Chicken and Rice Bowl",
-      "lines": [
-       "Chicken Breast (raw): 80g (~2.8 oz)",
-       "White Rice (cooked): 190g (~6.7 oz)",
-       "Broccoli (steamed): 80g (~2.8 oz)",
-       "Olive Oil: 10g (~2 tsp)"
-      ],
-      "app": {
-       "protein": 25,
-       "carbs": 58,
-       "fat": 12,
-       "kcal": 458
-      },
-      "audit": {
-       "protein": 25.049999999999997,
-       "carbs": 59.339999999999996,
-       "fat": 12.969999999999999,
-       "kcal": 459.4
-      },
-      "auditPartial": {
-       "protein": 25.049999999999997,
-       "carbs": 59.339999999999996,
-       "fat": 12.969999999999999,
-       "kcal": 459.4
-      },
-      "coverage": 1,
-      "auditAlt": null,
-      "appSumMatches": true,
-      "appWithin10": {
-       "p": true,
-       "c": true,
-       "f": true,
-       "kcal": true
-      },
-      "auditWithin10": {
-       "p": true,
-       "c": true,
-       "f": true,
-       "kcal": true
-      },
-      "appErr": {
-       "p": 0,
-       "c": -6,
-       "f": -1,
-       "kcal": -15
-      },
-      "auditErr": {
-       "p": 0.04999999999999716,
-       "c": -4.660000000000004,
-       "f": -0.030000000000001137,
-       "kcal": -13.600000000000023
-      },
-      "lineChecks": [
-       {
-        "rawLine": "Chicken Breast (raw): 80g (~2.8 oz)",
-        "appGrams": 80,
-        "auditGrams": 80,
-        "matched": "Chicken, breast, boneless, skinless, raw",
-        "lineState": "raw",
-        "matchedState": "raw",
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "chicken breast",
-        "app": {
-         "protein": 18.02,
-         "carbs": 0,
-         "fat": 1.5472000000000001,
-         "kcal": 89.7616
-        },
-        "audit": {
-         "protein": 18,
-         "carbs": 0,
-         "fat": 2.08,
-         "kcal": 96
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "White Rice (cooked): 190g (~6.7 oz)",
-        "appGrams": 190,
-        "auditGrams": 190,
-        "matched": "Rice, white, cooked, no added fat",
-        "lineState": "cooked",
-        "matchedState": "cooked",
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "white rice",
-        "app": {
-         "protein": 5.0729999999999995,
-         "carbs": 53.181,
-         "fat": 0.532,
-         "kcal": 245.1
-        },
-        "audit": {
-         "protein": 5.13,
-         "carbs": 53.58,
-         "fat": 0.57,
-         "kcal": 247
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Broccoli (steamed): 80g (~2.8 oz)",
-        "appGrams": 80,
-        "auditGrams": 80,
-        "matched": "Broccoli, fresh, cooked, no added fat",
-        "lineState": "cooked",
-        "matchedState": "cooked",
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "broccoli",
-        "app": {
-         "protein": 2.136,
-         "carbs": 5.208,
-         "fat": 0.27999999999999997,
-         "kcal": 32.800000000000004
-        },
-        "audit": {
-         "protein": 1.92,
-         "carbs": 5.760000000000001,
-         "fat": 0.32000000000000006,
-         "kcal": 28
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Olive Oil: 10g (~2 tsp)",
-        "appGrams": 10,
-        "auditGrams": 10,
-        "matched": "Olive oil",
-        "lineState": null,
-        "matchedState": null,
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "olive oil",
-        "app": {
-         "protein": 0,
-         "carbs": 0,
-         "fat": 10,
-         "kcal": 90
-        },
-        "audit": {
-         "protein": 0,
-         "carbs": 0,
-         "fat": 10,
-         "kcal": 88.4
-        },
-        "wrongFood": false
-       }
-      ],
-      "hits": [],
-      "certainHits": [],
-      "favoriteHit": null
-     }
+     "audit": {
+      "protein": 25.784999999999997,
+      "carbs": 62.605,
+      "fat": 11.111,
+      "kcal": 433.2699999999999
+     },
+     "hits": []
     },
     {
-     "name": "Baked Salmon with Sweet Potato and Green Beans",
-     "source": "ai",
-     "key": null,
+     "name": "Tropical Salmon & Mango Salsa Bowl",
+     "source": "fallback",
+     "key": "t:d_salmon_mango_salsa",
      "lines": [
-      "Salmon (raw): 90g (~3.2 oz)",
-      "Sweet Potato (cooked): 280g (~9.9 oz)",
-      "Green Beans (steamed): 100g (~3.5 oz)"
+      "Preparation: Bake salmon at 400°F. Dice mango and mix with red onions and lime juice for salsa. Serve salmon over rice topped with salsa.",
+      "Atlantic Salmon (Raw): 100g (~3.5 oz)",
+      "Jasmine Rice (Dry): 54g",
+      "Diced Mango: 122g",
+      "Zucchini (Side): 100g"
+     ],
+     "macros": {
+      "protein": 26,
+      "carbs": 65,
+      "fat": 14,
+      "kcal": 492
+     },
+     "audit": {
+      "protein": 26.409999999999997,
+      "carbs": 64.6,
+      "fat": 14.566,
+      "kcal": 495.3
+     },
+     "hits": []
+    },
+    {
+     "name": "Pork Tenderloin, Sweet Potato & Pineapple",
+     "source": "fallback",
+     "key": "t:d_pork_tenderloin_sweet_potato_pineapple",
+     "lines": [
+      "Preparation: Roast the pork tenderloin with cubed sweet potato and the green beans in olive oil. Slice and serve with fresh pineapple.",
+      "Pork Tenderloin (Raw): 93g (~3.3 oz)",
+      "Sweet Potato (Raw): 191g",
+      "Pineapple: 139g",
+      "Green Beans: 100g",
+      "Olive Oil: 2.2 tsp"
      ],
      "macros": {
       "protein": 25,
-      "carbs": 58,
-      "fat": 13,
-      "kcal": 454
+      "carbs": 64,
+      "fat": 14,
+      "kcal": 481
      },
-     "audit": null,
-     "hits": [],
-     "ai": {
-      "name": "Baked Salmon with Sweet Potato and Green Beans",
-      "lines": [
-       "Salmon (raw): 90g (~3.2 oz)",
-       "Sweet Potato (cooked): 280g (~9.9 oz)",
-       "Green Beans (steamed): 100g (~3.5 oz)"
-      ],
-      "app": {
-       "protein": 25,
-       "carbs": 58,
-       "fat": 13,
-       "kcal": 454
-      },
-      "audit": {
-       "protein": 25.86,
-       "carbs": 65.86,
-       "fat": 12.920000000000002,
-       "kcal": 474.2
-      },
-      "auditPartial": {
-       "protein": 25.86,
-       "carbs": 65.86,
-       "fat": 12.920000000000002,
-       "kcal": 474.2
-      },
-      "coverage": 1,
-      "auditAlt": null,
-      "appSumMatches": true,
-      "appWithin10": {
-       "p": true,
-       "c": true,
-       "f": true,
-       "kcal": true
-      },
-      "auditWithin10": {
-       "p": true,
-       "c": true,
-       "f": true,
-       "kcal": true
-      },
-      "appErr": {
-       "p": 0,
-       "c": -6,
-       "f": 0,
-       "kcal": -19
-      },
-      "auditErr": {
-       "p": 0.8599999999999994,
-       "c": 1.8599999999999994,
-       "f": -0.0799999999999983,
-       "kcal": 1.1999999999999886
-      },
-      "lineChecks": [
-       {
-        "rawLine": "Salmon (raw): 90g (~3.2 oz)",
-        "appGrams": 90,
-        "auditGrams": 90,
-        "matched": "Fish, salmon, Atlantic, farm raised, raw",
-        "lineState": "raw",
-        "matchedState": "raw",
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "salmon",
-        "app": {
-         "protein": 18.286875000000002,
-         "carbs": 0,
-         "fat": 11.799,
-         "kcal": 182.7954
-        },
-        "audit": {
-         "protein": 18.36,
-         "carbs": 0,
-         "fat": 12.06,
-         "kcal": 187.20000000000002
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Sweet Potato (cooked): 280g (~9.9 oz)",
-        "appGrams": 280,
-        "auditGrams": 280,
-        "matched": "Sweet potato, cooked, as ingredient",
-        "lineState": "cooked",
-        "matchedState": "cooked",
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "sweet potato",
-        "app": {
-         "protein": 4.619999999999999,
-         "carbs": 50.54,
-         "fat": 1.1199999999999999,
-         "kcal": 229.6
-        },
-        "audit": {
-         "protein": 5.6,
-         "carbs": 57.959999999999994,
-         "fat": 0.5599999999999999,
-         "kcal": 251.99999999999997
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Green Beans (steamed): 100g (~3.5 oz)",
-        "appGrams": 100,
-        "auditGrams": 100,
-        "matched": "Green beans, fresh, cooked, no added fat",
-        "lineState": "cooked",
-        "matchedState": "cooked",
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "green beans",
-        "app": {
-         "protein": 2.05,
-         "carbs": 7.7,
-         "fat": 0.29,
-         "kcal": 42
-        },
-        "audit": {
-         "protein": 1.9,
-         "carbs": 7.9,
-         "fat": 0.3,
-         "kcal": 35
-        },
-        "wrongFood": false
-       }
-      ],
-      "hits": [],
-      "certainHits": [],
-      "favoriteHit": null
-     }
+     "audit": {
+      "protein": 24.802000000000003,
+      "carbs": 63.599999999999994,
+      "fat": 13.785,
+      "kcal": 464.76
+     },
+     "hits": []
     }
    ],
    "shortfall": 0,
@@ -1823,126 +2350,125 @@
    },
    "options": [
     {
-     "name": "Banana Protein Oat Cup",
+     "name": "Turkey Rice Cakes, Apple & Pumpkin Seeds",
      "source": "library",
-     "key": "t:s_banana_protein_oat_cup",
+     "key": "t:s_turkey_rice_cakes_apple",
      "lines": [
-      "Preparation: Stir the rolled oats and whey into the skim milk and chill. Top with sliced banana and peanut butter.",
-      "Skim Milk: 150g",
-      "Rolled Oats (Dry): 39g",
-      "Whey Isolate: 9g",
-      "Banana: 100g",
-      "Peanut Butter: 18g"
+      "Preparation: Roast the turkey breast, slice it, and layer it on the rice cakes. Serve with apple slices and pumpkin seeds.",
+      "Turkey Breast (Raw): 61g (~2.2 oz)",
+      "Plain Rice Cakes: 3 rice cakes",
+      "Apple: 239g",
+      "Pumpkin Seeds: 19g"
      ],
      "macros": {
       "protein": 23,
-      "carbs": 61,
+      "carbs": 57,
       "fat": 12,
-      "kcal": 447
+      "kcal": 427
      },
      "audit": {
-      "protein": 22.544,
-      "carbs": 61.437000000000005,
-      "fat": 12.596999999999998,
-      "kcal": 427.84999999999997
+      "protein": 23.125999999999998,
+      "carbs": 57.02000000000001,
+      "fat": 11.459,
+      "kcal": 402.69000000000005
      },
      "hits": []
     },
     {
-     "name": "Rice Cakes, Banana & Whey Shake",
+     "name": "Tuna & Avocado Rice Cakes with Pineapple",
      "source": "library",
-     "key": "t:s_rice_cakes_banana_whey",
+     "key": "t:s_tuna_rice_cakes_pineapple",
      "lines": [
-      "Preparation: Top the rice cakes with sliced banana and peanut butter. Drink the whey shake on the side.",
-      "Rice Cakes: 4",
-      "Banana: 121g",
-      "Peanut Butter: 21g",
-      "Whey Isolate (Shake): 17g"
+      "Preparation: Mix the canned tuna with a squeeze of lemon and the mashed avocado, and spoon it onto the rice cakes. Serve with pineapple. Use tuna packed in water or olive oil with no added broth (many brands add soy broth); check the label.",
+      "Canned Tuna (Drained): 72g",
+      "Plain Rice Cakes: 3 rice cakes",
+      "Avocado: 69g",
+      "Pineapple: 222g"
      ],
      "macros": {
       "protein": 23,
-      "carbs": 62,
+      "carbs": 57,
       "fat": 12,
-      "kcal": 453
+      "kcal": 430
      },
      "audit": {
-      "protein": 22.545,
-      "carbs": 62.971,
-      "fat": 12.844999999999999,
-      "kcal": 435.09000000000003
+      "protein": 23.063999999999997,
+      "carbs": 56.952,
+      "fat": 11.696999999999997,
+      "kcal": 409.40999999999997
      },
      "hits": []
     },
     {
-     "name": "Turkey on Sourdough & Grapes",
+     "name": "Chicken & Crispy Roasted Chickpeas with Grapes",
      "source": "library",
-     "key": "t:s_turkey_sourdough_grapes",
+     "key": "t:s_chicken_roasted_chickpeas_grapes",
      "lines": [
-      "Preparation: Roast the turkey breast and layer it, sliced, with mashed avocado on the sourdough. Serve with grapes.",
-      "Sourdough Bread: 2 slice(s)",
-      "Turkey Breast (Raw): 59g (~2.1 oz)",
-      "Grapes: 86g",
-      "Avocado: 57g"
+      "Preparation: Toss the chickpeas in olive oil with paprika and salt and roast at 400°F until crisp. Bake the chicken breast and slice it. Serve with grapes.",
+      "Chicken Breast (Raw): 53g (~1.9 oz)",
+      "Chickpeas (Cooked): 114g",
+      "Grapes: 142g",
+      "Olive Oil: 1.6 tsp"
      ],
      "macros": {
-      "protein": 24,
-      "carbs": 62,
+      "protein": 23,
+      "carbs": 57,
       "fat": 12,
-      "kcal": 455
+      "kcal": 425
      },
      "audit": {
-      "protein": 22.925,
-      "carbs": 60.411,
-      "fat": 12.076,
-      "kcal": 428.83
+      "protein": 23.064999999999998,
+      "carbs": 56.938,
+      "fat": 11.626000000000001,
+      "kcal": 410.41999999999996
      },
      "hits": []
     },
     {
-     "name": "Greek Yogurt Power Bowl with Granola and Honey",
+     "name": "Cottage Cheese with Pineapple and Toast",
      "source": "ai",
      "key": null,
      "lines": [
-      "Greek Yogurt (nonfat, plain): 180g (~6.3 oz)",
-      "Granola: 30g (~1 oz)",
-      "Banana: 100g (~1 medium)",
-      "Honey: 10g (~2 tsp)",
-      "Almonds (chopped): 10g (~2 tsp)"
+      "Cottage Cheese (low-fat, 2%): 140g",
+      "Pineapple (fresh): 120g",
+      "Whole Grain Bread: 45g",
+      "Almonds (sliced): 15g",
+      "Honey: 15g"
      ],
      "macros": {
       "protein": 24,
-      "carbs": 60,
-      "fat": 10,
-      "kcal": 418
+      "carbs": 58,
+      "fat": 12,
+      "kcal": 427
      },
      "audit": null,
      "hits": [],
      "ai": {
-      "name": "Greek Yogurt Power Bowl with Granola and Honey",
+      "name": "Cottage Cheese with Pineapple and Toast",
       "lines": [
-       "Greek Yogurt (nonfat, plain): 180g (~6.3 oz)",
-       "Granola: 30g (~1 oz)",
-       "Banana: 100g (~1 medium)",
-       "Honey: 10g (~2 tsp)",
-       "Almonds (chopped): 10g (~2 tsp)"
+       "Cottage Cheese (low-fat, 2%): 140g",
+       "Pineapple (fresh): 120g",
+       "Whole Grain Bread: 45g",
+       "Almonds (sliced): 15g",
+       "Honey: 15g"
       ],
       "app": {
        "protein": 24,
-       "carbs": 60,
-       "fat": 10,
-       "kcal": 418
+       "carbs": 58,
+       "fat": 12,
+       "kcal": 427
       },
       "audit": {
-       "protein": 24.790000000000006,
-       "carbs": 58.88000000000001,
-       "fat": 12.01,
-       "kcal": 424.79999999999995
+       "protein": 24.759999999999998,
+       "carbs": 56.735,
+       "fat": 12.445,
+       "kcal": 423.45000000000005
       },
       "auditPartial": {
-       "protein": 24.790000000000006,
-       "carbs": 58.88000000000001,
-       "fat": 12.01,
-       "kcal": 424.79999999999995
+       "protein": 24.759999999999998,
+       "carbs": 56.735,
+       "fat": 12.445,
+       "kcal": 423.45000000000005
       },
       "coverage": 1,
       "auditAlt": null,
@@ -1950,7 +2476,7 @@
       "appWithin10": {
        "p": true,
        "c": true,
-       "f": false,
+       "f": true,
        "kcal": true
       },
       "auditWithin10": {
@@ -1961,117 +2487,93 @@
       },
       "appErr": {
        "p": 1,
-       "c": 3,
-       "f": -2,
-       "kcal": -10
+       "c": 1,
+       "f": 0,
+       "kcal": -1
       },
       "auditErr": {
-       "p": 1.7900000000000063,
-       "c": 1.8800000000000097,
-       "f": 0.009999999999999787,
-       "kcal": -3.2000000000000455
+       "p": 1.759999999999998,
+       "c": -0.26500000000000057,
+       "f": 0.4450000000000003,
+       "kcal": -4.5499999999999545
       },
       "lineChecks": [
        {
-        "rawLine": "Greek Yogurt (nonfat, plain): 180g (~6.3 oz)",
-        "appGrams": 180,
-        "auditGrams": 180,
-        "matched": "Yogurt, Greek, nonfat milk, plain",
+        "rawLine": "Cottage Cheese (low-fat, 2%): 140g",
+        "appGrams": 140,
+        "auditGrams": 140,
+        "matched": "Cheese, cottage, low fat",
         "lineState": null,
         "matchedState": null,
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "greek yogurt nonfat",
+        "ref": "cottage cheese",
         "app": {
-         "protein": 18.540000000000003,
-         "carbs": 6.5520000000000005,
-         "fat": 0.666,
-         "kcal": 106.2
+         "protein": 15.399999999999999,
+         "carbs": 6.033999999999999,
+         "fat": 3.2199999999999998,
+         "kcal": 114.8
         },
         "audit": {
-         "protein": 18.540000000000003,
-         "carbs": 6.48,
-         "fat": 0.7200000000000001,
-         "kcal": 106.2
+         "protein": 15.399999999999999,
+         "carbs": 6.02,
+         "fat": 3.2199999999999998,
+         "kcal": 117.6
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Granola: 30g (~1 oz)",
-        "appGrams": 30,
-        "auditGrams": 30,
-        "matched": "Cereal, granola",
-        "lineState": null,
-        "matchedState": null,
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "granola",
-        "app": {
-         "protein": 2.946,
-         "carbs": 20.205,
-         "fat": 3.9029999999999996,
-         "kcal": 126
-        },
-        "audit": {
-         "protein": 3,
-         "carbs": 19.2,
-         "fat": 6,
-         "kcal": 141.29999999999998
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Banana: 100g (~1 medium)",
-        "appGrams": 100,
-        "auditGrams": 100,
-        "matched": "Banana, raw",
-        "lineState": null,
+        "rawLine": "Pineapple (fresh): 120g",
+        "appGrams": 120,
+        "auditGrams": 120,
+        "matched": "Pineapple, raw",
+        "lineState": "raw",
         "matchedState": "raw",
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "banana",
+        "ref": "pineapple",
         "app": {
-         "protein": 0.74,
-         "carbs": 22.71,
-         "fat": 0.28,
-         "kcal": 97
+         "protein": 0.552,
+         "carbs": 16.907999999999998,
+         "fat": 0.252,
+         "kcal": 72
         },
         "audit": {
-         "protein": 1.1,
-         "carbs": 22.8,
-         "fat": 0.3,
-         "kcal": 89
+         "protein": 0.6,
+         "carbs": 15.719999999999999,
+         "fat": 0.12,
+         "kcal": 60
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Honey: 10g (~2 tsp)",
-        "appGrams": 10,
-        "auditGrams": 10,
-        "matched": "Honey",
+        "rawLine": "Whole Grain Bread: 45g",
+        "appGrams": 45,
+        "auditGrams": 45,
+        "matched": "Bread, whole grain white",
         "lineState": null,
         "matchedState": null,
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "honey",
+        "ref": "whole wheat bread",
         "app": {
-         "protein": 0.03,
-         "carbs": 8.24,
-         "fat": 0,
-         "kcal": 30.400000000000002
+         "protein": 4.797000000000001,
+         "carbs": 19.7595,
+         "fat": 0.9675,
+         "kcal": 107.10000000000001
         },
         "audit": {
-         "protein": 0.03,
-         "carbs": 8.24,
-         "fat": 0,
-         "kcal": 30.400000000000002
+         "protein": 5.535,
+         "carbs": 19.395,
+         "fat": 1.62,
+         "kcal": 113.4
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Almonds (chopped): 10g (~2 tsp)",
-        "appGrams": 10,
-        "auditGrams": 10,
+        "rawLine": "Almonds (sliced): 15g",
+        "appGrams": 15,
+        "auditGrams": 15,
         "matched": "Nuts, almonds, whole, raw",
         "lineState": null,
         "matchedState": "raw",
@@ -2079,16 +2581,40 @@
         "ambiguous": false,
         "ref": "almonds",
         "app": {
-         "protein": 2.145038,
-         "carbs": 2.0034620000000003,
-         "fat": 5.109000000000001,
-         "kcal": 58.359700000000004
+         "protein": 3.217557,
+         "carbs": 3.005193,
+         "fat": 7.6635,
+         "kcal": 87.53954999999999
         },
         "audit": {
-         "protein": 2.12,
-         "carbs": 2.16,
-         "fat": 4.99,
-         "kcal": 57.900000000000006
+         "protein": 3.1799999999999997,
+         "carbs": 3.24,
+         "fat": 7.484999999999999,
+         "kcal": 86.85
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Honey: 15g",
+        "appGrams": 15,
+        "auditGrams": 15,
+        "matched": "Honey",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "honey",
+        "app": {
+         "protein": 0.045,
+         "carbs": 12.360000000000001,
+         "fat": 0,
+         "kcal": 45.6
+        },
+        "audit": {
+         "protein": 0.045,
+         "carbs": 12.360000000000001,
+         "fat": 0,
+         "kcal": 45.6
         },
         "wrongFood": false
        }
@@ -2099,50 +2625,45 @@
      }
     },
     {
-     "name": "Turkey and Cheese Wrap with Apple",
+     "name": "Turkey & Cheddar Roll-Ups with Apple",
      "source": "ai",
      "key": null,
      "lines": [
-      "Turkey Breast (cooked, deli sliced): 60g (~2.1 oz)",
-      "Whole Wheat Tortilla: 48g (~1 medium, 8-inch)",
-      "Cheddar Cheese Slice: 20g (~1 slice)",
-      "Apple: 200g (~1 large)"
+      "Turkey Breast (sliced, deli, cooked): 60g",
+      "Cheddar Cheese: 15g",
+      "Whole Wheat Crackers: 45g",
+      "Apple (medium): 150g"
      ],
      "macros": {
-      "protein": 23,
-      "carbs": 54,
+      "protein": 22,
+      "carbs": 56,
       "fat": 12,
-      "kcal": 418
+      "kcal": 410
      },
      "audit": null,
      "hits": [],
      "ai": {
-      "name": "Turkey and Cheese Wrap with Apple",
+      "name": "Turkey & Cheddar Roll-Ups with Apple",
       "lines": [
-       "Turkey Breast (cooked, deli sliced): 60g (~2.1 oz)",
-       "Whole Wheat Tortilla: 48g (~1 medium, 8-inch)",
-       "Cheddar Cheese Slice: 20g (~1 slice)",
-       "Apple: 200g (~1 large)"
+       "Turkey Breast (sliced, deli, cooked): 60g",
+       "Cheddar Cheese: 15g",
+       "Whole Wheat Crackers: 45g",
+       "Apple (medium): 150g"
       ],
       "app": {
-       "protein": 23,
-       "carbs": 54,
+       "protein": 22,
+       "carbs": 56,
        "fat": 12,
-       "kcal": 418
+       "kcal": 410
       },
-      "audit": {
-       "protein": 27.484,
-       "carbs": 51.756,
-       "fat": 11.696,
-       "kcal": 419.08
-      },
+      "audit": null,
       "auditPartial": {
-       "protein": 27.484,
-       "carbs": 51.756,
-       "fat": 11.696,
-       "kcal": 419.08
+       "protein": 22.125,
+       "carbs": 20.925000000000004,
+       "fat": 6.3,
+       "kcal": 226.2
       },
-      "coverage": 1,
+      "coverage": 0.75,
       "auditAlt": null,
       "appSumMatches": true,
       "appWithin10": {
@@ -2151,27 +2672,17 @@
        "f": true,
        "kcal": true
       },
-      "auditWithin10": {
-       "p": false,
-       "c": true,
-       "f": true,
-       "kcal": true
-      },
+      "auditWithin10": null,
       "appErr": {
-       "p": 0,
-       "c": -3,
+       "p": -1,
+       "c": -1,
        "f": 0,
-       "kcal": -10
+       "kcal": -18
       },
-      "auditErr": {
-       "p": 4.484000000000002,
-       "c": -5.244,
-       "f": -0.30400000000000027,
-       "kcal": -8.920000000000016
-      },
+      "auditErr": null,
       "lineChecks": [
        {
-        "rawLine": "Turkey Breast (cooked, deli sliced): 60g (~2.1 oz)",
+        "rawLine": "Turkey Breast (sliced, deli, cooked): 60g",
         "appGrams": 60,
         "auditGrams": 60,
         "matched": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
@@ -2195,33 +2706,9 @@
         "wrongFood": false
        },
        {
-        "rawLine": "Whole Wheat Tortilla: 48g (~1 medium, 8-inch)",
-        "appGrams": 48,
-        "auditGrams": 48,
-        "matched": "Tortilla, whole wheat",
-        "lineState": null,
-        "matchedState": null,
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "flour tortilla",
-        "app": {
-         "protein": 4.6848,
-         "carbs": 22.0272,
-         "fat": 4.6848,
-         "kcal": 148.79999999999998
-        },
-        "audit": {
-         "protein": 3.984,
-         "carbs": 23.856,
-         "fat": 3.6959999999999997,
-         "kcal": 146.88
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Cheddar Cheese Slice: 20g (~1 slice)",
-        "appGrams": 20,
-        "auditGrams": 20,
+        "rawLine": "Cheddar Cheese: 15g",
+        "appGrams": 15,
+        "auditGrams": 15,
         "matched": "Cheese, Cheddar",
         "lineState": null,
         "matchedState": null,
@@ -2229,23 +2716,42 @@
         "ambiguous": false,
         "ref": "cheddar",
         "app": {
-         "protein": 4.66,
-         "carbs": 0.488,
-         "fat": 6.800000000000001,
-         "kcal": 81.80000000000001
+         "protein": 3.495,
+         "carbs": 0.366,
+         "fat": 5.1,
+         "kcal": 61.349999999999994
         },
         "audit": {
-         "protein": 4.9,
-         "carbs": 0.30000000000000004,
-         "fat": 6.4,
-         "kcal": 80
+         "protein": 3.675,
+         "carbs": 0.22499999999999998,
+         "fat": 4.8,
+         "kcal": 60
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Apple: 200g (~1 large)",
-        "appGrams": 200,
-        "auditGrams": 200,
+        "rawLine": "Whole Wheat Crackers: 45g",
+        "appGrams": 45,
+        "auditGrams": 45,
+        "matched": "Crackers, whole-wheat",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": null,
+        "app": {
+         "protein": 4.761,
+         "carbs": 31.2975,
+         "fat": 6.3585,
+         "kcal": 192.15
+        },
+        "audit": null,
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Apple (medium): 150g",
+        "appGrams": 150,
+        "auditGrams": 150,
         "matched": "Apple, raw",
         "lineState": null,
         "matchedState": "raw",
@@ -2253,16 +2759,216 @@
         "ambiguous": false,
         "ref": "apple",
         "app": {
-         "protein": 0.34,
-         "carbs": 29.6,
-         "fat": 0.3,
-         "kcal": 122
+         "protein": 0.255,
+         "carbs": 22.200000000000003,
+         "fat": 0.22499999999999998,
+         "kcal": 91.5
         },
         "audit": {
-         "protein": 0.6,
-         "carbs": 27.6,
-         "fat": 0.4,
-         "kcal": 104
+         "protein": 0.44999999999999996,
+         "carbs": 20.700000000000003,
+         "fat": 0.30000000000000004,
+         "kcal": 78
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
+    },
+    {
+     "name": "Greek Yogurt Berry Parfait",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Greek Yogurt (plain, nonfat): 170g (~6 oz)",
+      "Granola: 40g",
+      "Mixed Berries (fresh): 80g",
+      "Almond Butter: 8g",
+      "Honey: 15g"
+     ],
+     "macros": {
+      "protein": 24,
+      "carbs": 57,
+      "fat": 10,
+      "kcal": 407
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Greek Yogurt Berry Parfait",
+      "lines": [
+       "Greek Yogurt (plain, nonfat): 170g (~6 oz)",
+       "Granola: 40g",
+       "Mixed Berries (fresh): 80g",
+       "Almond Butter: 8g",
+       "Honey: 15g"
+      ],
+      "app": {
+       "protein": 24,
+       "carbs": 57,
+       "fat": 10,
+       "kcal": 407
+      },
+      "audit": {
+       "protein": 23.875000000000004,
+       "carbs": 54.384,
+       "fat": 13.440000000000001,
+       "kcal": 421.82000000000005
+      },
+      "auditPartial": {
+       "protein": 23.875000000000004,
+       "carbs": 54.384,
+       "fat": 13.440000000000001,
+       "kcal": 421.82000000000005
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": true,
+       "f": false,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": true,
+       "f": false,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 1,
+       "c": 0,
+       "f": -2,
+       "kcal": -21
+      },
+      "auditErr": {
+       "p": 0.8750000000000036,
+       "c": -2.6159999999999997,
+       "f": 1.4400000000000013,
+       "kcal": -6.17999999999995
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Greek Yogurt (plain, nonfat): 170g (~6 oz)",
+        "appGrams": 170,
+        "auditGrams": 170,
+        "matched": "Yogurt, Greek, nonfat milk, plain",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "greek yogurt nonfat",
+        "app": {
+         "protein": 17.51,
+         "carbs": 6.188,
+         "fat": 0.629,
+         "kcal": 100.3
+        },
+        "audit": {
+         "protein": 17.51,
+         "carbs": 6.12,
+         "fat": 0.68,
+         "kcal": 100.3
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Granola: 40g",
+        "appGrams": 40,
+        "auditGrams": 40,
+        "matched": "Cereal, granola",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "granola",
+        "app": {
+         "protein": 3.9280000000000004,
+         "carbs": 26.939999999999998,
+         "fat": 5.204000000000001,
+         "kcal": 168
+        },
+        "audit": {
+         "protein": 4,
+         "carbs": 25.6,
+         "fat": 8,
+         "kcal": 188.4
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Mixed Berries (fresh): 80g",
+        "appGrams": 80,
+        "auditGrams": 80,
+        "matched": "Berries, frozen",
+        "lineState": "raw",
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "mixed berries",
+        "app": {
+         "protein": 0.6080000000000001,
+         "carbs": 9.976,
+         "fat": 0.272,
+         "kcal": 41.6
+        },
+        "audit": {
+         "protein": 0.6400000000000001,
+         "carbs": 8.8,
+         "fat": 0.32000000000000006,
+         "kcal": 38.400000000000006
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Almond Butter: 8g",
+        "appGrams": 8,
+        "auditGrams": 8,
+        "matched": "Almond butter",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "almond butter",
+        "app": {
+         "protein": 1.6536000000000002,
+         "carbs": 1.6888,
+         "fat": 4.2176,
+         "kcal": 51.28
+        },
+        "audit": {
+         "protein": 1.68,
+         "carbs": 1.504,
+         "fat": 4.44,
+         "kcal": 49.120000000000005
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Honey: 15g",
+        "appGrams": 15,
+        "auditGrams": 15,
+        "matched": "Honey",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "honey",
+        "app": {
+         "protein": 0.045,
+         "carbs": 12.360000000000001,
+         "fat": 0,
+         "kcal": 45.6
+        },
+        "audit": {
+         "protein": 0.045,
+         "carbs": 12.360000000000001,
+         "fat": 0,
+         "kcal": 45.6
         },
         "wrongFood": false
        }
@@ -2284,77 +2990,77 @@
    "error": null,
    "seen": 2,
    "droppedForPreferences": 0,
-   "droppedForMacros": 0,
-   "droppedUnverified": 1,
+   "droppedForMacros": 3,
+   "droppedUnverified": 0,
    "droppedByBrowser": 0,
    "fallback": 0,
-   "ms": 33093,
-   "costUsd": 0.031712
+   "ms": 39922,
+   "costUsd": 0.040926
   },
   {
    "meal": "Meal 2: Midday Meal 1",
    "status": 200,
    "error": null,
-   "seen": 2,
+   "seen": 3,
    "droppedForPreferences": 0,
    "droppedForMacros": 1,
-   "droppedUnverified": 0,
+   "droppedUnverified": 1,
    "droppedByBrowser": 0,
    "fallback": 0,
-   "ms": 37975,
-   "costUsd": 0.03814
+   "ms": 59015,
+   "costUsd": 0.062504
   },
   {
    "meal": "Meal 3: Midday Meal 2",
    "status": 200,
    "error": null,
-   "seen": 0,
+   "seen": 1,
    "droppedForPreferences": 0,
-   "droppedForMacros": 3,
+   "droppedForMacros": 4,
    "droppedUnverified": 0,
    "droppedByBrowser": 0,
-   "fallback": 3,
-   "ms": 4948,
-   "costUsd": 0.00549
+   "fallback": 0,
+   "ms": 41473,
+   "costUsd": 0.040384
   },
   {
    "meal": "Meal 4: Midday Meal 3",
    "status": 200,
    "error": null,
-   "seen": 1,
+   "seen": 3,
    "droppedForPreferences": 0,
-   "droppedForMacros": 2,
-   "droppedUnverified": 0,
+   "droppedForMacros": 1,
+   "droppedUnverified": 1,
    "droppedByBrowser": 0,
    "fallback": 0,
-   "ms": 48905,
-   "costUsd": 0.04608
+   "ms": 70096,
+   "costUsd": 0.065934
   },
   {
    "meal": "Meal 5: Dinner & Recovery",
    "status": 200,
    "error": null,
-   "seen": 2,
+   "seen": 0,
    "droppedForPreferences": 0,
-   "droppedForMacros": 1,
+   "droppedForMacros": 5,
    "droppedUnverified": 0,
    "droppedByBrowser": 0,
-   "fallback": 0,
-   "ms": 31129,
-   "costUsd": 0.03158
+   "fallback": 3,
+   "ms": 45522,
+   "costUsd": 0.044814
   },
   {
    "meal": "Snack: Between-Meal Fuel",
    "status": 200,
    "error": null,
-   "seen": 2,
+   "seen": 3,
    "droppedForPreferences": 0,
-   "droppedForMacros": 1,
-   "droppedUnverified": 0,
+   "droppedForMacros": 0,
+   "droppedUnverified": 2,
    "droppedByBrowser": 0,
    "fallback": 0,
-   "ms": 32834,
-   "costUsd": 0.031448
+   "ms": 71376,
+   "costUsd": 0.074222
   }
  ],
  "dayScores": [
@@ -2370,17 +3076,17 @@
    },
    "featured": {
     "protein": 154,
-    "carbs": 383,
+    "carbs": 379,
     "fat": 82,
-    "kcal": 2882
+    "kcal": 2862
    },
    "featuredAudit": {
-    "protein": 153.76400000000004,
-    "carbs": 381.482,
-    "fat": 83.746,
-    "kcal": 2854.62
+    "protein": 154.34600000000003,
+    "carbs": 377.06500000000005,
+    "fat": 82.608,
+    "kcal": 2829.46
    },
-   "kcalPct": 0.014788732394366197,
+   "kcalPct": 0.007746478873239437,
    "proteinPct": 0.02666666666666667,
    "emptyMeals": 0,
    "shortMeals": 0
@@ -2400,17 +3106,17 @@
     },
     "featured": {
      "protein": 154,
-     "carbs": 383,
+     "carbs": 379,
      "fat": 82,
-     "kcal": 2882
+     "kcal": 2862
     },
     "featuredAudit": {
-     "protein": 153.76400000000004,
-     "carbs": 381.482,
-     "fat": 83.746,
-     "kcal": 2854.62
+     "protein": 154.34600000000003,
+     "carbs": 377.06500000000005,
+     "fat": 82.608,
+     "kcal": 2829.46
     },
-    "kcalPct": 0.014788732394366197,
+    "kcalPct": 0.007746478873239437,
     "proteinPct": 0.02666666666666667,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -2427,12 +3133,12 @@
     },
     "featured": {
      "protein": 152,
-     "carbs": 390,
+     "carbs": 385,
      "fat": 83,
-     "kcal": 2926
+     "kcal": 2906
     },
     "featuredAudit": null,
-    "kcalPct": 0.03028169014084507,
+    "kcalPct": 0.02323943661971831,
     "proteinPct": 0.013333333333333334,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -2448,19 +3154,19 @@
      "fats": 80
     },
     "featured": {
-     "protein": 155,
+     "protein": 154,
      "carbs": 386,
      "fat": 77,
-     "kcal": 2857
+     "kcal": 2855
     },
     "featuredAudit": {
-     "protein": 152.479,
-     "carbs": 384.964,
-     "fat": 77.37899999999999,
-     "kcal": 2801.6299999999997
+     "protein": 152.099,
+     "carbs": 387.524,
+     "fat": 78.148,
+     "kcal": 2807.89
     },
-    "kcalPct": 0.005985915492957746,
-    "proteinPct": 0.03333333333333333,
+    "kcalPct": 0.00528169014084507,
+    "proteinPct": 0.02666666666666667,
     "emptyMeals": 0,
     "shortMeals": 0
    },
@@ -2476,17 +3182,17 @@
     },
     "featured": {
      "protein": 150,
-     "carbs": 384,
+     "carbs": 380,
      "fat": 83,
-     "kcal": 2878
+     "kcal": 2861
     },
     "featuredAudit": {
-     "protein": 149.778,
-     "carbs": 387.40700000000004,
-     "fat": 80.931,
-     "kcal": 2813.33
+     "protein": 149.86599999999999,
+     "carbs": 380.17900000000003,
+     "fat": 80.423,
+     "kcal": 2788.5299999999997
     },
-    "kcalPct": 0.013380281690140845,
+    "kcalPct": 0.007394366197183098,
     "proteinPct": 0,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -2503,17 +3209,17 @@
     },
     "featured": {
      "protein": 155,
-     "carbs": 388,
+     "carbs": 387,
      "fat": 90,
-     "kcal": 2985
+     "kcal": 2979
     },
     "featuredAudit": {
-     "protein": 151.765,
-     "carbs": 385.812,
-     "fat": 90.66499999999999,
-     "kcal": 2905.4500000000003
+     "protein": 151.76399999999998,
+     "carbs": 384.278,
+     "fat": 90.41699999999999,
+     "kcal": 2898.21
     },
-    "kcalPct": 0.051056338028169015,
+    "kcalPct": 0.04894366197183098,
     "proteinPct": 0.03333333333333333,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -2530,17 +3236,17 @@
     },
     "featured": {
      "protein": 153,
-     "carbs": 380,
-     "fat": 83,
-     "kcal": 2886
+     "carbs": 384,
+     "fat": 82,
+     "kcal": 2893
     },
     "featuredAudit": {
-     "protein": 152.58700000000002,
-     "carbs": 379.061,
-     "fat": 83.143,
-     "kcal": 2833.7299999999996
+     "protein": 152.46,
+     "carbs": 380.406,
+     "fat": 82.941,
+     "kcal": 2833.39
     },
-    "kcalPct": 0.01619718309859155,
+    "kcalPct": 0.018661971830985915,
     "proteinPct": 0.02,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -2557,12 +3263,12 @@
     },
     "featured": {
      "protein": 154,
-     "carbs": 390,
+     "carbs": 386,
      "fat": 80,
-     "kcal": 2898
+     "kcal": 2876
     },
     "featuredAudit": null,
-    "kcalPct": 0.020422535211267606,
+    "kcalPct": 0.01267605633802817,
     "proteinPct": 0.02666666666666667,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -2577,7 +3283,7 @@
     "options": [
      "t:b_white_fish_scramble_toast",
      "t:b_cherry_oats",
-     "t:b_chicken_sweet_potato_apple_hash"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -2628,11 +3334,11 @@
     "date": "2026-11-29",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_banana_protein_oat_cup",
+    "featured": "t:s_turkey_rice_cakes_apple",
     "options": [
-     "t:s_banana_protein_oat_cup",
-     "t:s_rice_cakes_banana_whey",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_turkey_rice_cakes_apple",
+     "t:s_tuna_rice_cakes_pineapple",
+     "t:s_chicken_roasted_chickpeas_grapes"
     ]
    },
    {
@@ -2643,7 +3349,7 @@
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_salmon_eggs_avocado",
-     "t:b_scramble_toast_spinach"
+     "t:b_chicken_sweet_potato_apple_hash"
     ]
    },
    {
@@ -2694,11 +3400,11 @@
     "date": "2026-11-30",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_rice_cakes_banana_whey",
+    "featured": "t:s_berry_banana_pea_protein_seeds",
     "options": [
+     "t:s_berry_banana_pea_protein_seeds",
      "t:s_banana_protein_oat_cup",
-     "t:s_rice_cakes_banana_whey",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_shrimp_mango_avocado"
     ]
    },
    {
@@ -2709,7 +3415,7 @@
     "options": [
      "t:b_white_fish_scramble_toast",
      "t:b_cherry_oats",
-     "t:b_turkey_sweet_potato_skillet"
+     "t:b_salmon_egg_potato_hash"
     ]
    },
    {
@@ -2760,22 +3466,22 @@
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_turkey_sourdough_grapes",
+    "featured": "t:s_rice_cakes_banana_whey",
     "options": [
-     "t:s_banana_protein_oat_cup",
      "t:s_rice_cakes_banana_whey",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_turkey_sourdough_grapes",
+     "t:s_shrimp_pineapple_rice_cakes"
     ]
    },
    {
     "date": "2026-12-02",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_chicken_sweet_potato_apple_hash",
+    "featured": "t:b_shrimp_egg_scramble_potatoes",
     "options": [
      "t:b_white_fish_scramble_toast",
      "t:b_egg_white_black_bean_wrap",
-     "t:b_chicken_sweet_potato_apple_hash"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -2826,11 +3532,11 @@
     "date": "2026-12-02",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_banana_protein_oat_cup",
+    "featured": "t:s_tuna_rice_cakes_pineapple",
     "options": [
-     "t:s_banana_protein_oat_cup",
-     "t:s_rice_cakes_banana_whey",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_turkey_rice_cakes_apple",
+     "t:s_tuna_rice_cakes_pineapple",
+     "t:s_chicken_roasted_chickpeas_grapes"
     ]
    },
    {
@@ -2841,7 +3547,7 @@
     "options": [
      "t:b_salmon_eggs_avocado",
      "t:b_white_fish_scramble_toast",
-     "t:b_scramble_toast_spinach"
+     "t:b_chicken_sweet_potato_apple_hash"
     ]
    },
    {
@@ -2892,22 +3598,22 @@
     "date": "2026-12-03",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_rice_cakes_banana_whey",
+    "featured": "t:s_banana_protein_oat_cup",
     "options": [
+     "t:s_berry_banana_pea_protein_seeds",
      "t:s_banana_protein_oat_cup",
-     "t:s_rice_cakes_banana_whey",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_shrimp_mango_avocado"
     ]
    },
    {
     "date": "2026-12-04",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_turkey_sweet_potato_skillet",
+    "featured": "t:b_salmon_egg_potato_hash",
     "options": [
      "t:b_cherry_oats",
      "t:b_white_fish_scramble_toast",
-     "t:b_turkey_sweet_potato_skillet"
+     "t:b_salmon_egg_potato_hash"
     ]
    },
    {
@@ -2960,9 +3666,9 @@
     "title": "Snack: Between-Meal Fuel",
     "featured": "t:s_turkey_sourdough_grapes",
     "options": [
-     "t:s_banana_protein_oat_cup",
      "t:s_rice_cakes_banana_whey",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_turkey_sourdough_grapes",
+     "t:s_shrimp_pineapple_rice_cakes"
     ]
    },
    {
@@ -2973,7 +3679,7 @@
     "options": [
      "t:b_egg_white_black_bean_wrap",
      "t:b_white_fish_scramble_toast",
-     "t:b_chicken_sweet_potato_apple_hash"
+     "t:b_shrimp_egg_scramble_potatoes"
     ]
    },
    {
@@ -3024,60 +3730,70 @@
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_banana_protein_oat_cup",
+    "featured": "t:s_chicken_roasted_chickpeas_grapes",
     "options": [
-     "t:s_banana_protein_oat_cup",
-     "t:s_rice_cakes_banana_whey",
-     "t:s_turkey_sourdough_grapes"
+     "t:s_turkey_rice_cakes_apple",
+     "t:s_tuna_rice_cakes_pineapple",
+     "t:s_chicken_roasted_chickpeas_grapes"
     ]
    }
   ],
-  "distinctFeatured": 28,
+  "distinctFeatured": 32,
   "featuredSlots": 42,
-  "maxSameFeatured": 3,
-  "distinctOffered": 32,
+  "maxSameFeatured": 2,
+  "distinctOffered": 38,
   "offeredSlots": 126,
   "sameFeaturedConsecutive": 0,
   "violations": [],
   "favoriteShare": null
  },
  "savedDayGrocery": {
-  "items": 17,
+  "items": 16,
   "unstructured": [],
   "splitUnstructured": [
+   "Almond butter",
    "Apple, raw",
+   "Avocado, raw",
    "Banana, raw",
-   "Blueberries, raw",
+   "Beans, black, mature seeds, cooked, boiled, without salt",
+   "Berries, frozen",
+   "Bread, whole grain white",
    "Bread, whole wheat",
+   "Bread, whole wheat, toasted",
    "Broccoli, fresh, cooked, no added fat",
+   "Butter, without salt",
    "Cereal, granola",
    "Cheese, Cheddar",
-   "Cheese, Parmesan, hard",
-   "Chicken, breast, boneless, skinless, raw",
-   "Egg, white, cooked, no added fat",
-   "Egg, whole, cooked, poached",
-   "Fish, salmon, Atlantic, farm raised, raw",
-   "Green beans, fresh, cooked, no added fat",
+   "Cheese, cottage, low fat",
+   "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw",
+   "Corn, sweet, yellow and white kernels,  fresh, raw",
+   "Crackers, whole-wheat",
+   "Egg, white, raw, fresh",
+   "Egg, whole, raw",
+   "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+   "Fish, tilapia, cooked, dry heat",
    "Honey",
    "Mayonnaise, regular",
-   "Milk, low fat (1%)",
+   "Milk, reduced fat (2%)",
+   "Nutritional powder mix, whey based, NFS",
    "Nuts, almonds, whole, raw",
    "Oats, whole grain, rolled, old fashioned",
    "Olive oil",
-   "Pasta, cooked",
-   "Rice, white, cooked, no added fat",
-   "Spaghetti sauce",
+   "Orange, raw",
+   "Peanut butter",
+   "Pineapple, raw",
+   "Rice, brown, cooked, no added fat",
+   "Salsa, red, homemade",
+   "Sweet potato, baked, no added fat",
    "Sweet potato, cooked, as ingredient",
    "Tortilla, whole wheat",
    "Turkey breast, low salt, prepackaged or deli, luncheon meat",
-   "Turkey, Ground, cooked",
-   "Turkey, whole, breast, meat only, cooked, roasted",
    "Yogurt, Greek, nonfat milk, plain"
   ],
   "mismatches": []
  },
  "weekGrocery": {
-  "items": 47,
+  "items": 51,
   "unstructured": [],
   "splitUnstructured": [],
   "mismatches": []
@@ -3086,29 +3802,33 @@
  "youthWording": [],
  "usage": {
   "calls": 7,
-  "inputTokens": 10778,
-  "outputTokens": 24058,
-  "costUsd": 0.26213600000000004,
-  "ms": 234371
+  "inputTokens": 11706,
+  "outputTokens": 41006,
+  "costUsd": 0.433472,
+  "ms": 389959
  },
- "ms": 246736,
+ "ms": 407618,
  "grade": {
   "options": [
    {
     "index": 0,
     "realDish": 3,
     "portions": 3,
-    "appetizing": 2,
+    "appetizing": 3,
     "slotFit": 2,
-    "overall": 2,
+    "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "Cod is an unusual, under-seasoned protein for breakfast; combination feels more like 'macro math' than a real dish."
+      "text": "Cod is an unusual, less appealing breakfast protein choice for a teen athlete."
      },
      {
       "severity": "LOW",
-      "text": "194g berries is a large single-food portion."
+      "text": "194g mixed berries is a large fruit portion for a single breakfast."
+     },
+     {
+      "severity": "LOW",
+      "text": "No seasoning/sauce mentioned beyond oil, risk of blandness."
      }
     ]
    },
@@ -3118,37 +3838,37 @@
     "portions": 3,
     "appetizing": 4,
     "slotFit": 4,
-    "overall": 3,
+    "overall": 4,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "25g chia seeds is excessive (typical serving is 10-15g); can cause GI upset and excess fat/fiber."
+      "text": "25g chia seeds is an oversized single serving (typical is ~15g), may cause GI discomfort."
      }
     ]
    },
    {
     "index": 2,
-    "realDish": 4,
-    "portions": 3,
+    "realDish": 3,
+    "portions": 2,
     "appetizing": 3,
     "slotFit": 3,
     "overall": 3,
     "issues": [
      {
-      "severity": "LOW",
-      "text": "Chicken breast hash is atypical breakfast protein; could use herbs/spice note for appeal."
+      "severity": "MEDIUM",
+      "text": "269g raw potato is a very large breakfast portion (~2-3 cups diced)."
      },
      {
       "severity": "LOW",
-      "text": "188g apple + 194g sweet potato is a lot of produce for one plate."
+      "text": "Only 27g shrimp makes it feel like a garnish rather than a real protein component."
      }
     ]
    },
    {
     "index": 3,
     "realDish": 5,
-    "portions": 5,
-    "appetizing": 4,
+    "portions": 4,
+    "appetizing": 5,
     "slotFit": 5,
     "overall": 5,
     "issues": []
@@ -3157,41 +3877,41 @@
     "index": 4,
     "realDish": 5,
     "portions": 4,
-    "appetizing": 4,
+    "appetizing": 5,
     "slotFit": 5,
-    "overall": 4,
+    "overall": 5,
     "issues": [
      {
       "severity": "LOW",
-      "text": "20g honey adds notable added sugar; could trim slightly."
+      "text": "Honey plus granola adds notable added sugar, though acceptable for an active teen."
      }
     ]
    },
    {
     "index": 5,
     "realDish": 4,
-    "portions": 4,
-    "appetizing": 3,
+    "portions": 3,
+    "appetizing": 4,
     "slotFit": 4,
     "overall": 4,
     "issues": [
      {
-      "severity": "LOW",
-      "text": "No sauce/seasoning mentioned beyond oil; plain plate."
+      "severity": "MEDIUM",
+      "text": "300g raw sweet potato is a large single-serving portion."
      }
     ]
    },
    {
     "index": 6,
     "realDish": 4,
-    "portions": 2,
-    "appetizing": 3,
+    "portions": 3,
+    "appetizing": 4,
     "slotFit": 4,
-    "overall": 3,
+    "overall": 4,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "268g apple (roughly 2 large apples) is too much for one wrap component."
+      "text": "268g apple (nearly 2 medium apples) is oversized for one wrap component."
      }
     ]
    },
@@ -3208,98 +3928,83 @@
     "index": 8,
     "realDish": 4,
     "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
+   },
+   {
+    "index": 9,
+    "realDish": 4,
+    "portions": 4,
     "appetizing": 3,
     "slotFit": 4,
     "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "Only 45g turkey vs 3 slices of bread skews toward carbs over protein for a 'sandwich'."
-     }
-    ]
-   },
-   {
-    "index": 9,
-    "realDish": 3,
-    "portions": 3,
-    "appetizing": 4,
-    "slotFit": 4,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Labeled 'meatballs' but only 50g loose ground turkey is listed, not actual meatballs, and protein is low for the dish name."
+      "text": "No seasoning mentioned; plain eggs/toast/banana/avocado could be bland."
      }
     ]
    },
    {
     "index": 10,
-    "realDish": 3,
+    "realDish": 2,
     "portions": 3,
-    "appetizing": 3,
+    "appetizing": 2,
     "slotFit": 3,
-    "overall": 3,
+    "overall": 2,
     "issues": [
      {
+      "severity": "MEDIUM",
+      "text": "Turkey with mayonnaise, banana, and honey is an incongruous flavor combination unlikely to be appetizing."
+     },
+     {
       "severity": "LOW",
-      "text": "Rice and sweet potato together is a redundant double-starch plate."
+      "text": "Mayonnaise adds extra fat that isn't needed given other items in the plan."
      }
     ]
    },
    {
     "index": 11,
-    "realDish": 3,
-    "portions": 3,
-    "appetizing": 3,
-    "slotFit": 3,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Stir-fry served over boiled potatoes is a slightly odd cultural pairing; sweet potato or rice more typical."
-     }
-    ]
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
    },
    {
     "index": 12,
     "realDish": 4,
-    "portions": 2,
+    "portions": 3,
     "appetizing": 4,
     "slotFit": 4,
-    "overall": 3,
+    "overall": 4,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "300g grapefruit (~2 large) is an oversized single-food portion for one salad."
+      "text": "300g raw potato is a large portion for one plate."
      }
     ]
    },
    {
     "index": 13,
     "realDish": 4,
-    "portions": 4,
-    "appetizing": 3,
+    "portions": 3,
+    "appetizing": 4,
     "slotFit": 4,
     "overall": 4,
-    "issues": []
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "300g grapefruit (about 1.5 whole fruits) is a large citrus portion for one salad."
+     }
+    ]
    },
    {
     "index": 14,
     "realDish": 4,
-    "portions": 2,
-    "appetizing": 3,
-    "slotFit": 4,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "268g apple is too large a portion for a wrap component."
-     }
-    ]
-   },
-   {
-    "index": 15,
-    "realDish": 4,
     "portions": 4,
     "appetizing": 4,
     "slotFit": 4,
@@ -3307,72 +4012,90 @@
     "issues": []
    },
    {
-    "index": 16,
-    "realDish": 4,
-    "portions": 4,
-    "appetizing": 3,
-    "slotFit": 4,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Plain chicken/rice/broccoli needs sauce or seasoning note to avoid blandness."
-     }
-    ]
-   },
-   {
-    "index": 17,
-    "realDish": 4,
-    "portions": 4,
-    "appetizing": 3,
-    "slotFit": 4,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Could use a sauce for flavor beyond garlic and oil."
-     }
-    ]
-   },
-   {
-    "index": 18,
-    "realDish": 4,
-    "portions": 3,
-    "appetizing": 4,
-    "slotFit": 4,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "300g raw sweet potato is a large side portion."
-     }
-    ]
-   },
-   {
-    "index": 19,
-    "realDish": 3,
-    "portions": 3,
-    "appetizing": 2,
-    "slotFit": 3,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Only 45g turkey with just mayo and no vegetables makes this bland and protein-light for a main meal."
-     }
-    ]
-   },
-   {
-    "index": 20,
+    "index": 15,
     "realDish": 5,
     "portions": 4,
-    "appetizing": 5,
+    "appetizing": 4,
     "slotFit": 5,
     "overall": 5,
     "issues": []
    },
    {
+    "index": 16,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 17,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "300g raw sweet potato is a large portion for a single serving."
+     }
+    ]
+   },
+   {
+    "index": 18,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Only 50g cooked chicken feels disproportionately small as the main protein next to 170g rice."
+     }
+    ]
+   },
+   {
+    "index": 19,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 20,
+    "realDish": 3,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Dish is framed as a 'breakfast burrito' but placed at a midday meal slot, a minor naming/context mismatch."
+     }
+    ]
+   },
+   {
     "index": 21,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "2.2 tsp sesame oil is more fat than needed, risks being overly greasy."
+     }
+    ]
+   },
+   {
+    "index": 22,
     "realDish": 4,
     "portions": 4,
     "appetizing": 3,
@@ -3381,21 +4104,7 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "No sauce/seasoning specified beyond oil; could be bland."
-     }
-    ]
-   },
-   {
-    "index": 22,
-    "realDish": 3,
-    "portions": 4,
-    "appetizing": 2,
-    "slotFit": 4,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Turkey, rice, broccoli with only olive oil drizzle is bland 'macro math' food lacking seasoning or sauce."
+      "text": "No seasoning or sauce specified; plain pork/rice/zucchini could be bland."
      }
     ]
    },
@@ -3409,68 +4118,94 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "No seasoning/sauce mentioned; plain bowl."
+      "text": "Lacks seasoning or sauce, risk of blandness."
      }
     ]
    },
    {
     "index": 24,
-    "realDish": 4,
-    "portions": 3,
-    "appetizing": 4,
+    "realDish": 3,
+    "portions": 4,
+    "appetizing": 3,
     "slotFit": 4,
-    "overall": 4,
+    "overall": 3,
     "issues": [
      {
       "severity": "LOW",
-      "text": "280g cooked sweet potato is a large single-side portion."
+      "text": "Sweet plum-spinach salad paired with steak is an unconventional flavor combination."
      }
     ]
    },
    {
     "index": 25,
     "realDish": 4,
-    "portions": 3,
+    "portions": 4,
     "appetizing": 4,
-    "slotFit": 3,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Combination of milk, oats, whey, banana, and peanut butter is meal-sized, large for a 'snack' slot."
-     }
-    ]
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
    },
    {
     "index": 26,
-    "realDish": 4,
-    "portions": 3,
-    "appetizing": 4,
-    "slotFit": 3,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "4 rice cakes plus banana, peanut butter, and a whey shake is more meal-sized than a snack."
-     }
-    ]
-   },
-   {
-    "index": 27,
     "realDish": 4,
     "portions": 4,
     "appetizing": 4,
     "slotFit": 4,
     "overall": 4,
+    "issues": []
+   },
+   {
+    "index": 27,
+    "realDish": 3,
+    "portions": 2,
+    "appetizing": 3,
+    "slotFit": 2,
+    "overall": 2,
     "issues": [
      {
+      "severity": "MEDIUM",
+      "text": "239g apple plus 61g raw turkey to roast makes this closer to a mini-meal than a quick snack."
+     },
+     {
       "severity": "LOW",
-      "text": "Listing raw turkey breast for a sandwich implies extra cooking step not typical of a quick snack."
+      "text": "Requiring roasting turkey reduces the convenience expected of a snack."
      }
     ]
    },
    {
     "index": 28,
+    "realDish": 3,
+    "portions": 2,
+    "appetizing": 4,
+    "slotFit": 2,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "3 rice cakes, 69g avocado, and 222g pineapple together are oversized for a snack slot."
+     }
+    ]
+   },
+   {
+    "index": 29,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 4,
+    "slotFit": 2,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Requiring roasting both chicken and chickpeas is too much prep for a quick between-meal snack."
+     },
+     {
+      "severity": "LOW",
+      "text": "114g chickpeas and 142g grapes are more meal-sized than snack-sized."
+     }
+    ]
+   },
+   {
+    "index": 30,
     "realDish": 4,
     "portions": 3,
     "appetizing": 4,
@@ -3479,23 +4214,27 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "Portion size (yogurt+granola+banana+honey+almonds) is on the large side for a snack slot."
+      "text": "Five separate components make this snack fairly elaborate for a between-meal slot."
      }
     ]
    },
    {
-    "index": 29,
+    "index": 31,
     "realDish": 4,
     "portions": 4,
     "appetizing": 4,
     "slotFit": 4,
     "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "200g apple is a bit large alongside a full wrap for a snack."
-     }
-    ]
+    "issues": []
+   },
+   {
+    "index": 32,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
    }
   ]
  }

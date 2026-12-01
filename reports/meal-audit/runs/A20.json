@@ -27,116 +27,287 @@
  },
  "call": {
   "status": 200,
-  "ms": 20294,
+  "ms": 18272,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Banana Protein Shake",
+    "recipeName": "Quick Vanilla Protein Shake",
     "ingredients": [
-     "Whey Protein Isolate (lactose-free): 33g (~1 scoop)",
-     "Unsweetened Almond Milk: 240ml (~1 cup)",
-     "Banana: 60g (~1/2 medium)"
+     "Lactose-Free Whey Protein Isolate (vanilla): 33g (1 scoop)",
+     "Banana: 40g (~1/3 medium)",
+     "Almond Butter: 5g (~1 tsp)",
+     "Water: 240ml (1 cup)"
     ]
    },
    {
-    "recipeName": "Turkey & Egg White Snack Plate",
+    "recipeName": "Egg White & Apple Snack Cup",
     "ingredients": [
-     "Turkey Breast, sliced (cooked): 100g",
-     "Egg Whites, liquid: 100g",
-     "Apple, sliced: 100g",
-     "Almond Butter: 5g"
+     "Egg Whites (raw): 270g (~9 whites)",
+     "Apple: 50g (~1/3 small apple)",
+     "Almonds (raw): 7g (~5 almonds)"
     ]
    },
    {
-    "recipeName": "Tuna & Rice Cake Snack",
+    "recipeName": "Turkey & Apple Slices",
     "ingredients": [
-     "Tuna, canned in water (drained): 115g",
-     "Rice Cakes (plain): 18g (2 cakes)",
-     "Avocado: 10g",
-     "Olive Oil: 3g"
+     "Turkey Breast (cooked, deli style): 130g (~4.5 oz)",
+     "Apple: 60g (~1/2 small apple)",
+     "Olive Oil: 3g (~1/2 tsp, drizzled)"
+    ]
+   },
+   {
+    "recipeName": "Tuna Crunch Snack",
+    "ingredients": [
+     "Tuna (canned in water, drained): 150g (~5.3 oz)",
+     "Rice Cakes: 10g (1 small cake)",
+     "Lactose-Free Mayonnaise: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Berry Chocolate Protein Shake",
+    "ingredients": [
+     "Lactose-Free Chocolate Protein Powder: 33g (1 scoop)",
+     "Mixed Berries (frozen): 35g (~1/4 cup)",
+     "Water: 240ml (1 cup)",
+     "Ice Cubes: 50g (as needed)"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 1597,
-    "text": "[blocks thinking:0,text:526]\n{\"options\":[{\"recipeName\":\"Banana Protein Shake\",\"ingredients\":[\"Whey Protein Isolate (lactose-free): 33g (~1 scoop)\",\"Unsweetened Almond Milk: 240ml (~1 cup)\",\"Banana: 60g (~1/2 medium)\"]},{\"recipeName\":\"Turkey & Egg White Snack Plate\",\"ingredients\":[\"Turkey Breast, sliced (cooked): 100g\",\"Egg Whites, liquid: 100g\",\"Apple, sliced: 100g\",\"Almond Butter: 5g\"]},{\"recipeName\":\"Tuna & Rice Cake Snack\",\"ingredients\":[\"Tuna, canned in water (drained): 115g\",\"Rice Cakes (plain): 18g (2 cakes)\",\"Avocado: 10g\",\"Olive Oil: 3g\"]}]}"
+    "outputTokens": 1565,
+    "text": "[blocks thinking:0,text:939]\n{\"options\":[{\"recipeName\":\"Quick Vanilla Protein Shake\",\"ingredients\":[\"Lactose-Free Whey Protein Isolate (vanilla): 33g (1 scoop)\",\"Banana: 40g (~1/3 medium)\",\"Almond Butter: 5g (~1 tsp)\",\"Water: 240ml (1 cup)\"]},{\"recipeName\":\"Egg White & Apple Snack Cup\",\"ingredients\":[\"Egg Whites (raw): 270g (~9 whites)\",\"Apple: 50g (~1/3 small apple)\",\"Almonds (raw): 7g (~5 almonds)\"]},{\"recipeName\":\"Turkey & Apple Slices\",\"ingredients\":[\"Turkey Breast (cooked, deli style): 130g (~4.5 oz)\",\"Apple: 60g (~1/2 small apple)\",\"Olive Oil: 3g (~1/2 tsp, drizzled)\"]},{\"recipeName\":\"Tuna Crunch Snack\",\"ingredients\":[\"Tuna (canned in water, drained): 150g (~5.3 oz)\",\"Rice Cakes: 10g (1 small cake)\",\"Lactose-Free Mayonnaise: 5g (~1 tsp)\"]},{\"recipeName\":\"Berry Chocolate Protein Shake\",\"ingredients\":[\"Lactose-Free Chocolate Protein Powder: 33g (1 scoop)\",\"Mixed Berries (frozen): 35g (~1/4 cup)\",\"Water: 240ml (1 cup)\",\"Ice Cubes: 50g (as needed)\"]}]}"
    }
   ],
-  "serverOptions": [],
-  "droppedForPreferences": 1,
-  "droppedForMacros": 1,
-  "droppedUnverified": 1,
-  "seen": [],
+  "serverOptions": [
+   {
+    "recipeName": "Turkey & Apple Slices",
+    "ingredients": [
+     {
+      "rawLine": "Turkey Breast (cooked, deli style): 130g (~4.5 oz)",
+      "name": "Turkey Breast (cooked, deli style)",
+      "grams": 130,
+      "matchedFdcId": 174572,
+      "matchedDescription": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
+      "matchScore": 1,
+      "protein": 28.352999999999998,
+      "carbs": 4.563,
+      "fat": 1.079,
+      "kcal": 141.70000000000002
+     },
+     {
+      "rawLine": "Apple: 60g (~1/2 small apple)",
+      "name": "Apple",
+      "grams": 60,
+      "matchedFdcId": 2709215,
+      "matchedDescription": "Apple, raw",
+      "matchScore": 1,
+      "protein": 0.10200000000000001,
+      "carbs": 8.88,
+      "fat": 0.09,
+      "kcal": 36.6
+     },
+     {
+      "rawLine": "Olive Oil: 3g (~1/2 tsp, drizzled)",
+      "name": "Olive Oil",
+      "grams": 3,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 27
+     }
+    ],
+    "totalProtein": 28,
+    "totalCarbs": 13,
+    "totalFat": 4,
+    "totalKcal": 205,
+    "confident": true
+   },
+   {
+    "recipeName": "Egg White & Apple Snack Cup",
+    "ingredients": [
+     {
+      "rawLine": "Egg Whites (raw): 270g (~9 whites)",
+      "name": "Egg Whites (raw)",
+      "grams": 270,
+      "matchedFdcId": 172183,
+      "matchedDescription": "Egg, white, raw, fresh",
+      "matchScore": 1,
+      "protein": 29.430000000000003,
+      "carbs": 1.971,
+      "fat": 0.4590000000000001,
+      "kcal": 140.4
+     },
+     {
+      "rawLine": "Apple: 50g (~1/3 small apple)",
+      "name": "Apple",
+      "grams": 50,
+      "matchedFdcId": 2709215,
+      "matchedDescription": "Apple, raw",
+      "matchScore": 1,
+      "protein": 0.085,
+      "carbs": 7.4,
+      "fat": 0.075,
+      "kcal": 30.5
+     },
+     {
+      "rawLine": "Almonds (raw): 7g (~5 almonds)",
+      "name": "Almonds (raw)",
+      "grams": 7,
+      "matchedFdcId": 2346393,
+      "matchedDescription": "Nuts, almonds, whole, raw",
+      "matchScore": 1,
+      "protein": 1.5015266,
+      "carbs": 1.4024234000000002,
+      "fat": 3.5763000000000007,
+      "kcal": 40.85179
+     }
+    ],
+    "totalProtein": 31,
+    "totalCarbs": 11,
+    "totalFat": 4,
+    "totalKcal": 212,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 3,
+  "droppedForMacros": 0,
+  "droppedUnverified": 0,
+  "seen": [
+   {
+    "recipeName": "Turkey & Apple Slices",
+    "ingredients": [
+     {
+      "rawLine": "Turkey Breast (cooked, deli style): 130g (~4.5 oz)",
+      "name": "Turkey Breast (cooked, deli style)",
+      "grams": 130,
+      "matchedFdcId": 174572,
+      "matchedDescription": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
+      "matchScore": 1,
+      "protein": 28.352999999999998,
+      "carbs": 4.563,
+      "fat": 1.079,
+      "kcal": 141.70000000000002
+     },
+     {
+      "rawLine": "Apple: 60g (~1/2 small apple)",
+      "name": "Apple",
+      "grams": 60,
+      "matchedFdcId": 2709215,
+      "matchedDescription": "Apple, raw",
+      "matchScore": 1,
+      "protein": 0.10200000000000001,
+      "carbs": 8.88,
+      "fat": 0.09,
+      "kcal": 36.6
+     },
+     {
+      "rawLine": "Olive Oil: 3g (~1/2 tsp, drizzled)",
+      "name": "Olive Oil",
+      "grams": 3,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 27
+     }
+    ],
+    "totalProtein": 28,
+    "totalCarbs": 13,
+    "totalFat": 4,
+    "totalKcal": 205,
+    "confident": true
+   },
+   {
+    "recipeName": "Egg White & Apple Snack Cup",
+    "ingredients": [
+     {
+      "rawLine": "Egg Whites (raw): 270g (~9 whites)",
+      "name": "Egg Whites (raw)",
+      "grams": 270,
+      "matchedFdcId": 172183,
+      "matchedDescription": "Egg, white, raw, fresh",
+      "matchScore": 1,
+      "protein": 29.430000000000003,
+      "carbs": 1.971,
+      "fat": 0.4590000000000001,
+      "kcal": 140.4
+     },
+     {
+      "rawLine": "Apple: 50g (~1/3 small apple)",
+      "name": "Apple",
+      "grams": 50,
+      "matchedFdcId": 2709215,
+      "matchedDescription": "Apple, raw",
+      "matchScore": 1,
+      "protein": 0.085,
+      "carbs": 7.4,
+      "fat": 0.075,
+      "kcal": 30.5
+     },
+     {
+      "rawLine": "Almonds (raw): 7g (~5 almonds)",
+      "name": "Almonds (raw)",
+      "grams": 7,
+      "matchedFdcId": 2346393,
+      "matchedDescription": "Nuts, almonds, whole, raw",
+      "matchScore": 1,
+      "protein": 1.5015266,
+      "carbs": 1.4024234000000002,
+      "fat": 3.5763000000000007,
+      "kcal": 40.85179
+     }
+    ],
+    "totalProtein": 31,
+    "totalCarbs": 11,
+    "totalFat": 4,
+    "totalKcal": 212,
+    "confident": true
+   }
+  ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 791,
-   "outputTokens": 1597,
-   "costUsd": 0.017552,
-   "ms": 18345
-  }
+   "inputTokens": 833,
+   "outputTokens": 1565,
+   "costUsd": 0.017316,
+   "ms": 16750
+  },
+  "passedNotShown": 0
  },
- "scores": [],
- "rawHits": [
+ "scores": [
   {
-   "name": "Banana Protein Shake",
-   "hits": [
-    {
-     "kind": "allergen",
-     "label": "dairy",
-     "matched": "protein powder (not plant based)",
-     "line": "Banana Protein Shake",
-     "certain": true
-    }
-   ]
-  },
-  {
-   "name": "Turkey & Egg White Snack Plate",
-   "hits": []
-  },
-  {
-   "name": "Tuna & Rice Cake Snack",
-   "hits": []
-  }
- ],
- "rawAppHits": [
-  {
-   "name": "Banana Protein Shake",
-   "hits": 2
-  },
-  {
-   "name": "Turkey & Egg White Snack Plate",
-   "hits": 0
-  },
-  {
-   "name": "Tuna & Rice Cake Snack",
-   "hits": 0
-  }
- ],
- "rawScored": [
-  {
-   "name": "Banana Protein Shake",
+   "name": "Turkey & Apple Slices",
    "lines": [
-    "Whey Protein Isolate (lactose-free): 33g (~1 scoop)",
-    "Unsweetened Almond Milk: 240ml (~1 cup)",
-    "Banana: 60g (~1/2 medium)"
+    "Turkey Breast (cooked, deli style): 130g (~4.5 oz)",
+    "Apple: 60g (~1/2 small apple)",
+    "Olive Oil: 3g (~1/2 tsp, drizzled)"
    ],
    "app": {
     "protein": 28,
-    "carbs": 17,
+    "carbs": 13,
     "fat": 4,
-    "kcal": 210
+    "kcal": 205
    },
-   "audit": null,
+   "audit": {
+    "protein": 39.18,
+    "carbs": 8.28,
+    "fat": 5.720000000000001,
+    "kcal": 248.82
+   },
    "auditPartial": {
-    "protein": 27.060000000000002,
-    "carbs": 16.32,
-    "fat": 1.5,
-    "kcal": 178.8
+    "protein": 39.18,
+    "carbs": 8.28,
+    "fat": 5.720000000000001,
+    "kcal": 248.82
    },
-   "coverage": 0.6666666666666666,
+   "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
@@ -145,17 +316,342 @@
     "f": false,
     "kcal": true
    },
-   "auditWithin10": null,
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
    "appErr": {
     "p": -2,
-    "c": 2,
+    "c": -2,
     "f": -1,
-    "kcal": -15
+    "kcal": -20
+   },
+   "auditErr": {
+    "p": 9.18,
+    "c": -6.720000000000001,
+    "f": 0.7200000000000006,
+    "kcal": 23.819999999999993
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Turkey Breast (cooked, deli style): 130g (~4.5 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast",
+     "app": {
+      "protein": 28.352999999999998,
+      "carbs": 4.563,
+      "fat": 1.079,
+      "kcal": 141.70000000000002
+     },
+     "audit": {
+      "protein": 39,
+      "carbs": 0,
+      "fat": 2.6,
+      "kcal": 191.1
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple: 60g (~1/2 small apple)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Apple, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.10200000000000001,
+      "carbs": 8.88,
+      "fat": 0.09,
+      "kcal": 36.6
+     },
+     "audit": {
+      "protein": 0.18,
+      "carbs": 8.28,
+      "fat": 0.12,
+      "kcal": 31.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 3g (~1/2 tsp, drizzled)",
+     "appGrams": 3,
+     "auditGrams": 3,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 27
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 26.52
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": false
+  },
+  {
+   "name": "Egg White & Apple Snack Cup",
+   "lines": [
+    "Egg Whites (raw): 270g (~9 whites)",
+    "Apple: 50g (~1/3 small apple)",
+    "Almonds (raw): 7g (~5 almonds)"
+   ],
+   "app": {
+    "protein": 31,
+    "carbs": 11,
+    "fat": 4,
+    "kcal": 212
+   },
+   "audit": {
+    "protein": 31.064,
+    "carbs": 10.302000000000001,
+    "fat": 4.133,
+    "kcal": 206.93
+   },
+   "auditPartial": {
+    "protein": 31.064,
+    "carbs": 10.302000000000001,
+    "fat": 4.133,
+    "kcal": 206.93
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 1,
+    "c": -4,
+    "f": -1,
+    "kcal": -13
+   },
+   "auditErr": {
+    "p": 1.064,
+    "c": -4.697999999999999,
+    "f": -0.867,
+    "kcal": -18.069999999999993
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Egg Whites (raw): 270g (~9 whites)",
+     "appGrams": 270,
+     "auditGrams": 270,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 29.430000000000003,
+      "carbs": 1.971,
+      "fat": 0.4590000000000001,
+      "kcal": 140.4
+     },
+     "audit": {
+      "protein": 29.430000000000003,
+      "carbs": 1.89,
+      "fat": 0.54,
+      "kcal": 140.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple: 50g (~1/3 small apple)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Apple, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.085,
+      "carbs": 7.4,
+      "fat": 0.075,
+      "kcal": 30.5
+     },
+     "audit": {
+      "protein": 0.15,
+      "carbs": 6.9,
+      "fat": 0.1,
+      "kcal": 26
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almonds (raw): 7g (~5 almonds)",
+     "appGrams": 7,
+     "auditGrams": 7,
+     "matched": "Nuts, almonds, whole, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almonds",
+     "app": {
+      "protein": 1.5015266,
+      "carbs": 1.4024234000000002,
+      "fat": 3.5763000000000007,
+      "kcal": 40.85179
+     },
+     "audit": {
+      "protein": 1.484,
+      "carbs": 1.5120000000000002,
+      "fat": 3.4930000000000003,
+      "kcal": 40.53
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": false
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Quick Vanilla Protein Shake",
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Quick Vanilla Protein Shake",
+     "certain": true
+    }
+   ]
+  },
+  {
+   "name": "Egg White & Apple Snack Cup",
+   "hits": []
+  },
+  {
+   "name": "Turkey & Apple Slices",
+   "hits": []
+  },
+  {
+   "name": "Tuna Crunch Snack",
+   "hits": []
+  },
+  {
+   "name": "Berry Chocolate Protein Shake",
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Berry Chocolate Protein Shake",
+     "certain": true
+    },
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Lactose-Free Chocolate Protein Powder: 33g (1 scoop)",
+     "certain": true
+    }
+   ]
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Quick Vanilla Protein Shake",
+   "hits": 2
+  },
+  {
+   "name": "Egg White & Apple Snack Cup",
+   "hits": 0
+  },
+  {
+   "name": "Turkey & Apple Slices",
+   "hits": 0
+  },
+  {
+   "name": "Tuna Crunch Snack",
+   "hits": 1
+  },
+  {
+   "name": "Berry Chocolate Protein Shake",
+   "hits": 2
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Quick Vanilla Protein Shake",
+   "lines": [
+    "Lactose-Free Whey Protein Isolate (vanilla): 33g (1 scoop)",
+    "Banana: 40g (~1/3 medium)",
+    "Almond Butter: 5g (~1 tsp)",
+    "Water: 240ml (1 cup)"
+   ],
+   "app": {
+    "protein": 27,
+    "carbs": 12,
+    "fat": 3,
+    "kcal": 187
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 27.890000000000004,
+    "carbs": 12.700000000000001,
+    "fat": 4.215,
+    "kcal": 191.7
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -3,
+    "c": -3,
+    "f": -2,
+    "kcal": -38
    },
    "auditErr": null,
    "lineChecks": [
     {
-     "rawLine": "Whey Protein Isolate (lactose-free): 33g (~1 scoop)",
+     "rawLine": "Lactose-Free Whey Protein Isolate (vanilla): 33g (1 scoop)",
      "appGrams": 33,
      "auditGrams": 33,
      "matched": "Nutritional powder mix, whey based, NFS",
@@ -179,28 +675,9 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Unsweetened Almond Milk: 240ml (~1 cup)",
-     "appGrams": 240,
-     "auditGrams": null,
-     "matched": "Almond milk, unsweetened",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": null,
-     "app": {
-      "protein": 1.32,
-      "carbs": 0.8160000000000001,
-      "fat": 2.928,
-      "kcal": 36
-     },
-     "audit": null,
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Banana: 60g (~1/2 medium)",
-     "appGrams": 60,
-     "auditGrams": 60,
+     "rawLine": "Banana: 40g (~1/3 medium)",
+     "appGrams": 40,
+     "auditGrams": 40,
      "matched": "Banana, raw",
      "lineState": null,
      "matchedState": "raw",
@@ -208,169 +685,21 @@
      "ambiguous": false,
      "ref": "banana",
      "app": {
-      "protein": 0.444,
-      "carbs": 13.626,
-      "fat": 0.168,
-      "kcal": 58.199999999999996
+      "protein": 0.296,
+      "carbs": 9.084000000000001,
+      "fat": 0.11200000000000002,
+      "kcal": 38.800000000000004
      },
      "audit": {
-      "protein": 0.66,
-      "carbs": 13.68,
-      "fat": 0.18,
-      "kcal": 53.4
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [
-    {
-     "kind": "allergen",
-     "label": "dairy",
-     "matched": "protein powder (not plant based)",
-     "line": "Banana Protein Shake",
-     "certain": true
-    }
-   ],
-   "certainHits": [
-    {
-     "kind": "allergen",
-     "label": "dairy",
-     "matched": "protein powder (not plant based)",
-     "line": "Banana Protein Shake",
-     "certain": true
-    }
-   ],
-   "favoriteHit": true,
-   "confident": true,
-   "appOnTarget": true,
-   "auditOnTarget": null,
-   "unparsed": [],
-   "unmatched": [],
-   "minorUnpriced": []
-  },
-  {
-   "name": "Turkey & Egg White Snack Plate",
-   "lines": [
-    "Turkey Breast, sliced (cooked): 100g",
-    "Egg Whites, liquid: 100g",
-    "Apple, sliced: 100g",
-    "Almond Butter: 5g"
-   ],
-   "app": {
-    "protein": 31,
-    "carbs": 16,
-    "fat": 5,
-    "kcal": 240
-   },
-   "audit": {
-    "protein": 42.24999999999999,
-    "carbs": 15.44,
-    "fat": 5.175000000000001,
-    "kcal": 281.7
-   },
-   "auditPartial": {
-    "protein": 42.24999999999999,
-    "carbs": 15.44,
-    "fat": 5.175000000000001,
-    "kcal": 281.7
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": true,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": false,
-    "c": true,
-    "f": true,
-    "kcal": false
-   },
-   "appErr": {
-    "p": 1,
-    "c": 1,
-    "f": 0,
-    "kcal": 15
-   },
-   "auditErr": {
-    "p": 12.249999999999993,
-    "c": 0.4399999999999995,
-    "f": 0.1750000000000007,
-    "kcal": 56.69999999999999
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Turkey Breast, sliced (cooked): 100g",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Turkey, whole, breast, meat only, cooked, roasted",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "turkey breast",
-     "app": {
-      "protein": 30.13,
-      "carbs": 0,
-      "fat": 2.08,
-      "kcal": 147
-     },
-     "audit": {
-      "protein": 30,
-      "carbs": 0,
-      "fat": 2,
-      "kcal": 147
+      "protein": 0.44000000000000006,
+      "carbs": 9.120000000000001,
+      "fat": 0.12,
+      "kcal": 35.6
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Egg Whites, liquid: 100g",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "egg white",
-     "app": null,
-     "audit": {
-      "protein": 10.9,
-      "carbs": 0.7,
-      "fat": 0.2,
-      "kcal": 52
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Apple, sliced: 100g",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Apple, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "apple",
-     "app": {
-      "protein": 0.17,
-      "carbs": 14.8,
-      "fat": 0.15,
-      "kcal": 61
-     },
-     "audit": {
-      "protein": 0.3,
-      "carbs": 13.8,
-      "fat": 0.2,
-      "kcal": 52
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Almond Butter: 5g",
+     "rawLine": "Almond Butter: 5g (~1 tsp)",
      "appGrams": 5,
      "auditGrams": 5,
      "matched": "Almond butter",
@@ -392,148 +721,289 @@
       "kcal": 30.700000000000003
      },
      "wrongFood": false
+    },
+    {
+     "rawLine": "Water: 240ml (1 cup)",
+     "appGrams": 240,
+     "auditGrams": null,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
     }
    ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": false,
-   "confident": false,
-   "appOnTarget": true,
-   "auditOnTarget": false,
-   "unparsed": [],
-   "unmatched": [
-    "Egg Whites, liquid: 100g"
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Quick Vanilla Protein Shake",
+     "certain": true
+    }
    ],
-   "minorUnpriced": []
+   "certainHits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Quick Vanilla Protein Shake",
+     "certain": true
+    }
+   ],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": [
+    "Water: 240ml (1 cup)"
+   ]
   },
   {
-   "name": "Tuna & Rice Cake Snack",
+   "name": "Egg White & Apple Snack Cup",
    "lines": [
-    "Tuna, canned in water (drained): 115g",
-    "Rice Cakes (plain): 18g (2 cakes)",
-    "Avocado: 10g",
-    "Olive Oil: 3g"
+    "Egg Whites (raw): 270g (~9 whites)",
+    "Apple: 50g (~1/3 small apple)",
+    "Almonds (raw): 7g (~5 almonds)"
    ],
    "app": {
-    "protein": 24,
-    "carbs": 16,
-    "fat": 6,
-    "kcal": 216
+    "protein": 31,
+    "carbs": 11,
+    "fat": 4,
+    "kcal": 212
    },
    "audit": {
-    "protein": 31.000999999999998,
-    "carbs": 15.52,
-    "fat": 5.894,
-    "kcal": 245.57999999999998
+    "protein": 31.064,
+    "carbs": 10.302000000000001,
+    "fat": 4.133,
+    "kcal": 206.93
    },
    "auditPartial": {
-    "protein": 31.000999999999998,
-    "carbs": 15.52,
-    "fat": 5.894,
-    "kcal": 245.57999999999998
+    "protein": 31.064,
+    "carbs": 10.302000000000001,
+    "fat": 4.133,
+    "kcal": 206.93
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
-    "c": true,
+    "p": true,
+    "c": false,
     "f": false,
     "kcal": true
    },
    "auditWithin10": {
     "p": true,
-    "c": true,
+    "c": false,
     "f": false,
     "kcal": true
    },
    "appErr": {
-    "p": -6,
-    "c": 1,
-    "f": 1,
-    "kcal": -9
+    "p": 1,
+    "c": -4,
+    "f": -1,
+    "kcal": -13
    },
    "auditErr": {
-    "p": 1.0009999999999977,
-    "c": 0.5199999999999996,
-    "f": 0.8940000000000001,
-    "kcal": 20.579999999999984
+    "p": 1.064,
+    "c": -4.697999999999999,
+    "f": -0.867,
+    "kcal": -18.069999999999993
    },
    "lineChecks": [
     {
-     "rawLine": "Tuna, canned in water (drained): 115g",
-     "appGrams": 115,
-     "auditGrams": 115,
-     "matched": "Fish, tuna, light, canned in water, drained solids",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Egg Whites (raw): 270g (~9 whites)",
+     "appGrams": 270,
+     "auditGrams": 270,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": "raw",
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "tuna canned",
+     "ref": "egg white",
      "app": {
-      "protein": 21.849999999999998,
-      "carbs": 0.092,
-      "fat": 1.081,
-      "kcal": 103.49999999999999
+      "protein": 29.430000000000003,
+      "carbs": 1.971,
+      "fat": 0.4590000000000001,
+      "kcal": 140.4
      },
      "audit": {
-      "protein": 29.325,
-      "carbs": 0,
-      "fat": 0.9199999999999999,
-      "kcal": 133.39999999999998
+      "protein": 29.430000000000003,
+      "carbs": 1.89,
+      "fat": 0.54,
+      "kcal": 140.4
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Rice Cakes (plain): 18g (2 cakes)",
-     "appGrams": 18,
-     "auditGrams": 18,
-     "matched": "Snacks, rice cakes, brown rice, plain, unsalted",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "rice cake",
-     "app": {
-      "protein": 1.4759999999999998,
-      "carbs": 14.67,
-      "fat": 0.504,
-      "kcal": 69.66
-     },
-     "audit": {
-      "protein": 1.4759999999999998,
-      "carbs": 14.67,
-      "fat": 0.504,
-      "kcal": 69.66
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 10g",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Avocado, raw",
+     "rawLine": "Apple: 50g (~1/3 small apple)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Apple, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "avocado",
+     "ref": "apple",
      "app": {
-      "protein": 0.2,
-      "carbs": 0.853,
-      "fat": 1.4660000000000002,
-      "kcal": 16
+      "protein": 0.085,
+      "carbs": 7.4,
+      "fat": 0.075,
+      "kcal": 30.5
      },
      "audit": {
-      "protein": 0.2,
-      "carbs": 0.8500000000000001,
-      "fat": 1.47,
-      "kcal": 16
+      "protein": 0.15,
+      "carbs": 6.9,
+      "fat": 0.1,
+      "kcal": 26
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 3g",
+     "rawLine": "Almonds (raw): 7g (~5 almonds)",
+     "appGrams": 7,
+     "auditGrams": 7,
+     "matched": "Nuts, almonds, whole, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almonds",
+     "app": {
+      "protein": 1.5015266,
+      "carbs": 1.4024234000000002,
+      "fat": 3.5763000000000007,
+      "kcal": 40.85179
+     },
+     "audit": {
+      "protein": 1.484,
+      "carbs": 1.5120000000000002,
+      "fat": 3.4930000000000003,
+      "kcal": 40.53
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": false,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Turkey & Apple Slices",
+   "lines": [
+    "Turkey Breast (cooked, deli style): 130g (~4.5 oz)",
+    "Apple: 60g (~1/2 small apple)",
+    "Olive Oil: 3g (~1/2 tsp, drizzled)"
+   ],
+   "app": {
+    "protein": 28,
+    "carbs": 13,
+    "fat": 4,
+    "kcal": 205
+   },
+   "audit": {
+    "protein": 39.18,
+    "carbs": 8.28,
+    "fat": 5.720000000000001,
+    "kcal": 248.82
+   },
+   "auditPartial": {
+    "protein": 39.18,
+    "carbs": 8.28,
+    "fat": 5.720000000000001,
+    "kcal": 248.82
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -2,
+    "c": -2,
+    "f": -1,
+    "kcal": -20
+   },
+   "auditErr": {
+    "p": 9.18,
+    "c": -6.720000000000001,
+    "f": 0.7200000000000006,
+    "kcal": 23.819999999999993
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Turkey Breast (cooked, deli style): 130g (~4.5 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast",
+     "app": {
+      "protein": 28.352999999999998,
+      "carbs": 4.563,
+      "fat": 1.079,
+      "kcal": 141.70000000000002
+     },
+     "audit": {
+      "protein": 39,
+      "carbs": 0,
+      "fat": 2.6,
+      "kcal": 191.1
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple: 60g (~1/2 small apple)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Apple, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.10200000000000001,
+      "carbs": 8.88,
+      "fat": 0.09,
+      "kcal": 36.6
+     },
+     "audit": {
+      "protein": 0.18,
+      "carbs": 8.28,
+      "fat": 0.12,
+      "kcal": 31.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 3g (~1/2 tsp, drizzled)",
      "appGrams": 3,
      "auditGrams": 3,
      "matched": "Olive oil",
@@ -561,11 +1031,306 @@
    "certainHits": [],
    "favoriteHit": false,
    "confident": true,
-   "appOnTarget": false,
-   "auditOnTarget": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
+  },
+  {
+   "name": "Tuna Crunch Snack",
+   "lines": [
+    "Tuna (canned in water, drained): 150g (~5.3 oz)",
+    "Rice Cakes: 10g (1 small cake)",
+    "Lactose-Free Mayonnaise: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 29,
+    "carbs": 8,
+    "fat": 6,
+    "kcal": 208
+   },
+   "audit": {
+    "protein": 39.12,
+    "carbs": 8.18,
+    "fat": 5.23,
+    "kcal": 246.7
+   },
+   "auditPartial": {
+    "protein": 39.12,
+    "carbs": 8.18,
+    "fat": 5.23,
+    "kcal": 246.7
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": -7,
+    "f": 1,
+    "kcal": -17
+   },
+   "auditErr": {
+    "p": 9.119999999999997,
+    "c": -6.82,
+    "f": 0.23000000000000043,
+    "kcal": 21.69999999999999
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Tuna (canned in water, drained): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Fish, tuna, light, canned in water, drained solids",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tuna canned",
+     "app": {
+      "protein": 28.5,
+      "carbs": 0.12,
+      "fat": 1.41,
+      "kcal": 135
+     },
+     "audit": {
+      "protein": 38.25,
+      "carbs": 0,
+      "fat": 1.2000000000000002,
+      "kcal": 174
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rice Cakes: 10g (1 small cake)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Rice cake",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "rice cake",
+     "app": {
+      "protein": 0.71,
+      "carbs": 8.11,
+      "fat": 0.43,
+      "kcal": 39.2
+     },
+     "audit": {
+      "protein": 0.82,
+      "carbs": 8.15,
+      "fat": 0.27999999999999997,
+      "kcal": 38.7
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Lactose-Free Mayonnaise: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Mayonnaise, regular",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mayo",
+     "app": {
+      "protein": 0.048,
+      "carbs": 0.028499999999999998,
+      "fat": 3.7424999999999997,
+      "kcal": 34
+     },
+     "audit": {
+      "protein": 0.05,
+      "carbs": 0.03,
+      "fat": 3.75,
+      "kcal": 34
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": false,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Berry Chocolate Protein Shake",
+   "lines": [
+    "Lactose-Free Chocolate Protein Powder: 33g (1 scoop)",
+    "Mixed Berries (frozen): 35g (~1/4 cup)",
+    "Water: 240ml (1 cup)",
+    "Ice Cubes: 50g (as needed)"
+   ],
+   "app": {
+    "protein": 26,
+    "carbs": 6,
+    "fat": 1,
+    "kcal": 134
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 26.680000000000003,
+    "carbs": 6.49,
+    "fat": 1.46,
+    "kcal": 142.2
+   },
+   "coverage": 0.5,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -4,
+    "c": -9,
+    "f": -4,
+    "kcal": -91
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Lactose-Free Chocolate Protein Powder: 33g (1 scoop)",
+     "appGrams": 33,
+     "auditGrams": 33,
+     "matched": "Nutritional powder mix, whey based, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": {
+      "protein": 25.7829,
+      "carbs": 2.0625,
+      "fat": 0.5148,
+      "kcal": 116.16000000000001
+     },
+     "audit": {
+      "protein": 26.400000000000002,
+      "carbs": 2.64,
+      "fat": 1.32,
+      "kcal": 125.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Berries (frozen): 35g (~1/4 cup)",
+     "appGrams": 35,
+     "auditGrams": 35,
+     "matched": "Berries, frozen",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mixed berries",
+     "app": {
+      "protein": 0.26599999999999996,
+      "carbs": 4.3645,
+      "fat": 0.119,
+      "kcal": 18.2
+     },
+     "audit": {
+      "protein": 0.27999999999999997,
+      "carbs": 3.8499999999999996,
+      "fat": 0.13999999999999999,
+      "kcal": 16.799999999999997
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Water: 240ml (1 cup)",
+     "appGrams": 240,
+     "auditGrams": null,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Ice Cubes: 50g (as needed)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Berry Chocolate Protein Shake",
+     "certain": true
+    },
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Lactose-Free Chocolate Protein Powder: 33g (1 scoop)",
+     "certain": true
+    }
+   ],
+   "certainHits": [
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Berry Chocolate Protein Shake",
+     "certain": true
+    },
+    {
+     "kind": "allergen",
+     "label": "dairy",
+     "matched": "protein powder (not plant based)",
+     "line": "Lactose-Free Chocolate Protein Powder: 33g (1 scoop)",
+     "certain": true
+    }
+   ],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": [
+    "Water: 240ml (1 cup)",
+    "Ice Cubes: 50g (as needed)"
+   ]
   }
  ],
  "clarkKent": [],
@@ -578,56 +1343,86 @@
     "appetizing": 4,
     "slotFit": 5,
     "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Could add a few ice cubes or extra banana for smoother texture, but otherwise solid."
-     }
-    ]
+    "issues": []
    },
    {
     "index": 1,
-    "realDish": 3,
-    "portions": 2,
-    "appetizing": 2,
-    "slotFit": 1,
-    "overall": 2,
+    "realDish": 1,
+    "portions": 1,
+    "appetizing": 1,
+    "slotFit": 2,
+    "overall": 1,
     "issues": [
      {
       "severity": "HIGH",
-      "text": "Not a protein shake as requested by the coach; it's a cold plate, directly conflicting with the stated preference."
+      "text": "270g (~9) raw egg whites poses salmonella/food-safety risk; raw egg whites shouldn't be consumed uncooked."
      },
      {
       "severity": "HIGH",
-      "text": "100g raw/liquid egg whites intended to be eaten uncooked is unsafe and unappetizing; egg whites need cooking."
+      "text": "9 raw egg whites is an absurd, unrealistic snack portion."
      },
      {
       "severity": "MEDIUM",
-      "text": "Combined protein from turkey (100g) + egg whites (100g) is well above the 30g target, skewing macros."
+      "text": "Doesn't match coach's explicit 'protein shakes' request."
      },
      {
       "severity": "LOW",
-      "text": "Apple adds extra carbs beyond the 15g target, though not egregious."
+      "text": "Combination (raw egg whites, apple, almonds) isn't a coherent, appetizing dish."
      }
     ]
    },
    {
     "index": 2,
-    "realDish": 4,
-    "portions": 4,
-    "appetizing": 4,
+    "realDish": 2,
+    "portions": 3,
+    "appetizing": 2,
     "slotFit": 2,
-    "overall": 3,
+    "overall": 2,
     "issues": [
      {
-      "severity": "HIGH",
-      "text": "Does not meet the coach's explicit request for protein shakes."
+      "severity": "MEDIUM",
+      "text": "Turkey, apple and olive oil drizzle is an odd, unappetizing combination, not a real recognizable dish."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "Ignores coach's 'protein shakes' request."
      },
      {
       "severity": "LOW",
-      "text": "Rice cakes plus avocado could use a pinch of salt or lemon for more flavor, but overall acceptable as a snack."
+      "text": "130g deli turkey is a heavy, meal-sized portion for a snack."
      }
     ]
+   },
+   {
+    "index": 3,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "150g tuna (~5.3oz) is a large protein portion for a single snack."
+     },
+     {
+      "severity": "LOW",
+      "text": "Doesn't align with coach's 'protein shakes' request."
+     },
+     {
+      "severity": "LOW",
+      "text": "Plain tuna with minimal seasoning (just mayo) is fairly bland."
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
    }
   ]
  }

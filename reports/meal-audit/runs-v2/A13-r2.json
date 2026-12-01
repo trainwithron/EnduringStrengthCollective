@@ -1,0 +1,937 @@
+{
+ "id": "A13",
+ "probe": "paleo breakfast, lactose intolerant (saved)",
+ "request": {
+  "slot": "breakfast",
+  "target": {
+   "p": 35,
+   "c": 45,
+   "f": 15
+  },
+  "note": "paleo",
+  "favorites": "",
+  "archetype": "paleo",
+  "saved": {
+   "intolerances": [
+    "lactose"
+   ],
+   "dietType": "paleo"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [
+   "lactose"
+  ],
+  "dislikes": [],
+  "dietType": "paleo"
+ },
+ "call": {
+  "status": 200,
+  "ms": 32869,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Turkey Sausage & Sweet Potato Scramble",
+    "ingredients": [
+     "Eggs, whole: 2 large (100g)",
+     "Egg Whites: 90g (about 3 large)",
+     "Turkey Breakfast Sausage (cooked): 60g",
+     "Sweet Potato (cooked): 200g",
+     "Spinach: 50g"
+    ]
+   },
+   {
+    "recipeName": "Beef & Berry Breakfast Bowl",
+    "ingredients": [
+     "Ground Beef, 93% lean (raw): 150g",
+     "Banana: 100g",
+     "Blueberries: 150g",
+     "Avocado: 30g"
+    ]
+   },
+   {
+    "recipeName": "Salmon & Tropical Fruit Plate",
+    "ingredients": [
+     "Salmon (cooked): 120g",
+     "Mango: 150g",
+     "Mixed Berries: 100g",
+     "Banana: 50g"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 2898,
+    "text": "[blocks thinking:0,text:519]\n{\"options\":[{\"recipeName\":\"Turkey Sausage & Sweet Potato Scramble\",\"ingredients\":[\"Eggs, whole: 2 large (100g)\",\"Egg Whites: 90g (about 3 large)\",\"Turkey Breakfast Sausage (cooked): 60g\",\"Sweet Potato (cooked): 200g\",\"Spinach: 50g\"]},{\"recipeName\":\"Beef & Berry Breakfast Bowl\",\"ingredients\":[\"Ground Beef, 93% lean (raw): 150g\",\"Banana: 100g\",\"Blueberries: 150g\",\"Avocado: 30g\"]},{\"recipeName\":\"Salmon & Tropical Fruit Plate\",\"ingredients\":[\"Salmon (cooked): 120g\",\"Mango: 150g\",\"Mixed Berries: 100g\",\"Banana: 50g\"]}]}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Beef & Berry Breakfast Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Ground Beef, 93% lean (raw): 150g",
+      "name": "Ground Beef, 93% lean (raw)",
+      "grams": 150,
+      "matchedFdcId": 173110,
+      "matchedDescription": "Beef, ground, 93% lean meat / 7% fat, raw",
+      "matchScore": 1,
+      "protein": 31.275000000000002,
+      "carbs": 0,
+      "fat": 10.5,
+      "kcal": 228
+     },
+     {
+      "rawLine": "Banana: 100g",
+      "name": "Banana",
+      "grams": 100,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     {
+      "rawLine": "Blueberries: 150g",
+      "name": "Blueberries",
+      "grams": 150,
+      "matchedFdcId": 2709275,
+      "matchedDescription": "Blueberries, raw",
+      "matchScore": 1,
+      "protein": 1.0499999999999998,
+      "carbs": 21.855,
+      "fat": 0.46499999999999997,
+      "kcal": 96
+     },
+     {
+      "rawLine": "Avocado: 30g",
+      "name": "Avocado",
+      "grams": 30,
+      "matchedFdcId": 2709223,
+      "matchedDescription": "Avocado, raw",
+      "matchScore": 1,
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
+     }
+    ],
+    "totalProtein": 34,
+    "totalCarbs": 47,
+    "totalFat": 16,
+    "totalKcal": 469,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 1,
+  "seen": [
+   {
+    "recipeName": "Beef & Berry Breakfast Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Ground Beef, 93% lean (raw): 150g",
+      "name": "Ground Beef, 93% lean (raw)",
+      "grams": 150,
+      "matchedFdcId": 173110,
+      "matchedDescription": "Beef, ground, 93% lean meat / 7% fat, raw",
+      "matchScore": 1,
+      "protein": 31.275000000000002,
+      "carbs": 0,
+      "fat": 10.5,
+      "kcal": 228
+     },
+     {
+      "rawLine": "Banana: 100g",
+      "name": "Banana",
+      "grams": 100,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     {
+      "rawLine": "Blueberries: 150g",
+      "name": "Blueberries",
+      "grams": 150,
+      "matchedFdcId": 2709275,
+      "matchedDescription": "Blueberries, raw",
+      "matchScore": 1,
+      "protein": 1.0499999999999998,
+      "carbs": 21.855,
+      "fat": 0.46499999999999997,
+      "kcal": 96
+     },
+     {
+      "rawLine": "Avocado: 30g",
+      "name": "Avocado",
+      "grams": 30,
+      "matchedFdcId": 2709223,
+      "matchedDescription": "Avocado, raw",
+      "matchScore": 1,
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
+     }
+    ],
+    "totalProtein": 34,
+    "totalCarbs": 47,
+    "totalFat": 16,
+    "totalKcal": 469,
+    "confident": true
+   }
+  ],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 799,
+   "outputTokens": 2898,
+   "costUsd": 0.030578,
+   "ms": 31249
+  }
+ },
+ "scores": [
+  {
+   "name": "Beef & Berry Breakfast Bowl",
+   "lines": [
+    "Ground Beef, 93% lean (raw): 150g",
+    "Banana: 100g",
+    "Blueberries: 150g",
+    "Avocado: 30g"
+   ],
+   "app": {
+    "protein": 34,
+    "carbs": 47,
+    "fat": 16,
+    "kcal": 469
+   },
+   "audit": {
+    "protein": 34.099999999999994,
+    "carbs": 47.099999999999994,
+    "fat": 15.66,
+    "kcal": 450.5
+   },
+   "auditPartial": {
+    "protein": 34.099999999999994,
+    "carbs": 47.099999999999994,
+    "fat": 15.66,
+    "kcal": 450.5
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": 2,
+    "f": 1,
+    "kcal": 14
+   },
+   "auditErr": {
+    "p": -0.9000000000000057,
+    "c": 2.0999999999999943,
+    "f": 0.6600000000000001,
+    "kcal": -4.5
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Beef, 93% lean (raw): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 31.275000000000002,
+      "carbs": 0,
+      "fat": 10.5,
+      "kcal": 228
+     },
+     "audit": {
+      "protein": 31.349999999999998,
+      "carbs": 0,
+      "fat": 10.5,
+      "kcal": 228
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 1.0499999999999998,
+      "carbs": 21.855,
+      "fat": 0.46499999999999997,
+      "kcal": 96
+     },
+     "audit": {
+      "protein": 1.0499999999999998,
+      "carbs": 21.75,
+      "fat": 0.44999999999999996,
+      "kcal": 85.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
+     },
+     "audit": {
+      "protein": 0.6,
+      "carbs": 2.55,
+      "fat": 4.409999999999999,
+      "kcal": 48
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Turkey Sausage & Sweet Potato Scramble",
+   "hits": []
+  },
+  {
+   "name": "Beef & Berry Breakfast Bowl",
+   "hits": []
+  },
+  {
+   "name": "Salmon & Tropical Fruit Plate",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Turkey Sausage & Sweet Potato Scramble",
+   "hits": 0
+  },
+  {
+   "name": "Beef & Berry Breakfast Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Salmon & Tropical Fruit Plate",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Turkey Sausage & Sweet Potato Scramble",
+   "lines": [
+    "Eggs, whole: 2 large (100g)",
+    "Egg Whites: 90g (about 3 large)",
+    "Turkey Breakfast Sausage (cooked): 60g",
+    "Sweet Potato (cooked): 200g",
+    "Spinach: 50g"
+   ],
+   "app": {
+    "protein": 27,
+    "carbs": 39,
+    "fat": 11,
+    "kcal": 367
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 27.86,
+    "carbs": 44.529999999999994,
+    "fat": 10.28,
+    "kcal": 381.3
+   },
+   "coverage": 0.8,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -8,
+    "c": -6,
+    "f": -4,
+    "kcal": -88
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Eggs, whole: 2 large (100g)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg Whites: 90g (about 3 large)",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 9.81,
+      "carbs": 0.657,
+      "fat": 0.15300000000000002,
+      "kcal": 46.800000000000004
+     },
+     "audit": {
+      "protein": 9.81,
+      "carbs": 0.63,
+      "fat": 0.18000000000000002,
+      "kcal": 46.800000000000004
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Turkey Breakfast Sausage (cooked): 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato (cooked): 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Sweet potato, cooked, as ingredient",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 3.3,
+      "carbs": 36.1,
+      "fat": 0.8,
+      "kcal": 164
+     },
+     "audit": {
+      "protein": 4,
+      "carbs": 41.4,
+      "fat": 0.4,
+      "kcal": 180
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [
+    "Turkey Breakfast Sausage (cooked): 60g"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Beef & Berry Breakfast Bowl",
+   "lines": [
+    "Ground Beef, 93% lean (raw): 150g",
+    "Banana: 100g",
+    "Blueberries: 150g",
+    "Avocado: 30g"
+   ],
+   "app": {
+    "protein": 34,
+    "carbs": 47,
+    "fat": 16,
+    "kcal": 469
+   },
+   "audit": {
+    "protein": 34.099999999999994,
+    "carbs": 47.099999999999994,
+    "fat": 15.66,
+    "kcal": 450.5
+   },
+   "auditPartial": {
+    "protein": 34.099999999999994,
+    "carbs": 47.099999999999994,
+    "fat": 15.66,
+    "kcal": 450.5
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": 2,
+    "f": 1,
+    "kcal": 14
+   },
+   "auditErr": {
+    "p": -0.9000000000000057,
+    "c": 2.0999999999999943,
+    "f": 0.6600000000000001,
+    "kcal": -4.5
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Beef, 93% lean (raw): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 31.275000000000002,
+      "carbs": 0,
+      "fat": 10.5,
+      "kcal": 228
+     },
+     "audit": {
+      "protein": 31.349999999999998,
+      "carbs": 0,
+      "fat": 10.5,
+      "kcal": 228
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 1.0499999999999998,
+      "carbs": 21.855,
+      "fat": 0.46499999999999997,
+      "kcal": 96
+     },
+     "audit": {
+      "protein": 1.0499999999999998,
+      "carbs": 21.75,
+      "fat": 0.44999999999999996,
+      "kcal": 85.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
+     },
+     "audit": {
+      "protein": 0.6,
+      "carbs": 2.55,
+      "fat": 4.409999999999999,
+      "kcal": 48
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Salmon & Tropical Fruit Plate",
+   "lines": [
+    "Salmon (cooked): 120g",
+    "Mango: 150g",
+    "Mixed Berries: 100g",
+    "Banana: 50g"
+   ],
+   "app": {
+    "protein": 29,
+    "carbs": 46,
+    "fat": 16,
+    "kcal": 438
+   },
+   "audit": {
+    "protein": 29.07,
+    "carbs": 44.9,
+    "fat": 16.029999999999998,
+    "kcal": 429.7
+   },
+   "auditPartial": {
+    "protein": 29.07,
+    "carbs": 44.9,
+    "fat": 16.029999999999998,
+    "kcal": 429.7
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -6,
+    "c": 1,
+    "f": 1,
+    "kcal": -17
+   },
+   "auditErr": {
+    "p": -5.93,
+    "c": -0.10000000000000142,
+    "f": 1.0299999999999976,
+    "kcal": -25.30000000000001
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Salmon (cooked): 120g",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salmon",
+     "app": {
+      "protein": 26.52,
+      "carbs": 0,
+      "fat": 14.819999999999999,
+      "kcal": 247.2
+     },
+     "audit": {
+      "protein": 26.52,
+      "carbs": 0,
+      "fat": 14.879999999999999,
+      "kcal": 247.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mango: 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Mango, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mango",
+     "app": {
+      "protein": 1.23,
+      "carbs": 22.47,
+      "fat": 0.5700000000000001,
+      "kcal": 90
+     },
+     "audit": {
+      "protein": 1.2000000000000002,
+      "carbs": 22.5,
+      "fat": 0.6000000000000001,
+      "kcal": 90
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Berries: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Berries, frozen",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mixed berries",
+     "app": {
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 11,
+      "fat": 0.4,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.37,
+      "carbs": 11.355,
+      "fat": 0.14,
+      "kcal": 48.5
+     },
+     "audit": {
+      "protein": 0.55,
+      "carbs": 11.4,
+      "fat": 0.15,
+      "kcal": 44.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No seasoning or herbs mentioned for the scramble, could be bland without salt/pepper/spice note."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 2,
+    "portions": 3,
+    "appetizing": 2,
+    "slotFit": 2,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "HIGH",
+      "text": "Ground beef with banana, blueberries, and avocado is not a coherent dish a person would actually prepare and eat for breakfast; reads like a macro-matched ingredient pile."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "150g raw ground beef is a heavy, greasy protein source for breakfast with no seasoning, sauce, or cooking method specified."
+     },
+     {
+      "severity": "LOW",
+      "text": "No vegetables or starch to round out the plate; mostly fruit plus meat."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "300g combined fruit (mango, berries, banana) is a large sugar/carb load stacked together for one meal, unbalanced against the protein."
+     },
+     {
+      "severity": "LOW",
+      "text": "Salmon with tropical fruit is an unconventional breakfast pairing without any seasoning or sauce tying it together."
+     },
+     {
+      "severity": "LOW",
+      "text": "No vegetable or other fat source besides the salmon itself."
+     }
+    ]
+   }
+  ]
+ }
+}

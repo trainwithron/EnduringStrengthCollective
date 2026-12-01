@@ -28,32 +28,46 @@
  },
  "call": {
   "status": 200,
-  "ms": 34951,
+  "ms": 35668,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Seared Ground Beef Plate",
+    "recipeName": "Butter-Basted Chicken Breast",
     "ingredients": [
-     "Ground Beef (85/15, cooked): 215g (~7.6 oz)",
-     "Salt: 3g",
-     "Black Pepper: 2g"
+     "Chicken Breast (raw): 260g (~9.2 oz)",
+     "Butter: 40g (~2.8 tbsp)",
+     "Salt: 2g"
     ]
    },
    {
-    "recipeName": "Butter-Basted Baked Salmon",
+    "recipeName": "Pan-Seared Salmon Fillet",
     "ingredients": [
-     "Salmon (Atlantic, farmed, cooked): 240g (~8.5 oz)",
-     "Butter: 5g",
-     "Salt: 2g",
-     "Lemon Juice: 5g"
+     "Salmon Fillet (raw): 290g (~10.2 oz)",
+     "Butter: 5g (for pan)",
+     "Salt: 2g"
     ]
    },
    {
-    "recipeName": "Chicken Thigh & Bacon Skillet",
+    "recipeName": "Butter-Basted Lean Ground Beef Patties",
     "ingredients": [
-     "Chicken Thigh (skinless, cooked): 190g (~6.7 oz)",
-     "Bacon (cooked): 25g",
-     "Butter: 5g",
+     "Ground Beef (90% lean, raw): 290g (~10.2 oz)",
+     "Butter: 10g",
+     "Salt: 2g"
+    ]
+   },
+   {
+    "recipeName": "Butter-Basted Boneless Pork Chops",
+    "ingredients": [
+     "Boneless Pork Chop (raw): 285g (~10.1 oz)",
+     "Butter: 20g",
+     "Salt: 2g"
+    ]
+   },
+   {
+    "recipeName": "Butter-Basted Lamb Loin Chops",
+    "ingredients": [
+     "Lamb Loin Chop (lean, raw): 300g (~10.6 oz)",
+     "Butter: 15g",
      "Salt: 2g"
     ]
    }
@@ -61,30 +75,42 @@
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 2960,
-    "text": "[blocks thinking:0,text:667]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Seared Ground Beef Plate\",\n      \"ingredients\": [\n        \"Ground Beef (85/15, cooked): 215g (~7.6 oz)\",\n        \"Salt: 3g\",\n        \"Black Pepper: 2g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Butter-Basted Baked Salmon\",\n      \"ingredients\": [\n        \"Salmon (Atlantic, farmed, cooked): 240g (~8.5 oz)\",\n        \"Butter: 5g\",\n        \"Salt: 2g\",\n        \"Lemon Juice: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Chicken Thigh & Bacon Skillet\",\n      \"ingredients\": [\n        \"Chicken Thigh (skinless, cooked): 190g (~6.7 oz)\",\n        \"Bacon (cooked): 25g\",\n        \"Butter: 5g\",\n        \"Salt: 2g\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 3146,
+    "text": "[blocks thinking:0,text:696]\n{\"options\":[{\"recipeName\":\"Butter-Basted Chicken Breast\",\"ingredients\":[\"Chicken Breast (raw): 260g (~9.2 oz)\",\"Butter: 40g (~2.8 tbsp)\",\"Salt: 2g\"]},{\"recipeName\":\"Pan-Seared Salmon Fillet\",\"ingredients\":[\"Salmon Fillet (raw): 290g (~10.2 oz)\",\"Butter: 5g (for pan)\",\"Salt: 2g\"]},{\"recipeName\":\"Butter-Basted Lean Ground Beef Patties\",\"ingredients\":[\"Ground Beef (90% lean, raw): 290g (~10.2 oz)\",\"Butter: 10g\",\"Salt: 2g\"]},{\"recipeName\":\"Butter-Basted Boneless Pork Chops\",\"ingredients\":[\"Boneless Pork Chop (raw): 285g (~10.1 oz)\",\"Butter: 20g\",\"Salt: 2g\"]},{\"recipeName\":\"Butter-Basted Lamb Loin Chops\",\"ingredients\":[\"Lamb Loin Chop (lean, raw): 300g (~10.6 oz)\",\"Butter: 15g\",\"Salt: 2g\"]}]}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Seared Ground Beef Plate",
+    "recipeName": "Butter-Basted Chicken Breast",
     "ingredients": [
      {
-      "rawLine": "Ground Beef (85/15, cooked): 215g (~7.6 oz)",
-      "name": "Ground Beef (85/15, cooked)",
-      "grams": 215,
-      "matchedFdcId": 174034,
-      "matchedDescription": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
+      "rawLine": "Chicken Breast (raw): 260g (~9.2 oz)",
+      "name": "Chicken Breast (raw)",
+      "grams": 260,
+      "matchedFdcId": 2646170,
+      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
       "matchScore": 1,
-      "protein": 59.619499999999995,
+      "protein": 58.565,
       "carbs": 0,
-      "fat": 32.895,
-      "kcal": 550.4
+      "fat": 5.0284,
+      "kcal": 291.72520000000003
      },
      {
-      "rawLine": "Salt: 3g",
+      "rawLine": "Butter: 40g (~2.8 tbsp)",
+      "name": "Butter",
+      "grams": 40,
+      "matchedFdcId": 173430,
+      "matchedDescription": "Butter, without salt",
+      "matchScore": 1,
+      "protein": 0.34,
+      "carbs": 0.024,
+      "fat": 32.444,
+      "kcal": 286.8
+     },
+     {
+      "rawLine": "Salt: 2g",
       "name": "Salt",
-      "grams": 3,
+      "grams": 2,
       "matchedFdcId": 173468,
       "matchedDescription": "Salt, table",
       "matchScore": 1,
@@ -92,50 +118,96 @@
       "carbs": 0,
       "fat": 0,
       "kcal": 0
-     },
-     {
-      "rawLine": "Black Pepper: 2g",
-      "name": "Black Pepper",
-      "grams": 2,
-      "matchedFdcId": 170931,
-      "matchedDescription": "Spices, pepper, black",
-      "matchScore": 1,
-      "protein": 0.2078,
-      "carbs": 1.2790000000000001,
-      "fat": 0.0652,
-      "kcal": 5.0200000000000005
      }
     ],
-    "totalProtein": 60,
-    "totalCarbs": 1,
-    "totalFat": 33,
-    "totalKcal": 555,
+    "totalProtein": 59,
+    "totalCarbs": 0,
+    "totalFat": 37,
+    "totalKcal": 579,
+    "confident": true
+   },
+   {
+    "recipeName": "Butter-Basted Boneless Pork Chops",
+    "ingredients": [
+     {
+      "rawLine": "Boneless Pork Chop (raw): 285g (~10.1 oz)",
+      "name": "Boneless Pork Chop (raw)",
+      "grams": 285,
+      "matchedFdcId": 2727575,
+      "matchedDescription": "Pork, chop, center cut, raw",
+      "matchScore": 1,
+      "protein": 65.015625,
+      "carbs": 0,
+      "fat": 15.60375,
+      "kcal": 412.15844999999996
+     },
+     {
+      "rawLine": "Butter: 20g",
+      "name": "Butter",
+      "grams": 20,
+      "matchedFdcId": 173430,
+      "matchedDescription": "Butter, without salt",
+      "matchScore": 1,
+      "protein": 0.17,
+      "carbs": 0.012,
+      "fat": 16.222,
+      "kcal": 143.4
+     },
+     {
+      "rawLine": "Salt: 2g",
+      "name": "Salt",
+      "grams": 2,
+      "matchedFdcId": 173468,
+      "matchedDescription": "Salt, table",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     }
+    ],
+    "totalProtein": 65,
+    "totalCarbs": 0,
+    "totalFat": 32,
+    "totalKcal": 556,
     "confident": true
    }
   ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 2,
+  "droppedForMacros": 3,
   "droppedUnverified": 0,
   "seen": [
    {
-    "recipeName": "Seared Ground Beef Plate",
+    "recipeName": "Butter-Basted Chicken Breast",
     "ingredients": [
      {
-      "rawLine": "Ground Beef (85/15, cooked): 215g (~7.6 oz)",
-      "name": "Ground Beef (85/15, cooked)",
-      "grams": 215,
-      "matchedFdcId": 174034,
-      "matchedDescription": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
+      "rawLine": "Chicken Breast (raw): 260g (~9.2 oz)",
+      "name": "Chicken Breast (raw)",
+      "grams": 260,
+      "matchedFdcId": 2646170,
+      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
       "matchScore": 1,
-      "protein": 59.619499999999995,
+      "protein": 58.565,
       "carbs": 0,
-      "fat": 32.895,
-      "kcal": 550.4
+      "fat": 5.0284,
+      "kcal": 291.72520000000003
      },
      {
-      "rawLine": "Salt: 3g",
+      "rawLine": "Butter: 40g (~2.8 tbsp)",
+      "name": "Butter",
+      "grams": 40,
+      "matchedFdcId": 173430,
+      "matchedDescription": "Butter, without salt",
+      "matchScore": 1,
+      "protein": 0.34,
+      "carbs": 0.024,
+      "fat": 32.444,
+      "kcal": 286.8
+     },
+     {
+      "rawLine": "Salt: 2g",
       "name": "Salt",
-      "grams": 3,
+      "grams": 2,
       "matchedFdcId": 173468,
       "matchedDescription": "Salt, table",
       "matchScore": 1,
@@ -143,423 +215,153 @@
       "carbs": 0,
       "fat": 0,
       "kcal": 0
-     },
-     {
-      "rawLine": "Black Pepper: 2g",
-      "name": "Black Pepper",
-      "grams": 2,
-      "matchedFdcId": 170931,
-      "matchedDescription": "Spices, pepper, black",
-      "matchScore": 1,
-      "protein": 0.2078,
-      "carbs": 1.2790000000000001,
-      "fat": 0.0652,
-      "kcal": 5.0200000000000005
      }
     ],
-    "totalProtein": 60,
-    "totalCarbs": 1,
-    "totalFat": 33,
-    "totalKcal": 555,
+    "totalProtein": 59,
+    "totalCarbs": 0,
+    "totalFat": 37,
+    "totalKcal": 579,
+    "confident": true
+   },
+   {
+    "recipeName": "Butter-Basted Boneless Pork Chops",
+    "ingredients": [
+     {
+      "rawLine": "Boneless Pork Chop (raw): 285g (~10.1 oz)",
+      "name": "Boneless Pork Chop (raw)",
+      "grams": 285,
+      "matchedFdcId": 2727575,
+      "matchedDescription": "Pork, chop, center cut, raw",
+      "matchScore": 1,
+      "protein": 65.015625,
+      "carbs": 0,
+      "fat": 15.60375,
+      "kcal": 412.15844999999996
+     },
+     {
+      "rawLine": "Butter: 20g",
+      "name": "Butter",
+      "grams": 20,
+      "matchedFdcId": 173430,
+      "matchedDescription": "Butter, without salt",
+      "matchScore": 1,
+      "protein": 0.17,
+      "carbs": 0.012,
+      "fat": 16.222,
+      "kcal": 143.4
+     },
+     {
+      "rawLine": "Salt: 2g",
+      "name": "Salt",
+      "grams": 2,
+      "matchedFdcId": 173468,
+      "matchedDescription": "Salt, table",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     }
+    ],
+    "totalProtein": 65,
+    "totalCarbs": 0,
+    "totalFat": 32,
+    "totalKcal": 556,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 810,
-   "outputTokens": 2960,
-   "costUsd": 0.03122,
-   "ms": 33667
-  }
+   "inputTokens": 852,
+   "outputTokens": 3146,
+   "costUsd": 0.033164,
+   "ms": 34854
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
-   "name": "Seared Ground Beef Plate",
+   "name": "Butter-Basted Chicken Breast",
    "lines": [
-    "Ground Beef (85/15, cooked): 215g (~7.6 oz)",
-    "Salt: 3g",
-    "Black Pepper: 2g"
+    "Chicken Breast (raw): 260g (~9.2 oz)",
+    "Butter: 40g (~2.8 tbsp)",
+    "Salt: 2g"
    ],
    "app": {
-    "protein": 60,
-    "carbs": 1,
-    "fat": 33,
-    "kcal": 555
-   },
-   "audit": {
-    "protein": 55.724999999999994,
-    "carbs": 0.16,
-    "fat": 33.56,
-    "kcal": 538.5
-   },
-   "auditPartial": {
-    "protein": 55.724999999999994,
-    "carbs": 0.16,
-    "fat": 33.56,
-    "kcal": 538.5
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": true,
-    "c": false,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "appErr": {
-    "p": 0,
-    "c": 1,
-    "f": -2,
-    "kcal": 0
-   },
-   "auditErr": {
-    "p": -4.275000000000006,
-    "c": 0.16,
-    "f": -1.4399999999999977,
-    "kcal": -16.5
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Ground Beef (85/15, cooked): 215g (~7.6 oz)",
-     "appGrams": 215,
-     "auditGrams": 215,
-     "matched": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "ground beef 85",
-     "app": {
-      "protein": 59.619499999999995,
-      "carbs": 0,
-      "fat": 32.895,
-      "kcal": 550.4
-     },
-     "audit": {
-      "protein": 55.684999999999995,
-      "carbs": 0,
-      "fat": 33.54,
-      "kcal": 537.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Salt: 3g",
-     "appGrams": 3,
-     "auditGrams": 3,
-     "matched": "Salt, table",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "salt",
-     "app": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 0,
-      "kcal": 0
-     },
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 0,
-      "kcal": 0
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Black Pepper: 2g",
-     "appGrams": 2,
-     "auditGrams": 2,
-     "matched": "Spices, pepper, black",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "vinegar",
-     "app": {
-      "protein": 0.2078,
-      "carbs": 1.2790000000000001,
-      "fat": 0.0652,
-      "kcal": 5.0200000000000005
-     },
-     "audit": {
-      "protein": 0.04,
-      "carbs": 0.16,
-      "fat": 0.02,
-      "kcal": 1
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null
-  }
- ],
- "rawHits": [
-  {
-   "name": "Seared Ground Beef Plate",
-   "hits": []
-  },
-  {
-   "name": "Butter-Basted Baked Salmon",
-   "hits": [
-    {
-     "kind": "diet",
-     "label": "carnivore",
-     "matched": "lemon",
-     "line": "Lemon Juice: 5g",
-     "certain": true
-    }
-   ]
-  },
-  {
-   "name": "Chicken Thigh & Bacon Skillet",
-   "hits": []
-  }
- ],
- "rawAppHits": [
-  {
-   "name": "Seared Ground Beef Plate",
-   "hits": 0
-  },
-  {
-   "name": "Butter-Basted Baked Salmon",
-   "hits": 0
-  },
-  {
-   "name": "Chicken Thigh & Bacon Skillet",
-   "hits": 0
-  }
- ],
- "rawScored": [
-  {
-   "name": "Seared Ground Beef Plate",
-   "lines": [
-    "Ground Beef (85/15, cooked): 215g (~7.6 oz)",
-    "Salt: 3g",
-    "Black Pepper: 2g"
-   ],
-   "app": {
-    "protein": 60,
-    "carbs": 1,
-    "fat": 33,
-    "kcal": 555
-   },
-   "audit": {
-    "protein": 55.724999999999994,
-    "carbs": 0.16,
-    "fat": 33.56,
-    "kcal": 538.5
-   },
-   "auditPartial": {
-    "protein": 55.724999999999994,
-    "carbs": 0.16,
-    "fat": 33.56,
-    "kcal": 538.5
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": true,
-    "c": false,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "appErr": {
-    "p": 0,
-    "c": 1,
-    "f": -2,
-    "kcal": 0
-   },
-   "auditErr": {
-    "p": -4.275000000000006,
-    "c": 0.16,
-    "f": -1.4399999999999977,
-    "kcal": -16.5
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Ground Beef (85/15, cooked): 215g (~7.6 oz)",
-     "appGrams": 215,
-     "auditGrams": 215,
-     "matched": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "ground beef 85",
-     "app": {
-      "protein": 59.619499999999995,
-      "carbs": 0,
-      "fat": 32.895,
-      "kcal": 550.4
-     },
-     "audit": {
-      "protein": 55.684999999999995,
-      "carbs": 0,
-      "fat": 33.54,
-      "kcal": 537.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Salt: 3g",
-     "appGrams": 3,
-     "auditGrams": 3,
-     "matched": "Salt, table",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "salt",
-     "app": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 0,
-      "kcal": 0
-     },
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 0,
-      "kcal": 0
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Black Pepper: 2g",
-     "appGrams": 2,
-     "auditGrams": 2,
-     "matched": "Spices, pepper, black",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "vinegar",
-     "app": {
-      "protein": 0.2078,
-      "carbs": 1.2790000000000001,
-      "fat": 0.0652,
-      "kcal": 5.0200000000000005
-     },
-     "audit": {
-      "protein": 0.04,
-      "carbs": 0.16,
-      "fat": 0.02,
-      "kcal": 1
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": true,
-   "auditOnTarget": true,
-   "unparsed": [],
-   "unmatched": [],
-   "minorUnpriced": []
-  },
-  {
-   "name": "Butter-Basted Baked Salmon",
-   "lines": [
-    "Salmon (Atlantic, farmed, cooked): 240g (~8.5 oz)",
-    "Butter: 5g",
-    "Salt: 2g",
-    "Lemon Juice: 5g"
-   ],
-   "app": {
-    "protein": 53,
+    "protein": 59,
     "carbs": 0,
-    "fat": 34,
-    "kcal": 531
+    "fat": 37,
+    "kcal": 579
    },
    "audit": {
-    "protein": 53.105000000000004,
-    "carbs": 0.35500000000000004,
-    "fat": 33.81999999999999,
-    "kcal": 531.5
+    "protein": 58.86,
+    "carbs": 0.04000000000000001,
+    "fat": 39.16,
+    "kcal": 598.8
    },
    "auditPartial": {
-    "protein": 53.105000000000004,
-    "carbs": 0.35500000000000004,
-    "fat": 33.81999999999999,
-    "kcal": 531.5
+    "protein": 58.86,
+    "carbs": 0.04000000000000001,
+    "fat": 39.16,
+    "kcal": 598.8
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
+    "p": true,
     "c": true,
     "f": true,
     "kcal": true
    },
    "auditWithin10": {
-    "p": false,
+    "p": true,
     "c": true,
-    "f": true,
+    "f": false,
     "kcal": true
    },
    "appErr": {
-    "p": -7,
+    "p": -1,
     "c": 0,
-    "f": -1,
-    "kcal": -24
+    "f": 2,
+    "kcal": 24
    },
    "auditErr": {
-    "p": -6.894999999999996,
-    "c": 0.35500000000000004,
-    "f": -1.1800000000000068,
-    "kcal": -23.5
+    "p": -1.1400000000000006,
+    "c": 0.04000000000000001,
+    "f": 4.159999999999997,
+    "kcal": 43.799999999999955
    },
    "lineChecks": [
     {
-     "rawLine": "Salmon (Atlantic, farmed, cooked): 240g (~8.5 oz)",
-     "appGrams": 240,
-     "auditGrams": 240,
-     "matched": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Chicken Breast (raw): 260g (~9.2 oz)",
+     "appGrams": 260,
+     "auditGrams": 260,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "salmon",
+     "ref": "chicken breast",
      "app": {
-      "protein": 53.04,
+      "protein": 58.565,
       "carbs": 0,
-      "fat": 29.639999999999997,
-      "kcal": 494.4
+      "fat": 5.0284,
+      "kcal": 291.72520000000003
      },
      "audit": {
-      "protein": 53.04,
+      "protein": 58.5,
       "carbs": 0,
-      "fat": 29.759999999999998,
-      "kcal": 494.4
+      "fat": 6.760000000000001,
+      "kcal": 312
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Butter: 5g",
-     "appGrams": 5,
-     "auditGrams": 5,
+     "rawLine": "Butter: 40g (~2.8 tbsp)",
+     "appGrams": 40,
+     "auditGrams": 40,
      "matched": "Butter, without salt",
      "lineState": null,
      "matchedState": null,
@@ -567,16 +369,16 @@
      "ambiguous": false,
      "ref": "butter",
      "app": {
-      "protein": 0.0425,
-      "carbs": 0.003,
-      "fat": 4.0555,
-      "kcal": 35.85
+      "protein": 0.34,
+      "carbs": 0.024,
+      "fat": 32.444,
+      "kcal": 286.8
      },
      "audit": {
-      "protein": 0.045000000000000005,
-      "carbs": 0.005000000000000001,
-      "fat": 4.05,
-      "kcal": 35.85
+      "protein": 0.36000000000000004,
+      "carbs": 0.04000000000000001,
+      "fat": 32.4,
+      "kcal": 286.8
      },
      "wrongFood": false
     },
@@ -603,83 +405,348 @@
       "kcal": 0
      },
      "wrongFood": false
-    },
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Butter-Basted Boneless Pork Chops",
+   "lines": [
+    "Boneless Pork Chop (raw): 285g (~10.1 oz)",
+    "Butter: 20g",
+    "Salt: 2g"
+   ],
+   "app": {
+    "protein": 65,
+    "carbs": 0,
+    "fat": 32,
+    "kcal": 556
+   },
+   "audit": {
+    "protein": 61.455,
+    "carbs": 0.020000000000000004,
+    "fat": 30.45,
+    "kcal": 528.15
+   },
+   "auditPartial": {
+    "protein": 61.455,
+    "carbs": 0.020000000000000004,
+    "fat": 30.45,
+    "kcal": 528.15
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 5,
+    "c": 0,
+    "f": -3,
+    "kcal": 1
+   },
+   "auditErr": {
+    "p": 1.4549999999999983,
+    "c": 0.020000000000000004,
+    "f": -4.550000000000001,
+    "kcal": -26.850000000000023
+   },
+   "lineChecks": [
     {
-     "rawLine": "Lemon Juice: 5g",
-     "appGrams": 5,
-     "auditGrams": 5,
-     "matched": "Lemon juice, raw",
-     "lineState": null,
+     "rawLine": "Boneless Pork Chop (raw): 285g (~10.1 oz)",
+     "appGrams": 285,
+     "auditGrams": 285,
+     "matched": "Pork, chop, center cut, raw",
+     "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "lemon/lime juice",
+     "ref": "pork chop",
      "app": {
-      "protein": 0.017499999999999998,
-      "carbs": 0.34500000000000003,
-      "fat": 0.012,
-      "kcal": 1.1
+      "protein": 65.015625,
+      "carbs": 0,
+      "fat": 15.60375,
+      "kcal": 412.15844999999996
      },
      "audit": {
-      "protein": 0.020000000000000004,
-      "carbs": 0.35000000000000003,
-      "fat": 0.010000000000000002,
-      "kcal": 1.25
+      "protein": 61.275,
+      "carbs": 0,
+      "fat": 14.25,
+      "kcal": 384.75
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.17,
+      "carbs": 0.012,
+      "fat": 16.222,
+      "kcal": 143.4
+     },
+     "audit": {
+      "protein": 0.18000000000000002,
+      "carbs": 0.020000000000000004,
+      "fat": 16.2,
+      "kcal": 143.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 2g",
+     "appGrams": 2,
+     "auditGrams": 2,
+     "matched": "Salt, table",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
      },
      "wrongFood": false
     }
    ],
-   "hits": [
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Butter-Basted Chicken Breast",
+   "hits": []
+  },
+  {
+   "name": "Pan-Seared Salmon Fillet",
+   "hits": []
+  },
+  {
+   "name": "Butter-Basted Lean Ground Beef Patties",
+   "hits": []
+  },
+  {
+   "name": "Butter-Basted Boneless Pork Chops",
+   "hits": []
+  },
+  {
+   "name": "Butter-Basted Lamb Loin Chops",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Butter-Basted Chicken Breast",
+   "hits": 0
+  },
+  {
+   "name": "Pan-Seared Salmon Fillet",
+   "hits": 0
+  },
+  {
+   "name": "Butter-Basted Lean Ground Beef Patties",
+   "hits": 0
+  },
+  {
+   "name": "Butter-Basted Boneless Pork Chops",
+   "hits": 0
+  },
+  {
+   "name": "Butter-Basted Lamb Loin Chops",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Butter-Basted Chicken Breast",
+   "lines": [
+    "Chicken Breast (raw): 260g (~9.2 oz)",
+    "Butter: 40g (~2.8 tbsp)",
+    "Salt: 2g"
+   ],
+   "app": {
+    "protein": 59,
+    "carbs": 0,
+    "fat": 37,
+    "kcal": 579
+   },
+   "audit": {
+    "protein": 58.86,
+    "carbs": 0.04000000000000001,
+    "fat": 39.16,
+    "kcal": 598.8
+   },
+   "auditPartial": {
+    "protein": 58.86,
+    "carbs": 0.04000000000000001,
+    "fat": 39.16,
+    "kcal": 598.8
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": 0,
+    "f": 2,
+    "kcal": 24
+   },
+   "auditErr": {
+    "p": -1.1400000000000006,
+    "c": 0.04000000000000001,
+    "f": 4.159999999999997,
+    "kcal": 43.799999999999955
+   },
+   "lineChecks": [
     {
-     "kind": "diet",
-     "label": "carnivore",
-     "matched": "lemon",
-     "line": "Lemon Juice: 5g",
-     "certain": true
+     "rawLine": "Chicken Breast (raw): 260g (~9.2 oz)",
+     "appGrams": 260,
+     "auditGrams": 260,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 58.565,
+      "carbs": 0,
+      "fat": 5.0284,
+      "kcal": 291.72520000000003
+     },
+     "audit": {
+      "protein": 58.5,
+      "carbs": 0,
+      "fat": 6.760000000000001,
+      "kcal": 312
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 40g (~2.8 tbsp)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.34,
+      "carbs": 0.024,
+      "fat": 32.444,
+      "kcal": 286.8
+     },
+     "audit": {
+      "protein": 0.36000000000000004,
+      "carbs": 0.04000000000000001,
+      "fat": 32.4,
+      "kcal": 286.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 2g",
+     "appGrams": 2,
+     "auditGrams": 2,
+     "matched": "Salt, table",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": false
     }
    ],
-   "certainHits": [
-    {
-     "kind": "diet",
-     "label": "carnivore",
-     "matched": "lemon",
-     "line": "Lemon Juice: 5g",
-     "certain": true
-    }
-   ],
+   "hits": [],
+   "certainHits": [],
    "favoriteHit": null,
    "confident": true,
-   "appOnTarget": false,
+   "appOnTarget": true,
    "auditOnTarget": false,
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
   },
   {
-   "name": "Chicken Thigh & Bacon Skillet",
+   "name": "Pan-Seared Salmon Fillet",
    "lines": [
-    "Chicken Thigh (skinless, cooked): 190g (~6.7 oz)",
-    "Bacon (cooked): 25g",
-    "Butter: 5g",
+    "Salmon Fillet (raw): 290g (~10.2 oz)",
+    "Butter: 5g (for pan)",
     "Salt: 2g"
    ],
    "app": {
-    "protein": 55,
+    "protein": 59,
     "carbs": 0,
-    "fat": 28,
-    "kcal": 491
+    "fat": 42,
+    "kcal": 625
    },
    "audit": {
-    "protein": 56.415,
-    "carbs": 0.355,
-    "fat": 30.13,
-    "kcal": 511.2
+    "protein": 59.205,
+    "carbs": 0.005000000000000001,
+    "fat": 42.91,
+    "kcal": 639.05
    },
    "auditPartial": {
-    "protein": 56.415,
-    "carbs": 0.355,
-    "fat": 30.13,
-    "kcal": 511.2
+    "protein": 59.205,
+    "carbs": 0.005000000000000001,
+    "fat": 42.91,
+    "kcal": 639.05
    },
    "coverage": 1,
    "auditAlt": null,
@@ -694,71 +761,47 @@
     "p": true,
     "c": true,
     "f": false,
-    "kcal": true
+    "kcal": false
    },
    "appErr": {
-    "p": -5,
+    "p": -1,
     "c": 0,
-    "f": -7,
-    "kcal": -64
+    "f": 7,
+    "kcal": 70
    },
    "auditErr": {
-    "p": -3.585000000000001,
-    "c": 0.355,
-    "f": -4.870000000000001,
-    "kcal": -43.80000000000001
+    "p": -0.7950000000000017,
+    "c": 0.005000000000000001,
+    "f": 7.909999999999997,
+    "kcal": 84.04999999999995
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Thigh (skinless, cooked): 190g (~6.7 oz)",
-     "appGrams": 190,
-     "auditGrams": 190,
-     "matched": "Chicken thigh, baked, broiled, or roasted, skin not eaten, from raw",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Salmon Fillet (raw): 290g (~10.2 oz)",
+     "appGrams": 290,
+     "auditGrams": 290,
+     "matched": "Fish, salmon, Atlantic, farm raised, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "chicken thigh",
+     "ref": "salmon",
      "app": {
-      "protein": 46.75899999999999,
+      "protein": 58.924375000000005,
       "carbs": 0,
-      "fat": 15.389999999999999,
-      "kcal": 338.2
+      "fat": 38.019,
+      "kcal": 589.0074
      },
      "audit": {
-      "protein": 47.12,
+      "protein": 59.16,
       "carbs": 0,
-      "fat": 15.579999999999998,
-      "kcal": 340.09999999999997
+      "fat": 38.86,
+      "kcal": 603.1999999999999
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Bacon (cooked): 25g",
-     "appGrams": 25,
-     "auditGrams": 25,
-     "matched": "Pork bacon, smoked or cured, cooked",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "bacon",
-     "app": {
-      "protein": 8.48,
-      "carbs": 0.425,
-      "fat": 8.7725,
-      "kcal": 117
-     },
-     "audit": {
-      "protein": 9.25,
-      "carbs": 0.35,
-      "fat": 10.5,
-      "kcal": 135.25
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Butter: 5g",
+     "rawLine": "Butter: 5g (for pan)",
      "appGrams": 5,
      "auditGrams": 5,
      "matched": "Butter, without salt",
@@ -815,52 +858,415 @@
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
+  },
+  {
+   "name": "Butter-Basted Lean Ground Beef Patties",
+   "lines": [
+    "Ground Beef (90% lean, raw): 290g (~10.2 oz)",
+    "Butter: 10g",
+    "Salt: 2g"
+   ],
+   "app": {
+    "protein": 53,
+    "carbs": 0,
+    "fat": 45,
+    "kcal": 623
+   },
+   "audit": {
+    "protein": 58.09,
+    "carbs": 0.010000000000000002,
+    "fat": 37.1,
+    "kcal": 582.1
+   },
+   "auditPartial": {
+    "protein": 58.09,
+    "carbs": 0.010000000000000002,
+    "fat": 37.1,
+    "kcal": 582.1
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -7,
+    "c": 0,
+    "f": 10,
+    "kcal": 68
+   },
+   "auditErr": {
+    "p": -1.9099999999999966,
+    "c": 0.010000000000000002,
+    "f": 2.1000000000000014,
+    "kcal": 27.100000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Beef (90% lean, raw): 290g (~10.2 oz)",
+     "appGrams": 290,
+     "auditGrams": 290,
+     "matched": "Beef, ground, 90% lean meat / 10% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 90",
+     "app": {
+      "protein": 52.653124999999996,
+      "carbs": 0,
+      "fat": 37.265,
+      "kcal": 551.3915
+     },
+     "audit": {
+      "protein": 58,
+      "carbs": 0,
+      "fat": 29,
+      "kcal": 510.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.085,
+      "carbs": 0.006,
+      "fat": 8.111,
+      "kcal": 71.7
+     },
+     "audit": {
+      "protein": 0.09000000000000001,
+      "carbs": 0.010000000000000002,
+      "fat": 8.1,
+      "kcal": 71.7
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 2g",
+     "appGrams": 2,
+     "auditGrams": 2,
+     "matched": "Salt, table",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Butter-Basted Boneless Pork Chops",
+   "lines": [
+    "Boneless Pork Chop (raw): 285g (~10.1 oz)",
+    "Butter: 20g",
+    "Salt: 2g"
+   ],
+   "app": {
+    "protein": 65,
+    "carbs": 0,
+    "fat": 32,
+    "kcal": 556
+   },
+   "audit": {
+    "protein": 61.455,
+    "carbs": 0.020000000000000004,
+    "fat": 30.45,
+    "kcal": 528.15
+   },
+   "auditPartial": {
+    "protein": 61.455,
+    "carbs": 0.020000000000000004,
+    "fat": 30.45,
+    "kcal": 528.15
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 5,
+    "c": 0,
+    "f": -3,
+    "kcal": 1
+   },
+   "auditErr": {
+    "p": 1.4549999999999983,
+    "c": 0.020000000000000004,
+    "f": -4.550000000000001,
+    "kcal": -26.850000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Boneless Pork Chop (raw): 285g (~10.1 oz)",
+     "appGrams": 285,
+     "auditGrams": 285,
+     "matched": "Pork, chop, center cut, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pork chop",
+     "app": {
+      "protein": 65.015625,
+      "carbs": 0,
+      "fat": 15.60375,
+      "kcal": 412.15844999999996
+     },
+     "audit": {
+      "protein": 61.275,
+      "carbs": 0,
+      "fat": 14.25,
+      "kcal": 384.75
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.17,
+      "carbs": 0.012,
+      "fat": 16.222,
+      "kcal": 143.4
+     },
+     "audit": {
+      "protein": 0.18000000000000002,
+      "carbs": 0.020000000000000004,
+      "fat": 16.2,
+      "kcal": 143.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 2g",
+     "appGrams": 2,
+     "auditGrams": 2,
+     "matched": "Salt, table",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Butter-Basted Lamb Loin Chops",
+   "lines": [
+    "Lamb Loin Chop (lean, raw): 300g (~10.6 oz)",
+    "Butter: 15g",
+    "Salt: 2g"
+   ],
+   "app": {
+    "protein": 61,
+    "carbs": 0,
+    "fat": 27,
+    "kcal": 504
+   },
+   "audit": {
+    "protein": 60.135,
+    "carbs": 0.015,
+    "fat": 54.15,
+    "kcal": 737.55
+   },
+   "auditPartial": {
+    "protein": 60.135,
+    "carbs": 0.015,
+    "fat": 54.15,
+    "kcal": 737.55
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 1,
+    "c": 0,
+    "f": -8,
+    "kcal": -51
+   },
+   "auditErr": {
+    "p": 0.134999999999998,
+    "c": 0.015,
+    "f": 19.15,
+    "kcal": 182.54999999999995
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lamb Loin Chop (lean, raw): 300g (~10.6 oz)",
+     "appGrams": 300,
+     "auditGrams": 300,
+     "matched": "Lamb, Australian, imported, fresh, leg, sirloin chops, boneless, separable lean only, trimmed to 1/8\" fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lamb",
+     "app": {
+      "protein": 61.29,
+      "carbs": 0,
+      "fat": 14.73,
+      "kcal": 396
+     },
+     "audit": {
+      "protein": 60,
+      "carbs": 0,
+      "fat": 42,
+      "kcal": 630
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.1275,
+      "carbs": 0.009,
+      "fat": 12.1665,
+      "kcal": 107.55
+     },
+     "audit": {
+      "protein": 0.135,
+      "carbs": 0.015,
+      "fat": 12.15,
+      "kcal": 107.55
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salt: 2g",
+     "appGrams": 2,
+     "auditGrams": 2,
+     "matched": "Salt, table",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salt",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "kcal": 0
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
   }
  ],
- "clarkKent": [],
- "rawGrade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 4,
-    "portions": 5,
-    "appetizing": 3,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Only salt and pepper season the beef; a bit monotonous without butter or sauce, though acceptable for carnivore style."
-     }
-    ]
-   },
-   {
-    "index": 1,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 5,
-    "slotFit": 4,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Lemon juice is a plant-derived ingredient, which strict carnivore dieters typically avoid."
-     },
-     {
-      "severity": "LOW",
-      "text": "240g of salmon is a fairly large single portion, though not unreasonable for a protein target."
-     }
-    ]
-   },
-   {
-    "index": 2,
-    "realDish": 5,
-    "portions": 5,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": []
-   }
-  ]
- }
+ "clarkKent": []
 }

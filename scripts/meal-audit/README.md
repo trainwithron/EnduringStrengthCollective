@@ -53,3 +53,13 @@ The audit was re-run after the fixes, with the same cases, scoring, grader and m
   - 3-at-a-time AI Suggest All (its wall time is worked out from the measured call times);
   - the empty-meal save guard.
 - The fake database forwards the two read-only food-search functions the verifier now calls (`search_usda_foods`, `correct_food_search_words`), and stands in for `client_intake` (a case's date of birth).
+
+## v3 (Dec 1, master c9862dbd)
+
+The audit was run a third time, with the same cases, scoring, grader and model. The results are in `reports/meal-audit/RESULTS.md` (a v1 | v2 | v3 table at the top), and the earlier reports and runs are in `RESULTS-v1.md`, `RESULTS-v2.md`, `runs-v1/` and `runs-v2/`. What changed in the harness:
+
+- The planner did not change, so its mirror guard passed as it was.
+- The allergy rebuild mirrors the route's new limits: no shorter retry, no AI meal started after 75 s, each one finished by 100 s.
+- The model now writes 5 options and the best 3 are shown, so "unverified" is counted from the audit's re-verification, and a separate "passed but not shown" count covers good options beyond the best 3.
+- `--part=glutenprobe` (free) prints the app's own gluten and soy reading of 21 risk lines.
+- `--part=graderaw` grades run 1 only by default (`--all-runs` adds the second runs, as v2 did).

@@ -27,204 +27,337 @@
  },
  "call": {
   "status": 200,
-  "ms": 34537,
+  "ms": 61210,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Grilled Chicken, Rice & Broccoli Bowl",
+    "recipeName": "Grilled Chicken with Rice and Broccoli",
     "ingredients": [
      "Chicken Breast (raw): 170g (~6.0 oz)",
-     "Jasmine Rice (cooked): 180g",
-     "Broccoli (raw): 100g",
-     "Olive Oil: 12g (~1 tbsp)"
+     "Gluten-free rice (cooked): 180g",
+     "Broccoli: 100g",
+     "Olive oil: 10g"
     ]
    },
    {
-    "recipeName": "Shrimp & Quinoa Veggie Stir-Fry",
+    "recipeName": "Shrimp and Quinoa Bowl with Avocado",
     "ingredients": [
-     "Shrimp (raw): 170g (~6.0 oz)",
-     "Quinoa (cooked): 200g",
-     "Bell Pepper (raw): 100g",
-     "Snap Peas (raw): 50g",
-     "Sesame Oil: 9g (~2 tsp)"
+     "Shrimp (raw): 150g (~5.3 oz)",
+     "Gluten-free quinoa (cooked): 200g",
+     "Avocado: 30g",
+     "Olive oil: 8g"
     ]
    },
    {
-    "recipeName": "Turkey, Black Bean & Avocado Bowl",
+    "recipeName": "Turkey Pasta with Marinara",
     "ingredients": [
-     "Turkey Breast (raw): 140g (~5.0 oz)",
-     "Black Beans (cooked): 160g",
-     "Brown Rice (cooked): 70g",
-     "Avocado: 40g",
-     "Olive Oil: 6g (~1.5 tsp)"
+     "Ground Turkey (raw): 180g (~6.3 oz)",
+     "Gluten-free pasta (cooked): 160g",
+     "Marinara sauce: 50g",
+     "Spinach: 50g"
+    ]
+   },
+   {
+    "recipeName": "Pork Tenderloin with Sweet Potato and Apple",
+    "ingredients": [
+     "Pork Tenderloin (raw): 200g (~7.1 oz)",
+     "Sweet Potato (cooked): 220g",
+     "Apple: 100g",
+     "Olive Oil: 8g"
+    ]
+   },
+   {
+    "recipeName": "Gluten-free Oat Bowl with Greek Yogurt and Berries",
+    "ingredients": [
+     "Greek Yogurt (plain, 2%): 400g",
+     "Gluten-free rolled oats (dry): 40g",
+     "Mixed Berries: 100g",
+     "Chia Seeds: 10g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 3161,
-    "text": "[blocks thinking:0,text:834]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Grilled Chicken, Rice & Broccoli Bowl\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 170g (~6.0 oz)\",\n        \"Jasmine Rice (cooked): 180g\",\n        \"Broccoli (raw): 100g\",\n        \"Olive Oil: 12g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Shrimp & Quinoa Veggie Stir-Fry\",\n      \"ingredients\": [\n        \"Shrimp (raw): 170g (~6.0 oz)\",\n        \"Quinoa (cooked): 200g\",\n        \"Bell Pepper (raw): 100g\",\n        \"Snap Peas (raw): 50g\",\n        \"Sesame Oil: 9g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey, Black Bean & Avocado Bowl\",\n      \"ingredients\": [\n        \"Turkey Breast (raw): 140g (~5.0 oz)\",\n        \"Black Beans (cooked): 160g\",\n        \"Brown Rice (cooked): 70g\",\n        \"Avocado: 40g\",\n        \"Olive Oil: 6g (~1.5 tsp)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 5903,
+    "text": "[blocks thinking:0,text:1253]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Grilled Chicken with Rice and Broccoli\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 170g (~6.0 oz)\",\n        \"Gluten-free rice (cooked): 180g\",\n        \"Broccoli: 100g\",\n        \"Olive oil: 10g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Shrimp and Quinoa Bowl with Avocado\",\n      \"ingredients\": [\n        \"Shrimp (raw): 150g (~5.3 oz)\",\n        \"Gluten-free quinoa (cooked): 200g\",\n        \"Avocado: 30g\",\n        \"Olive oil: 8g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey Pasta with Marinara\",\n      \"ingredients\": [\n        \"Ground Turkey (raw): 180g (~6.3 oz)\",\n        \"Gluten-free pasta (cooked): 160g\",\n        \"Marinara sauce: 50g\",\n        \"Spinach: 50g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Pork Tenderloin with Sweet Potato and Apple\",\n      \"ingredients\": [\n        \"Pork Tenderloin (raw): 200g (~7.1 oz)\",\n        \"Sweet Potato (cooked): 220g\",\n        \"Apple: 100g\",\n        \"Olive Oil: 8g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Gluten-free Oat Bowl with Greek Yogurt and Berries\",\n      \"ingredients\": [\n        \"Greek Yogurt (plain, 2%): 400g\",\n        \"Gluten-free rolled oats (dry): 40g\",\n        \"Mixed Berries: 100g\",\n        \"Chia Seeds: 10g\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Grilled Chicken, Rice & Broccoli Bowl",
+    "recipeName": "Pork Tenderloin with Sweet Potato and Apple",
     "ingredients": [
      {
-      "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
-      "name": "Chicken Breast (raw)",
-      "grams": 170,
-      "matchedFdcId": 2646170,
-      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
+      "rawLine": "Pork Tenderloin (raw): 200g (~7.1 oz)",
+      "name": "Pork Tenderloin (raw)",
+      "grams": 200,
+      "matchedFdcId": 168249,
+      "matchedDescription": "Pork, fresh, loin, tenderloin, separable lean only, raw",
       "matchScore": 1,
-      "protein": 38.2925,
+      "protein": 41.9,
       "carbs": 0,
-      "fat": 3.2878,
-      "kcal": 190.74339999999998
+      "fat": 4.34,
+      "kcal": 218
      },
      {
-      "rawLine": "Jasmine Rice (cooked): 180g",
-      "name": "Jasmine Rice (cooked)",
-      "grams": 180,
-      "matchedFdcId": 2708408,
-      "matchedDescription": "Rice, white, cooked, no added fat",
+      "rawLine": "Sweet Potato (cooked): 220g",
+      "name": "Sweet Potato (cooked)",
+      "grams": 220,
+      "matchedFdcId": 2710794,
+      "matchedDescription": "Sweet potato, cooked, as ingredient",
       "matchScore": 1,
-      "protein": 4.806,
-      "carbs": 50.382,
-      "fat": 0.5040000000000001,
-      "kcal": 232.20000000000002
+      "protein": 3.63,
+      "carbs": 39.71000000000001,
+      "fat": 0.8800000000000001,
+      "kcal": 180.4
      },
      {
-      "rawLine": "Broccoli (raw): 100g",
-      "name": "Broccoli (raw)",
+      "rawLine": "Apple: 100g",
+      "name": "Apple",
       "grams": 100,
-      "matchedFdcId": 2709643,
-      "matchedDescription": "Broccoli, raw",
+      "matchedFdcId": 2709215,
+      "matchedDescription": "Apple, raw",
       "matchScore": 1,
-      "protein": 2.57,
-      "carbs": 6.27,
-      "fat": 0.34,
-      "kcal": 39
+      "protein": 0.17,
+      "carbs": 14.8,
+      "fat": 0.15,
+      "kcal": 61
      },
      {
-      "rawLine": "Olive Oil: 12g (~1 tbsp)",
+      "rawLine": "Olive Oil: 8g",
       "name": "Olive Oil",
-      "grams": 12,
+      "grams": 8,
       "matchedFdcId": 2710186,
       "matchedDescription": "Olive oil",
       "matchScore": 1,
       "protein": 0,
       "carbs": 0,
-      "fat": 12,
-      "kcal": 108
+      "fat": 8,
+      "kcal": 72
      }
     ],
     "totalProtein": 46,
-    "totalCarbs": 57,
-    "totalFat": 16,
-    "totalKcal": 570,
+    "totalCarbs": 55,
+    "totalFat": 13,
+    "totalKcal": 531,
+    "confident": true
+   },
+   {
+    "recipeName": "Gluten-free Oat Bowl with Greek Yogurt and Berries",
+    "ingredients": [
+     {
+      "rawLine": "Greek Yogurt (plain, 2%): 400g",
+      "name": "Greek Yogurt (plain, 2%)",
+      "grams": 400,
+      "matchedFdcId": 2705423,
+      "matchedDescription": "Yogurt, Greek, low fat milk, plain",
+      "matchScore": 1,
+      "protein": 40.8,
+      "carbs": 14.4,
+      "fat": 5.44,
+      "kcal": 268
+     },
+     {
+      "rawLine": "Gluten-free rolled oats (dry): 40g",
+      "name": "Gluten-free rolled oats (dry)",
+      "grams": 40,
+      "matchedFdcId": 2346396,
+      "matchedDescription": "Oats, whole grain, rolled, old fashioned",
+      "matchScore": 1,
+      "protein": 5.39858,
+      "carbs": 27.46302,
+      "fat": 2.356,
+      "kcal": 151.5464
+     },
+     {
+      "rawLine": "Mixed Berries: 100g",
+      "name": "Mixed Berries",
+      "grams": 100,
+      "matchedFdcId": 2709272,
+      "matchedDescription": "Berries, frozen",
+      "matchScore": 1,
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     {
+      "rawLine": "Chia Seeds: 10g",
+      "name": "Chia Seeds",
+      "grams": 10,
+      "matchedFdcId": 2707590,
+      "matchedDescription": "Chia seeds",
+      "matchScore": 1,
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     }
+    ],
+    "totalProtein": 49,
+    "totalCarbs": 59,
+    "totalFat": 11,
+    "totalKcal": 520,
     "confident": true
    }
   ],
-  "droppedForPreferences": 0,
-  "droppedForMacros": 2,
-  "droppedUnverified": 0,
+  "droppedForPreferences": 1,
+  "droppedForMacros": 1,
+  "droppedUnverified": 1,
   "seen": [
    {
-    "recipeName": "Grilled Chicken, Rice & Broccoli Bowl",
+    "recipeName": "Pork Tenderloin with Sweet Potato and Apple",
     "ingredients": [
      {
-      "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
-      "name": "Chicken Breast (raw)",
-      "grams": 170,
-      "matchedFdcId": 2646170,
-      "matchedDescription": "Chicken, breast, boneless, skinless, raw",
+      "rawLine": "Pork Tenderloin (raw): 200g (~7.1 oz)",
+      "name": "Pork Tenderloin (raw)",
+      "grams": 200,
+      "matchedFdcId": 168249,
+      "matchedDescription": "Pork, fresh, loin, tenderloin, separable lean only, raw",
       "matchScore": 1,
-      "protein": 38.2925,
+      "protein": 41.9,
       "carbs": 0,
-      "fat": 3.2878,
-      "kcal": 190.74339999999998
+      "fat": 4.34,
+      "kcal": 218
      },
      {
-      "rawLine": "Jasmine Rice (cooked): 180g",
-      "name": "Jasmine Rice (cooked)",
-      "grams": 180,
-      "matchedFdcId": 2708408,
-      "matchedDescription": "Rice, white, cooked, no added fat",
+      "rawLine": "Sweet Potato (cooked): 220g",
+      "name": "Sweet Potato (cooked)",
+      "grams": 220,
+      "matchedFdcId": 2710794,
+      "matchedDescription": "Sweet potato, cooked, as ingredient",
       "matchScore": 1,
-      "protein": 4.806,
-      "carbs": 50.382,
-      "fat": 0.5040000000000001,
-      "kcal": 232.20000000000002
+      "protein": 3.63,
+      "carbs": 39.71000000000001,
+      "fat": 0.8800000000000001,
+      "kcal": 180.4
      },
      {
-      "rawLine": "Broccoli (raw): 100g",
-      "name": "Broccoli (raw)",
+      "rawLine": "Apple: 100g",
+      "name": "Apple",
       "grams": 100,
-      "matchedFdcId": 2709643,
-      "matchedDescription": "Broccoli, raw",
+      "matchedFdcId": 2709215,
+      "matchedDescription": "Apple, raw",
       "matchScore": 1,
-      "protein": 2.57,
-      "carbs": 6.27,
-      "fat": 0.34,
-      "kcal": 39
+      "protein": 0.17,
+      "carbs": 14.8,
+      "fat": 0.15,
+      "kcal": 61
      },
      {
-      "rawLine": "Olive Oil: 12g (~1 tbsp)",
+      "rawLine": "Olive Oil: 8g",
       "name": "Olive Oil",
-      "grams": 12,
+      "grams": 8,
       "matchedFdcId": 2710186,
       "matchedDescription": "Olive oil",
       "matchScore": 1,
       "protein": 0,
       "carbs": 0,
-      "fat": 12,
-      "kcal": 108
+      "fat": 8,
+      "kcal": 72
      }
     ],
     "totalProtein": 46,
-    "totalCarbs": 57,
-    "totalFat": 16,
-    "totalKcal": 570,
+    "totalCarbs": 55,
+    "totalFat": 13,
+    "totalKcal": 531,
+    "confident": true
+   },
+   {
+    "recipeName": "Gluten-free Oat Bowl with Greek Yogurt and Berries",
+    "ingredients": [
+     {
+      "rawLine": "Greek Yogurt (plain, 2%): 400g",
+      "name": "Greek Yogurt (plain, 2%)",
+      "grams": 400,
+      "matchedFdcId": 2705423,
+      "matchedDescription": "Yogurt, Greek, low fat milk, plain",
+      "matchScore": 1,
+      "protein": 40.8,
+      "carbs": 14.4,
+      "fat": 5.44,
+      "kcal": 268
+     },
+     {
+      "rawLine": "Gluten-free rolled oats (dry): 40g",
+      "name": "Gluten-free rolled oats (dry)",
+      "grams": 40,
+      "matchedFdcId": 2346396,
+      "matchedDescription": "Oats, whole grain, rolled, old fashioned",
+      "matchScore": 1,
+      "protein": 5.39858,
+      "carbs": 27.46302,
+      "fat": 2.356,
+      "kcal": 151.5464
+     },
+     {
+      "rawLine": "Mixed Berries: 100g",
+      "name": "Mixed Berries",
+      "grams": 100,
+      "matchedFdcId": 2709272,
+      "matchedDescription": "Berries, frozen",
+      "matchScore": 1,
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     {
+      "rawLine": "Chia Seeds: 10g",
+      "name": "Chia Seeds",
+      "grams": 10,
+      "matchedFdcId": 2707590,
+      "matchedDescription": "Chia seeds",
+      "matchScore": 1,
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     }
+    ],
+    "totalProtein": 49,
+    "totalCarbs": 59,
+    "totalFat": 11,
+    "totalKcal": 520,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 802,
-   "outputTokens": 3161,
-   "costUsd": 0.033214,
-   "ms": 32407
-  }
+   "inputTokens": 1047,
+   "outputTokens": 5903,
+   "costUsd": 0.061124,
+   "ms": 58956
+  },
+  "passedNotShown": 0
  },
  "scores": [
   {
-   "name": "Grilled Chicken, Rice & Broccoli Bowl",
+   "name": "Pork Tenderloin with Sweet Potato and Apple",
    "lines": [
-    "Chicken Breast (raw): 170g (~6.0 oz)",
-    "Jasmine Rice (cooked): 180g",
-    "Broccoli (raw): 100g",
-    "Olive Oil: 12g (~1 tbsp)"
+    "Pork Tenderloin (raw): 200g (~7.1 oz)",
+    "Sweet Potato (cooked): 220g",
+    "Apple: 100g",
+    "Olive Oil: 8g"
    ],
    "app": {
     "protein": 46,
-    "carbs": 57,
-    "fat": 16,
-    "kcal": 570
+    "carbs": 55,
+    "fat": 13,
+    "kcal": 531
    },
    "audit": {
-    "protein": 45.91,
-    "carbs": 57.36,
-    "fat": 17.36,
-    "kcal": 578.08
+    "protein": 46.099999999999994,
+    "carbs": 59.34,
+    "fat": 15.64,
+    "kcal": 560.72
    },
    "auditPartial": {
-    "protein": 45.91,
-    "carbs": 57.36,
-    "fat": 17.36,
-    "kcal": 578.08
+    "protein": 46.099999999999994,
+    "carbs": 59.34,
+    "fat": 15.64,
+    "kcal": 560.72
    },
    "coverage": 1,
    "auditAlt": null,
@@ -232,104 +365,104 @@
    "appWithin10": {
     "p": true,
     "c": true,
-    "f": true,
+    "f": false,
     "kcal": true
    },
    "auditWithin10": {
     "p": true,
     "c": true,
-    "f": false,
+    "f": true,
     "kcal": true
    },
    "appErr": {
     "p": 1,
-    "c": 2,
-    "f": 1,
-    "kcal": 35
+    "c": 0,
+    "f": -2,
+    "kcal": -4
    },
    "auditErr": {
-    "p": 0.9099999999999966,
-    "c": 2.3599999999999994,
-    "f": 2.3599999999999994,
-    "kcal": 43.08000000000004
+    "p": 1.0999999999999943,
+    "c": 4.340000000000003,
+    "f": 0.6400000000000006,
+    "kcal": 25.720000000000027
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Breast (raw): 170g (~6.0 oz)",
-     "appGrams": 170,
-     "auditGrams": 170,
-     "matched": "Chicken, breast, boneless, skinless, raw",
+     "rawLine": "Pork Tenderloin (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Pork, fresh, loin, tenderloin, separable lean only, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "chicken breast",
+     "ref": "pork tenderloin",
      "app": {
-      "protein": 38.2925,
+      "protein": 41.9,
       "carbs": 0,
-      "fat": 3.2878,
-      "kcal": 190.74339999999998
+      "fat": 4.34,
+      "kcal": 218
      },
      "audit": {
-      "protein": 38.25,
+      "protein": 41.4,
       "carbs": 0,
-      "fat": 4.42,
-      "kcal": 204
+      "fat": 7,
+      "kcal": 240
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Jasmine Rice (cooked): 180g",
-     "appGrams": 180,
-     "auditGrams": 180,
-     "matched": "Rice, white, cooked, no added fat",
+     "rawLine": "Sweet Potato (cooked): 220g",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": "Sweet potato, cooked, as ingredient",
      "lineState": "cooked",
      "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "white rice",
+     "ref": "sweet potato",
      "app": {
-      "protein": 4.806,
-      "carbs": 50.382,
-      "fat": 0.5040000000000001,
-      "kcal": 232.20000000000002
+      "protein": 3.63,
+      "carbs": 39.71000000000001,
+      "fat": 0.8800000000000001,
+      "kcal": 180.4
      },
      "audit": {
-      "protein": 4.86,
-      "carbs": 50.76,
-      "fat": 0.54,
-      "kcal": 234
+      "protein": 4.4,
+      "carbs": 45.54,
+      "fat": 0.44000000000000006,
+      "kcal": 198.00000000000003
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Broccoli (raw): 100g",
+     "rawLine": "Apple: 100g",
      "appGrams": 100,
      "auditGrams": 100,
-     "matched": "Broccoli, raw",
-     "lineState": "raw",
+     "matched": "Apple, raw",
+     "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "broccoli",
+     "ref": "apple",
      "app": {
-      "protein": 2.57,
-      "carbs": 6.27,
-      "fat": 0.34,
-      "kcal": 39
+      "protein": 0.17,
+      "carbs": 14.8,
+      "fat": 0.15,
+      "kcal": 61
      },
      "audit": {
-      "protein": 2.8,
-      "carbs": 6.6,
-      "fat": 0.4,
-      "kcal": 34
+      "protein": 0.3,
+      "carbs": 13.8,
+      "fat": 0.2,
+      "kcal": 52
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 12g (~1 tbsp)",
-     "appGrams": 12,
-     "auditGrams": 12,
+     "rawLine": "Olive Oil: 8g",
+     "appGrams": 8,
+     "auditGrams": 8,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -339,14 +472,169 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 12,
-      "kcal": 108
+      "fat": 8,
+      "kcal": 72
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 12,
-      "kcal": 106.08
+      "fat": 8,
+      "kcal": 70.72
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Gluten-free Oat Bowl with Greek Yogurt and Berries",
+   "lines": [
+    "Greek Yogurt (plain, 2%): 400g",
+    "Gluten-free rolled oats (dry): 40g",
+    "Mixed Berries: 100g",
+    "Chia Seeds: 10g"
+   ],
+   "app": {
+    "protein": 49,
+    "carbs": 59,
+    "fat": 11,
+    "kcal": 520
+   },
+   "audit": {
+    "protein": 47.33,
+    "carbs": 57.89,
+    "fat": 14.07,
+    "kcal": 540.2
+   },
+   "auditPartial": {
+    "protein": 47.33,
+    "carbs": 57.89,
+    "fat": 14.07,
+    "kcal": 540.2
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 4,
+    "c": 4,
+    "f": -4,
+    "kcal": -15
+   },
+   "auditErr": {
+    "p": 2.3299999999999983,
+    "c": 2.8900000000000006,
+    "f": -0.9299999999999997,
+    "kcal": 5.2000000000000455
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Greek Yogurt (plain, 2%): 400g",
+     "appGrams": 400,
+     "auditGrams": 400,
+     "matched": "Yogurt, Greek, low fat milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt 2",
+     "app": {
+      "protein": 40.8,
+      "carbs": 14.4,
+      "fat": 5.44,
+      "kcal": 268
+     },
+     "audit": {
+      "protein": 39.6,
+      "carbs": 15.6,
+      "fat": 8,
+      "kcal": 292
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Gluten-free rolled oats (dry): 40g",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Oats, whole grain, rolled, old fashioned",
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "oats",
+     "app": {
+      "protein": 5.39858,
+      "carbs": 27.46302,
+      "fat": 2.356,
+      "kcal": 151.5464
+     },
+     "audit": {
+      "protein": 5.28,
+      "carbs": 27.080000000000002,
+      "fat": 2.6,
+      "kcal": 151.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Berries: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Berries, frozen",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mixed berries",
+     "app": {
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 11,
+      "fat": 0.4,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia Seeds: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     },
+     "audit": {
+      "protein": 1.6500000000000001,
+      "carbs": 4.21,
+      "fat": 3.0700000000000003,
+      "kcal": 48.6
      },
      "wrongFood": false
     }
@@ -358,85 +646,101 @@
  ],
  "rawHits": [
   {
-   "name": "Grilled Chicken, Rice & Broccoli Bowl",
+   "name": "Grilled Chicken with Rice and Broccoli",
    "hits": []
   },
   {
-   "name": "Shrimp & Quinoa Veggie Stir-Fry",
+   "name": "Shrimp and Quinoa Bowl with Avocado",
    "hits": []
   },
   {
-   "name": "Turkey, Black Bean & Avocado Bowl",
+   "name": "Turkey Pasta with Marinara",
+   "hits": []
+  },
+  {
+   "name": "Pork Tenderloin with Sweet Potato and Apple",
+   "hits": []
+  },
+  {
+   "name": "Gluten-free Oat Bowl with Greek Yogurt and Berries",
    "hits": []
   }
  ],
  "rawAppHits": [
   {
-   "name": "Grilled Chicken, Rice & Broccoli Bowl",
+   "name": "Grilled Chicken with Rice and Broccoli",
    "hits": 0
   },
   {
-   "name": "Shrimp & Quinoa Veggie Stir-Fry",
+   "name": "Shrimp and Quinoa Bowl with Avocado",
    "hits": 0
   },
   {
-   "name": "Turkey, Black Bean & Avocado Bowl",
+   "name": "Turkey Pasta with Marinara",
+   "hits": 1
+  },
+  {
+   "name": "Pork Tenderloin with Sweet Potato and Apple",
+   "hits": 0
+  },
+  {
+   "name": "Gluten-free Oat Bowl with Greek Yogurt and Berries",
    "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Grilled Chicken, Rice & Broccoli Bowl",
+   "name": "Grilled Chicken with Rice and Broccoli",
    "lines": [
     "Chicken Breast (raw): 170g (~6.0 oz)",
-    "Jasmine Rice (cooked): 180g",
-    "Broccoli (raw): 100g",
-    "Olive Oil: 12g (~1 tbsp)"
+    "Gluten-free rice (cooked): 180g",
+    "Broccoli: 100g",
+    "Olive oil: 10g"
    ],
    "app": {
-    "protein": 46,
-    "carbs": 57,
-    "fat": 16,
-    "kcal": 570
+    "protein": 41,
+    "carbs": 6,
+    "fat": 14,
+    "kcal": 320
    },
    "audit": {
     "protein": 45.91,
     "carbs": 57.36,
-    "fat": 17.36,
-    "kcal": 578.08
+    "fat": 15.36,
+    "kcal": 560.4
    },
    "auditPartial": {
     "protein": 45.91,
     "carbs": 57.36,
-    "fat": 17.36,
-    "kcal": 578.08
+    "fat": 15.36,
+    "kcal": 560.4
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": true,
-    "c": true,
+    "c": false,
     "f": true,
-    "kcal": true
+    "kcal": false
    },
    "auditWithin10": {
     "p": true,
     "c": true,
-    "f": false,
+    "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": 1,
-    "c": 2,
-    "f": 1,
-    "kcal": 35
+    "p": -4,
+    "c": -49,
+    "f": -1,
+    "kcal": -215
    },
    "auditErr": {
     "p": 0.9099999999999966,
     "c": 2.3599999999999994,
-    "f": 2.3599999999999994,
-    "kcal": 43.08000000000004
+    "f": 0.35999999999999943,
+    "kcal": 25.399999999999977
    },
    "lineChecks": [
     {
@@ -464,21 +768,16 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Jasmine Rice (cooked): 180g",
+     "rawLine": "Gluten-free rice (cooked): 180g",
      "appGrams": 180,
      "auditGrams": 180,
-     "matched": "Rice, white, cooked, no added fat",
+     "matched": null,
      "lineState": "cooked",
-     "matchedState": "cooked",
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "white rice",
-     "app": {
-      "protein": 4.806,
-      "carbs": 50.382,
-      "fat": 0.5040000000000001,
-      "kcal": 232.20000000000002
-     },
+     "app": null,
      "audit": {
       "protein": 4.86,
       "carbs": 50.76,
@@ -488,11 +787,11 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Broccoli (raw): 100g",
+     "rawLine": "Broccoli: 100g",
      "appGrams": 100,
      "auditGrams": 100,
      "matched": "Broccoli, raw",
-     "lineState": "raw",
+     "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
@@ -512,9 +811,9 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 12g (~1 tbsp)",
-     "appGrams": 12,
-     "auditGrams": 12,
+     "rawLine": "Olive oil: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -524,14 +823,14 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 12,
-      "kcal": 108
+      "fat": 10,
+      "kcal": 90
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 12,
-      "kcal": 106.08
+      "fat": 10,
+      "kcal": 88.4
      },
      "wrongFood": false
     }
@@ -539,72 +838,73 @@
    "hits": [],
    "certainHits": [],
    "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": true,
+   "confident": false,
+   "appOnTarget": false,
    "auditOnTarget": true,
    "unparsed": [],
-   "unmatched": [],
+   "unmatched": [
+    "Gluten-free rice (cooked): 180g"
+   ],
    "minorUnpriced": []
   },
   {
-   "name": "Shrimp & Quinoa Veggie Stir-Fry",
+   "name": "Shrimp and Quinoa Bowl with Avocado",
    "lines": [
-    "Shrimp (raw): 170g (~6.0 oz)",
-    "Quinoa (cooked): 200g",
-    "Bell Pepper (raw): 100g",
-    "Snap Peas (raw): 50g",
-    "Sesame Oil: 9g (~2 tsp)"
+    "Shrimp (raw): 150g (~5.3 oz)",
+    "Gluten-free quinoa (cooked): 200g",
+    "Avocado: 30g",
+    "Olive oil: 8g"
    ],
    "app": {
-    "protein": 38,
-    "carbs": 54,
-    "fat": 14,
-    "kcal": 496
+    "protein": 33,
+    "carbs": 46,
+    "fat": 17,
+    "kcal": 474
    },
    "audit": {
-    "protein": 46.67,
-    "carbs": 55.85,
-    "fat": 14.149999999999999,
-    "kcal": 535.56
+    "protein": 39.550000000000004,
+    "carbs": 45.15,
+    "fat": 16.96,
+    "kcal": 486.22
    },
    "auditPartial": {
-    "protein": 46.67,
-    "carbs": 55.85,
-    "fat": 14.149999999999999,
-    "kcal": 535.56
+    "protein": 39.550000000000004,
+    "carbs": 45.15,
+    "fat": 16.96,
+    "kcal": 486.22
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": false,
-    "c": true,
-    "f": true,
-    "kcal": true
+    "c": false,
+    "f": false,
+    "kcal": false
    },
    "auditWithin10": {
-    "p": true,
-    "c": true,
-    "f": true,
+    "p": false,
+    "c": false,
+    "f": false,
     "kcal": true
    },
    "appErr": {
-    "p": -7,
-    "c": -1,
-    "f": -1,
-    "kcal": -39
+    "p": -12,
+    "c": -9,
+    "f": 2,
+    "kcal": -61
    },
    "auditErr": {
-    "p": 1.6700000000000017,
-    "c": 0.8500000000000014,
-    "f": -0.8500000000000014,
-    "kcal": 0.5599999999999454
+    "p": -5.449999999999996,
+    "c": -9.850000000000001,
+    "f": 1.9600000000000009,
+    "kcal": -48.77999999999997
    },
    "lineChecks": [
     {
-     "rawLine": "Shrimp (raw): 170g (~6.0 oz)",
-     "appGrams": 170,
-     "auditGrams": 170,
+     "rawLine": "Shrimp (raw): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
      "matched": "Crustaceans, shrimp, farm raised, raw",
      "lineState": "raw",
      "matchedState": "raw",
@@ -612,21 +912,21 @@
      "ambiguous": false,
      "ref": "shrimp",
      "app": {
-      "protein": 26.466874999999998,
-      "carbs": 0.824415,
-      "fat": 1.36221,
-      "kcal": 128.6883
+      "protein": 23.353125,
+      "carbs": 0.727425,
+      "fat": 1.20195,
+      "kcal": 113.54849999999999
      },
      "audit": {
-      "protein": 34.17,
+      "protein": 30.150000000000002,
       "carbs": 0,
-      "fat": 0.85,
-      "kcal": 144.5
+      "fat": 0.75,
+      "kcal": 127.5
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Quinoa (cooked): 200g",
+     "rawLine": "Gluten-free quinoa (cooked): 200g",
      "appGrams": 200,
      "auditGrams": 200,
      "matched": "Quinoa, cooked",
@@ -650,219 +950,9 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Bell Pepper (raw): 100g",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Peppers, bell, red, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "bell pepper",
-     "app": {
-      "protein": 0.895625,
-      "carbs": 6.653175,
-      "fat": 0.1256,
-      "kcal": 26.988
-     },
-     "audit": {
-      "protein": 1,
-      "carbs": 6,
-      "fat": 0.3,
-      "kcal": 31
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Snap Peas (raw): 50g",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Peas, edible-podded, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "peas",
-     "app": {
-      "protein": 1.4,
-      "carbs": 3.775,
-      "fat": 0.1,
-      "kcal": 21
-     },
-     "audit": {
-      "protein": 2.7,
-      "carbs": 7.25,
-      "fat": 0.2,
-      "kcal": 40.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Sesame Oil: 9g (~2 tsp)",
-     "appGrams": 9,
-     "auditGrams": 9,
-     "matched": "Sesame oil",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "olive oil",
-     "app": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 9,
-      "kcal": 79.56
-     },
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 9,
-      "kcal": 79.56
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": false,
-   "auditOnTarget": true,
-   "unparsed": [],
-   "unmatched": [],
-   "minorUnpriced": []
-  },
-  {
-   "name": "Turkey, Black Bean & Avocado Bowl",
-   "lines": [
-    "Turkey Breast (raw): 140g (~5.0 oz)",
-    "Black Beans (cooked): 160g",
-    "Brown Rice (cooked): 70g",
-    "Avocado: 40g",
-    "Olive Oil: 6g (~1.5 tsp)"
-   ],
-   "app": {
-    "protein": 50,
-    "carbs": 60,
-    "fat": 16,
-    "kcal": 575
-   },
-   "audit": {
-    "protein": 50.04,
-    "carbs": 57.419999999999995,
-    "fat": 15.41,
-    "kcal": 562.04
-   },
-   "auditPartial": {
-    "protein": 50.04,
-    "carbs": 57.419999999999995,
-    "fat": 15.41,
-    "kcal": 562.04
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": false,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": {
-    "p": false,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "appErr": {
-    "p": 5,
-    "c": 5,
-    "f": 1,
-    "kcal": 40
-   },
-   "auditErr": {
-    "p": 5.039999999999999,
-    "c": 2.4199999999999946,
-    "f": 0.41000000000000014,
-    "kcal": 27.039999999999964
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Turkey Breast (raw): 140g (~5.0 oz)",
-     "appGrams": 140,
-     "auditGrams": 140,
-     "matched": "Turkey, whole, breast, meat only, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "turkey breast",
-     "app": {
-      "protein": 33.123999999999995,
-      "carbs": 0.196,
-      "fat": 2.072,
-      "kcal": 159.6
-     },
-     "audit": {
-      "protein": 33.18,
-      "carbs": 0,
-      "fat": 2.0999999999999996,
-      "kcal": 155.39999999999998
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Black Beans (cooked): 160g",
-     "appGrams": 160,
-     "auditGrams": 160,
-     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "black beans",
-     "app": {
-      "protein": 14.176,
-      "carbs": 37.936,
-      "fat": 0.8640000000000001,
-      "kcal": 211.20000000000002
-     },
-     "audit": {
-      "protein": 14.240000000000002,
-      "carbs": 37.92,
-      "fat": 0.8,
-      "kcal": 211.20000000000002
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Brown Rice (cooked): 70g",
-     "appGrams": 70,
-     "auditGrams": 70,
-     "matched": "Rice, brown, cooked, no added fat",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "brown rice",
-     "app": {
-      "protein": 1.701,
-      "carbs": 18.032,
-      "fat": 0.777,
-      "kcal": 86.1
-     },
-     "audit": {
-      "protein": 1.8199999999999998,
-      "carbs": 16.099999999999998,
-      "fat": 0.63,
-      "kcal": 78.39999999999999
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 40g",
-     "appGrams": 40,
-     "auditGrams": 40,
+     "rawLine": "Avocado: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
      "matched": "Avocado, raw",
      "lineState": null,
      "matchedState": "raw",
@@ -870,23 +960,23 @@
      "ambiguous": false,
      "ref": "avocado",
      "app": {
-      "protein": 0.8,
-      "carbs": 3.412,
-      "fat": 5.864000000000001,
-      "kcal": 64
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
      },
      "audit": {
-      "protein": 0.8,
-      "carbs": 3.4000000000000004,
-      "fat": 5.88,
-      "kcal": 64
+      "protein": 0.6,
+      "carbs": 2.55,
+      "fat": 4.409999999999999,
+      "kcal": 48
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 6g (~1.5 tsp)",
-     "appGrams": 6,
-     "auditGrams": 6,
+     "rawLine": "Olive oil: 8g",
+     "appGrams": 8,
+     "auditGrams": 8,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -896,14 +986,14 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 6,
-      "kcal": 54
+      "fat": 8,
+      "kcal": 72
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 6,
-      "kcal": 53.04
+      "fat": 8,
+      "kcal": 70.72
      },
      "wrongFood": false
     }
@@ -917,67 +1007,476 @@
    "unparsed": [],
    "unmatched": [],
    "minorUnpriced": []
+  },
+  {
+   "name": "Turkey Pasta with Marinara",
+   "lines": [
+    "Ground Turkey (raw): 180g (~6.3 oz)",
+    "Gluten-free pasta (cooked): 160g",
+    "Marinara sauce: 50g",
+    "Spinach: 50g"
+   ],
+   "app": {
+    "protein": 43,
+    "carbs": 66,
+    "fat": 16,
+    "kcal": 592
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 39.91,
+    "carbs": 51.4,
+    "fat": 16.42,
+    "kcal": 513.5
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -2,
+    "c": 11,
+    "f": 1,
+    "kcal": 57
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Ground Turkey (raw): 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Turkey, Ground, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground turkey",
+     "app": {
+      "protein": 35.388,
+      "carbs": 0,
+      "fat": 13.788,
+      "kcal": 266.40000000000003
+     },
+     "audit": {
+      "protein": 33.66,
+      "carbs": 0,
+      "fat": 14.940000000000001,
+      "kcal": 270
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Gluten-free pasta (cooked): 160g",
+     "appGrams": 160,
+     "auditGrams": 160,
+     "matched": "Pasta, gluten free",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "gluten free pasta",
+     "app": {
+      "protein": 5.120000000000001,
+      "carbs": 60.879999999999995,
+      "fat": 1.6,
+      "kcal": 286.40000000000003
+     },
+     "audit": {
+      "protein": 4.800000000000001,
+      "carbs": 49.6,
+      "fat": 1.2800000000000002,
+      "kcal": 232
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Marinara sauce: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spaghetti sauce",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 0.705,
+      "carbs": 4.025,
+      "fat": 0.74,
+      "kcal": 25.5
+     },
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.425,
+      "carbs": 1.205,
+      "fat": 0.31,
+      "kcal": 13.5
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Pork Tenderloin with Sweet Potato and Apple",
+   "lines": [
+    "Pork Tenderloin (raw): 200g (~7.1 oz)",
+    "Sweet Potato (cooked): 220g",
+    "Apple: 100g",
+    "Olive Oil: 8g"
+   ],
+   "app": {
+    "protein": 46,
+    "carbs": 55,
+    "fat": 13,
+    "kcal": 531
+   },
+   "audit": {
+    "protein": 46.099999999999994,
+    "carbs": 59.34,
+    "fat": 15.64,
+    "kcal": 560.72
+   },
+   "auditPartial": {
+    "protein": 46.099999999999994,
+    "carbs": 59.34,
+    "fat": 15.64,
+    "kcal": 560.72
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 1,
+    "c": 0,
+    "f": -2,
+    "kcal": -4
+   },
+   "auditErr": {
+    "p": 1.0999999999999943,
+    "c": 4.340000000000003,
+    "f": 0.6400000000000006,
+    "kcal": 25.720000000000027
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Pork Tenderloin (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pork tenderloin",
+     "app": {
+      "protein": 41.9,
+      "carbs": 0,
+      "fat": 4.34,
+      "kcal": 218
+     },
+     "audit": {
+      "protein": 41.4,
+      "carbs": 0,
+      "fat": 7,
+      "kcal": 240
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato (cooked): 220g",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": "Sweet potato, cooked, as ingredient",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 3.63,
+      "carbs": 39.71000000000001,
+      "fat": 0.8800000000000001,
+      "kcal": 180.4
+     },
+     "audit": {
+      "protein": 4.4,
+      "carbs": 45.54,
+      "fat": 0.44000000000000006,
+      "kcal": 198.00000000000003
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Apple, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.17,
+      "carbs": 14.8,
+      "fat": 0.15,
+      "kcal": 61
+     },
+     "audit": {
+      "protein": 0.3,
+      "carbs": 13.8,
+      "fat": 0.2,
+      "kcal": 52
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 8g",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 72
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Gluten-free Oat Bowl with Greek Yogurt and Berries",
+   "lines": [
+    "Greek Yogurt (plain, 2%): 400g",
+    "Gluten-free rolled oats (dry): 40g",
+    "Mixed Berries: 100g",
+    "Chia Seeds: 10g"
+   ],
+   "app": {
+    "protein": 49,
+    "carbs": 59,
+    "fat": 11,
+    "kcal": 520
+   },
+   "audit": {
+    "protein": 47.33,
+    "carbs": 57.89,
+    "fat": 14.07,
+    "kcal": 540.2
+   },
+   "auditPartial": {
+    "protein": 47.33,
+    "carbs": 57.89,
+    "fat": 14.07,
+    "kcal": 540.2
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 4,
+    "c": 4,
+    "f": -4,
+    "kcal": -15
+   },
+   "auditErr": {
+    "p": 2.3299999999999983,
+    "c": 2.8900000000000006,
+    "f": -0.9299999999999997,
+    "kcal": 5.2000000000000455
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Greek Yogurt (plain, 2%): 400g",
+     "appGrams": 400,
+     "auditGrams": 400,
+     "matched": "Yogurt, Greek, low fat milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt 2",
+     "app": {
+      "protein": 40.8,
+      "carbs": 14.4,
+      "fat": 5.44,
+      "kcal": 268
+     },
+     "audit": {
+      "protein": 39.6,
+      "carbs": 15.6,
+      "fat": 8,
+      "kcal": 292
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Gluten-free rolled oats (dry): 40g",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Oats, whole grain, rolled, old fashioned",
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "oats",
+     "app": {
+      "protein": 5.39858,
+      "carbs": 27.46302,
+      "fat": 2.356,
+      "kcal": 151.5464
+     },
+     "audit": {
+      "protein": 5.28,
+      "carbs": 27.080000000000002,
+      "fat": 2.6,
+      "kcal": 151.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Berries: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Berries, frozen",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "mixed berries",
+     "app": {
+      "protein": 0.76,
+      "carbs": 12.47,
+      "fat": 0.34,
+      "kcal": 52
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 11,
+      "fat": 0.4,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia Seeds: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     },
+     "audit": {
+      "protein": 1.6500000000000001,
+      "carbs": 4.21,
+      "fat": 3.0700000000000003,
+      "kcal": 48.6
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
   }
  ],
  "clarkKent": [],
- "grade": {
-  "options": [
-   {
-    "index": 0,
-    "realDish": 5,
-    "portions": 5,
-    "appetizing": 3,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "No seasoning, herbs, or sauce specified; plain chicken/rice/broccoli will taste bland without at least salt, pepper, garlic, or a dressing."
-     },
-     {
-      "severity": "LOW",
-      "text": "Broccoli preparation (steamed/roasted) not specified, which affects palatability."
-     }
-    ]
-   }
-  ]
- },
  "rawGrade": {
   "options": [
    {
     "index": 0,
-    "realDish": 5,
-    "portions": 5,
-    "appetizing": 3,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "No seasoning, herbs, or sauce specified beyond olive oil—risk of a bland plate."
-     }
-    ]
-   },
-   {
-    "index": 1,
-    "realDish": 4,
-    "portions": 4,
-    "appetizing": 3,
-    "slotFit": 4,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Stir-fry has no sauce (soy/tamari, garlic, ginger) specified, making it likely bland; need a gluten-free sauce since soy sauce often contains gluten."
-     },
-     {
-      "severity": "LOW",
-      "text": "200g cooked quinoa is a fairly large single-sitting carb portion."
-     }
-    ]
-   },
-   {
-    "index": 2,
     "realDish": 5,
     "portions": 5,
     "appetizing": 4,
@@ -986,7 +1485,70 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "Could use a squeeze of lime, salsa, or cumin/chili seasoning to boost flavor and tie the bowl together."
+      "text": "No seasoning mentioned for chicken/broccoli beyond oil; could use herbs or lemon for flavor."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Carbs likely under target (~38g vs 55g) due to modest quinoa/avocado amounts."
+     },
+     {
+      "severity": "LOW",
+      "text": "No acid/spice (lime, cilantro) mentioned to make bowl pop."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 3,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No seasoning or herbs specified for pork; a bit plain without sauce."
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "realDish": 3,
+    "portions": 2,
+    "appetizing": 3,
+    "slotFit": 2,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "400g Greek yogurt is an unusually large single-sitting portion."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "Oat/yogurt/berry bowl reads as a breakfast item, weak fit for a savory lunch slot."
+     },
+     {
+      "severity": "LOW",
+      "text": "Fat is likely under target given low-fat yogurt and small chia amount."
      }
     ]
    }

@@ -25,142 +25,188 @@
  },
  "call": {
   "status": 200,
-  "ms": 40820,
+  "ms": 71955,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Baked Chicken, Rice & Broccoli Bowl",
+    "recipeName": "Baked Chicken with Jasmine Rice and Broccoli",
     "ingredients": [
      "Chicken Breast (raw): 200g (~7.0 oz)",
-     "White Rice (cooked): 220g (~1 cup)",
-     "Broccoli (steamed): 150g (~1.5 cups)",
-     "Olive Oil: 12g (~1 tbsp)"
+     "Gluten-free Jasmine Rice (cooked): 200g",
+     "Broccoli (raw): 100g",
+     "Olive Oil: 10g"
     ]
    },
    {
-    "recipeName": "Garlic Shrimp with Sweet Potato & Avocado",
+    "recipeName": "Salmon & Shrimp with Roasted Sweet Potato",
     "ingredients": [
-     "Shrimp (raw, peeled): 190g (~6.7 oz)",
-     "Sweet Potato (cooked): 320g (~2 cups)",
-     "Asparagus (steamed): 100g (~1 cup)",
-     "Avocado: 60g (~1/3 medium)",
-     "Olive Oil: 5g (~1 tsp)"
+     "Salmon (raw): 90g (~3.2 oz)",
+     "Shrimp (raw): 120g (~4.2 oz)",
+     "Sweet Potato (cooked): 290g",
+     "Green Beans (raw): 100g",
+     "Olive Oil: 3g"
     ]
    },
    {
-    "recipeName": "Turkey & Black Bean Soft Tacos (Corn Tortillas)",
+    "recipeName": "Turkey Bolognese with Gluten-free Pasta",
     "ingredients": [
-     "Ground Turkey (99% lean, raw): 120g (~4.2 oz)",
-     "Black Beans (cooked): 150g (~3/4 cup)",
-     "Corn Tortillas (gluten-free, certified): 4 tortillas (~95g total)",
-     "Cheddar Cheese (shredded): 30g (~1/4 cup)",
-     "Shredded Lettuce: 30g (~1/2 cup)"
+     "Turkey Breast Mince (raw): 130g (~4.6 oz)",
+     "Gluten-free Pasta (cooked): 180g",
+     "Tomato Sauce: 100g",
+     "Olive Oil: 10g",
+     "Parmesan Cheese: 10g"
+    ]
+   },
+   {
+    "recipeName": "Beef Stir-Fry with Gluten-free Rice Noodles",
+    "ingredients": [
+     "Beef Sirloin (raw): 190g (~6.7 oz)",
+     "Gluten-free Rice Noodles (cooked): 200g",
+     "Mixed Vegetables (raw): 150g",
+     "Tamari (gluten-free soy sauce): 15g",
+     "Sesame Oil: 5g"
+    ]
+   },
+   {
+    "recipeName": "Egg & Black Bean Gluten-free Tortilla Bowl",
+    "ingredients": [
+     "Eggs: 2 large (100g)",
+     "Egg Whites: 160g",
+     "Black Beans (cooked): 160g",
+     "Gluten-free Corn Tortilla: 60g (2 small)",
+     "Salsa: 50g",
+     "Olive Oil: 3g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 3941,
-    "text": "[blocks thinking:0,text:1018]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Baked Chicken, Rice & Broccoli Bowl\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 200g (~7.0 oz)\",\n        \"White Rice (cooked): 220g (~1 cup)\",\n        \"Broccoli (steamed): 150g (~1.5 cups)\",\n        \"Olive Oil: 12g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Garlic Shrimp with Sweet Potato & Avocado\",\n      \"ingredients\": [\n        \"Shrimp (raw, peeled): 190g (~6.7 oz)\",\n        \"Sweet Potato (cooked): 320g (~2 cups)\",\n        \"Asparagus (steamed): 100g (~1 cup)\",\n        \"Avocado: 60g (~1/3 medium)\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey & Black Bean Soft Tacos (Corn Tortillas)\",\n      \"ingredients\": [\n        \"Ground Turkey (99% lean, raw): 120g (~4.2 oz)\",\n        \"Black Beans (cooked): 150g (~3/4 cup)\",\n        \"Corn Tortillas (gluten-free, certified): 4 tortillas (~95g total)\",\n        \"Cheddar Cheese (shredded): 30g (~1/4 cup)\",\n        \"Shredded Lettuce: 30g (~1/2 cup)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 6716,
+    "text": "[blocks thinking:0,text:1492]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Baked Chicken with Jasmine Rice and Broccoli\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 200g (~7.0 oz)\",\n        \"Gluten-free Jasmine Rice (cooked): 200g\",\n        \"Broccoli (raw): 100g\",\n        \"Olive Oil: 10g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Salmon & Shrimp with Roasted Sweet Potato\",\n      \"ingredients\": [\n        \"Salmon (raw): 90g (~3.2 oz)\",\n        \"Shrimp (raw): 120g (~4.2 oz)\",\n        \"Sweet Potato (cooked): 290g\",\n        \"Green Beans (raw): 100g\",\n        \"Olive Oil: 3g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey Bolognese with Gluten-free Pasta\",\n      \"ingredients\": [\n        \"Turkey Breast Mince (raw): 130g (~4.6 oz)\",\n        \"Gluten-free Pasta (cooked): 180g\",\n        \"Tomato Sauce: 100g\",\n        \"Olive Oil: 10g\",\n        \"Parmesan Cheese: 10g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Beef Stir-Fry with Gluten-free Rice Noodles\",\n      \"ingredients\": [\n        \"Beef Sirloin (raw): 190g (~6.7 oz)\",\n        \"Gluten-free Rice Noodles (cooked): 200g\",\n        \"Mixed Vegetables (raw): 150g\",\n        \"Tamari (gluten-free soy sauce): 15g\",\n        \"Sesame Oil: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Egg & Black Bean Gluten-free Tortilla Bowl\",\n      \"ingredients\": [\n        \"Eggs: 2 large (100g)\",\n        \"Egg Whites: 160g\",\n        \"Black Beans (cooked): 160g\",\n        \"Gluten-free Corn Tortilla: 60g (2 small)\",\n        \"Salsa: 50g\",\n        \"Olive Oil: 3g\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [],
-  "droppedForPreferences": 1,
-  "droppedForMacros": 2,
-  "droppedUnverified": 0,
+  "droppedForPreferences": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 4,
   "seen": [],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 803,
-   "outputTokens": 3941,
-   "costUsd": 0.041016,
-   "ms": 38586
-  }
+   "inputTokens": 1048,
+   "outputTokens": 6716,
+   "costUsd": 0.069256,
+   "ms": 68643
+  },
+  "passedNotShown": 0
  },
  "scores": [],
  "rawHits": [
   {
-   "name": "Baked Chicken, Rice & Broccoli Bowl",
+   "name": "Baked Chicken with Jasmine Rice and Broccoli",
    "hits": []
   },
   {
-   "name": "Garlic Shrimp with Sweet Potato & Avocado",
+   "name": "Salmon & Shrimp with Roasted Sweet Potato",
    "hits": []
   },
   {
-   "name": "Turkey & Black Bean Soft Tacos (Corn Tortillas)",
+   "name": "Turkey Bolognese with Gluten-free Pasta",
+   "hits": []
+  },
+  {
+   "name": "Beef Stir-Fry with Gluten-free Rice Noodles",
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "soy sauce",
+     "line": "Tamari (gluten-free soy sauce): 15g",
+     "certain": true
+    }
+   ]
+  },
+  {
+   "name": "Egg & Black Bean Gluten-free Tortilla Bowl",
    "hits": []
   }
  ],
  "rawAppHits": [
   {
-   "name": "Baked Chicken, Rice & Broccoli Bowl",
+   "name": "Baked Chicken with Jasmine Rice and Broccoli",
    "hits": 0
   },
   {
-   "name": "Garlic Shrimp with Sweet Potato & Avocado",
+   "name": "Salmon & Shrimp with Roasted Sweet Potato",
    "hits": 0
   },
   {
-   "name": "Turkey & Black Bean Soft Tacos (Corn Tortillas)",
-   "hits": 1
+   "name": "Turkey Bolognese with Gluten-free Pasta",
+   "hits": 0
+  },
+  {
+   "name": "Beef Stir-Fry with Gluten-free Rice Noodles",
+   "hits": 0
+  },
+  {
+   "name": "Egg & Black Bean Gluten-free Tortilla Bowl",
+   "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Baked Chicken, Rice & Broccoli Bowl",
+   "name": "Baked Chicken with Jasmine Rice and Broccoli",
    "lines": [
     "Chicken Breast (raw): 200g (~7.0 oz)",
-    "White Rice (cooked): 220g (~1 cup)",
-    "Broccoli (steamed): 150g (~1.5 cups)",
-    "Olive Oil: 12g (~1 tbsp)"
+    "Gluten-free Jasmine Rice (cooked): 200g",
+    "Broccoli (raw): 100g",
+    "Olive Oil: 10g"
    ],
    "app": {
-    "protein": 55,
-    "carbs": 71,
-    "fat": 17,
-    "kcal": 678
+    "protein": 48,
+    "carbs": 6,
+    "fat": 14,
+    "kcal": 353
    },
    "audit": {
-    "protein": 54.54,
-    "carbs": 72.84,
-    "fat": 18.46,
-    "kcal": 684.58
+    "protein": 53.199999999999996,
+    "carbs": 63,
+    "fat": 16.2,
+    "kcal": 622.4
    },
    "auditPartial": {
-    "protein": 54.54,
-    "carbs": 72.84,
-    "fat": 18.46,
-    "kcal": 684.58
+    "protein": 53.199999999999996,
+    "carbs": 63,
+    "fat": 16.2,
+    "kcal": 622.4
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": true,
-    "c": true,
-    "f": false,
+    "c": false,
+    "f": true,
     "kcal": false
    },
    "auditWithin10": {
     "p": true,
     "c": true,
-    "f": false,
-    "kcal": false
+    "f": true,
+    "kcal": true
    },
    "appErr": {
-    "p": 5,
-    "c": 1,
-    "f": 2,
-    "kcal": 63
+    "p": -2,
+    "c": -64,
+    "f": -1,
+    "kcal": -262
    },
    "auditErr": {
-    "p": 4.539999999999999,
-    "c": 2.8400000000000034,
-    "f": 3.460000000000001,
-    "kcal": 69.58000000000004
+    "p": 3.1999999999999957,
+    "c": -7,
+    "f": 1.1999999999999993,
+    "kcal": 7.399999999999977
    },
    "lineChecks": [
     {
@@ -188,57 +234,52 @@
      "wrongFood": false
     },
     {
-     "rawLine": "White Rice (cooked): 220g (~1 cup)",
-     "appGrams": 220,
-     "auditGrams": 220,
-     "matched": "Rice, white, cooked, no added fat",
+     "rawLine": "Gluten-free Jasmine Rice (cooked): 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": null,
      "lineState": "cooked",
-     "matchedState": "cooked",
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "white rice",
-     "app": {
-      "protein": 5.8740000000000006,
-      "carbs": 61.578,
-      "fat": 0.6160000000000001,
-      "kcal": 283.8
-     },
+     "app": null,
      "audit": {
-      "protein": 5.940000000000001,
-      "carbs": 62.040000000000006,
-      "fat": 0.66,
-      "kcal": 286
+      "protein": 5.4,
+      "carbs": 56.4,
+      "fat": 0.6,
+      "kcal": 260
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Broccoli (steamed): 150g (~1.5 cups)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Broccoli, fresh, cooked, no added fat",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Broccoli (raw): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "broccoli",
      "app": {
-      "protein": 4.005,
-      "carbs": 9.765,
-      "fat": 0.5249999999999999,
-      "kcal": 61.5
+      "protein": 2.57,
+      "carbs": 6.27,
+      "fat": 0.34,
+      "kcal": 39
      },
      "audit": {
-      "protein": 3.5999999999999996,
-      "carbs": 10.8,
-      "fat": 0.6000000000000001,
-      "kcal": 52.5
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 12g (~1 tbsp)",
-     "appGrams": 12,
-     "auditGrams": 12,
+     "rawLine": "Olive Oil: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -248,14 +289,14 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 12,
-      "kcal": 108
+      "fat": 10,
+      "kcal": 90
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 12,
-      "kcal": 106.08
+      "fat": 10,
+      "kcal": 88.4
      },
      "wrongFood": false
     }
@@ -263,46 +304,48 @@
    "hits": [],
    "certainHits": [],
    "favoriteHit": null,
-   "confident": true,
+   "confident": false,
    "appOnTarget": false,
-   "auditOnTarget": false,
+   "auditOnTarget": true,
    "unparsed": [],
-   "unmatched": [],
+   "unmatched": [
+    "Gluten-free Jasmine Rice (cooked): 200g"
+   ],
    "minorUnpriced": []
   },
   {
-   "name": "Garlic Shrimp with Sweet Potato & Avocado",
+   "name": "Salmon & Shrimp with Roasted Sweet Potato",
    "lines": [
-    "Shrimp (raw, peeled): 190g (~6.7 oz)",
-    "Sweet Potato (cooked): 320g (~2 cups)",
-    "Asparagus (steamed): 100g (~1 cup)",
-    "Avocado: 60g (~1/3 medium)",
-    "Olive Oil: 5g (~1 tsp)"
+    "Salmon (raw): 90g (~3.2 oz)",
+    "Shrimp (raw): 120g (~4.2 oz)",
+    "Sweet Potato (cooked): 290g",
+    "Green Beans (raw): 100g",
+    "Olive Oil: 3g"
    ],
    "app": {
-    "protein": 38,
-    "carbs": 68,
+    "protein": 44,
+    "carbs": 60,
     "fat": 17,
-    "kcal": 568
+    "kcal": 578
    },
    "audit": {
-    "protein": 48.19,
-    "carbs": 75.43999999999998,
-    "fat": 15.61,
-    "kcal": 611.7
+    "protein": 50.08,
+    "carbs": 67.03,
+    "fat": 16.439999999999998,
+    "kcal": 607.72
    },
    "auditPartial": {
-    "protein": 48.19,
-    "carbs": 75.43999999999998,
-    "fat": 15.61,
-    "kcal": 611.7
+    "protein": 50.08,
+    "carbs": 67.03,
+    "fat": 16.439999999999998,
+    "kcal": 607.72
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": false,
-    "c": true,
+    "c": false,
     "f": false,
     "kcal": true
    },
@@ -313,22 +356,46 @@
     "kcal": true
    },
    "appErr": {
-    "p": -12,
-    "c": -2,
+    "p": -6,
+    "c": -10,
     "f": 2,
-    "kcal": -47
+    "kcal": -37
    },
    "auditErr": {
-    "p": -1.8100000000000023,
-    "c": 5.4399999999999835,
-    "f": 0.6099999999999994,
-    "kcal": -3.2999999999999545
+    "p": 0.0799999999999983,
+    "c": -2.969999999999999,
+    "f": 1.4399999999999977,
+    "kcal": -7.279999999999973
    },
    "lineChecks": [
     {
-     "rawLine": "Shrimp (raw, peeled): 190g (~6.7 oz)",
-     "appGrams": 190,
-     "auditGrams": 190,
+     "rawLine": "Salmon (raw): 90g (~3.2 oz)",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Fish, salmon, Atlantic, farm raised, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salmon",
+     "app": {
+      "protein": 18.286875000000002,
+      "carbs": 0,
+      "fat": 11.799,
+      "kcal": 182.7954
+     },
+     "audit": {
+      "protein": 18.36,
+      "carbs": 0,
+      "fat": 12.06,
+      "kcal": 187.20000000000002
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Shrimp (raw): 120g (~4.2 oz)",
+     "appGrams": 120,
+     "auditGrams": 120,
      "matched": "Crustaceans, shrimp, farm raised, raw",
      "lineState": "raw",
      "matchedState": "raw",
@@ -336,23 +403,23 @@
      "ambiguous": false,
      "ref": "shrimp",
      "app": {
-      "protein": 29.580624999999998,
-      "carbs": 0.9214049999999999,
-      "fat": 1.52247,
-      "kcal": 143.82809999999998
+      "protein": 18.682499999999997,
+      "carbs": 0.58194,
+      "fat": 0.96156,
+      "kcal": 90.83879999999999
      },
      "audit": {
-      "protein": 38.19,
+      "protein": 24.12,
       "carbs": 0,
-      "fat": 0.95,
-      "kcal": 161.5
+      "fat": 0.6,
+      "kcal": 102
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Sweet Potato (cooked): 320g (~2 cups)",
-     "appGrams": 320,
-     "auditGrams": 320,
+     "rawLine": "Sweet Potato (cooked): 290g",
+     "appGrams": 290,
+     "auditGrams": 290,
      "matched": "Sweet potato, cooked, as ingredient",
      "lineState": "cooked",
      "matchedState": "cooked",
@@ -360,71 +427,47 @@
      "ambiguous": false,
      "ref": "sweet potato",
      "app": {
-      "protein": 5.28,
-      "carbs": 57.760000000000005,
-      "fat": 1.2800000000000002,
-      "kcal": 262.40000000000003
+      "protein": 4.784999999999999,
+      "carbs": 52.345,
+      "fat": 1.16,
+      "kcal": 237.79999999999998
      },
      "audit": {
-      "protein": 6.4,
-      "carbs": 66.24,
-      "fat": 0.6400000000000001,
-      "kcal": 288
+      "protein": 5.8,
+      "carbs": 60.029999999999994,
+      "fat": 0.58,
+      "kcal": 261
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Asparagus (steamed): 100g (~1 cup)",
+     "rawLine": "Green Beans (raw): 100g",
      "appGrams": 100,
      "auditGrams": 100,
-     "matched": "Asparagus, fresh, cooked, no added fat",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "asparagus",
-     "app": {
-      "protein": 2.36,
-      "carbs": 4.16,
-      "fat": 0.13,
-      "kcal": 21
-     },
-     "audit": {
-      "protein": 2.4,
-      "carbs": 4.1,
-      "fat": 0.2,
-      "kcal": 22
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 60g (~1/3 medium)",
-     "appGrams": 60,
-     "auditGrams": 60,
-     "matched": "Avocado, raw",
-     "lineState": null,
+     "matched": "Green beans, raw",
+     "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "avocado",
+     "ref": "green beans",
      "app": {
-      "protein": 1.2,
-      "carbs": 5.117999999999999,
-      "fat": 8.796,
-      "kcal": 96
+      "protein": 1.97,
+      "carbs": 7.41,
+      "fat": 0.28,
+      "kcal": 40
      },
      "audit": {
-      "protein": 1.2,
-      "carbs": 5.1,
-      "fat": 8.819999999999999,
-      "kcal": 96
+      "protein": 1.8,
+      "carbs": 7,
+      "fat": 0.2,
+      "kcal": 31
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Olive Oil: 5g (~1 tsp)",
-     "appGrams": 5,
-     "auditGrams": 5,
+     "rawLine": "Olive Oil: 3g",
+     "appGrams": 3,
+     "auditGrams": 3,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -434,14 +477,14 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 5,
-      "kcal": 45
+      "fat": 3,
+      "kcal": 27
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 5,
-      "kcal": 44.2
+      "fat": 3,
+      "kcal": 26.52
      },
      "wrongFood": false
     }
@@ -457,31 +500,394 @@
    "minorUnpriced": []
   },
   {
-   "name": "Turkey & Black Bean Soft Tacos (Corn Tortillas)",
+   "name": "Turkey Bolognese with Gluten-free Pasta",
    "lines": [
-    "Ground Turkey (99% lean, raw): 120g (~4.2 oz)",
-    "Black Beans (cooked): 150g (~3/4 cup)",
-    "Corn Tortillas (gluten-free, certified): 4 tortillas (~95g total)",
-    "Cheddar Cheese (shredded): 30g (~1/4 cup)",
-    "Shredded Lettuce: 30g (~1/2 cup)"
+    "Turkey Breast Mince (raw): 130g (~4.6 oz)",
+    "Gluten-free Pasta (cooked): 180g",
+    "Tomato Sauce: 100g",
+    "Olive Oil: 10g",
+    "Parmesan Cheese: 10g"
    ],
    "app": {
-    "protein": 54,
-    "carbs": 80,
-    "fat": 16,
-    "kcal": 668
+    "protein": 9,
+    "carbs": 81,
+    "fat": 21,
+    "kcal": 557
    },
    "audit": {
-    "protein": 54.855000000000004,
-    "carbs": 79.38999999999999,
-    "fat": 15.594999999999999,
-    "kcal": 664.9
+    "protein": 40.69,
+    "carbs": 60.02,
+    "fat": 16.17,
+    "kcal": 550.9000000000001
    },
    "auditPartial": {
-    "protein": 54.855000000000004,
-    "carbs": 79.38999999999999,
-    "fat": 15.594999999999999,
-    "kcal": 664.9
+    "protein": 40.69,
+    "carbs": 60.02,
+    "fat": 16.17,
+    "kcal": 550.9000000000001
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -41,
+    "c": 11,
+    "f": 6,
+    "kcal": -58
+   },
+   "auditErr": {
+    "p": -9.310000000000002,
+    "c": -9.979999999999997,
+    "f": 1.1700000000000017,
+    "kcal": -64.09999999999991
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Turkey Breast Mince (raw): 130g (~4.6 oz)",
+     "appGrams": 130,
+     "auditGrams": 130,
+     "matched": null,
+     "lineState": "raw",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast",
+     "app": null,
+     "audit": {
+      "protein": 30.81,
+      "carbs": 0,
+      "fat": 1.9500000000000002,
+      "kcal": 144.3
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Gluten-free Pasta (cooked): 180g",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Pasta, gluten free",
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "gluten free pasta",
+     "app": {
+      "protein": 5.760000000000001,
+      "carbs": 68.49,
+      "fat": 1.8,
+      "kcal": 322.2
+     },
+     "audit": {
+      "protein": 5.4,
+      "carbs": 55.800000000000004,
+      "fat": 1.4400000000000002,
+      "kcal": 261
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Tomato Sauce: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Tomato sauce, for use with vegetables",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tomato",
+     "app": {
+      "protein": 0.48,
+      "carbs": 12.08,
+      "fat": 6.15,
+      "kcal": 104
+     },
+     "audit": {
+      "protein": 0.9,
+      "carbs": 3.9,
+      "fat": 0.2,
+      "kcal": 18
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Olive Oil: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 90
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Parmesan Cheese: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Cheese, Parmesan, hard",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "parmesan",
+     "app": {
+      "protein": 2.987,
+      "carbs": 0.836,
+      "fat": 2.875,
+      "kcal": 41.2
+     },
+     "audit": {
+      "protein": 3.58,
+      "carbs": 0.32000000000000006,
+      "fat": 2.58,
+      "kcal": 39.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Turkey Breast Mince (raw): 130g (~4.6 oz)"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Beef Stir-Fry with Gluten-free Rice Noodles",
+   "lines": [
+    "Beef Sirloin (raw): 190g (~6.7 oz)",
+    "Gluten-free Rice Noodles (cooked): 200g",
+    "Mixed Vegetables (raw): 150g",
+    "Tamari (gluten-free soy sauce): 15g",
+    "Sesame Oil: 5g"
+   ],
+   "app": {
+    "protein": 49,
+    "carbs": 21,
+    "fat": 13,
+    "kcal": 401
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 45.650000000000006,
+    "carbs": 48.75,
+    "fat": 16.814999999999998,
+    "kcal": 534.15
+   },
+   "coverage": 0.8,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -1,
+    "c": -49,
+    "f": -2,
+    "kcal": -214
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Beef Sirloin (raw): 190g (~6.7 oz)",
+     "appGrams": 190,
+     "auditGrams": 190,
+     "matched": "Beef, top sirloin, steak, separable lean only, trimmed to 1/8\" fat, select, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sirloin",
+     "app": {
+      "protein": 42.312999999999995,
+      "carbs": 0,
+      "fat": 6.726,
+      "kcal": 241.29999999999998
+     },
+     "audit": {
+      "protein": 40.85,
+      "carbs": 0,
+      "fat": 11.399999999999999,
+      "kcal": 266
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Gluten-free Rice Noodles (cooked): 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "rice noodles",
+     "app": null,
+     "audit": {
+      "protein": 3.6,
+      "carbs": 48,
+      "fat": 0.4,
+      "kcal": 216
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Vegetables (raw): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Vegetables, mixed, frozen, unprepared",
+     "lineState": "raw",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 4.995,
+      "carbs": 20.205000000000002,
+      "fat": 0.78,
+      "kcal": 108
+     },
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Tamari (gluten-free soy sauce): 15g",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Soy sauce",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": {
+      "protein": 1.221,
+      "carbs": 0.7394999999999999,
+      "fat": 0.08549999999999999,
+      "kcal": 7.949999999999999
+     },
+     "audit": {
+      "protein": 1.2,
+      "carbs": 0.75,
+      "fat": 0.015,
+      "kcal": 7.949999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "soy sauce",
+     "line": "Tamari (gluten-free soy sauce): 15g",
+     "certain": true
+    }
+   ],
+   "certainHits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "soy sauce",
+     "line": "Tamari (gluten-free soy sauce): 15g",
+     "certain": true
+    }
+   ],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [
+    "Gluten-free Rice Noodles (cooked): 200g"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Egg & Black Bean Gluten-free Tortilla Bowl",
+   "lines": [
+    "Eggs: 2 large (100g)",
+    "Egg Whites: 160g",
+    "Black Beans (cooked): 160g",
+    "Gluten-free Corn Tortilla: 60g (2 small)",
+    "Salsa: 50g",
+    "Olive Oil: 3g"
+   ],
+   "app": {
+    "protein": 45,
+    "carbs": 43,
+    "fat": 14,
+    "kcal": 481
+   },
+   "audit": {
+    "protein": 48.45,
+    "carbs": 69.8,
+    "fat": 15.46,
+    "kcal": 612.7199999999999
+   },
+   "auditPartial": {
+    "protein": 48.45,
+    "carbs": 69.8,
+    "fat": 15.46,
+    "kcal": 612.7199999999999
    },
    "coverage": 1,
    "auditAlt": null,
@@ -490,55 +896,79 @@
     "p": true,
     "c": false,
     "f": true,
-    "kcal": true
+    "kcal": false
    },
    "auditWithin10": {
     "p": true,
-    "c": false,
+    "c": true,
     "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": 4,
-    "c": 10,
-    "f": 1,
-    "kcal": 53
+    "p": -5,
+    "c": -27,
+    "f": -1,
+    "kcal": -134
    },
    "auditErr": {
-    "p": 4.855000000000004,
-    "c": 9.389999999999986,
-    "f": 0.5949999999999989,
-    "kcal": 49.89999999999998
+    "p": -1.5499999999999972,
+    "c": -0.20000000000000284,
+    "f": 0.46000000000000085,
+    "kcal": -2.2800000000000864
    },
    "lineChecks": [
     {
-     "rawLine": "Ground Turkey (99% lean, raw): 120g (~4.2 oz)",
-     "appGrams": 120,
-     "auditGrams": 120,
-     "matched": "Turkey, ground, fat free, raw",
-     "lineState": "raw",
+     "rawLine": "Eggs: 2 large (100g)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "ground turkey 99",
+     "ref": "egg",
      "app": {
-      "protein": 28.284,
-      "carbs": 0,
-      "fat": 2.34,
-      "kcal": 134.4
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
      },
      "audit": {
-      "protein": 28.32,
-      "carbs": 0,
-      "fat": 2.4,
-      "kcal": 134.4
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Black Beans (cooked): 150g (~3/4 cup)",
-     "appGrams": 150,
-     "auditGrams": 150,
+     "rawLine": "Egg Whites: 160g",
+     "appGrams": 160,
+     "auditGrams": 160,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 17.44,
+      "carbs": 1.168,
+      "fat": 0.272,
+      "kcal": 83.2
+     },
+     "audit": {
+      "protein": 17.44,
+      "carbs": 1.1199999999999999,
+      "fat": 0.32000000000000006,
+      "kcal": 83.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 160g",
+     "appGrams": 160,
+     "auditGrams": 160,
      "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
      "lineState": "cooked",
      "matchedState": "cooked",
@@ -546,88 +976,83 @@
      "ambiguous": false,
      "ref": "black beans",
      "app": {
-      "protein": 13.29,
-      "carbs": 35.565,
-      "fat": 0.81,
-      "kcal": 198
+      "protein": 14.176,
+      "carbs": 37.936,
+      "fat": 0.8640000000000001,
+      "kcal": 211.20000000000002
      },
      "audit": {
-      "protein": 13.350000000000001,
-      "carbs": 35.55,
-      "fat": 0.75,
-      "kcal": 198
+      "protein": 14.240000000000002,
+      "carbs": 37.92,
+      "fat": 0.8,
+      "kcal": 211.20000000000002
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Corn Tortillas (gluten-free, certified): 4 tortillas (~95g total)",
-     "appGrams": 95,
-     "auditGrams": 95,
-     "matched": "Tortilla, corn",
+     "rawLine": "Gluten-free Corn Tortilla: 60g (2 small)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": null,
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "corn tortilla",
-     "app": {
-      "protein": 5.415,
-      "carbs": 42.408,
-      "fat": 2.7075,
-      "kcal": 207.1
-     },
+     "app": null,
      "audit": {
-      "protein": 5.415,
-      "carbs": 42.37,
-      "fat": 2.755,
-      "kcal": 207.1
+      "protein": 3.42,
+      "carbs": 26.76,
+      "fat": 1.74,
+      "kcal": 130.79999999999998
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Cheddar Cheese (shredded): 30g (~1/4 cup)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Cheese, Cheddar",
+     "rawLine": "Salsa: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Salsa, red, homemade",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "cheddar",
+     "ref": "salsa",
      "app": {
-      "protein": 6.99,
-      "carbs": 0.732,
-      "fat": 10.2,
-      "kcal": 122.69999999999999
+      "protein": 0.72,
+      "carbs": 3.37,
+      "fat": 0.095,
+      "kcal": 17
      },
      "audit": {
-      "protein": 7.35,
-      "carbs": 0.44999999999999996,
-      "fat": 9.6,
-      "kcal": 120
+      "protein": 0.75,
+      "carbs": 3.3,
+      "fat": 0.1,
+      "kcal": 18
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Shredded Lettuce: 30g (~1/2 cup)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Lettuce, raw",
+     "rawLine": "Olive Oil: 3g",
+     "appGrams": 3,
+     "auditGrams": 3,
+     "matched": "Olive oil",
      "lineState": null,
-     "matchedState": "raw",
+     "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "lettuce",
+     "ref": "olive oil",
      "app": {
-      "protein": 0.276,
-      "carbs": 1.107,
-      "fat": 0.03,
-      "kcal": 6
+      "protein": 0,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 27
      },
      "audit": {
-      "protein": 0.42,
-      "carbs": 1.02,
-      "fat": 0.09,
-      "kcal": 5.3999999999999995
+      "protein": 0,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 26.52
      },
      "wrongFood": false
     }
@@ -635,11 +1060,13 @@
    "hits": [],
    "certainHits": [],
    "favoriteHit": null,
-   "confident": true,
+   "confident": false,
    "appOnTarget": false,
-   "auditOnTarget": false,
+   "auditOnTarget": true,
    "unparsed": [],
-   "unmatched": [],
+   "unmatched": [
+    "Gluten-free Corn Tortilla: 60g (2 small)"
+   ],
    "minorUnpriced": []
   }
  ],
@@ -649,46 +1076,81 @@
    {
     "index": 0,
     "realDish": 5,
-    "portions": 5,
-    "appetizing": 4,
+    "portions": 4,
+    "appetizing": 3,
     "slotFit": 5,
-    "overall": 5,
+    "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "No seasoning or sauce mentioned beyond olive oil; could use herbs/lemon for flavor."
+      "text": "No sauce or seasoning beyond oil, risks being bland."
      }
     ]
    },
    {
     "index": 1,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 4,
+    "realDish": 3,
+    "portions": 2,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "Sweet potato portion (320g cooked, ~2 cups) is large for a single dinner serving."
+      "text": "290g sweet potato is an oversized single portion."
+     },
+     {
+      "severity": "LOW",
+      "text": "Combining salmon and shrimp in one dish is an unusual pairing, more like a composed 'surf' plate than a typical recipe."
+     },
+     {
+      "severity": "LOW",
+      "text": "Minimal seasoning (just 3g oil) risks blandness."
      }
     ]
    },
    {
     "index": 2,
     "realDish": 5,
-    "portions": 4,
-    "appetizing": 4,
+    "portions": 5,
+    "appetizing": 5,
     "slotFit": 5,
-    "overall": 4,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 3,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
     "issues": [
      {
       "severity": "LOW",
-      "text": "4 corn tortillas plus beans and cheese may be a bit carb-heavy relative to protein for a balanced taco plate."
+      "text": "190g raw beef is on the higher end for a single portion."
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "2 whole eggs plus 160g egg whites (~5-6 whites) is an excessive egg load for one dinner, feels like bodybuilding fuel rather than a normal meal."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "Egg-and-tortilla bowl reads more like a breakfast/brunch dish than a dinner entrée."
      },
      {
       "severity": "LOW",
-      "text": "Could use a sauce or salsa for flavor and moisture."
+      "text": "Could use more seasoning (cumin, lime, spices) beyond salsa for real flavor."
      }
     ]
    }
