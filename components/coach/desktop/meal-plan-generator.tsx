@@ -761,7 +761,7 @@ export function MealPlanGenerator({
         if ((data.droppedForPreferences ?? 0) > 0) setLeftOutForRules((n) => n + (data.droppedForPreferences as number));
         runFallback(
           (data.droppedForPreferences ?? 0) > 0 && (data.droppedForMacros ?? 0) > 0
-            ? "Some suggestions broke this client's food preferences and the rest didn't land close enough to this meal's macros. Here are more library options instead."
+            ? "Some suggestions broke this client's food preferences and the rest didn't fit this meal's macros and portions. Here are more library options instead."
             : (data.droppedForPreferences ?? 0) > 0
               ? "Every suggestion broke this client's food preferences. Here are more library options instead."
               : (data.droppedForMacros ?? 0) > 0
