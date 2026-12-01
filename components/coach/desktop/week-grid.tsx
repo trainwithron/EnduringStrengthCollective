@@ -373,9 +373,17 @@ export function WeekGrid({
                     onDaysChange((prev) => prev.map((d) => (d.id === day.id ? { ...d, items: typeof items === "function" ? items(d.items) : items } : d)))
                   }
                   onDeleted={() => onDaysChange((prev) => prev.filter((d) => d.id !== day.id))}
-                  onRenamedInLaterWeeks={(ids, exerciseName, displayName) => {
+                  onRenamedInLaterWeeks={(ids, exerciseName, displayName, fieldsById) => {
                     const changed = new Set(ids);
-                    onDaysChange((prev) => prev.map((d) => ({ ...d, items: d.items.map((i) => (i.kind === "exercise" && changed.has(i.id) ? { ...i, exerciseName, displayName } : i)) })));
+                    // each later week's own fields as the database left them (step 233: a carry logs weight + distance)
+                    onDaysChange((prev) =>
+                      prev.map((d) => ({
+                        ...d,
+                        items: d.items.map((i) =>
+                          i.kind === "exercise" && changed.has(i.id) ? { ...i, exerciseName, displayName, ...(fieldsById?.[i.id] ? { trackedFields: fieldsById[i.id] } : {}) } : i
+                        ),
+                      }))
+                    );
                   }}
                   programId={programId}
                   onRestored={(back) => onDaysChange((prev) => (prev.some((d) => d.id === back.id) ? prev : [...prev, back]))}

@@ -6,6 +6,7 @@ import { createBrowserClient } from "@/lib/supabase/client";
 import { loadAssignableClients, type AssignClient } from "@/lib/assign-clients";
 import { assignProgramToClient, duplicateProgram, isImportRefusal } from "@/lib/program-duplication";
 import { localDateKey } from "@/lib/timezone";
+import { trackedFieldsAfterRename } from "@/lib/exercise-fields";
 import type { LadderRung, Level, Side, SlotTier } from "@/lib/slot-templates";
 import { readAiJson } from "@/lib/ai-fetch";
 import { LikeClientSuggestion } from "@/components/coach/desktop/like-client";
@@ -190,16 +191,28 @@ export function UseTemplatePanel({
       // The copy keeps the template's slots; each one is now replaced by the exercise chosen for it (found by its week, day and place in the day), pattern kept.
       const { data: copyRows } = await supabase
         .from("workouts")
-        .select("week_number, day_index, group_workout_exercises!inner ( id, exercise_order )")
+        .select("week_number, day_index, group_workout_exercises!inner ( id, exercise_order, exercise_name, tracked_fields )")
         .eq("program_id", copyId)
         .eq("group_workout_exercises.is_slot", true);
       const copyIdByPlace = new Map<string, string>();
-      for (const w of (copyRows ?? []) as any[]) for (const e of w.group_workout_exercises ?? []) copyIdByPlace.set(`${w.week_number}:${w.day_index}:${e.exercise_order}`, e.id as string);
+      const copySlotById = new Map<string, { name: string; fields: string[] | null }>();
+      for (const w of (copyRows ?? []) as any[]) {
+        for (const e of w.group_workout_exercises ?? []) {
+          copyIdByPlace.set(`${w.week_number}:${w.day_index}:${e.exercise_order}`, e.id as string);
+          copySlotById.set(e.id as string, { name: (e.exercise_name as string | null) ?? "", fields: (e.tracked_fields as string[] | null) ?? null });
+        }
+      }
       for (const r of review) {
         const target = copyIdByPlace.get(`${r.week}:${r.day}:${r.order}`);
         const exercise = picks[r.rowId];
         if (!target || !exercise) throw new Error("slot not found in the copy");
-        const { error: updateError } = await supabase.from("group_workout_exercises").update({ exercise_name: exercise, is_slot: false, slot_side: null, slot_tier: null, display_name: null }).eq("id", target);
+        // A slot filled with a carry or loaded walk logs weight + distance while its fields are still the slot's default (lib/exercise-fields.ts).
+        const slot = copySlotById.get(target);
+        const fields = slot ? trackedFieldsAfterRename(slot.name, exercise, slot.fields) : null;
+        const { error: updateError } = await supabase
+          .from("group_workout_exercises")
+          .update({ exercise_name: exercise, is_slot: false, slot_side: null, slot_tier: null, display_name: null, ...(fields ? { tracked_fields: fields } : {}) })
+          .eq("id", target);
         if (updateError) throw updateError;
       }
       const { error: nameError } = await supabase.from("programs").update({ name: shownName.trim() }).eq("id", copyId);

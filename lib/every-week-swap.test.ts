@@ -144,10 +144,10 @@ describe("where it is asked", () => {
     expect(c).toContain("if (!answer.confirmed) {");
     expect(c).toContain("if (answer.checked) {");
     // Undo changes on screen only what the database put back, each with its own name
-    expect(c).toContain("for (const r of back) if (r.id !== exercise.id) onRenamedInLaterWeeks?.([r.id], r.exerciseName, r.displayName);");
+    expect(c).toContain("for (const r of back) if (r.id !== exercise.id) onRenamedInLaterWeeks?.([r.id], r.exerciseName, r.displayName, r.trackedFields ? { [r.id]: r.trackedFields as TrackedField[] } : undefined);");
     // the question is asked under a read's name, so asking never refreshes other panes
     expect(src("lib/every-week-swap.ts")).toContain('supabase.rpc("preview_exercise_every_week"');
-    expect(src("components/coach/desktop/week-grid.tsx")).toContain("onRenamedInLaterWeeks={(ids, exerciseName, displayName) => {");
+    expect(src("components/coach/desktop/week-grid.tsx")).toContain("onRenamedInLaterWeeks={(ids, exerciseName, displayName, fieldsById) => {");
   });
 
   it("in the workout (B5): only on the client's own one-on-one program; anywhere else a swap is for today with no question", () => {

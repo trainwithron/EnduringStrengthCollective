@@ -104,7 +104,9 @@ describe("the coach's name travels: saved, shown, copied", () => {
     expect(card).toContain("displayName: display });");
     expect(read("../lib/rename-program-exercise.ts")).toContain(".update({ exercise_name: name, display_name: displayName, ...(trackedFields ? { tracked_fields: trackedFields } : {}) })");
     expect(card).toContain("cleanDisplayName(aliasUsed)");
-    expect(card).toContain("onUpdate({ exerciseName: trimmed, displayName: display });");
+    // (carry metrics, Dec 1: the fields the database gave ride along, step 233)
+    expect(card).toContain("onUpdate({ exerciseName: trimmed, displayName: display, ...(mineFields ? { trackedFields: mineFields } : {}) });");
+    expect(card).toContain("onUpdate({ exerciseName: trimmed, displayName: display, ...(renamed.trackedFields ? { trackedFields: renamed.trackedFields } : {}) });");
     expect(card).toContain("useState(exercise.displayName ?? exercise.exerciseName)");
     const box = read("../components/coach/exercise-name-input.tsx");
     expect(box).toContain("if (alias) onCommit?.(name, alias);");

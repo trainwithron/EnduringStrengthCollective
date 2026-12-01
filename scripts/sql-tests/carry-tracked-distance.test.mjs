@@ -58,7 +58,8 @@ await db.exec(lf(readFileSync(new URL("./fixtures/wave3-live-functions-nov20.sql
 await db.exec(file("apply/apply-step219-0463.sql"));
 const one = async (sql, params) => (await db.query(sql, params)).rows[0];
 const as = async (who) => db.exec(`select set_config('request.jwt.claim.sub', '${who ?? ""}', false)`);
-const body = async (fn) => lf((await one(`select prosrc s from pg_proc where oid = $1::regprocedure`, [fn])).s);
+// the stored body as it is, byte for byte (the patch keeps each function's own line endings)
+const body = async (fn) => (await one(`select prosrc s from pg_proc where oid = $1::regprocedure`, [fn])).s;
 const SWAP = "public.swap_exercise_every_week(uuid, text, text, boolean)";
 const UNDO_SWAP = "public.undo_exercise_swap(uuid)";
 const before = { swap: await body(SWAP), undo: await body(UNDO_SWAP) };
@@ -104,7 +105,7 @@ let c = await checkRow();
 const expectedChanged = 3 + names.carry.length; // the three seeded carries with reps (not the weight + time + rest one), and every carry name
 assert.equal(c.program_rows_changed, expectedChanged, JSON.stringify(c));
 assert.equal(c.session_rows_changed, 0);
-for (const k of ["every_changed_row_logs_distance_not_reps", "every_other_field_kept", "sessions_untouched", "carry_rule_there", "every_week_swap_gives_carries_distance", "swap_undo_puts_fields_back"]) {
+for (const k of ["every_changed_row_logs_distance_not_reps", "every_other_field_kept", "every_change_kept_for_the_undo", "sessions_untouched", "carry_rule_there", "every_week_swap_gives_carries_distance", "swap_undo_puts_fields_back", "undo_copy_private"]) {
   assert.equal(c[k], true, `${k}: ${JSON.stringify(c)}`);
 }
 assert.equal(await fields(seeded.rpe), "distance,weight,rpe", "reps becomes distance in place, the rest kept");
@@ -130,12 +131,15 @@ assert.equal(await after("Farmer's walk", "Suitcase carry", ["weight", "distance
 assert.equal(await after("Suitcase carry", "Bench press", ["weight", "time"]), null, "chosen fields stay");
 assert.equal(await after("Bench press", "Suitcase carry", ["reps", "weight", "rpe"]), null, "chosen fields stay");
 assert.equal(await after("Bench press", "Incline bench press", ["reps", "weight"]), null);
+assert.deepEqual(await after("Bench press", "Yoke walk", ["reps", "weight", "reps"]), ["weight", "distance"], "a repeat counts once");
+assert.equal(await after("Bench press", "Yoke walk", ["reps", "reps"]), null);
 
 // ---- every week from here on ----
 await as(COACH);
 const swapTo = async (id, to) => (await one(`select public.swap_exercise_every_week($1, $2, null, false) as r`, [id, to])).r;
 let r = await swapTo(w2, "Farmer's walk");
 assert.equal(r.changed, 1);
+assert.deepEqual(r.fields, { [w2]: ["weight", "distance"], [w3]: ["weight", "distance"] }, "the swap returns each changed row's fields for the builder");
 assert.deepEqual([await fields(w1), await fields(w2), await fields(w3)], ["reps,weight", "weight,distance", "weight,distance"], "weeks 2 and 3 log weight + distance; week 1 is earlier and unchanged");
 r = await swapTo(w2b, "Sled push");
 assert.deepEqual([await fields(w2b), await fields(w3b)], ["reps,weight,rpe", "reps,weight,rpe"], "fields someone chose are kept");
@@ -145,6 +149,7 @@ assert.deepEqual([await fields(w2), await fields(w3)], ["reps,weight", "reps,wei
 // the undo puts the fields back (only while they are still what the swap gave)
 let u = (await one(`select public.undo_exercise_swap($1) as r`, [back.swap])).r;
 assert.equal(u.restored, 2);
+assert.deepEqual(u.rows.map((x) => [x.id, x.tracked_fields]).sort(), [[w2, ["weight", "distance"]], [w3, ["weight", "distance"]]].sort(), "the undo returns the fields it put back");
 assert.deepEqual([await fields(w2), await fields(w3)], ["weight,distance", "weight,distance"]);
 const carrySwap = (await one(`select id from public.program_exercise_swaps where to_name = $1`, ["Farmer's walk"])).id;
 await db.query(`update public.group_workout_exercises set tracked_fields = array['weight', 'time'] where id = $1`, [w3]);
@@ -168,20 +173,58 @@ assert.equal(c.session_rows_changed, 0);
 assert.equal((await body(SWAP)).split("tracked_fields_after_rename").length - 1, 1, "patched once, not twice");
 
 // ---- the paste's undo ----
+// refused (nothing undone) when a patched line is no longer there exactly once
+const patched = await body(SWAP);
+await db.exec(`create or replace function public.swap_exercise_every_week(p_exercise uuid, p_new_name text, p_display_name text default null, p_dry_run boolean default false)
+  returns jsonb language plpgsql security definer set search_path = public as $f$/* a copy of the changed record line, as if edited again since:
+${patched.slice(patched.indexOf("  select coalesce(jsonb_agg(jsonb_build_object('id', e.id"), patched.indexOf("  into v_changes") + "  into v_changes".length)} */${patched}$f$`);
+await assert.rejects(() => db.exec(undo), /does not hold changed line 2 of step 233 exactly once/);
+await db.exec("rollback").catch(() => {});
+assert.equal(await fields(seeded.rpe), "distance,weight,rpe", "a refused undo changes nothing");
+await db.exec(`create or replace function public.swap_exercise_every_week(p_exercise uuid, p_new_name text, p_display_name text default null, p_dry_run boolean default false)
+  returns jsonb language plpgsql security definer set search_path = public as $f$${patched}$f$`);
+// a row a coach changed again since the paste keeps its fields
+await db.query(`update public.group_workout_exercises set tracked_fields = array['weight', 'distance', 'rpe'] where id = $1`, [byName["Yoke carry"]]);
 await db.exec(undo);
-const ur = (await db.query(undo.slice(undo.indexOf("-- Check: one row, all true.")))).rows[0];
-assert.ok(Object.values(ur).every((v) => v === true), JSON.stringify(ur));
-assert.equal(await body(SWAP), before.swap, "every week from here on is exactly as it was");
-assert.equal(await body(UNDO_SWAP), before.undo, "its undo is exactly as it was");
-assert.equal(await fields(seeded.rpe), "reps,weight,rpe", "distance back to reps in place");
+const ur = (await db.query(undo.slice(undo.indexOf("-- Check: one row. The count, then all true.")))).rows[0];
+// every row the first paste changed but the coach-changed Yoke carry, and the two Sled push rows the bare migration re-run above changed (chosen reps + weight + RPE, but a carry with reps)
+assert.equal(ur.program_rows_put_back, expectedChanged - 1 + 2, JSON.stringify(ur));
+assert.ok(ur.every_week_swap_as_before && ur.swap_undo_as_before && ur.carry_rule_and_copy_gone, JSON.stringify(ur));
+assert.equal(await body(SWAP), before.swap, "every week from here on is exactly as it was, byte for byte");
+assert.equal(await body(UNDO_SWAP), before.undo, "its undo is exactly as it was, byte for byte");
+assert.equal(await fields(seeded.rpe), "reps,weight,rpe", "the old fields exactly");
+assert.equal(await fields(seeded.time), "reps,weight,rpe,time");
+assert.equal(await fields(seeded.both), "reps,weight,distance", "exactly, even where reps was dropped");
 assert.equal(await fields(seeded.coachTime), "weight,time,rest");
-for (const n of names.carry) assert.equal(await fields(byName[n]), "reps,weight", `undo: ${n}`);
+assert.equal(await fields(byName["Yoke carry"]), "weight,distance,rpe", "changed again since: kept");
+for (const n of names.carry.filter((x) => x !== "Yoke carry")) assert.equal(await fields(byName[n]), "reps,weight", `undo: ${n}`);
 await db.exec(undo); // a second undo is safe
 
 // ---- the paste again ----
 await db.exec(apply);
 c = await checkRow();
-assert.equal(c.program_rows_changed, expectedChanged + 2, JSON.stringify(c)); // and Yoke carry (reps + weight after the undo), and week 2's Farmer's walk (renamed back by hand above, still reps + weight)
-assert.equal(c.every_week_swap_gives_carries_distance && c.swap_undo_puts_fields_back && c.carry_rule_there, true);
+// exactly the rows the undo put back (each a carry with reps again)
+assert.equal(c.program_rows_changed, ur.program_rows_put_back, JSON.stringify(c));
+assert.equal(c.every_week_swap_gives_carries_distance && c.swap_undo_puts_fields_back && c.carry_rule_there && c.undo_copy_private, true);
+await db.exec(undo);
 
-console.log(`OK: step 233 rehearsal passed (${expectedChanged} carry rows; every-week swap and its undo)`);
+// ---- a function stored with CRLF line endings (as live is) round-trips byte for byte ----
+for (const fn of [SWAP, UNDO_SWAP]) {
+  const def = (await one(`select pg_get_functiondef($1::regprocedure) d`, [fn])).d;
+  await db.exec(def.split("\r\n").join("\n").split("\n").join("\r\n"));
+}
+const crlfBefore = { swap: await body(SWAP), undo: await body(UNDO_SWAP) };
+assert.ok(crlfBefore.swap.includes("\r\n") && crlfBefore.undo.includes("\r\n"), "the stand-in bodies now use CRLF");
+await db.exec(apply);
+c = await checkRow();
+assert.equal(c.every_week_swap_gives_carries_distance && c.swap_undo_puts_fields_back, true, JSON.stringify(c));
+assert.ok(!/[^\r]\n/.test(await body(SWAP)), "the patched body keeps CRLF throughout");
+await as(COACH);
+r = await swapTo(w2b, "Prowler push");
+assert.ok(r.fields && typeof r.fields === "object", "the CRLF-patched swap returns fields");
+await as(null);
+await db.exec(undo);
+assert.equal(await body(SWAP), crlfBefore.swap, "CRLF swap body back byte for byte");
+assert.equal(await body(UNDO_SWAP), crlfBefore.undo, "CRLF undo body back byte for byte");
+
+console.log(`OK: step 233 rehearsal passed (${expectedChanged} carry rows; every-week swap and its undo; exact undo; CRLF bodies)`);

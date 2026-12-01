@@ -25,7 +25,8 @@ export const SET_LOG_RETURN = "id, set_order, weight, reps, rpe, rir, tempo, tim
 
 // The tracked fields for a draft: a timed exercise tracks time (and effort when said); weight and reps otherwise, with effort when said. Null keeps the table's default (reps, weight).
 export function draftTrackedFields(d: Pick<ExerciseDraft, "timeSeconds" | "rpe"> & Partial<Pick<ExerciseDraft, "exerciseName" | "reps">>): string[] | null {
-  if (d.timeSeconds != null) return ["time", ...(d.rpe != null ? ["rpe"] : [])];
+  // A timed carry ("Farmer's carry 3x60s at 70 lb") keeps its weight with the time.
+  if (d.timeSeconds != null) return [...(isCarryName(d.exerciseName) ? ["weight"] : []), "time", ...(d.rpe != null ? ["rpe"] : [])];
   // A carry or loaded walk logs weight + distance (lib/exercise-fields.ts isCarryName); reps the person typed are kept so nothing they wrote is hidden.
   if (isCarryName(d.exerciseName)) return [...(d.reps != null ? ["reps"] : []), "weight", "distance", ...(d.rpe != null ? ["rpe"] : [])];
   return d.rpe != null ? ["reps", "weight", "rpe"] : null;

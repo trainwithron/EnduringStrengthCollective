@@ -13,6 +13,7 @@ import type { BuilderDay, BuilderItem, BuilderExercise, BuilderNote } from "@/li
 import {
   DEFAULT_TRACKED_FIELDS,
   defaultTrackedFieldsFor,
+  isCarryName,
   SET_ROW_SELECT,
   mapSetRow,
   TARGET_PROP,
@@ -98,7 +99,7 @@ export function DayCard({
   onItemsChange: (items: BuilderItem[] | ((prev: BuilderItem[]) => BuilderItem[])) => void;
   onDeleted: () => void;
   // "Every week from here on" (B4) changed exercises on other days: the builder shows them changed (the week grid changes them in its days).
-  onRenamedInLaterWeeks?: (ids: string[], exerciseName: string, displayName: string | null) => void;
+  onRenamedInLaterWeeks?: (ids: string[], exerciseName: string, displayName: string | null, fieldsById?: Record<string, TrackedField[]>) => void;
   // Move this day one place earlier or later in its week (buttons that work at every screen width, as an alternative to dragging). Not given at the edge of the week.
   onMoveEarlier?: () => void;
   onMoveLater?: () => void;
@@ -384,7 +385,7 @@ export function DayCard({
           exercise_order: nextOrder,
           // A timed exercise (a plank for 60 seconds) tracks Time, not reps, so the logger shows a time field; a carry or loaded walk weight + distance (lib/exercise-fields.ts).
           ...(parsed.timeSeconds != null
-            ? { tracked_fields: ["time", ...(parsed.rpe != null ? ["rpe"] : [])] }
+            ? { tracked_fields: [...(isCarryName(resolvedExerciseName) ? ["weight"] : []), "time", ...(parsed.rpe != null ? ["rpe"] : [])] }
             : { tracked_fields: defaultTrackedFieldsFor(resolvedExerciseName) }),
           ...(quickNote(parsed) ? { notes: quickNote(parsed) } : {}),
         })

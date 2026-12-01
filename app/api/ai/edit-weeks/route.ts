@@ -168,7 +168,7 @@ function readRange(raw: unknown): WeekRange | null {
 async function readProgramDays(supabase: Awaited<ReturnType<typeof createServerClient>>, programId: string): Promise<{ days: PlanDay[]; snapshot: Map<string, SnapshotExercise[]> } | null> {
   const { data: rows, error } = await supabase
     .from("workouts")
-    .select("id, week_number, day_index, group_workout_exercises ( id, exercise_name, display_name, exercise_order, group_workout_exercise_sets ( * ) )")
+    .select("id, week_number, day_index, group_workout_exercises ( id, exercise_name, display_name, exercise_order, tracked_fields, group_workout_exercise_sets ( * ) )")
     .eq("program_id", programId);
   if (error) return null;
   const workoutIds = ((rows ?? []) as { id: string }[]).map((w) => w.id);
@@ -189,6 +189,7 @@ async function readProgramDays(supabase: Awaited<ReturnType<typeof createServerC
       name: e.exercise_name as string,
       displayName: (e.display_name as string | null) ?? null,
       order: (e.exercise_order as number | null) ?? 0,
+      trackedFields: (e.tracked_fields as string[] | null) ?? null,
       sets: ((e.group_workout_exercise_sets ?? []) as any[])
         .map((s) => ({ id: s.id as string, setOrder: (s.set_order as number | null) ?? 0, reps: (s.target_reps as string | null) ?? null, weight: (s.target_weight as number | null) ?? null, rpe: (s.target_rpe as number | null) ?? null, row: s as Record<string, unknown> }))
         .sort((a, b) => a.setOrder - b.setOrder),

@@ -90,8 +90,8 @@ export default async function ScanExercisePage(props: { params: Promise<{ exerci
   }
 
   const orgDisplayName = org?.name ?? "this gym";
-  // A carry or loaded walk logs weight + distance (lib/exercise-fields.ts), cardio and mobility time, anything else weight + reps.
-  const trackedFields: TrackedField[] = exercise.category === "Cardio/Mobility" ? ["time"] : isCarryName(exercise.name) ? defaultTrackedFieldsFor(exercise.name) : ["weight", "reps"];
+  // A carry or loaded walk logs weight + distance (lib/exercise-fields.ts; checked first, a library may file a carry under Cardio/Mobility), cardio and mobility time, anything else weight + reps.
+  const trackedFields: TrackedField[] = isCarryName(exercise.name) ? defaultTrackedFieldsFor(exercise.name) : exercise.category === "Cardio/Mobility" ? ["time"] : ["weight", "reps"];
 
   return (
     <main className="min-h-screen bg-graphite text-chalk font-body flex items-center justify-center px-6 py-16">

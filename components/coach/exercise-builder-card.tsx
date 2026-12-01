@@ -240,7 +240,7 @@ export function ExerciseBuilderCard({
   canLink?: boolean;
   onToggleLink?: () => void;
   // "Every week from here on" (B4) also changed these exercises in later weeks: the builder shows them changed too (and back again on Undo).
-  onRenamedInLaterWeeks?: (ids: string[], exerciseName: string, displayName: string | null) => void;
+  onRenamedInLaterWeeks?: (ids: string[], exerciseName: string, displayName: string | null, fieldsById?: Record<string, TrackedField[]>) => void;
 }) {
   // On a client's own program: what the client did last time on this exercise (B6).
   const lastTime = lastTimeLine(useBuilderLastTime(exercise.exerciseName));
@@ -412,9 +412,11 @@ export function ExerciseBuilderCard({
             setNameDraft(exercise.displayName ?? exercise.exerciseName);
             return;
           }
-          onUpdate({ exerciseName: trimmed, displayName: display });
+          // the fields the database gave (a carry: weight + distance, step 233), so a field added next starts from what is saved
+          const mineFields = done.result.fields[exercise.id] as TrackedField[] | undefined;
+          onUpdate({ exerciseName: trimmed, displayName: display, ...(mineFields ? { trackedFields: mineFields } : {}) });
           setNameDraft(display ?? trimmed);
-          onRenamedInLaterWeeks?.(done.result.ids, trimmed, display);
+          onRenamedInLaterWeeks?.(done.result.ids, trimmed, display, done.result.fields as Record<string, TrackedField[]>);
           flashSaved();
           const swapId = done.result.swap;
           if (swapId) {
@@ -429,10 +431,10 @@ export function ExerciseBuilderCard({
                 // only what the database put back changes on screen, each with its own name (a week changed again since stays as it is)
                 const mine = back.find((r) => r.id === exercise.id);
                 if (mine) {
-                  onUpdate({ exerciseName: mine.exerciseName, displayName: mine.displayName });
+                  onUpdate({ exerciseName: mine.exerciseName, displayName: mine.displayName, ...(mine.trackedFields ? { trackedFields: mine.trackedFields as TrackedField[] } : {}) });
                   setNameDraft(mine.displayName ?? mine.exerciseName);
                 }
-                for (const r of back) if (r.id !== exercise.id) onRenamedInLaterWeeks?.([r.id], r.exerciseName, r.displayName);
+                for (const r of back) if (r.id !== exercise.id) onRenamedInLaterWeeks?.([r.id], r.exerciseName, r.displayName, r.trackedFields ? { [r.id]: r.trackedFields as TrackedField[] } : undefined);
               },
             });
           }

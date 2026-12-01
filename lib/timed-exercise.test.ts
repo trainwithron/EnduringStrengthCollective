@@ -110,7 +110,7 @@ describe("what the builder and the logger do with a timed exercise", () => {
   const generate = read("../app/api/ai/generate-program/route.ts");
   it("the quick-add line saves the time and tracks Time (not reps) for a timed exercise", () => {
     // (carry metrics, Dec 1: an untimed line takes its name's default, weight + distance for a carry)
-    expect(dayCard).toContain('? { tracked_fields: ["time", ...(parsed.rpe != null ? ["rpe"] : [])] }');
+    expect(dayCard).toContain('? { tracked_fields: [...(isCarryName(resolvedExerciseName) ? ["weight"] : []), "time", ...(parsed.rpe != null ? ["rpe"] : [])] }');
     expect(dayCard).toContain(": { tracked_fields: defaultTrackedFieldsFor(resolvedExerciseName) }");
     expect(dayCard).toContain("target_time_seconds: parsed.timeSeconds,");
     expect(dayCard).toContain("target_reps: parsed.reps,");

@@ -540,7 +540,7 @@ export function ExerciseCard({
                     setFieldsOpen(true);
                   }}
                   className="min-h-11 px-4 text-left font-body text-sm text-chalk"
-                  data-change-what-i-log
+                  data-edit-metrics
                 >
                   Add/edit metrics
                 </button>

@@ -17,7 +17,11 @@ export interface EveryWeekResult {
   to: string;
   program?: string;
   group?: string;
+  /** each changed row's fields after the swap (step 233: a carry logs weight + distance), by id; empty before step 233 */
+  fields: Record<string, string[]>;
 }
+
+const fieldsOf = (v: unknown): string[] | undefined => (Array.isArray(v) && v.every((x) => typeof x === "string") ? (v as string[]) : undefined);
 
 const asResult = (r: any): EveryWeekResult => ({
   swap: typeof r?.swap === "string" ? r.swap : null,
@@ -29,6 +33,10 @@ const asResult = (r: any): EveryWeekResult => ({
   to: String(r?.to ?? ""),
   program: typeof r?.program === "string" ? r.program : undefined,
   group: typeof r?.group === "string" ? r.group : undefined,
+  fields:
+    r?.fields && typeof r.fields === "object" && !Array.isArray(r.fields)
+      ? Object.fromEntries(Object.entries(r.fields as Record<string, unknown>).flatMap(([id, f]) => (fieldsOf(f) ? [[id, fieldsOf(f) as string[]]] : [])))
+      : {},
 });
 
 /** How many later weeks would change. Null when it cannot be told (before step 219, or the check failed): then only this week changes, as before. */
@@ -62,6 +70,8 @@ export interface RestoredExercise {
   id: string;
   exerciseName: string;
   displayName: string | null;
+  /** the fields it has again (step 233); undefined before step 233 */
+  trackedFields?: string[];
 }
 
 /** Puts back what one swap changed: the exercises that went back, each with its own name again (one changed since stays as it is), or null when it failed. */
@@ -69,8 +79,13 @@ export async function undoEveryWeekSwap(supabase: SupabaseClient, swapId: string
   try {
     const { data, error } = await supabase.rpc("undo_exercise_swap", { p_swap: swapId });
     if (error) return null;
-    const rows = Array.isArray((data as { rows?: unknown })?.rows) ? ((data as { rows: { id: unknown; exercise_name: unknown; display_name: unknown }[] }).rows) : [];
-    return rows.map((r) => ({ id: String(r.id), exerciseName: String(r.exercise_name ?? ""), displayName: typeof r.display_name === "string" ? r.display_name : null }));
+    const rows = Array.isArray((data as { rows?: unknown })?.rows) ? ((data as { rows: { id: unknown; exercise_name: unknown; display_name: unknown; tracked_fields?: unknown }[] }).rows) : [];
+    return rows.map((r) => ({
+      id: String(r.id),
+      exerciseName: String(r.exercise_name ?? ""),
+      displayName: typeof r.display_name === "string" ? r.display_name : null,
+      ...(fieldsOf(r.tracked_fields) ? { trackedFields: fieldsOf(r.tracked_fields) } : {}),
+    }));
   } catch {
     return null;
   }

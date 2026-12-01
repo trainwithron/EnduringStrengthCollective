@@ -45,12 +45,30 @@ export const DEFAULT_TRACKED_FIELDS: TrackedField[] = ["reps", "weight"];
 // "... carry" / "carries", and a sled push, pull or drag start with weight + distance. A name that is another lift ("Farmer's walk shrug",
 // "Suitcase deadlift", "Walking lunge") or "carry-over" is not a carry.
 export const CARRY_TRACKED_FIELDS: TrackedField[] = ["weight", "distance"];
-const CARRY_NAME =
-  /\bcarr(?:y|ies|ying)\b(?![- ]?over)|\b(?:farmer'?s?|farmers'|suitcase|overhead|front[- ]rack|rack|yoke|waiter'?s?|bear[- ]hug|sandbag|zercher|keg|stone|kettlebell|dumbbell|trap[- ]bar|loaded)\s+walks?\b|\bsled\s+(?:push|pull|drag)(?:es|s|ing)?\b|\b(?:push|pull|drag)(?:es|s|ing)?\s+(?:the\s+)?sled\b|\bprowler(?:\s+push(?:es)?)?\b/i;
-const NOT_A_CARRY = /\b(?:shrugs?|deadlifts?|lunges?|squats?|press(?:es)?|rows?|curls?|raises?|swings?|cleans?|snatch(?:es)?|thrusters?|step[- ]?ups?|pull[- ]?ups?|push[- ]?ups?|sprints?)\b/i;
+// Word edges as Postgres reads them (\y: a letter with an accent is a letter), so the app and step 233's public.is_carry_name agree on every name.
+const W = String.raw`[\p{L}\p{N}_]`;
+const B = `(?<!${W})`;
+const E = `(?!${W})`;
+const APOS = "['\\u2019]";
+const CARRY_NAME = new RegExp(
+  [
+    `${B}carr(?:y|ies|ying)${E}(?![- ]?over${E})`,
+    `${B}(?:farmer${APOS}?s?|farmers${APOS}|suitcase|overhead|front[- ]rack|rack|yoke|waiter${APOS}?s?|bear[- ]hug|sandbag|zercher|keg|stone|kettlebell|dumbbell|trap[- ]bar|loaded)\\s+walks?${E}(?![- ]?outs?${E})`,
+    `${B}sled\\s+(?:push|pull|drag)(?:es|s|ing)?${E}`,
+    `${B}(?:push|pull|drag)(?:es|s|ing)?\\s+(?:the\\s+)?sled${E}`,
+    `${B}prowler(?:\\s+push(?:es)?)?${E}`,
+  ].join("|"),
+  "iu"
+);
+const SLED_PUSH_PULL = new RegExp(`${B}sled\\s+(?:push|pull)(?:es|s|ing)?${E}|${B}(?:push|pull)(?:es|s|ing)?\\s+(?:the\\s+)?sled${E}|${B}prowler\\s+push(?:es)?${E}`, "giu");
+const NOT_A_CARRY = new RegExp(
+  `${B}(?:shrugs?|deadlifts?|lunges?|squats?|press(?:es)?|rows?|curls?|raises?|swings?|cleans?|snatch(?:es)?|thrusters?|step[- ]?ups?|pull[- ]?ups?|push[- ]?ups?|sprints?)${E}`,
+  "iu"
+);
 export function isCarryName(name: string | null | undefined): boolean {
-  const n = (name ?? "").trim();
-  return n !== "" && CARRY_NAME.test(n) && !NOT_A_CARRY.test(n.replace(/\bsled\s+(?:push|pull)(?:es|s|ing)?\b|\b(?:push|pull)(?:es|s|ing)?\s+(?:the\s+)?sled\b|\bprowler\s+push(?:es)?\b/gi, " "));
+  // any run of spaces (a non-breaking one too) is one space, as in Postgres
+  const n = (name ?? "").replace(/[\s\u00a0]+/g, " ").trim();
+  return n !== "" && CARRY_NAME.test(n) && !NOT_A_CARRY.test(n.replace(SLED_PUSH_PULL, " "));
 }
 
 // The fields a NEW exercise starts with, from its name: weight + distance for a carry, otherwise the plain default. Only ever replaces the plain
@@ -59,7 +77,12 @@ export function defaultTrackedFieldsFor(name: string | null | undefined): Tracke
   return (isCarryName(name) ? CARRY_TRACKED_FIELDS : DEFAULT_TRACKED_FIELDS).slice();
 }
 
-const sameFields = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((f) => b.includes(f));
+// The same set of fields (any order, a repeat counts once), as in Postgres (public.tracked_fields_after_rename).
+const sameFields = (a: readonly string[], b: readonly string[]) => {
+  const x = new Set(a);
+  const y = new Set(b);
+  return x.size === y.size && [...x].every((f) => y.has(f));
+};
 
 // When an exercise is named for the first time or renamed (the builder's new blank exercise, a swap): its fields follow the new name only while
 // they are still the default for the old one (nobody chose them). Returns the new fields, or null when they stay as they are.

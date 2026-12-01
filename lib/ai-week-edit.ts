@@ -1,5 +1,6 @@
 import { clampYouthRows } from "@/lib/youth-block";
 import { cleanExerciseName, exerciseNameProblem } from "@/lib/exercise-name-guard";
+import { trackedFieldsAfterRename } from "@/lib/exercise-fields";
 
 // The AI Program Builder changing days that are already built (Ron, Oct 26: "the workout was a little short, so I want to add XYZ and then the reps were too high on these two exercises, so drop
 // them down to 8. Going forwards, from week 2 on out"). The coach's words name the weeks; the AI names the changes (add, remove, change sets/reps/weight/RPE, swap); the app works out exactly which
@@ -303,7 +304,7 @@ export interface EditDb {
   updateSet(id: string, values: { target_reps?: string | null; target_weight?: number | null; target_rpe?: number | null }): Promise<boolean>;
   insertSets(rows: Record<string, unknown>[]): Promise<string[] | null>;
   insertExercise(row: Record<string, unknown>): Promise<string | null>;
-  updateExercise(id: string, values: { exercise_name?: string; display_name?: string | null; exercise_order?: number }): Promise<boolean>;
+  updateExercise(id: string, values: { exercise_name?: string; display_name?: string | null; exercise_order?: number; tracked_fields?: string[] }): Promise<boolean>;
   deleteExercises(ids: string[]): Promise<boolean>;
   deleteSets(ids: string[]): Promise<boolean>;
 }
@@ -317,6 +318,8 @@ export interface SnapshotExercise {
   displayName: string | null;
   order: number;
   sets: SnapshotSet[];
+  // the exercise's fields when read (a swap to a carry gives weight + distance while they are still the old name's default)
+  trackedFields?: string[] | null;
 }
 
 export async function applyWeekEdits(db: EditDb, plan: PlannedDay[], snapshot: Map<string, SnapshotExercise[]>, groupId: string): Promise<{ ok: boolean; changedWorkoutIds: string[] }> {
@@ -363,8 +366,10 @@ export async function applyWeekEdits(db: EditDb, plan: PlannedDay[], snapshot: M
       } else if (o.op === "swap") {
         const ex = byId.get(o.exerciseId);
         if (!ex) continue;
-        if (!(await db.updateExercise(ex.id, { exercise_name: o.newName, display_name: null }))) return (await rollback(), { ok: false, changedWorkoutIds: [] });
-        undo.push(() => db.updateExercise(ex.id, { exercise_name: ex.name, display_name: ex.displayName }));
+        const fields = ex.trackedFields ? trackedFieldsAfterRename(ex.name, o.newName, ex.trackedFields) : null;
+        if (!(await db.updateExercise(ex.id, { exercise_name: o.newName, display_name: null, ...(fields ? { tracked_fields: fields } : {}) }))) return (await rollback(), { ok: false, changedWorkoutIds: [] });
+        const before = ex.trackedFields;
+        undo.push(() => db.updateExercise(ex.id, { exercise_name: ex.name, display_name: ex.displayName, ...(fields && before ? { tracked_fields: before } : {}) }));
       } else if (o.op === "remove") {
         if (byId.has(o.exerciseId)) removeExercises.push(o.exerciseId);
       } else {
