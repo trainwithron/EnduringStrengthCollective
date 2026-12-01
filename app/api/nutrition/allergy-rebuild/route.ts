@@ -12,7 +12,7 @@ import { rowToPreferences } from "@/lib/nutrition-preferences";
 import { emptyMealKey, fillEmptyMeals, planAllergySwaps, rebuildNotice, safeDays, stillEmpty, type ConflictPlanRow } from "@/lib/allergy-conflict-rebuild";
 import { choiceFromVerified, suggestMealSlotOptions } from "@/lib/ai-meal-slot";
 import { AiRateLimitedError } from "@/lib/ai-usage";
-import { AiNotConfiguredError } from "@/lib/anthropic-client";
+import { AiNotConfiguredError, AiTimeoutError } from "@/lib/anthropic-client";
 import { athleteIsMinor } from "@/lib/youth-block";
 import type { MealRecipeChoice } from "@/lib/meal-plan-assignment";
 import type { FoodRules } from "@/lib/allergen-check";
@@ -27,10 +27,15 @@ export const maxDuration = 120;
 
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 const AI_ARCHETYPES = ["omnivore", "vegetarian", "vegan", "carnivore", "keto", "paleo"];
-// A run asks the AI for at most this many meals (each is one call on the coach's budget); the rest stay hidden and the coach is asked.
+// A run asks the AI for at most this many meals (each is one call on the coach's budget: no retry here, retryShorter is off); the rest stay hidden and the coach is asked.
 const MAX_AI_MEALS = 6;
+// The request may run 120 s (maxDuration) and the apply step must always run, or every swap is lost. No AI meal is started after AI_START_BY_MS, and each one is held to finish by
+// AI_FINISH_BY_MS (from the start of the request); the meals not reached stay hidden and the coach is asked, the same as after a limit.
+const AI_START_BY_MS = 75_000;
+const AI_FINISH_BY_MS = 100_000;
 
 export async function POST() {
+  const startedAt = Date.now();
   const supabase = await createServerClient();
   const {
     data: { user },
@@ -99,7 +104,7 @@ export async function POST() {
     // A meal the library could not fill: the AI, a few at a time, on the coach's budget. A limit or an outage stops asking; those meals stay hidden and the coach is asked.
     const filled = new Map<string, MealRecipeChoice[]>();
     for (const e of plan.emptyMeals) {
-      if (aiStopped || aiLeft <= 0) break;
+      if (aiStopped || aiLeft <= 0 || Date.now() - startedAt > AI_START_BY_MS) break;
       aiLeft--;
       try {
         const diet = rules.dietType ?? "";
@@ -113,11 +118,13 @@ export async function POST() {
           archetype,
           rules,
           youth: await isYouth(),
+          retryShorter: false,
+          timeoutMs: Math.max(1, AI_FINISH_BY_MS - (Date.now() - startedAt)),
         });
         const choices = res.options.map(choiceFromVerified);
         if (choices.length > 0) filled.set(emptyMealKey(e), choices);
       } catch (err) {
-        if (err instanceof AiRateLimitedError || err instanceof AiNotConfiguredError) aiStopped = true;
+        if (err instanceof AiRateLimitedError || err instanceof AiNotConfiguredError || err instanceof AiTimeoutError) aiStopped = true;
         else console.error("[allergy-rebuild] AI meal failed:", err instanceof Error ? err.message : err);
       }
     }

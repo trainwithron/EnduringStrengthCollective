@@ -6,14 +6,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 //   A (N3): the model is asked for five options and the best three that pass the food rules and the macro check are shown, closest to the target first;
 //   B (N4): an answer cut off at the token limit is asked once more for a shorter answer. Ron's Oct 17 rule: the cut-off call and the retry are each their own logged use.
 
-const calls: { system: string; userText: string; maxTokens?: number; retryOnTruncation?: boolean }[] = [];
+const calls: { system: string; userText: string; maxTokens?: number; retryOnTruncation?: boolean; timeoutMs?: number }[] = [];
 let answers: (string | Error)[] = [];
 
 vi.mock("@/lib/anthropic-client", async () => {
   const real = await vi.importActual<typeof import("@/lib/anthropic-client")>("@/lib/anthropic-client");
   return {
     ...real,
-    callClaude: async (o: { system: string; userText: string; maxTokens?: number; retryOnTruncation?: boolean }) => {
+    callClaude: async (o: { system: string; userText: string; maxTokens?: number; retryOnTruncation?: boolean; timeoutMs?: number }) => {
       calls.push(o);
       const next = answers.shift();
       if (next === undefined) throw new Error("no answer queued");
@@ -49,6 +49,8 @@ import {
   MEAL_SLOT_ASK,
   MEAL_SLOT_MAX_TOKENS,
   MEAL_SLOT_RETRY_ASK,
+  MEAL_SLOT_RETRY_BUDGET_MS,
+  MEAL_SLOT_RETRY_MIN_MS,
   MEAL_SLOT_SHOW,
   MEAL_SLOT_SYSTEM_PROMPT,
   SHORTER_RETRY_NOTE,
@@ -97,7 +99,6 @@ describe("A: five options asked, the best three shown", () => {
     const r = await suggestMealSlotOptions({} as never, req);
     expect(r.options.map((o) => o.recipeName)).toEqual(["Exact 40/50/15/495", "Near 41/49/15/495", "Close 42/48/16/504"]);
     expect(r.droppedForMacros).toBe(1);
-    expect(r.moreOnTarget).toBe(1);
     expect(calls).toHaveLength(1);
     expect(calls[0].system).toBe(MEAL_SLOT_SYSTEM_PROMPT);
     expect(calls[0].maxTokens).toBe(MEAL_SLOT_MAX_TOKENS);
@@ -108,7 +109,26 @@ describe("A: five options asked, the best three shown", () => {
     answers = [answer(["Off 25/80/30/690", "Exact 40/50/15/495"])];
     const r = await suggestMealSlotOptions({} as never, req);
     expect(r.options.map((o) => o.recipeName)).toEqual(["Exact 40/50/15/495"]);
-    expect(r.moreOnTarget).toBe(0);
+  });
+
+  it("the option closest to the target that breaks a food rule is never returned (the rules run before the ranking)", async () => {
+    const shellfish = { ...(req as object), rules: { allergies: ["shellfish"], intolerances: [], dislikes: [], dietType: "omnivore" } } as never;
+    answers = [answer(["Shrimp Bowl 40/50/15/495", "Near 41/49/15/495", "Close 42/48/16/504"])];
+    const r = await suggestMealSlotOptions({} as never, shellfish);
+    expect(r.options.map((o) => o.recipeName)).toEqual(["Near 41/49/15/495", "Close 42/48/16/504"]);
+    expect(r.droppedForPreferences).toBe(1);
+    const vegan = { ...(req as object), rules: { allergies: [], intolerances: [], dislikes: [], dietType: "vegan" } } as never;
+    answers = [JSON.stringify({ options: [{ recipeName: "Chicken Plate 40/50/15/495", ingredients: ["Chicken Breast (raw): 150g"] }, { recipeName: "Lentil Bowl 41/49/15/495", ingredients: ["Lentils (cooked): 200g", "Rice (cooked): 150g"] }] })];
+    const v = await suggestMealSlotOptions({} as never, vegan);
+    expect(v.options.map((o) => o.recipeName)).toEqual(["Lentil Bowl 41/49/15/495"]);
+    expect(v.droppedForPreferences).toBe(1);
+  });
+
+  it("an answer with more than five options is cut to the first five before anything is checked", async () => {
+    answers = [answer(["Off 25/80/30/690", "Off 26/80/30/700", "Off 27/80/30/710", "Off 28/80/30/720", "Near 41/49/15/495", "Exact 40/50/15/495", "Exact 40/50/15/495 again"])];
+    const r = await suggestMealSlotOptions({} as never, req);
+    expect(r.options.map((o) => o.recipeName)).toEqual(["Near 41/49/15/495"]);
+    expect(r.droppedForMacros).toBe(4);
   });
 });
 
@@ -142,6 +162,46 @@ describe("B: one shorter retry after a cut-off answer", () => {
     expect(calls).toHaveLength(1);
   });
 
+  it("the retry is held to the time left in the planner's request (270 s budget), and is skipped with under 30 s left", async () => {
+    answers = [new AiTruncatedError(), answer(["Exact 40/50/15/495"])];
+    await suggestMealSlotOptions({} as never, req);
+    expect(calls[0].timeoutMs).toBeUndefined();
+    expect(calls[1].timeoutMs).toBeGreaterThan(MEAL_SLOT_RETRY_BUDGET_MS - 5_000);
+    expect(calls[1].timeoutMs).toBeLessThanOrEqual(MEAL_SLOT_RETRY_BUDGET_MS);
+    // the first ask took 250 s: 20 s left, so no retry
+    calls.length = 0;
+    const now = vi.spyOn(Date, "now");
+    let t = 1_000_000;
+    now.mockImplementation(() => t);
+    answers = [new AiTruncatedError(), answer(["Exact 40/50/15/495"])];
+    const first = suggestMealSlotOptions({} as never, req);
+    t += 250_000;
+    await expect(first).rejects.toBeInstanceOf(AiTruncatedError);
+    now.mockRestore();
+    expect(calls).toHaveLength(1);
+    expect(MEAL_SLOT_RETRY_MIN_MS).toBe(30_000);
+  });
+
+  it("retryShorter: false (the allergy rebuild) never retries, and its time limit reaches the call", async () => {
+    answers = [new AiTruncatedError(), answer(["Exact 40/50/15/495"])];
+    await expect(suggestMealSlotOptions({} as never, { ...(req as object), retryShorter: false, timeoutMs: 40_000 } as never)).rejects.toBeInstanceOf(AiTruncatedError);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].timeoutMs).toBe(40_000);
+  });
+
+  it("the allergy rebuild turns the retry off, starts no AI meal after 75 s and holds each to finish by 100 s, so its apply step always runs", () => {
+    const rb = src("app/api/nutrition/allergy-rebuild/route.ts");
+    expect(rb).toContain("export const maxDuration = 120;");
+    expect(rb).toContain("const AI_START_BY_MS = 75_000;");
+    expect(rb).toContain("const AI_FINISH_BY_MS = 100_000;");
+    expect(rb).toContain("if (aiStopped || aiLeft <= 0 || Date.now() - startedAt > AI_START_BY_MS) break;");
+    expect(rb).toContain("retryShorter: false,");
+    expect(rb).toContain("timeoutMs: Math.max(1, AI_FINISH_BY_MS - (Date.now() - startedAt)),");
+    expect(rb).toContain("err instanceof AiTimeoutError) aiStopped = true;");
+    expect(rb.indexOf("const startedAt = Date.now();")).toBeLessThan(rb.indexOf("await supabase.auth.getUser()"));
+    expect(rb.indexOf("retryShorter: false,")).toBeLessThan(rb.indexOf('service.rpc("apply_allergy_rebuild"'));
+  });
+
   it("usage is untouched: each ask is its own callClaude (each logged as a use by callClaude itself), and nothing here gives a use back", () => {
     const slot = src("lib/ai-meal-slot.ts");
     expect(slot.match(/await callClaude\(/g)).toHaveLength(2);
@@ -150,7 +210,7 @@ describe("B: one shorter retry after a cut-off answer", () => {
 
   it("the route turns a twice cut-off request into a plain message, without naming the model", () => {
     const route = src("app/api/ai/generate-meal-plan/route.ts");
-    expect(route).toContain("if (err instanceof AiTruncatedError) {");
+    expect(route).toContain("if (err instanceof AiTruncatedError || err instanceof AiTimeoutError) {");
     expect(route).toContain("return NextResponse.json({ error: MEAL_SLOT_TOO_LONG }, { status: 502 });");
     const msg = route.match(/const MEAL_SLOT_TOO_LONG = "([^"]+)";/)?.[1] ?? "";
     expect(msg).toBe("These suggestions ran too long to finish. Try again, or shorten the restrictions and favorites.");
