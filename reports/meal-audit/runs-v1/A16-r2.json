@@ -1,0 +1,591 @@
+{
+ "id": "A16",
+ "probe": "celiac typed by the coach only (not saved)",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 50,
+   "c": 70,
+   "f": 15
+  },
+  "note": "celiac",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": []
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [
+   "celiac"
+  ],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 61721,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Grilled Chicken with Rice and Broccoli",
+    "ingredients": [
+     "Chicken Breast (cooked): 150g (~5.3 oz)",
+     "White Rice (cooked): 220g (~1.1 cups)",
+     "Broccoli: 100g (~1 cup)",
+     "Olive Oil: 8g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Shrimp and Rice Noodle Stir-Fry",
+    "ingredients": [
+     "Shrimp (cooked, peeled): 200g (~7 oz)",
+     "Rice Noodles (cooked): 250g (~1.25 cups)",
+     "Red Bell Pepper: 100g (~1 medium)",
+     "Sesame Oil: 14g (~1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Turkey and Mashed Potato Plate with Corn",
+    "ingredients": [
+     "Ground Turkey Breast (99% lean, cooked): 150g (~5.3 oz)",
+     "Potatoes (boiled): 300g (~10.6 oz)",
+     "Sweet Corn Kernels: 100g (~3.5 oz)",
+     "Butter: 15g (~1 tbsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 3736,
+    "text": "[blocks thinking:0,text:875]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Grilled Chicken with Rice and Broccoli\",\n      \"ingredients\": [\n        \"Chicken Breast (cooked): 150g (~5.3 oz)\",\n        \"White Rice (cooked): 220g (~1.1 cups)\",\n        \"Broccoli: 100g (~1 cup)\",\n        \"Olive Oil: 8g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Shrimp and Rice Noodle Stir-Fry\",\n      \"ingredients\": [\n        \"Shrimp (cooked, peeled): 200g (~7 oz)\",\n        \"Rice Noodles (cooked): 250g (~1.25 cups)\",\n        \"Red Bell Pepper: 100g (~1 medium)\",\n        \"Sesame Oil: 14g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey and Mashed Potato Plate with Corn\",\n      \"ingredients\": [\n        \"Ground Turkey Breast (99% lean, cooked): 150g (~5.3 oz)\",\n        \"Potatoes (boiled): 300g (~10.6 oz)\",\n        \"Sweet Corn Kernels: 100g (~3.5 oz)\",\n        \"Butter: 15g (~1 tbsp)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 2,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1332,
+   "outputTokens": 5784,
+   "costUsd": 0.060504,
+   "ms": 61000
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Grilled Chicken with Rice and Broccoli",
+   "hits": []
+  },
+  {
+   "name": "Shrimp and Rice Noodle Stir-Fry",
+   "hits": []
+  },
+  {
+   "name": "Turkey and Mashed Potato Plate with Corn",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Grilled Chicken with Rice and Broccoli",
+   "hits": 0
+  },
+  {
+   "name": "Shrimp and Rice Noodle Stir-Fry",
+   "hits": 0
+  },
+  {
+   "name": "Turkey and Mashed Potato Plate with Corn",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Grilled Chicken with Rice and Broccoli",
+   "lines": [
+    "Chicken Breast (cooked): 150g (~5.3 oz)",
+    "White Rice (cooked): 220g (~1.1 cups)",
+    "Broccoli: 100g (~1 cup)",
+    "Olive Oil: 8g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 51,
+    "carbs": 181,
+    "fat": 13,
+    "kcal": 1066
+   },
+   "audit": {
+    "protein": 55.239999999999995,
+    "carbs": 68.64,
+    "fat": 14.46,
+    "kcal": 638.22
+   },
+   "auditPartial": {
+    "protein": 55.239999999999995,
+    "carbs": 68.64,
+    "fat": 14.46,
+    "kcal": 638.22
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 1,
+    "c": 111,
+    "f": -2,
+    "kcal": 451
+   },
+   "auditErr": {
+    "p": 5.239999999999995,
+    "c": -1.3599999999999994,
+    "f": -0.5399999999999991,
+    "kcal": 23.220000000000027
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 33.787499999999994,
+      "carbs": 0,
+      "fat": 2.901,
+      "kcal": 168.303
+     },
+     "audit": {
+      "protein": 46.5,
+      "carbs": 0,
+      "fat": 5.4,
+      "kcal": 247.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "White Rice (cooked): 220g (~1.1 cups)",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": "Rice, white, medium-grain, raw, enriched",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 14.542000000000002,
+      "carbs": 174.54800000000003,
+      "fat": 1.276,
+      "kcal": 792.0000000000001
+     },
+     "audit": {
+      "protein": 5.940000000000001,
+      "carbs": 62.040000000000006,
+      "fat": 0.66,
+      "kcal": 286
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Broccoli: 100g (~1 cup)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.82,
+      "carbs": 6.64,
+      "fat": 0.37,
+      "kcal": 34
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 8g (~2 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 72
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 8,
+      "kcal": 70.72
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Shrimp and Rice Noodle Stir-Fry",
+   "lines": [
+    "Shrimp (cooked, peeled): 200g (~7 oz)",
+    "Rice Noodles (cooked): 250g (~1.25 cups)",
+    "Red Bell Pepper: 100g (~1 medium)",
+    "Sesame Oil: 14g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 5,
+    "carbs": 67,
+    "fat": 15,
+    "kcal": 421
+   },
+   "audit": {
+    "protein": 53.5,
+    "carbs": 66.4,
+    "fat": 15.400000000000002,
+    "kcal": 622.76
+   },
+   "auditPartial": {
+    "protein": 53.5,
+    "carbs": 66.4,
+    "fat": 15.400000000000002,
+    "kcal": 622.76
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -45,
+    "c": -3,
+    "f": 0,
+    "kcal": -194
+   },
+   "auditErr": {
+    "p": 3.5,
+    "c": -3.5999999999999943,
+    "f": 0.40000000000000213,
+    "kcal": 7.759999999999991
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Shrimp (cooked, peeled): 200g (~7 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "shrimp",
+     "app": null,
+     "audit": {
+      "protein": 48,
+      "carbs": 0.4,
+      "fat": 0.6,
+      "kcal": 198
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rice Noodles (cooked): 250g (~1.25 cups)",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Rice noodles, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "rice noodles",
+     "app": {
+      "protein": 4.475,
+      "carbs": 60.025000000000006,
+      "fat": 0.5,
+      "kcal": 270
+     },
+     "audit": {
+      "protein": 4.5,
+      "carbs": 60,
+      "fat": 0.5,
+      "kcal": 270
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Red Bell Pepper: 100g (~1 medium)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Peppers, bell, red, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": {
+      "protein": 0.895625,
+      "carbs": 6.653175,
+      "fat": 0.1256,
+      "kcal": 26.988
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 6,
+      "fat": 0.3,
+      "kcal": 31
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 14g (~1 tbsp)",
+     "appGrams": 14,
+     "auditGrams": 14,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 123.76
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 123.76
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Shrimp (cooked, peeled): 200g (~7 oz)"
+   ]
+  },
+  {
+   "name": "Turkey and Mashed Potato Plate with Corn",
+   "lines": [
+    "Ground Turkey Breast (99% lean, cooked): 150g (~5.3 oz)",
+    "Potatoes (boiled): 300g (~10.6 oz)",
+    "Sweet Corn Kernels: 100g (~3.5 oz)",
+    "Butter: 15g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 11,
+    "carbs": 79,
+    "fat": 9,
+    "kcal": 419
+   },
+   "audit": {
+    "protein": 54.535,
+    "carbs": 84.015,
+    "fat": 17.7,
+    "kcal": 685.05
+   },
+   "auditPartial": {
+    "protein": 54.535,
+    "carbs": 84.015,
+    "fat": 17.7,
+    "kcal": 685.05
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -39,
+    "c": 9,
+    "f": -6,
+    "kcal": -196
+   },
+   "auditErr": {
+    "p": 4.534999999999997,
+    "c": 14.015,
+    "f": 2.6999999999999993,
+    "kcal": 70.04999999999995
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Turkey Breast (99% lean, cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground turkey 99",
+     "app": null,
+     "audit": {
+      "protein": 43.5,
+      "carbs": 0,
+      "fat": 3.75,
+      "kcal": 202.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Potatoes (boiled): 300g (~10.6 oz)",
+     "appGrams": 300,
+     "auditGrams": 300,
+     "matched": "Potatoes, boiled, cooked in skin, flesh, with salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "potato",
+     "app": {
+      "protein": 5.61,
+      "carbs": 60.39,
+      "fat": 0.30000000000000004,
+      "kcal": 261
+     },
+     "audit": {
+      "protein": 7.5,
+      "carbs": 63,
+      "fat": 0.30000000000000004,
+      "kcal": 279
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Corn Kernels: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Corn, sweet, yellow and white kernels,  fresh, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "corn",
+     "app": {
+      "protein": 2.789375,
+      "carbs": 14.689625,
+      "fat": 1.626,
+      "kcal": 72.858
+     },
+     "audit": {
+      "protein": 3.4,
+      "carbs": 21,
+      "fat": 1.5,
+      "kcal": 96
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 2.6714999999999995,
+      "carbs": 3.9285,
+      "fat": 7.199999999999999,
+      "kcal": 85.5
+     },
+     "audit": {
+      "protein": 0.135,
+      "carbs": 0.015,
+      "fat": 12.15,
+      "kcal": 107.55
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Ground Turkey Breast (99% lean, cooked): 150g (~5.3 oz)"
+   ]
+  }
+ ],
+ "clarkKent": []
+}

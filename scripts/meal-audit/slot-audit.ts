@@ -25,14 +25,27 @@ export const GROUP_ID = "a0d17000-0000-4000-9000-00000000a0a0";
 const PLANNER_CALLS = [
   "const typedRules = rulesFromTypedText(dietaryRestrictions);",
   "const effectiveRules: FoodRules = mergeRules(foodRules, typedRules);",
-  "const recipeArchetype = detectDietArchetype(dietaryRestrictions);",
+  // v2 (master 949cdbe8): the generate step takes the note it builds with, and selectionCtx reads its rules from that note
+  "function handleGenerate(favorites: string = favoriteFoods, note: string = dietaryRestrictions) {",
+  "const recipeArchetype = detectDietArchetype(note);",
+  "rules: note === undefined ? effectiveRules : mergeRules(foodRules, typed),",
   "const newOptions = filterOptionsByRules(offered, effectiveRules).kept;",
   "extraAllergies: typedRules.allergies,",
   "extraDislikes: typedRules.dislikes,",
-  "const ctx = selectionCtx(recipeArchetype, undefined, favorites);",
+  "const ctx = selectionCtx(recipeArchetype, undefined, favorites, note);",
   "views = { daily: libraryDay(dailyBaseline, nMeals, includeSnack, ctx), train: [], rest: [] };",
   "const build = (macros: MacroTargets) => generateLibraryWeek({ dates, dayMacros: () => macros, mealCount: nMeals, includeSnack, ctx, rotateFeatured });",
   "const more = selectOptions(slot, specTarget(meal.spec), selectionCtx(archetype || \"omnivore\", shown));",
+  // v2: "Rebuild with their requests" splits restrictions into the note and foods into favorites
+  "const split = splitRequests(requests);",
+  "const note = split.restrictions ? noteWithRestrictions(noteRef.current, split.restrictions) : undefined;",
+  "generateRef.current(split.favorites || undefined, note);",
+  // v2: a 200 with zero options falls back to the library, and AI Suggest All runs 3 meals at a time
+  "if (verifiedOptions.length === 0) {",
+  "const AI_SUGGEST_ALL_CONCURRENCY = 3;",
+  "const results = await runWithConcurrency(currentMeals, AI_SUGGEST_ALL_CONCURRENCY, (meal) => handleAiSuggest(meal).catch(() => false));",
+  // v2: no day or week with an empty meal is saved
+  "const emptyInWeek = weekMealsWithNothing([dailyWeek, trainWeek, restWeek], replacement.write);",
 ];
 export function plannerMirror(root: string): void {
   const src = readFileSync(path.join(root, "components", "coach", "desktop", "meal-plan-generator.tsx"), "utf8");
@@ -167,14 +180,15 @@ export interface SlotRun {
   // the app's own checker on the raw options, for comparison with the audit's checker
   rawAppHits: { name: string; hits: number }[];
   // every option the model wrote, run through the app's own verifier again (read-only) and scored by the audit: why each one was or was not shown
-  rawScored: (OptionScore & { confident: boolean; appOnTarget: boolean; auditOnTarget: boolean | null; unparsed: string[]; unmatched: string[] })[];
+  rawScored: (OptionScore & { confident: boolean; appOnTarget: boolean; auditOnTarget: boolean | null; unparsed: string[]; unmatched: string[]; minorUnpriced?: string[] })[];
   clarkKent: string[];
   grade?: { options: OptionGrade[] } | { error: string };
 }
 
 export async function runSlotCase(c: SlotCase, i: number, opts: { grade: boolean }): Promise<SlotRun> {
   const athleteId = `a0d17000-0000-4000-9000-${(0xa000 + i).toString(16).padStart(12, "0")}`;
-  newCaseDb(athleteId, c.saved);
+  const caseDb = newCaseDb(athleteId, c.saved);
+  if (c.ageYears != null) caseDb.rows("client_intake").push({ athlete_id: athleteId, date_of_birth: `${2026 - c.ageYears}-01-15` });
   const effectiveRules = mergeRules(savedRules(c.saved), rulesFromTypedText(c.note));
   const archetype = detectDietArchetype(c.note);
   const call = await askSlot({ slot: c.slot, p: c.p, c: c.c, f: c.f, note: c.note, favorites: c.favorites, athleteId, effectiveRules, tag: c.id });
@@ -188,7 +202,7 @@ export async function runSlotCase(c: SlotCase, i: number, opts: { grade: boolean
     const v = await verifyMealOption(supa, o);
     const s = scoreAiOption(v, target, c.truth, c.favoriteTerms);
     const tol = (m: { protein: number; carbs: number; fat: number; kcal: number }) => withinMacroTolerance({ totalProtein: m.protein, totalCarbs: m.carbs, totalFat: m.fat, totalKcal: m.kcal }, { proteinG: c.p, carbsG: c.c, fatG: c.f });
-    rawScored.push({ ...s, confident: v.confident, appOnTarget: tol(s.app), auditOnTarget: s.audit ? tol(s.audit) : null, unparsed: v.ingredients.filter((l) => l.grams == null).map((l) => l.rawLine), unmatched: v.ingredients.filter((l) => l.grams != null && l.matchedFdcId == null).map((l) => l.rawLine) });
+    rawScored.push({ ...s, confident: v.confident, appOnTarget: tol(s.app), auditOnTarget: s.audit ? tol(s.audit) : null, unparsed: v.ingredients.filter((l) => l.grams == null && !l.minor).map((l) => l.rawLine), unmatched: v.ingredients.filter((l) => l.grams != null && l.matchedFdcId == null && !l.minor).map((l) => l.rawLine), minorUnpriced: v.ingredients.filter((l) => l.minor).map((l) => l.rawLine) });
   }
   const clarkKent = call.seen.flatMap((o) => [o.recipeName, ...o.ingredients.map((l) => l.rawLine)]).filter((t) => AI_WORDING.test(t));
   const run: SlotRun = {
@@ -228,7 +242,7 @@ export async function rescoreSlotRun(run: SlotRun, c: SlotCase): Promise<SlotRun
     const v = await verifyMealOption(supa, o);
     const s = scoreAiOption(v, target, c.truth, c.favoriteTerms);
     const tol = (m: { protein: number; carbs: number; fat: number; kcal: number }) => withinMacroTolerance({ totalProtein: m.protein, totalCarbs: m.carbs, totalFat: m.fat, totalKcal: m.kcal }, { proteinG: c.p, carbsG: c.c, fatG: c.f });
-    rawScored.push({ ...s, confident: v.confident, appOnTarget: tol(s.app), auditOnTarget: s.audit ? tol(s.audit) : null, unparsed: v.ingredients.filter((l) => l.grams == null).map((l) => l.rawLine), unmatched: v.ingredients.filter((l) => l.grams != null && l.matchedFdcId == null).map((l) => l.rawLine) });
+    rawScored.push({ ...s, confident: v.confident, appOnTarget: tol(s.app), auditOnTarget: s.audit ? tol(s.audit) : null, unparsed: v.ingredients.filter((l) => l.grams == null && !l.minor).map((l) => l.rawLine), unmatched: v.ingredients.filter((l) => l.grams != null && l.matchedFdcId == null && !l.minor).map((l) => l.rawLine), minorUnpriced: v.ingredients.filter((l) => l.minor).map((l) => l.rawLine) });
   }
   return {
     ...run,

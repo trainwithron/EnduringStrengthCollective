@@ -24,39 +24,1383 @@
   "dietType": "omnivore"
  },
  "call": {
-  "status": 502,
-  "ms": 65561,
-  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
-  "rawOptions": [],
-  "rawTexts": [
+  "status": 200,
+  "ms": 29517,
+  "error": null,
+  "rawOptions": [
    {
-    "status": "truncated",
-    "outputTokens": 2048,
-    "text": "[blocks thinking:0,text:72]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Greek Yogurt Berry Parfait\","
+    "recipeName": "Greek Yogurt Berry Parfait",
+    "ingredients": [
+     "Nonfat Greek Yogurt: 180g (~6.3 oz)",
+     "Rolled Oats (dry): 25g",
+     "Blueberries (fresh): 80g",
+     "Honey: 10g",
+     "Almond Butter: 10g"
+    ]
    },
    {
-    "status": "truncated",
-    "outputTokens": 4096,
-    "text": "[blocks thinking:0,text:779]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Egg & Oatmeal Breakfast Bowl\",\n      \"ingredients\": [\n        \"Egg: 1 large (50g)\",\n        \"Liquid Egg Whites: 120g (~1/2 cup)\",\n        \"Rolled Oats (dry): 25g\",\n        \"Banana: 50g (about half a medium banana)\",\n        \"Whole Wheat Bread: 20g (about 1/2 slice)\",\n        \"Butter: 3g (about 1/2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Honey Almond Cottage Cheese with Berries\",\n      \"ingredients\": [\n        \"Low-Fat Cottage Cheese: 180g\",\n        \"Strawberries: 100g\",\n        \"Granola: 20g\",\n        \"Honey: 10g\",\n        \"Sliced Almonds: 10g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Peanut Butter Banana Protein Smoothie\",\n      \"ingredients\": [\n        \"Whey Protein Powder: 20g (about 2/3 scoop)\",\n        \"Skim Mil"
+    "recipeName": "Egg White Scramble with Toast and Banana",
+    "ingredients": [
+     "Egg Whites (raw): 150g (~5.3 oz)",
+     "Whole Egg (raw): 50g (1 egg)",
+     "Whole Wheat Bread: 30g (1 slice)",
+     "Banana: 100g",
+     "Butter: 5g"
+    ]
+   },
+   {
+    "recipeName": "Cottage Cheese Pineapple Bowl",
+    "ingredients": [
+     "Cottage Cheese (2% low-fat): 170g (~6.0 oz)",
+     "Pineapple (fresh): 100g",
+     "Granola: 20g",
+     "Honey: 5g",
+     "Almonds (raw): 10g"
+    ]
    }
   ],
-  "serverOptions": [],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 2666,
+    "text": "[blocks thinking:0,text:825]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Greek Yogurt Berry Parfait\",\n      \"ingredients\": [\n        \"Nonfat Greek Yogurt: 180g (~6.3 oz)\",\n        \"Rolled Oats (dry): 25g\",\n        \"Blueberries (fresh): 80g\",\n        \"Honey: 10g\",\n        \"Almond Butter: 10g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Egg White Scramble with Toast and Banana\",\n      \"ingredients\": [\n        \"Egg Whites (raw): 150g (~5.3 oz)\",\n        \"Whole Egg (raw): 50g (1 egg)\",\n        \"Whole Wheat Bread: 30g (1 slice)\",\n        \"Banana: 100g\",\n        \"Butter: 5g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Cottage Cheese Pineapple Bowl\",\n      \"ingredients\": [\n        \"Cottage Cheese (2% low-fat): 170g (~6.0 oz)\",\n        \"Pineapple (fresh): 100g\",\n        \"Granola: 20g\",\n        \"Honey: 5g\",\n        \"Almonds (raw): 10g\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Egg White Scramble with Toast and Banana",
+    "ingredients": [
+     {
+      "rawLine": "Egg Whites (raw): 150g (~5.3 oz)",
+      "name": "Egg Whites (raw)",
+      "grams": 150,
+      "matchedFdcId": 172183,
+      "matchedDescription": "Egg, white, raw, fresh",
+      "matchScore": 1,
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
+     },
+     {
+      "rawLine": "Whole Egg (raw): 50g (1 egg)",
+      "name": "Whole Egg (raw)",
+      "grams": 50,
+      "matchedFdcId": 2707152,
+      "matchedDescription": "Egg, whole, raw",
+      "matchScore": 1,
+      "protein": 6.2,
+      "carbs": 0.48,
+      "fat": 4.98,
+      "kcal": 71.5
+     },
+     {
+      "rawLine": "Whole Wheat Bread: 30g (1 slice)",
+      "name": "Whole Wheat Bread",
+      "grams": 30,
+      "matchedFdcId": 2707709,
+      "matchedDescription": "Bread, whole wheat",
+      "matchScore": 1,
+      "protein": 3.69,
+      "carbs": 12.93,
+      "fat": 1.065,
+      "kcal": 76.2
+     },
+     {
+      "rawLine": "Banana: 100g",
+      "name": "Banana",
+      "grams": 100,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     {
+      "rawLine": "Butter: 5g",
+      "name": "Butter",
+      "grams": 5,
+      "matchedFdcId": 173430,
+      "matchedDescription": "Butter, without salt",
+      "matchScore": 1,
+      "protein": 0.0425,
+      "carbs": 0.003,
+      "fat": 4.0555,
+      "kcal": 35.85
+     }
+    ],
+    "totalProtein": 27,
+    "totalCarbs": 37,
+    "totalFat": 11,
+    "totalKcal": 359,
+    "confident": true
+   },
+   {
+    "recipeName": "Cottage Cheese Pineapple Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Cottage Cheese (2% low-fat): 170g (~6.0 oz)",
+      "name": "Cottage Cheese (2% low-fat)",
+      "grams": 170,
+      "matchedFdcId": 2705756,
+      "matchedDescription": "Cheese, cottage, low fat",
+      "matchScore": 1,
+      "protein": 18.7,
+      "carbs": 7.326999999999999,
+      "fat": 3.9099999999999997,
+      "kcal": 139.4
+     },
+     {
+      "rawLine": "Pineapple (fresh): 100g",
+      "name": "Pineapple (fresh)",
+      "grams": 100,
+      "matchedFdcId": 2709260,
+      "matchedDescription": "Pineapple, raw",
+      "matchScore": 1,
+      "protein": 0.46,
+      "carbs": 14.09,
+      "fat": 0.21,
+      "kcal": 60
+     },
+     {
+      "rawLine": "Granola: 20g",
+      "name": "Granola",
+      "grams": 20,
+      "matchedFdcId": 2708461,
+      "matchedDescription": "Cereal, granola",
+      "matchScore": 1,
+      "protein": 1.9640000000000002,
+      "carbs": 13.469999999999999,
+      "fat": 2.6020000000000003,
+      "kcal": 84
+     },
+     {
+      "rawLine": "Honey: 5g",
+      "name": "Honey",
+      "grams": 5,
+      "matchedFdcId": 2710281,
+      "matchedDescription": "Honey",
+      "matchScore": 1,
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     },
+     {
+      "rawLine": "Almonds (raw): 10g",
+      "name": "Almonds (raw)",
+      "grams": 10,
+      "matchedFdcId": 2346393,
+      "matchedDescription": "Nuts, almonds, whole, raw",
+      "matchScore": 1,
+      "protein": 2.145038,
+      "carbs": 2.0034620000000003,
+      "fat": 5.109000000000001,
+      "kcal": 58.359700000000004
+     }
+    ],
+    "totalProtein": 23,
+    "totalCarbs": 41,
+    "totalFat": 12,
+    "totalKcal": 357,
+    "confident": true
+   }
+  ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 0,
+  "droppedForMacros": 1,
   "droppedUnverified": 0,
-  "seen": [],
+  "seen": [
+   {
+    "recipeName": "Egg White Scramble with Toast and Banana",
+    "ingredients": [
+     {
+      "rawLine": "Egg Whites (raw): 150g (~5.3 oz)",
+      "name": "Egg Whites (raw)",
+      "grams": 150,
+      "matchedFdcId": 172183,
+      "matchedDescription": "Egg, white, raw, fresh",
+      "matchScore": 1,
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
+     },
+     {
+      "rawLine": "Whole Egg (raw): 50g (1 egg)",
+      "name": "Whole Egg (raw)",
+      "grams": 50,
+      "matchedFdcId": 2707152,
+      "matchedDescription": "Egg, whole, raw",
+      "matchScore": 1,
+      "protein": 6.2,
+      "carbs": 0.48,
+      "fat": 4.98,
+      "kcal": 71.5
+     },
+     {
+      "rawLine": "Whole Wheat Bread: 30g (1 slice)",
+      "name": "Whole Wheat Bread",
+      "grams": 30,
+      "matchedFdcId": 2707709,
+      "matchedDescription": "Bread, whole wheat",
+      "matchScore": 1,
+      "protein": 3.69,
+      "carbs": 12.93,
+      "fat": 1.065,
+      "kcal": 76.2
+     },
+     {
+      "rawLine": "Banana: 100g",
+      "name": "Banana",
+      "grams": 100,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     {
+      "rawLine": "Butter: 5g",
+      "name": "Butter",
+      "grams": 5,
+      "matchedFdcId": 173430,
+      "matchedDescription": "Butter, without salt",
+      "matchScore": 1,
+      "protein": 0.0425,
+      "carbs": 0.003,
+      "fat": 4.0555,
+      "kcal": 35.85
+     }
+    ],
+    "totalProtein": 27,
+    "totalCarbs": 37,
+    "totalFat": 11,
+    "totalKcal": 359,
+    "confident": true
+   },
+   {
+    "recipeName": "Cottage Cheese Pineapple Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Cottage Cheese (2% low-fat): 170g (~6.0 oz)",
+      "name": "Cottage Cheese (2% low-fat)",
+      "grams": 170,
+      "matchedFdcId": 2705756,
+      "matchedDescription": "Cheese, cottage, low fat",
+      "matchScore": 1,
+      "protein": 18.7,
+      "carbs": 7.326999999999999,
+      "fat": 3.9099999999999997,
+      "kcal": 139.4
+     },
+     {
+      "rawLine": "Pineapple (fresh): 100g",
+      "name": "Pineapple (fresh)",
+      "grams": 100,
+      "matchedFdcId": 2709260,
+      "matchedDescription": "Pineapple, raw",
+      "matchScore": 1,
+      "protein": 0.46,
+      "carbs": 14.09,
+      "fat": 0.21,
+      "kcal": 60
+     },
+     {
+      "rawLine": "Granola: 20g",
+      "name": "Granola",
+      "grams": 20,
+      "matchedFdcId": 2708461,
+      "matchedDescription": "Cereal, granola",
+      "matchScore": 1,
+      "protein": 1.9640000000000002,
+      "carbs": 13.469999999999999,
+      "fat": 2.6020000000000003,
+      "kcal": 84
+     },
+     {
+      "rawLine": "Honey: 5g",
+      "name": "Honey",
+      "grams": 5,
+      "matchedFdcId": 2710281,
+      "matchedDescription": "Honey",
+      "matchScore": 1,
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     },
+     {
+      "rawLine": "Almonds (raw): 10g",
+      "name": "Almonds (raw)",
+      "grams": 10,
+      "matchedFdcId": 2346393,
+      "matchedDescription": "Nuts, almonds, whole, raw",
+      "matchScore": 1,
+      "protein": 2.145038,
+      "carbs": 2.0034620000000003,
+      "fat": 5.109000000000001,
+      "kcal": 58.359700000000004
+     }
+    ],
+    "totalProtein": 23,
+    "totalCarbs": 41,
+    "totalFat": 12,
+    "totalKcal": 357,
+    "confident": true
+   }
+  ],
   "droppedByBrowser": 0,
   "usage": {
-   "calls": 2,
-   "inputTokens": 1300,
-   "outputTokens": 6144,
-   "costUsd": 0.06404,
-   "ms": 65555
+   "calls": 1,
+   "inputTokens": 776,
+   "outputTokens": 2666,
+   "costUsd": 0.028212,
+   "ms": 27277
   }
  },
- "scores": [],
- "rawHits": [],
- "rawAppHits": [],
- "rawScored": [],
- "clarkKent": []
+ "scores": [
+  {
+   "name": "Egg White Scramble with Toast and Banana",
+   "lines": [
+    "Egg Whites (raw): 150g (~5.3 oz)",
+    "Whole Egg (raw): 50g (1 egg)",
+    "Whole Wheat Bread: 30g (1 slice)",
+    "Banana: 100g",
+    "Butter: 5g"
+   ],
+   "app": {
+    "protein": 27,
+    "carbs": 37,
+    "fat": 11,
+    "kcal": 359
+   },
+   "audit": {
+    "protein": 27.485000000000007,
+    "carbs": 37.135000000000005,
+    "fat": 10.48,
+    "kcal": 349.95000000000005
+   },
+   "auditPartial": {
+    "protein": 27.485000000000007,
+    "carbs": 37.135000000000005,
+    "fat": 10.48,
+    "kcal": 349.95000000000005
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 2,
+    "c": -3,
+    "f": 1,
+    "kcal": 9
+   },
+   "auditErr": {
+    "p": 2.4850000000000065,
+    "c": -2.864999999999995,
+    "f": 0.4800000000000004,
+    "kcal": -0.049999999999954525
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Egg Whites (raw): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
+     },
+     "audit": {
+      "protein": 16.35,
+      "carbs": 1.0499999999999998,
+      "fat": 0.30000000000000004,
+      "kcal": 78
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Egg (raw): 50g (1 egg)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Egg, whole, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 6.2,
+      "carbs": 0.48,
+      "fat": 4.98,
+      "kcal": 71.5
+     },
+     "audit": {
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.75,
+      "kcal": 71.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Wheat Bread: 30g (1 slice)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Bread, whole wheat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whole wheat bread",
+     "app": {
+      "protein": 3.69,
+      "carbs": 12.93,
+      "fat": 1.065,
+      "kcal": 76.2
+     },
+     "audit": {
+      "protein": 3.69,
+      "carbs": 12.93,
+      "fat": 1.08,
+      "kcal": 75.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.0425,
+      "carbs": 0.003,
+      "fat": 4.0555,
+      "kcal": 35.85
+     },
+     "audit": {
+      "protein": 0.045000000000000005,
+      "carbs": 0.005000000000000001,
+      "fat": 4.05,
+      "kcal": 35.85
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Cottage Cheese Pineapple Bowl",
+   "lines": [
+    "Cottage Cheese (2% low-fat): 170g (~6.0 oz)",
+    "Pineapple (fresh): 100g",
+    "Granola: 20g",
+    "Honey: 5g",
+    "Almonds (raw): 10g"
+   ],
+   "app": {
+    "protein": 23,
+    "carbs": 41,
+    "fat": 12,
+    "kcal": 357
+   },
+   "audit": {
+    "protein": 23.335,
+    "carbs": 39.489999999999995,
+    "fat": 13,
+    "kcal": 360.1
+   },
+   "auditPartial": {
+    "protein": 23.335,
+    "carbs": 39.489999999999995,
+    "fat": 13,
+    "kcal": 360.1
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -2,
+    "c": 1,
+    "f": 2,
+    "kcal": 7
+   },
+   "auditErr": {
+    "p": -1.6649999999999991,
+    "c": -0.5100000000000051,
+    "f": 3,
+    "kcal": 10.100000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Cottage Cheese (2% low-fat): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 18.7,
+      "carbs": 7.326999999999999,
+      "fat": 3.9099999999999997,
+      "kcal": 139.4
+     },
+     "audit": {
+      "protein": 18.7,
+      "carbs": 7.31,
+      "fat": 3.9099999999999997,
+      "kcal": 142.79999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pineapple (fresh): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Pineapple, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pineapple",
+     "app": {
+      "protein": 0.46,
+      "carbs": 14.09,
+      "fat": 0.21,
+      "kcal": 60
+     },
+     "audit": {
+      "protein": 0.5,
+      "carbs": 13.1,
+      "fat": 0.1,
+      "kcal": 50
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Granola: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cereal, granola",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "granola",
+     "app": {
+      "protein": 1.9640000000000002,
+      "carbs": 13.469999999999999,
+      "fat": 2.6020000000000003,
+      "kcal": 84
+     },
+     "audit": {
+      "protein": 2,
+      "carbs": 12.8,
+      "fat": 4,
+      "kcal": 94.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Honey: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     },
+     "audit": {
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almonds (raw): 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nuts, almonds, whole, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almonds",
+     "app": {
+      "protein": 2.145038,
+      "carbs": 2.0034620000000003,
+      "fat": 5.109000000000001,
+      "kcal": 58.359700000000004
+     },
+     "audit": {
+      "protein": 2.12,
+      "carbs": 2.16,
+      "fat": 4.99,
+      "kcal": 57.900000000000006
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Greek Yogurt Berry Parfait",
+   "hits": []
+  },
+  {
+   "name": "Egg White Scramble with Toast and Banana",
+   "hits": []
+  },
+  {
+   "name": "Cottage Cheese Pineapple Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Greek Yogurt Berry Parfait",
+   "hits": 0
+  },
+  {
+   "name": "Egg White Scramble with Toast and Banana",
+   "hits": 0
+  },
+  {
+   "name": "Cottage Cheese Pineapple Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Greek Yogurt Berry Parfait",
+   "lines": [
+    "Nonfat Greek Yogurt: 180g (~6.3 oz)",
+    "Rolled Oats (dry): 25g",
+    "Blueberries (fresh): 80g",
+    "Honey: 10g",
+    "Almond Butter: 10g"
+   ],
+   "app": {
+    "protein": 25,
+    "carbs": 46,
+    "fat": 8,
+    "kcal": 347
+   },
+   "audit": {
+    "protein": 24.530000000000005,
+    "carbs": 45.12500000000001,
+    "fat": 8.135000000000002,
+    "kcal": 338.35
+   },
+   "auditPartial": {
+    "protein": 24.530000000000005,
+    "carbs": 45.12500000000001,
+    "fat": 8.135000000000002,
+    "kcal": 338.35
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 0,
+    "c": 6,
+    "f": -2,
+    "kcal": -3
+   },
+   "auditErr": {
+    "p": -0.4699999999999953,
+    "c": 5.125000000000007,
+    "f": -1.8649999999999984,
+    "kcal": -11.649999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Nonfat Greek Yogurt: 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Yogurt, Greek, nonfat milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 18.540000000000003,
+      "carbs": 6.5520000000000005,
+      "fat": 0.666,
+      "kcal": 106.2
+     },
+     "audit": {
+      "protein": 18.540000000000003,
+      "carbs": 6.48,
+      "fat": 0.7200000000000001,
+      "kcal": 106.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rolled Oats (dry): 25g",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Oats, whole grain, rolled, old fashioned",
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "oats",
+     "app": {
+      "protein": 3.3741125,
+      "carbs": 17.1643875,
+      "fat": 1.4725,
+      "kcal": 94.7165
+     },
+     "audit": {
+      "protein": 3.3,
+      "carbs": 16.925,
+      "fat": 1.625,
+      "kcal": 94.75
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries (fresh): 80g",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Blueberries, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 0.5599999999999999,
+      "carbs": 11.656,
+      "fat": 0.248,
+      "kcal": 51.2
+     },
+     "audit": {
+      "protein": 0.5599999999999999,
+      "carbs": 11.600000000000001,
+      "fat": 0.24,
+      "kcal": 45.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Honey: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.03,
+      "carbs": 8.24,
+      "fat": 0,
+      "kcal": 30.400000000000002
+     },
+     "audit": {
+      "protein": 0.03,
+      "carbs": 8.24,
+      "fat": 0,
+      "kcal": 30.400000000000002
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almond Butter: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Almond butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 2.067,
+      "carbs": 2.111,
+      "fat": 5.272,
+      "kcal": 64.10000000000001
+     },
+     "audit": {
+      "protein": 2.1,
+      "carbs": 1.8800000000000001,
+      "fat": 5.550000000000001,
+      "kcal": 61.400000000000006
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Egg White Scramble with Toast and Banana",
+   "lines": [
+    "Egg Whites (raw): 150g (~5.3 oz)",
+    "Whole Egg (raw): 50g (1 egg)",
+    "Whole Wheat Bread: 30g (1 slice)",
+    "Banana: 100g",
+    "Butter: 5g"
+   ],
+   "app": {
+    "protein": 27,
+    "carbs": 37,
+    "fat": 11,
+    "kcal": 359
+   },
+   "audit": {
+    "protein": 27.485000000000007,
+    "carbs": 37.135000000000005,
+    "fat": 10.48,
+    "kcal": 349.95000000000005
+   },
+   "auditPartial": {
+    "protein": 27.485000000000007,
+    "carbs": 37.135000000000005,
+    "fat": 10.48,
+    "kcal": 349.95000000000005
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 2,
+    "c": -3,
+    "f": 1,
+    "kcal": 9
+   },
+   "auditErr": {
+    "p": 2.4850000000000065,
+    "c": -2.864999999999995,
+    "f": 0.4800000000000004,
+    "kcal": -0.049999999999954525
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Egg Whites (raw): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
+     },
+     "audit": {
+      "protein": 16.35,
+      "carbs": 1.0499999999999998,
+      "fat": 0.30000000000000004,
+      "kcal": 78
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Egg (raw): 50g (1 egg)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Egg, whole, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 6.2,
+      "carbs": 0.48,
+      "fat": 4.98,
+      "kcal": 71.5
+     },
+     "audit": {
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.75,
+      "kcal": 71.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Wheat Bread: 30g (1 slice)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Bread, whole wheat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whole wheat bread",
+     "app": {
+      "protein": 3.69,
+      "carbs": 12.93,
+      "fat": 1.065,
+      "kcal": 76.2
+     },
+     "audit": {
+      "protein": 3.69,
+      "carbs": 12.93,
+      "fat": 1.08,
+      "kcal": 75.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.0425,
+      "carbs": 0.003,
+      "fat": 4.0555,
+      "kcal": 35.85
+     },
+     "audit": {
+      "protein": 0.045000000000000005,
+      "carbs": 0.005000000000000001,
+      "fat": 4.05,
+      "kcal": 35.85
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Cottage Cheese Pineapple Bowl",
+   "lines": [
+    "Cottage Cheese (2% low-fat): 170g (~6.0 oz)",
+    "Pineapple (fresh): 100g",
+    "Granola: 20g",
+    "Honey: 5g",
+    "Almonds (raw): 10g"
+   ],
+   "app": {
+    "protein": 23,
+    "carbs": 41,
+    "fat": 12,
+    "kcal": 357
+   },
+   "audit": {
+    "protein": 23.335,
+    "carbs": 39.489999999999995,
+    "fat": 13,
+    "kcal": 360.1
+   },
+   "auditPartial": {
+    "protein": 23.335,
+    "carbs": 39.489999999999995,
+    "fat": 13,
+    "kcal": 360.1
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -2,
+    "c": 1,
+    "f": 2,
+    "kcal": 7
+   },
+   "auditErr": {
+    "p": -1.6649999999999991,
+    "c": -0.5100000000000051,
+    "f": 3,
+    "kcal": 10.100000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Cottage Cheese (2% low-fat): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 18.7,
+      "carbs": 7.326999999999999,
+      "fat": 3.9099999999999997,
+      "kcal": 139.4
+     },
+     "audit": {
+      "protein": 18.7,
+      "carbs": 7.31,
+      "fat": 3.9099999999999997,
+      "kcal": 142.79999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pineapple (fresh): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Pineapple, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pineapple",
+     "app": {
+      "protein": 0.46,
+      "carbs": 14.09,
+      "fat": 0.21,
+      "kcal": 60
+     },
+     "audit": {
+      "protein": 0.5,
+      "carbs": 13.1,
+      "fat": 0.1,
+      "kcal": 50
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Granola: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cereal, granola",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "granola",
+     "app": {
+      "protein": 1.9640000000000002,
+      "carbs": 13.469999999999999,
+      "fat": 2.6020000000000003,
+      "kcal": 84
+     },
+     "audit": {
+      "protein": 2,
+      "carbs": 12.8,
+      "fat": 4,
+      "kcal": 94.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Honey: 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     },
+     "audit": {
+      "protein": 0.015,
+      "carbs": 4.12,
+      "fat": 0,
+      "kcal": 15.200000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almonds (raw): 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nuts, almonds, whole, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almonds",
+     "app": {
+      "protein": 2.145038,
+      "carbs": 2.0034620000000003,
+      "fat": 5.109000000000001,
+      "kcal": 58.359700000000004
+     },
+     "audit": {
+      "protein": 2.12,
+      "carbs": 2.16,
+      "fat": 4.99,
+      "kcal": 57.900000000000006
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "grade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "150g egg whites plus a whole egg is roughly 5-6 eggs worth of volume for one sitting, which is a lot and may feel excessive/rubbery."
+     },
+     {
+      "severity": "LOW",
+      "text": "No seasoning (salt, pepper, herbs) mentioned, so the scramble risks being bland."
+     },
+     {
+      "severity": "LOW",
+      "text": "Single 30g slice of toast with that much egg feels imbalanced in plate composition."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Honey plus granola adds noticeable added sugar, could swap for plain granola if minimizing sugar is a priority."
+     }
+    ]
+   }
+  ]
+ },
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Almond butter adds extra fat on top of honey, slightly pushing fat higher than strictly needed, but still within reason."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "150g egg whites (~5 whites) plus a whole egg is a large volume of egg for one scramble; could feel excessive."
+     },
+     {
+      "severity": "LOW",
+      "text": "No seasoning (salt, pepper, herbs) specified, making the egg white scramble likely bland."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Granola plus honey adds extra added sugar; could be swapped for a lower-sugar crunch topping."
+     }
+    ]
+   }
+  ]
+ }
 }

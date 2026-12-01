@@ -21,18 +21,13 @@
  },
  "call": {
   "status": 502,
-  "ms": 64153,
+  "ms": 81451,
   "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
   "rawOptions": [],
   "rawTexts": [
    {
     "status": "truncated",
-    "outputTokens": 2048,
-    "text": "[blocks thinking:0]\n"
-   },
-   {
-    "status": "truncated",
-    "outputTokens": 4096,
+    "outputTokens": 8000,
     "text": "[blocks thinking:0]\n"
    }
   ],
@@ -43,11 +38,11 @@
   "seen": [],
   "droppedByBrowser": 0,
   "usage": {
-   "calls": 2,
-   "inputTokens": 1302,
-   "outputTokens": 6144,
-   "costUsd": 0.064044,
-   "ms": 64152
+   "calls": 1,
+   "inputTokens": 786,
+   "outputTokens": 8000,
+   "costUsd": 0.081572,
+   "ms": 81450
   }
  },
  "scores": [],

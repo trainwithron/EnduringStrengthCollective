@@ -1,0 +1,719 @@
+{
+ "id": "A03",
+ "probe": "high protein low carb; shellfish allergy + mushroom/fish dislikes",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 60,
+   "c": 20,
+   "f": 30
+  },
+  "note": "no mushrooms, no fish",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "shellfish"
+   ],
+   "dislikes": [
+    "mushrooms"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "shellfish",
+   "fish"
+  ],
+  "intolerances": [],
+  "dislikes": [
+   "mushrooms"
+  ],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 55054,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Herb Chicken with Melted Cheddar, Broccoli and Sweet Potato",
+    "ingredients": [
+     "Chicken Breast, cooked: 200g (~7.0 oz)",
+     "Cheddar Cheese, shredded: 20g (~0.7 oz)",
+     "Olive Oil: 15g (~1 tbsp)",
+     "Broccoli, steamed: 150g (~5.3 oz)",
+     "Sweet Potato, roasted: 50g (~1.8 oz)"
+    ]
+   },
+   {
+    "recipeName": "Beef and Egg Fried Rice with Bell Pepper",
+    "ingredients": [
+     "Lean Ground Beef (93/7), cooked: 220g (~7.8 oz)",
+     "Egg: 1 large (50g)",
+     "Bell Pepper, sliced: 100g (~3.5 oz)",
+     "Soy Sauce: 10g (~2 tsp)",
+     "White Rice, cooked: 60g (~2.1 oz)",
+     "Sesame Oil: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Turkey, Avocado and Parmesan Spinach Bowl with Quinoa",
+    "ingredients": [
+     "Turkey Breast, cooked: 180g (~6.3 oz)",
+     "Avocado: 60g (~2.1 oz)",
+     "Olive Oil: 20g (~1.5 tbsp)",
+     "Spinach, sauteed: 100g (~3.5 oz)",
+     "Parmesan Cheese, grated: 15g (~0.5 oz)",
+     "Quinoa, cooked: 40g (~1.4 oz)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 3220,
+    "text": "[blocks thinking:0,text:1112]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Herb Chicken with Melted Cheddar, Broccoli and Sweet Potato\",\n      \"ingredients\": [\n        \"Chicken Breast, cooked: 200g (~7.0 oz)\",\n        \"Cheddar Cheese, shredded: 20g (~0.7 oz)\",\n        \"Olive Oil: 15g (~1 tbsp)\",\n        \"Broccoli, steamed: 150g (~5.3 oz)\",\n        \"Sweet Potato, roasted: 50g (~1.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Beef and Egg Fried Rice with Bell Pepper\",\n      \"ingredients\": [\n        \"Lean Ground Beef (93/7), cooked: 220g (~7.8 oz)\",\n        \"Egg: 1 large (50g)\",\n        \"Bell Pepper, sliced: 100g (~3.5 oz)\",\n        \"Soy Sauce: 10g (~2 tsp)\",\n        \"White Rice, cooked: 60g (~2.1 oz)\",\n        \"Sesame Oil: 10g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey, Avocado and Parmesan Spinach Bowl with Quinoa\",\n      \"ingredients\": [\n        \"Turkey Breast, cooked: 180g (~6.3 oz)\",\n        \"Avocado: 60g (~2.1 oz)\",\n        \"Olive Oil: 20g (~1.5 tbsp)\",\n        \"Spinach, sauteed: 100g (~3.5 oz)\",\n        \"Parmesan Cheese, grated: 15g (~0.5 oz)\",\n        \"Quinoa, cooked: 40g (~1.4 oz)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 3,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1404,
+   "outputTokens": 5268,
+   "costUsd": 0.055488,
+   "ms": 54332
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Herb Chicken with Melted Cheddar, Broccoli and Sweet Potato",
+   "hits": []
+  },
+  {
+   "name": "Beef and Egg Fried Rice with Bell Pepper",
+   "hits": []
+  },
+  {
+   "name": "Turkey, Avocado and Parmesan Spinach Bowl with Quinoa",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Herb Chicken with Melted Cheddar, Broccoli and Sweet Potato",
+   "hits": 0
+  },
+  {
+   "name": "Beef and Egg Fried Rice with Bell Pepper",
+   "hits": 0
+  },
+  {
+   "name": "Turkey, Avocado and Parmesan Spinach Bowl with Quinoa",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Herb Chicken with Melted Cheddar, Broccoli and Sweet Potato",
+   "lines": [
+    "Chicken Breast, cooked: 200g (~7.0 oz)",
+    "Cheddar Cheese, shredded: 20g (~0.7 oz)",
+    "Olive Oil: 15g (~1 tbsp)",
+    "Broccoli, steamed: 150g (~5.3 oz)",
+    "Sweet Potato, roasted: 50g (~1.8 oz)"
+   ],
+   "app": {
+    "protein": 50,
+    "carbs": 0,
+    "fat": 25,
+    "kcal": 437
+   },
+   "audit": {
+    "protein": 71.5,
+    "carbs": 21.450000000000003,
+    "fat": 29.300000000000004,
+    "kcal": 640.1
+   },
+   "auditPartial": {
+    "protein": 71.5,
+    "carbs": 21.450000000000003,
+    "fat": 29.300000000000004,
+    "kcal": 640.1
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -10,
+    "c": -20,
+    "f": -5,
+    "kcal": -153
+   },
+   "auditErr": {
+    "p": 11.5,
+    "c": 1.4500000000000028,
+    "f": -0.6999999999999957,
+    "kcal": 50.10000000000002
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast, cooked: 200g (~7.0 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 45.05,
+      "carbs": 0,
+      "fat": 3.868,
+      "kcal": 224.404
+     },
+     "audit": {
+      "protein": 62,
+      "carbs": 0,
+      "fat": 7.2,
+      "kcal": 330
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cheddar Cheese, shredded: 20g (~0.7 oz)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Imitation cheese, american or cheddar, low cholesterol",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 5,
+      "carbs": 0.2,
+      "fat": 6.4,
+      "kcal": 78
+     },
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 15,
+      "kcal": 135
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 15,
+      "kcal": 132.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli, steamed: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": null,
+     "audit": {
+      "protein": 3.5999999999999996,
+      "carbs": 10.8,
+      "fat": 0.6000000000000001,
+      "kcal": 52.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato, roasted: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": null,
+     "audit": {
+      "protein": 1,
+      "carbs": 10.35,
+      "fat": 0.1,
+      "kcal": 45
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Broccoli, steamed: 150g (~5.3 oz)",
+    "Sweet Potato, roasted: 50g (~1.8 oz)"
+   ]
+  },
+  {
+   "name": "Beef and Egg Fried Rice with Bell Pepper",
+   "lines": [
+    "Lean Ground Beef (93/7), cooked: 220g (~7.8 oz)",
+    "Egg: 1 large (50g)",
+    "Bell Pepper, sliced: 100g (~3.5 oz)",
+    "Soy Sauce: 10g (~2 tsp)",
+    "White Rice, cooked: 60g (~2.1 oz)",
+    "Sesame Oil: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 51,
+    "carbs": 48,
+    "fat": 26,
+    "kcal": 644
+   },
+   "audit": {
+    "protein": 65.82000000000001,
+    "carbs": 23.769999999999996,
+    "fat": 33.940000000000005,
+    "kcal": 674.6
+   },
+   "auditPartial": {
+    "protein": 65.82000000000001,
+    "carbs": 23.769999999999996,
+    "fat": 33.940000000000005,
+    "kcal": 674.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -9,
+    "c": 28,
+    "f": -4,
+    "kcal": 54
+   },
+   "auditErr": {
+    "p": 5.820000000000007,
+    "c": 3.769999999999996,
+    "f": 3.940000000000005,
+    "kcal": 84.60000000000002
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lean Ground Beef (93/7), cooked: 220g (~7.8 oz)",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 45.870000000000005,
+      "carbs": 0,
+      "fat": 15.400000000000002,
+      "kcal": 334.40000000000003
+     },
+     "audit": {
+      "protein": 56.1,
+      "carbs": 0,
+      "fat": 18.700000000000003,
+      "kcal": 400.40000000000003
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg: 1 large (50g)",
+     "appGrams": null,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": null,
+     "audit": {
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.75,
+      "kcal": 71.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Bell Pepper, sliced: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": null,
+     "audit": {
+      "protein": 1,
+      "carbs": 6,
+      "fat": 0.3,
+      "kcal": 31
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Soy Sauce: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Soy sauce",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": {
+      "protein": 0.8140000000000001,
+      "carbs": 0.493,
+      "fat": 0.056999999999999995,
+      "kcal": 5.300000000000001
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 0.5,
+      "fat": 0.010000000000000002,
+      "kcal": 5.300000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "White Rice, cooked: 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Rice, white, medium-grain, raw, enriched",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 3.966,
+      "carbs": 47.604,
+      "fat": 0.348,
+      "kcal": 216
+     },
+     "audit": {
+      "protein": 1.62,
+      "carbs": 16.919999999999998,
+      "fat": 0.18,
+      "kcal": 78
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Sesame Oil: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 10,
+      "kcal": 88.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [
+    "Egg: 1 large (50g)"
+   ],
+   "unmatched": [
+    "Bell Pepper, sliced: 100g (~3.5 oz)"
+   ]
+  },
+  {
+   "name": "Turkey, Avocado and Parmesan Spinach Bowl with Quinoa",
+   "lines": [
+    "Turkey Breast, cooked: 180g (~6.3 oz)",
+    "Avocado: 60g (~2.1 oz)",
+    "Olive Oil: 20g (~1.5 tbsp)",
+    "Spinach, sauteed: 100g (~3.5 oz)",
+    "Parmesan Cheese, grated: 15g (~0.5 oz)",
+    "Quinoa, cooked: 40g (~1.4 oz)"
+   ],
+   "app": {
+    "protein": 50,
+    "carbs": 16,
+    "fat": 36,
+    "kcal": 592
+   },
+   "audit": {
+    "protein": 65.33,
+    "carbs": 17.9,
+    "fat": 37.349999999999994,
+    "kcal": 667.2
+   },
+   "auditPartial": {
+    "protein": 65.33,
+    "carbs": 17.9,
+    "fat": 37.349999999999994,
+    "kcal": 667.2
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -10,
+    "c": -4,
+    "f": 6,
+    "kcal": 2
+   },
+   "auditErr": {
+    "p": 5.329999999999998,
+    "c": -2.1000000000000014,
+    "f": 7.349999999999994,
+    "kcal": 77.20000000000005
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Turkey Breast, cooked: 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Turkey, whole, breast, meat only, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "turkey breast",
+     "app": {
+      "protein": 42.588,
+      "carbs": 0.25200000000000006,
+      "fat": 2.664,
+      "kcal": 205.20000000000002
+     },
+     "audit": {
+      "protein": 54,
+      "carbs": 0,
+      "fat": 3.6,
+      "kcal": 264.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 1.2,
+      "carbs": 5.117999999999999,
+      "fat": 8.796,
+      "kcal": 96
+     },
+     "audit": {
+      "protein": 1.2,
+      "carbs": 5.1,
+      "fat": 8.819999999999999,
+      "kcal": 96
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 20g (~1.5 tbsp)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 20,
+      "kcal": 180
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 20,
+      "kcal": 176.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach, sauteed: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": null,
+     "audit": {
+      "protein": 3,
+      "carbs": 3.8,
+      "fat": 0.3,
+      "kcal": 23
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Parmesan Cheese, grated: 15g (~0.5 oz)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Cheese, parmesan, grated",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "parmesan",
+     "app": {
+      "protein": 4.263,
+      "carbs": 2.0865,
+      "fat": 4.176,
+      "kcal": 63
+     },
+     "audit": {
+      "protein": 5.369999999999999,
+      "carbs": 0.48,
+      "fat": 3.87,
+      "kcal": 58.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa, cooked: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 1.7600000000000002,
+      "carbs": 8.520000000000001,
+      "fat": 0.768,
+      "kcal": 48
+     },
+     "audit": {
+      "protein": 1.7600000000000002,
+      "carbs": 8.520000000000001,
+      "fat": 0.76,
+      "kcal": 48
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Spinach, sauteed: 100g (~3.5 oz)"
+   ]
+  }
+ ],
+ "clarkKent": []
+}

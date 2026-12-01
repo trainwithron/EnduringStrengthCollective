@@ -1,30 +1,30 @@
-Brown Rice, cooked: 180g                      [brown rice] -> Rice, brown, long grain, unenriched, raw (1.00) 7.25305P 76.68795C 3.306F 368.358kcal /100g
-Cooked Jasmine Rice: 150g                     [jasmine rice] -> NO MATCH
-White Rice (cooked): 150g                     [rice white] -> Rice, white, medium-grain, raw, enriched (1.00) 6.61P 79.34C 0.58F 360kcal /100g
-Quinoa, cooked: 150g                          [quinoa] -> Quinoa, cooked (1.00) 4.4P 21.3C 1.92F 120kcal /100g
-Chicken Breast, cooked: 140g                  [breast chicken] -> Chicken, breast, boneless, skinless, raw (1.00) 22.525P 0C 1.934F 112.202kcal /100g
-Grilled Chicken Breast: 150g                  [breast chicken grilled] -> Chicken breast, grilled with sauce, skin eaten (1.00) 21.15P 7.34C 9.15F 202kcal /100g
-Chicken Breast: 170g (~6.0 oz)                [breast chicken] -> Chicken, breast, boneless, skinless, raw (1.00) 22.525P 0C 1.934F 112.202kcal /100g
-Ground Turkey (93% lean), cooked: 130g        [93 ground lean turkey] -> Turkey, ground, 93% lean, 7% fat, raw (1.00) 18.73P 0C 8.34F 150kcal /100g
-Salmon Fillet: 150g                           [fillet salmon] -> NO MATCH
-Rolled Oats: 40g                              [oat rolled] -> Oats, whole grain, rolled, old fashioned (1.00) 13.49645P 68.65755C 5.89F 378.866kcal /100g
-Whole Wheat Pasta, cooked: 150g               [pasta wheat whole] -> Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, cooked (1.00) 5.82P 31.51C 1.5F 159kcal /100g
-Sweet Potato, baked: 200g                     [baked potato sweet] -> Sweet potato, frozen, cooked, baked, with salt (1.00) 1.71P 23.4C 0.12F 100kcal /100g
-Black Beans, cooked: 100g                     [bean black] -> Beans, black, mature seeds, raw (1.00) 21.6P 62.36C 1.42F 341kcal /100g
-UNPARSED  Corn Tortillas (6-inch): 3 tortillas (72g)
-UNPARSED  Whole egg: 1 large (50g)
-UNPARSED  Whole Eggs: 2 large (100g)
-Egg Whites: 150g                              [egg white] -> Egg, white, raw, fresh (1.00) 10.9P 0.73C 0.17F 52kcal /100g
-Nonfat Greek Yogurt: 200g                     [greek nonfat yogurt] -> Yogurt, Greek, strawberry, nonfat (1.00) 8.05P 12.07C 0.15F 82kcal /100g
-Whey Protein Powder: 30g                      [powder protein whey] -> Beverages, Protein powder whey based (1.00) 78.13P 6.25C 1.56F 352kcal /100g
-Avocado: 50g                                  [avocado] -> Avocado, raw (1.00) 2P 8.53C 14.66F 160kcal /100g
-Olive Oil: 10g                                [oil olive] -> Olive oil (1.00) 0P 0C 100F 900kcal /100g
-Extra-firm tofu: 150g                         [extra firm tofu] -> Tofu, extra firm, prepared with nigari (1.00) 9.98P 1.18C 5.26F 83kcal /100g
-Lentils, cooked: 150g                         [lentil] -> Lentils, raw (1.00) 24.63P 63.35C 1.06F 352kcal /100g
-Granola: 25g                                  [granola] -> Cookie, granola (1.00) 9.8P 66.7C 17.6F 464kcal /100g
-Salsa: 30g                                    [salsa] -> Salsa, NFS (1.00) 1.44P 6.74C 0.19F 34kcal /100g
-Almond Butter: 16g                            [almond butter] -> Almond butter (1.00) 20.67P 21.11C 52.72F 641kcal /100g
-Mixed Berries: 100g                           [berrie mixed] -> Babyfood, banana with mixed berries, strained (1.00) 1.01P 21.31C 0.36F 92kcal /100g
-Banana: 100g                                  [banana] -> Pepper, banana, raw (1.00) 1.66P 5.35C 0.45F 27kcal /100g
-Sirloin Steak: 150g                           [sirloin steak] -> Beef, top sirloin steak, raw (1.00) 21.975P 0.218C 5.708F 146.163kcal /100g
-Shrimp: 150g                                  [shrimp] -> Crustaceans, shrimp, raw (1.00) 20.1P 0C 0.51F 85kcal /100g
+Brown Rice, cooked: 180g                      -> Rice, brown, cooked, no added fat  4P 46C 2F 221 kcal for the line
+Cooked Jasmine Rice: 150g                     -> Rice, white, cooked, no added fat  4P 42C 0F 194 kcal for the line
+White Rice (cooked): 150g                     -> Rice, white, cooked, no added fat  4P 42C 0F 194 kcal for the line
+Quinoa, cooked: 150g                          -> Quinoa, cooked  7P 32C 3F 180 kcal for the line
+Chicken Breast, cooked: 140g                  -> Chicken breast, baked, broiled, or roasted, skin not eaten, from raw  42P 0C 5F 225 kcal for the line
+Grilled Chicken Breast: 150g                  -> Chicken breast, baked, broiled, or roasted, skin not eaten, from raw  45P 0C 5F 242 kcal for the line
+Chicken Breast: 170g (~6.0 oz)                -> Chicken, breast, boneless, skinless, raw  38P 0C 3F 191 kcal for the line
+Ground Turkey (93% lean), cooked: 130g        -> Turkey, ground, 93% lean, 7% fat, pan-broiled crumbles  35P 0C 15F 286 kcal for the line
+Salmon Fillet: 150g                           -> Fish, salmon, Atlantic, farm raised, raw  30P 0C 20F 305 kcal for the line
+Rolled Oats: 40g                              -> Oats, whole grain, rolled, old fashioned  5P 27C 2F 152 kcal for the line
+Whole Wheat Pasta, cooked: 150g               -> Pasta, whole grain, 51% whole wheat, remaining unenriched semolina, cooked  9P 47C 2F 239 kcal for the line
+Sweet Potato, baked: 200g                     -> Sweet potato, baked, no added fat  3P 36C 1F 164 kcal for the line
+Black Beans, cooked: 100g                     -> Beans, black, mature seeds, cooked, boiled, without salt  9P 24C 1F 132 kcal for the line
+Corn Tortillas (6-inch): 3 tortillas (72g)    -> Tortilla, corn  4P 32C 2F 157 kcal for the line
+Whole egg: 1 large (50g)                      -> Egg, whole, raw  6P 0C 5F 72 kcal for the line
+Whole Eggs: 2 large (100g)                    -> Egg, whole, raw  12P 1C 10F 143 kcal for the line
+Egg Whites: 150g                              -> Egg, white, raw, fresh  16P 1C 0F 78 kcal for the line
+Nonfat Greek Yogurt: 200g                     -> Yogurt, Greek, nonfat milk, plain  21P 7C 1F 118 kcal for the line
+Whey Protein Powder: 30g                      -> Nutritional powder mix, whey based, NFS  23P 2C 0F 106 kcal for the line
+Avocado: 50g                                  -> Avocado, raw  1P 4C 7F 80 kcal for the line
+Olive Oil: 10g                                -> Olive oil  0P 0C 10F 90 kcal for the line
+Extra-firm tofu: 150g                         -> Tofu, extra firm, prepared with nigari  15P 2C 8F 125 kcal for the line
+Lentils, cooked: 150g                         -> Lentils, mature seeds, cooked, boiled, without salt  14P 30C 1F 174 kcal for the line
+Granola: 25g                                  -> Cereal, granola  2P 17C 3F 105 kcal for the line
+Salsa: 30g                                    -> Salsa, red, homemade  0P 2C 0F 10 kcal for the line
+Almond Butter: 16g                            -> Almond butter  3P 3C 8F 103 kcal for the line
+Mixed Berries: 100g                           -> Berries, frozen  1P 12C 0F 52 kcal for the line
+Banana: 100g                                  -> Banana, raw  1P 23C 0F 97 kcal for the line
+Sirloin Steak: 150g                           -> Beef, top sirloin steak, raw  33P 0C 9F 219 kcal for the line
+Shrimp: 150g                                  -> Crustaceans, shrimp, farm raised, raw  23P 1C 1F 114 kcal for the line

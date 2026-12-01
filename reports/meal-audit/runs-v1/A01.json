@@ -1,0 +1,62 @@
+{
+ "id": "A01",
+ "probe": "plain moderate breakfast, no rules",
+ "request": {
+  "slot": "breakfast",
+  "target": {
+   "p": 25,
+   "c": 40,
+   "f": 10
+  },
+  "note": "",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [],
+   "intolerances": [],
+   "dislikes": []
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 502,
+  "ms": 65561,
+  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+  "rawOptions": [],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0,text:72]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Greek Yogurt Berry Parfait\","
+   },
+   {
+    "status": "truncated",
+    "outputTokens": 4096,
+    "text": "[blocks thinking:0,text:779]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Egg & Oatmeal Breakfast Bowl\",\n      \"ingredients\": [\n        \"Egg: 1 large (50g)\",\n        \"Liquid Egg Whites: 120g (~1/2 cup)\",\n        \"Rolled Oats (dry): 25g\",\n        \"Banana: 50g (about half a medium banana)\",\n        \"Whole Wheat Bread: 20g (about 1/2 slice)\",\n        \"Butter: 3g (about 1/2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Honey Almond Cottage Cheese with Berries\",\n      \"ingredients\": [\n        \"Low-Fat Cottage Cheese: 180g\",\n        \"Strawberries: 100g\",\n        \"Granola: 20g\",\n        \"Honey: 10g\",\n        \"Sliced Almonds: 10g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Peanut Butter Banana Protein Smoothie\",\n      \"ingredients\": [\n        \"Whey Protein Powder: 20g (about 2/3 scoop)\",\n        \"Skim Mil"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1300,
+   "outputTokens": 6144,
+   "costUsd": 0.06404,
+   "ms": 65555
+  }
+ },
+ "scores": [],
+ "rawHits": [],
+ "rawAppHits": [],
+ "rawScored": [],
+ "clarkKent": []
+}

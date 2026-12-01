@@ -4,6 +4,12 @@
  "rationale": "Built from Sam's standing target: 2,230 kcal · 120 P · 280 C · 70 F.",
  "archetype": "vegan",
  "favoritesUsed": "",
+ "noteUsed": "vegan",
+ "aiWallMsAt3": 72170,
+ "saveBlocked": {
+  "day": [],
+  "week": []
+ },
  "effectiveRules": {
   "allergies": [],
   "intolerances": [],
@@ -23,27 +29,54 @@
    },
    "options": [
     {
-     "name": "Tofu Scramble & Fresh Berries",
+     "name": "Berry Chia Overnight Oats",
      "source": "library",
-     "key": "t:b_tofu_scramble_berries_vegan",
+     "key": "t:b_berry_chia_overnight_oats_vegan",
      "lines": [
-      "Preparation: Crumble and pan-sear pressed tofu with turmeric and nutritional yeast. Serve with fresh mixed berries and sliced avocado.",
-      "Extra Firm Tofu: 73g (~2.6 oz)",
-      "Plant Protein (Side Shake): 11g",
-      "Fresh Mixed Berries: 449g",
-      "Avocado: 57g"
+      "Preparation: Stir the rolled oats, chia seeds, and plant protein into the almond milk and refrigerate overnight. Top with mixed berries.",
+      "Unsweetened Almond Milk: 200g",
+      "Rolled Oats (Dry): 44g",
+      "Plant Protein: 17g",
+      "Chia Seeds: 25g",
+      "Mixed Berries: 150g"
      ],
      "macros": {
-      "protein": 27,
-      "carbs": 61,
-      "fat": 15,
-      "kcal": 491
+      "protein": 25,
+      "carbs": 60,
+      "fat": 13,
+      "kcal": 462
      },
      "audit": {
-      "protein": 25.941000000000003,
-      "carbs": 56.829,
-      "fat": 17.186,
-      "kcal": 453.64000000000004
+      "protein": 25.593,
+      "carbs": 58.263000000000005,
+      "fat": 14.554999999999998,
+      "kcal": 454.86
+     },
+     "hits": []
+    },
+    {
+     "name": "Peanut Butter Protein Oats & Banana",
+     "source": "library",
+     "key": "t:b_pb_protein_oats_vegan",
+     "lines": [
+      "Preparation: Cook the rolled oats in soy milk and stir in the pea protein. Top with sliced banana and peanut butter.",
+      "Unsweetened Soy Milk: 200g",
+      "Rolled Oats (Dry): 63g",
+      "Pea Protein Isolate: 10g",
+      "Banana: 75g",
+      "Peanut Butter: 15g"
+     ],
+     "macros": {
+      "protein": 26,
+      "carbs": 67,
+      "fat": 16,
+      "kcal": 513
+     },
+     "audit": {
+      "protein": 26.070999999999998,
+      "carbs": 66.99600000000001,
+      "fat": 16.029999999999998,
+      "kcal": 497.71999999999997
      },
      "hits": []
     },
@@ -70,9 +103,409 @@
       "kcal": 477.35
      },
      "hits": []
+    },
+    {
+     "name": "Protein Oatmeal with Soy Milk, Banana and Peanut Butter",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Rolled Oats (dry): 50g",
+      "Soy Milk (unsweetened): 250g",
+      "Vegan Protein Powder: 10g",
+      "Banana: 90g",
+      "Peanut Butter: 10g"
+     ],
+     "macros": {
+      "protein": 26,
+      "carbs": 61,
+      "fat": 14,
+      "kcal": 467
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Protein Oatmeal with Soy Milk, Banana and Peanut Butter",
+      "lines": [
+       "Rolled Oats (dry): 50g",
+       "Soy Milk (unsweetened): 250g",
+       "Vegan Protein Powder: 10g",
+       "Banana: 90g",
+       "Peanut Butter: 10g"
+      ],
+      "app": {
+       "protein": 26,
+       "carbs": 61,
+       "fat": 14,
+       "kcal": 467
+      },
+      "audit": {
+       "protein": 24.859999999999996,
+       "carbs": 61.35,
+       "fat": 13.51,
+       "kcal": 448.90000000000003
+      },
+      "auditPartial": {
+       "protein": 24.859999999999996,
+       "carbs": 61.35,
+       "fat": 13.51,
+       "kcal": 448.90000000000003
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 0,
+       "c": 1,
+       "f": -1,
+       "kcal": -12
+      },
+      "auditErr": {
+       "p": -1.1400000000000041,
+       "c": 1.3500000000000014,
+       "f": -1.4900000000000002,
+       "kcal": -30.099999999999966
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Rolled Oats (dry): 50g",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Oats, whole grain, rolled, old fashioned",
+        "lineState": "dry",
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "oats",
+        "app": {
+         "protein": 6.748225,
+         "carbs": 34.328775,
+         "fat": 2.945,
+         "kcal": 189.433
+        },
+        "audit": {
+         "protein": 6.6,
+         "carbs": 33.85,
+         "fat": 3.25,
+         "kcal": 189.5
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Soy Milk (unsweetened): 250g",
+        "appGrams": 250,
+        "auditGrams": 250,
+        "matched": "Soy milk, unsweetened",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "soy milk",
+        "app": {
+         "protein": 8.875,
+         "carbs": 3.225,
+         "fat": 5.300000000000001,
+         "kcal": 95
+        },
+        "audit": {
+         "protein": 7.25,
+         "carbs": 4.25,
+         "fat": 4.25,
+         "kcal": 82.5
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Vegan Protein Powder: 10g",
+        "appGrams": 10,
+        "auditGrams": 10,
+        "matched": "Nutritional powder mix, protein, NFS",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "plant protein",
+        "app": {
+         "protein": 7.813,
+         "carbs": 0.625,
+         "fat": 0.15600000000000003,
+         "kcal": 35.2
+        },
+        "audit": {
+         "protein": 7.800000000000001,
+         "carbs": 0.5,
+         "fat": 0.6000000000000001,
+         "kcal": 38
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Banana: 90g",
+        "appGrams": 90,
+        "auditGrams": 90,
+        "matched": "Banana, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "banana",
+        "app": {
+         "protein": 0.666,
+         "carbs": 20.439,
+         "fat": 0.25200000000000006,
+         "kcal": 87.3
+        },
+        "audit": {
+         "protein": 0.9900000000000001,
+         "carbs": 20.52,
+         "fat": 0.27,
+         "kcal": 80.10000000000001
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Peanut Butter: 10g",
+        "appGrams": 10,
+        "auditGrams": 10,
+        "matched": "Peanut butter",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "peanut butter",
+        "app": {
+         "protein": 2.221,
+         "carbs": 2.231,
+         "fat": 5.136,
+         "kcal": 59.800000000000004
+        },
+        "audit": {
+         "protein": 2.22,
+         "carbs": 2.23,
+         "fat": 5.140000000000001,
+         "kcal": 58.800000000000004
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
+    },
+    {
+     "name": "Tempeh and Sweet Potato Breakfast Hash with Orange",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Tempeh (cooked): 120g",
+      "Sweet Potato (cooked): 150g",
+      "Olive Oil: 3g",
+      "Orange: 150g",
+      "Spinach (raw): 50g"
+     ],
+     "macros": {
+      "protein": 29,
+      "carbs": 55,
+      "fat": 18,
+      "kcal": 473
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Tempeh and Sweet Potato Breakfast Hash with Orange",
+      "lines": [
+       "Tempeh (cooked): 120g",
+       "Sweet Potato (cooked): 150g",
+       "Olive Oil: 3g",
+       "Orange: 150g",
+       "Spinach (raw): 50g"
+      ],
+      "app": {
+       "protein": 29,
+       "carbs": 55,
+       "fat": 18,
+       "kcal": 473
+      },
+      "audit": {
+       "protein": 30.16,
+       "carbs": 59.669999999999995,
+       "fat": 16.61,
+       "kcal": 473.91999999999996
+      },
+      "auditPartial": {
+       "protein": 30.16,
+       "carbs": 59.669999999999995,
+       "fat": 16.61,
+       "kcal": 473.91999999999996
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": false,
+       "c": true,
+       "f": false,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": false,
+       "c": true,
+       "f": false,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 3,
+       "c": -5,
+       "f": 3,
+       "kcal": -6
+      },
+      "auditErr": {
+       "p": 4.16,
+       "c": -0.3300000000000054,
+       "f": 1.6099999999999994,
+       "kcal": -5.080000000000041
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Tempeh (cooked): 120g",
+        "appGrams": 120,
+        "auditGrams": 120,
+        "matched": "Tempeh, cooked",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "tempeh",
+        "app": {
+         "protein": 23.892,
+         "carbs": 9.144,
+         "fat": 13.656,
+         "kcal": 234
+        },
+        "audit": {
+         "protein": 24.36,
+         "carbs": 9.12,
+         "fat": 12.96,
+         "kcal": 230.39999999999998
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Sweet Potato (cooked): 150g",
+        "appGrams": 150,
+        "auditGrams": 150,
+        "matched": "Sweet potato, cooked, as ingredient",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "sweet potato",
+        "app": {
+         "protein": 2.4749999999999996,
+         "carbs": 27.075000000000003,
+         "fat": 0.6000000000000001,
+         "kcal": 123
+        },
+        "audit": {
+         "protein": 3,
+         "carbs": 31.049999999999997,
+         "fat": 0.30000000000000004,
+         "kcal": 135
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Olive Oil: 3g",
+        "appGrams": 3,
+        "auditGrams": 3,
+        "matched": "Olive oil",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "olive oil",
+        "app": {
+         "protein": 0,
+         "carbs": 0,
+         "fat": 3,
+         "kcal": 27
+        },
+        "audit": {
+         "protein": 0,
+         "carbs": 0,
+         "fat": 3,
+         "kcal": 26.52
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Orange: 150g",
+        "appGrams": 150,
+        "auditGrams": 150,
+        "matched": "Orange, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "orange",
+        "app": {
+         "protein": 1.3800000000000001,
+         "carbs": 17.669999999999998,
+         "fat": 0.21000000000000002,
+         "kcal": 75
+        },
+        "audit": {
+         "protein": 1.35,
+         "carbs": 17.700000000000003,
+         "fat": 0.15000000000000002,
+         "kcal": 70.5
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Spinach (raw): 50g",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Spinach, raw",
+        "lineState": "raw",
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "spinach",
+        "app": {
+         "protein": 1.425,
+         "carbs": 1.205,
+         "fat": 0.31,
+         "kcal": 13.5
+        },
+        "audit": {
+         "protein": 1.45,
+         "carbs": 1.8,
+         "fat": 0.2,
+         "kcal": 11.5
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
     }
    ],
-   "shortfall": 1,
+   "shortfall": 0,
    "leftOutForRules": 0
   },
   {
@@ -84,6 +517,59 @@
     "f": 15
    },
    "options": [
+    {
+     "name": "Tempeh, Lentil & Quinoa Bowl",
+     "source": "library",
+     "key": "t:l_tempeh_lentil_quinoa_bowl_vegan",
+     "lines": [
+      "Preparation: Cook the quinoa and warm the lentils. Pan-sear cubed tempeh until golden. Toss everything with the baby spinach and olive oil.",
+      "Tempeh (Cubed): 24g (~0.8 oz)",
+      "Lentils (Cooked): 149g",
+      "Quinoa (Dry): 43g",
+      "Baby Spinach: 60g",
+      "Olive Oil: 2.0 tsp"
+     ],
+     "macros": {
+      "protein": 26,
+      "carbs": 62,
+      "fat": 15,
+      "kcal": 486
+     },
+     "audit": {
+      "protein": 26.084999999999997,
+      "carbs": 61.539,
+      "fat": 15.051,
+      "kcal": 470.52000000000004
+     },
+     "hits": []
+    },
+    {
+     "name": "Sesame Tofu, Seitan & Broccoli Stir-Fry",
+     "source": "library",
+     "key": "t:l_sesame_tofu_seitan_stir_fry_vegan",
+     "lines": [
+      "Preparation: Press and cube the tofu, slice the seitan, and stir-fry both with the broccoli and bell pepper in sesame oil. Serve over brown rice.",
+      "Extra Firm Tofu: 58g (~2.0 oz)",
+      "Seitan (Sliced): 27g (~1.0 oz)",
+      "Broccoli Florets: 150g",
+      "Bell Pepper (Sliced): 80g",
+      "Brown Rice (Dry): 61g",
+      "Sesame Oil: 1.6 tsp"
+     ],
+     "macros": {
+      "protein": 26,
+      "carbs": 62,
+      "fat": 15,
+      "kcal": 490
+     },
+     "audit": {
+      "protein": 26.358999999999998,
+      "carbs": 63.885999999999996,
+      "fat": 15.073,
+      "kcal": 480.17
+     },
+     "hits": []
+    },
     {
      "name": "Tempeh & Black Bean Rice Bowl",
      "source": "library",
@@ -110,54 +596,204 @@
      "hits": []
     },
     {
-     "name": "Black Bean & Seitan Burrito Bowl",
-     "source": "library",
-     "key": "t:l_seitan_black_bean_burrito_bowl_vegan",
+     "name": "Lentil-Quinoa Bowl with Tahini and Avocado",
+     "source": "ai",
+     "key": null,
      "lines": [
-      "Preparation: Cook rice. Warm black beans. Pan-sear sliced seitan. Layer into a bowl and top with sliced avocado.",
-      "Seitan (Sliced): 60g (~2.1 oz)",
-      "Black Beans (Cooked): 84g",
-      "Jasmine Rice (Dry): 37g",
-      "Avocado: 84g"
-     ],
-     "macros": {
-      "protein": 27,
-      "carbs": 59,
-      "fat": 15,
-      "kcal": 477
-     },
-     "audit": {
-      "protein": 26.782999999999998,
-      "carbs": 59.048,
-      "fat": 14.226999999999999,
-      "kcal": 458.33000000000004
-     },
-     "hits": []
-    },
-    {
-     "name": "Tempeh & Quinoa Buddha Bowl",
-     "source": "library",
-     "key": "t:l_tempeh_quinoa_buddha_bowl_vegan",
-     "lines": [
-      "Preparation: Cook quinoa. Pan-sear cubed tempeh until crisp. Steam broccoli. Assemble the bowl and top with sliced avocado.",
-      "Tempeh (Cubed): 63g (~2.2 oz)",
-      "Quinoa (Dry): 62g",
-      "Broccoli Florets: 150g",
-      "Avocado: 23g"
+      "Green Lentils (cooked): 200g (~7.0 oz)",
+      "Quinoa (cooked): 80g (~2.8 oz)",
+      "Tahini: 15g",
+      "Avocado: 30g",
+      "Baby Spinach: 40g"
      ],
      "macros": {
       "protein": 26,
-      "carbs": 56,
-      "fat": 15,
-      "kcal": 459
+      "carbs": 63,
+      "fat": 16,
+      "kcal": 491
      },
-     "audit": {
-      "protein": 26.191,
-      "carbs": 56.446999999999996,
-      "fat": 14.567,
-      "kcal": 436.92
-     },
-     "hits": []
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Lentil-Quinoa Bowl with Tahini and Avocado",
+      "lines": [
+       "Green Lentils (cooked): 200g (~7.0 oz)",
+       "Quinoa (cooked): 80g (~2.8 oz)",
+       "Tahini: 15g",
+       "Avocado: 30g",
+       "Baby Spinach: 40g"
+      ],
+      "app": {
+       "protein": 26,
+       "carbs": 63,
+       "fat": 16,
+       "kcal": 491
+      },
+      "audit": {
+       "protein": 25.935000000000002,
+       "carbs": 64.75500000000001,
+       "fat": 14.344999999999999,
+       "kcal": 471.15
+      },
+      "auditPartial": {
+       "protein": 25.935000000000002,
+       "carbs": 64.75500000000001,
+       "fat": 14.344999999999999,
+       "kcal": 471.15
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 0,
+       "c": 3,
+       "f": 1,
+       "kcal": 12
+      },
+      "auditErr": {
+       "p": -0.06499999999999773,
+       "c": 4.75500000000001,
+       "f": -0.6550000000000011,
+       "kcal": -7.850000000000023
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Green Lentils (cooked): 200g (~7.0 oz)",
+        "appGrams": 200,
+        "auditGrams": 200,
+        "matched": "Lentils, mature seeds, cooked, boiled, without salt",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "lentils",
+        "app": {
+         "protein": 18.04,
+         "carbs": 40.26,
+         "fat": 0.76,
+         "kcal": 232
+        },
+        "audit": {
+         "protein": 18,
+         "carbs": 40.2,
+         "fat": 0.8,
+         "kcal": 232
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Quinoa (cooked): 80g (~2.8 oz)",
+        "appGrams": 80,
+        "auditGrams": 80,
+        "matched": "Quinoa, cooked",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "quinoa",
+        "app": {
+         "protein": 3.5200000000000005,
+         "carbs": 17.040000000000003,
+         "fat": 1.536,
+         "kcal": 96
+        },
+        "audit": {
+         "protein": 3.5200000000000005,
+         "carbs": 17.040000000000003,
+         "fat": 1.52,
+         "kcal": 96
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Tahini: 15g",
+        "appGrams": 15,
+        "auditGrams": 15,
+        "matched": "Tahini",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "sesame",
+        "app": {
+         "protein": 2.9565,
+         "carbs": 2.127,
+         "fat": 9.36,
+         "kcal": 104.55
+        },
+        "audit": {
+         "protein": 2.655,
+         "carbs": 3.525,
+         "fat": 7.455,
+         "kcal": 85.95
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Avocado: 30g",
+        "appGrams": 30,
+        "auditGrams": 30,
+        "matched": "Avocado, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "avocado",
+        "app": {
+         "protein": 0.6,
+         "carbs": 2.5589999999999997,
+         "fat": 4.398,
+         "kcal": 48
+        },
+        "audit": {
+         "protein": 0.6,
+         "carbs": 2.55,
+         "fat": 4.409999999999999,
+         "kcal": 48
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Baby Spinach: 40g",
+        "appGrams": 40,
+        "auditGrams": 40,
+        "matched": "Spinach, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "spinach",
+        "app": {
+         "protein": 1.1400000000000001,
+         "carbs": 0.9640000000000001,
+         "fat": 0.248,
+         "kcal": 10.8
+        },
+        "audit": {
+         "protein": 1.16,
+         "carbs": 1.4400000000000002,
+         "fat": 0.16000000000000003,
+         "kcal": 9.200000000000001
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
     }
    ],
    "shortfall": 0,
@@ -171,8 +807,286 @@
     "c": 59,
     "f": 15
    },
-   "options": [],
-   "shortfall": 3,
+   "options": [
+    {
+     "name": "Smashed Chickpea & Tofu Wrap",
+     "source": "library",
+     "key": "t:l_smashed_chickpea_tofu_wrap_vegan",
+     "lines": [
+      "Preparation: Smash the chickpeas with crumbled tofu and avocado. Spread inside the wrap with baby spinach and roll up.",
+      "Whole Wheat Wrap: 1",
+      "Chickpeas (Cooked): 126g",
+      "Extra Firm Tofu: 45g (~1.6 oz)",
+      "Baby Spinach: 40g",
+      "Avocado: 19g"
+     ],
+     "macros": {
+      "protein": 25,
+      "carbs": 62,
+      "fat": 15,
+      "kcal": 485
+     },
+     "audit": {
+      "protein": 24.689,
+      "carbs": 63.689,
+      "fat": 13.994,
+      "kcal": 464.03999999999996
+     },
+     "hits": []
+    },
+    {
+     "name": "Tempeh, Edamame & Sweet Potato Bowl",
+     "source": "library",
+     "key": "t:l_tempeh_edamame_sweet_potato_vegan",
+     "lines": [
+      "Preparation: Roast cubed sweet potato. Pan-sear sliced tempeh and warm the shelled edamame. Serve over kale tossed in olive oil.",
+      "Tempeh (Sliced): 59g (~2.1 oz)",
+      "Edamame (Shelled): 63g",
+      "Sweet Potato (Raw): 254g",
+      "Kale: 50g",
+      "Olive Oil: 1.1 tsp"
+     ],
+     "macros": {
+      "protein": 25,
+      "carbs": 63,
+      "fat": 16,
+      "kcal": 494
+     },
+     "audit": {
+      "protein": 24.988,
+      "carbs": 63.345000000000006,
+      "fat": 15.652,
+      "kcal": 469.65
+     },
+     "hits": []
+    },
+    {
+     "name": "Tempeh & Quinoa Buddha Bowl",
+     "source": "library",
+     "key": "t:l_tempeh_quinoa_buddha_bowl_vegan",
+     "lines": [
+      "Preparation: Cook quinoa. Pan-sear cubed tempeh until crisp. Steam broccoli. Assemble the bowl and top with sliced avocado.",
+      "Tempeh (Cubed): 60g (~2.1 oz)",
+      "Quinoa (Dry): 61g",
+      "Broccoli Florets: 150g",
+      "Avocado: 27g"
+     ],
+     "macros": {
+      "protein": 25,
+      "carbs": 55,
+      "fat": 15,
+      "kcal": 456
+     },
+     "audit": {
+      "protein": 25.520999999999997,
+      "carbs": 55.917,
+      "fat": 14.77,
+      "kcal": 433.87999999999994
+     },
+     "hits": []
+    },
+    {
+     "name": "Lentil Quinoa Avocado Bowl",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Lentils (cooked): 170g",
+      "Quinoa (cooked): 80g",
+      "Avocado: 40g",
+      "Pumpkin Seeds: 15g",
+      "Cherry Tomatoes: 50g"
+     ],
+     "macros": {
+      "protein": 25,
+      "carbs": 59,
+      "fat": 14,
+      "kcal": 444
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Lentil Quinoa Avocado Bowl",
+      "lines": [
+       "Lentils (cooked): 170g",
+       "Quinoa (cooked): 80g",
+       "Avocado: 40g",
+       "Pumpkin Seeds: 15g",
+       "Cherry Tomatoes: 50g"
+      ],
+      "app": {
+       "protein": 25,
+       "carbs": 59,
+       "fat": 14,
+       "kcal": 444
+      },
+      "audit": {
+       "protein": 24.7,
+       "carbs": 64.215,
+       "fat": 15.53,
+       "kcal": 472.54999999999995
+      },
+      "auditPartial": {
+       "protein": 24.7,
+       "carbs": 64.215,
+       "fat": 15.53,
+       "kcal": 472.54999999999995
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 0,
+       "c": 0,
+       "f": -1,
+       "kcal": -27
+      },
+      "auditErr": {
+       "p": -0.3000000000000007,
+       "c": 5.215000000000003,
+       "f": 0.5299999999999994,
+       "kcal": 1.5499999999999545
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Lentils (cooked): 170g",
+        "appGrams": 170,
+        "auditGrams": 170,
+        "matched": "Lentils, mature seeds, cooked, boiled, without salt",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "lentils",
+        "app": {
+         "protein": 15.334,
+         "carbs": 34.221,
+         "fat": 0.646,
+         "kcal": 197.2
+        },
+        "audit": {
+         "protein": 15.299999999999999,
+         "carbs": 34.17,
+         "fat": 0.68,
+         "kcal": 197.2
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Quinoa (cooked): 80g",
+        "appGrams": 80,
+        "auditGrams": 80,
+        "matched": "Quinoa, cooked",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "quinoa",
+        "app": {
+         "protein": 3.5200000000000005,
+         "carbs": 17.040000000000003,
+         "fat": 1.536,
+         "kcal": 96
+        },
+        "audit": {
+         "protein": 3.5200000000000005,
+         "carbs": 17.040000000000003,
+         "fat": 1.52,
+         "kcal": 96
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Avocado: 40g",
+        "appGrams": 40,
+        "auditGrams": 40,
+        "matched": "Avocado, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "avocado",
+        "app": {
+         "protein": 0.8,
+         "carbs": 3.412,
+         "fat": 5.864000000000001,
+         "kcal": 64
+        },
+        "audit": {
+         "protein": 0.8,
+         "carbs": 3.4000000000000004,
+         "fat": 5.88,
+         "kcal": 64
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Pumpkin Seeds: 15g",
+        "appGrams": 15,
+        "auditGrams": 15,
+        "matched": "Seeds, pumpkin seeds (pepitas), raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "pumpkin seeds",
+        "app": {
+         "protein": 4.486185,
+         "carbs": 2.801265,
+         "fat": 6.0045,
+         "kcal": 77.22585000000001
+        },
+        "audit": {
+         "protein": 4.529999999999999,
+         "carbs": 1.6049999999999998,
+         "fat": 7.35,
+         "kcal": 83.85
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Cherry Tomatoes: 50g",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Tomatoes, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "cherries",
+        "app": {
+         "protein": 0.41,
+         "carbs": 2.02,
+         "fat": 0.155,
+         "kcal": 10
+        },
+        "audit": {
+         "protein": 0.55,
+         "carbs": 8,
+         "fat": 0.1,
+         "kcal": 31.5
+        },
+        "wrongFood": true
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
+    }
+   ],
+   "shortfall": 0,
    "leftOutForRules": 0
   },
   {
@@ -185,6 +1099,59 @@
    },
    "options": [
     {
+     "name": "Crispy Tofu, Lentils & Roasted Sweet Potato",
+     "source": "library",
+     "key": "t:d_crispy_tofu_lentils_sweet_potato_vegan",
+     "lines": [
+      "Preparation: Roast cubed sweet potato and the green beans. Pan-fry pressed tofu until crisp in olive oil. Serve over the warm lentils.",
+      "Extra Firm Tofu: 59g (~2.1 oz)",
+      "Lentils (Cooked): 117g",
+      "Sweet Potato (Raw): 140g",
+      "Green Beans: 100g",
+      "Olive Oil: 1.8 tsp"
+     ],
+     "macros": {
+      "protein": 25,
+      "carbs": 61,
+      "fat": 14,
+      "kcal": 469
+     },
+     "audit": {
+      "protein": 24.777,
+      "carbs": 60.309,
+      "fat": 13.940999999999999,
+      "kcal": 442.79999999999995
+     },
+     "hits": []
+    },
+    {
+     "name": "Tofu, Seitan & Bok Choy Stir-Fry",
+     "source": "library",
+     "key": "t:d_tofu_seitan_bok_choy_stir_fry_vegan",
+     "lines": [
+      "Preparation: Stir-fry cubed tofu and sliced seitan until browned, then add the bok choy and bell pepper with sesame oil. Serve over brown rice.",
+      "Extra Firm Tofu: 58g (~2.0 oz)",
+      "Seitan (Sliced): 27g (~1.0 oz)",
+      "Bok Choy: 150g",
+      "Bell Pepper (Sliced): 100g",
+      "Brown Rice (Dry): 67g",
+      "Sesame Oil: 1.3 tsp"
+     ],
+     "macros": {
+      "protein": 25,
+      "carbs": 62,
+      "fat": 14,
+      "kcal": 475
+     },
+     "audit": {
+      "protein": 24.759,
+      "carbs": 68.458,
+      "fat": 13.844999999999999,
+      "kcal": 486.05
+     },
+     "hits": []
+    },
+    {
      "name": "Seitan & Sweet Potato Skillet",
      "source": "library",
      "key": "t:d_seitan_sweet_potato_vegan",
@@ -193,25 +1160,25 @@
       "Seitan: 72g (~2.5 oz)",
       "Sweet Potato (Raw): 247g",
       "Broccoli Florets: 100g",
-      "Olive Oil: 2.8 tsp"
+      "Olive Oil: 2.7 tsp"
      ],
      "macros": {
       "protein": 25,
       "carbs": 59,
       "fat": 14,
-      "kcal": 463
+      "kcal": 459
      },
      "audit": {
       "protein": 24.752000000000002,
       "carbs": 59.12700000000001,
-      "fat": 14.513,
-      "kcal": 449.86584
+      "fat": 14.087,
+      "kcal": 446.09999999999997
      },
      "hits": []
     },
     {
      "name": "Tempeh & Sweet Potato Dinner Bowl",
-     "source": "library",
+     "source": "fallback",
      "key": "t:d_tempeh_sweet_potato_dinner_bowl_vegan",
      "lines": [
       "Preparation: Roast cubed sweet potato and broccoli. Pan-sear sliced tempeh until crisp. Combine in a bowl and top with sliced avocado.",
@@ -233,9 +1200,34 @@
       "kcal": 430.36
      },
      "hits": []
+    },
+    {
+     "name": "Peanut Tempeh & Brown Rice Bowl",
+     "source": "fallback",
+     "key": "t:d_peanut_tempeh_rice_bowl_vegan",
+     "lines": [
+      "Preparation: Cook the brown rice and steam the broccoli. Pan-sear sliced tempeh, then toss with peanut butter. Serve over the rice.",
+      "Tempeh (Sliced): 83g (~2.9 oz)",
+      "Brown Rice (Dry): 67g",
+      "Broccoli Florets: 120g",
+      "Peanut Butter (Sauce): 6g"
+     ],
+     "macros": {
+      "protein": 26,
+      "carbs": 66,
+      "fat": 15,
+      "kcal": 502
+     },
+     "audit": {
+      "protein": 26.566000000000003,
+      "carbs": 66.61999999999999,
+      "fat": 14.337,
+      "kcal": 481.33000000000004
+     },
+     "hits": []
     }
    ],
-   "shortfall": 1,
+   "shortfall": 0,
    "leftOutForRules": 0
   },
   {
@@ -248,31 +1240,229 @@
    },
    "options": [
     {
-     "name": "Honeydew Melon & Plant Protein Refresher",
+     "name": "Edamame, Apple & Almonds",
      "source": "library",
-     "key": "t:s_melon_mint_protein",
+     "key": "t:s_edamame_apple_almonds_vegan",
      "lines": [
-      "Preparation: Shake plant protein with cold water. Eat cubed honeydew melon and almonds on the side.",
-      "Plant Protein Shake: 14g",
-      "Honeydew Melon: 446g",
-      "Raw Almonds: 18g"
+      "Preparation: Warm or chill the shelled edamame. Serve with apple slices and raw almonds.",
+      "Edamame (Shelled): 120g",
+      "Apple: 212g",
+      "Raw Almonds: 10g"
      ],
      "macros": {
       "protein": 17,
-      "carbs": 41,
-      "fat": 11,
-      "kcal": 323
+      "carbs": 42,
+      "fat": 12,
+      "kcal": 341
      },
      "audit": {
-      "protein": 18.304000000000002,
-      "carbs": 41.16,
-      "fat": 10.713999999999999,
-      "kcal": 309.05999999999995
+      "protein": 17.035999999999998,
+      "carbs": 42.096000000000004,
+      "fat": 11.654,
+      "kcal": 313.34000000000003
      },
      "hits": []
+    },
+    {
+     "name": "Banana Peanut Butter Smoothie",
+     "source": "library",
+     "key": "t:s_banana_pb_smoothie_vegan",
+     "lines": [
+      "Preparation: Blend the pea protein, the banana, and peanut butter with cold soy milk and ice.",
+      "Unsweetened Soy Milk: 250g",
+      "Pea Protein Isolate: 8g",
+      "Banana: 166g",
+      "Peanut Butter: 13g"
+     ],
+     "macros": {
+      "protein": 18,
+      "carbs": 45,
+      "fat": 12,
+      "kcal": 359
+     },
+     "audit": {
+      "protein": 18.202,
+      "carbs": 45.397,
+      "fat": 11.91,
+      "kcal": 337.08
+     },
+     "hits": []
+    },
+    {
+     "name": "Rice Cakes, Peanut Butter & Banana",
+     "source": "library",
+     "key": "t:s_rice_cakes_pb_banana_vegan",
+     "lines": [
+      "Preparation: Spread peanut butter on the rice cakes and top with sliced banana. Drink the pea protein on the side.",
+      "Rice Cakes: 3",
+      "Peanut Butter: 20g",
+      "Banana: 88g",
+      "Pea Protein Isolate (Side Shake): 13g"
+     ],
+     "macros": {
+      "protein": 18,
+      "carbs": 47,
+      "fat": 12,
+      "kcal": 364
+     },
+     "audit": {
+      "protein": 17.762,
+      "carbs": 47.179,
+      "fat": 12.08,
+      "kcal": 349.81
+     },
+     "hits": []
+    },
+    {
+     "name": "Roasted Chickpea & Almond Butter Snack",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Chickpeas (cooked): 150g",
+      "Almond Butter: 15g",
+      "Cinnamon: 1g"
+     ],
+     "macros": {
+      "protein": 16,
+      "carbs": 45,
+      "fat": 12,
+      "kcal": 343
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Roasted Chickpea & Almond Butter Snack",
+      "lines": [
+       "Chickpeas (cooked): 150g",
+       "Almond Butter: 15g",
+       "Cinnamon: 1g"
+      ],
+      "app": {
+       "protein": 16,
+       "carbs": 45,
+       "fat": 12,
+       "kcal": 343
+      },
+      "audit": {
+       "protein": 16.52,
+       "carbs": 43.99999999999999,
+       "fat": 12.235,
+       "kcal": 338.6
+      },
+      "auditPartial": {
+       "protein": 16.52,
+       "carbs": 43.99999999999999,
+       "fat": 12.235,
+       "kcal": 338.6
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": false,
+       "c": true,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": true,
+       "f": false,
+       "kcal": true
+      },
+      "appErr": {
+       "p": -2,
+       "c": 3,
+       "f": 1,
+       "kcal": 4
+      },
+      "auditErr": {
+       "p": -1.4800000000000004,
+       "c": 1.999999999999993,
+       "f": 1.2349999999999994,
+       "kcal": -0.39999999999997726
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Chickpeas (cooked): 150g",
+        "appGrams": 150,
+        "auditGrams": 150,
+        "matched": "Chickpeas, from dried, no added fat",
+        "lineState": "cooked",
+        "matchedState": "dry",
+        "stateMismatch": true,
+        "ambiguous": false,
+        "ref": "chickpeas",
+        "app": {
+         "protein": 13.215,
+         "carbs": 40.89,
+         "fat": 3.87,
+         "kcal": 244.5
+        },
+        "audit": {
+         "protein": 13.350000000000001,
+         "carbs": 41.099999999999994,
+         "fat": 3.9000000000000004,
+         "kcal": 246
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Almond Butter: 15g",
+        "appGrams": 15,
+        "auditGrams": 15,
+        "matched": "Almond butter",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "almond butter",
+        "app": {
+         "protein": 3.1005000000000003,
+         "carbs": 3.1664999999999996,
+         "fat": 7.9079999999999995,
+         "kcal": 96.14999999999999
+        },
+        "audit": {
+         "protein": 3.15,
+         "carbs": 2.82,
+         "fat": 8.325,
+         "kcal": 92.1
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Cinnamon: 1g",
+        "appGrams": 1,
+        "auditGrams": 1,
+        "matched": "Spices, cinnamon, ground",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "vinegar",
+        "app": {
+         "protein": 0.039900000000000005,
+         "carbs": 0.8059000000000001,
+         "fat": 0.0124,
+         "kcal": 2.47
+        },
+        "audit": {
+         "protein": 0.02,
+         "carbs": 0.08,
+         "fat": 0.01,
+         "kcal": 0.5
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
     }
    ],
-   "shortfall": 2,
+   "shortfall": 0,
    "leftOutForRules": 0
   }
  ],
@@ -281,66 +1471,66 @@
    "meal": "Meal 1: Breakfast",
    "status": 200,
    "error": null,
-   "seen": 0,
+   "seen": 2,
    "droppedForPreferences": 0,
-   "droppedForMacros": 0,
-   "droppedUnverified": 3,
+   "droppedForMacros": 1,
+   "droppedUnverified": 0,
    "droppedByBrowser": 0,
    "fallback": 0,
-   "ms": 49970,
-   "costUsd": 0.05063
+   "ms": 33167,
+   "costUsd": 0.0312
   },
   {
    "meal": "Meal 2: Midday Meal 1",
    "status": 200,
    "error": null,
-   "seen": 0,
+   "seen": 1,
    "droppedForPreferences": 0,
-   "droppedForMacros": 3,
-   "droppedUnverified": 0,
+   "droppedForMacros": 1,
+   "droppedUnverified": 1,
    "droppedByBrowser": 0,
    "fallback": 0,
-   "ms": 47978,
-   "costUsd": 0.050325999999999996
+   "ms": 38070,
+   "costUsd": 0.039478
   },
   {
    "meal": "Meal 3: Midday Meal 2",
    "status": 200,
    "error": null,
-   "seen": 0,
+   "seen": 1,
    "droppedForPreferences": 0,
-   "droppedForMacros": 3,
+   "droppedForMacros": 2,
    "droppedUnverified": 0,
    "droppedByBrowser": 0,
    "fallback": 0,
-   "ms": 41531,
-   "costUsd": 0.044606
+   "ms": 42321,
+   "costUsd": 0.038948
   },
   {
    "meal": "Meal 4: Dinner & Recovery",
-   "status": 502,
-   "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+   "status": 200,
+   "error": null,
    "seen": 0,
    "droppedForPreferences": 0,
-   "droppedForMacros": 0,
-   "droppedUnverified": 0,
+   "droppedForMacros": 2,
+   "droppedUnverified": 1,
    "droppedByBrowser": 0,
-   "fallback": 0,
-   "ms": 64940,
-   "costUsd": 0.064036
+   "fallback": 2,
+   "ms": 36019,
+   "costUsd": 0.036378
   },
   {
    "meal": "Snack: Between-Meal Fuel",
-   "status": 502,
-   "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
-   "seen": 0,
+   "status": 200,
+   "error": null,
+   "seen": 1,
    "droppedForPreferences": 0,
-   "droppedForMacros": 0,
-   "droppedUnverified": 0,
+   "droppedForMacros": 1,
+   "droppedUnverified": 1,
    "droppedByBrowser": 0,
    "fallback": 0,
-   "ms": 67960,
-   "costUsd": 0.064032
+   "ms": 34100,
+   "costUsd": 0.032856
   }
  ],
  "dayScores": [
@@ -355,21 +1545,21 @@
     "fats": 70
    },
    "featured": {
-    "protein": 95,
-    "carbs": 220,
-    "fat": 55,
-    "kcal": 1752
+    "protein": 118,
+    "carbs": 287,
+    "fat": 69,
+    "kcal": 2243
    },
    "featuredAudit": {
-    "protein": 95.316,
-    "carbs": 215.946,
-    "fat": 56.972,
-    "kcal": 1666.59584
+    "protein": 118.17999999999999,
+    "carbs": 285.896,
+    "fat": 69.195,
+    "kcal": 2145.56
    },
-   "kcalPct": -0.21434977578475337,
-   "proteinPct": -0.20833333333333334,
-   "emptyMeals": 1,
-   "shortMeals": 4
+   "kcalPct": 0.005829596412556054,
+   "proteinPct": -0.016666666666666666,
+   "emptyMeals": 0,
+   "shortMeals": 0
   }
  ],
  "week": {
@@ -385,21 +1575,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 95,
-     "carbs": 220,
-     "fat": 55,
-     "kcal": 1752
+     "protein": 118,
+     "carbs": 287,
+     "fat": 69,
+     "kcal": 2243
     },
     "featuredAudit": {
-     "protein": 95.316,
-     "carbs": 215.946,
-     "fat": 56.972,
-     "kcal": 1666.59584
+     "protein": 118.17999999999999,
+     "carbs": 285.896,
+     "fat": 69.195,
+     "kcal": 2145.56
     },
-    "kcalPct": -0.21434977578475337,
-    "proteinPct": -0.20833333333333334,
-    "emptyMeals": 1,
-    "shortMeals": 4
+    "kcalPct": 0.005829596412556054,
+    "proteinPct": -0.016666666666666666,
+    "emptyMeals": 0,
+    "shortMeals": 0
    },
    {
     "date": "2026-11-30",
@@ -412,21 +1602,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 97,
-     "carbs": 225,
-     "fat": 54,
-     "kcal": 1763
+     "protein": 123,
+     "carbs": 292,
+     "fat": 72,
+     "kcal": 2307
     },
     "featuredAudit": {
-     "protein": 98.509,
-     "carbs": 224.061,
-     "fat": 53.17,
-     "kcal": 1675.1
+     "protein": 123.57900000000001,
+     "carbs": 295.355,
+     "fat": 70.008,
+     "kcal": 2209.1
     },
-    "kcalPct": -0.2094170403587444,
-    "proteinPct": -0.19166666666666668,
-    "emptyMeals": 1,
-    "shortMeals": 4
+    "kcalPct": 0.03452914798206278,
+    "proteinPct": 0.025,
+    "emptyMeals": 0,
+    "shortMeals": 0
    },
    {
     "date": "2026-12-01",
@@ -439,21 +1629,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 95,
-     "carbs": 217,
-     "fat": 55,
-     "kcal": 1736
+     "protein": 120,
+     "carbs": 290,
+     "fat": 72,
+     "kcal": 2283
     },
     "featuredAudit": {
-     "protein": 95.18800000000002,
-     "carbs": 213.56300000000002,
-     "fat": 56.98,
-     "kcal": 1649.48584
+     "protein": 120.432,
+     "carbs": 297.38,
+     "fat": 71.28399999999999,
+     "kcal": 2221.49
     },
-    "kcalPct": -0.22152466367713006,
-    "proteinPct": -0.20833333333333334,
-    "emptyMeals": 1,
-    "shortMeals": 4
+    "kcalPct": 0.02376681614349776,
+    "proteinPct": 0,
+    "emptyMeals": 0,
+    "shortMeals": 0
    },
    {
     "date": "2026-12-02",
@@ -466,21 +1656,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 96,
-     "carbs": 225,
-     "fat": 54,
-     "kcal": 1761
+     "protein": 122,
+     "carbs": 297,
+     "fat": 70,
+     "kcal": 2306
     },
     "featuredAudit": {
-     "protein": 98.045,
-     "carbs": 223.84300000000002,
-     "fat": 53.502,
-     "kcal": 1670.8
+     "protein": 121.705,
+     "carbs": 298.306,
+     "fat": 69.315,
+     "kcal": 2201.44
     },
-    "kcalPct": -0.2103139013452915,
-    "proteinPct": -0.2,
-    "emptyMeals": 1,
-    "shortMeals": 4
+    "kcalPct": 0.034080717488789235,
+    "proteinPct": 0.016666666666666666,
+    "emptyMeals": 0,
+    "shortMeals": 0
    },
    {
     "date": "2026-12-03",
@@ -493,21 +1683,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 96,
-     "carbs": 220,
-     "fat": 55,
-     "kcal": 1754
+     "protein": 123,
+     "carbs": 300,
+     "fat": 73,
+     "kcal": 2347
     },
     "featuredAudit": {
-     "protein": 95.78,
-     "carbs": 216.16400000000002,
-     "fat": 56.63999999999999,
-     "kcal": 1670.89584
+     "protein": 123.93700000000001,
+     "carbs": 302.929,
+     "fat": 70.845,
+     "kcal": 2255.77
     },
-    "kcalPct": -0.21345291479820627,
-    "proteinPct": -0.2,
-    "emptyMeals": 1,
-    "shortMeals": 4
+    "kcalPct": 0.05246636771300448,
+    "proteinPct": 0.025,
+    "emptyMeals": 0,
+    "shortMeals": 0
    },
    {
     "date": "2026-12-04",
@@ -520,21 +1710,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 96,
-     "carbs": 222,
-     "fat": 54,
-     "kcal": 1745
+     "protein": 119,
+     "carbs": 278,
+     "fat": 69,
+     "kcal": 2211
     },
     "featuredAudit": {
-     "protein": 97.917,
-     "carbs": 221.46,
-     "fat": 53.51,
-     "kcal": 1653.69
+     "protein": 119.692,
+     "carbs": 283.78200000000004,
+     "fat": 69.05099999999999,
+     "kcal": 2146.46
     },
-    "kcalPct": -0.21748878923766815,
-    "proteinPct": -0.2,
-    "emptyMeals": 1,
-    "shortMeals": 4
+    "kcalPct": -0.008520179372197309,
+    "proteinPct": -0.008333333333333333,
+    "emptyMeals": 0,
+    "shortMeals": 0
    },
    {
     "date": "2026-12-05",
@@ -547,21 +1737,21 @@
      "fats": 70
     },
     "featured": {
-     "protein": 95,
-     "carbs": 220,
-     "fat": 55,
-     "kcal": 1752
+     "protein": 120,
+     "carbs": 294,
+     "fat": 73,
+     "kcal": 2305
     },
     "featuredAudit": {
-     "protein": 95.316,
-     "carbs": 215.946,
-     "fat": 56.972,
-     "kcal": 1666.59584
+     "protein": 120.375,
+     "carbs": 296.019,
+     "fat": 72.823,
+     "kcal": 2229.8399999999997
     },
-    "kcalPct": -0.21434977578475337,
-    "proteinPct": -0.20833333333333334,
-    "emptyMeals": 1,
-    "shortMeals": 4
+    "kcalPct": 0.033632286995515695,
+    "proteinPct": 0,
+    "emptyMeals": 0,
+    "shortMeals": 0
    }
   ],
   "meals": [
@@ -569,9 +1759,10 @@
     "date": "2026-11-29",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_tofu_scramble_berries_vegan",
+    "featured": "t:b_berry_chia_overnight_oats_vegan",
     "options": [
-     "t:b_tofu_scramble_berries_vegan",
+     "t:b_berry_chia_overnight_oats_vegan",
+     "t:b_pb_protein_oats_vegan",
      "t:b_tempeh_oat_bowl_vegan"
     ]
    },
@@ -579,46 +1770,54 @@
     "date": "2026-11-29",
     "bucket": "daily",
     "title": "Meal 2: Midday Meal 1",
-    "featured": "t:l_tempeh_black_bean_bowl_vegan",
+    "featured": "t:l_tempeh_lentil_quinoa_bowl_vegan",
     "options": [
-     "t:l_tempeh_black_bean_bowl_vegan",
-     "t:l_seitan_black_bean_burrito_bowl_vegan",
-     "t:l_tempeh_quinoa_buddha_bowl_vegan"
+     "t:l_tempeh_lentil_quinoa_bowl_vegan",
+     "t:l_sesame_tofu_seitan_stir_fry_vegan",
+     "t:l_tempeh_black_bean_bowl_vegan"
     ]
    },
    {
     "date": "2026-11-29",
     "bucket": "daily",
     "title": "Meal 3: Midday Meal 2",
-    "featured": null,
-    "options": []
+    "featured": "t:l_smashed_chickpea_tofu_wrap_vegan",
+    "options": [
+     "t:l_smashed_chickpea_tofu_wrap_vegan",
+     "t:l_tempeh_edamame_sweet_potato_vegan",
+     "t:l_tempeh_quinoa_buddha_bowl_vegan"
+    ]
    },
    {
     "date": "2026-11-29",
     "bucket": "daily",
     "title": "Meal 4: Dinner & Recovery",
-    "featured": "t:d_seitan_sweet_potato_vegan",
+    "featured": "t:d_crispy_tofu_lentils_sweet_potato_vegan",
     "options": [
-     "t:d_seitan_sweet_potato_vegan",
-     "t:d_tempeh_sweet_potato_dinner_bowl_vegan"
+     "t:d_crispy_tofu_lentils_sweet_potato_vegan",
+     "t:d_tofu_seitan_bok_choy_stir_fry_vegan",
+     "t:d_seitan_sweet_potato_vegan"
     ]
    },
    {
     "date": "2026-11-29",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_melon_mint_protein",
+    "featured": "t:s_edamame_apple_almonds_vegan",
     "options": [
-     "t:s_melon_mint_protein"
+     "t:s_edamame_apple_almonds_vegan",
+     "t:s_banana_pb_smoothie_vegan",
+     "t:s_rice_cakes_pb_banana_vegan"
     ]
    },
    {
     "date": "2026-11-30",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_tempeh_oat_bowl_vegan",
+    "featured": "t:b_tofu_black_bean_burrito_vegan",
     "options": [
-     "t:b_tofu_scramble_berries_vegan",
+     "t:b_tofu_black_bean_burrito_vegan",
+     "t:b_pb_protein_oats_vegan",
      "t:b_tempeh_oat_bowl_vegan"
     ]
    },
@@ -628,17 +1827,21 @@
     "title": "Meal 2: Midday Meal 1",
     "featured": "t:l_seitan_black_bean_burrito_bowl_vegan",
     "options": [
-     "t:l_tempeh_black_bean_bowl_vegan",
      "t:l_seitan_black_bean_burrito_bowl_vegan",
-     "t:l_tempeh_quinoa_buddha_bowl_vegan"
+     "t:l_tempeh_lentil_quinoa_bowl_vegan",
+     "t:l_sesame_tofu_seitan_stir_fry_vegan"
     ]
    },
    {
     "date": "2026-11-30",
     "bucket": "daily",
     "title": "Meal 3: Midday Meal 2",
-    "featured": null,
-    "options": []
+    "featured": "t:l_tempeh_edamame_sweet_potato_vegan",
+    "options": [
+     "t:l_smashed_chickpea_tofu_wrap_vegan",
+     "t:l_tempeh_edamame_sweet_potato_vegan",
+     "t:l_tempeh_quinoa_buddha_bowl_vegan"
+    ]
    },
    {
     "date": "2026-11-30",
@@ -646,26 +1849,30 @@
     "title": "Meal 4: Dinner & Recovery",
     "featured": "t:d_tempeh_sweet_potato_dinner_bowl_vegan",
     "options": [
-     "t:d_seitan_sweet_potato_vegan",
-     "t:d_tempeh_sweet_potato_dinner_bowl_vegan"
+     "t:d_tempeh_sweet_potato_dinner_bowl_vegan",
+     "t:d_peanut_tempeh_rice_bowl_vegan",
+     "t:d_crispy_tofu_lentils_sweet_potato_vegan"
     ]
    },
    {
     "date": "2026-11-30",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_melon_mint_protein",
+    "featured": "t:s_mango_oat_smoothie_vegan",
     "options": [
-     "t:s_melon_mint_protein"
+     "t:s_mango_oat_smoothie_vegan",
+     "t:s_edamame_apple_almonds_vegan",
+     "t:s_banana_pb_smoothie_vegan"
     ]
    },
    {
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_tofu_scramble_berries_vegan",
+    "featured": "t:b_pb_protein_oats_vegan",
     "options": [
-     "t:b_tofu_scramble_berries_vegan",
+     "t:b_berry_chia_overnight_oats_vegan",
+     "t:b_pb_protein_oats_vegan",
      "t:b_tempeh_oat_bowl_vegan"
     ]
    },
@@ -673,37 +1880,44 @@
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Meal 2: Midday Meal 1",
-    "featured": "t:l_tempeh_quinoa_buddha_bowl_vegan",
+    "featured": "t:l_tempeh_black_bean_bowl_vegan",
     "options": [
      "t:l_tempeh_black_bean_bowl_vegan",
-     "t:l_seitan_black_bean_burrito_bowl_vegan",
-     "t:l_tempeh_quinoa_buddha_bowl_vegan"
+     "t:l_tempeh_lentil_quinoa_bowl_vegan",
+     "t:l_sesame_tofu_seitan_stir_fry_vegan"
     ]
    },
    {
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Meal 3: Midday Meal 2",
-    "featured": null,
-    "options": []
+    "featured": "t:l_tempeh_quinoa_buddha_bowl_vegan",
+    "options": [
+     "t:l_smashed_chickpea_tofu_wrap_vegan",
+     "t:l_tempeh_edamame_sweet_potato_vegan",
+     "t:l_tempeh_quinoa_buddha_bowl_vegan"
+    ]
    },
    {
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Meal 4: Dinner & Recovery",
-    "featured": "t:d_seitan_sweet_potato_vegan",
+    "featured": "t:d_tofu_seitan_bok_choy_stir_fry_vegan",
     "options": [
+     "t:d_tofu_seitan_bok_choy_stir_fry_vegan",
      "t:d_seitan_sweet_potato_vegan",
-     "t:d_tempeh_sweet_potato_dinner_bowl_vegan"
+     "t:d_crispy_tofu_lentils_sweet_potato_vegan"
     ]
    },
    {
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_melon_mint_protein",
+    "featured": "t:s_rice_cakes_pb_banana_vegan",
     "options": [
-     "t:s_melon_mint_protein"
+     "t:s_edamame_apple_almonds_vegan",
+     "t:s_rice_cakes_pb_banana_vegan",
+     "t:s_banana_pb_smoothie_vegan"
     ]
    },
    {
@@ -712,7 +1926,8 @@
     "title": "Meal 1: Breakfast",
     "featured": "t:b_tempeh_oat_bowl_vegan",
     "options": [
-     "t:b_tofu_scramble_berries_vegan",
+     "t:b_berry_chia_overnight_oats_vegan",
+     "t:b_pb_protein_oats_vegan",
      "t:b_tempeh_oat_bowl_vegan"
     ]
    },
@@ -720,121 +1935,142 @@
     "date": "2026-12-02",
     "bucket": "daily",
     "title": "Meal 2: Midday Meal 1",
-    "featured": "t:l_tempeh_black_bean_bowl_vegan",
+    "featured": "t:l_sesame_tofu_seitan_stir_fry_vegan",
     "options": [
-     "t:l_tempeh_black_bean_bowl_vegan",
      "t:l_seitan_black_bean_burrito_bowl_vegan",
-     "t:l_tempeh_quinoa_buddha_bowl_vegan"
+     "t:l_tempeh_lentil_quinoa_bowl_vegan",
+     "t:l_sesame_tofu_seitan_stir_fry_vegan"
     ]
    },
    {
     "date": "2026-12-02",
     "bucket": "daily",
     "title": "Meal 3: Midday Meal 2",
-    "featured": null,
-    "options": []
+    "featured": "t:l_smashed_chickpea_tofu_wrap_vegan",
+    "options": [
+     "t:l_smashed_chickpea_tofu_wrap_vegan",
+     "t:l_tempeh_edamame_sweet_potato_vegan",
+     "t:l_tempeh_quinoa_buddha_bowl_vegan"
+    ]
    },
    {
     "date": "2026-12-02",
     "bucket": "daily",
     "title": "Meal 4: Dinner & Recovery",
-    "featured": "t:d_tempeh_sweet_potato_dinner_bowl_vegan",
+    "featured": "t:d_crispy_tofu_lentils_sweet_potato_vegan",
     "options": [
-     "t:d_seitan_sweet_potato_vegan",
-     "t:d_tempeh_sweet_potato_dinner_bowl_vegan"
+     "t:d_crispy_tofu_lentils_sweet_potato_vegan",
+     "t:d_tempeh_sweet_potato_dinner_bowl_vegan",
+     "t:d_tofu_seitan_bok_choy_stir_fry_vegan"
     ]
    },
    {
     "date": "2026-12-02",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_melon_mint_protein",
+    "featured": "t:s_banana_pb_smoothie_vegan",
     "options": [
-     "t:s_melon_mint_protein"
+     "t:s_edamame_apple_almonds_vegan",
+     "t:s_banana_pb_smoothie_vegan",
+     "t:s_rice_cakes_pb_banana_vegan"
     ]
    },
    {
     "date": "2026-12-03",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_tofu_scramble_berries_vegan",
+    "featured": "t:b_tofu_black_bean_burrito_vegan",
     "options": [
-     "t:b_tofu_scramble_berries_vegan",
+     "t:b_tofu_black_bean_burrito_vegan",
+     "t:b_pb_protein_oats_vegan",
      "t:b_tempeh_oat_bowl_vegan"
     ]
    },
    {
     "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 2: Midday Meal 1",
+    "featured": "t:l_tempeh_black_bean_bowl_vegan",
+    "options": [
+     "t:l_tempeh_black_bean_bowl_vegan",
+     "t:l_tempeh_lentil_quinoa_bowl_vegan",
+     "t:l_sesame_tofu_seitan_stir_fry_vegan"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 3: Midday Meal 2",
+    "featured": "t:l_tempeh_edamame_sweet_potato_vegan",
+    "options": [
+     "t:l_smashed_chickpea_tofu_wrap_vegan",
+     "t:l_tempeh_edamame_sweet_potato_vegan",
+     "t:l_tempeh_quinoa_buddha_bowl_vegan"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 4: Dinner & Recovery",
+    "featured": "t:d_peanut_tempeh_rice_bowl_vegan",
+    "options": [
+     "t:d_peanut_tempeh_rice_bowl_vegan",
+     "t:d_seitan_sweet_potato_vegan",
+     "t:d_crispy_tofu_lentils_sweet_potato_vegan"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Snack: Between-Meal Fuel",
+    "featured": "t:s_mango_oat_smoothie_vegan",
+    "options": [
+     "t:s_mango_oat_smoothie_vegan",
+     "t:s_edamame_apple_almonds_vegan",
+     "t:s_banana_pb_smoothie_vegan"
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_berry_chia_overnight_oats_vegan",
+    "options": [
+     "t:b_berry_chia_overnight_oats_vegan",
+     "t:b_pb_protein_oats_vegan",
+     "t:b_tempeh_oat_bowl_vegan"
+    ]
+   },
+   {
+    "date": "2026-12-04",
     "bucket": "daily",
     "title": "Meal 2: Midday Meal 1",
     "featured": "t:l_seitan_black_bean_burrito_bowl_vegan",
     "options": [
-     "t:l_tempeh_black_bean_bowl_vegan",
      "t:l_seitan_black_bean_burrito_bowl_vegan",
-     "t:l_tempeh_quinoa_buddha_bowl_vegan"
+     "t:l_tempeh_lentil_quinoa_bowl_vegan",
+     "t:l_sesame_tofu_seitan_stir_fry_vegan"
     ]
    },
    {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "bucket": "daily",
     "title": "Meal 3: Midday Meal 2",
-    "featured": null,
-    "options": []
-   },
-   {
-    "date": "2026-12-03",
-    "bucket": "daily",
-    "title": "Meal 4: Dinner & Recovery",
-    "featured": "t:d_seitan_sweet_potato_vegan",
-    "options": [
-     "t:d_seitan_sweet_potato_vegan",
-     "t:d_tempeh_sweet_potato_dinner_bowl_vegan"
-    ]
-   },
-   {
-    "date": "2026-12-03",
-    "bucket": "daily",
-    "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_melon_mint_protein",
-    "options": [
-     "t:s_melon_mint_protein"
-    ]
-   },
-   {
-    "date": "2026-12-04",
-    "bucket": "daily",
-    "title": "Meal 1: Breakfast",
-    "featured": "t:b_tempeh_oat_bowl_vegan",
-    "options": [
-     "t:b_tofu_scramble_berries_vegan",
-     "t:b_tempeh_oat_bowl_vegan"
-    ]
-   },
-   {
-    "date": "2026-12-04",
-    "bucket": "daily",
-    "title": "Meal 2: Midday Meal 1",
     "featured": "t:l_tempeh_quinoa_buddha_bowl_vegan",
     "options": [
-     "t:l_tempeh_black_bean_bowl_vegan",
-     "t:l_seitan_black_bean_burrito_bowl_vegan",
+     "t:l_smashed_chickpea_tofu_wrap_vegan",
+     "t:l_tempeh_edamame_sweet_potato_vegan",
      "t:l_tempeh_quinoa_buddha_bowl_vegan"
     ]
    },
    {
     "date": "2026-12-04",
     "bucket": "daily",
-    "title": "Meal 3: Midday Meal 2",
-    "featured": null,
-    "options": []
-   },
-   {
-    "date": "2026-12-04",
-    "bucket": "daily",
     "title": "Meal 4: Dinner & Recovery",
-    "featured": "t:d_tempeh_sweet_potato_dinner_bowl_vegan",
+    "featured": "t:d_tofu_seitan_bok_choy_stir_fry_vegan",
     "options": [
-     "t:d_seitan_sweet_potato_vegan",
+     "t:d_tofu_seitan_bok_choy_stir_fry_vegan",
+     "t:d_crispy_tofu_lentils_sweet_potato_vegan",
      "t:d_tempeh_sweet_potato_dinner_bowl_vegan"
     ]
    },
@@ -842,18 +2078,21 @@
     "date": "2026-12-04",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_melon_mint_protein",
+    "featured": "t:s_edamame_apple_almonds_vegan",
     "options": [
-     "t:s_melon_mint_protein"
+     "t:s_edamame_apple_almonds_vegan",
+     "t:s_rice_cakes_pb_banana_vegan",
+     "t:s_banana_pb_smoothie_vegan"
     ]
    },
    {
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_tofu_scramble_berries_vegan",
+    "featured": "t:b_pb_protein_oats_vegan",
     "options": [
-     "t:b_tofu_scramble_berries_vegan",
+     "t:b_berry_chia_overnight_oats_vegan",
+     "t:b_pb_protein_oats_vegan",
      "t:b_tempeh_oat_bowl_vegan"
     ]
    },
@@ -861,19 +2100,23 @@
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Meal 2: Midday Meal 1",
-    "featured": "t:l_tempeh_black_bean_bowl_vegan",
+    "featured": "t:l_tempeh_lentil_quinoa_bowl_vegan",
     "options": [
      "t:l_tempeh_black_bean_bowl_vegan",
-     "t:l_seitan_black_bean_burrito_bowl_vegan",
-     "t:l_tempeh_quinoa_buddha_bowl_vegan"
+     "t:l_tempeh_lentil_quinoa_bowl_vegan",
+     "t:l_sesame_tofu_seitan_stir_fry_vegan"
     ]
    },
    {
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Meal 3: Midday Meal 2",
-    "featured": null,
-    "options": []
+    "featured": "t:l_sesame_tofu_seitan_stir_fry_vegan",
+    "options": [
+     "t:l_sesame_tofu_seitan_stir_fry_vegan",
+     "t:l_smashed_chickpea_tofu_wrap_vegan",
+     "t:l_tempeh_edamame_sweet_potato_vegan"
+    ]
    },
    {
     "date": "2026-12-05",
@@ -882,36 +2125,59 @@
     "featured": "t:d_seitan_sweet_potato_vegan",
     "options": [
      "t:d_seitan_sweet_potato_vegan",
-     "t:d_tempeh_sweet_potato_dinner_bowl_vegan"
+     "t:d_crispy_tofu_lentils_sweet_potato_vegan",
+     "t:d_tofu_seitan_bok_choy_stir_fry_vegan"
     ]
    },
    {
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_melon_mint_protein",
+    "featured": "t:s_banana_pb_smoothie_vegan",
     "options": [
-     "t:s_melon_mint_protein"
+     "t:s_edamame_apple_almonds_vegan",
+     "t:s_banana_pb_smoothie_vegan",
+     "t:s_rice_cakes_pb_banana_vegan"
     ]
    }
   ],
-  "distinctFeatured": 8,
-  "featuredSlots": 28,
-  "maxSameFeatured": 7,
-  "distinctOffered": 8,
-  "offeredSlots": 56,
-  "sameFeaturedConsecutive": 6,
+  "distinctFeatured": 20,
+  "featuredSlots": 35,
+  "maxSameFeatured": 2,
+  "distinctOffered": 20,
+  "offeredSlots": 105,
+  "sameFeaturedConsecutive": 0,
   "violations": [],
   "favoriteShare": null
  },
  "savedDayGrocery": {
-  "items": 13,
+  "items": 19,
   "unstructured": [],
-  "splitUnstructured": [],
+  "splitUnstructured": [
+   "Almond butter",
+   "Avocado, raw",
+   "Banana, raw",
+   "Chickpeas, from dried, no added fat",
+   "Lentils, mature seeds, cooked, boiled, without salt",
+   "Nutritional powder mix, protein, NFS",
+   "Oats, whole grain, rolled, old fashioned",
+   "Olive oil",
+   "Orange, raw",
+   "Peanut butter",
+   "Quinoa, cooked",
+   "Seeds, pumpkin seeds (pepitas), raw",
+   "Soy milk, unsweetened",
+   "Spices, cinnamon, ground",
+   "Spinach, raw",
+   "Sweet potato, cooked, as ingredient",
+   "Tahini",
+   "Tempeh, cooked",
+   "Tomatoes, raw"
+  ],
   "mismatches": []
  },
  "weekGrocery": {
-  "items": 15,
+  "items": 34,
   "unstructured": [],
   "splitUnstructured": [],
   "mismatches": []
@@ -919,34 +2185,26 @@
  "clarkKent": [],
  "youthWording": [],
  "usage": {
-  "calls": 11,
-  "inputTokens": 8475,
-  "outputTokens": 28658,
-  "costUsd": 0.30352999999999997,
-  "ms": 296011
+  "calls": 6,
+  "inputTokens": 8172,
+  "outputTokens": 21402,
+  "costUsd": 0.23036399999999999,
+  "ms": 213063
  },
- "ms": 298607,
+ "ms": 225603,
  "grade": {
   "options": [
    {
     "index": 0,
-    "realDish": 3,
-    "portions": 1,
-    "appetizing": 3,
-    "slotFit": 4,
-    "overall": 2,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 4,
     "issues": [
      {
-      "severity": "HIGH",
-      "text": "449g of fresh berries is an absurd single-sitting portion (nearly 1 lb of fruit)."
-     },
-     {
-      "severity": "MEDIUM",
-      "text": "Adding an 11g 'plant protein side shake' to a tofu scramble breakfast is a disjointed, non-cohesive add-on rather than part of a real dish."
-     },
-     {
       "severity": "LOW",
-      "text": "Tofu amount (73g) is quite low relative to the huge fruit portion, making the dish feel unbalanced."
+      "text": "25g chia is on the high side for one sitting; may cause GI discomfort."
      }
     ]
    },
@@ -954,105 +2212,274 @@
     "index": 1,
     "realDish": 5,
     "portions": 4,
-    "appetizing": 4,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "200g of berries is generous for an oat bowl topping but still plausible."
-     }
-    ]
-   },
-   {
-    "index": 2,
-    "realDish": 5,
-    "portions": 5,
-    "appetizing": 4,
+    "appetizing": 5,
     "slotFit": 5,
     "overall": 5,
     "issues": [
      {
       "severity": "LOW",
-      "text": "Could use a sauce (e.g., lime or salsa) for more flavor depth."
+      "text": "63g dry oats is a large single-bowl portion but acceptable given high carb target."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 3,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Savory cinnamon-tempeh crumble mixed with berries is an unusual flavor pairing, may not taste cohesive."
+     },
+     {
+      "severity": "LOW",
+      "text": "No added fat/sweetener mentioned, may taste flat."
      }
     ]
    },
    {
     "index": 3,
     "realDish": 5,
-    "portions": 3,
-    "appetizing": 4,
+    "portions": 5,
+    "appetizing": 5,
     "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "84g avocado is a large portion, adding significant fat beyond typical single-serving norms."
-     }
-    ]
+    "overall": 5,
+    "issues": []
    },
    {
     "index": 4,
-    "realDish": 5,
-    "portions": 5,
+    "realDish": 4,
+    "portions": 4,
     "appetizing": 4,
-    "slotFit": 5,
-    "overall": 5,
+    "slotFit": 4,
+    "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "Minimal seasoning mentioned; a dressing or sauce would elevate the bowl."
+      "text": "Savory hash with raw spinach and orange on the side is a slightly unusual but workable vegan breakfast."
      }
     ]
    },
    {
     "index": 5,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Tempeh portion (24g) is too small to meaningfully contribute protein, mostly decorative."
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Combining tofu and seitan in one dish is slightly redundant as a protein strategy though still coherent."
+     }
+    ]
+   },
+   {
+    "index": 7,
     "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 8,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 9,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 10,
+    "realDish": 3,
     "portions": 3,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Tempeh and edamame together duplicate soy-based protein sources unnecessarily."
+     },
+     {
+      "severity": "LOW",
+      "text": "254g raw sweet potato is a fairly large portion for one bowl."
+     }
+    ]
+   },
+   {
+    "index": 11,
+    "realDish": 5,
+    "portions": 4,
     "appetizing": 4,
     "slotFit": 5,
     "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "247g raw sweet potato is a large single-serving portion, pushing carbs high for one component."
+      "text": "61g dry quinoa is a generous amount for a midday meal bowl."
      }
     ]
    },
    {
-    "index": 6,
+    "index": 12,
     "realDish": 5,
-    "portions": 4,
-    "appetizing": 4,
+    "portions": 5,
+    "appetizing": 5,
     "slotFit": 5,
     "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 13,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 14,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "Seasoning beyond roasting not specified; a sauce could improve appeal."
+      "text": "Tofu + seitan combo again slightly redundant but still a valid stir-fry."
      }
     ]
    },
    {
-    "index": 7,
-    "realDish": 3,
-    "portions": 1,
+    "index": 15,
+    "realDish": 4,
+    "portions": 3,
     "appetizing": 3,
-    "slotFit": 2,
-    "overall": 2,
+    "slotFit": 4,
+    "overall": 3,
     "issues": [
      {
-      "severity": "HIGH",
-      "text": "446g of honeydew melon is an excessive, unrealistic snack portion."
-     },
-     {
       "severity": "MEDIUM",
-      "text": "Combination of shake, melon, and almonds reads as separate items rather than a cohesive snack."
+      "text": "247g raw sweet potato is a large single-meal portion."
      },
      {
       "severity": "LOW",
-      "text": "Only 14g protein shake is small for a 'protein refresher' name, underdelivering on its stated purpose."
+      "text": "No sauce or seasoning beyond olive oil; may taste bland."
+     }
+    ]
+   },
+   {
+    "index": 16,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Could use a sauce/dressing to avoid tasting like plain roasted veg plus protein."
+     }
+    ]
+   },
+   {
+    "index": 17,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "6g peanut butter is too little to meaningfully coat/flavor the tempeh as a 'sauce'."
+     }
+    ]
+   },
+   {
+    "index": 18,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "212g apple is unusually large for a snack portion."
+     }
+    ]
+   },
+   {
+    "index": 19,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "166g banana plus 250g soy milk makes this a fairly large smoothie for a snack slot."
+     }
+    ]
+   },
+   {
+    "index": 20,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 21,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "150g cooked chickpeas is a large portion for a snack."
+     },
+     {
+      "severity": "LOW",
+      "text": "Roasted chickpeas with almond butter and cinnamon is an uncommon flavor pairing."
      }
     ]
    }

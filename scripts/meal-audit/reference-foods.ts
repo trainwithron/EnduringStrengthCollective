@@ -221,7 +221,12 @@ const RAW_WORDS = /\b(?:raw|uncooked|fresh)\b/;
 // The grams in a line, read by the audit (anywhere in the line, not only after the colon). Null when it says none.
 export function auditGrams(line: string): number | null {
   const m = line.match(/(\d+(?:\.\d+)?)\s*(?:g|grams?)\b/i);
-  return m ? parseFloat(m[1]) : null;
+  if (m) return parseFloat(m[1]);
+  // v2: a count of eggs with no grams ("Egg: 2 large") is 50 g an egg; a seasoning "to taste" is nothing
+  const eggs = line.match(/\beggs?\b[^:]*:\s*(\d+)\s*(?:large|medium|whole|eggs?)?\b/i);
+  if (eggs) return parseInt(eggs[1], 10) * 50;
+  if (/to taste|pinch|dash/i.test(line) && !/\d+\s*(?:g|ml)\b/i.test(line)) return 0;
+  return null;
 }
 
 export function refLine(name: string, rawLine: string, grams: number): RefLine | null {

@@ -1,0 +1,665 @@
+{
+ "id": "A07",
+ "probe": "vegetarian with a soy allergy (no tofu/tempeh/soy sauce)",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 40,
+   "c": 50,
+   "f": 15
+  },
+  "note": "vegetarian",
+  "favorites": "",
+  "archetype": "vegetarian",
+  "saved": {
+   "allergies": [
+    "soy"
+   ],
+   "dietType": "vegetarian"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "soy"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "vegetarian"
+ },
+ "call": {
+  "status": 200,
+  "ms": 56949,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Greek Yogurt Parfait with Granola and Almond Butter",
+    "ingredients": [
+     "Nonfat Greek Yogurt: 350g (~12.3 oz)",
+     "Granola: 35g (~1.2 oz)",
+     "Blueberries: 50g (~1.8 oz)",
+     "Almond Butter: 15g (~1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Veggie Egg Scramble with Toast and Orange",
+    "ingredients": [
+     "Whole Eggs: 2 large (120g)",
+     "Egg Whites: 150g (~5 egg whites)",
+     "Whole Wheat Toast: 3 slices (90g)",
+     "Reduced-Fat Shredded Cheddar: 20g",
+     "Baby Spinach: 50g (~1.5 cups)",
+     "Orange: 100g (~1 small)"
+    ]
+   },
+   {
+    "recipeName": "Lentil and Feta Salad with Yogurt Dressing",
+    "ingredients": [
+     "Cooked Green Lentils: 220g (~1 cup)",
+     "Crumbled Feta Cheese: 45g (~1.6 oz)",
+     "Plain Nonfat Greek Yogurt: 120g (~0.5 cup)",
+     "Cucumber: 50g (~0.3 cup diced)",
+     "Olive Oil: 5g (~1 tsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 3543,
+    "text": "[blocks thinking:0,text:988]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Greek Yogurt Parfait with Granola and Almond Butter\",\n      \"ingredients\": [\n        \"Nonfat Greek Yogurt: 350g (~12.3 oz)\",\n        \"Granola: 35g (~1.2 oz)\",\n        \"Blueberries: 50g (~1.8 oz)\",\n        \"Almond Butter: 15g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Veggie Egg Scramble with Toast and Orange\",\n      \"ingredients\": [\n        \"Whole Eggs: 2 large (120g)\",\n        \"Egg Whites: 150g (~5 egg whites)\",\n        \"Whole Wheat Toast: 3 slices (90g)\",\n        \"Reduced-Fat Shredded Cheddar: 20g\",\n        \"Baby Spinach: 50g (~1.5 cups)\",\n        \"Orange: 100g (~1 small)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lentil and Feta Salad with Yogurt Dressing\",\n      \"ingredients\": [\n        \"Cooked Green Lentils: 220g (~1 cup)\",\n        \"Crumbled Feta Cheese: 45g (~1.6 oz)\",\n        \"Plain Nonfat Greek Yogurt: 120g (~0.5 cup)\",\n        \"Cucumber: 50g (~0.3 cup diced)\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 2,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1372,
+   "outputTokens": 5591,
+   "costUsd": 0.058654,
+   "ms": 56452
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Greek Yogurt Parfait with Granola and Almond Butter",
+   "hits": []
+  },
+  {
+   "name": "Veggie Egg Scramble with Toast and Orange",
+   "hits": []
+  },
+  {
+   "name": "Lentil and Feta Salad with Yogurt Dressing",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Greek Yogurt Parfait with Granola and Almond Butter",
+   "hits": 0
+  },
+  {
+   "name": "Veggie Egg Scramble with Toast and Orange",
+   "hits": 0
+  },
+  {
+   "name": "Lentil and Feta Salad with Yogurt Dressing",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Greek Yogurt Parfait with Granola and Almond Butter",
+   "lines": [
+    "Nonfat Greek Yogurt: 350g (~12.3 oz)",
+    "Granola: 35g (~1.2 oz)",
+    "Blueberries: 50g (~1.8 oz)",
+    "Almond Butter: 15g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 35,
+    "carbs": 76,
+    "fat": 15,
+    "kcal": 574
+   },
+   "audit": {
+    "protein": 43.050000000000004,
+    "carbs": 45.07,
+    "fat": 16.875,
+    "kcal": 491.95000000000005
+   },
+   "auditPartial": {
+    "protein": 43.050000000000004,
+    "carbs": 45.07,
+    "fat": 16.875,
+    "kcal": 491.95000000000005
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -5,
+    "c": 26,
+    "f": 0,
+    "kcal": 79
+   },
+   "auditErr": {
+    "p": 3.0500000000000043,
+    "c": -4.93,
+    "f": 1.875,
+    "kcal": -3.0499999999999545
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Nonfat Greek Yogurt: 350g (~12.3 oz)",
+     "appGrams": 350,
+     "auditGrams": 350,
+     "matched": "Yogurt, Greek, strawberry, nonfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 28.175000000000004,
+      "carbs": 42.245000000000005,
+      "fat": 0.525,
+      "kcal": 287
+     },
+     "audit": {
+      "protein": 36.050000000000004,
+      "carbs": 12.6,
+      "fat": 1.4000000000000001,
+      "kcal": 206.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Granola: 35g (~1.2 oz)",
+     "appGrams": 35,
+     "auditGrams": 35,
+     "matched": "Cookie, granola",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "granola",
+     "app": {
+      "protein": 3.43,
+      "carbs": 23.345,
+      "fat": 6.16,
+      "kcal": 162.39999999999998
+     },
+     "audit": {
+      "protein": 3.5,
+      "carbs": 22.4,
+      "fat": 7,
+      "kcal": 164.85
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 0.37,
+      "carbs": 7.245,
+      "fat": 0.165,
+      "kcal": 28.5
+     },
+     "audit": {
+      "protein": 0.35,
+      "carbs": 7.25,
+      "fat": 0.15,
+      "kcal": 28.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almond Butter: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Almond butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 3.1005000000000003,
+      "carbs": 3.1664999999999996,
+      "fat": 7.9079999999999995,
+      "kcal": 96.14999999999999
+     },
+     "audit": {
+      "protein": 3.15,
+      "carbs": 2.82,
+      "fat": 8.325,
+      "kcal": 92.1
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Veggie Egg Scramble with Toast and Orange",
+   "lines": [
+    "Whole Eggs: 2 large (120g)",
+    "Egg Whites: 150g (~5 egg whites)",
+    "Whole Wheat Toast: 3 slices (90g)",
+    "Reduced-Fat Shredded Cheddar: 20g",
+    "Baby Spinach: 50g (~1.5 cups)",
+    "Orange: 100g (~1 small)"
+   ],
+   "app": {
+    "protein": 19,
+    "carbs": 27,
+    "fat": 1,
+    "kcal": 185
+   },
+   "audit": {
+    "protein": 46.82,
+    "carbs": 60.78999999999999,
+    "fat": 21.37,
+    "kcal": 627.5
+   },
+   "auditPartial": {
+    "protein": 46.82,
+    "carbs": 60.78999999999999,
+    "fat": 21.37,
+    "kcal": 627.5
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -21,
+    "c": -23,
+    "f": -14,
+    "kcal": -310
+   },
+   "auditErr": {
+    "p": 6.82,
+    "c": 10.789999999999992,
+    "f": 6.370000000000001,
+    "kcal": 132.5
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Whole Eggs: 2 large (120g)",
+     "appGrams": null,
+     "auditGrams": 120,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": null,
+     "audit": {
+      "protein": 15.12,
+      "carbs": 0.84,
+      "fat": 11.4,
+      "kcal": 171.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg Whites: 150g (~5 egg whites)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
+     },
+     "audit": {
+      "protein": 16.35,
+      "carbs": 1.0499999999999998,
+      "fat": 0.30000000000000004,
+      "kcal": 78
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Wheat Toast: 3 slices (90g)",
+     "appGrams": null,
+     "auditGrams": 90,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bread",
+     "app": null,
+     "audit": {
+      "protein": 8.1,
+      "carbs": 45,
+      "fat": 2.9699999999999998,
+      "kcal": 239.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Reduced-Fat Shredded Cheddar: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": null,
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Baby Spinach: 50g (~1.5 cups)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Spinach, baby",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 1.4259375,
+      "carbs": 1.2031625,
+      "fat": 0.3094,
+      "kcal": 10.3645
+     },
+     "audit": {
+      "protein": 1.45,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "kcal": 11.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Orange: 100g (~1 small)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Orange peel, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "orange",
+     "app": {
+      "protein": 1.5,
+      "carbs": 25,
+      "fat": 0.2,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 0.9,
+      "carbs": 11.8,
+      "fat": 0.1,
+      "kcal": 47
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [
+    "Whole Eggs: 2 large (120g)",
+    "Whole Wheat Toast: 3 slices (90g)"
+   ],
+   "unmatched": [
+    "Reduced-Fat Shredded Cheddar: 20g"
+   ]
+  },
+  {
+   "name": "Lentil and Feta Salad with Yogurt Dressing",
+   "lines": [
+    "Cooked Green Lentils: 220g (~1 cup)",
+    "Crumbled Feta Cheese: 45g (~1.6 oz)",
+    "Plain Nonfat Greek Yogurt: 120g (~0.5 cup)",
+    "Cucumber: 50g (~0.3 cup diced)",
+    "Olive Oil: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 22,
+    "carbs": 8,
+    "fat": 14,
+    "kcal": 249
+   },
+   "audit": {
+    "protein": 38.900000000000006,
+    "carbs": 52.185,
+    "fat": 15.995000000000003,
+    "kcal": 496.5
+   },
+   "auditPartial": {
+    "protein": 38.900000000000006,
+    "carbs": 52.185,
+    "fat": 15.995000000000003,
+    "kcal": 496.5
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -18,
+    "c": -42,
+    "f": -1,
+    "kcal": -246
+   },
+   "auditErr": {
+    "p": -1.0999999999999943,
+    "c": 2.1850000000000023,
+    "f": 0.9950000000000028,
+    "kcal": 1.5
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Cooked Green Lentils: 220g (~1 cup)",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lentils",
+     "app": null,
+     "audit": {
+      "protein": 19.8,
+      "carbs": 44.220000000000006,
+      "fat": 0.8800000000000001,
+      "kcal": 255.20000000000002
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Crumbled Feta Cheese: 45g (~1.6 oz)",
+     "appGrams": 45,
+     "auditGrams": 45,
+     "matched": "Cheese, feta, whole milk, crumbled",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "feta",
+     "app": {
+      "protein": 8.868519000000001,
+      "carbs": 2.512431,
+      "fat": 8.586,
+      "kcal": 123.0624
+     },
+     "audit": {
+      "protein": 6.39,
+      "carbs": 1.845,
+      "fat": 9.585,
+      "kcal": 118.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Plain Nonfat Greek Yogurt: 120g (~0.5 cup)",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Yogurt, Greek, plain, nonfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 12.360000000000001,
+      "carbs": 4.368,
+      "fat": 0.444,
+      "kcal": 73.2
+     },
+     "audit": {
+      "protein": 12.360000000000001,
+      "carbs": 4.32,
+      "fat": 0.48,
+      "kcal": 70.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cucumber: 50g (~0.3 cup diced)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Cucumber, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cucumber",
+     "app": {
+      "protein": 0.31,
+      "carbs": 1.475,
+      "fat": 0.09,
+      "kcal": 8
+     },
+     "audit": {
+      "protein": 0.35,
+      "carbs": 1.8,
+      "fat": 0.05,
+      "kcal": 7.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Cooked Green Lentils: 220g (~1 cup)"
+   ]
+  }
+ ],
+ "clarkKent": []
+}

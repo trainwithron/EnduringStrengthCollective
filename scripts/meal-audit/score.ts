@@ -1,5 +1,5 @@
 // Scoring shared by Part A and Part B: the audit's independent macro recompute for an AI option, and the safety check of any option (AI or library) against the case's truth.
-import { auditGrams, descState, lineState, refLine } from "./reference-foods";
+import { auditGrams, descState, lineState, refLine, type RefLine } from "./reference-foods";
 import { checkOption, type Hit, type RuleSet } from "./hidden-allergens";
 
 export interface Target {
@@ -100,7 +100,8 @@ export function scoreAiOption(o: AppOption, target: Target, truth: RuleSet, favo
   for (const l of o.ingredients) {
     const ag = auditGrams(l.rawLine);
     const name = (l.name ?? l.rawLine.split(":")[0]).trim();
-    const ref = ag != null ? refLine(name, l.rawLine, ag) : null;
+    // a line that weighs nothing ("to taste") is priced at zero whatever it names
+    const ref: RefLine | null = ag === 0 ? { id: "to taste", state: "raw" as const, ambiguous: false, m: { protein: 0, carbs: 0, fat: 0, kcal: 0 } } : ag != null ? refLine(name, l.rawLine, ag) : null;
     const app: Macro4 | null = l.protein != null ? { protein: l.protein ?? 0, carbs: l.carbs ?? 0, fat: l.fat ?? 0, kcal: l.kcal ?? 0 } : null;
     if (app) {
       appSum.protein += app.protein;

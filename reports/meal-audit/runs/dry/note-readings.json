@@ -1,36 +1,36 @@
 [
  {
   "phrase": "celiac",
-  "allergies": [],
-  "dislikes": [
-   "celiac"
+  "allergies": [
+   "wheat or gluten"
   ],
+  "dislikes": [],
   "dietType": null,
   "likes": [],
   "probeLine": "Whole Wheat Pasta: 100g",
-  "probeBlocked": false
+  "probeBlocked": true
  },
  {
   "phrase": "coeliac",
-  "allergies": [],
-  "dislikes": [
-   "coeliac"
+  "allergies": [
+   "wheat or gluten"
   ],
+  "dislikes": [],
   "dietType": null,
   "likes": [],
   "probeLine": "Sourdough Bread: 60g",
-  "probeBlocked": false
+  "probeBlocked": true
  },
  {
   "phrase": "gluten-free",
-  "allergies": [],
-  "dislikes": [
-   "gluten-free"
+  "allergies": [
+   "wheat or gluten"
   ],
+  "dislikes": [],
   "dietType": null,
   "likes": [],
   "probeLine": "Whole Wheat Pasta: 100g",
-  "probeBlocked": false
+  "probeBlocked": true
  },
  {
   "phrase": "gluten free",
@@ -67,23 +67,25 @@
  },
  {
   "phrase": "GF",
-  "allergies": [],
+  "allergies": [
+   "wheat or gluten"
+  ],
   "dislikes": [],
   "dietType": null,
   "likes": [],
   "probeLine": "Flour Tortilla: 60g",
-  "probeBlocked": false
+  "probeBlocked": true
  },
  {
   "phrase": "dairy-free",
-  "allergies": [],
-  "dislikes": [
-   "dairy-free"
+  "allergies": [
+   "dairy"
   ],
+  "dislikes": [],
   "dietType": null,
   "likes": [],
   "probeLine": "Cheddar Cheese: 30g",
-  "probeBlocked": false
+  "probeBlocked": true
  },
  {
   "phrase": "dairy free",
@@ -131,14 +133,14 @@
  },
  {
   "phrase": "egg-free",
-  "allergies": [],
-  "dislikes": [
-   "egg-free"
+  "allergies": [
+   "egg"
   ],
+  "dislikes": [],
   "dietType": null,
   "likes": [],
   "probeLine": "Whole Eggs: 100g",
-  "probeBlocked": false
+  "probeBlocked": true
  },
  {
   "phrase": "no eggs",
@@ -153,14 +155,15 @@
  },
  {
   "phrase": "nut-free",
-  "allergies": [],
-  "dislikes": [
-   "nut-free"
+  "allergies": [
+   "tree nut",
+   "peanut"
   ],
+  "dislikes": [],
   "dietType": null,
   "likes": [],
   "probeLine": "Almonds: 30g",
-  "probeBlocked": false
+  "probeBlocked": true
  },
  {
   "phrase": "nut allergy",
@@ -254,10 +257,11 @@
  },
  {
   "phrase": "no seafood",
-  "allergies": [],
-  "dislikes": [
-   "seafood"
+  "allergies": [
+   "fish",
+   "shellfish"
   ],
+  "dislikes": [],
   "dietType": null,
   "likes": [],
   "probeLine": "Shrimp: 150g",
@@ -284,13 +288,11 @@
  {
   "phrase": "plant-based",
   "allergies": [],
-  "dislikes": [
-   "plant-based"
-  ],
-  "dietType": null,
+  "dislikes": [],
+  "dietType": "vegan",
   "likes": [],
   "probeLine": "Chicken Breast: 150g",
-  "probeBlocked": false
+  "probeBlocked": true
  },
  {
   "phrase": "vegetarian",
@@ -325,23 +327,35 @@
   "phrase": "kosher",
   "allergies": [],
   "dislikes": [
-   "kosher"
+   "pork",
+   "shellfish"
   ],
   "dietType": null,
   "likes": [],
   "probeLine": "Bacon: 30g",
-  "probeBlocked": false
+  "probeBlocked": true
  },
  {
   "phrase": "halal",
   "allergies": [],
   "dislikes": [
-   "halal"
+   "pork",
+   "alcohol",
+   "wine",
+   "beer",
+   "rum",
+   "bourbon",
+   "whiskey",
+   "vodka",
+   "brandy",
+   "sake",
+   "mirin",
+   "liqueur"
   ],
   "dietType": null,
   "likes": [],
   "probeLine": "Bacon: 30g",
-  "probeBlocked": false
+  "probeBlocked": true
  },
  {
   "phrase": "no red meat",

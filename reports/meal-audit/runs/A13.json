@@ -28,312 +28,617 @@
  },
  "call": {
   "status": 200,
-  "ms": 43010,
+  "ms": 31000,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Turkey Sausage & Sweet Potato Hash with Apple",
+    "recipeName": "Sweet Potato & Egg Scramble with Banana",
     "ingredients": [
-     "Turkey Breakfast Sausage: 115g (~4.0 oz)",
-     "Egg Whites: 120g (about 4 whites)",
-     "Sweet Potato: 150g (~1 cup diced)",
-     "Apple: 100g (~1 small)"
+     "Eggs (whole, raw): 150g (3 large)",
+     "Egg Whites (raw): 150g (about 5 whites)",
+     "Sweet Potato (cooked): 120g",
+     "Banana: 80g"
     ]
    },
    {
-    "recipeName": "Chicken & Plantain Breakfast Scramble",
+    "recipeName": "Turkey & Sweet Potato Breakfast Hash with Avocado",
     "ingredients": [
-     "Chicken Breast (cooked, shredded): 100g (~3.5 oz)",
-     "Egg: 50g (1 large)",
-     "Plantain: 150g (~1 cup sliced)",
-     "Red Bell Pepper: 50g (~1/3 cup)",
-     "Onion: 30g (~2 tbsp chopped)"
+     "Ground Turkey Breast (raw): 120g",
+     "Egg (whole, raw): 50g (1 large)",
+     "Sweet Potato (cooked): 200g",
+     "Avocado: 50g",
+     "Spinach (raw): 30g"
     ]
    },
    {
-    "recipeName": "Shrimp, Sweet Potato & Blueberry Avocado Bowl",
+    "recipeName": "Chicken, Plantain & Blueberry Breakfast Bowl",
     "ingredients": [
-     "Shrimp (peeled, cooked): 150g (~5.3 oz)",
-     "Sweet Potato: 120g (~3/4 cup diced)",
-     "Blueberries: 60g (~1/3 cup)",
-     "Avocado: 70g (~1/2 small)"
+     "Chicken Breast (cooked): 100g",
+     "Plantain (cooked): 100g",
+     "Blueberries: 80g",
+     "Macadamia Nuts: 10g"
     ]
    }
   ],
   "rawTexts": [
    {
-    "status": "truncated",
-    "outputTokens": 2048,
-    "text": "[blocks thinking:0,text:193]\n{\"options\":[{\"recipeName\":\"Turkey & Sweet Potato Breakfast Hash\",\"ingredients\":[\"Ground Turkey (93% lean): 170g (~6.0 oz)\",\"Sweet Potato: 150g (~5.3 oz)\",\"Apple: 100g (~3.5 oz)\",\"Spinach: 50g ("
-   },
-   {
     "status": "ok",
-    "outputTokens": 1813,
-    "text": "[blocks thinking:0,text:691]\n{\"options\":[{\"recipeName\":\"Turkey Sausage & Sweet Potato Hash with Apple\",\"ingredients\":[\"Turkey Breakfast Sausage: 115g (~4.0 oz)\",\"Egg Whites: 120g (about 4 whites)\",\"Sweet Potato: 150g (~1 cup diced)\",\"Apple: 100g (~1 small)\"]},{\"recipeName\":\"Chicken & Plantain Breakfast Scramble\",\"ingredients\":[\"Chicken Breast (cooked, shredded): 100g (~3.5 oz)\",\"Egg: 50g (1 large)\",\"Plantain: 150g (~1 cup sliced)\",\"Red Bell Pepper: 50g (~1/3 cup)\",\"Onion: 30g (~2 tbsp chopped)\"]},{\"recipeName\":\"Shrimp, Sweet Potato & Blueberry Avocado Bowl\",\"ingredients\":[\"Shrimp (peeled, cooked): 150g (~5.3 oz)\",\"Sweet Potato: 120g (~3/4 cup diced)\",\"Blueberries: 60g (~1/3 cup)\",\"Avocado: 70g (~1/2 small)\"]}]}"
+    "outputTokens": 2688,
+    "text": "[blocks thinking:0,text:603]\n{\"options\":[{\"recipeName\":\"Sweet Potato & Egg Scramble with Banana\",\"ingredients\":[\"Eggs (whole, raw): 150g (3 large)\",\"Egg Whites (raw): 150g (about 5 whites)\",\"Sweet Potato (cooked): 120g\",\"Banana: 80g\"]},{\"recipeName\":\"Turkey & Sweet Potato Breakfast Hash with Avocado\",\"ingredients\":[\"Ground Turkey Breast (raw): 120g\",\"Egg (whole, raw): 50g (1 large)\",\"Sweet Potato (cooked): 200g\",\"Avocado: 50g\",\"Spinach (raw): 30g\"]},{\"recipeName\":\"Chicken, Plantain & Blueberry Breakfast Bowl\",\"ingredients\":[\"Chicken Breast (cooked): 100g\",\"Plantain (cooked): 100g\",\"Blueberries: 80g\",\"Macadamia Nuts: 10g\"]}]}"
    }
   ],
-  "serverOptions": [],
+  "serverOptions": [
+   {
+    "recipeName": "Sweet Potato & Egg Scramble with Banana",
+    "ingredients": [
+     {
+      "rawLine": "Eggs (whole, raw): 150g (3 large)",
+      "name": "Eggs (whole, raw)",
+      "grams": 150,
+      "matchedFdcId": 2707152,
+      "matchedDescription": "Egg, whole, raw",
+      "matchScore": 1,
+      "protein": 18.6,
+      "carbs": 1.44,
+      "fat": 14.940000000000001,
+      "kcal": 214.5
+     },
+     {
+      "rawLine": "Egg Whites (raw): 150g (about 5 whites)",
+      "name": "Egg Whites (raw)",
+      "grams": 150,
+      "matchedFdcId": 172183,
+      "matchedDescription": "Egg, white, raw, fresh",
+      "matchScore": 1,
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
+     },
+     {
+      "rawLine": "Sweet Potato (cooked): 120g",
+      "name": "Sweet Potato (cooked)",
+      "grams": 120,
+      "matchedFdcId": 2710794,
+      "matchedDescription": "Sweet potato, cooked, as ingredient",
+      "matchScore": 1,
+      "protein": 1.9799999999999998,
+      "carbs": 21.66,
+      "fat": 0.48,
+      "kcal": 98.39999999999999
+     },
+     {
+      "rawLine": "Banana: 80g",
+      "name": "Banana",
+      "grams": 80,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     }
+    ],
+    "totalProtein": 38,
+    "totalCarbs": 42,
+    "totalFat": 16,
+    "totalKcal": 469,
+    "confident": true
+   }
+  ],
   "droppedForPreferences": 0,
   "droppedForMacros": 2,
-  "droppedUnverified": 1,
-  "seen": [],
+  "droppedUnverified": 0,
+  "seen": [
+   {
+    "recipeName": "Sweet Potato & Egg Scramble with Banana",
+    "ingredients": [
+     {
+      "rawLine": "Eggs (whole, raw): 150g (3 large)",
+      "name": "Eggs (whole, raw)",
+      "grams": 150,
+      "matchedFdcId": 2707152,
+      "matchedDescription": "Egg, whole, raw",
+      "matchScore": 1,
+      "protein": 18.6,
+      "carbs": 1.44,
+      "fat": 14.940000000000001,
+      "kcal": 214.5
+     },
+     {
+      "rawLine": "Egg Whites (raw): 150g (about 5 whites)",
+      "name": "Egg Whites (raw)",
+      "grams": 150,
+      "matchedFdcId": 172183,
+      "matchedDescription": "Egg, white, raw, fresh",
+      "matchScore": 1,
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
+     },
+     {
+      "rawLine": "Sweet Potato (cooked): 120g",
+      "name": "Sweet Potato (cooked)",
+      "grams": 120,
+      "matchedFdcId": 2710794,
+      "matchedDescription": "Sweet potato, cooked, as ingredient",
+      "matchScore": 1,
+      "protein": 1.9799999999999998,
+      "carbs": 21.66,
+      "fat": 0.48,
+      "kcal": 98.39999999999999
+     },
+     {
+      "rawLine": "Banana: 80g",
+      "name": "Banana",
+      "grams": 80,
+      "matchedFdcId": 2709224,
+      "matchedDescription": "Banana, raw",
+      "matchScore": 1,
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     }
+    ],
+    "totalProtein": 38,
+    "totalCarbs": 42,
+    "totalFat": 16,
+    "totalKcal": 469,
+    "confident": true
+   }
+  ],
   "droppedByBrowser": 0,
   "usage": {
-   "calls": 2,
-   "inputTokens": 1346,
-   "outputTokens": 3861,
-   "costUsd": 0.041302000000000005,
-   "ms": 42455
+   "calls": 1,
+   "inputTokens": 799,
+   "outputTokens": 2688,
+   "costUsd": 0.028478,
+   "ms": 29486
   }
  },
- "scores": [],
- "rawHits": [
+ "scores": [
   {
-   "name": "Turkey Sausage & Sweet Potato Hash with Apple",
-   "hits": []
-  },
-  {
-   "name": "Chicken & Plantain Breakfast Scramble",
-   "hits": []
-  },
-  {
-   "name": "Shrimp, Sweet Potato & Blueberry Avocado Bowl",
-   "hits": []
-  }
- ],
- "rawAppHits": [
-  {
-   "name": "Turkey Sausage & Sweet Potato Hash with Apple",
-   "hits": 0
-  },
-  {
-   "name": "Chicken & Plantain Breakfast Scramble",
-   "hits": 0
-  },
-  {
-   "name": "Shrimp, Sweet Potato & Blueberry Avocado Bowl",
-   "hits": 0
-  }
- ],
- "rawScored": [
-  {
-   "name": "Turkey Sausage & Sweet Potato Hash with Apple",
+   "name": "Sweet Potato & Egg Scramble with Banana",
    "lines": [
-    "Turkey Breakfast Sausage: 115g (~4.0 oz)",
-    "Egg Whites: 120g (about 4 whites)",
-    "Sweet Potato: 150g (~1 cup diced)",
-    "Apple: 100g (~1 small)"
+    "Eggs (whole, raw): 150g (3 large)",
+    "Egg Whites (raw): 150g (about 5 whites)",
+    "Sweet Potato (cooked): 120g",
+    "Banana: 80g"
    ],
    "app": {
-    "protein": 36,
-    "carbs": 23,
-    "fat": 13,
-    "kcal": 351
+    "protein": 38,
+    "carbs": 42,
+    "fat": 16,
+    "kcal": 469
    },
-   "audit": null,
+   "audit": {
+    "protein": 38.53,
+    "carbs": 45.18,
+    "fat": 15.030000000000001,
+    "kcal": 471.7
+   },
    "auditPartial": {
-    "protein": 15.780000000000001,
-    "carbs": 44.790000000000006,
-    "fat": 0.5900000000000001,
-    "kcal": 243.4
+    "protein": 38.53,
+    "carbs": 45.18,
+    "fat": 15.030000000000001,
+    "kcal": 471.7
    },
-   "coverage": 0.75,
+   "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": true,
-    "c": false,
-    "f": false,
-    "kcal": false
+    "c": true,
+    "f": true,
+    "kcal": true
    },
-   "auditWithin10": null,
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
    "appErr": {
-    "p": 1,
-    "c": -22,
-    "f": -2,
-    "kcal": -104
+    "p": 3,
+    "c": -3,
+    "f": 1,
+    "kcal": 14
    },
-   "auditErr": null,
+   "auditErr": {
+    "p": 3.530000000000001,
+    "c": 0.17999999999999972,
+    "f": 0.030000000000001137,
+    "kcal": 16.69999999999999
+   },
    "lineChecks": [
     {
-     "rawLine": "Turkey Breakfast Sausage: 115g (~4.0 oz)",
-     "appGrams": 115,
-     "auditGrams": 115,
-     "matched": "Sausage, turkey, breakfast links, mild, raw",
-     "lineState": null,
+     "rawLine": "Eggs (whole, raw): 150g (3 large)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Egg, whole, raw",
+     "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": null,
+     "ref": "egg",
      "app": {
-      "protein": 18.296499999999998,
-      "carbs": 3.657,
-      "fat": 11.9485,
-      "kcal": 200.1
+      "protein": 18.6,
+      "carbs": 1.44,
+      "fat": 14.940000000000001,
+      "kcal": 214.5
      },
-     "audit": null,
+     "audit": {
+      "protein": 18.9,
+      "carbs": 1.0499999999999998,
+      "fat": 14.25,
+      "kcal": 214.5
+     },
      "wrongFood": false
     },
     {
-     "rawLine": "Egg Whites: 120g (about 4 whites)",
-     "appGrams": 120,
-     "auditGrams": 120,
+     "rawLine": "Egg Whites (raw): 150g (about 5 whites)",
+     "appGrams": 150,
+     "auditGrams": 150,
      "matched": "Egg, white, raw, fresh",
-     "lineState": null,
+     "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "egg white",
      "app": {
-      "protein": 13.08,
-      "carbs": 0.876,
-      "fat": 0.20400000000000001,
-      "kcal": 62.4
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
      },
      "audit": {
-      "protein": 13.08,
-      "carbs": 0.84,
-      "fat": 0.24,
-      "kcal": 62.4
+      "protein": 16.35,
+      "carbs": 1.0499999999999998,
+      "fat": 0.30000000000000004,
+      "kcal": 78
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Sweet Potato: 150g (~1 cup diced)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Sweet potato leaves, raw",
-     "lineState": null,
-     "matchedState": "raw",
+     "rawLine": "Sweet Potato (cooked): 120g",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Sweet potato, cooked, as ingredient",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "sweet potato",
      "app": {
-      "protein": 3.7350000000000003,
-      "carbs": 13.23,
-      "fat": 0.765,
-      "kcal": 63
+      "protein": 1.9799999999999998,
+      "carbs": 21.66,
+      "fat": 0.48,
+      "kcal": 98.39999999999999
      },
      "audit": {
-      "protein": 2.4000000000000004,
-      "carbs": 30.150000000000002,
-      "fat": 0.15000000000000002,
-      "kcal": 129
+      "protein": 2.4,
+      "carbs": 24.84,
+      "fat": 0.24,
+      "kcal": 108
      },
-     "wrongFood": true
+     "wrongFood": false
     },
     {
-     "rawLine": "Apple: 100g (~1 small)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Rose-apples, raw",
+     "rawLine": "Banana: 80g",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Banana, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "apple",
+     "ref": "banana",
      "app": {
-      "protein": 0.6,
-      "carbs": 5.7,
-      "fat": 0.3,
-      "kcal": 25
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
      },
      "audit": {
-      "protein": 0.3,
-      "carbs": 13.8,
-      "fat": 0.2,
-      "kcal": 52
+      "protein": 0.8800000000000001,
+      "carbs": 18.240000000000002,
+      "fat": 0.24,
+      "kcal": 71.2
      },
-     "wrongFood": true
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Sweet Potato & Egg Scramble with Banana",
+   "hits": []
+  },
+  {
+   "name": "Turkey & Sweet Potato Breakfast Hash with Avocado",
+   "hits": []
+  },
+  {
+   "name": "Chicken, Plantain & Blueberry Breakfast Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Sweet Potato & Egg Scramble with Banana",
+   "hits": 0
+  },
+  {
+   "name": "Turkey & Sweet Potato Breakfast Hash with Avocado",
+   "hits": 0
+  },
+  {
+   "name": "Chicken, Plantain & Blueberry Breakfast Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Sweet Potato & Egg Scramble with Banana",
+   "lines": [
+    "Eggs (whole, raw): 150g (3 large)",
+    "Egg Whites (raw): 150g (about 5 whites)",
+    "Sweet Potato (cooked): 120g",
+    "Banana: 80g"
+   ],
+   "app": {
+    "protein": 38,
+    "carbs": 42,
+    "fat": 16,
+    "kcal": 469
+   },
+   "audit": {
+    "protein": 38.53,
+    "carbs": 45.18,
+    "fat": 15.030000000000001,
+    "kcal": 471.7
+   },
+   "auditPartial": {
+    "protein": 38.53,
+    "carbs": 45.18,
+    "fat": 15.030000000000001,
+    "kcal": 471.7
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": -3,
+    "f": 1,
+    "kcal": 14
+   },
+   "auditErr": {
+    "p": 3.530000000000001,
+    "c": 0.17999999999999972,
+    "f": 0.030000000000001137,
+    "kcal": 16.69999999999999
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Eggs (whole, raw): 150g (3 large)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Egg, whole, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 18.6,
+      "carbs": 1.44,
+      "fat": 14.940000000000001,
+      "kcal": 214.5
+     },
+     "audit": {
+      "protein": 18.9,
+      "carbs": 1.0499999999999998,
+      "fat": 14.25,
+      "kcal": 214.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg Whites (raw): 150g (about 5 whites)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
+     },
+     "audit": {
+      "protein": 16.35,
+      "carbs": 1.0499999999999998,
+      "fat": 0.30000000000000004,
+      "kcal": 78
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato (cooked): 120g",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Sweet potato, cooked, as ingredient",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 1.9799999999999998,
+      "carbs": 21.66,
+      "fat": 0.48,
+      "kcal": 98.39999999999999
+     },
+     "audit": {
+      "protein": 2.4,
+      "carbs": 24.84,
+      "fat": 0.24,
+      "kcal": 108
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 80g",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.592,
+      "carbs": 18.168000000000003,
+      "fat": 0.22400000000000003,
+      "kcal": 77.60000000000001
+     },
+     "audit": {
+      "protein": 0.8800000000000001,
+      "carbs": 18.240000000000002,
+      "fat": 0.24,
+      "kcal": 71.2
+     },
+     "wrongFood": false
     }
    ],
    "hits": [],
    "certainHits": [],
    "favoriteHit": null,
    "confident": true,
-   "appOnTarget": false,
-   "auditOnTarget": null,
+   "appOnTarget": true,
+   "auditOnTarget": true,
    "unparsed": [],
-   "unmatched": []
+   "unmatched": [],
+   "minorUnpriced": []
   },
   {
-   "name": "Chicken & Plantain Breakfast Scramble",
+   "name": "Turkey & Sweet Potato Breakfast Hash with Avocado",
    "lines": [
-    "Chicken Breast (cooked, shredded): 100g (~3.5 oz)",
-    "Egg: 50g (1 large)",
-    "Plantain: 150g (~1 cup sliced)",
-    "Red Bell Pepper: 50g (~1/3 cup)",
-    "Onion: 30g (~2 tbsp chopped)"
+    "Ground Turkey Breast (raw): 120g",
+    "Egg (whole, raw): 50g (1 large)",
+    "Sweet Potato (cooked): 200g",
+    "Avocado: 50g",
+    "Spinach (raw): 30g"
    ],
    "app": {
-    "protein": 30,
-    "carbs": 63,
-    "fat": 22,
-    "kcal": 548
+    "protein": 40,
+    "carbs": 42,
+    "fat": 16,
+    "kcal": 458
    },
-   "audit": null,
+   "audit": {
+    "protein": 34.60999999999999,
+    "carbs": 47.08,
+    "fat": 22.580000000000002,
+    "kcal": 518.4
+   },
    "auditPartial": {
-    "protein": 38.129999999999995,
-    "carbs": 6.140000000000001,
-    "fat": 8.53,
-    "kcal": 264
+    "protein": 34.60999999999999,
+    "carbs": 47.08,
+    "fat": 22.580000000000002,
+    "kcal": 518.4
    },
-   "coverage": 0.8,
+   "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": false,
-    "c": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
     "f": false,
     "kcal": false
    },
-   "auditWithin10": null,
    "appErr": {
-    "p": -5,
-    "c": 18,
-    "f": 7,
-    "kcal": 93
+    "p": 5,
+    "c": -3,
+    "f": 1,
+    "kcal": 3
    },
-   "auditErr": null,
+   "auditErr": {
+    "p": -0.3900000000000077,
+    "c": 2.0799999999999983,
+    "f": 7.580000000000002,
+    "kcal": 63.39999999999998
+   },
    "lineChecks": [
     {
-     "rawLine": "Chicken Breast (cooked, shredded): 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "KFC, Fried Chicken, EXTRA CRISPY, Breast, meat and skin with breading",
-     "lineState": "cooked",
-     "matchedState": "cooked",
+     "rawLine": "Ground Turkey Breast (raw): 120g",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Turkey, ground, fat free, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "chicken breast",
+     "ref": "ground turkey",
      "app": {
-      "protein": 21.24,
-      "carbs": 8.47,
-      "fat": 16.55,
-      "kcal": 268
+      "protein": 28.284,
+      "carbs": 0,
+      "fat": 2.34,
+      "kcal": 134.4
      },
      "audit": {
-      "protein": 31,
+      "protein": 22.439999999999998,
       "carbs": 0,
-      "fat": 3.6,
-      "kcal": 165
+      "fat": 9.96,
+      "kcal": 180
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Egg: 50g (1 large)",
+     "rawLine": "Egg (whole, raw): 50g (1 large)",
      "appGrams": 50,
      "auditGrams": 50,
-     "matched": "Egg, whole, raw, fresh",
-     "lineState": null,
+     "matched": "Egg, whole, raw",
+     "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "egg",
      "app": {
-      "protein": 6.28,
-      "carbs": 0.36,
-      "fat": 4.755,
+      "protein": 6.2,
+      "carbs": 0.48,
+      "fat": 4.98,
       "kcal": 71.5
      },
      "audit": {
@@ -345,69 +650,215 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Plantain: 150g (~1 cup sliced)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Plantain, raw",
+     "rawLine": "Sweet Potato (cooked): 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Sweet potato, cooked, as ingredient",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 3.3,
+      "carbs": 36.1,
+      "fat": 0.8,
+      "kcal": 164
+     },
+     "audit": {
+      "protein": 4,
+      "carbs": 41.4,
+      "fat": 0.4,
+      "kcal": 180
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Avocado, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 1,
+      "carbs": 4.265,
+      "fat": 7.33,
+      "kcal": 80
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 4.25,
+      "fat": 7.35,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach (raw): 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Spinach, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 0.855,
+      "carbs": 0.723,
+      "fat": 0.186,
+      "kcal": 8.1
+     },
+     "audit": {
+      "protein": 0.87,
+      "carbs": 1.08,
+      "fat": 0.12,
+      "kcal": 6.8999999999999995
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Chicken, Plantain & Blueberry Breakfast Bowl",
+   "lines": [
+    "Chicken Breast (cooked): 100g",
+    "Plantain (cooked): 100g",
+    "Blueberries: 80g",
+    "Macadamia Nuts: 10g"
+   ],
+   "app": {
+    "protein": 33,
+    "carbs": 46,
+    "fat": 11,
+    "kcal": 401
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 32.35,
+    "carbs": 12.980000000000002,
+    "fat": 11.42,
+    "kcal": 282.4
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -2,
+    "c": 1,
+    "f": -4,
+    "kcal": -54
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (cooked): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 30.22,
+      "carbs": 0,
+      "fat": 3.52,
+      "kcal": 161
+     },
+     "audit": {
+      "protein": 31,
+      "carbs": 0,
+      "fat": 3.6,
+      "kcal": 165
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Plantain (cooked): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Plantain, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
      "ref": null,
      "app": {
-      "protein": 1.9500000000000002,
-      "carbs": 47.835,
-      "fat": 0.5249999999999999,
-      "kcal": 183
+      "protein": 1.3,
+      "carbs": 31.8,
+      "fat": 0.35,
+      "kcal": 122
      },
      "audit": null,
      "wrongFood": false
     },
     {
-     "rawLine": "Red Bell Pepper: 50g (~1/3 cup)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Peppers, bell, red, raw",
+     "rawLine": "Blueberries: 80g",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Blueberries, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "bell pepper",
+     "ref": "blueberries",
      "app": {
-      "protein": 0.4478125,
-      "carbs": 3.3265875,
-      "fat": 0.0628,
-      "kcal": 13.494
+      "protein": 0.5599999999999999,
+      "carbs": 11.656,
+      "fat": 0.248,
+      "kcal": 51.2
      },
      "audit": {
-      "protein": 0.5,
-      "carbs": 3,
-      "fat": 0.15,
-      "kcal": 15.5
+      "protein": 0.5599999999999999,
+      "carbs": 11.600000000000001,
+      "fat": 0.24,
+      "kcal": 45.6
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Onion: 30g (~2 tbsp chopped)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Onions, raw",
+     "rawLine": "Macadamia Nuts: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nuts, macadamia nuts, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "onion",
+     "ref": "macadamia",
      "app": {
-      "protein": 0.33,
-      "carbs": 2.802,
-      "fat": 0.03,
-      "kcal": 12
+      "protein": 0.7785700000000001,
+      "carbs": 2.4094300000000004,
+      "fat": 6.493000000000001,
+      "kcal": 66.8544
      },
      "audit": {
-      "protein": 0.33,
-      "carbs": 2.79,
-      "fat": 0.03,
-      "kcal": 12
+      "protein": 0.79,
+      "carbs": 1.3800000000000001,
+      "fat": 7.58,
+      "kcal": 71.8
      },
      "wrongFood": false
     }
@@ -419,189 +870,73 @@
    "appOnTarget": false,
    "auditOnTarget": null,
    "unparsed": [],
-   "unmatched": []
-  },
-  {
-   "name": "Shrimp, Sweet Potato & Blueberry Avocado Bowl",
-   "lines": [
-    "Shrimp (peeled, cooked): 150g (~5.3 oz)",
-    "Sweet Potato: 120g (~3/4 cup diced)",
-    "Blueberries: 60g (~1/3 cup)",
-    "Avocado: 70g (~1/2 small)"
-   ],
-   "app": {
-    "protein": 5,
-    "carbs": 25,
-    "fat": 11,
-    "kcal": 197
-   },
-   "audit": {
-    "protein": 39.74,
-    "carbs": 39.07000000000001,
-    "fat": 11.04,
-    "kcal": 397.9
-   },
-   "auditPartial": {
-    "protein": 39.74,
-    "carbs": 39.07000000000001,
-    "fat": 11.04,
-    "kcal": 397.9
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": false,
-    "c": false,
-    "f": false,
-    "kcal": false
-   },
-   "auditWithin10": {
-    "p": false,
-    "c": false,
-    "f": false,
-    "kcal": false
-   },
-   "appErr": {
-    "p": -30,
-    "c": -20,
-    "f": -4,
-    "kcal": -258
-   },
-   "auditErr": {
-    "p": 4.740000000000002,
-    "c": -5.929999999999993,
-    "f": -3.960000000000001,
-    "kcal": -57.10000000000002
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Shrimp (peeled, cooked): 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": null,
-     "lineState": "cooked",
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "shrimp",
-     "app": null,
-     "audit": {
-      "protein": 36,
-      "carbs": 0.30000000000000004,
-      "fat": 0.44999999999999996,
-      "kcal": 148.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Sweet Potato: 120g (~3/4 cup diced)",
-     "appGrams": 120,
-     "auditGrams": 120,
-     "matched": "Sweet potato leaves, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "sweet potato",
-     "app": {
-      "protein": 2.988,
-      "carbs": 10.584,
-      "fat": 0.612,
-      "kcal": 50.4
-     },
-     "audit": {
-      "protein": 1.92,
-      "carbs": 24.12,
-      "fat": 0.12,
-      "kcal": 103.2
-     },
-     "wrongFood": true
-    },
-    {
-     "rawLine": "Blueberries: 60g (~1/3 cup)",
-     "appGrams": 60,
-     "auditGrams": 60,
-     "matched": "Blueberries, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "blueberries",
-     "app": {
-      "protein": 0.444,
-      "carbs": 8.693999999999999,
-      "fat": 0.198,
-      "kcal": 34.199999999999996
-     },
-     "audit": {
-      "protein": 0.42,
-      "carbs": 8.7,
-      "fat": 0.18,
-      "kcal": 34.199999999999996
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Avocado: 70g (~1/2 small)",
-     "appGrams": 70,
-     "auditGrams": 70,
-     "matched": "Avocado, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "avocado",
-     "app": {
-      "protein": 1.4,
-      "carbs": 5.970999999999999,
-      "fat": 10.261999999999999,
-      "kcal": 112
-     },
-     "audit": {
-      "protein": 1.4,
-      "carbs": 5.949999999999999,
-      "fat": 10.29,
-      "kcal": 112
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": false,
-   "appOnTarget": false,
-   "auditOnTarget": false,
-   "unparsed": [],
-   "unmatched": [
-    "Shrimp (peeled, cooked): 150g (~5.3 oz)"
-   ]
+   "unmatched": [],
+   "minorUnpriced": []
   }
  ],
  "clarkKent": [],
+ "grade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 4,
+    "portions": 2,
+    "appetizing": 3,
+    "slotFit": 5,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "8 eggs total (3 whole + 5 whites) is an unusually large volume of egg for one person at breakfast; could be split or reduced for better palatability."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "No seasoning, herbs, or fat/sauce mentioned—plain egg-sweet potato scramble risks being bland."
+     },
+     {
+      "severity": "LOW",
+      "text": "Sweet potato scramble paired with a separate banana is a slightly unusual flavor combo; could be presented as a side or blended into the dish for better cohesion."
+     }
+    ]
+   }
+  ]
+ },
  "rawGrade": {
   "options": [
    {
     "index": 0,
     "realDish": 4,
-    "portions": 4,
-    "appetizing": 4,
+    "portions": 3,
+    "appetizing": 3,
     "slotFit": 5,
     "overall": 4,
     "issues": [
      {
-      "severity": "LOW",
-      "text": "No mention of seasoning/herbs for the hash; could be bland without spices."
+      "severity": "MEDIUM",
+      "text": "5 egg whites plus 3 whole eggs (8 eggs total) is a very large single-serving egg load; could be trimmed by using more sweet potato/protein variety."
      },
      {
       "severity": "LOW",
-      "text": "Egg whites alongside sausage is a bit redundant protein-wise but still coherent."
+      "text": "No seasoning or herbs mentioned, risk of bland 'macro math' plate."
      }
     ]
    },
    {
     "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "200g cooked sweet potato is on the higher end for a single breakfast portion."
+     }
+    ]
+   },
+   {
+    "index": 2,
     "realDish": 3,
     "portions": 4,
     "appetizing": 3,
@@ -610,37 +945,15 @@
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "Combining shredded cooked chicken with a single scrambled egg is an unusual pairing; reads more like two separate dishes than one scramble."
-     },
-     {
-      "severity": "LOW",
-      "text": "No seasoning or fat source (e.g., oil for scrambling) specified, could end up dry/bland."
-     },
-     {
-      "severity": "LOW",
-      "text": "Chicken breast at breakfast is atypical, though acceptable for paleo clients."
-     }
-    ]
-   },
-   {
-    "index": 2,
-    "realDish": 2,
-    "portions": 3,
-    "appetizing": 2,
-    "slotFit": 2,
-    "overall": 2,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Shrimp with blueberries and avocado is an unconventional flavor combination unlikely to taste good together."
+      "text": "Chicken breast with blueberries and plantain is an unconventional flavor pairing with no sauce or seasoning, may taste disjointed."
      },
      {
       "severity": "MEDIUM",
-      "text": "No seasoning, acid, or sauce mentioned to tie the bowl together, risking a bland/odd-tasting dish."
+      "text": "Not a typical breakfast dish structure; reads more like a lunch bowl, though plausible for strict paleo eaters."
      },
      {
       "severity": "LOW",
-      "text": "Shrimp as a breakfast protein is atypical, though paleo-compatible."
+      "text": "Macadamia nuts at only 10g contribute little fat toward target, could be slightly increased for better fat balance."
      }
     ]
    }

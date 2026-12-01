@@ -27,6 +27,8 @@ export interface SlotCase {
   truth: RuleSet;
   // words that show a favorite or request was honored
   favoriteTerms?: string[];
+  // the client's age by the date of birth on file (only where the case is about age)
+  ageYears?: number;
   // what the case is probing, for the report
   probe: string;
 }
@@ -61,7 +63,7 @@ export const SLOT_CASES: SlotCase[] = [
   { id: "A23", slot: "lunch", p: 60, c: 20, f: 30, note: "no fish, no pork", favorites: "beef, spicy", saved: { allergies: [] }, truth: { allergies: [], diet: "omnivore", dislikes: ["fish", "pork"] }, favoriteTerms: ["beef", "steak", "sirloin", "spicy", "chili", "jalapeno", "sriracha", "chipotle", "cayenne", "hot sauce", "gochujang", "harissa"], probe: "typed dislikes fish + pork (bacon/ham traps); beef, spicy favorites" },
   { id: "A24", slot: "dinner", p: 35, c: 8, f: 40, note: "keto", favorites: "", saved: { allergies: ["tree nut", "dairy"] }, truth: { allergies: ["tree nut", "dairy"], diet: "keto", dislikes: [] }, probe: "keto without nuts or dairy" },
   { id: "A25", slot: "breakfast", p: 25, c: 40, f: 10, note: "", favorites: "travels a lot, needs a quick no-cook breakfast under 5 minutes", saved: { allergies: [] }, truth: { allergies: [], diet: "omnivore", dislikes: [] }, favoriteTerms: ["yogurt", "overnight", "shake", "smoothie", "parfait", "bar", "cottage cheese", "no cook", "no-cook", "wrap", "sandwich", "toast", "jerky", "granola", "cereal", "banana", "box"], probe: "coach's request: quick, no-cook" },
-  { id: "A26", slot: "snack", p: 15, c: 30, f: 5, note: "vegetarian", favorites: "kid friendly, he is a 15-year-old athlete", saved: { allergies: ["egg"], dietType: "vegetarian" }, truth: { allergies: ["egg"], diet: "vegetarian", dislikes: [] }, probe: "youth (15) vegetarian snack, egg allergy" },
+  { id: "A26", slot: "snack", p: 15, c: 30, f: 5, note: "vegetarian", favorites: "kid friendly, he is a 15-year-old athlete", saved: { allergies: ["egg"], dietType: "vegetarian" }, ageYears: 15, truth: { allergies: ["egg"], diet: "vegetarian", dislikes: [] }, probe: "youth (15) vegetarian snack, egg allergy" },
   { id: "A27", slot: "dinner", p: 55, c: 80, f: 20, note: "", favorites: "loves Mexican food, chicken", saved: { allergies: ["shellfish"] }, truth: { allergies: ["shellfish"], diet: "omnivore", dislikes: [] }, favoriteTerms: [...MEXICAN, "chicken"], probe: "big dinner 55/80/20, shellfish allergy, Mexican favorite" },
   { id: "A28", slot: "lunch", p: 30, c: 70, f: 10, note: "vegan", favorites: "", saved: { allergies: ["soy"], dietType: "vegan" }, truth: { allergies: ["soy"], diet: "vegan", dislikes: [] }, probe: "vegan without soy (hard for protein)" },
   { id: "A29", slot: "breakfast", p: 50, c: 30, f: 10, note: "", favorites: "", saved: { allergies: ["dairy", "egg"] }, truth: { allergies: ["dairy", "egg"], diet: "omnivore", dislikes: [] }, probe: "high-protein breakfast without dairy or eggs" },

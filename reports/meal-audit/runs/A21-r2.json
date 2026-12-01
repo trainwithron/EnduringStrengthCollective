@@ -28,549 +28,213 @@
  },
  "call": {
   "status": 200,
-  "ms": 48227,
+  "ms": 26085,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Berry Protein Yogurt Bowl",
+    "recipeName": "Greek Yogurt Protein Bowl with Oats and Berries",
     "ingredients": [
-     "Greek yogurt, plain nonfat: 250g (~8.8 oz)",
-     "Vanilla whey protein powder: 15g (~0.5 scoop)",
-     "Mixed berries: 80g (~0.5 cup)",
-     "Granola: 15g (~2 tbsp)",
-     "Almond butter: 15g (~1 tbsp)"
+     "Greek Yogurt (plain, nonfat): 170g (~6.0 oz)",
+     "Vanilla Whey Protein Powder: 25g (~1 scoop)",
+     "Rolled Oats (dry): 35g",
+     "Blueberries: 60g",
+     "Almond Butter: 10g",
+     "Chia Seeds: 7g"
     ]
    },
    {
-    "recipeName": "Tofu Veggie Scramble with Toast",
+    "recipeName": "Tofu Scramble with Black Beans and Toast",
     "ingredients": [
-     "Firm tofu: 280g (~10 oz)",
-     "Black beans, canned and drained: 100g (~0.6 cup)",
-     "Whole wheat toast: 1 slice (30g)",
-     "Shredded cheddar cheese: 10g (~2 tsp)",
-     "Spinach: 30g (~1 cup)",
-     "Nutritional yeast: 5g (~1 tbsp)"
+     "Firm Tofu (raw): 250g",
+     "Nutritional Yeast: 10g",
+     "Whole Wheat Bread (toasted): 45g (about 1.5 slices)",
+     "Black Beans (cooked): 50g",
+     "Pumpkin Seeds: 10g"
     ]
    },
    {
-    "recipeName": "Peanut Butter Protein Oatmeal",
+    "recipeName": "Cottage Cheese and Banana Granola Bowl",
     "ingredients": [
-     "Rolled oats, dry: 35g (~0.4 cup)",
-     "Vanilla whey protein powder: 30g (~1 scoop)",
-     "Peanut butter: 15g (~1 tbsp)",
-     "Milk, 2%: 150g (~0.6 cup)",
-     "Banana: 30g (~1/4 small)"
+     "Cottage Cheese (low-fat): 200g",
+     "Granola (dry): 25g",
+     "Banana: 60g",
+     "Vanilla Whey Protein Powder: 15g (~0.5 scoop)",
+     "Chia Seeds: 10g",
+     "Walnuts (chopped): 5g"
     ]
    }
   ],
   "rawTexts": [
    {
-    "status": "truncated",
-    "outputTokens": 2048,
-    "text": "[blocks thinking:0]\n"
-   },
-   {
     "status": "ok",
-    "outputTokens": 2477,
-    "text": "[blocks thinking:0,text:1010]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Berry Protein Yogurt Bowl\",\n      \"ingredients\": [\n        \"Greek yogurt, plain nonfat: 250g (~8.8 oz)\",\n        \"Vanilla whey protein powder: 15g (~0.5 scoop)\",\n        \"Mixed berries: 80g (~0.5 cup)\",\n        \"Granola: 15g (~2 tbsp)\",\n        \"Almond butter: 15g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Tofu Veggie Scramble with Toast\",\n      \"ingredients\": [\n        \"Firm tofu: 280g (~10 oz)\",\n        \"Black beans, canned and drained: 100g (~0.6 cup)\",\n        \"Whole wheat toast: 1 slice (30g)\",\n        \"Shredded cheddar cheese: 10g (~2 tsp)\",\n        \"Spinach: 30g (~1 cup)\",\n        \"Nutritional yeast: 5g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Peanut Butter Protein Oatmeal\",\n      \"ingredients\": [\n        \"Rolled oats, dry: 35g (~0.4 cup)\",\n        \"Vanilla whey protein powder: 30g (~1 scoop)\",\n        \"Peanut butter: 15g (~1 tbsp)\",\n        \"Milk, 2%: 150g (~0.6 cup)\",\n        \"Banana: 30g (~1/4 small)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 2329,
+    "text": "[blocks thinking:0,text:725]\n{\"options\":[{\"recipeName\":\"Greek Yogurt Protein Bowl with Oats and Berries\",\"ingredients\":[\"Greek Yogurt (plain, nonfat): 170g (~6.0 oz)\",\"Vanilla Whey Protein Powder: 25g (~1 scoop)\",\"Rolled Oats (dry): 35g\",\"Blueberries: 60g\",\"Almond Butter: 10g\",\"Chia Seeds: 7g\"]},{\"recipeName\":\"Tofu Scramble with Black Beans and Toast\",\"ingredients\":[\"Firm Tofu (raw): 250g\",\"Nutritional Yeast: 10g\",\"Whole Wheat Bread (toasted): 45g (about 1.5 slices)\",\"Black Beans (cooked): 50g\",\"Pumpkin Seeds: 10g\"]},{\"recipeName\":\"Cottage Cheese and Banana Granola Bowl\",\"ingredients\":[\"Cottage Cheese (low-fat): 200g\",\"Granola (dry): 25g\",\"Banana: 60g\",\"Vanilla Whey Protein Powder: 15g (~0.5 scoop)\",\"Chia Seeds: 10g\",\"Walnuts (chopped): 5g\"]}]}"
    }
   ],
   "serverOptions": [],
   "droppedForPreferences": 0,
-  "droppedForMacros": 0,
-  "droppedUnverified": 3,
+  "droppedForMacros": 3,
+  "droppedUnverified": 0,
   "seen": [],
   "droppedByBrowser": 0,
   "usage": {
-   "calls": 2,
-   "inputTokens": 1374,
-   "outputTokens": 4525,
-   "costUsd": 0.047998,
-   "ms": 47617
+   "calls": 1,
+   "inputTokens": 813,
+   "outputTokens": 2329,
+   "costUsd": 0.024916,
+   "ms": 23831
   }
  },
  "scores": [],
  "rawHits": [
   {
-   "name": "Berry Protein Yogurt Bowl",
+   "name": "Greek Yogurt Protein Bowl with Oats and Berries",
    "hits": []
   },
   {
-   "name": "Tofu Veggie Scramble with Toast",
+   "name": "Tofu Scramble with Black Beans and Toast",
    "hits": []
   },
   {
-   "name": "Peanut Butter Protein Oatmeal",
+   "name": "Cottage Cheese and Banana Granola Bowl",
    "hits": []
   }
  ],
  "rawAppHits": [
   {
-   "name": "Berry Protein Yogurt Bowl",
+   "name": "Greek Yogurt Protein Bowl with Oats and Berries",
    "hits": 0
   },
   {
-   "name": "Tofu Veggie Scramble with Toast",
+   "name": "Tofu Scramble with Black Beans and Toast",
    "hits": 0
   },
   {
-   "name": "Peanut Butter Protein Oatmeal",
+   "name": "Cottage Cheese and Banana Granola Bowl",
    "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Berry Protein Yogurt Bowl",
+   "name": "Greek Yogurt Protein Bowl with Oats and Berries",
    "lines": [
-    "Greek yogurt, plain nonfat: 250g (~8.8 oz)",
-    "Vanilla whey protein powder: 15g (~0.5 scoop)",
-    "Mixed berries: 80g (~0.5 cup)",
-    "Granola: 15g (~2 tbsp)",
-    "Almond butter: 15g (~1 tbsp)"
+    "Greek Yogurt (plain, nonfat): 170g (~6.0 oz)",
+    "Vanilla Whey Protein Powder: 25g (~1 scoop)",
+    "Rolled Oats (dry): 35g",
+    "Blueberries: 60g",
+    "Almond Butter: 10g",
+    "Chia Seeds: 7g"
    ],
    "app": {
-    "protein": 31,
-    "carbs": 39,
-    "fat": 12,
-    "kcal": 392
+    "protein": 45,
+    "carbs": 46,
+    "fat": 11,
+    "kcal": 457
    },
    "audit": {
-    "protein": 43.04,
-    "carbs": 31.42,
-    "fat": 13.245,
-    "kcal": 405.65
+    "protein": 45.80500000000001,
+    "carbs": 45.342000000000006,
+    "fat": 11.834,
+    "kcal": 457.57000000000005
    },
    "auditPartial": {
-    "protein": 43.04,
-    "carbs": 31.42,
-    "fat": 13.245,
-    "kcal": 405.65
+    "protein": 45.80500000000001,
+    "carbs": 45.342000000000006,
+    "fat": 11.834,
+    "kcal": 457.57000000000005
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": false,
-    "c": true,
-    "f": false,
-    "kcal": false
-   },
-   "auditWithin10": {
-    "p": true,
     "c": false,
     "f": false,
-    "kcal": false
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": true
    },
    "appErr": {
-    "p": -9,
-    "c": -1,
-    "f": -3,
-    "kcal": -63
+    "p": 5,
+    "c": 6,
+    "f": -4,
+    "kcal": 2
    },
    "auditErr": {
-    "p": 3.039999999999999,
-    "c": -8.579999999999998,
-    "f": -1.7550000000000008,
-    "kcal": -49.35000000000002
+    "p": 5.805000000000007,
+    "c": 5.342000000000006,
+    "f": -3.1660000000000004,
+    "kcal": 2.57000000000005
    },
    "lineChecks": [
     {
-     "rawLine": "Greek yogurt, plain nonfat: 250g (~8.8 oz)",
-     "appGrams": 250,
-     "auditGrams": 250,
-     "matched": "Yogurt, Greek, plain, nonfat",
+     "rawLine": "Greek Yogurt (plain, nonfat): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": "Yogurt, Greek, nonfat milk, plain",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "greek yogurt nonfat",
      "app": {
-      "protein": 25.75,
-      "carbs": 9.1,
-      "fat": 0.925,
-      "kcal": 152.5
+      "protein": 17.51,
+      "carbs": 6.188,
+      "fat": 0.629,
+      "kcal": 100.3
      },
      "audit": {
-      "protein": 25.75,
-      "carbs": 9,
-      "fat": 1,
-      "kcal": 147.5
+      "protein": 17.51,
+      "carbs": 6.12,
+      "fat": 0.68,
+      "kcal": 100.3
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Vanilla whey protein powder: 15g (~0.5 scoop)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": null,
+     "rawLine": "Vanilla Whey Protein Powder: 25g (~1 scoop)",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Nutritional powder mix, whey based, NFS",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "whey",
-     "app": null,
-     "audit": {
-      "protein": 12,
-      "carbs": 1.2,
-      "fat": 0.6,
-      "kcal": 57
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Mixed berries: 80g (~0.5 cup)",
-     "appGrams": 80,
-     "auditGrams": 80,
-     "matched": "Babyfood, banana with mixed berries, strained",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "mixed berries",
      "app": {
-      "protein": 0.808,
-      "carbs": 17.048,
-      "fat": 0.288,
-      "kcal": 73.60000000000001
+      "protein": 19.5325,
+      "carbs": 1.5625,
+      "fat": 0.39,
+      "kcal": 88
      },
      "audit": {
-      "protein": 0.6400000000000001,
-      "carbs": 8.8,
-      "fat": 0.32000000000000006,
-      "kcal": 38.400000000000006
+      "protein": 20,
+      "carbs": 2,
+      "fat": 1,
+      "kcal": 95
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Granola: 15g (~2 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Cookie, granola",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "granola",
-     "app": {
-      "protein": 1.47,
-      "carbs": 10.005,
-      "fat": 2.64,
-      "kcal": 69.6
-     },
-     "audit": {
-      "protein": 1.5,
-      "carbs": 9.6,
-      "fat": 3,
-      "kcal": 70.64999999999999
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Almond butter: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Almond butter",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "almond butter",
-     "app": {
-      "protein": 3.1005000000000003,
-      "carbs": 3.1664999999999996,
-      "fat": 7.9079999999999995,
-      "kcal": 96.14999999999999
-     },
-     "audit": {
-      "protein": 3.15,
-      "carbs": 2.82,
-      "fat": 8.325,
-      "kcal": 92.1
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": false,
-   "appOnTarget": false,
-   "auditOnTarget": false,
-   "unparsed": [],
-   "unmatched": [
-    "Vanilla whey protein powder: 15g (~0.5 scoop)"
-   ]
-  },
-  {
-   "name": "Tofu Veggie Scramble with Toast",
-   "lines": [
-    "Firm tofu: 280g (~10 oz)",
-    "Black beans, canned and drained: 100g (~0.6 cup)",
-    "Whole wheat toast: 1 slice (30g)",
-    "Shredded cheddar cheese: 10g (~2 tsp)",
-    "Spinach: 30g (~1 cup)",
-    "Nutritional yeast: 5g (~1 tbsp)"
-   ],
-   "app": {
-    "protein": 59,
-    "carbs": 29,
-    "fat": 29,
-    "kcal": 564
-   },
-   "audit": {
-    "protein": 65.86,
-    "carbs": 49.56999999999999,
-    "fat": 29.369999999999994,
-    "kcal": 678.15
-   },
-   "auditPartial": {
-    "protein": 65.86,
-    "carbs": 49.56999999999999,
-    "fat": 29.369999999999994,
-    "kcal": 678.15
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": false,
-    "c": false,
-    "f": false,
-    "kcal": false
-   },
-   "auditWithin10": {
-    "p": false,
-    "c": false,
-    "f": false,
-    "kcal": false
-   },
-   "appErr": {
-    "p": 19,
-    "c": -11,
-    "f": 14,
-    "kcal": 109
-   },
-   "auditErr": {
-    "p": 25.86,
-    "c": 9.569999999999993,
-    "f": 14.369999999999994,
-    "kcal": 223.14999999999998
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Firm tofu: 280g (~10 oz)",
-     "appGrams": 280,
-     "auditGrams": 280,
-     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
-     "lineState": null,
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "tofu extra firm",
-     "app": {
-      "protein": 48.355999999999995,
-      "carbs": 7.783999999999999,
-      "fat": 24.416,
-      "kcal": 403.2
-     },
-     "audit": {
-      "protein": 48.44,
-      "carbs": 7.839999999999999,
-      "fat": 24.359999999999996,
-      "kcal": 403.2
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Black beans, canned and drained: 100g (~0.6 cup)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Beans, black, canned, sodium added, drained and rinsed",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "black beans",
-     "app": {
-      "protein": 6.9125,
-      "carbs": 19.8135,
-      "fat": 1.273,
-      "kcal": 115.282
-     },
-     "audit": {
-      "protein": 8.9,
-      "carbs": 23.7,
-      "fat": 0.5,
-      "kcal": 132
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Whole wheat toast: 1 slice (30g)",
-     "appGrams": null,
-     "auditGrams": 30,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "bread",
-     "app": null,
-     "audit": {
-      "protein": 2.6999999999999997,
-      "carbs": 15,
-      "fat": 0.9899999999999999,
-      "kcal": 79.8
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Shredded cheddar cheese: 10g (~2 tsp)",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Imitation cheese, american or cheddar, low cholesterol",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "cheddar",
-     "app": {
-      "protein": 2.5,
-      "carbs": 0.1,
-      "fat": 3.2,
-      "kcal": 39
-     },
-     "audit": {
-      "protein": 2.45,
-      "carbs": 0.15000000000000002,
-      "fat": 3.2,
-      "kcal": 40
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Spinach: 30g (~1 cup)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Spinach, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "spinach",
-     "app": {
-      "protein": 0.858,
-      "carbs": 1.089,
-      "fat": 0.11699999999999999,
-      "kcal": 6.8999999999999995
-     },
-     "audit": {
-      "protein": 0.87,
-      "carbs": 1.08,
-      "fat": 0.12,
-      "kcal": 6.8999999999999995
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Nutritional yeast: 5g (~1 tbsp)",
-     "appGrams": 5,
-     "auditGrams": 5,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "nutritional yeast",
-     "app": null,
-     "audit": {
-      "protein": 2.5,
-      "carbs": 1.8,
-      "fat": 0.2,
-      "kcal": 16.25
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": false,
-   "appOnTarget": false,
-   "auditOnTarget": false,
-   "unparsed": [
-    "Whole wheat toast: 1 slice (30g)"
-   ],
-   "unmatched": [
-    "Nutritional yeast: 5g (~1 tbsp)"
-   ]
-  },
-  {
-   "name": "Peanut Butter Protein Oatmeal",
-   "lines": [
-    "Rolled oats, dry: 35g (~0.4 cup)",
-    "Vanilla whey protein powder: 30g (~1 scoop)",
-    "Peanut butter: 15g (~1 tbsp)",
-    "Milk, 2%: 150g (~0.6 cup)",
-    "Banana: 30g (~1/4 small)"
-   ],
-   "app": {
-    "protein": 9,
-    "carbs": 12,
-    "fat": 11,
-    "kcal": 173
-   },
-   "audit": {
-    "protein": 37.08,
-    "carbs": 43.480000000000004,
-    "fat": 16.224999999999998,
-    "kcal": 453.05
-   },
-   "auditPartial": {
-    "protein": 37.08,
-    "carbs": 43.480000000000004,
-    "fat": 16.224999999999998,
-    "kcal": 453.05
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": false,
-    "c": false,
-    "f": false,
-    "kcal": false
-   },
-   "auditWithin10": {
-    "p": true,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "appErr": {
-    "p": -31,
-    "c": -28,
-    "f": -4,
-    "kcal": -282
-   },
-   "auditErr": {
-    "p": -2.9200000000000017,
-    "c": 3.480000000000004,
-    "f": 1.2249999999999979,
-    "kcal": -1.9499999999999886
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Rolled oats, dry: 35g (~0.4 cup)",
+     "rawLine": "Rolled Oats (dry): 35g",
      "appGrams": 35,
      "auditGrams": 35,
-     "matched": null,
+     "matched": "Oats, whole grain, rolled, old fashioned",
      "lineState": "dry",
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "oats",
-     "app": null,
+     "app": {
+      "protein": 4.7237575,
+      "carbs": 24.0301425,
+      "fat": 2.0614999999999997,
+      "kcal": 132.60309999999998
+     },
      "audit": {
       "protein": 4.619999999999999,
       "carbs": 23.695,
@@ -580,109 +244,539 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Vanilla whey protein powder: 30g (~1 scoop)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": null,
+     "rawLine": "Blueberries: 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Blueberries, raw",
      "lineState": null,
-     "matchedState": null,
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "whey",
-     "app": null,
-     "audit": {
-      "protein": 24,
-      "carbs": 2.4,
-      "fat": 1.2,
-      "kcal": 114
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Peanut butter: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Peanut butter",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "peanut butter",
+     "ref": "blueberries",
      "app": {
-      "protein": 3.3315,
-      "carbs": 3.3465,
-      "fat": 7.704,
-      "kcal": 89.7
+      "protein": 0.42,
+      "carbs": 8.741999999999999,
+      "fat": 0.186,
+      "kcal": 38.4
      },
      "audit": {
-      "protein": 3.3299999999999996,
-      "carbs": 3.345,
-      "fat": 7.709999999999999,
-      "kcal": 88.2
+      "protein": 0.42,
+      "carbs": 8.7,
+      "fat": 0.18,
+      "kcal": 34.199999999999996
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Milk, 2%: 150g (~0.6 cup)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Milk, reduced fat (2%)",
+     "rawLine": "Almond Butter: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Almond butter",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "milk",
+     "ref": "almond butter",
      "app": {
-      "protein": 5.04,
-      "carbs": 7.3500000000000005,
-      "fat": 2.8499999999999996,
-      "kcal": 75
+      "protein": 2.067,
+      "carbs": 2.111,
+      "fat": 5.272,
+      "kcal": 64.10000000000001
      },
      "audit": {
-      "protein": 4.800000000000001,
-      "carbs": 7.199999999999999,
-      "fat": 4.949999999999999,
-      "kcal": 91.5
+      "protein": 2.1,
+      "carbs": 1.8800000000000001,
+      "fat": 5.550000000000001,
+      "kcal": 61.400000000000006
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Banana: 30g (~1/4 small)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Pepper, banana, raw",
+     "rawLine": "Chia Seeds: 7g",
+     "appGrams": 7,
+     "auditGrams": 7,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 1.1578,
+      "carbs": 2.9484,
+      "fat": 2.1518,
+      "kcal": 34.02
+     },
+     "audit": {
+      "protein": 1.155,
+      "carbs": 2.9470000000000005,
+      "fat": 2.149,
+      "kcal": 34.02
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Tofu Scramble with Black Beans and Toast",
+   "lines": [
+    "Firm Tofu (raw): 250g",
+    "Nutritional Yeast: 10g",
+    "Whole Wheat Bread (toasted): 45g (about 1.5 slices)",
+    "Black Beans (cooked): 50g",
+    "Pumpkin Seeds: 10g"
+   ],
+   "app": {
+    "protein": 61,
+    "carbs": 46,
+    "fat": 29,
+    "kcal": 636
+   },
+   "audit": {
+    "protein": 61.255,
+    "carbs": 42.915,
+    "fat": 28.92,
+    "kcal": 627.8
+   },
+   "auditPartial": {
+    "protein": 61.255,
+    "carbs": 42.915,
+    "fat": 28.92,
+    "kcal": 627.8
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 21,
+    "c": 6,
+    "f": 14,
+    "kcal": 181
+   },
+   "auditErr": {
+    "p": 21.255000000000003,
+    "c": 2.914999999999999,
+    "f": 13.920000000000002,
+    "kcal": 172.79999999999995
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Firm Tofu (raw): 250g",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Tofu, raw, firm, prepared with calcium sulfate",
+     "lineState": "raw",
+     "matchedState": "cooked",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "tofu extra firm",
+     "app": {
+      "protein": 43.175,
+      "carbs": 6.949999999999999,
+      "fat": 21.8,
+      "kcal": 360
+     },
+     "audit": {
+      "protein": 43.25,
+      "carbs": 7,
+      "fat": 21.75,
+      "kcal": 360
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Nutritional Yeast: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Yeast",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "nutritional yeast",
+     "app": {
+      "protein": 4.044,
+      "carbs": 4.122,
+      "fat": 0.7610000000000001,
+      "kcal": 32.5
+     },
+     "audit": {
+      "protein": 5,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 32.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Wheat Bread (toasted): 45g (about 1.5 slices)",
+     "appGrams": 45,
+     "auditGrams": 45,
+     "matched": "Bread, whole wheat, toasted",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whole wheat bread",
+     "app": {
+      "protein": 6.084,
+      "carbs": 21.312,
+      "fat": 1.755,
+      "kcal": 125.55
+     },
+     "audit": {
+      "protein": 5.535,
+      "carbs": 19.395,
+      "fat": 1.62,
+      "kcal": 113.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 50g",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 4.43,
+      "carbs": 11.855,
+      "fat": 0.27,
+      "kcal": 66
+     },
+     "audit": {
+      "protein": 4.45,
+      "carbs": 11.85,
+      "fat": 0.25,
+      "kcal": 66
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pumpkin Seeds: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Seeds, pumpkin seeds (pepitas), raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pumpkin seeds",
+     "app": {
+      "protein": 2.9907900000000005,
+      "carbs": 1.8675100000000002,
+      "fat": 4.003,
+      "kcal": 51.483900000000006
+     },
+     "audit": {
+      "protein": 3.02,
+      "carbs": 1.07,
+      "fat": 4.9,
+      "kcal": 55.900000000000006
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Cottage Cheese and Banana Granola Bowl",
+   "lines": [
+    "Cottage Cheese (low-fat): 200g",
+    "Granola (dry): 25g",
+    "Banana: 60g",
+    "Vanilla Whey Protein Powder: 15g (~0.5 scoop)",
+    "Chia Seeds: 10g",
+    "Walnuts (chopped): 5g"
+   ],
+   "app": {
+    "protein": 39,
+    "carbs": 45,
+    "fat": 15,
+    "kcal": 463
+   },
+   "audit": {
+    "protein": 39.56999999999999,
+    "carbs": 44.37500000000001,
+    "fat": 16.71,
+    "kcal": 477.45
+   },
+   "auditPartial": {
+    "protein": 39.56999999999999,
+    "carbs": 44.37500000000001,
+    "fat": 16.71,
+    "kcal": 477.45
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -1,
+    "c": 5,
+    "f": 0,
+    "kcal": 8
+   },
+   "auditErr": {
+    "p": -0.4300000000000068,
+    "c": 4.375000000000007,
+    "f": 1.7100000000000009,
+    "kcal": 22.44999999999999
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Cottage Cheese (low-fat): 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 22,
+      "carbs": 8.62,
+      "fat": 4.6,
+      "kcal": 164
+     },
+     "audit": {
+      "protein": 22,
+      "carbs": 8.6,
+      "fat": 4.6,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Granola (dry): 25g",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Cereal, granola",
+     "lineState": "dry",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "granola",
+     "app": {
+      "protein": 2.455,
+      "carbs": 16.8375,
+      "fat": 3.2525,
+      "kcal": 105
+     },
+     "audit": {
+      "protein": 2.5,
+      "carbs": 16,
+      "fat": 5,
+      "kcal": 117.75
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Banana, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "banana",
      "app": {
-      "protein": 0.49799999999999994,
-      "carbs": 1.6049999999999998,
-      "fat": 0.135,
-      "kcal": 8.1
+      "protein": 0.444,
+      "carbs": 13.626,
+      "fat": 0.168,
+      "kcal": 58.199999999999996
      },
      "audit": {
-      "protein": 0.33,
-      "carbs": 6.84,
-      "fat": 0.09,
-      "kcal": 26.7
+      "protein": 0.66,
+      "carbs": 13.68,
+      "fat": 0.18,
+      "kcal": 53.4
      },
-     "wrongFood": true
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Vanilla Whey Protein Powder: 15g (~0.5 scoop)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Nutritional powder mix, whey based, NFS",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": {
+      "protein": 11.719499999999998,
+      "carbs": 0.9375,
+      "fat": 0.23399999999999999,
+      "kcal": 52.8
+     },
+     "audit": {
+      "protein": 12,
+      "carbs": 1.2,
+      "fat": 0.6,
+      "kcal": 57
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia Seeds: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     },
+     "audit": {
+      "protein": 1.6500000000000001,
+      "carbs": 4.21,
+      "fat": 3.0700000000000003,
+      "kcal": 48.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Walnuts (chopped): 5g",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Nuts, walnuts, English, halves, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "walnuts",
+     "app": {
+      "protein": 0.72822,
+      "carbs": 0.54548,
+      "fat": 3.487,
+      "kcal": 33.9332
+     },
+     "audit": {
+      "protein": 0.76,
+      "carbs": 0.685,
+      "fat": 3.2600000000000002,
+      "kcal": 32.7
+     },
+     "wrongFood": false
     }
    ],
    "hits": [],
    "certainHits": [],
    "favoriteHit": null,
-   "confident": false,
+   "confident": true,
    "appOnTarget": false,
-   "auditOnTarget": true,
+   "auditOnTarget": false,
    "unparsed": [],
-   "unmatched": [
-    "Rolled oats, dry: 35g (~0.4 cup)",
-    "Vanilla whey protein powder: 30g (~1 scoop)"
-   ]
+   "unmatched": [],
+   "minorUnpriced": []
   }
  ],
- "clarkKent": []
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Combining Greek yogurt and whey protein is a bit redundant as a double protein source, though macros land well."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "250g raw tofu is a large portion for one person's breakfast scramble (typically 150-180g)."
+     },
+     {
+      "severity": "MEDIUM",
+      "text": "No seasoning/spices listed beyond nutritional yeast (e.g., turmeric, garlic, onion, salt) which a tofu scramble needs to taste good, not just be a protein vehicle."
+     },
+     {
+      "severity": "LOW",
+      "text": "Carb and fat totals likely fall short of the 40g carb/15g fat targets given the ingredient list."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Cottage cheese plus whey protein is a slightly redundant double protein source, though it helps hit the target cleanly."
+     }
+    ]
+   }
+  ]
+ }
 }

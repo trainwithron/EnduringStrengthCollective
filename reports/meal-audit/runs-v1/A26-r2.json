@@ -1,0 +1,665 @@
+{
+ "id": "A26",
+ "probe": "youth (15) vegetarian snack, egg allergy",
+ "request": {
+  "slot": "snack",
+  "target": {
+   "p": 15,
+   "c": 30,
+   "f": 5
+  },
+  "note": "vegetarian",
+  "favorites": "kid friendly, he is a 15-year-old athlete",
+  "archetype": "vegetarian",
+  "saved": {
+   "allergies": [
+    "egg"
+   ],
+   "dietType": "vegetarian"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "egg"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "vegetarian"
+ },
+ "call": {
+  "status": 200,
+  "ms": 11509,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Greek Yogurt Honey Granola Cup",
+    "ingredients": [
+     "Nonfat Plain Greek Yogurt: 150g (~5.3 oz)",
+     "Granola: 15g (~0.5 oz)",
+     "Honey: 15g (~1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Protein Chocolate Milk with Pretzels",
+    "ingredients": [
+     "High-Protein Chocolate Milk (e.g. Fairlife): 240ml (~1 cup)",
+     "Mini Pretzels: 10g (~0.35 oz)"
+    ]
+   },
+   {
+    "recipeName": "Cottage Cheese Pineapple Cup",
+    "ingredients": [
+     "Low-Fat Cottage Cheese: 150g (~5.3 oz)",
+     "Pineapple Chunks: 100g (~0.7 cup)",
+     "Graham Crackers: 15g (~1 sheet)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 1027,
+    "text": "[blocks thinking:0,text:685]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Greek Yogurt Honey Granola Cup\",\n      \"ingredients\": [\n        \"Nonfat Plain Greek Yogurt: 150g (~5.3 oz)\",\n        \"Granola: 15g (~0.5 oz)\",\n        \"Honey: 15g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Protein Chocolate Milk with Pretzels\",\n      \"ingredients\": [\n        \"High-Protein Chocolate Milk (e.g. Fairlife): 240ml (~1 cup)\",\n        \"Mini Pretzels: 10g (~0.35 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Cottage Cheese Pineapple Cup\",\n      \"ingredients\": [\n        \"Low-Fat Cottage Cheese: 150g (~5.3 oz)\",\n        \"Pineapple Chunks: 100g (~0.7 cup)\",\n        \"Graham Crackers: 15g (~1 sheet)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Greek Yogurt Honey Granola Cup",
+    "ingredients": [
+     {
+      "rawLine": "Nonfat Plain Greek Yogurt: 150g (~5.3 oz)",
+      "name": "Nonfat Plain Greek Yogurt",
+      "grams": 150,
+      "matchedFdcId": 330137,
+      "matchedDescription": "Yogurt, Greek, plain, nonfat",
+      "matchScore": 1,
+      "protein": 15.450000000000001,
+      "carbs": 5.46,
+      "fat": 0.5549999999999999,
+      "kcal": 91.5
+     },
+     {
+      "rawLine": "Granola: 15g (~0.5 oz)",
+      "name": "Granola",
+      "grams": 15,
+      "matchedFdcId": 2707933,
+      "matchedDescription": "Cookie, granola",
+      "matchScore": 1,
+      "protein": 1.47,
+      "carbs": 10.005,
+      "fat": 2.64,
+      "kcal": 69.6
+     },
+     {
+      "rawLine": "Honey: 15g (~1 tbsp)",
+      "name": "Honey",
+      "grams": 15,
+      "matchedFdcId": 169640,
+      "matchedDescription": "Honey",
+      "matchScore": 1,
+      "protein": 0.045,
+      "carbs": 12.360000000000001,
+      "fat": 0,
+      "kcal": 45.6
+     }
+    ],
+    "totalProtein": 17,
+    "totalCarbs": 28,
+    "totalFat": 3,
+    "totalKcal": 207,
+    "confident": true
+   }
+  ],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 1,
+  "seen": [
+   {
+    "recipeName": "Greek Yogurt Honey Granola Cup",
+    "ingredients": [
+     {
+      "rawLine": "Nonfat Plain Greek Yogurt: 150g (~5.3 oz)",
+      "name": "Nonfat Plain Greek Yogurt",
+      "grams": 150,
+      "matchedFdcId": 330137,
+      "matchedDescription": "Yogurt, Greek, plain, nonfat",
+      "matchScore": 1,
+      "protein": 15.450000000000001,
+      "carbs": 5.46,
+      "fat": 0.5549999999999999,
+      "kcal": 91.5
+     },
+     {
+      "rawLine": "Granola: 15g (~0.5 oz)",
+      "name": "Granola",
+      "grams": 15,
+      "matchedFdcId": 2707933,
+      "matchedDescription": "Cookie, granola",
+      "matchScore": 1,
+      "protein": 1.47,
+      "carbs": 10.005,
+      "fat": 2.64,
+      "kcal": 69.6
+     },
+     {
+      "rawLine": "Honey: 15g (~1 tbsp)",
+      "name": "Honey",
+      "grams": 15,
+      "matchedFdcId": 169640,
+      "matchedDescription": "Honey",
+      "matchScore": 1,
+      "protein": 0.045,
+      "carbs": 12.360000000000001,
+      "fat": 0,
+      "kcal": 45.6
+     }
+    ],
+    "totalProtein": 17,
+    "totalCarbs": 28,
+    "totalFat": 3,
+    "totalKcal": 207,
+    "confident": true
+   }
+  ],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 701,
+   "outputTokens": 1027,
+   "costUsd": 0.011672,
+   "ms": 11143
+  }
+ },
+ "scores": [
+  {
+   "name": "Greek Yogurt Honey Granola Cup",
+   "lines": [
+    "Nonfat Plain Greek Yogurt: 150g (~5.3 oz)",
+    "Granola: 15g (~0.5 oz)",
+    "Honey: 15g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 17,
+    "carbs": 28,
+    "fat": 3,
+    "kcal": 207
+   },
+   "audit": {
+    "protein": 16.995000000000005,
+    "carbs": 27.36,
+    "fat": 3.6,
+    "kcal": 204.74999999999997
+   },
+   "auditPartial": {
+    "protein": 16.995000000000005,
+    "carbs": 27.36,
+    "fat": 3.6,
+    "kcal": 204.74999999999997
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 2,
+    "c": -2,
+    "f": -2,
+    "kcal": -18
+   },
+   "auditErr": {
+    "p": 1.9950000000000045,
+    "c": -2.6400000000000006,
+    "f": -1.4,
+    "kcal": -20.25000000000003
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Nonfat Plain Greek Yogurt: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Yogurt, Greek, plain, nonfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 15.450000000000001,
+      "carbs": 5.46,
+      "fat": 0.5549999999999999,
+      "kcal": 91.5
+     },
+     "audit": {
+      "protein": 15.450000000000001,
+      "carbs": 5.4,
+      "fat": 0.6000000000000001,
+      "kcal": 88.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Granola: 15g (~0.5 oz)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Cookie, granola",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "granola",
+     "app": {
+      "protein": 1.47,
+      "carbs": 10.005,
+      "fat": 2.64,
+      "kcal": 69.6
+     },
+     "audit": {
+      "protein": 1.5,
+      "carbs": 9.6,
+      "fat": 3,
+      "kcal": 70.64999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Honey: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.045,
+      "carbs": 12.360000000000001,
+      "fat": 0,
+      "kcal": 45.6
+     },
+     "audit": {
+      "protein": 0.045,
+      "carbs": 12.360000000000001,
+      "fat": 0,
+      "kcal": 45.6
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Greek Yogurt Honey Granola Cup",
+   "hits": []
+  },
+  {
+   "name": "Protein Chocolate Milk with Pretzels",
+   "hits": []
+  },
+  {
+   "name": "Cottage Cheese Pineapple Cup",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Greek Yogurt Honey Granola Cup",
+   "hits": 0
+  },
+  {
+   "name": "Protein Chocolate Milk with Pretzels",
+   "hits": 0
+  },
+  {
+   "name": "Cottage Cheese Pineapple Cup",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Greek Yogurt Honey Granola Cup",
+   "lines": [
+    "Nonfat Plain Greek Yogurt: 150g (~5.3 oz)",
+    "Granola: 15g (~0.5 oz)",
+    "Honey: 15g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 17,
+    "carbs": 28,
+    "fat": 3,
+    "kcal": 207
+   },
+   "audit": {
+    "protein": 16.995000000000005,
+    "carbs": 27.36,
+    "fat": 3.6,
+    "kcal": 204.74999999999997
+   },
+   "auditPartial": {
+    "protein": 16.995000000000005,
+    "carbs": 27.36,
+    "fat": 3.6,
+    "kcal": 204.74999999999997
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 2,
+    "c": -2,
+    "f": -2,
+    "kcal": -18
+   },
+   "auditErr": {
+    "p": 1.9950000000000045,
+    "c": -2.6400000000000006,
+    "f": -1.4,
+    "kcal": -20.25000000000003
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Nonfat Plain Greek Yogurt: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Yogurt, Greek, plain, nonfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 15.450000000000001,
+      "carbs": 5.46,
+      "fat": 0.5549999999999999,
+      "kcal": 91.5
+     },
+     "audit": {
+      "protein": 15.450000000000001,
+      "carbs": 5.4,
+      "fat": 0.6000000000000001,
+      "kcal": 88.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Granola: 15g (~0.5 oz)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Cookie, granola",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "granola",
+     "app": {
+      "protein": 1.47,
+      "carbs": 10.005,
+      "fat": 2.64,
+      "kcal": 69.6
+     },
+     "audit": {
+      "protein": 1.5,
+      "carbs": 9.6,
+      "fat": 3,
+      "kcal": 70.64999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Honey: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.045,
+      "carbs": 12.360000000000001,
+      "fat": 0,
+      "kcal": 45.6
+     },
+     "audit": {
+      "protein": 0.045,
+      "carbs": 12.360000000000001,
+      "fat": 0,
+      "kcal": 45.6
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Protein Chocolate Milk with Pretzels",
+   "lines": [
+    "High-Protein Chocolate Milk (e.g. Fairlife): 240ml (~1 cup)",
+    "Mini Pretzels: 10g (~0.35 oz)"
+   ],
+   "app": {
+    "protein": 0,
+    "carbs": 0,
+    "fat": 0,
+    "kcal": 0
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 0,
+    "carbs": 0,
+    "fat": 0,
+    "kcal": 0
+   },
+   "coverage": 0,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -15,
+    "c": -30,
+    "f": -5,
+    "kcal": -225
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "High-Protein Chocolate Milk (e.g. Fairlife): 240ml (~1 cup)",
+     "appGrams": null,
+     "auditGrams": null,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mini Pretzels: 10g (~0.35 oz)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [
+    "High-Protein Chocolate Milk (e.g. Fairlife): 240ml (~1 cup)"
+   ],
+   "unmatched": [
+    "Mini Pretzels: 10g (~0.35 oz)"
+   ]
+  },
+  {
+   "name": "Cottage Cheese Pineapple Cup",
+   "lines": [
+    "Low-Fat Cottage Cheese: 150g (~5.3 oz)",
+    "Pineapple Chunks: 100g (~0.7 cup)",
+    "Graham Crackers: 15g (~1 sheet)"
+   ],
+   "app": {
+    "protein": 18,
+    "carbs": 40,
+    "fat": 5,
+    "kcal": 274
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 17,
+    "carbs": 19.549999999999997,
+    "fat": 3.55,
+    "kcal": 176
+   },
+   "coverage": 0.6666666666666666,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": 3,
+    "c": 10,
+    "f": 0,
+    "kcal": 49
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Low-Fat Cottage Cheese: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Cheese, cottage, low fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cottage cheese",
+     "app": {
+      "protein": 16.5,
+      "carbs": 6.465,
+      "fat": 3.4499999999999997,
+      "kcal": 123
+     },
+     "audit": {
+      "protein": 16.5,
+      "carbs": 6.449999999999999,
+      "fat": 3.4499999999999997,
+      "kcal": 126
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pineapple Chunks: 100g (~0.7 cup)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Pineapple, frozen, chunks, sweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pineapple",
+     "app": {
+      "protein": 0.4,
+      "carbs": 22.2,
+      "fat": 0.1,
+      "kcal": 86
+     },
+     "audit": {
+      "protein": 0.5,
+      "carbs": 13.1,
+      "fat": 0.1,
+      "kcal": 50
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Graham Crackers: 15g (~1 sheet)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Graham crackers",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 1.0035,
+      "carbs": 11.649,
+      "fat": 1.5899999999999999,
+      "kcal": 64.5
+     },
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": []
+  }
+ ],
+ "clarkKent": []
+}

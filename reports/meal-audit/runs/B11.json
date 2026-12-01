@@ -4,6 +4,12 @@
  "rationale": "Built from Sam's standing target: 2,200 kcal · 160 P · 230 C · 70 F.",
  "archetype": "omnivore",
  "favoritesUsed": "",
+ "noteUsed": "",
+ "aiWallMsAt3": 0,
+ "saveBlocked": {
+  "day": [],
+  "week": []
+ },
  "effectiveRules": {
   "allergies": [],
   "intolerances": [],
@@ -23,33 +29,6 @@
    },
    "options": [
     {
-     "name": "Salmon, Eggs & Avocado Plate",
-     "source": "library",
-     "key": "t:b_salmon_eggs_avocado",
-     "lines": [
-      "Preparation: Pan-sear the salmon fillet. Scramble the whole eggs with the egg whites, toast the sourdough, and serve with sliced avocado and berries.",
-      "Atlantic Salmon: 52g (~1.8 oz)",
-      "Whole Eggs: 1 large",
-      "Liquid Egg Whites: 74g",
-      "Sourdough Bread: 2 slice(s)",
-      "Mixed Berries: 49g",
-      "Avocado: 9g"
-     ],
-     "macros": {
-      "protein": 34,
-      "carbs": 49,
-      "fat": 15,
-      "kcal": 468
-     },
-     "audit": {
-      "protein": 32.746,
-      "carbs": 47.023,
-      "fat": 16.025,
-      "kcal": 468.85999999999996
-     },
-     "hits": []
-    },
-    {
      "name": "White Fish, Egg-White Scramble & Sourdough Toast",
      "source": "library",
      "key": "t:b_white_fish_scramble_toast",
@@ -65,37 +44,65 @@
       "protein": 34,
       "carbs": 49,
       "fat": 15,
-      "kcal": 467
+      "kcal": 466
      },
      "audit": {
       "protein": 33.419000000000004,
       "carbs": 46.896,
-      "fat": 16.332,
-      "kcal": 472.5672
+      "fat": 16.252,
+      "kcal": 471.86
      },
      "hits": []
     },
     {
-     "name": "Chicken & Sweet Potato Breakfast Hash",
+     "name": "Salmon, Eggs & Avocado Plate",
      "source": "library",
-     "key": "t:b_chicken_sweet_potato_hash",
+     "key": "t:b_salmon_eggs_avocado",
      "lines": [
-      "Preparation: Dice sweet potato and pan-fry until golden. Add diced chicken breast and cook through. Season with paprika and pepper.",
-      "Chicken Breast (Raw): 133g (~4.7 oz)",
-      "Sweet Potato (Diced): 244g",
-      "Olive Oil: 2.7 tsp"
+      "Preparation: Pan-sear the salmon fillet. Scramble the whole eggs with the egg whites, toast the sourdough, and serve with berries.",
+      "Atlantic Salmon: 18g (~0.6 oz)",
+      "Whole Eggs: 1 large",
+      "Liquid Egg Whites: 163g",
+      "Sourdough Bread: 1 slice(s)",
+      "Mixed Berries: 159g",
+      "Avocado: 50g"
+     ],
+     "macros": {
+      "protein": 35,
+      "carbs": 46,
+      "fat": 16,
+      "kcal": 466
+     },
+     "audit": {
+      "protein": 33.611,
+      "carbs": 43.231,
+      "fat": 16.793999999999997,
+      "kcal": 456.42
+     },
+     "hits": []
+    },
+    {
+     "name": "Chicken, Sweet Potato & Apple Breakfast Hash",
+     "source": "library",
+     "key": "t:b_chicken_sweet_potato_apple_hash",
+     "lines": [
+      "Preparation: Dice the chicken breast, sweet potato, and apple, and cook them in a skillet with olive oil until the potato is tender.",
+      "Chicken Breast (Raw): 139g (~4.9 oz)",
+      "Sweet Potato (Raw): 146g",
+      "Apple: 142g",
+      "Olive Oil: 2.4 tsp"
      ],
      "macros": {
       "protein": 34,
       "carbs": 49,
-      "fat": 16,
-      "kcal": 473
+      "fat": 15,
+      "kcal": 467
      },
      "audit": {
-      "protein": 33.829,
-      "carbs": 49.044000000000004,
-      "fat": 15.702,
-      "kcal": 475.52000000000004
+      "protein": 34.037,
+      "carbs": 48.942,
+      "fat": 15.044,
+      "kcal": 463.44000000000005
      },
      "hits": []
     }
@@ -121,19 +128,19 @@
       "Turkey Breast: 91g (~3.2 oz)",
       "Quinoa (Dry): 62g",
       "Broccoli Florets: 150g",
-      "Olive Oil: 1.9 tsp"
+      "Olive Oil: 2.0 tsp"
      ],
      "macros": {
       "protein": 34,
       "carbs": 49,
       "fat": 15,
-      "kcal": 467
+      "kcal": 470
      },
      "audit": {
       "protein": 34.509,
       "carbs": 49.704,
-      "fat": 14.384,
-      "kcal": 456.52108
+      "fat": 14.747,
+      "kcal": 459.73
      },
      "hits": []
     },
@@ -163,29 +170,24 @@
      "hits": []
     },
     {
-     "name": "Pork Tenderloin & Bell Pepper Stir-Fry",
+     "name": "Citrus Shrimp & Quinoa Salad",
      "source": "library",
-     "key": "t:l_pork_tenderloin_peppers",
+     "key": "t:l_citrus_shrimp_quinoa",
      "lines": [
-      "Preparation: Sauté sliced pork tenderloin, bell peppers, and zucchini in a hot pan. Serve over boiled or roasted russet potatoes.",
-      "Pork Tenderloin (Raw): 131g (~4.6 oz)",
-      "Russet Potatoes (Raw): 223g",
-      "Bell Peppers (Sliced): 120g",
-      "Zucchini: 100g",
-      "Olive Oil: 2.1 tsp"
+      "Preparation: Boil quinoa and let cool. Sauté shrimp in a pan. Segment grapefruit and toss everything with chopped asparagus and olive oil.",
+      "Raw Shrimp: 119g (~4.2 oz)",
+      "Quinoa (Dry): 43g",
+      "Grapefruit: 235g",
+      "Asparagus: 100g",
+      "Olive Oil: 2.4 tsp"
      ],
      "macros": {
       "protein": 34,
       "carbs": 49,
       "fat": 15,
-      "kcal": 466
+      "kcal": 462
      },
-     "audit": {
-      "protein": 33.977000000000004,
-      "carbs": 49.324999999999996,
-      "fat": 14.931999999999999,
-      "kcal": 466.77176
-     },
+     "audit": null,
      "hits": []
     }
    ],
@@ -202,24 +204,29 @@
    },
    "options": [
     {
-     "name": "Citrus Shrimp & Quinoa Salad",
+     "name": "Pork Tenderloin & Bell Pepper Stir-Fry",
      "source": "library",
-     "key": "t:l_citrus_shrimp_quinoa",
+     "key": "t:l_pork_tenderloin_peppers",
      "lines": [
-      "Preparation: Boil quinoa and let cool. Sauté shrimp in a pan. Segment grapefruit and toss everything with chopped asparagus and olive oil.",
-      "Raw Shrimp: 119g (~4.2 oz)",
-      "Quinoa (Dry): 43g",
-      "Grapefruit: 235g",
-      "Asparagus: 100g",
-      "Olive Oil: 2.5 tsp"
+      "Preparation: Sauté sliced pork tenderloin, bell peppers, and zucchini in a hot pan. Serve over boiled or roasted russet potatoes.",
+      "Pork Tenderloin (Raw): 131g (~4.6 oz)",
+      "Russet Potatoes (Raw): 223g",
+      "Bell Peppers (Sliced): 120g",
+      "Zucchini: 100g",
+      "Olive Oil: 2.0 tsp"
      ],
      "macros": {
       "protein": 34,
       "carbs": 49,
-      "fat": 15,
-      "kcal": 463
+      "fat": 14,
+      "kcal": 461
      },
-     "audit": null,
+     "audit": {
+      "protein": 33.977000000000004,
+      "carbs": 49.324999999999996,
+      "fat": 14.468,
+      "kcal": 462.67
+     },
      "hits": []
     },
     {
@@ -237,13 +244,13 @@
       "protein": 33,
       "carbs": 49,
       "fat": 15,
-      "kcal": 466
+      "kcal": 467
      },
      "audit": {
       "protein": 33.557,
       "carbs": 49.9,
-      "fat": 14.949999999999998,
-      "kcal": 470.60643999999996
+      "fat": 15.059,
+      "kcal": 471.57
      },
      "hits": []
     },
@@ -257,19 +264,19 @@
       "Quinoa (Dry): 60g",
       "Green Cabbage (Shredded): 100g",
       "Carrots (Shredded): 50g",
-      "Olive Oil: 1.2 tsp"
+      "Olive Oil: 1.1 tsp"
      ],
      "macros": {
       "protein": 35,
       "carbs": 49,
       "fat": 15,
-      "kcal": 473
+      "kcal": 472
      },
      "audit": {
       "protein": 34.075,
       "carbs": 49.12,
-      "fat": 15.699,
-      "kcal": 467.48235999999997
+      "fat": 15.52,
+      "kcal": 465.9
      },
      "hits": []
     }
@@ -338,27 +345,28 @@
      "hits": []
     },
     {
-     "name": "Shrimp & Avocado Rice Bowl",
+     "name": "Pork Tenderloin, Sweet Potato & Pineapple",
      "source": "library",
-     "key": "t:d_shrimp_avocado_rice_bowl",
+     "key": "t:d_pork_tenderloin_sweet_potato_pineapple",
      "lines": [
-      "Preparation: Cook jasmine rice. Sauté shrimp with lime and chili flakes. Serve over rice topped with sliced avocado and steamed asparagus.",
-      "Raw Shrimp: 134g (~4.7 oz)",
-      "Jasmine Rice (Dry): 46g",
-      "Asparagus: 100g",
-      "Avocado: 83g"
+      "Preparation: Roast the pork tenderloin with cubed sweet potato and the green beans in olive oil. Slice and serve with fresh pineapple.",
+      "Pork Tenderloin (Raw): 141g (~5.0 oz)",
+      "Sweet Potato (Raw): 143g",
+      "Pineapple: 91g",
+      "Green Beans: 100g",
+      "Olive Oil: 2.0 tsp"
      ],
      "macros": {
       "protein": 34,
       "carbs": 48,
       "fat": 14,
-      "kcal": 452
+      "kcal": 458
      },
      "audit": {
-      "protein": 34.06,
-      "carbs": 47.755,
-      "fat": 13.293,
-      "kcal": 434.6
+      "protein": 33.73,
+      "carbs": 47.664,
+      "fat": 14.369,
+      "kcal": 448.23999999999995
      },
      "hits": []
     }
@@ -400,51 +408,53 @@
      "hits": []
     },
     {
-     "name": "Cantaloupe & Beef Jerky",
+     "name": "String Cheese, Beef Jerky & Apple",
      "source": "library",
-     "key": "t:s_cantaloupe_jerky",
+     "key": "t:s_string_cheese_jerky_apple",
      "lines": [
-      "Preparation: Ready-to-eat snack. Pair savory beef jerky and hard-boiled egg whites with sweet cantaloupe slices and pumpkin seeds.",
-      "Beef Jerky: 28g",
-      "Hard-Boiled Egg Whites: 90g",
-      "Cantaloupe Slices: 371g",
-      "Pumpkin Seeds: 7g"
+      "Preparation: Ready-to-eat snack pack. Pair string cheese with beef jerky, hard-boiled egg whites, pumpkin seeds, and fresh apple slices.",
+      "String Cheese: 1 stick(s)",
+      "Beef Jerky: 19g",
+      "Hard-Boiled Egg Whites: 110g",
+      "Fresh Apple: 226g",
+      "Pumpkin Seeds: 3g"
      ],
      "macros": {
-      "protein": 24,
+      "protein": 26,
       "carbs": 35,
       "fat": 12,
-      "kcal": 340
+      "kcal": 351
      },
      "audit": {
-      "protein": 24.132,
-      "carbs": 34.881,
-      "fat": 11.52,
-      "kcal": 326.87
+      "protein": 25.676000000000002,
+      "carbs": 35.041,
+      "fat": 10.822000000000001,
+      "kcal": 330.34999999999997
      },
      "hits": []
     },
     {
-     "name": "Watermelon & Casein Protein",
+     "name": "Turkey on Sourdough & Grapes",
      "source": "library",
-     "key": "t:s_watermelon_casein",
+     "key": "t:s_turkey_sourdough_grapes",
      "lines": [
-      "Preparation: Mix casein with cold water until thick. Enjoy sweet watermelon cubes and walnuts alongside.",
-      "Casein Protein: 24g",
-      "Watermelon Cubes: 417g",
-      "Raw Walnuts: 14g"
+      "Preparation: Roast the turkey breast and layer it, sliced, with mashed avocado on the sourdough. Serve with grapes.",
+      "Sourdough Bread: 1 slice(s)",
+      "Turkey Breast (Raw): 82g (~2.9 oz)",
+      "Grapes: 79g",
+      "Avocado: 53g"
      ],
      "macros": {
-      "protein": 24,
-      "carbs": 34,
+      "protein": 25,
+      "carbs": 40,
       "fat": 11,
-      "kcal": 330
+      "kcal": 359
      },
      "audit": {
-      "protein": 24.664,
-      "carbs": 38.032,
-      "fat": 10.922000000000002,
-      "kcal": 324.54
+      "protein": 24.647,
+      "carbs": 38.804,
+      "fat": 10.499,
+      "kcal": 336.73
      },
      "hits": []
     }
@@ -468,11 +478,16 @@
    "featured": {
     "protein": 158,
     "carbs": 227,
-    "fat": 69,
-    "kcal": 2162
+    "fat": 68,
+    "kcal": 2161
    },
-   "featuredAudit": null,
-   "kcalPct": -0.017272727272727273,
+   "featuredAudit": {
+    "protein": 158.10899999999998,
+    "carbs": 223.60299999999998,
+    "fat": 70.87899999999999,
+    "kcal": 2146.13
+   },
+   "kcalPct": -0.017727272727272727,
    "proteinPct": -0.0125,
    "emptyMeals": 0,
    "shortMeals": 0
@@ -493,11 +508,16 @@
     "featured": {
      "protein": 158,
      "carbs": 227,
-     "fat": 69,
-     "kcal": 2162
+     "fat": 68,
+     "kcal": 2161
     },
-    "featuredAudit": null,
-    "kcalPct": -0.017272727272727273,
+    "featuredAudit": {
+     "protein": 158.10899999999998,
+     "carbs": 223.60299999999998,
+     "fat": 70.87899999999999,
+     "kcal": 2146.13
+    },
+    "kcalPct": -0.017727272727272727,
     "proteinPct": -0.0125,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -514,17 +534,17 @@
     },
     "featured": {
      "protein": 164,
-     "carbs": 234,
-     "fat": 71,
-     "kcal": 2239
+     "carbs": 240,
+     "fat": 74,
+     "kcal": 2279
     },
     "featuredAudit": {
-     "protein": 163.462,
-     "carbs": 236.70000000000002,
-     "fat": 71.396,
-     "kcal": 2207.30944
+     "protein": 164.08800000000002,
+     "carbs": 243.20600000000002,
+     "fat": 71.10499999999999,
+     "kcal": 2247.5
     },
-    "kcalPct": 0.017727272727272727,
+    "kcalPct": 0.03590909090909091,
     "proteinPct": 0.025,
     "emptyMeals": 0,
     "shortMeals": 0
@@ -540,19 +560,19 @@
      "fats": 70
     },
     "featured": {
-     "protein": 162,
-     "carbs": 233,
-     "fat": 73,
-     "kcal": 2233
+     "protein": 164,
+     "carbs": 241,
+     "fat": 72,
+     "kcal": 2261
     },
     "featuredAudit": {
-     "protein": 163.96800000000002,
-     "carbs": 232.438,
-     "fat": 69.681,
-     "kcal": 2164.0072
+     "protein": 164.32000000000002,
+     "carbs": 235.97000000000003,
+     "fat": 67.485,
+     "kcal": 2169.46
     },
-    "kcalPct": 0.015,
-    "proteinPct": 0.0125,
+    "kcalPct": 0.02772727272727273,
+    "proteinPct": 0.025,
     "emptyMeals": 0,
     "shortMeals": 0
    },
@@ -567,19 +587,19 @@
      "fats": 70
     },
     "featured": {
-     "protein": 159,
-     "carbs": 230,
-     "fat": 72,
-     "kcal": 2198
+     "protein": 157,
+     "carbs": 227,
+     "fat": 69,
+     "kcal": 2171
     },
     "featuredAudit": {
-     "protein": 160.087,
-     "carbs": 231.284,
-     "fat": 69.84899999999999,
-     "kcal": 2164.11752
+     "protein": 157.718,
+     "carbs": 226.38799999999998,
+     "fat": 70.076,
+     "kcal": 2135.6
     },
-    "kcalPct": -0.0009090909090909091,
-    "proteinPct": -0.00625,
+    "kcalPct": -0.013181818181818182,
+    "proteinPct": -0.01875,
     "emptyMeals": 0,
     "shortMeals": 0
    },
@@ -594,19 +614,19 @@
      "fats": 70
     },
     "featured": {
-     "protein": 163,
-     "carbs": 239,
-     "fat": 72,
-     "kcal": 2259
+     "protein": 167,
+     "carbs": 240,
+     "fat": 68,
+     "kcal": 2241
     },
     "featuredAudit": {
-     "protein": 161.96599999999998,
-     "carbs": 240.952,
-     "fat": 69.857,
-     "kcal": 2231
+     "protein": 165.53199999999998,
+     "carbs": 242.73499999999999,
+     "fat": 66.265,
+     "kcal": 2211.7799999999997
     },
-    "kcalPct": 0.026818181818181817,
-    "proteinPct": 0.01875,
+    "kcalPct": 0.018636363636363635,
+    "proteinPct": 0.04375,
     "emptyMeals": 0,
     "shortMeals": 0
    },
@@ -621,19 +641,19 @@
      "fats": 70
     },
     "featured": {
-     "protein": 163,
-     "carbs": 234,
-     "fat": 70,
-     "kcal": 2220
+     "protein": 166,
+     "carbs": 245,
+     "fat": 72,
+     "kcal": 2289
     },
     "featuredAudit": {
-     "protein": 162.71547800000002,
-     "carbs": 237.20394199999998,
-     "fat": 69.18102,
-     "kcal": 2165.6359
+     "protein": 164.996,
+     "carbs": 244.149,
+     "fat": 68.969,
+     "kcal": 2224.23
     },
-    "kcalPct": 0.00909090909090909,
-    "proteinPct": 0.01875,
+    "kcalPct": 0.04045454545454545,
+    "proteinPct": 0.0375,
     "emptyMeals": 0,
     "shortMeals": 0
    },
@@ -648,19 +668,19 @@
      "fats": 70
     },
     "featured": {
-     "protein": 160,
-     "carbs": 230,
-     "fat": 71,
-     "kcal": 2195
+     "protein": 161,
+     "carbs": 239,
+     "fat": 70,
+     "kcal": 2226
     },
     "featuredAudit": {
-     "protein": 159.84400000000002,
-     "carbs": 228.01500000000001,
-     "fat": 67.41199999999999,
-     "kcal": 2118.82388
+     "protein": 159.82000000000002,
+     "carbs": 241.473,
+     "fat": 65.057,
+     "kcal": 2137.1
     },
-    "kcalPct": -0.0022727272727272726,
-    "proteinPct": 0,
+    "kcalPct": 0.011818181818181818,
+    "proteinPct": 0.00625,
     "emptyMeals": 0,
     "shortMeals": 0
    }
@@ -670,11 +690,11 @@
     "date": "2026-11-29",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_salmon_eggs_avocado",
+    "featured": "t:b_white_fish_scramble_toast",
     "options": [
-     "t:b_salmon_eggs_avocado",
      "t:b_white_fish_scramble_toast",
-     "t:b_chicken_sweet_potato_hash"
+     "t:b_salmon_eggs_avocado",
+     "t:b_chicken_sweet_potato_apple_hash"
     ]
    },
    {
@@ -685,16 +705,16 @@
     "options": [
      "t:l_turkey_quinoa_broccoli_bowl",
      "t:l_chicken_sweet_potato_asparagus",
-     "t:l_pork_tenderloin_peppers"
+     "t:l_citrus_shrimp_quinoa"
     ]
    },
    {
     "date": "2026-11-29",
     "bucket": "daily",
     "title": "Meal 3: Midday Meal 2",
-    "featured": "t:l_citrus_shrimp_quinoa",
+    "featured": "t:l_pork_tenderloin_peppers",
     "options": [
-     "t:l_citrus_shrimp_quinoa",
+     "t:l_pork_tenderloin_peppers",
      "t:l_chicken_thigh_broccoli_rice_bowl",
      "t:l_sirloin_quinoa_slaw"
     ]
@@ -707,7 +727,7 @@
     "options": [
      "t:d_salmon_mango_salsa",
      "t:d_steak_plum_salad",
-     "t:d_shrimp_avocado_rice_bowl"
+     "t:d_pork_tenderloin_sweet_potato_pineapple"
     ]
    },
    {
@@ -717,18 +737,18 @@
     "featured": "t:s_greek_yogurt",
     "options": [
      "t:s_greek_yogurt",
-     "t:s_cantaloupe_jerky",
-     "t:s_watermelon_casein"
+     "t:s_string_cheese_jerky_apple",
+     "t:s_turkey_sourdough_grapes"
     ]
    },
    {
     "date": "2026-11-30",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_cherry_oats",
+    "featured": "t:b_egg_white_black_bean_wrap",
     "options": [
-     "t:b_cherry_oats",
      "t:b_egg_white_black_bean_wrap",
+     "t:b_cherry_oats",
      "t:b_turkey_sweet_potato_skillet"
     ]
    },
@@ -773,40 +793,40 @@
     "options": [
      "t:s_greek_yogurt",
      "t:s_string_cheese_jerky_apple",
-     "t:s_cantaloupe_jerky"
+     "t:s_turkey_sourdough_grapes"
     ]
    },
    {
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_white_fish_scramble_toast",
+    "featured": "t:b_salmon_eggs_avocado",
     "options": [
-     "t:b_salmon_eggs_avocado",
      "t:b_white_fish_scramble_toast",
-     "t:b_cottage_cheese_walnut_berry_bowl"
+     "t:b_salmon_eggs_avocado",
+     "t:b_chicken_sweet_potato_hash"
     ]
    },
    {
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Meal 2: Midday Meal 1",
-    "featured": "t:l_salmon_potato_avocado_bowl",
+    "featured": "t:l_chuck_roast_sweet_potato_bowl",
     "options": [
      "t:l_turkey_quinoa_broccoli_bowl",
      "t:l_chicken_sweet_potato_asparagus",
-     "t:l_salmon_potato_avocado_bowl"
+     "t:l_chuck_roast_sweet_potato_bowl"
     ]
    },
    {
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Meal 3: Midday Meal 2",
-    "featured": "t:l_chuck_roast_sweet_potato_bowl",
+    "featured": "t:l_chicken_rice_sweet_potato_power_plate",
     "options": [
-     "t:l_chuck_roast_sweet_potato_bowl",
+     "t:l_chicken_rice_sweet_potato_power_plate",
      "t:l_turkey_apple_salad",
-     "t:l_pork_tenderloin_peppers"
+     "t:l_citrus_shrimp_quinoa"
     ]
    },
    {
@@ -817,29 +837,29 @@
     "options": [
      "t:d_salmon_mango_salsa",
      "t:d_steak_plum_salad",
-     "t:d_turkey_rice_broccoli_dinner"
+     "t:d_chicken_rice_broccoli_skillet"
     ]
    },
    {
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_watermelon_casein",
+    "featured": "t:s_turkey_sourdough_grapes",
     "options": [
      "t:s_greek_yogurt",
-     "t:s_watermelon_casein",
-     "t:s_cantaloupe_jerky"
+     "t:s_string_cheese_jerky_apple",
+     "t:s_turkey_sourdough_grapes"
     ]
    },
    {
     "date": "2026-12-02",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_chicken_sweet_potato_hash",
+    "featured": "t:b_chicken_sweet_potato_apple_hash",
     "options": [
-     "t:b_salmon_eggs_avocado",
      "t:b_white_fish_scramble_toast",
-     "t:b_chicken_sweet_potato_hash"
+     "t:b_egg_white_black_bean_wrap",
+     "t:b_chicken_sweet_potato_apple_hash"
     ]
    },
    {
@@ -850,7 +870,7 @@
     "options": [
      "t:l_turkey_quinoa_broccoli_bowl",
      "t:l_chicken_sweet_potato_asparagus",
-     "t:l_citrus_shrimp_quinoa"
+     "t:l_pork_tenderloin_peppers"
     ]
    },
    {
@@ -868,32 +888,32 @@
     "date": "2026-12-02",
     "bucket": "daily",
     "title": "Meal 4: Dinner & Recovery",
-    "featured": "t:d_shrimp_avocado_rice_bowl",
+    "featured": "t:d_pork_tenderloin_sweet_potato_pineapple",
     "options": [
      "t:d_chicken_pineapple_broccoli",
      "t:d_salmon_mango_salsa",
-     "t:d_shrimp_avocado_rice_bowl"
+     "t:d_pork_tenderloin_sweet_potato_pineapple"
     ]
    },
    {
     "date": "2026-12-02",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_cantaloupe_jerky",
+    "featured": "t:s_greek_yogurt",
     "options": [
      "t:s_greek_yogurt",
-     "t:s_cantaloupe_jerky",
-     "t:s_watermelon_casein"
+     "t:s_string_cheese_jerky_apple",
+     "t:s_turkey_sourdough_grapes"
     ]
    },
    {
     "date": "2026-12-03",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_egg_white_black_bean_wrap",
+    "featured": "t:b_cherry_oats",
     "options": [
      "t:b_cherry_oats",
-     "t:b_egg_white_black_bean_wrap",
+     "t:b_white_fish_scramble_toast",
      "t:b_turkey_sweet_potato_skillet"
     ]
    },
@@ -927,40 +947,40 @@
     "options": [
      "t:d_pork_tenderloin_rice_skillet",
      "t:d_steak_plum_salad",
-     "t:d_chicken_rice_broccoli_skillet"
+     "t:d_shrimp_avocado_rice_bowl"
     ]
    },
    {
     "date": "2026-12-03",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_greek_yogurt",
+    "featured": "t:s_string_cheese_jerky_apple",
     "options": [
      "t:s_greek_yogurt",
      "t:s_string_cheese_jerky_apple",
-     "t:s_cantaloupe_jerky"
+     "t:s_turkey_sourdough_grapes"
     ]
    },
    {
     "date": "2026-12-04",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_cottage_cheese_walnut_berry_bowl",
+    "featured": "t:b_chicken_sweet_potato_hash",
     "options": [
      "t:b_salmon_eggs_avocado",
      "t:b_white_fish_scramble_toast",
-     "t:b_cottage_cheese_walnut_berry_bowl"
+     "t:b_chicken_sweet_potato_hash"
     ]
    },
    {
     "date": "2026-12-04",
     "bucket": "daily",
     "title": "Meal 2: Midday Meal 1",
-    "featured": "t:l_pork_tenderloin_peppers",
+    "featured": "t:l_chicken_sweet_potato_asparagus",
     "options": [
      "t:l_turkey_quinoa_broccoli_bowl",
      "t:l_chicken_sweet_potato_asparagus",
-     "t:l_pork_tenderloin_peppers"
+     "t:l_chuck_roast_sweet_potato_bowl"
     ]
    },
    {
@@ -969,9 +989,9 @@
     "title": "Meal 3: Midday Meal 2",
     "featured": "t:l_turkey_apple_salad",
     "options": [
-     "t:l_salmon_potato_avocado_bowl",
-     "t:l_chuck_roast_sweet_potato_bowl",
-     "t:l_turkey_apple_salad"
+     "t:l_chicken_rice_sweet_potato_power_plate",
+     "t:l_turkey_apple_salad",
+     "t:l_pork_tenderloin_peppers"
     ]
    },
    {
@@ -989,44 +1009,44 @@
     "date": "2026-12-04",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_watermelon_casein",
+    "featured": "t:s_turkey_sourdough_grapes",
     "options": [
      "t:s_greek_yogurt",
-     "t:s_watermelon_casein",
-     "t:s_cantaloupe_jerky"
+     "t:s_string_cheese_jerky_apple",
+     "t:s_turkey_sourdough_grapes"
     ]
    },
    {
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_salmon_eggs_avocado",
+    "featured": "t:b_egg_white_black_bean_wrap",
     "options": [
-     "t:b_salmon_eggs_avocado",
+     "t:b_egg_white_black_bean_wrap",
      "t:b_white_fish_scramble_toast",
-     "t:b_chicken_sweet_potato_hash"
+     "t:b_chicken_sweet_potato_apple_hash"
     ]
    },
    {
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Meal 2: Midday Meal 1",
-    "featured": "t:l_shrimp_rice_broccoli_bowl",
+    "featured": "t:l_sirloin_quinoa_slaw",
     "options": [
      "t:l_turkey_quinoa_broccoli_bowl",
      "t:l_chicken_sweet_potato_asparagus",
-     "t:l_shrimp_rice_broccoli_bowl"
+     "t:l_sirloin_quinoa_slaw"
     ]
    },
    {
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Meal 3: Midday Meal 2",
-    "featured": "t:l_sirloin_quinoa_slaw",
+    "featured": "t:l_shrimp_rice_broccoli_bowl",
     "options": [
      "t:l_chicken_thigh_broccoli_rice_bowl",
-     "t:l_sirloin_quinoa_slaw",
-     "t:l_citrus_shrimp_quinoa"
+     "t:l_shrimp_rice_broccoli_bowl",
+     "t:l_beef_black_bean_wrap"
     ]
    },
    {
@@ -1037,22 +1057,22 @@
     "options": [
      "t:d_steak_plum_salad",
      "t:d_salmon_mango_salsa",
-     "t:d_shrimp_avocado_rice_bowl"
+     "t:d_pork_tenderloin_sweet_potato_pineapple"
     ]
    },
    {
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_cantaloupe_jerky",
+    "featured": "t:s_rice_cakes_banana_whey",
     "options": [
+     "t:s_rice_cakes_banana_whey",
      "t:s_greek_yogurt",
-     "t:s_cantaloupe_jerky",
-     "t:s_watermelon_casein"
+     "t:s_string_cheese_jerky_apple"
     ]
    }
   ],
-  "distinctFeatured": 29,
+  "distinctFeatured": 28,
   "featuredSlots": 35,
   "maxSameFeatured": 2,
   "distinctOffered": 32,
@@ -1068,7 +1088,7 @@
   "mismatches": []
  },
  "weekGrocery": {
-  "items": 53,
+  "items": 52,
   "unstructured": [],
   "splitUnstructured": [],
   "mismatches": []
@@ -1076,20 +1096,45 @@
  "clarkKent": [],
  "youthWording": [],
  "usage": {
-  "calls": 1,
-  "inputTokens": 3322,
-  "outputTokens": 7121,
-  "costUsd": 0.077854,
-  "ms": 63796
+  "calls": 7,
+  "inputTokens": 8260,
+  "outputTokens": 15485,
+  "costUsd": 0.17137000000000002,
+  "ms": 160510
  },
- "ms": 65509,
+ "ms": 173013,
  "allergyRebuild": {
   "daysChanged": 7,
-  "removed": 39,
-  "replaced": 25,
-  "emptyBefore": 0,
-  "aiTried": [],
-  "stillEmpty": 0,
+  "removed": 45,
+  "replaced": 24,
+  "emptyBefore": 7,
+  "aiTried": [
+   {
+    "key": "2026-11-29|daily|snack",
+    "got": 0
+   },
+   {
+    "key": "2026-11-30|daily|snack",
+    "got": 0
+   },
+   {
+    "key": "2026-12-01|daily|snack",
+    "got": 1
+   },
+   {
+    "key": "2026-12-02|daily|snack",
+    "got": 1
+   },
+   {
+    "key": "2026-12-03|daily|snack",
+    "got": 0
+   },
+   {
+    "key": "2026-12-04|daily|snack",
+    "got": 0
+   }
+  ],
+  "stillEmpty": 5,
   "safeDays": 7,
   "unsafeDays": [],
   "remainingViolations": []
@@ -1098,41 +1143,37 @@
   "options": [
    {
     "index": 0,
-    "realDish": 5,
-    "portions": 3,
+    "realDish": 4,
+    "portions": 4,
     "appetizing": 4,
-    "slotFit": 3,
-    "overall": 3,
+    "slotFit": 4,
+    "overall": 4,
     "issues": [
      {
-      "severity": "HIGH",
-      "text": "Sourdough bread (gluten) conflicts with client's saved gluten allergy."
-     },
-     {
-      "severity": "LOW",
-      "text": "9g avocado is too small to register as a meaningful component."
+      "severity": "MEDIUM",
+      "text": "Sourdough contains gluten, a listed allergen to be saved later—flag for future weeks."
      }
     ]
    },
    {
     "index": 1,
-    "realDish": 3,
-    "portions": 5,
+    "realDish": 2,
+    "portions": 2,
     "appetizing": 3,
     "slotFit": 3,
-    "overall": 3,
+    "overall": 2,
     "issues": [
      {
       "severity": "HIGH",
-      "text": "Sourdough bread (gluten) conflicts with client's saved gluten allergy."
+      "text": "Salmon portion (18g raw) is negligible, barely a garnish rather than a protein source."
      },
      {
       "severity": "MEDIUM",
-      "text": "Egg whites only (no yolk/fat) makes the scramble bland and macro-math style."
+      "text": "163g liquid egg whites (~6 egg whites) is excessive for one plate and unbalances the dish."
      },
      {
-      "severity": "LOW",
-      "text": "Cod is an unconventional breakfast protein."
+      "severity": "MEDIUM",
+      "text": "Sourdough contains gluten, a listed allergen to be saved later."
      }
     ]
    },
@@ -1141,36 +1182,18 @@
     "realDish": 4,
     "portions": 4,
     "appetizing": 4,
-    "slotFit": 4,
+    "slotFit": 3,
     "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "No egg/dairy component, feels more like a lunch dish than breakfast."
-     },
-     {
-      "severity": "LOW",
-      "text": "244g sweet potato is a fairly large single-meal portion."
+      "text": "Chicken breast at breakfast is unconventional, though nutritionally fine."
      }
     ]
    },
    {
     "index": 3,
     "realDish": 5,
-    "portions": 5,
-    "appetizing": 4,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "Could use a sauce or seasoning beyond oil for more flavor."
-     }
-    ]
-   },
-   {
-    "index": 4,
-    "realDish": 5,
     "portions": 4,
     "appetizing": 4,
     "slotFit": 5,
@@ -1178,178 +1201,166 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "244g raw sweet potato is a bit large for one plate."
+      "text": "No sauce/seasoning mentioned beyond olive oil; could be bland."
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "244g raw sweet potato is a large single-sitting starch portion."
+     },
+     {
+      "severity": "LOW",
+      "text": "No seasoning or sauce specified, risk of blandness."
      }
     ]
    },
    {
     "index": 5,
     "realDish": 4,
-    "portions": 4,
+    "portions": 3,
     "appetizing": 4,
     "slotFit": 4,
     "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "Stir-fry served over boiled potatoes is an unusual pairing; rice would be more typical."
+      "text": "235g grapefruit is a large citrus portion for a side salad."
      }
     ]
    },
    {
     "index": 6,
     "realDish": 4,
-    "portions": 3,
-    "appetizing": 4,
+    "portions": 4,
+    "appetizing": 3,
     "slotFit": 4,
     "overall": 4,
     "issues": [
      {
-      "severity": "MEDIUM",
-      "text": "235g grapefruit (nearly a whole fruit) is a large portion for a single salad."
+      "severity": "LOW",
+      "text": "No sauce or seasoning described for the stir-fry, likely bland."
      }
     ]
    },
    {
     "index": 7,
     "realDish": 5,
-    "portions": 5,
+    "portions": 4,
     "appetizing": 4,
     "slotFit": 5,
-    "overall": 5,
-    "issues": []
-   },
-   {
-    "index": 8,
-    "realDish": 4,
-    "portions": 5,
-    "appetizing": 4,
-    "slotFit": 4,
     "overall": 4,
     "issues": [
      {
       "severity": "LOW",
-      "text": "Vinegar mentioned in prep but not listed as an ingredient."
+      "text": "Could use a sauce (e.g., soy or teriyaki) for more flavor."
      }
     ]
+   },
+   {
+    "index": 8,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
    },
    {
     "index": 9,
     "realDish": 3,
     "portions": 3,
-    "appetizing": 3,
+    "appetizing": 4,
     "slotFit": 3,
     "overall": 3,
     "issues": [
      {
       "severity": "MEDIUM",
-      "text": "Combining salmon with a separate 'shrimp booster' feels like forced macro-filling rather than a coherent dish."
+      "text": "Adding a 'Raw Shrimp Booster' to a salmon dish is an odd, non-coherent combination."
      },
      {
       "severity": "LOW",
-      "text": "Zucchini side has no seasoning or cooking method described."
-     },
-     {
-      "severity": "LOW",
-      "text": "Red onion mentioned in prep but missing from ingredient list."
+      "text": "Rice portion (39g dry) is small relative to the stated high-carb target."
      }
     ]
    },
    {
     "index": 10,
-    "realDish": 3,
-    "portions": 3,
-    "appetizing": 3,
-    "slotFit": 3,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "No dressing, oil, or vinegar for the spinach-plum salad, likely bland."
-     },
-     {
-      "severity": "LOW",
-      "text": "Potato preparation/seasoning not specified."
-     },
-     {
-      "severity": "LOW",
-      "text": "Plum with steak is an unusual flavor pairing that may not appeal to all."
-     }
-    ]
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
    },
    {
     "index": 11,
-    "realDish": 5,
+    "realDish": 4,
     "portions": 4,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "83g avocado is slightly generous but still reasonable."
-     }
-    ]
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
    },
    {
     "index": 12,
     "realDish": 4,
-    "portions": 4,
+    "portions": 3,
     "appetizing": 4,
-    "slotFit": 3,
-    "overall": 2,
+    "slotFit": 4,
+    "overall": 3,
     "issues": [
      {
       "severity": "HIGH",
-      "text": "Greek yogurt (dairy) conflicts with client's saved dairy allergy."
-     },
-     {
-      "severity": "HIGH",
-      "text": "Raw almonds (tree nut) conflict with client's saved tree nut allergy."
+      "text": "Contains dairy (Greek yogurt) and tree nuts (almonds), both allergens the client will be saving."
      },
      {
       "severity": "LOW",
-      "text": "Whey mentioned in prep but not listed as an ingredient."
+      "text": "185g berries is a bit large for a snack portion."
      }
     ]
    },
    {
     "index": 13,
     "realDish": 3,
-    "portions": 3,
+    "portions": 2,
     "appetizing": 3,
     "slotFit": 3,
     "overall": 3,
     "issues": [
      {
-      "severity": "MEDIUM",
-      "text": "371g cantaloupe is an excessive portion for a snack."
+      "severity": "HIGH",
+      "text": "String cheese introduces dairy, an allergen to be saved later."
      },
      {
-      "severity": "LOW",
-      "text": "Mixing savory jerky/egg whites with sweet melon is an unconventional, less cohesive snack."
+      "severity": "MEDIUM",
+      "text": "110g egg whites plus cheese, jerky, and 226g apple make this an oversized snack."
      }
     ]
    },
    {
     "index": 14,
-    "realDish": 3,
+    "realDish": 4,
     "portions": 3,
-    "appetizing": 3,
-    "slotFit": 3,
-    "overall": 2,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 3,
     "issues": [
      {
-      "severity": "HIGH",
-      "text": "Casein protein is dairy-based, conflicting with client's saved dairy allergy."
-     },
-     {
-      "severity": "HIGH",
-      "text": "Walnuts are tree nuts, conflicting with client's saved tree nut allergy."
-     },
-     {
       "severity": "MEDIUM",
-      "text": "417g watermelon is an excessive portion for a single snack."
+      "text": "Sourdough bread contains gluten, a listed allergen to be saved later."
+     },
+     {
+      "severity": "LOW",
+      "text": "82g raw turkey breast is a fairly large protein portion for a snack."
      }
     ]
    }

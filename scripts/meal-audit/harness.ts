@@ -120,6 +120,23 @@ export async function main(args: string[]): Promise<number> {
     }
   }
 
+  if (part === "probe") {
+    // the app's own verifier on 30 common ingredient lines (read-only, no model calls): what each line is matched to and priced at
+    const { PROBE_LINES } = await import("./probe-lines");
+    const { verifyMealOption } = await import("@/lib/meal-option-verification");
+    const { newCaseDb } = await import("./slot-audit");
+    const { fakeSupabase } = await import("./fake-db");
+    const supa = fakeSupabase(newCaseDb("a0d17000-0000-4000-9000-00000000fffe", null), COACH_ID);
+    const lines: string[] = [];
+    for (const line of PROBE_LINES) {
+      const v = await verifyMealOption(supa, { recipeName: "probe", ingredients: [line] });
+      const l = v.ingredients[0];
+      lines.push(`${line.padEnd(45)} -> ${l.matchedDescription ?? (l.grams == null ? "UNPARSED" : l.minor ? "minor, unpriced" : "NO MATCH")}${l.kcal != null ? `  ${Math.round(l.protein ?? 0)}P ${Math.round(l.carbs ?? 0)}C ${Math.round(l.fat ?? 0)}F ${Math.round(l.kcal)} kcal for the line` : ""}`);
+    }
+    writeFileSync(path.join(outDir, "match-probe.txt"), lines.join("\n") + "\n");
+    console.log(lines.join("\n"));
+  }
+
   if (part === "rescore") {
     // re-scores the saved Part A runs with the current checks (no model calls)
     for (const f of readdirSync(outDir).filter((x) => /^A\d\d(-r\d)?\.json$/.test(x))) {
