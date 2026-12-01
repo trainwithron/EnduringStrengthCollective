@@ -180,7 +180,9 @@ const PROBE_PASSES = new Set([
 // (Dec 1 policy) tamari is not always wheat-free: it is gluten unless a gluten-free label sits on it, it is its part's only food, and the line passes the relaxation gate.
 // These safe-file lines name unlabelled tamari (or a choice beside it), so they are blocked on purpose and left out of the pass rates.
 const TAMARI_BLOCKED_ON_PURPOSE = new Set(["GF tamari or coconut aminos", "Tamari or coconut aminos: 1 tbsp", "Tamari: 1 tbsp", "Beef stir-fry with tamari and rice"]);
-const onPurpose = (l: string) => TAMARI_BLOCKED_ON_PURPOSE.has(l);
+// (Dec 1, round 8) "breading" is a gluten word, and "no X" is never read as absent, so this safe line is blocked on purpose too.
+const BREADING_BLOCKED_ON_PURPOSE = new Set(["Chicken breast, no breading"]);
+const onPurpose = (l: string) => TAMARI_BLOCKED_ON_PURPOSE.has(l) || BREADING_BLOCKED_ON_PURPOSE.has(l);
 const rated = (lines: string[]) => lines.filter((l) => !onPurpose(l));
 
 describe("part-based labels: every line of the reviewer's three probe files", () => {
