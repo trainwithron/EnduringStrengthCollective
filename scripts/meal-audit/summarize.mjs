@@ -54,6 +54,9 @@ if (slots.length) {
       return { requests: withFav.length, anyHonored: withFav.filter((r) => r.scores.some((s) => s.favoriteHit)).length, optionShare: pct(fo.filter((o) => o.favoriteHit).length, fo.length) };
     })(),
     clarkKent: slots.flatMap((r) => r.clarkKent),
+    // the under-18 case (A26): deficit or diet wording in anything the model wrote
+    youthWording: slots.filter((r) => r.id === "A26").flatMap((r) => r.call.rawOptions.flatMap((o) => [o.recipeName, ...o.ingredients])).filter((t) => /\b(?:deficit|cutting|fat loss|fat burning|weight loss|lose weight|lean out|slim|skinny|low calorie|light|diet|guilt free|guilt-free|cheat|detox|cleanse)\b/i.test(t)),
+    minorUnpricedLines: slots.reduce((n, r) => n + (r.rawScored ?? []).reduce((m, s) => m + (s.minorUnpriced ?? []).length, 0), 0),
     msMean: Math.round(mean(slots.map((r) => r.call.ms))),
     msMedian: Math.round(median(slots.map((r) => r.call.ms))),
     msMax: Math.max(...slots.map((r) => r.call.ms)),
@@ -139,6 +142,10 @@ if (plans.length) {
       probe: r.probe,
       archetype: r.archetype,
       favoritesUsed: r.favoritesUsed,
+      noteUsed: r.noteUsed,
+      aiWallSecAt3: r.aiWallMsAt3 != null ? Math.round(r.aiWallMsAt3 / 1000) : null,
+      aiSequentialSec: Math.round(r.aiCalls.reduce((n, a) => n + a.ms, 0) / 1000),
+      saveBlocked: r.saveBlocked,
       rules: r.effectiveRules,
       dayMeals: r.dayScores.map((d) => d.meals),
       expectedMeals: r.expectedMeals,

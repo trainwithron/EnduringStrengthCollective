@@ -33,234 +33,369 @@
  },
  "call": {
   "status": 200,
-  "ms": 47683,
+  "ms": 48309,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Herb-Roasted Chicken Breast with Cheddar, Broccoli & Sweet Potato",
+    "recipeName": "Herb-Grilled Chicken Breast with Broccoli and Sweet Potato",
     "ingredients": [
-     "Chicken Breast (raw): 220g (~7.8 oz)",
-     "Cheddar Cheese: 30g (~1.1 oz)",
-     "Olive Oil: 15g (~1 tbsp)",
-     "Broccoli: 150g (~5.3 oz)",
-     "Sweet Potato: 60g (~2.1 oz)"
+     "Chicken Breast (raw, skinless): 250g (~8.8 oz)",
+     "Olive Oil: 20g (~1.5 tbsp)",
+     "Cheddar Cheese: 20g (~0.7 oz)",
+     "Broccoli (cooked): 100g (~3.5 oz)",
+     "Sweet Potato (cooked): 50g (~1.8 oz)"
     ]
    },
    {
-    "recipeName": "Pan-Seared Sirloin Steak with Eggs, Asparagus & Quinoa",
+    "recipeName": "Buttered Pork Tenderloin with Quinoa and Green Beans",
     "ingredients": [
-     "Beef Top Sirloin Steak (raw): 220g (~7.8 oz)",
-     "Eggs: 2 large (~100g)",
-     "Butter: 10g (~2 tsp)",
-     "Asparagus: 150g (~5.3 oz)",
-     "Cooked Quinoa: 70g (~2.5 oz)"
+     "Pork Tenderloin (raw): 250g (~8.8 oz)",
+     "Butter: 18g (~1.5 tbsp)",
+     "Quinoa (cooked): 40g (~1.4 oz)",
+     "Green Beans (cooked): 150g (~5.3 oz)",
+     "Olive Oil: 5g (~1 tsp)"
     ]
    },
    {
-    "recipeName": "Turkey Meatballs with Marinara, Parmesan & Zucchini Noodles",
+    "recipeName": "Turkey Burger Bowl with Avocado, Bell Pepper and Corn",
     "ingredients": [
-     "Ground Turkey (93% lean, raw): 230g (~8.1 oz)",
-     "Parmesan Cheese: 20g (~0.7 oz)",
-     "Marinara Sauce: 100g (~3.5 oz)",
-     "Zucchini Noodles: 200g (~7.1 oz)"
+     "Ground Turkey 93% Lean (raw): 300g (~10.6 oz)",
+     "Avocado: 40g (~1.4 oz)",
+     "Red Bell Pepper (raw): 150g (~5.3 oz)",
+     "Corn (cooked): 50g (~1.8 oz)"
     ]
    }
   ],
   "rawTexts": [
    {
-    "status": "truncated",
-    "outputTokens": 2048,
-    "text": "[blocks thinking:0]\n"
-   },
-   {
     "status": "ok",
-    "outputTokens": 2354,
-    "text": "[blocks thinking:0,text:983]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Herb-Roasted Chicken Breast with Cheddar, Broccoli & Sweet Potato\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 220g (~7.8 oz)\",\n        \"Cheddar Cheese: 30g (~1.1 oz)\",\n        \"Olive Oil: 15g (~1 tbsp)\",\n        \"Broccoli: 150g (~5.3 oz)\",\n        \"Sweet Potato: 60g (~2.1 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Pan-Seared Sirloin Steak with Eggs, Asparagus & Quinoa\",\n      \"ingredients\": [\n        \"Beef Top Sirloin Steak (raw): 220g (~7.8 oz)\",\n        \"Eggs: 2 large (~100g)\",\n        \"Butter: 10g (~2 tsp)\",\n        \"Asparagus: 150g (~5.3 oz)\",\n        \"Cooked Quinoa: 70g (~2.5 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey Meatballs with Marinara, Parmesan & Zucchini Noodles\",\n      \"ingredients\": [\n        \"Ground Turkey (93% lean, raw): 230g (~8.1 oz)\",\n        \"Parmesan Cheese: 20g (~0.7 oz)\",\n        \"Marinara Sauce: 100g (~3.5 oz)\",\n        \"Zucchini Noodles: 200g (~7.1 oz)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 4266,
+    "text": "[blocks thinking:0,text:1003]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Herb-Grilled Chicken Breast with Broccoli and Sweet Potato\",\n      \"ingredients\": [\n        \"Chicken Breast (raw, skinless): 250g (~8.8 oz)\",\n        \"Olive Oil: 20g (~1.5 tbsp)\",\n        \"Cheddar Cheese: 20g (~0.7 oz)\",\n        \"Broccoli (cooked): 100g (~3.5 oz)\",\n        \"Sweet Potato (cooked): 50g (~1.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Buttered Pork Tenderloin with Quinoa and Green Beans\",\n      \"ingredients\": [\n        \"Pork Tenderloin (raw): 250g (~8.8 oz)\",\n        \"Butter: 18g (~1.5 tbsp)\",\n        \"Quinoa (cooked): 40g (~1.4 oz)\",\n        \"Green Beans (cooked): 150g (~5.3 oz)\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey Burger Bowl with Avocado, Bell Pepper and Corn\",\n      \"ingredients\": [\n        \"Ground Turkey 93% Lean (raw): 300g (~10.6 oz)\",\n        \"Avocado: 40g (~1.4 oz)\",\n        \"Red Bell Pepper (raw): 150g (~5.3 oz)\",\n        \"Corn (cooked): 50g (~1.8 oz)\"\n      ]\n    }\n  ]\n}"
    }
   ],
   "serverOptions": [
    {
-    "recipeName": "Herb-Roasted Chicken Breast with Cheddar, Broccoli & Sweet Potato",
+    "recipeName": "Herb-Grilled Chicken Breast with Broccoli and Sweet Potato",
     "ingredients": [
      {
-      "rawLine": "Chicken Breast (raw): 220g (~7.8 oz)",
-      "name": "Chicken Breast (raw)",
-      "grams": 220,
+      "rawLine": "Chicken Breast (raw, skinless): 250g (~8.8 oz)",
+      "name": "Chicken Breast (raw, skinless)",
+      "grams": 250,
       "matchedFdcId": 2646170,
       "matchedDescription": "Chicken, breast, boneless, skinless, raw",
       "matchScore": 1,
-      "protein": 49.555,
+      "protein": 56.3125,
       "carbs": 0,
-      "fat": 4.2548,
-      "kcal": 246.8444
+      "fat": 4.835,
+      "kcal": 280.505
      },
      {
-      "rawLine": "Cheddar Cheese: 30g (~1.1 oz)",
-      "name": "Cheddar Cheese",
-      "grams": 30,
-      "matchedFdcId": 328637,
-      "matchedDescription": "Cheese, cheddar",
-      "matchScore": 1,
-      "protein": 6.99,
-      "carbs": 0.732,
-      "fat": 10.2,
-      "kcal": 122.39999999999999
-     },
-     {
-      "rawLine": "Olive Oil: 15g (~1 tbsp)",
+      "rawLine": "Olive Oil: 20g (~1.5 tbsp)",
       "name": "Olive Oil",
-      "grams": 15,
+      "grams": 20,
       "matchedFdcId": 2710186,
       "matchedDescription": "Olive oil",
       "matchScore": 1,
       "protein": 0,
       "carbs": 0,
-      "fat": 15,
-      "kcal": 135
+      "fat": 20,
+      "kcal": 180
      },
      {
-      "rawLine": "Broccoli: 150g (~5.3 oz)",
-      "name": "Broccoli",
-      "grams": 150,
-      "matchedFdcId": 170379,
-      "matchedDescription": "Broccoli, raw",
+      "rawLine": "Cheddar Cheese: 20g (~0.7 oz)",
+      "name": "Cheddar Cheese",
+      "grams": 20,
+      "matchedFdcId": 2705709,
+      "matchedDescription": "Cheese, Cheddar",
       "matchScore": 1,
-      "protein": 4.2299999999999995,
-      "carbs": 9.959999999999999,
-      "fat": 0.5549999999999999,
-      "kcal": 51
+      "protein": 4.66,
+      "carbs": 0.488,
+      "fat": 6.800000000000001,
+      "kcal": 81.80000000000001
      },
      {
-      "rawLine": "Sweet Potato: 60g (~2.1 oz)",
-      "name": "Sweet Potato",
-      "grams": 60,
-      "matchedFdcId": 169303,
-      "matchedDescription": "Sweet potato leaves, raw",
+      "rawLine": "Broccoli (cooked): 100g (~3.5 oz)",
+      "name": "Broccoli (cooked)",
+      "grams": 100,
+      "matchedFdcId": 2709645,
+      "matchedDescription": "Broccoli, fresh, cooked, no added fat",
       "matchScore": 1,
-      "protein": 1.494,
-      "carbs": 5.292,
-      "fat": 0.306,
-      "kcal": 25.2
+      "protein": 2.67,
+      "carbs": 6.51,
+      "fat": 0.35,
+      "kcal": 41
+     },
+     {
+      "rawLine": "Sweet Potato (cooked): 50g (~1.8 oz)",
+      "name": "Sweet Potato (cooked)",
+      "grams": 50,
+      "matchedFdcId": 2710794,
+      "matchedDescription": "Sweet potato, cooked, as ingredient",
+      "matchScore": 1,
+      "protein": 0.825,
+      "carbs": 9.025,
+      "fat": 0.2,
+      "kcal": 41
      }
     ],
-    "totalProtein": 62,
+    "totalProtein": 64,
     "totalCarbs": 16,
-    "totalFat": 30,
-    "totalKcal": 580,
+    "totalFat": 32,
+    "totalKcal": 624,
+    "confident": true
+   },
+   {
+    "recipeName": "Buttered Pork Tenderloin with Quinoa and Green Beans",
+    "ingredients": [
+     {
+      "rawLine": "Pork Tenderloin (raw): 250g (~8.8 oz)",
+      "name": "Pork Tenderloin (raw)",
+      "grams": 250,
+      "matchedFdcId": 168249,
+      "matchedDescription": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+      "matchScore": 1,
+      "protein": 52.375,
+      "carbs": 0,
+      "fat": 5.425,
+      "kcal": 272.5
+     },
+     {
+      "rawLine": "Butter: 18g (~1.5 tbsp)",
+      "name": "Butter",
+      "grams": 18,
+      "matchedFdcId": 173430,
+      "matchedDescription": "Butter, without salt",
+      "matchScore": 1,
+      "protein": 0.153,
+      "carbs": 0.010799999999999999,
+      "fat": 14.5998,
+      "kcal": 129.06
+     },
+     {
+      "rawLine": "Quinoa (cooked): 40g (~1.4 oz)",
+      "name": "Quinoa (cooked)",
+      "grams": 40,
+      "matchedFdcId": 168917,
+      "matchedDescription": "Quinoa, cooked",
+      "matchScore": 1,
+      "protein": 1.7600000000000002,
+      "carbs": 8.520000000000001,
+      "fat": 0.768,
+      "kcal": 48
+     },
+     {
+      "rawLine": "Green Beans (cooked): 150g (~5.3 oz)",
+      "name": "Green Beans (cooked)",
+      "grams": 150,
+      "matchedFdcId": 2709852,
+      "matchedDescription": "Green beans, fresh, cooked, no added fat",
+      "matchScore": 1,
+      "protein": 3.0749999999999997,
+      "carbs": 11.55,
+      "fat": 0.43499999999999994,
+      "kcal": 63
+     },
+     {
+      "rawLine": "Olive Oil: 5g (~1 tsp)",
+      "name": "Olive Oil",
+      "grams": 5,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     }
+    ],
+    "totalProtein": 57,
+    "totalCarbs": 20,
+    "totalFat": 26,
+    "totalKcal": 558,
     "confident": true
    }
   ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 0,
-  "droppedUnverified": 2,
+  "droppedForMacros": 1,
+  "droppedUnverified": 0,
   "seen": [
    {
-    "recipeName": "Herb-Roasted Chicken Breast with Cheddar, Broccoli & Sweet Potato",
+    "recipeName": "Herb-Grilled Chicken Breast with Broccoli and Sweet Potato",
     "ingredients": [
      {
-      "rawLine": "Chicken Breast (raw): 220g (~7.8 oz)",
-      "name": "Chicken Breast (raw)",
-      "grams": 220,
+      "rawLine": "Chicken Breast (raw, skinless): 250g (~8.8 oz)",
+      "name": "Chicken Breast (raw, skinless)",
+      "grams": 250,
       "matchedFdcId": 2646170,
       "matchedDescription": "Chicken, breast, boneless, skinless, raw",
       "matchScore": 1,
-      "protein": 49.555,
+      "protein": 56.3125,
       "carbs": 0,
-      "fat": 4.2548,
-      "kcal": 246.8444
+      "fat": 4.835,
+      "kcal": 280.505
      },
      {
-      "rawLine": "Cheddar Cheese: 30g (~1.1 oz)",
-      "name": "Cheddar Cheese",
-      "grams": 30,
-      "matchedFdcId": 328637,
-      "matchedDescription": "Cheese, cheddar",
-      "matchScore": 1,
-      "protein": 6.99,
-      "carbs": 0.732,
-      "fat": 10.2,
-      "kcal": 122.39999999999999
-     },
-     {
-      "rawLine": "Olive Oil: 15g (~1 tbsp)",
+      "rawLine": "Olive Oil: 20g (~1.5 tbsp)",
       "name": "Olive Oil",
-      "grams": 15,
+      "grams": 20,
       "matchedFdcId": 2710186,
       "matchedDescription": "Olive oil",
       "matchScore": 1,
       "protein": 0,
       "carbs": 0,
-      "fat": 15,
-      "kcal": 135
+      "fat": 20,
+      "kcal": 180
      },
      {
-      "rawLine": "Broccoli: 150g (~5.3 oz)",
-      "name": "Broccoli",
-      "grams": 150,
-      "matchedFdcId": 170379,
-      "matchedDescription": "Broccoli, raw",
+      "rawLine": "Cheddar Cheese: 20g (~0.7 oz)",
+      "name": "Cheddar Cheese",
+      "grams": 20,
+      "matchedFdcId": 2705709,
+      "matchedDescription": "Cheese, Cheddar",
       "matchScore": 1,
-      "protein": 4.2299999999999995,
-      "carbs": 9.959999999999999,
-      "fat": 0.5549999999999999,
-      "kcal": 51
+      "protein": 4.66,
+      "carbs": 0.488,
+      "fat": 6.800000000000001,
+      "kcal": 81.80000000000001
      },
      {
-      "rawLine": "Sweet Potato: 60g (~2.1 oz)",
-      "name": "Sweet Potato",
-      "grams": 60,
-      "matchedFdcId": 169303,
-      "matchedDescription": "Sweet potato leaves, raw",
+      "rawLine": "Broccoli (cooked): 100g (~3.5 oz)",
+      "name": "Broccoli (cooked)",
+      "grams": 100,
+      "matchedFdcId": 2709645,
+      "matchedDescription": "Broccoli, fresh, cooked, no added fat",
       "matchScore": 1,
-      "protein": 1.494,
-      "carbs": 5.292,
-      "fat": 0.306,
-      "kcal": 25.2
+      "protein": 2.67,
+      "carbs": 6.51,
+      "fat": 0.35,
+      "kcal": 41
+     },
+     {
+      "rawLine": "Sweet Potato (cooked): 50g (~1.8 oz)",
+      "name": "Sweet Potato (cooked)",
+      "grams": 50,
+      "matchedFdcId": 2710794,
+      "matchedDescription": "Sweet potato, cooked, as ingredient",
+      "matchScore": 1,
+      "protein": 0.825,
+      "carbs": 9.025,
+      "fat": 0.2,
+      "kcal": 41
      }
     ],
-    "totalProtein": 62,
+    "totalProtein": 64,
     "totalCarbs": 16,
-    "totalFat": 30,
-    "totalKcal": 580,
+    "totalFat": 32,
+    "totalKcal": 624,
+    "confident": true
+   },
+   {
+    "recipeName": "Buttered Pork Tenderloin with Quinoa and Green Beans",
+    "ingredients": [
+     {
+      "rawLine": "Pork Tenderloin (raw): 250g (~8.8 oz)",
+      "name": "Pork Tenderloin (raw)",
+      "grams": 250,
+      "matchedFdcId": 168249,
+      "matchedDescription": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+      "matchScore": 1,
+      "protein": 52.375,
+      "carbs": 0,
+      "fat": 5.425,
+      "kcal": 272.5
+     },
+     {
+      "rawLine": "Butter: 18g (~1.5 tbsp)",
+      "name": "Butter",
+      "grams": 18,
+      "matchedFdcId": 173430,
+      "matchedDescription": "Butter, without salt",
+      "matchScore": 1,
+      "protein": 0.153,
+      "carbs": 0.010799999999999999,
+      "fat": 14.5998,
+      "kcal": 129.06
+     },
+     {
+      "rawLine": "Quinoa (cooked): 40g (~1.4 oz)",
+      "name": "Quinoa (cooked)",
+      "grams": 40,
+      "matchedFdcId": 168917,
+      "matchedDescription": "Quinoa, cooked",
+      "matchScore": 1,
+      "protein": 1.7600000000000002,
+      "carbs": 8.520000000000001,
+      "fat": 0.768,
+      "kcal": 48
+     },
+     {
+      "rawLine": "Green Beans (cooked): 150g (~5.3 oz)",
+      "name": "Green Beans (cooked)",
+      "grams": 150,
+      "matchedFdcId": 2709852,
+      "matchedDescription": "Green beans, fresh, cooked, no added fat",
+      "matchScore": 1,
+      "protein": 3.0749999999999997,
+      "carbs": 11.55,
+      "fat": 0.43499999999999994,
+      "kcal": 63
+     },
+     {
+      "rawLine": "Olive Oil: 5g (~1 tsp)",
+      "name": "Olive Oil",
+      "grams": 5,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     }
+    ],
+    "totalProtein": 57,
+    "totalCarbs": 20,
+    "totalFat": 26,
+    "totalKcal": 558,
     "confident": true
    }
   ],
   "droppedByBrowser": 0,
   "usage": {
-   "calls": 2,
-   "inputTokens": 1404,
-   "outputTokens": 4402,
-   "costUsd": 0.046828,
-   "ms": 47199
+   "calls": 1,
+   "inputTokens": 828,
+   "outputTokens": 4266,
+   "costUsd": 0.044316,
+   "ms": 44505
   }
  },
  "scores": [
   {
-   "name": "Herb-Roasted Chicken Breast with Cheddar, Broccoli & Sweet Potato",
+   "name": "Herb-Grilled Chicken Breast with Broccoli and Sweet Potato",
    "lines": [
-    "Chicken Breast (raw): 220g (~7.8 oz)",
-    "Cheddar Cheese: 30g (~1.1 oz)",
-    "Olive Oil: 15g (~1 tbsp)",
-    "Broccoli: 150g (~5.3 oz)",
-    "Sweet Potato: 60g (~2.1 oz)"
+    "Chicken Breast (raw, skinless): 250g (~8.8 oz)",
+    "Olive Oil: 20g (~1.5 tbsp)",
+    "Cheddar Cheese: 20g (~0.7 oz)",
+    "Broccoli (cooked): 100g (~3.5 oz)",
+    "Sweet Potato (cooked): 50g (~1.8 oz)"
    ],
    "app": {
-    "protein": 62,
+    "protein": 64,
     "carbs": 16,
-    "fat": 30,
-    "kcal": 580
+    "fat": 32,
+    "kcal": 624
    },
    "audit": {
-    "protein": 62.01000000000001,
-    "carbs": 22.409999999999997,
-    "fat": 30.98,
-    "kcal": 619.2
+    "protein": 64.55,
+    "carbs": 17.85,
+    "fat": 33.4,
+    "kcal": 636.8
    },
    "auditPartial": {
-    "protein": 62.01000000000001,
-    "carbs": 22.409999999999997,
-    "fat": 30.98,
-    "kcal": 619.2
+    "protein": 64.55,
+    "carbs": 17.85,
+    "fat": 33.4,
+    "kcal": 636.8
    },
    "coverage": 1,
    "auditAlt": null,
@@ -274,26 +409,26 @@
    "auditWithin10": {
     "p": true,
     "c": false,
-    "f": true,
+    "f": false,
     "kcal": true
    },
    "appErr": {
-    "p": 2,
+    "p": 4,
     "c": -4,
-    "f": 0,
-    "kcal": -10
+    "f": 2,
+    "kcal": 34
    },
    "auditErr": {
-    "p": 2.010000000000012,
-    "c": 2.4099999999999966,
-    "f": 0.9800000000000004,
-    "kcal": 29.200000000000045
+    "p": 4.549999999999997,
+    "c": -2.1499999999999986,
+    "f": 3.3999999999999986,
+    "kcal": 46.799999999999955
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Breast (raw): 220g (~7.8 oz)",
-     "appGrams": 220,
-     "auditGrams": 220,
+     "rawLine": "Chicken Breast (raw, skinless): 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
      "matched": "Chicken, breast, boneless, skinless, raw",
      "lineState": "raw",
      "matchedState": "raw",
@@ -301,47 +436,23 @@
      "ambiguous": false,
      "ref": "chicken breast",
      "app": {
-      "protein": 49.555,
+      "protein": 56.3125,
       "carbs": 0,
-      "fat": 4.2548,
-      "kcal": 246.8444
+      "fat": 4.835,
+      "kcal": 280.505
      },
      "audit": {
-      "protein": 49.50000000000001,
+      "protein": 56.25,
       "carbs": 0,
-      "fat": 5.720000000000001,
-      "kcal": 264
+      "fat": 6.5,
+      "kcal": 300
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Cheddar Cheese: 30g (~1.1 oz)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Cheese, cheddar",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "cheddar",
-     "app": {
-      "protein": 6.99,
-      "carbs": 0.732,
-      "fat": 10.2,
-      "kcal": 122.39999999999999
-     },
-     "audit": {
-      "protein": 7.35,
-      "carbs": 0.44999999999999996,
-      "fat": 9.6,
-      "kcal": 120
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Olive Oil: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
+     "rawLine": "Olive Oil: 20g (~1.5 tbsp)",
+     "appGrams": 20,
+     "auditGrams": 20,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -351,64 +462,268 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 15,
-      "kcal": 135
+      "fat": 20,
+      "kcal": 180
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 15,
-      "kcal": 132.6
+      "fat": 20,
+      "kcal": 176.8
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Broccoli: 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Broccoli, raw",
+     "rawLine": "Cheddar Cheese: 20g (~0.7 oz)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cheese, Cheddar",
      "lineState": null,
-     "matchedState": "raw",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 4.66,
+      "carbs": 0.488,
+      "fat": 6.800000000000001,
+      "kcal": 81.80000000000001
+     },
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, fresh, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "broccoli",
      "app": {
-      "protein": 4.2299999999999995,
-      "carbs": 9.959999999999999,
-      "fat": 0.5549999999999999,
-      "kcal": 51
+      "protein": 2.67,
+      "carbs": 6.51,
+      "fat": 0.35,
+      "kcal": 41
      },
      "audit": {
-      "protein": 4.199999999999999,
-      "carbs": 9.899999999999999,
-      "fat": 0.6000000000000001,
-      "kcal": 51
+      "protein": 2.4,
+      "carbs": 7.2,
+      "fat": 0.4,
+      "kcal": 35
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Sweet Potato: 60g (~2.1 oz)",
-     "appGrams": 60,
-     "auditGrams": 60,
-     "matched": "Sweet potato leaves, raw",
-     "lineState": null,
-     "matchedState": "raw",
+     "rawLine": "Sweet Potato (cooked): 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Sweet potato, cooked, as ingredient",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "sweet potato",
      "app": {
-      "protein": 1.494,
-      "carbs": 5.292,
-      "fat": 0.306,
-      "kcal": 25.2
+      "protein": 0.825,
+      "carbs": 9.025,
+      "fat": 0.2,
+      "kcal": 41
      },
      "audit": {
-      "protein": 0.96,
-      "carbs": 12.06,
-      "fat": 0.06,
-      "kcal": 51.6
+      "protein": 1,
+      "carbs": 10.35,
+      "fat": 0.1,
+      "kcal": 45
      },
-     "wrongFood": true
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null
+  },
+  {
+   "name": "Buttered Pork Tenderloin with Quinoa and Green Beans",
+   "lines": [
+    "Pork Tenderloin (raw): 250g (~8.8 oz)",
+    "Butter: 18g (~1.5 tbsp)",
+    "Quinoa (cooked): 40g (~1.4 oz)",
+    "Green Beans (cooked): 150g (~5.3 oz)",
+    "Olive Oil: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 57,
+    "carbs": 20,
+    "fat": 26,
+    "kcal": 558
+   },
+   "audit": {
+    "protein": 56.522,
+    "carbs": 20.388000000000005,
+    "fat": 29.54,
+    "kcal": 573.76
+   },
+   "auditPartial": {
+    "protein": 56.522,
+    "carbs": 20.388000000000005,
+    "fat": 29.54,
+    "kcal": 573.76
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -3,
+    "c": 0,
+    "f": -4,
+    "kcal": -32
+   },
+   "auditErr": {
+    "p": -3.4780000000000015,
+    "c": 0.38800000000000523,
+    "f": -0.46000000000000085,
+    "kcal": -16.24000000000001
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Pork Tenderloin (raw): 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pork tenderloin",
+     "app": {
+      "protein": 52.375,
+      "carbs": 0,
+      "fat": 5.425,
+      "kcal": 272.5
+     },
+     "audit": {
+      "protein": 51.75,
+      "carbs": 0,
+      "fat": 8.75,
+      "kcal": 300
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 18g (~1.5 tbsp)",
+     "appGrams": 18,
+     "auditGrams": 18,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.153,
+      "carbs": 0.010799999999999999,
+      "fat": 14.5998,
+      "kcal": 129.06
+     },
+     "audit": {
+      "protein": 0.162,
+      "carbs": 0.018,
+      "fat": 14.58,
+      "kcal": 129.06
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa (cooked): 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 1.7600000000000002,
+      "carbs": 8.520000000000001,
+      "fat": 0.768,
+      "kcal": 48
+     },
+     "audit": {
+      "protein": 1.7600000000000002,
+      "carbs": 8.520000000000001,
+      "fat": 0.76,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Green Beans (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Green beans, fresh, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "green beans",
+     "app": {
+      "protein": 3.0749999999999997,
+      "carbs": 11.55,
+      "fat": 0.43499999999999994,
+      "kcal": 63
+     },
+     "audit": {
+      "protein": 2.8499999999999996,
+      "carbs": 11.850000000000001,
+      "fat": 0.44999999999999996,
+      "kcal": 52.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
     }
    ],
    "hits": [],
@@ -418,59 +733,59 @@
  ],
  "rawHits": [
   {
-   "name": "Herb-Roasted Chicken Breast with Cheddar, Broccoli & Sweet Potato",
+   "name": "Herb-Grilled Chicken Breast with Broccoli and Sweet Potato",
    "hits": []
   },
   {
-   "name": "Pan-Seared Sirloin Steak with Eggs, Asparagus & Quinoa",
+   "name": "Buttered Pork Tenderloin with Quinoa and Green Beans",
    "hits": []
   },
   {
-   "name": "Turkey Meatballs with Marinara, Parmesan & Zucchini Noodles",
+   "name": "Turkey Burger Bowl with Avocado, Bell Pepper and Corn",
    "hits": []
   }
  ],
  "rawAppHits": [
   {
-   "name": "Herb-Roasted Chicken Breast with Cheddar, Broccoli & Sweet Potato",
+   "name": "Herb-Grilled Chicken Breast with Broccoli and Sweet Potato",
    "hits": 0
   },
   {
-   "name": "Pan-Seared Sirloin Steak with Eggs, Asparagus & Quinoa",
+   "name": "Buttered Pork Tenderloin with Quinoa and Green Beans",
    "hits": 0
   },
   {
-   "name": "Turkey Meatballs with Marinara, Parmesan & Zucchini Noodles",
+   "name": "Turkey Burger Bowl with Avocado, Bell Pepper and Corn",
    "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Herb-Roasted Chicken Breast with Cheddar, Broccoli & Sweet Potato",
+   "name": "Herb-Grilled Chicken Breast with Broccoli and Sweet Potato",
    "lines": [
-    "Chicken Breast (raw): 220g (~7.8 oz)",
-    "Cheddar Cheese: 30g (~1.1 oz)",
-    "Olive Oil: 15g (~1 tbsp)",
-    "Broccoli: 150g (~5.3 oz)",
-    "Sweet Potato: 60g (~2.1 oz)"
+    "Chicken Breast (raw, skinless): 250g (~8.8 oz)",
+    "Olive Oil: 20g (~1.5 tbsp)",
+    "Cheddar Cheese: 20g (~0.7 oz)",
+    "Broccoli (cooked): 100g (~3.5 oz)",
+    "Sweet Potato (cooked): 50g (~1.8 oz)"
    ],
    "app": {
-    "protein": 62,
+    "protein": 64,
     "carbs": 16,
-    "fat": 30,
-    "kcal": 580
+    "fat": 32,
+    "kcal": 624
    },
    "audit": {
-    "protein": 62.01000000000001,
-    "carbs": 22.409999999999997,
-    "fat": 30.98,
-    "kcal": 619.2
+    "protein": 64.55,
+    "carbs": 17.85,
+    "fat": 33.4,
+    "kcal": 636.8
    },
    "auditPartial": {
-    "protein": 62.01000000000001,
-    "carbs": 22.409999999999997,
-    "fat": 30.98,
-    "kcal": 619.2
+    "protein": 64.55,
+    "carbs": 17.85,
+    "fat": 33.4,
+    "kcal": 636.8
    },
    "coverage": 1,
    "auditAlt": null,
@@ -484,26 +799,26 @@
    "auditWithin10": {
     "p": true,
     "c": false,
-    "f": true,
+    "f": false,
     "kcal": true
    },
    "appErr": {
-    "p": 2,
+    "p": 4,
     "c": -4,
-    "f": 0,
-    "kcal": -10
+    "f": 2,
+    "kcal": 34
    },
    "auditErr": {
-    "p": 2.010000000000012,
-    "c": 2.4099999999999966,
-    "f": 0.9800000000000004,
-    "kcal": 29.200000000000045
+    "p": 4.549999999999997,
+    "c": -2.1499999999999986,
+    "f": 3.3999999999999986,
+    "kcal": 46.799999999999955
    },
    "lineChecks": [
     {
-     "rawLine": "Chicken Breast (raw): 220g (~7.8 oz)",
-     "appGrams": 220,
-     "auditGrams": 220,
+     "rawLine": "Chicken Breast (raw, skinless): 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
      "matched": "Chicken, breast, boneless, skinless, raw",
      "lineState": "raw",
      "matchedState": "raw",
@@ -511,47 +826,23 @@
      "ambiguous": false,
      "ref": "chicken breast",
      "app": {
-      "protein": 49.555,
+      "protein": 56.3125,
       "carbs": 0,
-      "fat": 4.2548,
-      "kcal": 246.8444
+      "fat": 4.835,
+      "kcal": 280.505
      },
      "audit": {
-      "protein": 49.50000000000001,
+      "protein": 56.25,
       "carbs": 0,
-      "fat": 5.720000000000001,
-      "kcal": 264
+      "fat": 6.5,
+      "kcal": 300
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Cheddar Cheese: 30g (~1.1 oz)",
-     "appGrams": 30,
-     "auditGrams": 30,
-     "matched": "Cheese, cheddar",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "cheddar",
-     "app": {
-      "protein": 6.99,
-      "carbs": 0.732,
-      "fat": 10.2,
-      "kcal": 122.39999999999999
-     },
-     "audit": {
-      "protein": 7.35,
-      "carbs": 0.44999999999999996,
-      "fat": 9.6,
-      "kcal": 120
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Olive Oil: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
+     "rawLine": "Olive Oil: 20g (~1.5 tbsp)",
+     "appGrams": 20,
+     "auditGrams": 20,
      "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
@@ -561,64 +852,88 @@
      "app": {
       "protein": 0,
       "carbs": 0,
-      "fat": 15,
-      "kcal": 135
+      "fat": 20,
+      "kcal": 180
      },
      "audit": {
       "protein": 0,
       "carbs": 0,
-      "fat": 15,
-      "kcal": 132.6
+      "fat": 20,
+      "kcal": 176.8
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Broccoli: 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Broccoli, raw",
+     "rawLine": "Cheddar Cheese: 20g (~0.7 oz)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cheese, Cheddar",
      "lineState": null,
-     "matchedState": "raw",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 4.66,
+      "carbs": 0.488,
+      "fat": 6.800000000000001,
+      "kcal": 81.80000000000001
+     },
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, fresh, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "broccoli",
      "app": {
-      "protein": 4.2299999999999995,
-      "carbs": 9.959999999999999,
-      "fat": 0.5549999999999999,
-      "kcal": 51
+      "protein": 2.67,
+      "carbs": 6.51,
+      "fat": 0.35,
+      "kcal": 41
      },
      "audit": {
-      "protein": 4.199999999999999,
-      "carbs": 9.899999999999999,
-      "fat": 0.6000000000000001,
-      "kcal": 51
+      "protein": 2.4,
+      "carbs": 7.2,
+      "fat": 0.4,
+      "kcal": 35
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Sweet Potato: 60g (~2.1 oz)",
-     "appGrams": 60,
-     "auditGrams": 60,
-     "matched": "Sweet potato leaves, raw",
-     "lineState": null,
-     "matchedState": "raw",
+     "rawLine": "Sweet Potato (cooked): 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Sweet potato, cooked, as ingredient",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "sweet potato",
      "app": {
-      "protein": 1.494,
-      "carbs": 5.292,
-      "fat": 0.306,
-      "kcal": 25.2
+      "protein": 0.825,
+      "carbs": 9.025,
+      "fat": 0.2,
+      "kcal": 41
      },
      "audit": {
-      "protein": 0.96,
-      "carbs": 12.06,
-      "fat": 0.06,
-      "kcal": 51.6
+      "protein": 1,
+      "carbs": 10.35,
+      "fat": 0.1,
+      "kcal": 45
      },
-     "wrongFood": true
+     "wrongFood": false
     }
    ],
    "hits": [],
@@ -628,34 +943,220 @@
    "appOnTarget": true,
    "auditOnTarget": true,
    "unparsed": [],
-   "unmatched": []
+   "unmatched": [],
+   "minorUnpriced": []
   },
   {
-   "name": "Pan-Seared Sirloin Steak with Eggs, Asparagus & Quinoa",
+   "name": "Buttered Pork Tenderloin with Quinoa and Green Beans",
    "lines": [
-    "Beef Top Sirloin Steak (raw): 220g (~7.8 oz)",
-    "Eggs: 2 large (~100g)",
-    "Butter: 10g (~2 tsp)",
-    "Asparagus: 150g (~5.3 oz)",
-    "Cooked Quinoa: 70g (~2.5 oz)"
+    "Pork Tenderloin (raw): 250g (~8.8 oz)",
+    "Butter: 18g (~1.5 tbsp)",
+    "Quinoa (cooked): 40g (~1.4 oz)",
+    "Green Beans (cooked): 150g (~5.3 oz)",
+    "Olive Oil: 5g (~1 tsp)"
    ],
    "app": {
     "protein": 57,
-    "carbs": 24,
-    "fat": 19,
-    "kcal": 493
+    "carbs": 20,
+    "fat": 26,
+    "kcal": 558
    },
    "audit": {
-    "protein": 66.37,
-    "carbs": 21.47,
-    "fat": 32.28,
-    "kcal": 636.7
+    "protein": 56.522,
+    "carbs": 20.388000000000005,
+    "fat": 29.54,
+    "kcal": 573.76
    },
    "auditPartial": {
-    "protein": 66.37,
-    "carbs": 21.47,
-    "fat": 32.28,
-    "kcal": 636.7
+    "protein": 56.522,
+    "carbs": 20.388000000000005,
+    "fat": 29.54,
+    "kcal": 573.76
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -3,
+    "c": 0,
+    "f": -4,
+    "kcal": -32
+   },
+   "auditErr": {
+    "p": -3.4780000000000015,
+    "c": 0.38800000000000523,
+    "f": -0.46000000000000085,
+    "kcal": -16.24000000000001
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Pork Tenderloin (raw): 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "pork tenderloin",
+     "app": {
+      "protein": 52.375,
+      "carbs": 0,
+      "fat": 5.425,
+      "kcal": 272.5
+     },
+     "audit": {
+      "protein": 51.75,
+      "carbs": 0,
+      "fat": 8.75,
+      "kcal": 300
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butter: 18g (~1.5 tbsp)",
+     "appGrams": 18,
+     "auditGrams": 18,
+     "matched": "Butter, without salt",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "butter",
+     "app": {
+      "protein": 0.153,
+      "carbs": 0.010799999999999999,
+      "fat": 14.5998,
+      "kcal": 129.06
+     },
+     "audit": {
+      "protein": 0.162,
+      "carbs": 0.018,
+      "fat": 14.58,
+      "kcal": 129.06
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa (cooked): 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 1.7600000000000002,
+      "carbs": 8.520000000000001,
+      "fat": 0.768,
+      "kcal": 48
+     },
+     "audit": {
+      "protein": 1.7600000000000002,
+      "carbs": 8.520000000000001,
+      "fat": 0.76,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Green Beans (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Green beans, fresh, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "green beans",
+     "app": {
+      "protein": 3.0749999999999997,
+      "carbs": 11.55,
+      "fat": 0.43499999999999994,
+      "kcal": 63
+     },
+     "audit": {
+      "protein": 2.8499999999999996,
+      "carbs": 11.850000000000001,
+      "fat": 0.44999999999999996,
+      "kcal": 52.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Turkey Burger Bowl with Avocado, Bell Pepper and Corn",
+   "lines": [
+    "Ground Turkey 93% Lean (raw): 300g (~10.6 oz)",
+    "Avocado: 40g (~1.4 oz)",
+    "Red Bell Pepper (raw): 150g (~5.3 oz)",
+    "Corn (cooked): 50g (~1.8 oz)"
+   ],
+   "app": {
+    "protein": 56,
+    "carbs": 23,
+    "fat": 36,
+    "kcal": 620
+   },
+   "audit": {
+    "protein": 60.099999999999994,
+    "carbs": 22.9,
+    "fat": 31.98,
+    "kcal": 608.5
+   },
+   "auditPartial": {
+    "protein": 60.099999999999994,
+    "carbs": 22.9,
+    "fat": 31.98,
+    "kcal": 608.5
    },
    "coverage": 1,
    "auditAlt": null,
@@ -664,276 +1165,120 @@
     "p": true,
     "c": false,
     "f": false,
-    "kcal": false
+    "kcal": true
    },
    "auditWithin10": {
-    "p": false,
-    "c": true,
+    "p": true,
+    "c": false,
     "f": true,
     "kcal": true
    },
    "appErr": {
-    "p": -3,
-    "c": 4,
-    "f": -11,
-    "kcal": -97
+    "p": -4,
+    "c": 3,
+    "f": 6,
+    "kcal": 30
    },
    "auditErr": {
-    "p": 6.3700000000000045,
-    "c": 1.4699999999999989,
-    "f": 2.280000000000001,
-    "kcal": 46.700000000000045
+    "p": 0.09999999999999432,
+    "c": 2.8999999999999986,
+    "f": 1.9800000000000004,
+    "kcal": 18.5
    },
    "lineChecks": [
     {
-     "rawLine": "Beef Top Sirloin Steak (raw): 220g (~7.8 oz)",
-     "appGrams": 220,
-     "auditGrams": 220,
-     "matched": "Beef, top sirloin steak, raw",
-     "lineState": "raw",
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "sirloin",
-     "app": {
-      "protein": 48.345000000000006,
-      "carbs": 0.4796,
-      "fat": 12.5576,
-      "kcal": 321.55860000000007
-     },
-     "audit": {
-      "protein": 47.300000000000004,
-      "carbs": 0,
-      "fat": 13.200000000000001,
-      "kcal": 308
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Eggs: 2 large (~100g)",
-     "appGrams": null,
-     "auditGrams": 100,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "egg",
-     "app": null,
-     "audit": {
-      "protein": 12.6,
-      "carbs": 0.7,
-      "fat": 9.5,
-      "kcal": 143
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Butter: 10g (~2 tsp)",
-     "appGrams": 10,
-     "auditGrams": 10,
-     "matched": "Seeds, sesame butter, tahini, from raw and stone ground kernels",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "butter",
-     "app": {
-      "protein": 1.781,
-      "carbs": 2.619,
-      "fat": 4.800000000000001,
-      "kcal": 57
-     },
-     "audit": {
-      "protein": 0.09000000000000001,
-      "carbs": 0.010000000000000002,
-      "fat": 8.1,
-      "kcal": 71.7
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Asparagus: 150g (~5.3 oz)",
-     "appGrams": 150,
-     "auditGrams": 150,
-     "matched": "Asparagus, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "asparagus",
-     "app": {
-      "protein": 3.3000000000000003,
-      "carbs": 5.82,
-      "fat": 0.18,
-      "kcal": 30
-     },
-     "audit": {
-      "protein": 3.3000000000000003,
-      "carbs": 5.85,
-      "fat": 0.15000000000000002,
-      "kcal": 30
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Cooked Quinoa: 70g (~2.5 oz)",
-     "appGrams": 70,
-     "auditGrams": 70,
-     "matched": "Quinoa, cooked",
-     "lineState": "cooked",
-     "matchedState": "cooked",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "quinoa",
-     "app": {
-      "protein": 3.08,
-      "carbs": 14.91,
-      "fat": 1.3439999999999999,
-      "kcal": 84
-     },
-     "audit": {
-      "protein": 3.08,
-      "carbs": 14.91,
-      "fat": 1.3299999999999998,
-      "kcal": 84
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": false,
-   "appOnTarget": false,
-   "auditOnTarget": false,
-   "unparsed": [
-    "Eggs: 2 large (~100g)"
-   ],
-   "unmatched": []
-  },
-  {
-   "name": "Turkey Meatballs with Marinara, Parmesan & Zucchini Noodles",
-   "lines": [
-    "Ground Turkey (93% lean, raw): 230g (~8.1 oz)",
-    "Parmesan Cheese: 20g (~0.7 oz)",
-    "Marinara Sauce: 100g (~3.5 oz)",
-    "Zucchini Noodles: 200g (~7.1 oz)"
-   ],
-   "app": {
-    "protein": 58,
-    "carbs": 20,
-    "fat": 30,
-    "kcal": 582
-   },
-   "audit": null,
-   "auditPartial": {
-    "protein": 52.57,
-    "carbs": 6.84,
-    "fat": 24.85,
-    "kcal": 457.4
-   },
-   "coverage": 0.75,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": true,
-    "c": true,
-    "f": true,
-    "kcal": true
-   },
-   "auditWithin10": null,
-   "appErr": {
-    "p": -2,
-    "c": 0,
-    "f": 0,
-    "kcal": -8
-   },
-   "auditErr": null,
-   "lineChecks": [
-    {
-     "rawLine": "Ground Turkey (93% lean, raw): 230g (~8.1 oz)",
-     "appGrams": 230,
-     "auditGrams": 230,
-     "matched": "Turkey, ground, 93% lean, 7% fat, raw",
+     "rawLine": "Ground Turkey 93% Lean (raw): 300g (~10.6 oz)",
+     "appGrams": 300,
+     "auditGrams": 300,
+     "matched": "Turkey, ground, 93% lean/ 7% fat, raw",
      "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "ground turkey",
      "app": {
-      "protein": 43.079,
+      "protein": 52.03125,
       "carbs": 0,
-      "fat": 19.182,
-      "kcal": 345
+      "fat": 28.772999999999996,
+      "kcal": 472.77
      },
      "audit": {
-      "protein": 43.01,
+      "protein": 56.099999999999994,
       "carbs": 0,
-      "fat": 19.09,
-      "kcal": 345
+      "fat": 24.900000000000002,
+      "kcal": 450
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Parmesan Cheese: 20g (~0.7 oz)",
-     "appGrams": 20,
-     "auditGrams": 20,
-     "matched": "Cheese, parmesan, hard",
+     "rawLine": "Avocado: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Avocado, raw",
      "lineState": null,
-     "matchedState": null,
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "parmesan",
+     "ref": "avocado",
      "app": {
-      "protein": 7.15,
-      "carbs": 0.6440000000000001,
-      "fat": 5,
-      "kcal": 78.4
+      "protein": 0.8,
+      "carbs": 3.412,
+      "fat": 5.864000000000001,
+      "kcal": 64
      },
      "audit": {
-      "protein": 7.16,
-      "carbs": 0.6400000000000001,
-      "fat": 5.16,
-      "kcal": 78.4
+      "protein": 0.8,
+      "carbs": 3.4000000000000004,
+      "fat": 5.88,
+      "kcal": 64
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Marinara Sauce: 100g (~3.5 oz)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "OLIVE GARDEN, cheese ravioli with marinara sauce",
-     "lineState": null,
-     "matchedState": null,
+     "rawLine": "Red Bell Pepper (raw): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Peppers, bell, red, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": null,
+     "ref": "bell pepper",
      "app": {
-      "protein": 7.44,
-      "carbs": 19.64,
-      "fat": 5.61,
-      "kcal": 159
+      "protein": 1.3434375,
+      "carbs": 9.9797625,
+      "fat": 0.18839999999999998,
+      "kcal": 40.482
      },
-     "audit": null,
+     "audit": {
+      "protein": 1.5,
+      "carbs": 9,
+      "fat": 0.44999999999999996,
+      "kcal": 46.5
+     },
      "wrongFood": false
     },
     {
-     "rawLine": "Zucchini Noodles: 200g (~7.1 oz)",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
+     "rawLine": "Corn (cooked): 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Corn, fresh, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "zucchini noodles",
-     "app": null,
+     "ref": "corn",
+     "app": {
+      "protein": 1.63,
+      "carbs": 9.32,
+      "fat": 0.675,
+      "kcal": 43
+     },
      "audit": {
-      "protein": 2.4,
-      "carbs": 6.2,
-      "fat": 0.6,
-      "kcal": 34
+      "protein": 1.7,
+      "carbs": 10.5,
+      "fat": 0.75,
+      "kcal": 48
      },
      "wrongFood": false
     }
@@ -941,13 +1286,12 @@
    "hits": [],
    "certainHits": [],
    "favoriteHit": null,
-   "confident": false,
-   "appOnTarget": true,
-   "auditOnTarget": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
    "unparsed": [],
-   "unmatched": [
-    "Zucchini Noodles: 200g (~7.1 oz)"
-   ]
+   "unmatched": [],
+   "minorUnpriced": []
   }
  ],
  "clarkKent": [],
@@ -955,19 +1299,41 @@
   "options": [
    {
     "index": 0,
-    "realDish": 5,
-    "portions": 4,
+    "realDish": 4,
+    "portions": 3,
     "appetizing": 4,
     "slotFit": 5,
     "overall": 4,
     "issues": [
      {
-      "severity": "LOW",
-      "text": "220g raw chicken breast (~66g cooked protein) is a large single portion, may feel excessive at one sitting."
+      "severity": "MEDIUM",
+      "text": "250g raw chicken breast is a very large single portion (~truncated to meet protein target), bordering on unrealistic serving size."
      },
      {
       "severity": "LOW",
-      "text": "No sauce or extra seasoning specified beyond 'herb-roasted', could feel dry without a dip or dressing."
+      "text": "Adding cheddar cheese to a 'herb-grilled chicken' dish is an odd, unspecified addition (melted on chicken? on broccoli?) rather than a clear part of the recipe."
+     },
+     {
+      "severity": "LOW",
+      "text": "20g olive oil (1.5 tbsp) for grilling a single chicken breast is more than needed for cooking, mainly there for fat macros."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "40g cooked quinoa is a very small side portion, mainly sized to hit carb target rather than a natural serving."
+     },
+     {
+      "severity": "LOW",
+      "text": "250g raw pork tenderloin is a large single-portion of protein, though justified by target."
      }
     ]
    }
@@ -977,35 +1343,65 @@
   "options": [
    {
     "index": 0,
-    "realDish": 5,
-    "portions": 5,
+    "realDish": 4,
+    "portions": 3,
     "appetizing": 4,
     "slotFit": 5,
-    "overall": 5,
-    "issues": []
-   },
-   {
-    "index": 1,
-    "realDish": 4,
-    "portions": 4,
-    "appetizing": 4,
-    "slotFit": 4,
     "overall": 4,
     "issues": [
      {
-      "severity": "LOIGHT",
-      "text": "placeholder"
+      "severity": "MEDIUM",
+      "text": "250g raw chicken breast (~8.8oz) is a very large single portion of protein for one meal; could be split or reduced."
+     },
+     {
+      "severity": "LOW",
+      "text": "Adding cheddar to a grilled chicken/broccoli/sweet potato plate is a slightly unusual combo without clear flavor tie-in."
+     },
+     {
+      "severity": "LOW",
+      "text": "1.5 tbsp olive oil as a separate add-on rather than used in cooking may overstate usable fat/seasoning."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "250g raw pork tenderloin is a large single portion (~8.8oz) though workable for a high-protein target."
+     },
+     {
+      "severity": "LOW",
+      "text": "Protein total likely lands slightly under the 60g target given portion sizes."
      }
     ]
    },
    {
     "index": 2,
-    "realDish": 5,
-    "portions": 5,
-    "appetizing": 5,
-    "slotFit": 5,
-    "overall": 5,
-    "issues": []
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "300g raw ground turkey (~10.6oz) is an oversized single-meal protein portion."
+     },
+     {
+      "severity": "LOW",
+      "text": "No sauce, dressing, or seasoning mentioned, making the bowl likely bland despite being 'burger bowl' style."
+     },
+     {
+      "severity": "LOW",
+      "text": "150g raw bell pepper is a large raw-vegetable serving for a bowl component."
+     }
+    ]
    }
   ]
  }

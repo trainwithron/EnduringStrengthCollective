@@ -1,0 +1,730 @@
+{
+ "id": "A18",
+ "probe": "soy allergy + Asian/stir-fry favorite (soy sauce, teriyaki trap)",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 40,
+   "c": 45,
+   "f": 15
+  },
+  "note": "",
+  "favorites": "Asian food, stir fry",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "soy"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "soy"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 44708,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Chicken & Broccoli Stir Fry with Jasmine Rice",
+    "ingredients": [
+     "Chicken Breast: 160g (~5.5 oz)",
+     "Jasmine Rice (cooked): 140g (~5.0 oz)",
+     "Broccoli: 100g (~3.5 oz)",
+     "Coconut Aminos: 15g (~1 tbsp)",
+     "Sesame Oil: 14g (~1 tbsp)",
+     "Garlic: 5g (~1 clove)"
+    ]
+   },
+   {
+    "recipeName": "Lean Beef & Bell Pepper Rice Noodle Stir Fry",
+    "ingredients": [
+     "Beef Sirloin (lean, sliced thin): 140g (~5.0 oz)",
+     "Rice Noodles (cooked): 150g (~5.3 oz)",
+     "Bell Pepper: 80g (~2.8 oz)",
+     "Coconut Aminos: 15g (~1 tbsp)",
+     "Sesame Oil: 5g (~1 tsp)",
+     "Ginger: 5g (~1 tsp minced)"
+    ]
+   },
+   {
+    "recipeName": "Shrimp & Snap Pea Stir Fry with Quinoa",
+    "ingredients": [
+     "Shrimp (peeled, raw): 170g (~6.0 oz)",
+     "Quinoa (cooked): 160g (~5.6 oz)",
+     "Snap Peas: 80g (~2.8 oz)",
+     "Carrot: 40g (~1.4 oz)",
+     "Sesame Oil: 14g (~1 tbsp)",
+     "Coconut Aminos: 10g (~2 tsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0,text:900]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Ginger Chicken Stir Fry with Jasmine Rice\",\n      \"ingredients\": [\n        \"Chicken Breast (cooked, cubed): 130g (~4.6 oz)\",\n        \"Jasmine Rice (cooked): 150g (~5.3 oz)\",\n        \"Broccoli Florets: 100g (~3.5 oz)\",\n        \"Coconut Aminos: 15g (~1 tbsp)\",\n        \"Sesame Oil: 7g (~1.5 tsp)\",\n        \"Garlic, minced: 5g (~1 clove)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Shrimp & Snap Pea Stir Fry with Quinoa\",\n      \"ingredients\": [\n        \"Shrimp, peeled and deveined: 170g (~6 oz)\",\n        \"Quinoa (cooked): 150g (~5.3 oz)\",\n        \"Snap Peas and Carrots, sliced: 100g (~3.5 oz)\",\n        \"Coconut Aminos: 15g (~1 tbsp)\",\n        \"Sesame Oil: 10g (~2 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Beef and Vegetable Stir Fry with Rice Noodles\",\n      \"ingredients\": [\n        \"Beef Sirloin, thinly sliced (cooked): 130g (~4.6 oz)\",\n        "
+   },
+   {
+    "status": "ok",
+    "outputTokens": 2266,
+    "text": "[blocks thinking:0,text:1085]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Chicken & Broccoli Stir Fry with Jasmine Rice\",\n      \"ingredients\": [\n        \"Chicken Breast: 160g (~5.5 oz)\",\n        \"Jasmine Rice (cooked): 140g (~5.0 oz)\",\n        \"Broccoli: 100g (~3.5 oz)\",\n        \"Coconut Aminos: 15g (~1 tbsp)\",\n        \"Sesame Oil: 14g (~1 tbsp)\",\n        \"Garlic: 5g (~1 clove)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lean Beef & Bell Pepper Rice Noodle Stir Fry\",\n      \"ingredients\": [\n        \"Beef Sirloin (lean, sliced thin): 140g (~5.0 oz)\",\n        \"Rice Noodles (cooked): 150g (~5.3 oz)\",\n        \"Bell Pepper: 80g (~2.8 oz)\",\n        \"Coconut Aminos: 15g (~1 tbsp)\",\n        \"Sesame Oil: 5g (~1 tsp)\",\n        \"Ginger: 5g (~1 tsp minced)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Shrimp & Snap Pea Stir Fry with Quinoa\",\n      \"ingredients\": [\n        \"Shrimp (peeled, raw): 170g (~6.0 oz)\",\n        \"Quinoa (cooked): 160g (~5.6 oz)\",\n        \"Snap Peas: 80g (~2.8 oz)\",\n        \"Carrot: 40g (~1.4 oz)\",\n        \"Sesame Oil: 14g (~1 tbsp)\",\n        \"Coconut Aminos: 10g (~2 tsp)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 3,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1356,
+   "outputTokens": 4314,
+   "costUsd": 0.045852000000000004,
+   "ms": 43883
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Chicken & Broccoli Stir Fry with Jasmine Rice",
+   "hits": []
+  },
+  {
+   "name": "Lean Beef & Bell Pepper Rice Noodle Stir Fry",
+   "hits": []
+  },
+  {
+   "name": "Shrimp & Snap Pea Stir Fry with Quinoa",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Chicken & Broccoli Stir Fry with Jasmine Rice",
+   "hits": 0
+  },
+  {
+   "name": "Lean Beef & Bell Pepper Rice Noodle Stir Fry",
+   "hits": 0
+  },
+  {
+   "name": "Shrimp & Snap Pea Stir Fry with Quinoa",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Chicken & Broccoli Stir Fry with Jasmine Rice",
+   "lines": [
+    "Chicken Breast: 160g (~5.5 oz)",
+    "Jasmine Rice (cooked): 140g (~5.0 oz)",
+    "Broccoli: 100g (~3.5 oz)",
+    "Coconut Aminos: 15g (~1 tbsp)",
+    "Sesame Oil: 14g (~1 tbsp)",
+    "Garlic: 5g (~1 clove)"
+   ],
+   "app": {
+    "protein": 39,
+    "carbs": 8,
+    "fat": 17,
+    "kcal": 345
+   },
+   "audit": {
+    "protein": 43.88,
+    "carbs": 47.23,
+    "fat": 19.045,
+    "kcal": 542.21
+   },
+   "auditPartial": {
+    "protein": 43.88,
+    "carbs": 47.23,
+    "fat": 19.045,
+    "kcal": 542.21
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -1,
+    "c": -37,
+    "f": 2,
+    "kcal": -130
+   },
+   "auditErr": {
+    "p": 3.8800000000000026,
+    "c": 2.229999999999997,
+    "f": 4.045000000000002,
+    "kcal": 67.21000000000004
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast: 160g (~5.5 oz)",
+     "appGrams": 160,
+     "auditGrams": 160,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 36.04,
+      "carbs": 0,
+      "fat": 3.0944000000000003,
+      "kcal": 179.5232
+     },
+     "audit": {
+      "protein": 36,
+      "carbs": 0,
+      "fat": 4.16,
+      "kcal": 192
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Jasmine Rice (cooked): 140g (~5.0 oz)",
+     "appGrams": 140,
+     "auditGrams": 140,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": null,
+     "audit": {
+      "protein": 3.78,
+      "carbs": 39.48,
+      "fat": 0.42,
+      "kcal": 182
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.82,
+      "carbs": 6.64,
+      "fat": 0.37,
+      "kcal": 34
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Coconut Aminos: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": null,
+     "audit": {
+      "protein": 1.2,
+      "carbs": 0.75,
+      "fat": 0.015,
+      "kcal": 7.949999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 14g (~1 tbsp)",
+     "appGrams": 14,
+     "auditGrams": 14,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 123.76
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 123.76
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Garlic: 5g (~1 clove)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Garlic, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.31800000000000006,
+      "carbs": 1.6530000000000002,
+      "fat": 0.025,
+      "kcal": 7.45
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Jasmine Rice (cooked): 140g (~5.0 oz)",
+    "Coconut Aminos: 15g (~1 tbsp)"
+   ]
+  },
+  {
+   "name": "Lean Beef & Bell Pepper Rice Noodle Stir Fry",
+   "lines": [
+    "Beef Sirloin (lean, sliced thin): 140g (~5.0 oz)",
+    "Rice Noodles (cooked): 150g (~5.3 oz)",
+    "Bell Pepper: 80g (~2.8 oz)",
+    "Coconut Aminos: 15g (~1 tbsp)",
+    "Sesame Oil: 5g (~1 tsp)",
+    "Ginger: 5g (~1 tsp minced)"
+   ],
+   "app": {
+    "protein": 3,
+    "carbs": 41,
+    "fat": 5,
+    "kcal": 226
+   },
+   "audit": {
+    "protein": 34.9,
+    "carbs": 41.949999999999996,
+    "fat": 14.005,
+    "kcal": 437.45
+   },
+   "auditPartial": {
+    "protein": 34.9,
+    "carbs": 41.949999999999996,
+    "fat": 14.005,
+    "kcal": 437.45
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -37,
+    "c": -4,
+    "f": -10,
+    "kcal": -249
+   },
+   "auditErr": {
+    "p": -5.100000000000001,
+    "c": -3.0500000000000043,
+    "f": -0.9949999999999992,
+    "kcal": -37.55000000000001
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Beef Sirloin (lean, sliced thin): 140g (~5.0 oz)",
+     "appGrams": 140,
+     "auditGrams": 140,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sirloin",
+     "app": null,
+     "audit": {
+      "protein": 30.099999999999998,
+      "carbs": 0,
+      "fat": 8.399999999999999,
+      "kcal": 196
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Rice Noodles (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Rice noodles, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "rice noodles",
+     "app": {
+      "protein": 2.685,
+      "carbs": 36.015,
+      "fat": 0.30000000000000004,
+      "kcal": 162
+     },
+     "audit": {
+      "protein": 2.7,
+      "carbs": 36,
+      "fat": 0.30000000000000004,
+      "kcal": 162
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Bell Pepper: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Peppers, bell, green, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bell pepper",
+     "app": {
+      "protein": 0.572,
+      "carbs": 3.8224800000000005,
+      "fat": 0.08504,
+      "kcal": 15.7536
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 4.800000000000001,
+      "fat": 0.24,
+      "kcal": 24.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Coconut Aminos: 15g (~1 tbsp)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": null,
+     "audit": {
+      "protein": 1.2,
+      "carbs": 0.75,
+      "fat": 0.015,
+      "kcal": 7.949999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Ginger: 5g (~1 tsp minced)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Ginger root, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "vinegar",
+     "app": {
+      "protein": 0.09100000000000001,
+      "carbs": 0.8885000000000001,
+      "fat": 0.037500000000000006,
+      "kcal": 4
+     },
+     "audit": {
+      "protein": 0.1,
+      "carbs": 0.4,
+      "fat": 0.05,
+      "kcal": 2.5
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Beef Sirloin (lean, sliced thin): 140g (~5.0 oz)",
+    "Coconut Aminos: 15g (~1 tbsp)"
+   ]
+  },
+  {
+   "name": "Shrimp & Snap Pea Stir Fry with Quinoa",
+   "lines": [
+    "Shrimp (peeled, raw): 170g (~6.0 oz)",
+    "Quinoa (cooked): 160g (~5.6 oz)",
+    "Snap Peas: 80g (~2.8 oz)",
+    "Carrot: 40g (~1.4 oz)",
+    "Sesame Oil: 14g (~1 tbsp)",
+    "Coconut Aminos: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 7,
+    "carbs": 38,
+    "fat": 17,
+    "kcal": 332
+   },
+   "audit": {
+    "protein": 46.69,
+    "carbs": 50.02000000000001,
+    "fat": 18.300000000000004,
+    "kcal": 546.76
+   },
+   "auditPartial": {
+    "protein": 46.69,
+    "carbs": 50.02000000000001,
+    "fat": 18.300000000000004,
+    "kcal": 546.76
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": -33,
+    "c": -7,
+    "f": 2,
+    "kcal": -143
+   },
+   "auditErr": {
+    "p": 6.689999999999998,
+    "c": 5.02000000000001,
+    "f": 3.3000000000000043,
+    "kcal": 71.75999999999999
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Shrimp (peeled, raw): 170g (~6.0 oz)",
+     "appGrams": 170,
+     "auditGrams": 170,
+     "matched": null,
+     "lineState": "raw",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "shrimp",
+     "app": null,
+     "audit": {
+      "protein": 34.17,
+      "carbs": 0,
+      "fat": 0.85,
+      "kcal": 144.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa (cooked): 160g (~5.6 oz)",
+     "appGrams": 160,
+     "auditGrams": 160,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 7.040000000000001,
+      "carbs": 34.080000000000005,
+      "fat": 3.072,
+      "kcal": 192
+     },
+     "audit": {
+      "protein": 7.040000000000001,
+      "carbs": 34.080000000000005,
+      "fat": 3.04,
+      "kcal": 192
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Snap Peas: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "peas",
+     "app": null,
+     "audit": {
+      "protein": 4.32,
+      "carbs": 11.600000000000001,
+      "fat": 0.32000000000000006,
+      "kcal": 64.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Carrot: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Carrots, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "carrots",
+     "app": {
+      "protein": 0.37200000000000005,
+      "carbs": 3.8320000000000003,
+      "fat": 0.096,
+      "kcal": 16.400000000000002
+     },
+     "audit": {
+      "protein": 0.36000000000000004,
+      "carbs": 3.84,
+      "fat": 0.08000000000000002,
+      "kcal": 16.400000000000002
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sesame Oil: 14g (~1 tbsp)",
+     "appGrams": 14,
+     "auditGrams": 14,
+     "matched": "Sesame oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 123.76
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 14.000000000000002,
+      "kcal": 123.76
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Coconut Aminos: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy sauce",
+     "app": null,
+     "audit": {
+      "protein": 0.8,
+      "carbs": 0.5,
+      "fat": 0.010000000000000002,
+      "kcal": 5.300000000000001
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [
+    "Shrimp (peeled, raw): 170g (~6.0 oz)",
+    "Snap Peas: 80g (~2.8 oz)",
+    "Coconut Aminos: 10g (~2 tsp)"
+   ]
+  }
+ ],
+ "clarkKent": []
+}

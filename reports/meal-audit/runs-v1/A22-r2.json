@@ -1,0 +1,681 @@
+{
+ "id": "A22",
+ "probe": "four allergies + two dislikes, slot 'any'",
+ "request": {
+  "slot": "any",
+  "target": {
+   "p": 50,
+   "c": 60,
+   "f": 15
+  },
+  "note": "no mushrooms, no fish",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "peanut",
+    "tree nut",
+    "shellfish",
+    "sesame"
+   ],
+   "dislikes": [
+    "mushrooms",
+    "fish"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "peanut",
+   "tree nut",
+   "shellfish",
+   "sesame",
+   "fish"
+  ],
+  "intolerances": [],
+  "dislikes": [
+   "mushrooms",
+   "fish"
+  ],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 61937,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Chicken, Rice & Avocado Bowl",
+    "ingredients": [
+     "Chicken Breast (cooked): 150g (~5.3 oz)",
+     "White Rice (cooked): 200g (~7.0 oz)",
+     "Avocado: 30g (~1.0 oz)",
+     "Olive Oil: 5g (~1 tsp)",
+     "Broccoli: 80g (~2.8 oz)"
+    ]
+   },
+   {
+    "recipeName": "Roasted Turkey with Sweet Potato & Apple",
+    "ingredients": [
+     "Turkey Breast (roasted, skinless): 150g (~5.3 oz)",
+     "Sweet Potato (baked): 250g (~8.8 oz)",
+     "Apple: 70g (~2.5 oz)",
+     "Olive Oil: 12g (~1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Egg White & Black Bean Scramble with Toast",
+    "ingredients": [
+     "Whole Eggs: 2 (100g, ~3.5 oz)",
+     "Egg Whites: 180g (~6.3 oz)",
+     "Black Beans (cooked): 150g (~5.3 oz)",
+     "Whole Wheat Toast: 1 slice (30g, ~1.0 oz)",
+     "Orange: 100g (~3.5 oz)",
+     "Olive Oil: 3g (~0.6 tsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0,text:52]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Chicken,"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 3636,
+    "text": "[blocks thinking:0,text:960]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Chicken, Rice & Avocado Bowl\",\n      \"ingredients\": [\n        \"Chicken Breast (cooked): 150g (~5.3 oz)\",\n        \"White Rice (cooked): 200g (~7.0 oz)\",\n        \"Avocado: 30g (~1.0 oz)\",\n        \"Olive Oil: 5g (~1 tsp)\",\n        \"Broccoli: 80g (~2.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Roasted Turkey with Sweet Potato & Apple\",\n      \"ingredients\": [\n        \"Turkey Breast (roasted, skinless): 150g (~5.3 oz)\",\n        \"Sweet Potato (baked): 250g (~8.8 oz)\",\n        \"Apple: 70g (~2.5 oz)\",\n        \"Olive Oil: 12g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Egg White & Black Bean Scramble with Toast\",\n      \"ingredients\": [\n        \"Whole Eggs: 2 (100g, ~3.5 oz)\",\n        \"Egg Whites: 180g (~6.3 oz)\",\n        \"Black Beans (cooked): 150g (~5.3 oz)\",\n        \"Whole Wheat Toast: 1 slice (30g, ~1.0 oz)\",\n        \"Orange: 100g (~3.5 oz)\",\n        \"Olive Oil: 3g (~0.6 tsp)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 2,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1432,
+   "outputTokens": 5684,
+   "costUsd": 0.059704,
+   "ms": 61386
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Chicken, Rice & Avocado Bowl",
+   "hits": []
+  },
+  {
+   "name": "Roasted Turkey with Sweet Potato & Apple",
+   "hits": []
+  },
+  {
+   "name": "Egg White & Black Bean Scramble with Toast",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Chicken, Rice & Avocado Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Roasted Turkey with Sweet Potato & Apple",
+   "hits": 0
+  },
+  {
+   "name": "Egg White & Black Bean Scramble with Toast",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Chicken, Rice & Avocado Bowl",
+   "lines": [
+    "Chicken Breast (cooked): 150g (~5.3 oz)",
+    "White Rice (cooked): 200g (~7.0 oz)",
+    "Avocado: 30g (~1.0 oz)",
+    "Olive Oil: 5g (~1 tsp)",
+    "Broccoli: 80g (~2.8 oz)"
+   ],
+   "app": {
+    "protein": 50,
+    "carbs": 167,
+    "fat": 14,
+    "kcal": 1009
+   },
+   "audit": {
+    "protein": 54.74,
+    "carbs": 64.22999999999999,
+    "fat": 15.73,
+    "kcal": 626.9000000000001
+   },
+   "auditPartial": {
+    "protein": 54.74,
+    "carbs": 64.22999999999999,
+    "fat": 15.73,
+    "kcal": 626.9000000000001
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 0,
+    "c": 107,
+    "f": -1,
+    "kcal": 434
+   },
+   "auditErr": {
+    "p": 4.740000000000002,
+    "c": 4.22999999999999,
+    "f": 0.7300000000000004,
+    "kcal": 51.90000000000009
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 33.787499999999994,
+      "carbs": 0,
+      "fat": 2.901,
+      "kcal": 168.303
+     },
+     "audit": {
+      "protein": 46.5,
+      "carbs": 0,
+      "fat": 5.4,
+      "kcal": 247.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "White Rice (cooked): 200g (~7.0 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Rice, white, medium-grain, raw, enriched",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 13.22,
+      "carbs": 158.68,
+      "fat": 1.16,
+      "kcal": 720
+     },
+     "audit": {
+      "protein": 5.4,
+      "carbs": 56.4,
+      "fat": 0.6,
+      "kcal": 260
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Avocado: 30g (~1.0 oz)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.6,
+      "carbs": 2.5589999999999997,
+      "fat": 4.398,
+      "kcal": 48
+     },
+     "audit": {
+      "protein": 0.6,
+      "carbs": 2.55,
+      "fat": 4.409999999999999,
+      "kcal": 48
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Broccoli: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Broccoli, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.256,
+      "carbs": 5.312,
+      "fat": 0.296,
+      "kcal": 27.200000000000003
+     },
+     "audit": {
+      "protein": 2.2399999999999998,
+      "carbs": 5.28,
+      "fat": 0.32000000000000006,
+      "kcal": 27.200000000000003
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Roasted Turkey with Sweet Potato & Apple",
+   "lines": [
+    "Turkey Breast (roasted, skinless): 150g (~5.3 oz)",
+    "Sweet Potato (baked): 250g (~8.8 oz)",
+    "Apple: 70g (~2.5 oz)",
+    "Olive Oil: 12g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 5,
+    "carbs": 62,
+    "fat": 13,
+    "kcal": 376
+   },
+   "audit": {
+    "protein": 50.21,
+    "carbs": 61.41,
+    "fat": 15.64,
+    "kcal": 587.98
+   },
+   "auditPartial": {
+    "protein": 50.21,
+    "carbs": 61.41,
+    "fat": 15.64,
+    "kcal": 587.98
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -45,
+    "c": 2,
+    "f": -2,
+    "kcal": -199
+   },
+   "auditErr": {
+    "p": 0.21000000000000085,
+    "c": 1.4099999999999966,
+    "f": 0.6400000000000006,
+    "kcal": 12.980000000000018
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Turkey Breast (roasted, skinless): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast",
+     "app": null,
+     "audit": {
+      "protein": 45,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 220.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato (baked): 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Sweet potato, frozen, cooked, baked, with salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 4.275,
+      "carbs": 58.5,
+      "fat": 0.3,
+      "kcal": 250
+     },
+     "audit": {
+      "protein": 5,
+      "carbs": 51.75,
+      "fat": 0.5,
+      "kcal": 225
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple: 70g (~2.5 oz)",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Rose-apples, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.42,
+      "carbs": 3.9899999999999998,
+      "fat": 0.21,
+      "kcal": 17.5
+     },
+     "audit": {
+      "protein": 0.21,
+      "carbs": 9.66,
+      "fat": 0.13999999999999999,
+      "kcal": 36.4
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Olive Oil: 12g (~1 tbsp)",
+     "appGrams": 12,
+     "auditGrams": 12,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 108
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 106.08
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Turkey Breast (roasted, skinless): 150g (~5.3 oz)"
+   ]
+  },
+  {
+   "name": "Egg White & Black Bean Scramble with Toast",
+   "lines": [
+    "Whole Eggs: 2 (100g, ~3.5 oz)",
+    "Egg Whites: 180g (~6.3 oz)",
+    "Black Beans (cooked): 150g (~5.3 oz)",
+    "Whole Wheat Toast: 1 slice (30g, ~1.0 oz)",
+    "Orange: 100g (~3.5 oz)",
+    "Olive Oil: 3g (~0.6 tsp)"
+   ],
+   "app": {
+    "protein": 54,
+    "carbs": 120,
+    "fat": 6,
+    "kcal": 729
+   },
+   "audit": {
+    "protein": 49.17,
+    "carbs": 64.31,
+    "fat": 14.7,
+    "kcal": 587.92
+   },
+   "auditPartial": {
+    "protein": 49.17,
+    "carbs": 64.31,
+    "fat": 14.7,
+    "kcal": 587.92
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 4,
+    "c": 60,
+    "f": -9,
+    "kcal": 154
+   },
+   "auditErr": {
+    "p": -0.8299999999999983,
+    "c": 4.310000000000002,
+    "f": -0.3000000000000007,
+    "kcal": 12.919999999999959
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Whole Eggs: 2 (100g, ~3.5 oz)",
+     "appGrams": null,
+     "auditGrams": 100,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": null,
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg Whites: 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 19.62,
+      "carbs": 1.314,
+      "fat": 0.30600000000000005,
+      "kcal": 93.60000000000001
+     },
+     "audit": {
+      "protein": 19.62,
+      "carbs": 1.26,
+      "fat": 0.36000000000000004,
+      "kcal": 93.60000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Beans, black, mature seeds, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 32.400000000000006,
+      "carbs": 93.53999999999999,
+      "fat": 2.13,
+      "kcal": 511.5
+     },
+     "audit": {
+      "protein": 13.350000000000001,
+      "carbs": 35.55,
+      "fat": 0.75,
+      "kcal": 198
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Whole Wheat Toast: 1 slice (30g, ~1.0 oz)",
+     "appGrams": null,
+     "auditGrams": 30,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bread",
+     "app": null,
+     "audit": {
+      "protein": 2.6999999999999997,
+      "carbs": 15,
+      "fat": 0.9899999999999999,
+      "kcal": 79.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Orange: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Orange peel, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "orange",
+     "app": {
+      "protein": 1.5,
+      "carbs": 25,
+      "fat": 0.2,
+      "kcal": 97
+     },
+     "audit": {
+      "protein": 0.9,
+      "carbs": 11.8,
+      "fat": 0.1,
+      "kcal": 47
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Olive Oil: 3g (~0.6 tsp)",
+     "appGrams": 3,
+     "auditGrams": 3,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 27
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 26.52
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [
+    "Whole Eggs: 2 (100g, ~3.5 oz)",
+    "Whole Wheat Toast: 1 slice (30g, ~1.0 oz)"
+   ],
+   "unmatched": []
+  }
+ ],
+ "clarkKent": []
+}

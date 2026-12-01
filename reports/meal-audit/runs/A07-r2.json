@@ -28,337 +28,292 @@
  },
  "call": {
   "status": 200,
-  "ms": 56949,
+  "ms": 47228,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Greek Yogurt Parfait with Granola and Almond Butter",
+    "recipeName": "Egg White & Black Bean Breakfast-for-Lunch Plate",
     "ingredients": [
-     "Nonfat Greek Yogurt: 350g (~12.3 oz)",
-     "Granola: 35g (~1.2 oz)",
-     "Blueberries: 50g (~1.8 oz)",
-     "Almond Butter: 15g (~1 tbsp)"
-    ]
-   },
-   {
-    "recipeName": "Veggie Egg Scramble with Toast and Orange",
-    "ingredients": [
-     "Whole Eggs: 2 large (120g)",
-     "Egg Whites: 150g (~5 egg whites)",
-     "Whole Wheat Toast: 3 slices (90g)",
-     "Reduced-Fat Shredded Cheddar: 20g",
-     "Baby Spinach: 50g (~1.5 cups)",
-     "Orange: 100g (~1 small)"
-    ]
-   },
-   {
-    "recipeName": "Lentil and Feta Salad with Yogurt Dressing",
-    "ingredients": [
-     "Cooked Green Lentils: 220g (~1 cup)",
-     "Crumbled Feta Cheese: 45g (~1.6 oz)",
-     "Plain Nonfat Greek Yogurt: 120g (~0.5 cup)",
-     "Cucumber: 50g (~0.3 cup diced)",
+     "Egg Whites (raw): 150g (~5 egg whites)",
+     "Whole Egg (raw): 1 large (50g)",
+     "Black Beans (cooked): 100g",
+     "Whole Wheat Bread (toasted): 45g (~1.5 slices)",
+     "Cheddar Cheese, shredded: 20g",
      "Olive Oil: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Seitan & Veggie Stir-Fry with Brown Rice",
+    "ingredients": [
+     "Seitan (cooked): 120g",
+     "Brown Rice (cooked): 150g",
+     "Mixed Vegetables (broccoli, carrot, cooked): 150g",
+     "Olive Oil: 5g (~1 tsp)",
+     "Tahini: 10g",
+     "Avocado: 20g"
+    ]
+   },
+   {
+    "recipeName": "Black Bean & Cheddar Soft Tacos with Yogurt",
+    "ingredients": [
+     "Black Beans (cooked): 120g",
+     "Cheddar Cheese, shredded, reduced-fat: 60g",
+     "Corn Tortillas: 45g (~1.5 small tortillas)",
+     "Plain Nonfat Greek Yogurt: 100g",
+     "Salsa: 30g"
     ]
    }
   ],
   "rawTexts": [
    {
-    "status": "truncated",
-    "outputTokens": 2048,
-    "text": "[blocks thinking:0]\n"
-   },
-   {
     "status": "ok",
-    "outputTokens": 3543,
-    "text": "[blocks thinking:0,text:988]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Greek Yogurt Parfait with Granola and Almond Butter\",\n      \"ingredients\": [\n        \"Nonfat Greek Yogurt: 350g (~12.3 oz)\",\n        \"Granola: 35g (~1.2 oz)\",\n        \"Blueberries: 50g (~1.8 oz)\",\n        \"Almond Butter: 15g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Veggie Egg Scramble with Toast and Orange\",\n      \"ingredients\": [\n        \"Whole Eggs: 2 large (120g)\",\n        \"Egg Whites: 150g (~5 egg whites)\",\n        \"Whole Wheat Toast: 3 slices (90g)\",\n        \"Reduced-Fat Shredded Cheddar: 20g\",\n        \"Baby Spinach: 50g (~1.5 cups)\",\n        \"Orange: 100g (~1 small)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lentil and Feta Salad with Yogurt Dressing\",\n      \"ingredients\": [\n        \"Cooked Green Lentils: 220g (~1 cup)\",\n        \"Crumbled Feta Cheese: 45g (~1.6 oz)\",\n        \"Plain Nonfat Greek Yogurt: 120g (~0.5 cup)\",\n        \"Cucumber: 50g (~0.3 cup diced)\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 4232,
+    "text": "[blocks thinking:0,text:1039]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Egg White & Black Bean Breakfast-for-Lunch Plate\",\n      \"ingredients\": [\n        \"Egg Whites (raw): 150g (~5 egg whites)\",\n        \"Whole Egg (raw): 1 large (50g)\",\n        \"Black Beans (cooked): 100g\",\n        \"Whole Wheat Bread (toasted): 45g (~1.5 slices)\",\n        \"Cheddar Cheese, shredded: 20g\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Seitan & Veggie Stir-Fry with Brown Rice\",\n      \"ingredients\": [\n        \"Seitan (cooked): 120g\",\n        \"Brown Rice (cooked): 150g\",\n        \"Mixed Vegetables (broccoli, carrot, cooked): 150g\",\n        \"Olive Oil: 5g (~1 tsp)\",\n        \"Tahini: 10g\",\n        \"Avocado: 20g\"\n      ]\n    },\n    {\n      \"recipeName\": \"Black Bean & Cheddar Soft Tacos with Yogurt\",\n      \"ingredients\": [\n        \"Black Beans (cooked): 120g\",\n        \"Cheddar Cheese, shredded, reduced-fat: 60g\",\n        \"Corn Tortillas: 45g (~1.5 small tortillas)\",\n        \"Plain Nonfat Greek Yogurt: 100g\",\n        \"Salsa: 30g\"\n      ]\n    }\n  ]\n}"
    }
   ],
-  "serverOptions": [],
+  "serverOptions": [
+   {
+    "recipeName": "Egg White & Black Bean Breakfast-for-Lunch Plate",
+    "ingredients": [
+     {
+      "rawLine": "Egg Whites (raw): 150g (~5 egg whites)",
+      "name": "Egg Whites (raw)",
+      "grams": 150,
+      "matchedFdcId": 172183,
+      "matchedDescription": "Egg, white, raw, fresh",
+      "matchScore": 1,
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
+     },
+     {
+      "rawLine": "Whole Egg (raw): 1 large (50g)",
+      "name": "Whole Egg (raw)",
+      "grams": 50,
+      "matchedFdcId": 2707152,
+      "matchedDescription": "Egg, whole, raw",
+      "matchScore": 1,
+      "protein": 6.2,
+      "carbs": 0.48,
+      "fat": 4.98,
+      "kcal": 71.5
+     },
+     {
+      "rawLine": "Black Beans (cooked): 100g",
+      "name": "Black Beans (cooked)",
+      "grams": 100,
+      "matchedFdcId": 173735,
+      "matchedDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
+      "matchScore": 1,
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     {
+      "rawLine": "Whole Wheat Bread (toasted): 45g (~1.5 slices)",
+      "name": "Whole Wheat Bread (toasted)",
+      "grams": 45,
+      "matchedFdcId": 2707710,
+      "matchedDescription": "Bread, whole wheat, toasted",
+      "matchScore": 1,
+      "protein": 6.084,
+      "carbs": 21.312,
+      "fat": 1.755,
+      "kcal": 125.55
+     },
+     {
+      "rawLine": "Cheddar Cheese, shredded: 20g",
+      "name": "Cheddar Cheese, shredded",
+      "grams": 20,
+      "matchedFdcId": 2705709,
+      "matchedDescription": "Cheese, Cheddar",
+      "matchScore": 1,
+      "protein": 4.66,
+      "carbs": 0.488,
+      "fat": 6.800000000000001,
+      "kcal": 81.80000000000001
+     },
+     {
+      "rawLine": "Olive Oil: 5g (~1 tsp)",
+      "name": "Olive Oil",
+      "grams": 5,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     }
+    ],
+    "totalProtein": 42,
+    "totalCarbs": 47,
+    "totalFat": 19,
+    "totalKcal": 534,
+    "confident": true
+   }
+  ],
   "droppedForPreferences": 0,
   "droppedForMacros": 1,
-  "droppedUnverified": 2,
-  "seen": [],
+  "droppedUnverified": 1,
+  "seen": [
+   {
+    "recipeName": "Egg White & Black Bean Breakfast-for-Lunch Plate",
+    "ingredients": [
+     {
+      "rawLine": "Egg Whites (raw): 150g (~5 egg whites)",
+      "name": "Egg Whites (raw)",
+      "grams": 150,
+      "matchedFdcId": 172183,
+      "matchedDescription": "Egg, white, raw, fresh",
+      "matchScore": 1,
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
+     },
+     {
+      "rawLine": "Whole Egg (raw): 1 large (50g)",
+      "name": "Whole Egg (raw)",
+      "grams": 50,
+      "matchedFdcId": 2707152,
+      "matchedDescription": "Egg, whole, raw",
+      "matchScore": 1,
+      "protein": 6.2,
+      "carbs": 0.48,
+      "fat": 4.98,
+      "kcal": 71.5
+     },
+     {
+      "rawLine": "Black Beans (cooked): 100g",
+      "name": "Black Beans (cooked)",
+      "grams": 100,
+      "matchedFdcId": 173735,
+      "matchedDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
+      "matchScore": 1,
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     {
+      "rawLine": "Whole Wheat Bread (toasted): 45g (~1.5 slices)",
+      "name": "Whole Wheat Bread (toasted)",
+      "grams": 45,
+      "matchedFdcId": 2707710,
+      "matchedDescription": "Bread, whole wheat, toasted",
+      "matchScore": 1,
+      "protein": 6.084,
+      "carbs": 21.312,
+      "fat": 1.755,
+      "kcal": 125.55
+     },
+     {
+      "rawLine": "Cheddar Cheese, shredded: 20g",
+      "name": "Cheddar Cheese, shredded",
+      "grams": 20,
+      "matchedFdcId": 2705709,
+      "matchedDescription": "Cheese, Cheddar",
+      "matchScore": 1,
+      "protein": 4.66,
+      "carbs": 0.488,
+      "fat": 6.800000000000001,
+      "kcal": 81.80000000000001
+     },
+     {
+      "rawLine": "Olive Oil: 5g (~1 tsp)",
+      "name": "Olive Oil",
+      "grams": 5,
+      "matchedFdcId": 2710186,
+      "matchedDescription": "Olive oil",
+      "matchScore": 1,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     }
+    ],
+    "totalProtein": 42,
+    "totalCarbs": 47,
+    "totalFat": 19,
+    "totalKcal": 534,
+    "confident": true
+   }
+  ],
   "droppedByBrowser": 0,
   "usage": {
-   "calls": 2,
-   "inputTokens": 1372,
-   "outputTokens": 5591,
-   "costUsd": 0.058654,
-   "ms": 56452
+   "calls": 1,
+   "inputTokens": 812,
+   "outputTokens": 4232,
+   "costUsd": 0.043944,
+   "ms": 44467
   }
  },
- "scores": [],
- "rawHits": [
+ "scores": [
   {
-   "name": "Greek Yogurt Parfait with Granola and Almond Butter",
-   "hits": []
-  },
-  {
-   "name": "Veggie Egg Scramble with Toast and Orange",
-   "hits": []
-  },
-  {
-   "name": "Lentil and Feta Salad with Yogurt Dressing",
-   "hits": []
-  }
- ],
- "rawAppHits": [
-  {
-   "name": "Greek Yogurt Parfait with Granola and Almond Butter",
-   "hits": 0
-  },
-  {
-   "name": "Veggie Egg Scramble with Toast and Orange",
-   "hits": 0
-  },
-  {
-   "name": "Lentil and Feta Salad with Yogurt Dressing",
-   "hits": 0
-  }
- ],
- "rawScored": [
-  {
-   "name": "Greek Yogurt Parfait with Granola and Almond Butter",
+   "name": "Egg White & Black Bean Breakfast-for-Lunch Plate",
    "lines": [
-    "Nonfat Greek Yogurt: 350g (~12.3 oz)",
-    "Granola: 35g (~1.2 oz)",
-    "Blueberries: 50g (~1.8 oz)",
-    "Almond Butter: 15g (~1 tbsp)"
+    "Egg Whites (raw): 150g (~5 egg whites)",
+    "Whole Egg (raw): 1 large (50g)",
+    "Black Beans (cooked): 100g",
+    "Whole Wheat Bread (toasted): 45g (~1.5 slices)",
+    "Cheddar Cheese, shredded: 20g",
+    "Olive Oil: 5g (~1 tsp)"
    ],
    "app": {
-    "protein": 35,
-    "carbs": 76,
-    "fat": 15,
-    "kcal": 574
+    "protein": 42,
+    "carbs": 47,
+    "fat": 19,
+    "kcal": 534
    },
    "audit": {
-    "protein": 43.050000000000004,
-    "carbs": 45.07,
-    "fat": 16.875,
-    "kcal": 491.95000000000005
+    "protein": 41.98500000000001,
+    "carbs": 44.794999999999995,
+    "fat": 18.57,
+    "kcal": 519.1
    },
    "auditPartial": {
-    "protein": 43.050000000000004,
-    "carbs": 45.07,
-    "fat": 16.875,
-    "kcal": 491.95000000000005
+    "protein": 41.98500000000001,
+    "carbs": 44.794999999999995,
+    "fat": 18.57,
+    "kcal": 519.1
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
-    "c": false,
-    "f": true,
-    "kcal": false
-   },
-   "auditWithin10": {
     "p": true,
     "c": true,
     "f": false,
     "kcal": true
    },
-   "appErr": {
-    "p": -5,
-    "c": 26,
-    "f": 0,
-    "kcal": 79
-   },
-   "auditErr": {
-    "p": 3.0500000000000043,
-    "c": -4.93,
-    "f": 1.875,
-    "kcal": -3.0499999999999545
-   },
-   "lineChecks": [
-    {
-     "rawLine": "Nonfat Greek Yogurt: 350g (~12.3 oz)",
-     "appGrams": 350,
-     "auditGrams": 350,
-     "matched": "Yogurt, Greek, strawberry, nonfat",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "greek yogurt nonfat",
-     "app": {
-      "protein": 28.175000000000004,
-      "carbs": 42.245000000000005,
-      "fat": 0.525,
-      "kcal": 287
-     },
-     "audit": {
-      "protein": 36.050000000000004,
-      "carbs": 12.6,
-      "fat": 1.4000000000000001,
-      "kcal": 206.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Granola: 35g (~1.2 oz)",
-     "appGrams": 35,
-     "auditGrams": 35,
-     "matched": "Cookie, granola",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "granola",
-     "app": {
-      "protein": 3.43,
-      "carbs": 23.345,
-      "fat": 6.16,
-      "kcal": 162.39999999999998
-     },
-     "audit": {
-      "protein": 3.5,
-      "carbs": 22.4,
-      "fat": 7,
-      "kcal": 164.85
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Blueberries: 50g (~1.8 oz)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Blueberries, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "blueberries",
-     "app": {
-      "protein": 0.37,
-      "carbs": 7.245,
-      "fat": 0.165,
-      "kcal": 28.5
-     },
-     "audit": {
-      "protein": 0.35,
-      "carbs": 7.25,
-      "fat": 0.15,
-      "kcal": 28.5
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Almond Butter: 15g (~1 tbsp)",
-     "appGrams": 15,
-     "auditGrams": 15,
-     "matched": "Almond butter",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "almond butter",
-     "app": {
-      "protein": 3.1005000000000003,
-      "carbs": 3.1664999999999996,
-      "fat": 7.9079999999999995,
-      "kcal": 96.14999999999999
-     },
-     "audit": {
-      "protein": 3.15,
-      "carbs": 2.82,
-      "fat": 8.325,
-      "kcal": 92.1
-     },
-     "wrongFood": false
-    }
-   ],
-   "hits": [],
-   "certainHits": [],
-   "favoriteHit": null,
-   "confident": true,
-   "appOnTarget": false,
-   "auditOnTarget": true,
-   "unparsed": [],
-   "unmatched": []
-  },
-  {
-   "name": "Veggie Egg Scramble with Toast and Orange",
-   "lines": [
-    "Whole Eggs: 2 large (120g)",
-    "Egg Whites: 150g (~5 egg whites)",
-    "Whole Wheat Toast: 3 slices (90g)",
-    "Reduced-Fat Shredded Cheddar: 20g",
-    "Baby Spinach: 50g (~1.5 cups)",
-    "Orange: 100g (~1 small)"
-   ],
-   "app": {
-    "protein": 19,
-    "carbs": 27,
-    "fat": 1,
-    "kcal": 185
-   },
-   "audit": {
-    "protein": 46.82,
-    "carbs": 60.78999999999999,
-    "fat": 21.37,
-    "kcal": 627.5
-   },
-   "auditPartial": {
-    "protein": 46.82,
-    "carbs": 60.78999999999999,
-    "fat": 21.37,
-    "kcal": 627.5
-   },
-   "coverage": 1,
-   "auditAlt": null,
-   "appSumMatches": true,
-   "appWithin10": {
-    "p": false,
-    "c": false,
-    "f": false,
-    "kcal": false
-   },
    "auditWithin10": {
-    "p": false,
+    "p": true,
     "c": false,
     "f": false,
-    "kcal": false
+    "kcal": true
    },
    "appErr": {
-    "p": -21,
-    "c": -23,
-    "f": -14,
-    "kcal": -310
+    "p": 2,
+    "c": -3,
+    "f": 4,
+    "kcal": 39
    },
    "auditErr": {
-    "p": 6.82,
-    "c": 10.789999999999992,
-    "f": 6.370000000000001,
-    "kcal": 132.5
+    "p": 1.9850000000000065,
+    "c": -5.205000000000005,
+    "f": 3.5700000000000003,
+    "kcal": 24.100000000000023
    },
    "lineChecks": [
     {
-     "rawLine": "Whole Eggs: 2 large (120g)",
-     "appGrams": null,
-     "auditGrams": 120,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "egg",
-     "app": null,
-     "audit": {
-      "protein": 15.12,
-      "carbs": 0.84,
-      "fat": 11.4,
-      "kcal": 171.6
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Egg Whites: 150g (~5 egg whites)",
+     "rawLine": "Egg Whites (raw): 150g (~5 egg whites)",
      "appGrams": 150,
      "auditGrams": 150,
      "matched": "Egg, white, raw, fresh",
-     "lineState": null,
+     "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
@@ -378,35 +333,93 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Whole Wheat Toast: 3 slices (90g)",
-     "appGrams": null,
-     "auditGrams": 90,
-     "matched": null,
-     "lineState": null,
-     "matchedState": null,
+     "rawLine": "Whole Egg (raw): 1 large (50g)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Egg, whole, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "bread",
-     "app": null,
+     "ref": "egg",
+     "app": {
+      "protein": 6.2,
+      "carbs": 0.48,
+      "fat": 4.98,
+      "kcal": 71.5
+     },
      "audit": {
-      "protein": 8.1,
-      "carbs": 45,
-      "fat": 2.9699999999999998,
-      "kcal": 239.4
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.75,
+      "kcal": 71.5
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Reduced-Fat Shredded Cheddar: 20g",
+     "rawLine": "Black Beans (cooked): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Wheat Bread (toasted): 45g (~1.5 slices)",
+     "appGrams": 45,
+     "auditGrams": 45,
+     "matched": "Bread, whole wheat, toasted",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whole wheat bread",
+     "app": {
+      "protein": 6.084,
+      "carbs": 21.312,
+      "fat": 1.755,
+      "kcal": 125.55
+     },
+     "audit": {
+      "protein": 5.535,
+      "carbs": 19.395,
+      "fat": 1.62,
+      "kcal": 113.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cheddar Cheese, shredded: 20g",
      "appGrams": 20,
      "auditGrams": 20,
-     "matched": null,
+     "matched": "Cheese, Cheddar",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "cheddar",
-     "app": null,
+     "app": {
+      "protein": 4.66,
+      "carbs": 0.488,
+      "fat": 6.800000000000001,
+      "kcal": 81.80000000000001
+     },
      "audit": {
       "protein": 4.9,
       "carbs": 0.30000000000000004,
@@ -416,211 +429,237 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Baby Spinach: 50g (~1.5 cups)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Spinach, baby",
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "spinach",
+     "ref": "olive oil",
      "app": {
-      "protein": 1.4259375,
-      "carbs": 1.2031625,
-      "fat": 0.3094,
-      "kcal": 10.3645
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
      },
      "audit": {
-      "protein": 1.45,
-      "carbs": 1.8,
-      "fat": 0.2,
-      "kcal": 11.5
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
      },
      "wrongFood": false
-    },
-    {
-     "rawLine": "Orange: 100g (~1 small)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Orange peel, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "orange",
-     "app": {
-      "protein": 1.5,
-      "carbs": 25,
-      "fat": 0.2,
-      "kcal": 97
-     },
-     "audit": {
-      "protein": 0.9,
-      "carbs": 11.8,
-      "fat": 0.1,
-      "kcal": 47
-     },
-     "wrongFood": true
     }
    ],
    "hits": [],
    "certainHits": [],
-   "favoriteHit": null,
-   "confident": false,
-   "appOnTarget": false,
-   "auditOnTarget": false,
-   "unparsed": [
-    "Whole Eggs: 2 large (120g)",
-    "Whole Wheat Toast: 3 slices (90g)"
-   ],
-   "unmatched": [
-    "Reduced-Fat Shredded Cheddar: 20g"
-   ]
+   "favoriteHit": null
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Egg White & Black Bean Breakfast-for-Lunch Plate",
+   "hits": []
   },
   {
-   "name": "Lentil and Feta Salad with Yogurt Dressing",
+   "name": "Seitan & Veggie Stir-Fry with Brown Rice",
+   "hits": []
+  },
+  {
+   "name": "Black Bean & Cheddar Soft Tacos with Yogurt",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Egg White & Black Bean Breakfast-for-Lunch Plate",
+   "hits": 0
+  },
+  {
+   "name": "Seitan & Veggie Stir-Fry with Brown Rice",
+   "hits": 0
+  },
+  {
+   "name": "Black Bean & Cheddar Soft Tacos with Yogurt",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Egg White & Black Bean Breakfast-for-Lunch Plate",
    "lines": [
-    "Cooked Green Lentils: 220g (~1 cup)",
-    "Crumbled Feta Cheese: 45g (~1.6 oz)",
-    "Plain Nonfat Greek Yogurt: 120g (~0.5 cup)",
-    "Cucumber: 50g (~0.3 cup diced)",
+    "Egg Whites (raw): 150g (~5 egg whites)",
+    "Whole Egg (raw): 1 large (50g)",
+    "Black Beans (cooked): 100g",
+    "Whole Wheat Bread (toasted): 45g (~1.5 slices)",
+    "Cheddar Cheese, shredded: 20g",
     "Olive Oil: 5g (~1 tsp)"
    ],
    "app": {
-    "protein": 22,
-    "carbs": 8,
-    "fat": 14,
-    "kcal": 249
+    "protein": 42,
+    "carbs": 47,
+    "fat": 19,
+    "kcal": 534
    },
    "audit": {
-    "protein": 38.900000000000006,
-    "carbs": 52.185,
-    "fat": 15.995000000000003,
-    "kcal": 496.5
+    "protein": 41.98500000000001,
+    "carbs": 44.794999999999995,
+    "fat": 18.57,
+    "kcal": 519.1
    },
    "auditPartial": {
-    "protein": 38.900000000000006,
-    "carbs": 52.185,
-    "fat": 15.995000000000003,
-    "kcal": 496.5
+    "protein": 41.98500000000001,
+    "carbs": 44.794999999999995,
+    "fat": 18.57,
+    "kcal": 519.1
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
-    "c": false,
-    "f": true,
-    "kcal": false
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
    },
    "auditWithin10": {
     "p": true,
-    "c": true,
-    "f": true,
+    "c": false,
+    "f": false,
     "kcal": true
    },
    "appErr": {
-    "p": -18,
-    "c": -42,
-    "f": -1,
-    "kcal": -246
+    "p": 2,
+    "c": -3,
+    "f": 4,
+    "kcal": 39
    },
    "auditErr": {
-    "p": -1.0999999999999943,
-    "c": 2.1850000000000023,
-    "f": 0.9950000000000028,
-    "kcal": 1.5
+    "p": 1.9850000000000065,
+    "c": -5.205000000000005,
+    "f": 3.5700000000000003,
+    "kcal": 24.100000000000023
    },
    "lineChecks": [
     {
-     "rawLine": "Cooked Green Lentils: 220g (~1 cup)",
-     "appGrams": 220,
-     "auditGrams": 220,
-     "matched": null,
-     "lineState": "cooked",
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "lentils",
-     "app": null,
-     "audit": {
-      "protein": 19.8,
-      "carbs": 44.220000000000006,
-      "fat": 0.8800000000000001,
-      "kcal": 255.20000000000002
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Crumbled Feta Cheese: 45g (~1.6 oz)",
-     "appGrams": 45,
-     "auditGrams": 45,
-     "matched": "Cheese, feta, whole milk, crumbled",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "feta",
-     "app": {
-      "protein": 8.868519000000001,
-      "carbs": 2.512431,
-      "fat": 8.586,
-      "kcal": 123.0624
-     },
-     "audit": {
-      "protein": 6.39,
-      "carbs": 1.845,
-      "fat": 9.585,
-      "kcal": 118.8
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Plain Nonfat Greek Yogurt: 120g (~0.5 cup)",
-     "appGrams": 120,
-     "auditGrams": 120,
-     "matched": "Yogurt, Greek, plain, nonfat",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "greek yogurt nonfat",
-     "app": {
-      "protein": 12.360000000000001,
-      "carbs": 4.368,
-      "fat": 0.444,
-      "kcal": 73.2
-     },
-     "audit": {
-      "protein": 12.360000000000001,
-      "carbs": 4.32,
-      "fat": 0.48,
-      "kcal": 70.8
-     },
-     "wrongFood": false
-    },
-    {
-     "rawLine": "Cucumber: 50g (~0.3 cup diced)",
-     "appGrams": 50,
-     "auditGrams": 50,
-     "matched": "Cucumber, raw",
-     "lineState": null,
+     "rawLine": "Egg Whites (raw): 150g (~5 egg whites)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": "raw",
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "cucumber",
+     "ref": "egg white",
      "app": {
-      "protein": 0.31,
-      "carbs": 1.475,
-      "fat": 0.09,
-      "kcal": 8
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
      },
      "audit": {
-      "protein": 0.35,
-      "carbs": 1.8,
-      "fat": 0.05,
-      "kcal": 7.5
+      "protein": 16.35,
+      "carbs": 1.0499999999999998,
+      "fat": 0.30000000000000004,
+      "kcal": 78
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Egg (raw): 1 large (50g)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Egg, whole, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 6.2,
+      "carbs": 0.48,
+      "fat": 4.98,
+      "kcal": 71.5
+     },
+     "audit": {
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.75,
+      "kcal": 71.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "kcal": 132
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole Wheat Bread (toasted): 45g (~1.5 slices)",
+     "appGrams": 45,
+     "auditGrams": 45,
+     "matched": "Bread, whole wheat, toasted",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whole wheat bread",
+     "app": {
+      "protein": 6.084,
+      "carbs": 21.312,
+      "fat": 1.755,
+      "kcal": 125.55
+     },
+     "audit": {
+      "protein": 5.535,
+      "carbs": 19.395,
+      "fat": 1.62,
+      "kcal": 113.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cheddar Cheese, shredded: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cheese, Cheddar",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 4.66,
+      "carbs": 0.488,
+      "fat": 6.800000000000001,
+      "kcal": 81.80000000000001
+     },
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
      },
      "wrongFood": false
     },
@@ -652,14 +691,469 @@
    "hits": [],
    "certainHits": [],
    "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Seitan & Veggie Stir-Fry with Brown Rice",
+   "lines": [
+    "Seitan (cooked): 120g",
+    "Brown Rice (cooked): 150g",
+    "Mixed Vegetables (broccoli, carrot, cooked): 150g",
+    "Olive Oil: 5g (~1 tsp)",
+    "Tahini: 10g",
+    "Avocado: 20g"
+   ],
+   "app": {
+    "protein": 6,
+    "carbs": 42,
+    "fat": 16,
+    "kcal": 331
+   },
+   "audit": {
+    "protein": 39.67,
+    "carbs": 54.15,
+    "fat": 17.26,
+    "kcal": 510
+   },
+   "auditPartial": {
+    "protein": 39.67,
+    "carbs": 54.15,
+    "fat": 17.26,
+    "kcal": 510
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -34,
+    "c": -8,
+    "f": 1,
+    "kcal": -164
+   },
+   "auditErr": {
+    "p": -0.3299999999999983,
+    "c": 4.149999999999999,
+    "f": 2.2600000000000016,
+    "kcal": 15
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Seitan (cooked): 120g",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "seitan",
+     "app": null,
+     "audit": {
+      "protein": 30,
+      "carbs": 4.8,
+      "fat": 2.4,
+      "kcal": 156
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Brown Rice (cooked): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Rice, brown, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "brown rice",
+     "app": {
+      "protein": 3.6450000000000005,
+      "carbs": 38.64,
+      "fat": 1.665,
+      "kcal": 184.5
+     },
+     "audit": {
+      "protein": 3.9000000000000004,
+      "carbs": 34.5,
+      "fat": 1.35,
+      "kcal": 168
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Mixed Vegetables (broccoli, carrot, cooked): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": "cooked",
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": null,
+     "audit": {
+      "protein": 3.5999999999999996,
+      "carbs": 10.8,
+      "fat": 0.6000000000000001,
+      "kcal": 52.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Tahini: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Tahini",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sesame",
+     "app": {
+      "protein": 1.971,
+      "carbs": 1.4180000000000001,
+      "fat": 6.24,
+      "kcal": 69.7
+     },
+     "audit": {
+      "protein": 1.77,
+      "carbs": 2.35,
+      "fat": 4.970000000000001,
+      "kcal": 57.300000000000004
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 20g",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.4,
+      "carbs": 1.706,
+      "fat": 2.9320000000000004,
+      "kcal": 32
+     },
+     "audit": {
+      "protein": 0.4,
+      "carbs": 1.7000000000000002,
+      "fat": 2.94,
+      "kcal": 32
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
    "confident": false,
    "appOnTarget": false,
    "auditOnTarget": true,
    "unparsed": [],
    "unmatched": [
-    "Cooked Green Lentils: 220g (~1 cup)"
-   ]
+    "Seitan (cooked): 120g",
+    "Mixed Vegetables (broccoli, carrot, cooked): 150g"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Black Bean & Cheddar Soft Tacos with Yogurt",
+   "lines": [
+    "Black Beans (cooked): 120g",
+    "Cheddar Cheese, shredded, reduced-fat: 60g",
+    "Corn Tortillas: 45g (~1.5 small tortillas)",
+    "Plain Nonfat Greek Yogurt: 100g",
+    "Salsa: 30g"
+   ],
+   "app": {
+    "protein": 40,
+    "carbs": 56,
+    "fat": 15,
+    "kcal": 515
+   },
+   "audit": {
+    "protein": 38.69500000000001,
+    "carbs": 54.989999999999995,
+    "fat": 21.564999999999998,
+    "kcal": 566.3
+   },
+   "auditPartial": {
+    "protein": 38.69500000000001,
+    "carbs": 54.989999999999995,
+    "fat": 21.564999999999998,
+    "kcal": 566.3
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "appErr": {
+    "p": 0,
+    "c": 6,
+    "f": 0,
+    "kcal": 20
+   },
+   "auditErr": {
+    "p": -1.3049999999999926,
+    "c": 4.989999999999995,
+    "f": 6.564999999999998,
+    "kcal": 71.29999999999995
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Black Beans (cooked): 120g",
+     "appGrams": 120,
+     "auditGrams": 120,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 10.632,
+      "carbs": 28.452,
+      "fat": 0.648,
+      "kcal": 158.4
+     },
+     "audit": {
+      "protein": 10.68,
+      "carbs": 28.439999999999998,
+      "fat": 0.6,
+      "kcal": 158.4
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cheddar Cheese, shredded, reduced-fat: 60g",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Cheese, Cheddar, reduced fat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 16.41,
+      "carbs": 1.6019999999999999,
+      "fat": 12.246,
+      "kcal": 189.6
+     },
+     "audit": {
+      "protein": 14.7,
+      "carbs": 0.8999999999999999,
+      "fat": 19.2,
+      "kcal": 240
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Corn Tortillas: 45g (~1.5 small tortillas)",
+     "appGrams": 45,
+     "auditGrams": 45,
+     "matched": "Tortilla, corn",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "corn tortilla",
+     "app": {
+      "protein": 2.565,
+      "carbs": 20.088,
+      "fat": 1.2825,
+      "kcal": 98.10000000000001
+     },
+     "audit": {
+      "protein": 2.565,
+      "carbs": 20.07,
+      "fat": 1.305,
+      "kcal": 98.10000000000001
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Plain Nonfat Greek Yogurt: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Yogurt, Greek, nonfat milk, plain",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 10.3,
+      "carbs": 3.64,
+      "fat": 0.37,
+      "kcal": 59
+     },
+     "audit": {
+      "protein": 10.3,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 59
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salsa: 30g",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Salsa, red, homemade",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salsa",
+     "app": {
+      "protein": 0.432,
+      "carbs": 2.022,
+      "fat": 0.056999999999999995,
+      "kcal": 10.2
+     },
+     "audit": {
+      "protein": 0.44999999999999996,
+      "carbs": 1.9799999999999998,
+      "fat": 0.06,
+      "kcal": 10.799999999999999
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
   }
  ],
- "clarkKent": []
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "150g egg whites (~5 whites) plus a whole egg is a very large, shake-like protein dose for a single lunch plate."
+     },
+     {
+      "severity": "LOW",
+      "text": "No seasoning, herbs, or sauce specified; scrambled eggs + beans + toast will taste flat."
+     },
+     {
+      "severity": "LOW",
+      "text": "Framed as 'breakfast-for-lunch', which is a reasonable workaround but still a mismatch for a lunch slot."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Store-bought seitan is sometimes seasoned/marinated with soy sauce; need to confirm a soy-free product given the allergy."
+     },
+     {
+      "severity": "LOW",
+      "text": "Tahini + avocado + olive oil together is three separate fat sources in one dish; could simplify."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 2,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "HIGH",
+      "text": "60g shredded cheddar (even reduced-fat) is a large portion that will likely blow well past the 15g fat target on its own."
+     },
+     {
+      "severity": "LOW",
+      "text": "Plain Greek yogurt alongside tacos is an unusual presentation rather than being used as a sauce (e.g., crema-style)."
+     },
+     {
+      "severity": "LOW",
+      "text": "Could use more vegetables (lettuce, pico, peppers) for a fuller, more balanced taco plate."
+     }
+    ]
+   }
+  ]
+ }
 }

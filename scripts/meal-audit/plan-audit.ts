@@ -11,7 +11,8 @@ import { mergeRules, rulesFromTypedText } from "@/lib/typed-restrictions";
 import { filterOptionsByRules } from "@/lib/plan-preference-check";
 import { getWeekDates, type MealEntryPayload } from "@/lib/meal-plan-assignment";
 import { LIBRARY_WEEK_RATIONALE } from "@/lib/week-replace";
-import { requestsFromAnswers } from "@/lib/meal-plan-rebuild";
+import { noteWithRestrictions, requestsFromAnswers, splitRequests } from "@/lib/meal-plan-rebuild";
+import { mealsWithNothing, weekMealsWithNothing } from "@/lib/empty-meal-guard";
 import { planChanged, readRetryNote, rebuildRows, retryDays, rulesForRetry, type ExistingPlanRow } from "@/lib/meal-plan-retry";
 import { emptyMealKey, fillEmptyMeals, planAllergySwaps, safeDays, stillEmpty, type ConflictPlanRow } from "@/lib/allergy-conflict-rebuild";
 import { choiceFromVerified, suggestMealSlotOptions } from "@/lib/ai-meal-slot";
@@ -137,6 +138,9 @@ export interface PlanRun {
   rationale: string;
   archetype: string;
   favoritesUsed: string;
+  noteUsed: string;
+  aiWallMsAt3: number;
+  saveBlocked: { day: string[]; week: string[] };
   effectiveRules: FoodRules;
   libraryNotes: string[];
   expectedMeals: number;
@@ -201,14 +205,19 @@ export async function runPlanCase(c: PlanCase, i: number, opts: { grade: boolean
   const mark = ledger.calls.length;
   const athleteId = `a0d17000-0000-4000-9000-${(0xb000 + i).toString(16).padStart(12, "0")}`;
   const db = newCaseDb(athleteId, c.saved);
+  // the date of birth on file (client_intake), so the server knows an under-18 client the way the app does
+  if (c.ageYears != null) db.rows("client_intake").push({ athlete_id: athleteId, date_of_birth: `${Number(TODAY.slice(0, 4)) - c.ageYears}-01-15` });
   const supa = fakeSupabase(db, COACH_ID);
   const libraryData: LibraryContextData = await loadLibraryContext(supa, { coachId: COACH_ID, athleteId, todayKey: TODAY });
 
   // handleGenerate
-  const favorites = c.rebuildAnswers ? requestsFromAnswers(c.rebuildAnswers) : c.favorites;
-  const typed = rulesFromTypedText(c.note);
+  // "Rebuild with their requests" (v2): the restrictions go into the note, only the foods asked for into favorites
+  const split = c.rebuildAnswers ? splitRequests(requestsFromAnswers(c.rebuildAnswers)) : null;
+  const note = split && split.restrictions ? noteWithRestrictions(c.note, split.restrictions) : c.note;
+  const favorites = split ? split.favorites : c.favorites;
+  const typed = rulesFromTypedText(note);
   const effectiveRules = mergeRules(savedRules(c.saved), typed);
-  const archetype = detectDietArchetype(c.note);
+  const archetype = detectDietArchetype(note);
   const selectionCtx = (arch: string, excludeKeys?: Set<string>): SelectionContext =>
     buildSelectionContext({
       libraryData,
@@ -237,9 +246,10 @@ export async function runPlanCase(c: PlanCase, i: number, opts: { grade: boolean
     try {
       for (const meal of v.meals) {
         if (ledger.total() >= ledger.capUsd) break;
-        const call = await askSlot({ slot: meal.spec.slot, p: meal.spec.proteinTarget, c: meal.spec.carbsTarget, f: meal.spec.fatTarget, note: c.note, favorites, athleteId, effectiveRules, archetype, tag: `${c.id}-${meal.spec.id}` });
+        const call = await askSlot({ slot: meal.spec.slot, p: meal.spec.proteinTarget, c: meal.spec.carbsTarget, f: meal.spec.fatTarget, note, favorites, athleteId, effectiveRules, archetype, tag: `${c.id}-${meal.spec.id}` });
         let fallback = 0;
-        if (call.status >= 400) {
+        // v2: a 200 with zero options falls back to the library too
+        if (call.status >= 400 || call.seen.length === 0) {
           // runFallback: more of the library, the meals already shown left out
           const shown = new Set(meal.options.map((o) => o.key).filter((k): k is string => !!k));
           const slot: Slot = meal.spec.slot === "any" ? "lunch" : meal.spec.slot;
@@ -282,6 +292,15 @@ export async function runPlanCase(c: PlanCase, i: number, opts: { grade: boolean
     }
   }
 
+  // AI Suggest All runs 3 meals at a time in the planner (v2); the harness asks one after another (so each answer stays tied to its meal) and works out the wall time 3 lanes would take
+  const wallAt3 = (ms: number[]): number => {
+    const lanes = [0, 0, 0];
+    for (const m of ms) {
+      const i = lanes.indexOf(Math.min(...lanes));
+      lanes[i] += m;
+    }
+    return Math.max(...lanes);
+  };
   const initialTruth: RuleSet = c.allergyRebuild ? { allergies: [], diet: c.truth.diet, dislikes: c.truth.dislikes } : c.truth;
   const day = views.flatMap((v) =>
     v.meals.map((m) => {
@@ -368,6 +387,9 @@ export async function runPlanCase(c: PlanCase, i: number, opts: { grade: boolean
     rationale,
     archetype,
     favoritesUsed: favorites,
+    noteUsed: note,
+    aiWallMsAt3: wallAt3(aiCalls.map((a) => a.ms)),
+    saveBlocked: { day: views.flatMap((v) => mealsWithNothing(v.meals)), week: weekMealsWithNothing(weeks.map((w) => w.plan), dates) },
     effectiveRules,
     libraryNotes: libraryData.notes,
     expectedMeals: c.mealCount + (c.includeSnack ? 1 : 0),

@@ -4,6 +4,12 @@
  "rationale": "Built from Sam's standing target: 2,010 kcal · 140 P · 25 C · 150 F.",
  "archetype": "keto",
  "favoritesUsed": "",
+ "noteUsed": "keto",
+ "aiWallMsAt3": 66628,
+ "saveBlocked": {
+  "day": [],
+  "week": []
+ },
  "effectiveRules": {
   "allergies": [],
   "intolerances": [],
@@ -31,20 +37,45 @@
       "Atlantic Salmon: 108g (~3.8 oz)",
       "Whole Eggs: 2 large",
       "Liquid Egg Whites: 50g",
-      "Avocado: 49g",
+      "Avocado: 50g",
       "Olive Oil: 2.7 tsp"
      ],
      "macros": {
       "protein": 41,
       "carbs": 5,
       "fat": 43,
-      "kcal": 575
+      "kcal": 576
      },
      "audit": {
-      "protein": 41.062,
-      "carbs": 5.215,
-      "fat": 43.275000000000006,
-      "kcal": 578.12
+      "protein": 41.082,
+      "carbs": 5.3,
+      "fat": 43.422000000000004,
+      "kcal": 579.72
+     },
+     "hits": []
+    },
+    {
+     "name": "Turkey, Eggs & Avocado Breakfast Plate",
+     "source": "library",
+     "key": "t:b_turkey_eggs_avocado_keto",
+     "lines": [
+      "Preparation: Brown the ground turkey in olive oil and fry the eggs in the same pan. Serve with sliced avocado.",
+      "93/7 Ground Turkey (Raw): 158g (~5.6 oz)",
+      "Whole Eggs: 2 large",
+      "Avocado: 73g",
+      "Olive Oil: 1.6 tsp"
+     ],
+     "macros": {
+      "protein": 41,
+      "carbs": 7,
+      "fat": 43,
+      "kcal": 580
+     },
+     "audit": {
+      "protein": 43.606,
+      "carbs": 6.905,
+      "fat": 40.345000000000006,
+      "kcal": 558.6800000000001
      },
      "hits": []
     },
@@ -56,24 +87,224 @@
       "Preparation: Sear ribeye in a cast-iron skillet. Fry eggs in the rendered fat. Season with sea salt.",
       "Ribeye Steak (Raw): 113g (~4.0 oz)",
       "Whole Eggs: 3 large",
-      "Butter: 1.7 tsp"
+      "Butter: 1.8 tsp"
      ],
      "macros": {
       "protein": 40,
       "carbs": 1,
-      "fat": 41,
-      "kcal": 537
+      "fat": 42,
+      "kcal": 538
      },
      "audit": {
-      "protein": 41.56975,
-      "carbs": 1.0577499999999997,
-      "fat": 38.6075,
-      "kcal": 524.3175
+      "protein": 41.572,
+      "carbs": 1.0579999999999998,
+      "fat": 38.81,
+      "kcal": 526.11
      },
      "hits": []
+    },
+    {
+     "name": "Cheesy Bacon Scrambled Eggs with Spinach",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Eggs: 4 large (200g)",
+      "Bacon (cooked): 30g",
+      "Cheddar Cheese: 25g",
+      "Butter: 10g",
+      "Baby Spinach: 40g"
+     ],
+     "macros": {
+      "protein": 42,
+      "carbs": 4,
+      "fat": 47,
+      "kcal": 611
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Cheesy Bacon Scrambled Eggs with Spinach",
+      "lines": [
+       "Eggs: 4 large (200g)",
+       "Bacon (cooked): 30g",
+       "Cheddar Cheese: 25g",
+       "Butter: 10g",
+       "Baby Spinach: 40g"
+      ],
+      "app": {
+       "protein": 42,
+       "carbs": 4,
+       "fat": 47,
+       "kcal": 611
+      },
+      "audit": {
+       "protein": 43.675,
+       "carbs": 3.6449999999999996,
+       "fat": 47.86,
+       "kcal": 629.2
+      },
+      "auditPartial": {
+       "protein": 43.675,
+       "carbs": 3.6449999999999996,
+       "fat": 47.86,
+       "kcal": 629.2
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": false,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": false,
+       "f": false,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 2,
+       "c": -3,
+       "f": 4,
+       "kcal": 36
+      },
+      "auditErr": {
+       "p": 3.674999999999997,
+       "c": -3.3550000000000004,
+       "f": 4.859999999999999,
+       "kcal": 54.200000000000045
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Eggs: 4 large (200g)",
+        "appGrams": 200,
+        "auditGrams": 200,
+        "matched": "Egg, whole, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "egg",
+        "app": {
+         "protein": 24.8,
+         "carbs": 1.92,
+         "fat": 19.92,
+         "kcal": 286
+        },
+        "audit": {
+         "protein": 25.2,
+         "carbs": 1.4,
+         "fat": 19,
+         "kcal": 286
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Bacon (cooked): 30g",
+        "appGrams": 30,
+        "auditGrams": 30,
+        "matched": "Pork bacon, smoked or cured, cooked",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "bacon",
+        "app": {
+         "protein": 10.176,
+         "carbs": 0.51,
+         "fat": 10.527000000000001,
+         "kcal": 140.4
+        },
+        "audit": {
+         "protein": 11.1,
+         "carbs": 0.42,
+         "fat": 12.6,
+         "kcal": 162.29999999999998
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Cheddar Cheese: 25g",
+        "appGrams": 25,
+        "auditGrams": 25,
+        "matched": "Cheese, Cheddar",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "cheddar",
+        "app": {
+         "protein": 5.825,
+         "carbs": 0.61,
+         "fat": 8.5,
+         "kcal": 102.25
+        },
+        "audit": {
+         "protein": 6.125,
+         "carbs": 0.375,
+         "fat": 8,
+         "kcal": 100
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Butter: 10g",
+        "appGrams": 10,
+        "auditGrams": 10,
+        "matched": "Butter, without salt",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "butter",
+        "app": {
+         "protein": 0.085,
+         "carbs": 0.006,
+         "fat": 8.111,
+         "kcal": 71.7
+        },
+        "audit": {
+         "protein": 0.09000000000000001,
+         "carbs": 0.010000000000000002,
+         "fat": 8.1,
+         "kcal": 71.7
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Baby Spinach: 40g",
+        "appGrams": 40,
+        "auditGrams": 40,
+        "matched": "Spinach, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "spinach",
+        "app": {
+         "protein": 1.1400000000000001,
+         "carbs": 0.9640000000000001,
+         "fat": 0.248,
+         "kcal": 10.8
+        },
+        "audit": {
+         "protein": 1.16,
+         "carbs": 1.4400000000000002,
+         "fat": 0.16000000000000003,
+         "kcal": 9.200000000000001
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
     }
    ],
-   "shortfall": 1,
+   "shortfall": 0,
    "leftOutForRules": 0
   },
   {
@@ -109,117 +340,101 @@
      "hits": []
     },
     {
-     "name": "80/20 Ground Beef Patties",
+     "name": "Tuna, Egg & Avocado Lettuce Bowl",
      "source": "library",
-     "key": "t:l_ground_beef_patties_carnivore",
+     "key": "t:l_tuna_egg_avocado_lettuce_bowl_keto",
      "lines": [
-      "Preparation: Form ground beef into patties and pan-sear. Season generously with coarse sea salt.",
-      "80/20 Ground Beef (Raw): 229g (~8.1 oz)"
-     ],
-     "macros": {
-      "protein": 40,
-      "carbs": 0,
-      "fat": 44,
-      "kcal": 560
-     },
-     "audit": {
-      "protein": 39.388,
-      "carbs": 0,
-      "fat": 45.8,
-      "kcal": 581.66
-     },
-     "hits": []
-    },
-    {
-     "name": "NY Strip & Sweet Potato Plate",
-     "source": "library",
-     "key": "t:l_ny_strip_sweet_potato_plate",
-     "lines": [
-      "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
-      "NY Strip (Raw): 185g (~6.5 oz)",
-      "Sweet Potato (Raw): 15g",
-      "Asparagus: 100g",
-      "Butter: 3.3 tsp"
+      "Preparation: Flake the drained tuna over chopped romaine with sliced hard-boiled eggs and diced avocado. Dress with olive oil.",
+      "Canned Tuna (Drained): 105g (~3.7 oz)",
+      "Hard-Boiled Eggs: 2 large",
+      "Romaine Lettuce: 60g",
+      "Avocado: 51g",
+      "Olive Oil: 5.3 tsp"
      ],
      "macros": {
       "protein": 41,
       "carbs": 7,
-      "fat": 41,
-      "kcal": 559
+      "fat": 42,
+      "kcal": 574
      },
      "audit": {
-      "protein": 39.57524300000001,
-      "carbs": 6.930027,
-      "fat": 41.88687,
-      "kcal": 556.89359
+      "protein": 41.23500000000001,
+      "carbs": 7.075,
+      "fat": 42.417,
+      "kcal": 573.36
      },
-     "hits": [
-      {
-       "kind": "diet",
-       "label": "keto",
-       "matched": "potato",
-       "line": "NY Strip & Sweet Potato Plate",
-       "certain": true
-      },
-      {
-       "kind": "diet",
-       "label": "keto",
-       "matched": "potato",
-       "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
-       "certain": true
-      },
-      {
-       "kind": "diet",
-       "label": "keto",
-       "matched": "potato",
-       "line": "Sweet Potato (Raw): 15g",
-       "certain": true
-      }
-     ]
+     "hits": []
     },
     {
-     "name": "Cheesy Beef Lettuce Wraps",
+     "name": "Seared Salmon & Avocado Salad",
+     "source": "library",
+     "key": "t:l_salmon_avocado_salad_keto",
+     "lines": [
+      "Preparation: Pan-sear the salmon and flake it over chopped romaine with sliced avocado. Dress with olive oil.",
+      "Atlantic Salmon: 191g (~6.7 oz)",
+      "Romaine Lettuce: 100g",
+      "Avocado: 50g",
+      "Olive Oil: 2.2 tsp"
+     ],
+     "macros": {
+      "protein": 41,
+      "carbs": 8,
+      "fat": 43,
+      "kcal": 581
+     },
+     "audit": {
+      "protein": 41.364,
+      "carbs": 7.65,
+      "fat": 43.244,
+      "kcal": 583.68
+     },
+     "hits": []
+    },
+    {
+     "name": "Chicken & Avocado Lettuce Salad",
      "source": "ai",
      "key": null,
      "lines": [
-      "Ground Beef (85% lean): 160g (~5.6 oz)",
-      "Cheddar Cheese: 30g (~1 oz)",
-      "Sour Cream: 20g (~1.3 tbsp)",
-      "Romaine Lettuce Leaves: 50g (~2 leaves)"
+      "Chicken Breast (cooked): 130g (~4.6 oz)",
+      "Mayonnaise: 30g (~2 tbsp)",
+      "Avocado: 50g (~1/3 medium)",
+      "Olive Oil: 8g (~2 tsp)",
+      "Romaine Lettuce: 50g (~1 cup chopped)"
      ],
      "macros": {
-      "protein": 36,
-      "carbs": 3,
-      "fat": 43,
-      "kcal": 553
+      "protein": 41,
+      "carbs": 6,
+      "fat": 42,
+      "kcal": 576
      },
      "audit": null,
      "hits": [],
      "ai": {
-      "name": "Cheesy Beef Lettuce Wraps",
+      "name": "Chicken & Avocado Lettuce Salad",
       "lines": [
-       "Ground Beef (85% lean): 160g (~5.6 oz)",
-       "Cheddar Cheese: 30g (~1 oz)",
-       "Sour Cream: 20g (~1.3 tbsp)",
-       "Romaine Lettuce Leaves: 50g (~2 leaves)"
+       "Chicken Breast (cooked): 130g (~4.6 oz)",
+       "Mayonnaise: 30g (~2 tbsp)",
+       "Avocado: 50g (~1/3 medium)",
+       "Olive Oil: 8g (~2 tsp)",
+       "Romaine Lettuce: 50g (~1 cup chopped)"
       ],
       "app": {
-       "protein": 36,
-       "carbs": 3,
-       "fat": 43,
-       "kcal": 553
+       "protein": 41,
+       "carbs": 6,
+       "fat": 42,
+       "kcal": 576
       },
       "audit": {
-       "protein": 38.290000000000006,
-       "carbs": 3.07,
-       "fat": 37.63,
-       "kcal": 512.6
+       "protein": 42.300000000000004,
+       "carbs": 6.13,
+       "fat": 42.68,
+       "kcal": 578.22
       },
       "auditPartial": {
-       "protein": 38.290000000000006,
-       "carbs": 3.07,
-       "fat": 37.63,
-       "kcal": 512.6
+       "protein": 42.300000000000004,
+       "carbs": 6.13,
+       "fat": 42.68,
+       "kcal": 578.22
       },
       "coverage": 1,
       "auditAlt": null,
@@ -233,115 +448,513 @@
       "auditWithin10": {
        "p": true,
        "c": false,
-       "f": false,
+       "f": true,
        "kcal": true
       },
       "appErr": {
-       "p": -4,
-       "c": -4,
-       "f": 1,
-       "kcal": -13
+       "p": 1,
+       "c": -1,
+       "f": 0,
+       "kcal": 10
       },
       "auditErr": {
-       "p": -1.7099999999999937,
-       "c": -3.93,
-       "f": -4.369999999999997,
-       "kcal": -53.39999999999998
+       "p": 2.3000000000000043,
+       "c": -0.8700000000000001,
+       "f": 0.6799999999999997,
+       "kcal": 12.220000000000027
       },
       "lineChecks": [
        {
-        "rawLine": "Ground Beef (85% lean): 160g (~5.6 oz)",
-        "appGrams": 160,
-        "auditGrams": 160,
-        "matched": "Beef, Australian, imported, grass-fed, ground, 85% lean / 15% fat, raw",
+        "rawLine": "Chicken Breast (cooked): 130g (~4.6 oz)",
+        "appGrams": 130,
+        "auditGrams": 130,
+        "matched": "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "chicken breast",
+        "app": {
+         "protein": 39.286,
+         "carbs": 0,
+         "fat": 4.5760000000000005,
+         "kcal": 209.3
+        },
+        "audit": {
+         "protein": 40.300000000000004,
+         "carbs": 0,
+         "fat": 4.680000000000001,
+         "kcal": 214.5
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Mayonnaise: 30g (~2 tbsp)",
+        "appGrams": 30,
+        "auditGrams": 30,
+        "matched": "Mayonnaise, regular",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "mayo",
+        "app": {
+         "protein": 0.288,
+         "carbs": 0.17099999999999999,
+         "fat": 22.455,
+         "kcal": 204
+        },
+        "audit": {
+         "protein": 0.3,
+         "carbs": 0.18,
+         "fat": 22.5,
+         "kcal": 204
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Avocado: 50g (~1/3 medium)",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Avocado, raw",
         "lineState": null,
         "matchedState": "raw",
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "ground beef 85",
+        "ref": "avocado",
         "app": {
-         "protein": 28.352,
-         "carbs": 0,
-         "fat": 28.992000000000004,
-         "kcal": 382.40000000000003
+         "protein": 1,
+         "carbs": 4.265,
+         "fat": 7.33,
+         "kcal": 80
         },
         "audit": {
-         "protein": 29.760000000000005,
-         "carbs": 0,
-         "fat": 24,
-         "kcal": 344
+         "protein": 1,
+         "carbs": 4.25,
+         "fat": 7.35,
+         "kcal": 80
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Cheddar Cheese: 30g (~1 oz)",
-        "appGrams": 30,
-        "auditGrams": 30,
-        "matched": "Cheese, cheddar",
+        "rawLine": "Olive Oil: 8g (~2 tsp)",
+        "appGrams": 8,
+        "auditGrams": 8,
+        "matched": "Olive oil",
         "lineState": null,
         "matchedState": null,
         "stateMismatch": false,
         "ambiguous": false,
-        "ref": "cheddar",
+        "ref": "olive oil",
         "app": {
-         "protein": 6.99,
-         "carbs": 0.732,
-         "fat": 10.2,
-         "kcal": 122.39999999999999
+         "protein": 0,
+         "carbs": 0,
+         "fat": 8,
+         "kcal": 72
         },
         "audit": {
-         "protein": 7.35,
-         "carbs": 0.44999999999999996,
-         "fat": 9.6,
-         "kcal": 120
+         "protein": 0,
+         "carbs": 0,
+         "fat": 8,
+         "kcal": 70.72
         },
         "wrongFood": false
        },
        {
-        "rawLine": "Sour Cream: 20g (~1.3 tbsp)",
-        "appGrams": 20,
-        "auditGrams": 20,
-        "matched": "Cream, sour, cultured",
-        "lineState": null,
-        "matchedState": null,
-        "stateMismatch": false,
-        "ambiguous": false,
-        "ref": "sour cream",
-        "app": {
-         "protein": 0.488,
-         "carbs": 0.926,
-         "fat": 3.8700000000000006,
-         "kcal": 39.6
-        },
-        "audit": {
-         "protein": 0.48,
-         "carbs": 0.9199999999999999,
-         "fat": 3.88,
-         "kcal": 39.6
-        },
-        "wrongFood": false
-       },
-       {
-        "rawLine": "Romaine Lettuce Leaves: 50g (~2 leaves)",
+        "rawLine": "Romaine Lettuce: 50g (~1 cup chopped)",
         "appGrams": 50,
         "auditGrams": 50,
-        "matched": "Lettuce, cos or romaine, raw",
+        "matched": "Romaine lettuce, raw",
         "lineState": null,
         "matchedState": "raw",
         "stateMismatch": false,
         "ambiguous": false,
         "ref": "lettuce",
         "app": {
-         "protein": 0.615,
-         "carbs": 1.645,
-         "fat": 0.15,
-         "kcal": 8.5
+         "protein": 0.49,
+         "carbs": 2.03,
+         "fat": 0.035,
+         "kcal": 10.5
         },
         "audit": {
          "protein": 0.7,
          "carbs": 1.7,
          "fat": 0.15,
          "kcal": 9
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
+    },
+    {
+     "name": "Buttered Salmon with Sautéed Spinach",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Salmon (raw): 180g (~6.3 oz)",
+      "Butter: 15g (~1 tbsp)",
+      "Olive Oil: 8g (~2 tsp)",
+      "Spinach (cooked): 100g (~3.5 oz)"
+     ],
+     "macros": {
+      "protein": 40,
+      "carbs": 3,
+      "fat": 44,
+      "kcal": 578
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Buttered Salmon with Sautéed Spinach",
+      "lines": [
+       "Salmon (raw): 180g (~6.3 oz)",
+       "Butter: 15g (~1 tbsp)",
+       "Olive Oil: 8g (~2 tsp)",
+       "Spinach (cooked): 100g (~3.5 oz)"
+      ],
+      "app": {
+       "protein": 40,
+       "carbs": 3,
+       "fat": 44,
+       "kcal": 578
+      },
+      "audit": {
+       "protein": 39.855,
+       "carbs": 3.815,
+       "fat": 44.57,
+       "kcal": 575.6700000000001
+      },
+      "auditPartial": {
+       "protein": 39.855,
+       "carbs": 3.815,
+       "fat": 44.57,
+       "kcal": 575.6700000000001
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": false,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": false,
+       "f": true,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 0,
+       "c": -4,
+       "f": 2,
+       "kcal": 12
+      },
+      "auditErr": {
+       "p": -0.14500000000000313,
+       "c": -3.185,
+       "f": 2.5700000000000003,
+       "kcal": 9.670000000000073
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Salmon (raw): 180g (~6.3 oz)",
+        "appGrams": 180,
+        "auditGrams": 180,
+        "matched": "Fish, salmon, Atlantic, farm raised, raw",
+        "lineState": "raw",
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "salmon",
+        "app": {
+         "protein": 36.573750000000004,
+         "carbs": 0,
+         "fat": 23.598,
+         "kcal": 365.5908
+        },
+        "audit": {
+         "protein": 36.72,
+         "carbs": 0,
+         "fat": 24.12,
+         "kcal": 374.40000000000003
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Butter: 15g (~1 tbsp)",
+        "appGrams": 15,
+        "auditGrams": 15,
+        "matched": "Butter, without salt",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "butter",
+        "app": {
+         "protein": 0.1275,
+         "carbs": 0.009,
+         "fat": 12.1665,
+         "kcal": 107.55
+        },
+        "audit": {
+         "protein": 0.135,
+         "carbs": 0.015,
+         "fat": 12.15,
+         "kcal": 107.55
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Olive Oil: 8g (~2 tsp)",
+        "appGrams": 8,
+        "auditGrams": 8,
+        "matched": "Olive oil",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "olive oil",
+        "app": {
+         "protein": 0,
+         "carbs": 0,
+         "fat": 8,
+         "kcal": 72
+        },
+        "audit": {
+         "protein": 0,
+         "carbs": 0,
+         "fat": 8,
+         "kcal": 70.72
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Spinach (cooked): 100g (~3.5 oz)",
+        "appGrams": 100,
+        "auditGrams": 100,
+        "matched": "Spinach, fresh, cooked, no added fat",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "spinach",
+        "app": {
+         "protein": 3.41,
+         "carbs": 3.1,
+         "fat": 0.7,
+         "kcal": 33
+        },
+        "audit": {
+         "protein": 3,
+         "carbs": 3.8,
+         "fat": 0.3,
+         "kcal": 23
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
+    },
+    {
+     "name": "Beef & Cheddar Lettuce Wraps",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Ground Beef 85/15 (cooked): 120g (~4.2 oz)",
+      "Cheddar Cheese: 40g (~1.5 oz)",
+      "Avocado: 50g (~1/3 medium)",
+      "Bell Pepper (raw): 30g (~1/4 cup sliced)",
+      "Romaine Lettuce: 40g (~1 large leaf)"
+     ],
+     "macros": {
+      "protein": 44,
+      "carbs": 9,
+      "fat": 39,
+      "kcal": 567
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Beef & Cheddar Lettuce Wraps",
+      "lines": [
+       "Ground Beef 85/15 (cooked): 120g (~4.2 oz)",
+       "Cheddar Cheese: 40g (~1.5 oz)",
+       "Avocado: 50g (~1/3 medium)",
+       "Bell Pepper (raw): 30g (~1/4 cup sliced)",
+       "Romaine Lettuce: 40g (~1 large leaf)"
+      ],
+      "app": {
+       "protein": 44,
+       "carbs": 9,
+       "fat": 39,
+       "kcal": 567
+      },
+      "audit": {
+       "protein": 42.739999999999995,
+       "carbs": 8.01,
+       "fat": 39.08,
+       "kcal": 556.5
+      },
+      "auditPartial": {
+       "protein": 42.739999999999995,
+       "carbs": 8.01,
+       "fat": 39.08,
+       "kcal": 556.5
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": false,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": false,
+       "f": true,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 4,
+       "c": 2,
+       "f": -3,
+       "kcal": 1
+      },
+      "auditErr": {
+       "p": 2.739999999999995,
+       "c": 1.0099999999999998,
+       "f": -2.9200000000000017,
+       "kcal": -9.5
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Ground Beef 85/15 (cooked): 120g (~4.2 oz)",
+        "appGrams": 120,
+        "auditGrams": 120,
+        "matched": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "ground beef 85",
+        "app": {
+         "protein": 33.275999999999996,
+         "carbs": 0,
+         "fat": 18.36,
+         "kcal": 307.2
+        },
+        "audit": {
+         "protein": 31.08,
+         "carbs": 0,
+         "fat": 18.72,
+         "kcal": 300
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Cheddar Cheese: 40g (~1.5 oz)",
+        "appGrams": 40,
+        "auditGrams": 40,
+        "matched": "Cheese, Cheddar",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "cheddar",
+        "app": {
+         "protein": 9.32,
+         "carbs": 0.976,
+         "fat": 13.600000000000001,
+         "kcal": 163.60000000000002
+        },
+        "audit": {
+         "protein": 9.8,
+         "carbs": 0.6000000000000001,
+         "fat": 12.8,
+         "kcal": 160
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Avocado: 50g (~1/3 medium)",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Avocado, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "avocado",
+        "app": {
+         "protein": 1,
+         "carbs": 4.265,
+         "fat": 7.33,
+         "kcal": 80
+        },
+        "audit": {
+         "protein": 1,
+         "carbs": 4.25,
+         "fat": 7.35,
+         "kcal": 80
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Bell Pepper (raw): 30g (~1/4 cup sliced)",
+        "appGrams": 30,
+        "auditGrams": 30,
+        "matched": "Peppers, bell, red, raw",
+        "lineState": "raw",
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "bell pepper",
+        "app": {
+         "protein": 0.26868749999999997,
+         "carbs": 1.9959525,
+         "fat": 0.03768,
+         "kcal": 8.0964
+        },
+        "audit": {
+         "protein": 0.3,
+         "carbs": 1.7999999999999998,
+         "fat": 0.09,
+         "kcal": 9.299999999999999
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Romaine Lettuce: 40g (~1 large leaf)",
+        "appGrams": 40,
+        "auditGrams": 40,
+        "matched": "Romaine lettuce, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "lettuce",
+        "app": {
+         "protein": 0.392,
+         "carbs": 1.6239999999999999,
+         "fat": 0.028000000000000004,
+         "kcal": 8.4
+        },
+        "audit": {
+         "protein": 0.5599999999999999,
+         "carbs": 1.36,
+         "fat": 0.12,
+         "kcal": 7.2
         },
         "wrongFood": false
        }
@@ -365,121 +978,471 @@
    },
    "options": [
     {
-     "name": "Flank Steak & Butter",
+     "name": "Ground Beef & Cauliflower Skillet",
      "source": "library",
-     "key": "t:d_flank_steak_butter_carnivore",
+     "key": "t:d_beef_cauliflower_skillet_keto",
      "lines": [
-      "Preparation: Sear flank steak to desired doneness, let rest, and slice against the grain. Top with melted grass-fed butter.",
-      "Flank Steak (Raw): 193g (~6.8 oz)",
-      "Butter: 6.3 tsp"
+      "Preparation: Brown the ground beef, add chopped cauliflower, and cook until the cauliflower is tender.",
+      "80/20 Ground Beef (Raw): 211g (~7.4 oz)",
+      "Cauliflower Florets: 134g"
      ],
      "macros": {
       "protein": 39,
-      "carbs": 0,
+      "carbs": 6,
       "fat": 41,
-      "kcal": 526
+      "kcal": 552
      },
      "audit": {
-      "protein": 41.7497,
-      "carbs": 0.0283,
-      "fat": 34.503,
-      "kcal": 473.111
+      "protein": 38.837999999999994,
+      "carbs": 6.7,
+      "fat": 42.602,
+      "kcal": 569.4399999999999
      },
      "hits": []
     },
     {
-     "name": "Cast Iron Ribeye & Russet Potatoes",
+     "name": "Roast Pork Shoulder & Buttered Cabbage",
      "source": "library",
-     "key": "t:d_ribeye_potatoes",
+     "key": "t:d_pork_roast_cabbage_keto",
      "lines": [
-      "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
-      "Ribeye Steak (Raw): 192g (~6.8 oz)",
-      "Russet Potatoes (Raw): 17g",
-      "Asparagus Spears: 100g",
-      "Butter: 1.6 tsp"
+      "Preparation: Slow-roast the pork shoulder and slice it. Sauté the shredded cabbage in butter until tender.",
+      "Pork Shoulder (Raw): 216g (~7.6 oz)",
+      "Green Cabbage (Shredded): 109g",
+      "Butter: 3.3 tsp"
      ],
      "macros": {
       "protein": 39,
-      "carbs": 7,
-      "fat": 41,
-      "kcal": 553
+      "carbs": 6,
+      "fat": 39,
+      "kcal": 533
      },
-     "audit": {
-      "protein": 41.00444900000001,
-      "carbs": 6.882161,
-      "fat": 36.63741,
-      "kcal": 516.43437
-     },
-     "hits": [
-      {
-       "kind": "diet",
-       "label": "keto",
-       "matched": "potatoes",
-       "line": "Cast Iron Ribeye & Russet Potatoes",
-       "certain": true
-      },
-      {
-       "kind": "diet",
-       "label": "keto",
-       "matched": "potatoes",
-       "line": "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
-       "certain": true
-      },
-      {
-       "kind": "diet",
-       "label": "keto",
-       "matched": "potatoes",
-       "line": "Russet Potatoes (Raw): 17g",
-       "certain": true
-      }
-     ]
+     "audit": null,
+     "hits": []
     },
     {
-     "name": "Ribeye & Sweet Potato Steakhouse Plate",
+     "name": "Pan-Seared Salmon & Asparagus",
      "source": "library",
-     "key": "t:d_ribeye_sweet_potato_steakhouse",
+     "key": "t:d_salmon_asparagus_keto",
      "lines": [
-      "Preparation: Sear ribeye in a cast-iron skillet, basting with butter. Roast cubed sweet potato and asparagus.",
-      "Ribeye Steak (Raw): 199g (~7.0 oz)",
-      "Sweet Potato (Raw): 15g",
-      "Asparagus: 100g",
-      "Butter: 1.2 tsp"
+      "Preparation: Pan-sear the salmon skin side down. Roast the asparagus and finish both with butter.",
+      "Atlantic Salmon: 175g (~6.2 oz)",
+      "Asparagus: 162g",
+      "Butter: 4.2 tsp"
+     ],
+     "macros": {
+      "protein": 39,
+      "carbs": 6,
+      "fat": 38,
+      "kcal": 529
+     },
+     "audit": {
+      "protein": 39.434999999999995,
+      "carbs": 6.337000000000001,
+      "fat": 39.001999999999995,
+      "kcal": 532.63
+     },
+     "hits": []
+    },
+    {
+     "name": "Butter-Basted Salmon with Asparagus",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Salmon (raw): 180g (~6.3 oz)",
+      "Butter: 15g (~1 tbsp)",
+      "Olive Oil: 5g (~1 tsp)",
+      "Asparagus (raw): 100g (~3.5 oz)",
+      "Salt & Black Pepper: to taste"
+     ],
+     "macros": {
+      "protein": 39,
+      "carbs": 4,
+      "fat": 41,
+      "kcal": 538
+     },
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Butter-Basted Salmon with Asparagus",
+      "lines": [
+       "Salmon (raw): 180g (~6.3 oz)",
+       "Butter: 15g (~1 tbsp)",
+       "Olive Oil: 5g (~1 tsp)",
+       "Asparagus (raw): 100g (~3.5 oz)",
+       "Salt & Black Pepper: to taste"
+      ],
+      "app": {
+       "protein": 39,
+       "carbs": 4,
+       "fat": 41,
+       "kcal": 538
+      },
+      "audit": null,
+      "auditPartial": {
+       "protein": 39.055,
+       "carbs": 3.915,
+       "fat": 41.370000000000005,
+       "kcal": 546.1500000000001
+      },
+      "coverage": 0.8,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": false,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": null,
+      "appErr": {
+       "p": 0,
+       "c": -3,
+       "f": -1,
+       "kcal": -24
+      },
+      "auditErr": null,
+      "lineChecks": [
+       {
+        "rawLine": "Salmon (raw): 180g (~6.3 oz)",
+        "appGrams": 180,
+        "auditGrams": 180,
+        "matched": "Fish, salmon, Atlantic, farm raised, raw",
+        "lineState": "raw",
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "salmon",
+        "app": {
+         "protein": 36.573750000000004,
+         "carbs": 0,
+         "fat": 23.598,
+         "kcal": 365.5908
+        },
+        "audit": {
+         "protein": 36.72,
+         "carbs": 0,
+         "fat": 24.12,
+         "kcal": 374.40000000000003
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Butter: 15g (~1 tbsp)",
+        "appGrams": 15,
+        "auditGrams": 15,
+        "matched": "Butter, without salt",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "butter",
+        "app": {
+         "protein": 0.1275,
+         "carbs": 0.009,
+         "fat": 12.1665,
+         "kcal": 107.55
+        },
+        "audit": {
+         "protein": 0.135,
+         "carbs": 0.015,
+         "fat": 12.15,
+         "kcal": 107.55
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Olive Oil: 5g (~1 tsp)",
+        "appGrams": 5,
+        "auditGrams": 5,
+        "matched": "Olive oil",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "olive oil",
+        "app": {
+         "protein": 0,
+         "carbs": 0,
+         "fat": 5,
+         "kcal": 45
+        },
+        "audit": {
+         "protein": 0,
+         "carbs": 0,
+         "fat": 5,
+         "kcal": 44.2
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Asparagus (raw): 100g (~3.5 oz)",
+        "appGrams": 100,
+        "auditGrams": 100,
+        "matched": "Asparagus, raw",
+        "lineState": "raw",
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "asparagus",
+        "app": {
+         "protein": 2.2,
+         "carbs": 3.88,
+         "fat": 0.12,
+         "kcal": 20
+        },
+        "audit": {
+         "protein": 2.2,
+         "carbs": 3.9,
+         "fat": 0.1,
+         "kcal": 20
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Salt & Black Pepper: to taste",
+        "appGrams": null,
+        "auditGrams": null,
+        "matched": null,
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": null,
+        "app": null,
+        "audit": null,
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
+    },
+    {
+     "name": "Ground Beef Lettuce Wraps with Avocado",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Ground Beef 85/15 (raw): 180g (~6.3 oz)",
+      "Avocado: 50g (~1.8 oz)",
+      "Cheddar Cheese: 20g (~0.7 oz)",
+      "Bell Pepper (raw): 50g (~1.8 oz)",
+      "Diced Tomato: 30g (~1.1 oz)",
+      "Romaine Lettuce Leaves: 50g (~1.8 oz)"
      ],
      "macros": {
       "protein": 40,
-      "carbs": 7,
+      "carbs": 11,
       "fat": 41,
-      "kcal": 557
+      "kcal": 579
      },
-     "audit": {
-      "protein": 42.289122,
-      "carbs": 6.920458,
-      "fat": 36.375980000000006,
-      "kcal": 519.78386
-     },
-     "hits": [
-      {
-       "kind": "diet",
-       "label": "keto",
-       "matched": "potato",
-       "line": "Ribeye & Sweet Potato Steakhouse Plate",
-       "certain": true
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Ground Beef Lettuce Wraps with Avocado",
+      "lines": [
+       "Ground Beef 85/15 (raw): 180g (~6.3 oz)",
+       "Avocado: 50g (~1.8 oz)",
+       "Cheddar Cheese: 20g (~0.7 oz)",
+       "Bell Pepper (raw): 50g (~1.8 oz)",
+       "Diced Tomato: 30g (~1.1 oz)",
+       "Romaine Lettuce Leaves: 50g (~1.8 oz)"
+      ],
+      "app": {
+       "protein": 40,
+       "carbs": 11,
+       "fat": 41,
+       "kcal": 579
       },
-      {
-       "kind": "diet",
-       "label": "keto",
-       "matched": "potato",
-       "line": "Preparation: Sear ribeye in a cast-iron skillet, basting with butter. Roast cubed sweet potato and asparagus.",
-       "certain": true
+      "audit": {
+       "protein": 40.85000000000001,
+       "carbs": 10.419999999999998,
+       "fat": 41.11,
+       "kcal": 576.9
       },
-      {
-       "kind": "diet",
-       "label": "keto",
-       "matched": "potato",
-       "line": "Sweet Potato (Raw): 15g",
-       "certain": true
-      }
-     ]
+      "auditPartial": {
+       "protein": 40.85000000000001,
+       "carbs": 10.419999999999998,
+       "fat": 41.11,
+       "kcal": 576.9
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": false,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": false,
+       "f": true,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 1,
+       "c": 4,
+       "f": -1,
+       "kcal": 17
+      },
+      "auditErr": {
+       "p": 1.8500000000000085,
+       "c": 3.419999999999998,
+       "f": -0.8900000000000006,
+       "kcal": 14.899999999999977
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Ground Beef 85/15 (raw): 180g (~6.3 oz)",
+        "appGrams": 180,
+        "auditGrams": 180,
+        "matched": "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",
+        "lineState": "raw",
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "ground beef 85",
+        "app": {
+         "protein": 33.462,
+         "carbs": 0,
+         "fat": 27,
+         "kcal": 387
+        },
+        "audit": {
+         "protein": 33.480000000000004,
+         "carbs": 0,
+         "fat": 27,
+         "kcal": 387
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Avocado: 50g (~1.8 oz)",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Avocado, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "avocado",
+        "app": {
+         "protein": 1,
+         "carbs": 4.265,
+         "fat": 7.33,
+         "kcal": 80
+        },
+        "audit": {
+         "protein": 1,
+         "carbs": 4.25,
+         "fat": 7.35,
+         "kcal": 80
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Cheddar Cheese: 20g (~0.7 oz)",
+        "appGrams": 20,
+        "auditGrams": 20,
+        "matched": "Cheese, Cheddar",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "cheddar",
+        "app": {
+         "protein": 4.66,
+         "carbs": 0.488,
+         "fat": 6.800000000000001,
+         "kcal": 81.80000000000001
+        },
+        "audit": {
+         "protein": 4.9,
+         "carbs": 0.30000000000000004,
+         "fat": 6.4,
+         "kcal": 80
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Bell Pepper (raw): 50g (~1.8 oz)",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Peppers, bell, red, raw",
+        "lineState": "raw",
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "bell pepper",
+        "app": {
+         "protein": 0.4478125,
+         "carbs": 3.3265875,
+         "fat": 0.0628,
+         "kcal": 13.494
+        },
+        "audit": {
+         "protein": 0.5,
+         "carbs": 3,
+         "fat": 0.15,
+         "kcal": 15.5
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Diced Tomato: 30g (~1.1 oz)",
+        "appGrams": 30,
+        "auditGrams": 30,
+        "matched": "Tomatoes, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "tomato",
+        "app": {
+         "protein": 0.24599999999999997,
+         "carbs": 1.212,
+         "fat": 0.093,
+         "kcal": 6
+        },
+        "audit": {
+         "protein": 0.27,
+         "carbs": 1.17,
+         "fat": 0.06,
+         "kcal": 5.3999999999999995
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Romaine Lettuce Leaves: 50g (~1.8 oz)",
+        "appGrams": 50,
+        "auditGrams": 50,
+        "matched": "Romaine lettuce, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "lettuce",
+        "app": {
+         "protein": 0.49,
+         "carbs": 2.03,
+         "fat": 0.035,
+         "kcal": 10.5
+        },
+        "audit": {
+         "protein": 0.7,
+         "carbs": 1.7,
+         "fat": 0.15,
+         "kcal": 9
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
     }
    ],
    "shortfall": 0,
@@ -495,6 +1458,54 @@
    },
    "options": [
     {
+     "name": "String Cheese & Walnuts",
+     "source": "library",
+     "key": "t:s_string_cheese_walnuts_keto",
+     "lines": [
+      "Preparation: Ready-to-eat snack. Pair string cheese with walnuts and hard-boiled egg whites.",
+      "String Cheese: 3 stick(s)",
+      "Walnuts: 12g",
+      "Hard-Boiled Egg Whites: 20g"
+     ],
+     "macros": {
+      "protein": 21,
+      "carbs": 5,
+      "fat": 23,
+      "kcal": 310
+     },
+     "audit": {
+      "protein": 21.5,
+      "carbs": 3.8000000000000003,
+      "fat": 19.311999999999998,
+      "kcal": 271.76
+     },
+     "hits": []
+    },
+    {
+     "name": "Tuna-Stuffed Avocado",
+     "source": "library",
+     "key": "t:s_tuna_stuffed_avocado_keto",
+     "lines": [
+      "Preparation: Mix the drained tuna with olive oil and spoon it into a halved avocado.",
+      "Canned Tuna (Drained): 82g",
+      "Avocado: 50g",
+      "Olive Oil: 3.3 tsp"
+     ],
+     "macros": {
+      "protein": 22,
+      "carbs": 4,
+      "fat": 23,
+      "kcal": 315
+     },
+     "audit": {
+      "protein": 21.91,
+      "carbs": 4.25,
+      "fat": 23.006,
+      "kcal": 307.72
+     },
+     "hits": []
+    },
+    {
      "name": "Steak Bites & Hard-Boiled Eggs",
      "source": "library",
      "key": "t:s_steak_bites_eggs_carnivore",
@@ -508,97 +1519,421 @@
       "protein": 21,
       "carbs": 0,
       "fat": 22,
-      "kcal": 283
+      "kcal": 281
      },
      "audit": {
-      "protein": 22.129250000000003,
-      "carbs": 0.35324999999999995,
-      "fat": 20.2225,
-      "kcal": 274.5525
+      "protein": 22.127000000000002,
+      "carbs": 0.353,
+      "fat": 20.02,
+      "kcal": 272.76
      },
      "hits": []
     },
     {
-     "name": "Beef Jerky & Hard-Boiled Eggs",
-     "source": "library",
-     "key": "t:s_jerky_eggs_carnivore",
+     "name": "Turkey & Cream Cheese Roll-Ups",
+     "source": "ai",
+     "key": null,
      "lines": [
-      "Preparation: Ready-to-eat. Pair beef jerky with hard-boiled eggs and a handful of macadamia nuts, and a pinch of sea salt.",
-      "Hard-Boiled Eggs: 2 large",
-      "Beef Jerky: 29g",
-      "Raw Macadamia Nuts: 9g"
+      "Turkey Breast (cooked, deli): 90g (~3.2 oz)",
+      "Cream Cheese: 30g (~2 tbsp)",
+      "Mayonnaise: 15g (~1 tbsp)",
+      "Cucumber slices: 30g (~1/4 cup)"
      ],
      "macros": {
-      "protein": 23,
+      "protein": 22,
       "carbs": 5,
-      "fat": 24,
-      "kcal": 326
+      "fat": 22,
+      "kcal": 308
      },
-     "audit": {
-      "protein": 22.880999999999997,
-      "carbs": 5.132,
-      "fat": 24.145999999999997,
-      "kcal": 330.52
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Turkey & Cream Cheese Roll-Ups",
+      "lines": [
+       "Turkey Breast (cooked, deli): 90g (~3.2 oz)",
+       "Cream Cheese: 30g (~2 tbsp)",
+       "Mayonnaise: 15g (~1 tbsp)",
+       "Cucumber slices: 30g (~1/4 cup)"
+      ],
+      "app": {
+       "protein": 22,
+       "carbs": 5,
+       "fat": 22,
+       "kcal": 308
+      },
+      "audit": {
+       "protein": 29.22,
+       "carbs": 2.8200000000000003,
+       "fat": 23.28,
+       "kcal": 343.8
+      },
+      "auditPartial": {
+       "protein": 29.22,
+       "carbs": 2.8200000000000003,
+       "fat": 23.28,
+       "kcal": 343.8
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": false,
+       "f": true,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": false,
+       "c": false,
+       "f": true,
+       "kcal": false
+      },
+      "appErr": {
+       "p": 1,
+       "c": 1,
+       "f": -1,
+       "kcal": 1
+      },
+      "auditErr": {
+       "p": 8.219999999999999,
+       "c": -1.1799999999999997,
+       "f": 0.28000000000000114,
+       "kcal": 36.80000000000001
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Turkey Breast (cooked, deli): 90g (~3.2 oz)",
+        "appGrams": 90,
+        "auditGrams": 90,
+        "matched": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
+        "lineState": "cooked",
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "turkey breast",
+        "app": {
+         "protein": 19.628999999999998,
+         "carbs": 3.159,
+         "fat": 0.747,
+         "kcal": 98.10000000000001
+        },
+        "audit": {
+         "protein": 27,
+         "carbs": 0,
+         "fat": 1.8,
+         "kcal": 132.3
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Cream Cheese: 30g (~2 tbsp)",
+        "appGrams": 30,
+        "auditGrams": 30,
+        "matched": "Cream cheese, regular, plain",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "cream cheese",
+        "app": {
+         "protein": 1.7369999999999999,
+         "carbs": 1.3679999999999999,
+         "fat": 10.047,
+         "kcal": 102.89999999999999
+        },
+        "audit": {
+         "protein": 1.8599999999999999,
+         "carbs": 1.65,
+         "fat": 10.2,
+         "kcal": 105
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Mayonnaise: 15g (~1 tbsp)",
+        "appGrams": 15,
+        "auditGrams": 15,
+        "matched": "Mayonnaise, regular",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "mayo",
+        "app": {
+         "protein": 0.144,
+         "carbs": 0.08549999999999999,
+         "fat": 11.2275,
+         "kcal": 102
+        },
+        "audit": {
+         "protein": 0.15,
+         "carbs": 0.09,
+         "fat": 11.25,
+         "kcal": 102
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Cucumber slices: 30g (~1/4 cup)",
+        "appGrams": 30,
+        "auditGrams": 30,
+        "matched": "Cucumber, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "cucumber",
+        "app": {
+         "protein": 0.186,
+         "carbs": 0.885,
+         "fat": 0.054,
+         "kcal": 4.8
+        },
+        "audit": {
+         "protein": 0.21,
+         "carbs": 1.08,
+         "fat": 0.03,
+         "kcal": 4.5
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
+    },
+    {
+     "name": "Chicken, Cheddar & Avocado Snack Plate",
+     "source": "ai",
+     "key": null,
+     "lines": [
+      "Chicken Breast (cooked): 45g (~1.6 oz)",
+      "Cheddar Cheese: 35g (~1.2 oz)",
+      "Avocado: 20g (~2 tbsp)",
+      "Butter: 5g (~1 tsp)"
+     ],
+     "macros": {
+      "protein": 22,
+      "carbs": 3,
+      "fat": 20,
+      "kcal": 283
      },
-     "hits": []
+     "audit": null,
+     "hits": [],
+     "ai": {
+      "name": "Chicken, Cheddar & Avocado Snack Plate",
+      "lines": [
+       "Chicken Breast (cooked): 45g (~1.6 oz)",
+       "Cheddar Cheese: 35g (~1.2 oz)",
+       "Avocado: 20g (~2 tbsp)",
+       "Butter: 5g (~1 tsp)"
+      ],
+      "app": {
+       "protein": 22,
+       "carbs": 3,
+       "fat": 20,
+       "kcal": 283
+      },
+      "audit": {
+       "protein": 22.97,
+       "carbs": 2.23,
+       "fat": 19.81,
+       "kcal": 282.1
+      },
+      "auditPartial": {
+       "protein": 22.97,
+       "carbs": 2.23,
+       "fat": 19.81,
+       "kcal": 282.1
+      },
+      "coverage": 1,
+      "auditAlt": null,
+      "appSumMatches": true,
+      "appWithin10": {
+       "p": true,
+       "c": false,
+       "f": false,
+       "kcal": true
+      },
+      "auditWithin10": {
+       "p": true,
+       "c": false,
+       "f": false,
+       "kcal": true
+      },
+      "appErr": {
+       "p": 1,
+       "c": -1,
+       "f": -3,
+       "kcal": -24
+      },
+      "auditErr": {
+       "p": 1.9699999999999989,
+       "c": -1.77,
+       "f": -3.1900000000000013,
+       "kcal": -24.899999999999977
+      },
+      "lineChecks": [
+       {
+        "rawLine": "Chicken Breast (cooked): 45g (~1.6 oz)",
+        "appGrams": 45,
+        "auditGrams": 45,
+        "matched": "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw",
+        "lineState": "cooked",
+        "matchedState": "cooked",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "chicken breast",
+        "app": {
+         "protein": 13.599,
+         "carbs": 0,
+         "fat": 1.584,
+         "kcal": 72.45
+        },
+        "audit": {
+         "protein": 13.950000000000001,
+         "carbs": 0,
+         "fat": 1.62,
+         "kcal": 74.25
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Cheddar Cheese: 35g (~1.2 oz)",
+        "appGrams": 35,
+        "auditGrams": 35,
+        "matched": "Cheese, Cheddar",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "cheddar",
+        "app": {
+         "protein": 8.155,
+         "carbs": 0.854,
+         "fat": 11.899999999999999,
+         "kcal": 143.14999999999998
+        },
+        "audit": {
+         "protein": 8.575,
+         "carbs": 0.5249999999999999,
+         "fat": 11.2,
+         "kcal": 140
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Avocado: 20g (~2 tbsp)",
+        "appGrams": 20,
+        "auditGrams": 20,
+        "matched": "Avocado, raw",
+        "lineState": null,
+        "matchedState": "raw",
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "avocado",
+        "app": {
+         "protein": 0.4,
+         "carbs": 1.706,
+         "fat": 2.9320000000000004,
+         "kcal": 32
+        },
+        "audit": {
+         "protein": 0.4,
+         "carbs": 1.7000000000000002,
+         "fat": 2.94,
+         "kcal": 32
+        },
+        "wrongFood": false
+       },
+       {
+        "rawLine": "Butter: 5g (~1 tsp)",
+        "appGrams": 5,
+        "auditGrams": 5,
+        "matched": "Butter, without salt",
+        "lineState": null,
+        "matchedState": null,
+        "stateMismatch": false,
+        "ambiguous": false,
+        "ref": "butter",
+        "app": {
+         "protein": 0.0425,
+         "carbs": 0.003,
+         "fat": 4.0555,
+         "kcal": 35.85
+        },
+        "audit": {
+         "protein": 0.045000000000000005,
+         "carbs": 0.005000000000000001,
+         "fat": 4.05,
+         "kcal": 35.85
+        },
+        "wrongFood": false
+       }
+      ],
+      "hits": [],
+      "certainHits": [],
+      "favoriteHit": null
+     }
     }
    ],
-   "shortfall": 1,
+   "shortfall": 0,
    "leftOutForRules": 0
   }
  ],
  "aiCalls": [
   {
    "meal": "Meal 1: Breakfast",
-   "status": 502,
-   "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
-   "seen": 0,
+   "status": 200,
+   "error": null,
+   "seen": 1,
    "droppedForPreferences": 0,
-   "droppedForMacros": 0,
+   "droppedForMacros": 2,
    "droppedUnverified": 0,
    "droppedByBrowser": 0,
    "fallback": 0,
-   "ms": 64584,
-   "costUsd": 0.064064
+   "ms": 23179,
+   "costUsd": 0.020464
   },
   {
    "meal": "Meal 2: Lunch",
    "status": 200,
    "error": null,
-   "seen": 1,
+   "seen": 3,
    "droppedForPreferences": 0,
-   "droppedForMacros": 1,
-   "droppedUnverified": 1,
+   "droppedForMacros": 0,
+   "droppedUnverified": 0,
    "droppedByBrowser": 0,
    "fallback": 0,
-   "ms": 20319,
-   "costUsd": 0.02178
+   "ms": 22790,
+   "costUsd": 0.019782
   },
   {
    "meal": "Meal 3: Dinner & Recovery",
    "status": 200,
    "error": null,
-   "seen": 0,
+   "seen": 2,
    "droppedForPreferences": 0,
-   "droppedForMacros": 1,
-   "droppedUnverified": 2,
+   "droppedForMacros": 0,
+   "droppedUnverified": 1,
    "droppedByBrowser": 0,
    "fallback": 0,
-   "ms": 15333,
-   "costUsd": 0.01757
+   "ms": 23278,
+   "costUsd": 0.020332
   },
   {
    "meal": "Snack: Between-Meal Fuel",
    "status": 200,
    "error": null,
-   "seen": 0,
+   "seen": 2,
    "droppedForPreferences": 0,
-   "droppedForMacros": 0,
-   "droppedUnverified": 3,
+   "droppedForMacros": 1,
+   "droppedUnverified": 0,
    "droppedByBrowser": 0,
    "fallback": 0,
-   "ms": 59167,
-   "costUsd": 0.055936
+   "ms": 43838,
+   "costUsd": 0.03749
   }
  ],
  "dayScores": [
@@ -614,20 +1949,20 @@
    },
    "featured": {
     "protein": 143,
-    "carbs": 14,
-    "fat": 151,
-    "kcal": 1988
+    "carbs": 25,
+    "fat": 152,
+    "kcal": 2042
    },
    "featuredAudit": {
-    "protein": 146.27895,
-    "carbs": 14.296549999999998,
-    "fat": 143.9505,
-    "kcal": 1944.9435
+    "protein": 142.75799999999998,
+    "carbs": 24.5,
+    "fat": 151.286,
+    "kcal": 2040.0800000000002
    },
-   "kcalPct": -0.010945273631840797,
+   "kcalPct": 0.015920398009950248,
    "proteinPct": 0.02142857142857143,
    "emptyMeals": 0,
-   "shortMeals": 2
+   "shortMeals": 0
   }
  ],
  "week": {
@@ -644,20 +1979,20 @@
     },
     "featured": {
      "protein": 143,
-     "carbs": 14,
-     "fat": 151,
-     "kcal": 1988
+     "carbs": 25,
+     "fat": 152,
+     "kcal": 2042
     },
     "featuredAudit": {
-     "protein": 146.27895,
-     "carbs": 14.296549999999998,
-     "fat": 143.9505,
-     "kcal": 1944.9435
+     "protein": 142.75799999999998,
+     "carbs": 24.5,
+     "fat": 151.286,
+     "kcal": 2040.0800000000002
     },
-    "kcalPct": -0.010945273631840797,
+    "kcalPct": 0.015920398009950248,
     "proteinPct": 0.02142857142857143,
     "emptyMeals": 0,
-    "shortMeals": 2
+    "shortMeals": 0
    },
    {
     "date": "2026-11-30",
@@ -671,20 +2006,20 @@
     },
     "featured": {
      "protein": 143,
-     "carbs": 13,
-     "fat": 150,
-     "kcal": 1975
+     "carbs": 25,
+     "fat": 143,
+     "kcal": 1957
     },
     "featuredAudit": {
-     "protein": 142.741218,
-     "carbs": 13.142802,
-     "fat": 149.57062,
-     "kcal": 1977.43034
+     "protein": 145.81,
+     "carbs": 25.807000000000002,
+     "fat": 137.585,
+     "kcal": 1914.8000000000002
     },
-    "kcalPct": -0.017412935323383085,
+    "kcalPct": -0.0263681592039801,
     "proteinPct": 0.02142857142857143,
     "emptyMeals": 0,
-    "shortMeals": 2
+    "shortMeals": 0
    },
    {
     "date": "2026-12-01",
@@ -697,21 +2032,21 @@
      "fats": 150
     },
     "featured": {
-     "protein": 142,
-     "carbs": 19,
-     "fat": 147,
-     "kcal": 1970
+     "protein": 141,
+     "carbs": 14,
+     "fat": 145,
+     "kcal": 1926
     },
     "featuredAudit": {
-     "protein": 143.77094200000002,
-     "carbs": 19.380437999999998,
-     "fat": 142.02178,
-     "kcal": 1926.00046
+     "protein": 143.03300000000002,
+     "carbs": 14.818999999999999,
+     "fat": 141.079,
+     "kcal": 1899.18
     },
-    "kcalPct": -0.01990049751243781,
-    "proteinPct": 0.014285714285714285,
+    "kcalPct": -0.041791044776119404,
+    "proteinPct": 0.007142857142857143,
     "emptyMeals": 0,
-    "shortMeals": 2
+    "shortMeals": 0
    },
    {
     "date": "2026-12-02",
@@ -724,21 +2059,16 @@
      "fats": 150
     },
     "featured": {
-     "protein": 144,
-     "carbs": 22,
-     "fat": 150,
-     "kcal": 2012
+     "protein": 143,
+     "carbs": 25,
+     "fat": 148,
+     "kcal": 2009
     },
-    "featuredAudit": {
-     "protein": 144.500506,
-     "carbs": 21.805833999999997,
-     "fat": 148.90254,
-     "kcal": 2009.01978
-    },
-    "kcalPct": 0.0009950248756218905,
-    "proteinPct": 0.02857142857142857,
+    "featuredAudit": null,
+    "kcalPct": -0.0004975124378109452,
+    "proteinPct": 0.02142857142857143,
     "emptyMeals": 0,
-    "shortMeals": 2
+    "shortMeals": 0
    },
    {
     "date": "2026-12-03",
@@ -751,21 +2081,21 @@
      "fats": 150
     },
     "featured": {
-     "protein": 142,
-     "carbs": 12,
-     "fat": 150,
-     "kcal": 1975
+     "protein": 145,
+     "carbs": 24,
+     "fat": 142,
+     "kcal": 1969
     },
     "featuredAudit": {
-     "protein": 144.868372,
-     "carbs": 12.488707999999999,
-     "fat": 145.67348,
-     "kcal": 1954.11636
+     "protein": 144.843,
+     "carbs": 24.799,
+     "fat": 145.47,
+     "kcal": 1981.4700000000003
     },
-    "kcalPct": -0.017412935323383085,
-    "proteinPct": 0.014285714285714285,
+    "kcalPct": -0.020398009950248756,
+    "proteinPct": 0.03571428571428571,
     "emptyMeals": 0,
-    "shortMeals": 2
+    "shortMeals": 0
    },
    {
     "date": "2026-12-04",
@@ -779,20 +2109,20 @@
     },
     "featured": {
      "protein": 143,
-     "carbs": 13,
-     "fat": 147,
-     "kcal": 1948
+     "carbs": 27,
+     "fat": 150,
+     "kcal": 2027
     },
     "featuredAudit": {
-     "protein": 145.775693,
-     "carbs": 13.148076999999999,
-     "fat": 139.14337,
-     "kcal": 1884.84209
+     "protein": 144.543,
+     "carbs": 25.738000000000003,
+     "fat": 145.43900000000002,
+     "kcal": 1976.55
     },
-    "kcalPct": -0.030845771144278607,
+    "kcalPct": 0.00845771144278607,
     "proteinPct": 0.02142857142857143,
     "emptyMeals": 0,
-    "shortMeals": 2
+    "shortMeals": 0
    },
    {
     "date": "2026-12-05",
@@ -805,21 +2135,21 @@
      "fats": 150
     },
     "featured": {
-     "protein": 143,
-     "carbs": 21,
-     "fat": 151,
-     "kcal": 2015
+     "protein": 142,
+     "carbs": 18,
+     "fat": 148,
+     "kcal": 1979
     },
     "featuredAudit": {
-     "protein": 145.533699,
-     "carbs": 21.150411,
-     "fat": 146.08491,
-     "kcal": 1988.26687
+     "protein": 143.555,
+     "carbs": 19.083,
+     "fat": 146.835,
+     "kcal": 1976.6299999999999
     },
-    "kcalPct": 0.0024875621890547263,
-    "proteinPct": 0.02142857142857143,
+    "kcalPct": -0.015422885572139304,
+    "proteinPct": 0.014285714285714285,
     "emptyMeals": 0,
-    "shortMeals": 2
+    "shortMeals": 0
    }
   ],
   "meals": [
@@ -830,6 +2160,7 @@
     "featured": "t:b_salmon_eggs_avocado",
     "options": [
      "t:b_salmon_eggs_avocado",
+     "t:b_turkey_eggs_avocado_keto",
      "t:b_ribeye_eggs_carnivore"
     ]
    },
@@ -840,61 +2171,63 @@
     "featured": "t:l_ground_beef_cabbage_bowl_keto",
     "options": [
      "t:l_ground_beef_cabbage_bowl_keto",
-     "t:l_ground_beef_patties_carnivore",
-     "t:l_ny_strip_sweet_potato_plate"
+     "t:l_tuna_egg_avocado_lettuce_bowl_keto",
+     "t:l_salmon_avocado_salad_keto"
     ]
    },
    {
     "date": "2026-11-29",
     "bucket": "daily",
     "title": "Meal 3: Dinner & Recovery",
-    "featured": "t:d_flank_steak_butter_carnivore",
+    "featured": "t:d_beef_cauliflower_skillet_keto",
     "options": [
-     "t:d_flank_steak_butter_carnivore",
-     "t:d_ribeye_potatoes",
-     "t:d_ribeye_sweet_potato_steakhouse"
+     "t:d_beef_cauliflower_skillet_keto",
+     "t:d_pork_roast_cabbage_keto",
+     "t:d_salmon_asparagus_keto"
     ]
    },
    {
     "date": "2026-11-29",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_steak_bites_eggs_carnivore",
+    "featured": "t:s_string_cheese_walnuts_keto",
     "options": [
-     "t:s_steak_bites_eggs_carnivore",
-     "t:s_jerky_eggs_carnivore"
+     "t:s_string_cheese_walnuts_keto",
+     "t:s_tuna_stuffed_avocado_keto",
+     "t:s_steak_bites_eggs_carnivore"
     ]
    },
    {
     "date": "2026-11-30",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_ribeye_eggs_carnivore",
+    "featured": "t:b_spinach_avocado_scramble_keto",
     "options": [
      "t:b_salmon_eggs_avocado",
-     "t:b_ribeye_eggs_carnivore"
+     "t:b_spinach_avocado_scramble_keto",
+     "t:b_turkey_eggs_avocado_keto"
     ]
    },
    {
     "date": "2026-11-30",
     "bucket": "daily",
     "title": "Meal 2: Lunch",
-    "featured": "t:l_ground_beef_patties_carnivore",
+    "featured": "t:l_chicken_thigh_broccoli_butter_keto",
     "options": [
      "t:l_ground_beef_cabbage_bowl_keto",
-     "t:l_ground_beef_patties_carnivore",
-     "t:l_ny_strip_sweet_potato_plate"
+     "t:l_chicken_thigh_broccoli_butter_keto",
+     "t:l_pork_chop_green_beans_keto"
     ]
    },
    {
     "date": "2026-11-30",
     "bucket": "daily",
     "title": "Meal 3: Dinner & Recovery",
-    "featured": "t:d_sirloin_sweet_potato_dinner_plate",
+    "featured": "t:d_ribeye_sauteed_spinach_keto",
     "options": [
-     "t:d_flank_steak_butter_carnivore",
-     "t:d_sirloin_sweet_potato_dinner_plate",
-     "t:d_chuck_roast_mash"
+     "t:d_ribeye_sauteed_spinach_keto",
+     "t:d_pork_roast_cabbage_keto",
+     "t:d_salmon_asparagus_keto"
     ]
    },
    {
@@ -903,40 +2236,42 @@
     "title": "Snack: Between-Meal Fuel",
     "featured": "t:s_jerky_eggs_carnivore",
     "options": [
-     "t:s_steak_bites_eggs_carnivore",
-     "t:s_jerky_eggs_carnivore"
+     "t:s_jerky_eggs_carnivore",
+     "t:s_string_cheese_walnuts_keto",
+     "t:s_tuna_stuffed_avocado_keto"
     ]
    },
    {
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_salmon_eggs_avocado",
+    "featured": "t:b_ribeye_eggs_carnivore",
     "options": [
      "t:b_salmon_eggs_avocado",
-     "t:b_ribeye_eggs_carnivore"
+     "t:b_ribeye_eggs_carnivore",
+     "t:b_turkey_eggs_avocado_keto"
     ]
    },
    {
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Meal 2: Lunch",
-    "featured": "t:l_ny_strip_sweet_potato_plate",
+    "featured": "t:l_tuna_egg_avocado_lettuce_bowl_keto",
     "options": [
      "t:l_ground_beef_cabbage_bowl_keto",
-     "t:l_ground_beef_patties_carnivore",
-     "t:l_ny_strip_sweet_potato_plate"
+     "t:l_tuna_egg_avocado_lettuce_bowl_keto",
+     "t:l_salmon_avocado_salad_keto"
     ]
    },
    {
     "date": "2026-12-01",
     "bucket": "daily",
     "title": "Meal 3: Dinner & Recovery",
-    "featured": "t:d_ribeye_potatoes",
+    "featured": "t:d_ny_strip_asparagus_keto",
     "options": [
-     "t:d_flank_steak_butter_carnivore",
-     "t:d_ribeye_potatoes",
-     "t:d_ribeye_sweet_potato_steakhouse"
+     "t:d_ny_strip_asparagus_keto",
+     "t:d_pork_roast_cabbage_keto",
+     "t:d_salmon_asparagus_keto"
     ]
    },
    {
@@ -945,504 +2280,205 @@
     "title": "Snack: Between-Meal Fuel",
     "featured": "t:s_steak_bites_eggs_carnivore",
     "options": [
+     "t:s_string_cheese_walnuts_keto",
      "t:s_steak_bites_eggs_carnivore",
-     "t:s_jerky_eggs_carnivore"
+     "t:s_tuna_stuffed_avocado_keto"
     ]
    },
    {
     "date": "2026-12-02",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
-    "featured": "t:b_ribeye_eggs_carnivore",
+    "featured": "t:b_turkey_eggs_avocado_keto",
     "options": [
      "t:b_salmon_eggs_avocado",
-     "t:b_ribeye_eggs_carnivore"
+     "t:b_turkey_eggs_avocado_keto",
+     "t:b_spinach_avocado_scramble_keto"
     ]
    },
    {
     "date": "2026-12-02",
+    "bucket": "daily",
+    "title": "Meal 2: Lunch",
+    "featured": "t:l_salmon_avocado_salad_keto",
+    "options": [
+     "t:l_ground_beef_cabbage_bowl_keto",
+     "t:l_tuna_egg_avocado_lettuce_bowl_keto",
+     "t:l_salmon_avocado_salad_keto"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "bucket": "daily",
+    "title": "Meal 3: Dinner & Recovery",
+    "featured": "t:d_pork_roast_cabbage_keto",
+    "options": [
+     "t:d_beef_cauliflower_skillet_keto",
+     "t:d_pork_roast_cabbage_keto",
+     "t:d_salmon_asparagus_keto"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "bucket": "daily",
+    "title": "Snack: Between-Meal Fuel",
+    "featured": "t:s_tuna_stuffed_avocado_keto",
+    "options": [
+     "t:s_string_cheese_walnuts_keto",
+     "t:s_tuna_stuffed_avocado_keto",
+     "t:s_steak_bites_eggs_carnivore"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_salmon_eggs_avocado",
+    "options": [
+     "t:b_salmon_eggs_avocado",
+     "t:b_ribeye_eggs_carnivore",
+     "t:b_turkey_eggs_avocado_keto"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 2: Lunch",
+    "featured": "t:l_pork_chop_green_beans_keto",
+    "options": [
+     "t:l_ground_beef_cabbage_bowl_keto",
+     "t:l_chicken_thigh_broccoli_butter_keto",
+     "t:l_pork_chop_green_beans_keto"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 3: Dinner & Recovery",
+    "featured": "t:d_salmon_asparagus_keto",
+    "options": [
+     "t:d_ribeye_sauteed_spinach_keto",
+     "t:d_pork_roast_cabbage_keto",
+     "t:d_salmon_asparagus_keto"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Snack: Between-Meal Fuel",
+    "featured": "t:s_jerky_eggs_carnivore",
+    "options": [
+     "t:s_jerky_eggs_carnivore",
+     "t:s_string_cheese_walnuts_keto",
+     "t:s_tuna_stuffed_avocado_keto"
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_turkey_eggs_avocado_keto",
+    "options": [
+     "t:b_salmon_eggs_avocado",
+     "t:b_turkey_eggs_avocado_keto",
+     "t:b_spinach_avocado_scramble_keto"
+    ]
+   },
+   {
+    "date": "2026-12-04",
     "bucket": "daily",
     "title": "Meal 2: Lunch",
     "featured": "t:l_ground_beef_cabbage_bowl_keto",
     "options": [
      "t:l_ground_beef_cabbage_bowl_keto",
-     "t:l_ground_beef_patties_carnivore",
-     "t:l_ny_strip_sweet_potato_plate"
-    ]
-   },
-   {
-    "date": "2026-12-02",
-    "bucket": "daily",
-    "title": "Meal 3: Dinner & Recovery",
-    "featured": "t:d_chuck_roast_mash",
-    "options": [
-     "t:d_flank_steak_butter_carnivore",
-     "t:d_sirloin_sweet_potato_dinner_plate",
-     "t:d_chuck_roast_mash"
-    ]
-   },
-   {
-    "date": "2026-12-02",
-    "bucket": "daily",
-    "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_jerky_eggs_carnivore",
-    "options": [
-     "t:s_steak_bites_eggs_carnivore",
-     "t:s_jerky_eggs_carnivore"
-    ]
-   },
-   {
-    "date": "2026-12-03",
-    "bucket": "daily",
-    "title": "Meal 1: Breakfast",
-    "featured": "t:b_salmon_eggs_avocado",
-    "options": [
-     "t:b_salmon_eggs_avocado",
-     "t:b_ribeye_eggs_carnivore"
-    ]
-   },
-   {
-    "date": "2026-12-03",
-    "bucket": "daily",
-    "title": "Meal 2: Lunch",
-    "featured": "t:l_ground_beef_patties_carnivore",
-    "options": [
-     "t:l_ground_beef_cabbage_bowl_keto",
-     "t:l_ground_beef_patties_carnivore",
-     "t:l_ny_strip_sweet_potato_plate"
-    ]
-   },
-   {
-    "date": "2026-12-03",
-    "bucket": "daily",
-    "title": "Meal 3: Dinner & Recovery",
-    "featured": "t:d_ribeye_sweet_potato_steakhouse",
-    "options": [
-     "t:d_flank_steak_butter_carnivore",
-     "t:d_ribeye_potatoes",
-     "t:d_ribeye_sweet_potato_steakhouse"
-    ]
-   },
-   {
-    "date": "2026-12-03",
-    "bucket": "daily",
-    "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_steak_bites_eggs_carnivore",
-    "options": [
-     "t:s_steak_bites_eggs_carnivore",
-     "t:s_jerky_eggs_carnivore"
+     "t:l_tuna_egg_avocado_lettuce_bowl_keto",
+     "t:l_salmon_avocado_salad_keto"
     ]
    },
    {
     "date": "2026-12-04",
+    "bucket": "daily",
+    "title": "Meal 3: Dinner & Recovery",
+    "featured": "t:d_ny_strip_asparagus_keto",
+    "options": [
+     "t:d_ny_strip_asparagus_keto",
+     "t:d_pork_roast_cabbage_keto",
+     "t:d_salmon_asparagus_keto"
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "title": "Snack: Between-Meal Fuel",
+    "featured": "t:s_string_cheese_walnuts_keto",
+    "options": [
+     "t:s_string_cheese_walnuts_keto",
+     "t:s_steak_bites_eggs_carnivore",
+     "t:s_tuna_stuffed_avocado_keto"
+    ]
+   },
+   {
+    "date": "2026-12-05",
     "bucket": "daily",
     "title": "Meal 1: Breakfast",
     "featured": "t:b_ribeye_eggs_carnivore",
     "options": [
      "t:b_salmon_eggs_avocado",
-     "t:b_ribeye_eggs_carnivore"
-    ]
-   },
-   {
-    "date": "2026-12-04",
-    "bucket": "daily",
-    "title": "Meal 2: Lunch",
-    "featured": "t:l_ny_strip_sweet_potato_plate",
-    "options": [
-     "t:l_ground_beef_cabbage_bowl_keto",
-     "t:l_ground_beef_patties_carnivore",
-     "t:l_ny_strip_sweet_potato_plate"
-    ]
-   },
-   {
-    "date": "2026-12-04",
-    "bucket": "daily",
-    "title": "Meal 3: Dinner & Recovery",
-    "featured": "t:d_flank_steak_butter_carnivore",
-    "options": [
-     "t:d_flank_steak_butter_carnivore",
-     "t:d_sirloin_sweet_potato_dinner_plate",
-     "t:d_chuck_roast_mash"
-    ]
-   },
-   {
-    "date": "2026-12-04",
-    "bucket": "daily",
-    "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_jerky_eggs_carnivore",
-    "options": [
-     "t:s_steak_bites_eggs_carnivore",
-     "t:s_jerky_eggs_carnivore"
-    ]
-   },
-   {
-    "date": "2026-12-05",
-    "bucket": "daily",
-    "title": "Meal 1: Breakfast",
-    "featured": "t:b_salmon_eggs_avocado",
-    "options": [
-     "t:b_salmon_eggs_avocado",
-     "t:b_ribeye_eggs_carnivore"
+     "t:b_ribeye_eggs_carnivore",
+     "t:b_turkey_eggs_avocado_keto"
     ]
    },
    {
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Meal 2: Lunch",
-    "featured": "t:l_ground_beef_cabbage_bowl_keto",
+    "featured": "t:l_tuna_egg_avocado_lettuce_bowl_keto",
     "options": [
      "t:l_ground_beef_cabbage_bowl_keto",
-     "t:l_ground_beef_patties_carnivore",
-     "t:l_ny_strip_sweet_potato_plate"
+     "t:l_tuna_egg_avocado_lettuce_bowl_keto",
+     "t:l_salmon_avocado_salad_keto"
     ]
    },
    {
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Meal 3: Dinner & Recovery",
-    "featured": "t:d_ribeye_potatoes",
+    "featured": "t:d_beef_cauliflower_skillet_keto",
     "options": [
-     "t:d_flank_steak_butter_carnivore",
-     "t:d_ribeye_potatoes",
-     "t:d_ribeye_sweet_potato_steakhouse"
+     "t:d_beef_cauliflower_skillet_keto",
+     "t:d_pork_roast_cabbage_keto",
+     "t:d_salmon_asparagus_keto"
     ]
    },
    {
     "date": "2026-12-05",
     "bucket": "daily",
     "title": "Snack: Between-Meal Fuel",
-    "featured": "t:s_steak_bites_eggs_carnivore",
+    "featured": "t:s_tuna_stuffed_avocado_keto",
     "options": [
-     "t:s_steak_bites_eggs_carnivore",
-     "t:s_jerky_eggs_carnivore"
+     "t:s_string_cheese_walnuts_keto",
+     "t:s_tuna_stuffed_avocado_keto",
+     "t:s_steak_bites_eggs_carnivore"
     ]
    }
   ],
-  "distinctFeatured": 12,
+  "distinctFeatured": 18,
   "featuredSlots": 28,
-  "maxSameFeatured": 4,
-  "distinctOffered": 12,
-  "offeredSlots": 70,
+  "maxSameFeatured": 2,
+  "distinctOffered": 18,
+  "offeredSlots": 84,
   "sameFeaturedConsecutive": 0,
   "violations": [
    {
-    "date": "2026-11-29",
-    "title": "Meal 2: Lunch",
-    "option": "NY Strip & Sweet Potato Plate",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "NY Strip & Sweet Potato Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-11-29",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Cast Iron Ribeye & Russet Potatoes",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Cast Iron Ribeye & Russet Potatoes",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Russet Potatoes (Raw): 17g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-11-29",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Ribeye & Sweet Potato Steakhouse Plate",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Ribeye & Sweet Potato Steakhouse Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Sear ribeye in a cast-iron skillet, basting with butter. Roast cubed sweet potato and asparagus.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
     "date": "2026-11-30",
     "title": "Meal 2: Lunch",
-    "option": "NY Strip & Sweet Potato Plate",
+    "option": "Pork Chops & Buttered Green Beans",
     "hits": [
      {
       "kind": "diet",
       "label": "keto",
-      "matched": "potato",
-      "line": "NY Strip & Sweet Potato Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-11-30",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Sirloin & Sweet Potato Dinner Plate",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sirloin & Sweet Potato Dinner Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Grill top sirloin steak to desired doneness. Roast cubed sweet potato and asparagus alongside.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-11-30",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Slow-Braised Chuck Roast & Mash",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Preparation: Trim the visible fat from the chuck roast and braise it in beef broth for 3-4 hours until fork-tender. Serve over mashed potatoes.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Russet Potatoes (Raw): 17g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-01",
-    "title": "Meal 2: Lunch",
-    "option": "NY Strip & Sweet Potato Plate",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "NY Strip & Sweet Potato Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-01",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Cast Iron Ribeye & Russet Potatoes",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Cast Iron Ribeye & Russet Potatoes",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Russet Potatoes (Raw): 17g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-01",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Ribeye & Sweet Potato Steakhouse Plate",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Ribeye & Sweet Potato Steakhouse Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Sear ribeye in a cast-iron skillet, basting with butter. Roast cubed sweet potato and asparagus.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-02",
-    "title": "Meal 2: Lunch",
-    "option": "NY Strip & Sweet Potato Plate",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "NY Strip & Sweet Potato Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-02",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Sirloin & Sweet Potato Dinner Plate",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sirloin & Sweet Potato Dinner Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Grill top sirloin steak to desired doneness. Roast cubed sweet potato and asparagus alongside.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-02",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Slow-Braised Chuck Roast & Mash",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Preparation: Trim the visible fat from the chuck roast and braise it in beef broth for 3-4 hours until fork-tender. Serve over mashed potatoes.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Russet Potatoes (Raw): 17g",
+      "matched": "beans",
+      "line": "Preparation: Sear the pork chops and toss the steamed green beans in butter. Scatter toasted walnuts over the beans.",
       "certain": true
      }
     ]
@@ -1450,244 +2486,13 @@
    {
     "date": "2026-12-03",
     "title": "Meal 2: Lunch",
-    "option": "NY Strip & Sweet Potato Plate",
+    "option": "Pork Chops & Buttered Green Beans",
     "hits": [
      {
       "kind": "diet",
       "label": "keto",
-      "matched": "potato",
-      "line": "NY Strip & Sweet Potato Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-03",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Cast Iron Ribeye & Russet Potatoes",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Cast Iron Ribeye & Russet Potatoes",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Russet Potatoes (Raw): 17g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-03",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Ribeye & Sweet Potato Steakhouse Plate",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Ribeye & Sweet Potato Steakhouse Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Sear ribeye in a cast-iron skillet, basting with butter. Roast cubed sweet potato and asparagus.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-04",
-    "title": "Meal 2: Lunch",
-    "option": "NY Strip & Sweet Potato Plate",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "NY Strip & Sweet Potato Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-04",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Sirloin & Sweet Potato Dinner Plate",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sirloin & Sweet Potato Dinner Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Grill top sirloin steak to desired doneness. Roast cubed sweet potato and asparagus alongside.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-04",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Slow-Braised Chuck Roast & Mash",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Preparation: Trim the visible fat from the chuck roast and braise it in beef broth for 3-4 hours until fork-tender. Serve over mashed potatoes.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Russet Potatoes (Raw): 17g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-05",
-    "title": "Meal 2: Lunch",
-    "option": "NY Strip & Sweet Potato Plate",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "NY Strip & Sweet Potato Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Sear NY Strip to desired doneness. Roast cubed sweet potato and asparagus alongside.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-05",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Cast Iron Ribeye & Russet Potatoes",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Cast Iron Ribeye & Russet Potatoes",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Preparation: Sear ribeye in a screaming hot cast-iron skillet. Bake russet potatoes in the oven. Top steak with grass-fed butter.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potatoes",
-      "line": "Russet Potatoes (Raw): 17g",
-      "certain": true
-     }
-    ]
-   },
-   {
-    "date": "2026-12-05",
-    "title": "Meal 3: Dinner & Recovery",
-    "option": "Ribeye & Sweet Potato Steakhouse Plate",
-    "hits": [
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Ribeye & Sweet Potato Steakhouse Plate",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Preparation: Sear ribeye in a cast-iron skillet, basting with butter. Roast cubed sweet potato and asparagus.",
-      "certain": true
-     },
-     {
-      "kind": "diet",
-      "label": "keto",
-      "matched": "potato",
-      "line": "Sweet Potato (Raw): 15g",
+      "matched": "beans",
+      "line": "Preparation: Sear the pork chops and toss the steamed green beans in butter. Scatter toasted walnuts over the beans.",
       "certain": true
      }
     ]
@@ -1699,15 +2504,32 @@
   "items": 10,
   "unstructured": [],
   "splitUnstructured": [
-   "Beef, Australian, imported, grass-fed, ground, 85% lean / 15% fat, raw",
-   "Cheese, cheddar",
-   "Cream, sour, cultured",
-   "Lettuce, cos or romaine, raw"
+   "Asparagus, raw",
+   "Avocado, raw",
+   "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
+   "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",
+   "Butter, without salt",
+   "Cheese, Cheddar",
+   "Chicken breast, baked, broiled, or roasted, skin not eaten, from raw",
+   "Cream cheese, regular, plain",
+   "Cucumber, raw",
+   "Egg, whole, raw",
+   "Fish, salmon, Atlantic, farm raised, raw",
+   "Mayonnaise, regular",
+   "Olive oil",
+   "Peppers, bell, red, raw",
+   "Pork bacon, smoked or cured, cooked",
+   "Romaine lettuce, raw",
+   "Salt & Black Pepper",
+   "Spinach, fresh, cooked, no added fat",
+   "Spinach, raw",
+   "Tomatoes, raw",
+   "Turkey breast, low salt, prepackaged or deli, luncheon meat"
   ],
   "mismatches": []
  },
  "weekGrocery": {
-  "items": 18,
+  "items": 25,
   "unstructured": [],
   "splitUnstructured": [],
   "mismatches": []
@@ -1715,13 +2537,13 @@
  "clarkKent": [],
  "youthWording": [],
  "usage": {
-  "calls": 7,
-  "inputTokens": 6248,
-  "outputTokens": 16840,
-  "costUsd": 0.180896,
-  "ms": 173501
+  "calls": 5,
+  "inputTokens": 6790,
+  "outputTokens": 13275,
+  "costUsd": 0.14633000000000002,
+  "ms": 132447
  },
- "ms": 175775,
+ "ms": 149610,
  "grade": {
   "options": [
    {
@@ -1743,58 +2565,12 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "Ribeye at breakfast is unconventional though keto-common; no veg or flavor variety."
+      "text": "158g raw ground turkey is a large portion for a single breakfast serving"
      }
     ]
    },
    {
     "index": 2,
-    "realDish": 5,
-    "portions": 4,
-    "appetizing": 4,
-    "slotFit": 5,
-    "overall": 4,
-    "issues": [
-     {
-      "severity": "LOW",
-      "text": "No added fat/sauce beyond beef fat; could use oil or cheese for extra fat target."
-     }
-    ]
-   },
-   {
-    "index": 3,
-    "realDish": 3,
-    "portions": 4,
-    "appetizing": 2,
-    "slotFit": 3,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Single-ingredient plate with no vegetable or sauce; bland 'macro math' food."
-     },
-     {
-      "severity": "LOW",
-      "text": "No fat source besides beef drippings, may fall short of fat target."
-     }
-    ]
-   },
-   {
-    "index": 4,
-    "realDish": 3,
-    "portions": 2,
-    "appetizing": 4,
-    "slotFit": 4,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Sweet potato listed at only 15g raw—negligible amount, inconsistent with dish name 'Sweet Potato Plate'."
-     }
-    ]
-   },
-   {
-    "index": 5,
     "realDish": 5,
     "portions": 4,
     "appetizing": 5,
@@ -1803,12 +2579,21 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "Romaine leaf count (2 leaves) may be light for wrapping all the beef."
+      "text": "3 eggs plus ribeye is very protein/fat dense even for keto; fine but heavy"
      }
     ]
    },
    {
-    "index": 6,
+    "index": 3,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 4,
     "realDish": 4,
     "portions": 4,
     "appetizing": 3,
@@ -1817,55 +2602,178 @@
     "issues": [
      {
       "severity": "LOW",
-      "text": "No vegetable or seasoning beyond butter; somewhat monotonous."
+      "text": "No sauce or extra seasoning beyond salt/pepper/garlic makes it a bit plain"
      }
     ]
    },
    {
-    "index": 7,
-    "realDish": 3,
-    "portions": 2,
+    "index": 5,
+    "realDish": 5,
+    "portions": 4,
     "appetizing": 4,
-    "slotFit": 4,
-    "overall": 3,
+    "slotFit": 5,
+    "overall": 4,
     "issues": [
      {
-      "severity": "MEDIUM",
-      "text": "Russet potato at 17g raw is a token amount, mislabeled as a potato-based plate."
+      "severity": "LOW",
+      "text": "5.3 tsp (~24g) olive oil as dressing is on the high side for a salad"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 7,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Mayo and olive oil both used as fat sources is a bit redundant"
      }
     ]
    },
    {
     "index": 8,
-    "realDish": 3,
-    "portions": 2,
-    "appetizing": 4,
-    "slotFit": 4,
-    "overall": 3,
-    "issues": [
-     {
-      "severity": "MEDIUM",
-      "text": "Sweet potato at 15g raw is negligible, dish name overstates its role."
-     }
-    ]
-   },
-   {
-    "index": 9,
     "realDish": 5,
     "portions": 5,
     "appetizing": 4,
     "slotFit": 5,
     "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 9,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
     "issues": []
    },
    {
     "index": 10,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No seasoning or sauce specified beyond browning, tastes flat"
+     }
+    ]
+   },
+   {
+    "index": 11,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "216g raw pork shoulder (~7.6oz) is a large single-serving portion"
+     }
+    ]
+   },
+   {
+    "index": 12,
     "realDish": 5,
     "portions": 5,
-    "appetizing": 4,
+    "appetizing": 5,
     "slotFit": 5,
     "overall": 5,
     "issues": []
+   },
+   {
+    "index": 13,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 14,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
+   },
+   {
+    "index": 15,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "3 string cheese sticks (~84g) is a large, odd quantity for a single snack"
+     },
+     {
+      "severity": "LOW",
+      "text": "Plain hard-boiled egg whites added to a cheese/nut snack feels like macro-stacking rather than a cohesive snack"
+     }
+    ]
+   },
+   {
+    "index": 16,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
+   },
+   {
+    "index": 17,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
+   },
+   {
+    "index": 18,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": []
+   },
+   {
+    "index": 19,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Chicken, cheddar, avocado and butter together as a cold plate is a slightly unusual combination"
+     }
+    ]
    }
   ]
  }

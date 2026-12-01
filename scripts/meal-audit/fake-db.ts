@@ -6,9 +6,13 @@
 // Any other table throws, so a new dependency of the app code shows up as an error instead of a silent empty answer.
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-export const READ_ONLY_TABLES = new Set(["usda_foods", "usda_food_nutrients", "recipes", "recipe_ingredients", "recipe_favorites"]);
+export const READ_ONLY_TABLES = new Set(["usda_foods", "usda_food_nutrients", "usda_food_portions", "recipes", "recipe_ingredients", "recipe_favorites"]);
 
-export const VIRTUAL_TABLES = new Set(["group_memberships", "client_nutrition_preferences", "food_log_entries", "meal_plans", "ai_usage_log", "profiles", "groups"]);
+// Database functions the app may call that only READ (declared STABLE in their migrations: supabase/migrations/0470_food_search_typos_plain_first.sql). They are sent to the live
+// database; any other function throws unless a case stands in for it.
+export const READ_ONLY_RPCS = new Set(["search_usda_foods", "correct_food_search_words"]);
+
+export const VIRTUAL_TABLES = new Set(["group_memberships", "client_nutrition_preferences", "food_log_entries", "meal_plans", "ai_usage_log", "profiles", "groups", "client_intake"]);
 
 type Row = Record<string, any>;
 type Filter = { op: string; col: string; val: any };
@@ -183,6 +187,10 @@ export function fakeSupabase(db: MemoryDb, userId: string): any {
     from: (table: string) => new Query(db, table),
     rpc: async (name: string, args: any) => {
       const fn = db.rpc[name];
+      if (!fn && READ_ONLY_RPCS.has(name)) {
+        db.liveReads++;
+        return await realClient().rpc(name, args);
+      }
       if (!fn) throw new Error(`fake-db: rpc ${name} not stood in for`);
       return { data: await fn(args), error: null };
     },

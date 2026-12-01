@@ -1,0 +1,130 @@
+{
+ "summary": {
+  "dry": true,
+  "at": "2026-12-01T02:26:44.302Z",
+  "models": [
+   "claude-sonnet-5"
+  ],
+  "capUsd": 1,
+  "totalUsd": 0.299644,
+  "calls": 8,
+  "byFeature": {
+   "meal_plan_slot": {
+    "calls": 6,
+    "in": 4651,
+    "out": 19641,
+    "usd": 0.205712
+   },
+   "audit_grade": {
+    "calls": 2,
+    "in": 5751,
+    "out": 8243,
+    "usd": 0.093932
+   }
+  },
+  "slots": [
+   "A01"
+  ],
+  "plans": [
+   "B01"
+  ]
+ },
+ "calls": [
+  {
+   "feature": "meal_plan_slot",
+   "tag": "A01",
+   "model": "claude-sonnet-5",
+   "inputTokens": 776,
+   "outputTokens": 1735,
+   "status": "ok",
+   "costUsd": 0.018902,
+   "ms": 18006,
+   "requestChars": 2044,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "audit_grade",
+   "tag": "A01-grade",
+   "model": "claude-sonnet-5",
+   "inputTokens": 787,
+   "outputTokens": 431,
+   "status": "ok",
+   "costUsd": 0.005884,
+   "ms": 4881,
+   "requestChars": 1842,
+   "maxTokens": 16000
+  },
+  {
+   "feature": "meal_plan_slot",
+   "tag": "B01-1",
+   "model": "claude-sonnet-5",
+   "inputTokens": 776,
+   "outputTokens": 3662,
+   "status": "ok",
+   "costUsd": 0.038172,
+   "ms": 38352,
+   "requestChars": 2044,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "meal_plan_slot",
+   "tag": "B01-2",
+   "model": "claude-sonnet-5",
+   "inputTokens": 775,
+   "outputTokens": 3414,
+   "status": "ok",
+   "costUsd": 0.03569,
+   "ms": 36160,
+   "requestChars": 2040,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "meal_plan_slot",
+   "tag": "B01-3",
+   "model": "claude-sonnet-5",
+   "inputTokens": 775,
+   "outputTokens": 5006,
+   "status": "ok",
+   "costUsd": 0.05161,
+   "ms": 50776,
+   "requestChars": 2040,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "meal_plan_slot",
+   "tag": "B01-4",
+   "model": "claude-sonnet-5",
+   "inputTokens": 775,
+   "outputTokens": 3439,
+   "status": "ok",
+   "costUsd": 0.03594,
+   "ms": 33978,
+   "requestChars": 2041,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "meal_plan_slot",
+   "tag": "B01-snack",
+   "model": "claude-sonnet-5",
+   "inputTokens": 774,
+   "outputTokens": 2385,
+   "status": "ok",
+   "costUsd": 0.025398,
+   "ms": 22734,
+   "requestChars": 2040,
+   "maxTokens": 8000
+  },
+  {
+   "feature": "audit_grade",
+   "tag": "B01-grade",
+   "model": "claude-sonnet-5",
+   "inputTokens": 4964,
+   "outputTokens": 7812,
+   "status": "ok",
+   "costUsd": 0.088048,
+   "ms": 68293,
+   "requestChars": 9186,
+   "maxTokens": 16000
+  }
+ ]
+}

@@ -1,0 +1,665 @@
+{
+ "id": "A01",
+ "probe": "plain moderate breakfast, no rules",
+ "request": {
+  "slot": "breakfast",
+  "target": {
+   "p": 25,
+   "c": 40,
+   "f": 10
+  },
+  "note": "",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [],
+   "intolerances": [],
+   "dislikes": []
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 50244,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Greek Yogurt Berry Bowl",
+    "ingredients": [
+     "Nonfat Greek yogurt: 200g (~7.0 oz)",
+     "Blueberries: 80g (~2.8 oz)",
+     "Granola: 20g (~0.7 oz)",
+     "Almond butter: 12g (~1 tbsp)",
+     "Honey: 10g (~2 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Egg White & Avocado Toast",
+    "ingredients": [
+     "Egg whites: 150g (~5 egg whites)",
+     "Whole egg: 1 large (50g)",
+     "Whole wheat toast: 1 slice (30g)",
+     "Avocado: 25g (~2 tbsp mashed)",
+     "Banana: 70g (~2.5 oz)"
+    ]
+   },
+   {
+    "recipeName": "Protein Oatmeal with Banana",
+    "ingredients": [
+     "Rolled oats: 40g (~1.4 oz)",
+     "Vanilla whey protein powder: 20g (~2 scoops/2 tbsp)",
+     "Skim milk: 100g (~3.5 oz)",
+     "Banana: 30g (~1.1 oz)",
+     "Peanut butter: 8g (~1.5 tsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 2520,
+    "text": "[blocks thinking:0,text:654]\n{\"options\":[{\"recipeName\":\"Greek Yogurt Berry Bowl\",\"ingredients\":[\"Nonfat Greek yogurt: 200g (~7.0 oz)\",\"Blueberries: 80g (~2.8 oz)\",\"Granola: 20g (~0.7 oz)\",\"Almond butter: 12g (~1 tbsp)\",\"Honey: 10g (~2 tsp)\"]},{\"recipeName\":\"Egg White & Avocado Toast\",\"ingredients\":[\"Egg whites: 150g (~5 egg whites)\",\"Whole egg: 1 large (50g)\",\"Whole wheat toast: 1 slice (30g)\",\"Avocado: 25g (~2 tbsp mashed)\",\"Banana: 70g (~2.5 oz)\"]},{\"recipeName\":\"Protein Oatmeal with Banana\",\"ingredients\":[\"Rolled oats: 40g (~1.4 oz)\",\"Vanilla whey protein powder: 20g (~2 scoops/2 tbsp)\",\"Skim milk: 100g (~3.5 oz)\",\"Banana: 30g (~1.1 oz)\",\"Peanut butter: 8g (~1.5 tsp)\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 1,
+  "droppedUnverified": 2,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1300,
+   "outputTokens": 4568,
+   "costUsd": 0.04828,
+   "ms": 49708
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Greek Yogurt Berry Bowl",
+   "hits": []
+  },
+  {
+   "name": "Egg White & Avocado Toast",
+   "hits": []
+  },
+  {
+   "name": "Protein Oatmeal with Banana",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Greek Yogurt Berry Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Egg White & Avocado Toast",
+   "hits": 0
+  },
+  {
+   "name": "Protein Oatmeal with Banana",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Greek Yogurt Berry Bowl",
+   "lines": [
+    "Nonfat Greek yogurt: 200g (~7.0 oz)",
+    "Blueberries: 80g (~2.8 oz)",
+    "Granola: 20g (~0.7 oz)",
+    "Almond butter: 12g (~1 tbsp)",
+    "Honey: 10g (~2 tsp)"
+   ],
+   "app": {
+    "protein": 21,
+    "carbs": 60,
+    "fat": 10,
+    "kcal": 410
+   },
+   "audit": {
+    "protein": 25.71,
+    "carbs": 42.096000000000004,
+    "fat": 11.7,
+    "kcal": 361.88
+   },
+   "auditPartial": {
+    "protein": 25.71,
+    "carbs": 42.096000000000004,
+    "fat": 11.7,
+    "kcal": 361.88
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -4,
+    "c": 20,
+    "f": 0,
+    "kcal": 60
+   },
+   "auditErr": {
+    "p": 0.7100000000000009,
+    "c": 2.0960000000000036,
+    "f": 1.6999999999999993,
+    "kcal": 11.879999999999995
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Nonfat Greek yogurt: 200g (~7.0 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Yogurt, Greek, strawberry, nonfat",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "greek yogurt nonfat",
+     "app": {
+      "protein": 16.1,
+      "carbs": 24.14,
+      "fat": 0.3,
+      "kcal": 164
+     },
+     "audit": {
+      "protein": 20.6,
+      "carbs": 7.2,
+      "fat": 0.8,
+      "kcal": 118
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 0.592,
+      "carbs": 11.592,
+      "fat": 0.264,
+      "kcal": 45.6
+     },
+     "audit": {
+      "protein": 0.5599999999999999,
+      "carbs": 11.600000000000001,
+      "fat": 0.24,
+      "kcal": 45.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Granola: 20g (~0.7 oz)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cookie, granola",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "granola",
+     "app": {
+      "protein": 1.9600000000000002,
+      "carbs": 13.340000000000002,
+      "fat": 3.5200000000000005,
+      "kcal": 92.80000000000001
+     },
+     "audit": {
+      "protein": 2,
+      "carbs": 12.8,
+      "fat": 4,
+      "kcal": 94.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almond butter: 12g (~1 tbsp)",
+     "appGrams": 12,
+     "auditGrams": 12,
+     "matched": "Almond butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond butter",
+     "app": {
+      "protein": 2.4804,
+      "carbs": 2.5332,
+      "fat": 6.3264,
+      "kcal": 76.92
+     },
+     "audit": {
+      "protein": 2.52,
+      "carbs": 2.256,
+      "fat": 6.66,
+      "kcal": 73.67999999999999
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Honey: 10g (~2 tsp)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Honey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "honey",
+     "app": {
+      "protein": 0.03,
+      "carbs": 8.24,
+      "fat": 0,
+      "kcal": 30.400000000000002
+     },
+     "audit": {
+      "protein": 0.03,
+      "carbs": 8.24,
+      "fat": 0,
+      "kcal": 30.400000000000002
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Egg White & Avocado Toast",
+   "lines": [
+    "Egg whites: 150g (~5 egg whites)",
+    "Whole egg: 1 large (50g)",
+    "Whole wheat toast: 1 slice (30g)",
+    "Avocado: 25g (~2 tbsp mashed)",
+    "Banana: 70g (~2.5 oz)"
+   ],
+   "app": {
+    "protein": 18,
+    "carbs": 7,
+    "fat": 4,
+    "kcal": 137
+   },
+   "audit": {
+    "protein": 26.62,
+    "carbs": 34.485,
+    "fat": 9.925,
+    "kcal": 331.6
+   },
+   "auditPartial": {
+    "protein": 26.62,
+    "carbs": 34.485,
+    "fat": 9.925,
+    "kcal": 331.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -7,
+    "c": -33,
+    "f": -6,
+    "kcal": -213
+   },
+   "auditErr": {
+    "p": 1.620000000000001,
+    "c": -5.515000000000001,
+    "f": -0.07499999999999929,
+    "kcal": -18.399999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Egg whites: 150g (~5 egg whites)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Egg, white, raw, fresh",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": {
+      "protein": 16.35,
+      "carbs": 1.095,
+      "fat": 0.255,
+      "kcal": 78
+     },
+     "audit": {
+      "protein": 16.35,
+      "carbs": 1.0499999999999998,
+      "fat": 0.30000000000000004,
+      "kcal": 78
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole egg: 1 large (50g)",
+     "appGrams": null,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": null,
+     "audit": {
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.75,
+      "kcal": 71.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Whole wheat toast: 1 slice (30g)",
+     "appGrams": null,
+     "auditGrams": 30,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "bread",
+     "app": null,
+     "audit": {
+      "protein": 2.6999999999999997,
+      "carbs": 15,
+      "fat": 0.9899999999999999,
+      "kcal": 79.8
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 25g (~2 tbsp mashed)",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.5,
+      "carbs": 2.1325,
+      "fat": 3.665,
+      "kcal": 40
+     },
+     "audit": {
+      "protein": 0.5,
+      "carbs": 2.125,
+      "fat": 3.675,
+      "kcal": 40
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 70g (~2.5 oz)",
+     "appGrams": 70,
+     "auditGrams": 70,
+     "matched": "Pepper, banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 1.162,
+      "carbs": 3.7449999999999997,
+      "fat": 0.315,
+      "kcal": 18.9
+     },
+     "audit": {
+      "protein": 0.77,
+      "carbs": 15.959999999999999,
+      "fat": 0.21,
+      "kcal": 62.3
+     },
+     "wrongFood": true
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": false,
+   "unparsed": [
+    "Whole egg: 1 large (50g)",
+    "Whole wheat toast: 1 slice (30g)"
+   ],
+   "unmatched": []
+  },
+  {
+   "name": "Protein Oatmeal with Banana",
+   "lines": [
+    "Rolled oats: 40g (~1.4 oz)",
+    "Vanilla whey protein powder: 20g (~2 scoops/2 tbsp)",
+    "Skim milk: 100g (~3.5 oz)",
+    "Banana: 30g (~1.1 oz)",
+    "Peanut butter: 8g (~1.5 tsp)"
+   ],
+   "app": {
+    "protein": 13,
+    "carbs": 39,
+    "fat": 7,
+    "kcal": 263
+   },
+   "audit": {
+    "protein": 26.785999999999998,
+    "carbs": 42.30400000000001,
+    "fat": 7.702,
+    "kcal": 335.34000000000003
+   },
+   "auditPartial": {
+    "protein": 26.785999999999998,
+    "carbs": 42.30400000000001,
+    "fat": 7.702,
+    "kcal": 335.34000000000003
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -12,
+    "c": -1,
+    "f": -3,
+    "kcal": -87
+   },
+   "auditErr": {
+    "p": 1.7859999999999978,
+    "c": 2.304000000000009,
+    "f": -2.298,
+    "kcal": -14.659999999999968
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Rolled oats: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Oats, whole grain, rolled, old fashioned",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "oats",
+     "app": {
+      "protein": 5.39858,
+      "carbs": 27.46302,
+      "fat": 2.356,
+      "kcal": 151.5464
+     },
+     "audit": {
+      "protein": 5.28,
+      "carbs": 27.080000000000002,
+      "fat": 2.6,
+      "kcal": 151.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Vanilla whey protein powder: 20g (~2 scoops/2 tbsp)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": null,
+     "audit": {
+      "protein": 16,
+      "carbs": 1.6,
+      "fat": 0.8,
+      "kcal": 76
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Skim milk: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Yogurt, plain, skim milk",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "skim milk",
+     "app": {
+      "protein": 5.73,
+      "carbs": 7.68,
+      "fat": 0.18,
+      "kcal": 56
+     },
+     "audit": {
+      "protein": 3.4,
+      "carbs": 5,
+      "fat": 0.1,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 30g (~1.1 oz)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Pepper, banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.49799999999999994,
+      "carbs": 1.6049999999999998,
+      "fat": 0.135,
+      "kcal": 8.1
+     },
+     "audit": {
+      "protein": 0.33,
+      "carbs": 6.84,
+      "fat": 0.09,
+      "kcal": 26.7
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Peanut butter: 8g (~1.5 tsp)",
+     "appGrams": 8,
+     "auditGrams": 8,
+     "matched": "Peanut butter",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "peanut butter",
+     "app": {
+      "protein": 1.7768000000000002,
+      "carbs": 1.7848,
+      "fat": 4.1088000000000005,
+      "kcal": 47.84
+     },
+     "audit": {
+      "protein": 1.776,
+      "carbs": 1.784,
+      "fat": 4.112,
+      "kcal": 47.04
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Vanilla whey protein powder: 20g (~2 scoops/2 tbsp)"
+   ]
+  }
+ ],
+ "clarkKent": []
+}

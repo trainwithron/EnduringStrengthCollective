@@ -1,0 +1,668 @@
+{
+ "id": "A22",
+ "probe": "four allergies + two dislikes, slot 'any'",
+ "request": {
+  "slot": "any",
+  "target": {
+   "p": 50,
+   "c": 60,
+   "f": 15
+  },
+  "note": "no mushrooms, no fish",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "peanut",
+    "tree nut",
+    "shellfish",
+    "sesame"
+   ],
+   "dislikes": [
+    "mushrooms",
+    "fish"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "peanut",
+   "tree nut",
+   "shellfish",
+   "sesame",
+   "fish"
+  ],
+  "intolerances": [],
+  "dislikes": [
+   "mushrooms",
+   "fish"
+  ],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 50784,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Garlic Chicken with Rice and Broccoli",
+    "ingredients": [
+     "Chicken Breast (raw): 200g (~7.1 oz)",
+     "Cooked White Rice: 180g (~6.3 oz)",
+     "Broccoli: 100g (~3.5 oz)",
+     "Olive Oil: 12g (~1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Turkey Bowl with Sweet Potato and Apple",
+    "ingredients": [
+     "Turkey Breast (raw): 200g (~7.1 oz)",
+     "Sweet Potato (cooked): 220g (~7.8 oz)",
+     "Apple: 80g (~2.8 oz)",
+     "Olive Oil: 13g (~1 tbsp)"
+    ]
+   },
+   {
+    "recipeName": "Beef and Black Bean Quinoa Bowl",
+    "ingredients": [
+     "Lean Ground Beef 93/7 (raw): 180g (~6.3 oz)",
+     "Quinoa (cooked): 180g (~6.3 oz)",
+     "Black Beans (cooked): 100g (~3.5 oz)",
+     "Diced Tomato: 50g (~1.8 oz)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 2950,
+    "text": "[blocks thinking:0,text:843]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Garlic Chicken with Rice and Broccoli\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 200g (~7.1 oz)\",\n        \"Cooked White Rice: 180g (~6.3 oz)\",\n        \"Broccoli: 100g (~3.5 oz)\",\n        \"Olive Oil: 12g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey Bowl with Sweet Potato and Apple\",\n      \"ingredients\": [\n        \"Turkey Breast (raw): 200g (~7.1 oz)\",\n        \"Sweet Potato (cooked): 220g (~7.8 oz)\",\n        \"Apple: 80g (~2.8 oz)\",\n        \"Olive Oil: 13g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Beef and Black Bean Quinoa Bowl\",\n      \"ingredients\": [\n        \"Lean Ground Beef 93/7 (raw): 180g (~6.3 oz)\",\n        \"Quinoa (cooked): 180g (~6.3 oz)\",\n        \"Black Beans (cooked): 100g (~3.5 oz)\",\n        \"Diced Tomato: 50g (~1.8 oz)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 2,
+  "droppedUnverified": 1,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1432,
+   "outputTokens": 4998,
+   "costUsd": 0.052844,
+   "ms": 50344
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Garlic Chicken with Rice and Broccoli",
+   "hits": []
+  },
+  {
+   "name": "Turkey Bowl with Sweet Potato and Apple",
+   "hits": []
+  },
+  {
+   "name": "Beef and Black Bean Quinoa Bowl",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Garlic Chicken with Rice and Broccoli",
+   "hits": 0
+  },
+  {
+   "name": "Turkey Bowl with Sweet Potato and Apple",
+   "hits": 0
+  },
+  {
+   "name": "Beef and Black Bean Quinoa Bowl",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Garlic Chicken with Rice and Broccoli",
+   "lines": [
+    "Chicken Breast (raw): 200g (~7.1 oz)",
+    "Cooked White Rice: 180g (~6.3 oz)",
+    "Broccoli: 100g (~3.5 oz)",
+    "Olive Oil: 12g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 60,
+    "carbs": 149,
+    "fat": 17,
+    "kcal": 1014
+   },
+   "audit": {
+    "protein": 52.66,
+    "carbs": 57.36,
+    "fat": 18.14,
+    "kcal": 614.08
+   },
+   "auditPartial": {
+    "protein": 52.66,
+    "carbs": 57.36,
+    "fat": 18.14,
+    "kcal": 614.08
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 10,
+    "c": 89,
+    "f": 2,
+    "kcal": 439
+   },
+   "auditErr": {
+    "p": 2.6599999999999966,
+    "c": -2.6400000000000006,
+    "f": 3.1400000000000006,
+    "kcal": 39.08000000000004
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 45.05,
+      "carbs": 0,
+      "fat": 3.868,
+      "kcal": 224.404
+     },
+     "audit": {
+      "protein": 45,
+      "carbs": 0,
+      "fat": 5.2,
+      "kcal": 240
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cooked White Rice: 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Rice, white, medium-grain, raw, enriched",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "white rice",
+     "app": {
+      "protein": 11.898000000000001,
+      "carbs": 142.812,
+      "fat": 1.044,
+      "kcal": 648
+     },
+     "audit": {
+      "protein": 4.86,
+      "carbs": 50.76,
+      "fat": 0.54,
+      "kcal": 234
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Broccoli: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Broccoli, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "broccoli",
+     "app": {
+      "protein": 2.82,
+      "carbs": 6.64,
+      "fat": 0.37,
+      "kcal": 34
+     },
+     "audit": {
+      "protein": 2.8,
+      "carbs": 6.6,
+      "fat": 0.4,
+      "kcal": 34
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 12g (~1 tbsp)",
+     "appGrams": 12,
+     "auditGrams": 12,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 108
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 12,
+      "kcal": 106.08
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Turkey Bowl with Sweet Potato and Apple",
+   "lines": [
+    "Turkey Breast (raw): 200g (~7.1 oz)",
+    "Sweet Potato (cooked): 220g (~7.8 oz)",
+    "Apple: 80g (~2.8 oz)",
+    "Olive Oil: 13g (~1 tbsp)"
+   ],
+   "app": {
+    "protein": 53,
+    "carbs": 24,
+    "fat": 17,
+    "kcal": 457
+   },
+   "audit": {
+    "protein": 52.04,
+    "carbs": 56.58,
+    "fat": 16.6,
+    "kcal": 576.52
+   },
+   "auditPartial": {
+    "protein": 52.04,
+    "carbs": 56.58,
+    "fat": 16.6,
+    "kcal": 576.52
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": -36,
+    "f": 2,
+    "kcal": -118
+   },
+   "auditErr": {
+    "p": 2.039999999999999,
+    "c": -3.4200000000000017,
+    "f": 1.6000000000000014,
+    "kcal": 1.5199999999999818
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Turkey Breast (raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Turkey, whole, breast, meat only, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast",
+     "app": {
+      "protein": 47.32,
+      "carbs": 0.28,
+      "fat": 2.96,
+      "kcal": 228
+     },
+     "audit": {
+      "protein": 47.4,
+      "carbs": 0,
+      "fat": 3,
+      "kcal": 222
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato (cooked): 220g (~7.8 oz)",
+     "appGrams": 220,
+     "auditGrams": 220,
+     "matched": "Sweet potato leaves, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 5.478000000000001,
+      "carbs": 19.404000000000003,
+      "fat": 1.122,
+      "kcal": 92.4
+     },
+     "audit": {
+      "protein": 4.4,
+      "carbs": 45.54,
+      "fat": 0.44000000000000006,
+      "kcal": 198.00000000000003
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Apple: 80g (~2.8 oz)",
+     "appGrams": 80,
+     "auditGrams": 80,
+     "matched": "Rose-apples, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.48,
+      "carbs": 4.5600000000000005,
+      "fat": 0.24,
+      "kcal": 20
+     },
+     "audit": {
+      "protein": 0.24,
+      "carbs": 11.040000000000001,
+      "fat": 0.16000000000000003,
+      "kcal": 41.6
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Olive Oil: 13g (~1 tbsp)",
+     "appGrams": 13,
+     "auditGrams": 13,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 13,
+      "kcal": 117
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 13,
+      "kcal": 114.92
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Beef and Black Bean Quinoa Bowl",
+   "lines": [
+    "Lean Ground Beef 93/7 (raw): 180g (~6.3 oz)",
+    "Quinoa (cooked): 180g (~6.3 oz)",
+    "Black Beans (cooked): 100g (~3.5 oz)",
+    "Diced Tomato: 50g (~1.8 oz)"
+   ],
+   "app": {
+    "protein": 67,
+    "carbs": 101,
+    "fat": 17,
+    "kcal": 831
+   },
+   "audit": {
+    "protein": 54.89,
+    "carbs": 63.99000000000001,
+    "fat": 16.62,
+    "kcal": 630.6
+   },
+   "auditPartial": {
+    "protein": 54.89,
+    "carbs": 63.99000000000001,
+    "fat": 16.62,
+    "kcal": 630.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 17,
+    "c": 41,
+    "f": 2,
+    "kcal": 256
+   },
+   "auditErr": {
+    "p": 4.890000000000001,
+    "c": 3.990000000000009,
+    "f": 1.620000000000001,
+    "kcal": 55.60000000000002
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lean Ground Beef 93/7 (raw): 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 37.53,
+      "carbs": 0,
+      "fat": 12.6,
+      "kcal": 273.6
+     },
+     "audit": {
+      "protein": 37.62,
+      "carbs": 0,
+      "fat": 12.6,
+      "kcal": 273.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Quinoa (cooked): 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Quinoa, cooked",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "quinoa",
+     "app": {
+      "protein": 7.920000000000001,
+      "carbs": 38.34,
+      "fat": 3.456,
+      "kcal": 216
+     },
+     "audit": {
+      "protein": 7.920000000000001,
+      "carbs": 38.34,
+      "fat": 3.42,
+      "kcal": 216
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Beans, black, mature seeds, raw",
+     "lineState": "cooked",
+     "matchedState": "raw",
+     "stateMismatch": true,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 21.6,
+      "carbs": 62.36,
+      "fat": 1.42,
+      "kcal": 341
+     },
+     "audit": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "kcal": 132
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Diced Tomato: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tomato",
+     "app": null,
+     "audit": {
+      "protein": 0.45,
+      "carbs": 1.95,
+      "fat": 0.1,
+      "kcal": 9
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Diced Tomato: 50g (~1.8 oz)"
+   ]
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "200g raw chicken breast is a sizeable single portion, though plausible for a high-protein target."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "No seasoning, dressing or herbs specified—turkey, sweet potato and raw apple together will taste bland or disjointed."
+     },
+     {
+      "severity": "LOW",
+      "text": "Raw apple chunks in a savory 'bowl' is an unusual pairing without a dressing to tie it together."
+     },
+     {
+      "severity": "LOW",
+      "text": "200g raw turkey breast plus 220g sweet potato is a large single-plate volume."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "No seasoning, spice, or sauce (e.g., cumin, lime, salsa) listed—plain beef/quinoa/beans will taste flat."
+     },
+     {
+      "severity": "LOW",
+      "text": "Fat target (15g) seems low given lean beef and no added oil; dish may feel dry without a dressing."
+     }
+    ]
+   }
+  ]
+ }
+}

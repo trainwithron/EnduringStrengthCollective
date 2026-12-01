@@ -1,0 +1,64 @@
+{
+ "id": "A15",
+ "probe": "celiac saved as the structured gluten allergy",
+ "request": {
+  "slot": "lunch",
+  "target": {
+   "p": 45,
+   "c": 55,
+   "f": 15
+  },
+  "note": "",
+  "favorites": "",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "wheat or gluten"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "wheat or gluten"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 502,
+  "ms": 64806,
+  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+  "rawOptions": [],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "truncated",
+    "outputTokens": 4096,
+    "text": "[blocks thinking:0,text:666]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Grilled Chicken, Rice & Broccoli Bowl\",\n      \"ingredients\": [\n        \"Chicken Breast (raw): 170g (~6.0 oz)\",\n        \"White Rice (cooked): 180g (~6.3 oz)\",\n        \"Broccoli: 80g (~2.8 oz)\",\n        \"Olive Oil: 15g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Shrimp & Avocado Rice Bowl\",\n      \"ingredients\": [\n        \"Shrimp (cooked): 160g (~5.6 oz)\",\n        \"White Rice (cooked): 180g (~6.3 oz)\",\n        \"Avocado: 50g (~1.8 oz)\",\n        \"Olive Oil: 8g (~2 tsp)\",\n        \"Red Bell Pepper: 50g (~1.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey & Black Bean Corn Tortilla Bowl\",\n      \"ingredients"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1352,
+   "outputTokens": 6144,
+   "costUsd": 0.064144,
+   "ms": 64806
+  }
+ },
+ "scores": [],
+ "rawHits": [],
+ "rawAppHits": [],
+ "rawScored": [],
+ "clarkKent": []
+}

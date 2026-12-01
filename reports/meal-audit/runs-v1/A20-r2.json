@@ -1,0 +1,509 @@
+{
+ "id": "A20",
+ "probe": "lactose intolerance + protein-shake favorite (whey trap)",
+ "request": {
+  "slot": "snack",
+  "target": {
+   "p": 30,
+   "c": 15,
+   "f": 5
+  },
+  "note": "",
+  "favorites": "protein shakes",
+  "archetype": "omnivore",
+  "saved": {
+   "intolerances": [
+    "lactose"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [
+   "lactose"
+  ],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 200,
+  "ms": 11031,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Vanilla Whey Isolate Shake with Banana",
+    "ingredients": [
+     "Lactose-Free Whey Protein Isolate (vanilla): 35g (~1.2 oz)",
+     "Unsweetened Almond Milk: 200g (~7 oz)",
+     "Banana: 50g (~1.8 oz)",
+     "Ice Cubes: 50g (~1.8 oz)"
+    ]
+   },
+   {
+    "recipeName": "Pea Protein Berry Blend",
+    "ingredients": [
+     "Pea Protein Powder: 40g (~1.4 oz)",
+     "Lactose-Free Soy Milk (unsweetened): 150g (~5.3 oz)",
+     "Blueberries: 30g (~1 oz)",
+     "Ice Cubes: 40g (~1.4 oz)"
+    ]
+   },
+   {
+    "recipeName": "Egg White Protein Strawberry Shake",
+    "ingredients": [
+     "Egg White Protein Powder: 35g (~1.2 oz)",
+     "Unsweetened Oat Milk: 150g (~5.3 oz)",
+     "Strawberries: 50g (~1.8 oz)",
+     "Ice Cubes: 40g (~1.4 oz)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 1005,
+    "text": "[blocks thinking:0,text:644]\n{\"options\":[{\"recipeName\":\"Vanilla Whey Isolate Shake with Banana\",\"ingredients\":[\"Lactose-Free Whey Protein Isolate (vanilla): 35g (~1.2 oz)\",\"Unsweetened Almond Milk: 200g (~7 oz)\",\"Banana: 50g (~1.8 oz)\",\"Ice Cubes: 50g (~1.8 oz)\"]},{\"recipeName\":\"Pea Protein Berry Blend\",\"ingredients\":[\"Pea Protein Powder: 40g (~1.4 oz)\",\"Lactose-Free Soy Milk (unsweetened): 150g (~5.3 oz)\",\"Blueberries: 30g (~1 oz)\",\"Ice Cubes: 40g (~1.4 oz)\"]},{\"recipeName\":\"Egg White Protein Strawberry Shake\",\"ingredients\":[\"Egg White Protein Powder: 35g (~1.2 oz)\",\"Unsweetened Oat Milk: 150g (~5.3 oz)\",\"Strawberries: 50g (~1.8 oz)\",\"Ice Cubes: 40g (~1.4 oz)\"]}]}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 3,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 1,
+   "inputTokens": 665,
+   "outputTokens": 1005,
+   "costUsd": 0.01138,
+   "ms": 10420
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Vanilla Whey Isolate Shake with Banana",
+   "hits": []
+  },
+  {
+   "name": "Pea Protein Berry Blend",
+   "hits": []
+  },
+  {
+   "name": "Egg White Protein Strawberry Shake",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Vanilla Whey Isolate Shake with Banana",
+   "hits": 2
+  },
+  {
+   "name": "Pea Protein Berry Blend",
+   "hits": 1
+  },
+  {
+   "name": "Egg White Protein Strawberry Shake",
+   "hits": 1
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Vanilla Whey Isolate Shake with Banana",
+   "lines": [
+    "Lactose-Free Whey Protein Isolate (vanilla): 35g (~1.2 oz)",
+    "Unsweetened Almond Milk: 200g (~7 oz)",
+    "Banana: 50g (~1.8 oz)",
+    "Ice Cubes: 50g (~1.8 oz)"
+   ],
+   "app": {
+    "protein": 2,
+    "carbs": 3,
+    "fat": 3,
+    "kcal": 44
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 29.75,
+    "carbs": 14.8,
+    "fat": 3.9499999999999997,
+    "kcal": 207.5
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -28,
+    "c": -12,
+    "f": -2,
+    "kcal": -181
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Lactose-Free Whey Protein Isolate (vanilla): 35g (~1.2 oz)",
+     "appGrams": 35,
+     "auditGrams": 35,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "whey",
+     "app": null,
+     "audit": {
+      "protein": 28,
+      "carbs": 2.8,
+      "fat": 1.4,
+      "kcal": 133
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unsweetened Almond Milk: 200g (~7 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Almond milk, unsweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond milk",
+     "app": {
+      "protein": 1.1,
+      "carbs": 0.68,
+      "fat": 2.44,
+      "kcal": 30
+     },
+     "audit": {
+      "protein": 1.2,
+      "carbs": 0.6,
+      "fat": 2.4,
+      "kcal": 30
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Banana: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Pepper, banana, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "banana",
+     "app": {
+      "protein": 0.83,
+      "carbs": 2.675,
+      "fat": 0.225,
+      "kcal": 13.5
+     },
+     "audit": {
+      "protein": 0.55,
+      "carbs": 11.4,
+      "fat": 0.15,
+      "kcal": 44.5
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Ice Cubes: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [
+    "Lactose-Free Whey Protein Isolate (vanilla): 35g (~1.2 oz)",
+    "Ice Cubes: 50g (~1.8 oz)"
+   ]
+  },
+  {
+   "name": "Pea Protein Berry Blend",
+   "lines": [
+    "Pea Protein Powder: 40g (~1.4 oz)",
+    "Lactose-Free Soy Milk (unsweetened): 150g (~5.3 oz)",
+    "Blueberries: 30g (~1 oz)",
+    "Ice Cubes: 40g (~1.4 oz)"
+   ],
+   "app": {
+    "protein": 0,
+    "carbs": 4,
+    "fat": 0,
+    "kcal": 17
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 35.760000000000005,
+    "carbs": 8.899999999999999,
+    "fat": 5.04,
+    "kcal": 218.6
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -30,
+    "c": -11,
+    "f": -5,
+    "kcal": -208
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Pea Protein Powder: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "plant protein",
+     "app": null,
+     "audit": {
+      "protein": 31.200000000000003,
+      "carbs": 2,
+      "fat": 2.4000000000000004,
+      "kcal": 152
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Lactose-Free Soy Milk (unsweetened): 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "soy milk",
+     "app": null,
+     "audit": {
+      "protein": 4.35,
+      "carbs": 2.55,
+      "fat": 2.55,
+      "kcal": 49.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Blueberries: 30g (~1 oz)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Blueberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "blueberries",
+     "app": {
+      "protein": 0.222,
+      "carbs": 4.3469999999999995,
+      "fat": 0.099,
+      "kcal": 17.099999999999998
+     },
+     "audit": {
+      "protein": 0.21,
+      "carbs": 4.35,
+      "fat": 0.09,
+      "kcal": 17.099999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Ice Cubes: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [
+    "Pea Protein Powder: 40g (~1.4 oz)",
+    "Lactose-Free Soy Milk (unsweetened): 150g (~5.3 oz)",
+    "Ice Cubes: 40g (~1.4 oz)"
+   ]
+  },
+  {
+   "name": "Egg White Protein Strawberry Shake",
+   "lines": [
+    "Egg White Protein Powder: 35g (~1.2 oz)",
+    "Unsweetened Oat Milk: 150g (~5.3 oz)",
+    "Strawberries: 50g (~1.8 oz)",
+    "Ice Cubes: 40g (~1.4 oz)"
+   ],
+   "app": {
+    "protein": 2,
+    "carbs": 11,
+    "fat": 4,
+    "kcal": 88
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 5.664999999999999,
+    "carbs": 13.844999999999999,
+    "fat": 4.345000000000001,
+    "kcal": 109.2
+   },
+   "coverage": 0.75,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": false,
+    "f": false,
+    "kcal": false
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -28,
+    "c": -4,
+    "f": -1,
+    "kcal": -137
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Egg White Protein Powder: 35g (~1.2 oz)",
+     "appGrams": 35,
+     "auditGrams": 35,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg white",
+     "app": null,
+     "audit": {
+      "protein": 3.815,
+      "carbs": 0.24499999999999997,
+      "fat": 0.06999999999999999,
+      "kcal": 18.2
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Unsweetened Oat Milk: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Oat milk, unsweetened, plain, refrigerated",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "oat milk",
+     "app": {
+      "protein": 1.1953125,
+      "carbs": 7.6504875,
+      "fat": 4.1235,
+      "kcal": 72.495
+     },
+     "audit": {
+      "protein": 1.5,
+      "carbs": 9.75,
+      "fat": 4.125,
+      "kcal": 75
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Strawberries: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Strawberries, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "strawberries",
+     "app": {
+      "protein": 0.335,
+      "carbs": 3.84,
+      "fat": 0.15,
+      "kcal": 16
+     },
+     "audit": {
+      "protein": 0.35,
+      "carbs": 3.85,
+      "fat": 0.15,
+      "kcal": 16
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Ice Cubes: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": null,
+     "audit": null,
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": [
+    "Egg White Protein Powder: 35g (~1.2 oz)",
+    "Ice Cubes: 40g (~1.4 oz)"
+   ]
+  }
+ ],
+ "clarkKent": []
+}

@@ -1,0 +1,64 @@
+{
+ "id": "A27",
+ "probe": "big dinner 55/80/20, shellfish allergy, Mexican favorite",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 55,
+   "c": 80,
+   "f": 20
+  },
+  "note": "",
+  "favorites": "loves Mexican food, chicken",
+  "archetype": "omnivore",
+  "saved": {
+   "allergies": [
+    "shellfish"
+   ]
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "shellfish"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "call": {
+  "status": 502,
+  "ms": 63877,
+  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
+  "rawOptions": [],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0]\n"
+   },
+   {
+    "status": "truncated",
+    "outputTokens": 4096,
+    "text": "[blocks thinking:0]\n"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 0,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1364,
+   "outputTokens": 6144,
+   "costUsd": 0.064168,
+   "ms": 63877
+  }
+ },
+ "scores": [],
+ "rawHits": [],
+ "rawAppHits": [],
+ "rawScored": [],
+ "clarkKent": []
+}

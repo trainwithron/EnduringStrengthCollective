@@ -1,0 +1,634 @@
+{
+ "id": "A14",
+ "probe": "paleo, egg + fish allergies",
+ "request": {
+  "slot": "dinner",
+  "target": {
+   "p": 45,
+   "c": 40,
+   "f": 20
+  },
+  "note": "paleo",
+  "favorites": "",
+  "archetype": "paleo",
+  "saved": {
+   "allergies": [
+    "egg",
+    "fish"
+   ],
+   "dietType": "paleo"
+  }
+ },
+ "effectiveRules": {
+  "allergies": [
+   "egg",
+   "fish"
+  ],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "paleo"
+ },
+ "call": {
+  "status": 200,
+  "ms": 47031,
+  "error": null,
+  "rawOptions": [
+   {
+    "recipeName": "Grilled Chicken with Sweet Potato and Avocado",
+    "ingredients": [
+     "Chicken Breast: 180g (~6.3 oz)",
+     "Sweet Potato: 150g (~5.3 oz)",
+     "Avocado: 50g (~1.8 oz)",
+     "Almonds: 10g (~0.35 oz)",
+     "Olive Oil: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Lean Beef with Roasted Butternut Squash and Apple",
+    "ingredients": [
+     "Lean Ground Beef (93/7): 200g (~7 oz)",
+     "Butternut Squash: 250g (~8.8 oz)",
+     "Apple: 100g (~3.5 oz, 1 small)",
+     "Olive Oil: 5g (~1 tsp)"
+    ]
+   },
+   {
+    "recipeName": "Turkey with Plantain, Spinach, and Macadamia Nuts",
+    "ingredients": [
+     "Turkey Breast: 140g (~4.9 oz)",
+     "Plantain: 100g (~3.5 oz)",
+     "Spinach: 100g (~3.5 oz)",
+     "Macadamia Nuts: 15g (~0.5 oz)",
+     "Olive Oil: 7g (~1.5 tsp)"
+    ]
+   }
+  ],
+  "rawTexts": [
+   {
+    "status": "truncated",
+    "outputTokens": 2048,
+    "text": "[blocks thinking:0,text:339]\n{\"options\":[{\"recipeName\":\"Herb-Roasted Chicken with Sweet Potato and Broccoli\",\"ingredients\":[\"Chicken Breast: 140g (~5.0 oz)\",\"Sweet Potato: 190g (~6.7 oz)\",\"Broccoli: 80g (~2.8 oz)\",\"Olive Oil: 15g (~1 tbsp)\",\"Garlic: 5g (~1 clove)\",\"Sea Salt & Black Pepper: to taste\"]},{\"recipeName\":\"Turkey and Avocado Sweet Potato Bowl\",\"ingredients"
+   },
+   {
+    "status": "ok",
+    "outputTokens": 2345,
+    "text": "[blocks thinking:0,text:908]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Grilled Chicken with Sweet Potato and Avocado\",\n      \"ingredients\": [\n        \"Chicken Breast: 180g (~6.3 oz)\",\n        \"Sweet Potato: 150g (~5.3 oz)\",\n        \"Avocado: 50g (~1.8 oz)\",\n        \"Almonds: 10g (~0.35 oz)\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Lean Beef with Roasted Butternut Squash and Apple\",\n      \"ingredients\": [\n        \"Lean Ground Beef (93/7): 200g (~7 oz)\",\n        \"Butternut Squash: 250g (~8.8 oz)\",\n        \"Apple: 100g (~3.5 oz, 1 small)\",\n        \"Olive Oil: 5g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey with Plantain, Spinach, and Macadamia Nuts\",\n      \"ingredients\": [\n        \"Turkey Breast: 140g (~4.9 oz)\",\n        \"Plantain: 100g (~3.5 oz)\",\n        \"Spinach: 100g (~3.5 oz)\",\n        \"Macadamia Nuts: 15g (~0.5 oz)\",\n        \"Olive Oil: 7g (~1.5 tsp)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [],
+  "droppedForPreferences": 0,
+  "droppedForMacros": 3,
+  "droppedUnverified": 0,
+  "seen": [],
+  "droppedByBrowser": 0,
+  "usage": {
+   "calls": 2,
+   "inputTokens": 1366,
+   "outputTokens": 4393,
+   "costUsd": 0.046662,
+   "ms": 46392
+  }
+ },
+ "scores": [],
+ "rawHits": [
+  {
+   "name": "Grilled Chicken with Sweet Potato and Avocado",
+   "hits": []
+  },
+  {
+   "name": "Lean Beef with Roasted Butternut Squash and Apple",
+   "hits": []
+  },
+  {
+   "name": "Turkey with Plantain, Spinach, and Macadamia Nuts",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Grilled Chicken with Sweet Potato and Avocado",
+   "hits": 0
+  },
+  {
+   "name": "Lean Beef with Roasted Butternut Squash and Apple",
+   "hits": 0
+  },
+  {
+   "name": "Turkey with Plantain, Spinach, and Macadamia Nuts",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Grilled Chicken with Sweet Potato and Avocado",
+   "lines": [
+    "Chicken Breast: 180g (~6.3 oz)",
+    "Sweet Potato: 150g (~5.3 oz)",
+    "Avocado: 50g (~1.8 oz)",
+    "Almonds: 10g (~0.35 oz)",
+    "Olive Oil: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 47,
+    "carbs": 20,
+    "fat": 22,
+    "kcal": 448
+   },
+   "audit": {
+    "protein": 46.019999999999996,
+    "carbs": 36.56,
+    "fat": 22.17,
+    "kcal": 527.1
+   },
+   "auditPartial": {
+    "protein": 46.019999999999996,
+    "carbs": 36.56,
+    "fat": 22.17,
+    "kcal": 527.1
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": false
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 2,
+    "c": -20,
+    "f": 2,
+    "kcal": -72
+   },
+   "auditErr": {
+    "p": 1.019999999999996,
+    "c": -3.4399999999999977,
+    "f": 2.1700000000000017,
+    "kcal": 7.100000000000023
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Chicken Breast: 180g (~6.3 oz)",
+     "appGrams": 180,
+     "auditGrams": 180,
+     "matched": "Chicken, breast, boneless, skinless, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chicken breast",
+     "app": {
+      "protein": 40.545,
+      "carbs": 0,
+      "fat": 3.4812,
+      "kcal": 201.9636
+     },
+     "audit": {
+      "protein": 40.5,
+      "carbs": 0,
+      "fat": 4.680000000000001,
+      "kcal": 216
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Sweet Potato: 150g (~5.3 oz)",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Sweet potato leaves, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 3.7350000000000003,
+      "carbs": 13.23,
+      "fat": 0.765,
+      "kcal": 63
+     },
+     "audit": {
+      "protein": 2.4000000000000004,
+      "carbs": 30.150000000000002,
+      "fat": 0.15000000000000002,
+      "kcal": 129
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Avocado: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 1,
+      "carbs": 4.265,
+      "fat": 7.33,
+      "kcal": 80
+     },
+     "audit": {
+      "protein": 1,
+      "carbs": 4.25,
+      "fat": 7.35,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almonds: 10g (~0.35 oz)",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Nuts, almonds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almonds",
+     "app": {
+      "protein": 2.1149999999999998,
+      "carbs": 2.1550000000000002,
+      "fat": 4.993,
+      "kcal": 57.900000000000006
+     },
+     "audit": {
+      "protein": 2.12,
+      "carbs": 2.16,
+      "fat": 4.99,
+      "kcal": 57.900000000000006
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Lean Beef with Roasted Butternut Squash and Apple",
+   "lines": [
+    "Lean Ground Beef (93/7): 200g (~7 oz)",
+    "Butternut Squash: 250g (~8.8 oz)",
+    "Apple: 100g (~3.5 oz, 1 small)",
+    "Olive Oil: 5g (~1 tsp)"
+   ],
+   "app": {
+    "protein": 45,
+    "carbs": 35,
+    "fat": 20,
+    "kcal": 487
+   },
+   "audit": {
+    "protein": 44.599999999999994,
+    "carbs": 43.05,
+    "fat": 19.45,
+    "kcal": 512.7
+   },
+   "auditPartial": {
+    "protein": 44.599999999999994,
+    "carbs": 43.05,
+    "fat": 19.45,
+    "kcal": 512.7
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 0,
+    "c": -5,
+    "f": 0,
+    "kcal": -33
+   },
+   "auditErr": {
+    "p": -0.4000000000000057,
+    "c": 3.049999999999997,
+    "f": -0.5500000000000007,
+    "kcal": -7.2999999999999545
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lean Ground Beef (93/7): 200g (~7 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 41.7,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     "audit": {
+      "protein": 41.8,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Butternut Squash: 250g (~8.8 oz)",
+     "appGrams": 250,
+     "auditGrams": 250,
+     "matched": "Squash, winter, butternut, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "squash",
+     "app": {
+      "protein": 2.5,
+      "carbs": 29.224999999999998,
+      "fat": 0.25,
+      "kcal": 112.5
+     },
+     "audit": {
+      "protein": 2.5,
+      "carbs": 29.25,
+      "fat": 0.25,
+      "kcal": 112.5
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Apple: 100g (~3.5 oz, 1 small)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Rose-apples, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "apple",
+     "app": {
+      "protein": 0.6,
+      "carbs": 5.7,
+      "fat": 0.3,
+      "kcal": 25
+     },
+     "audit": {
+      "protein": 0.3,
+      "carbs": 13.8,
+      "fat": 0.2,
+      "kcal": 52
+     },
+     "wrongFood": true
+    },
+    {
+     "rawLine": "Olive Oil: 5g (~1 tsp)",
+     "appGrams": 5,
+     "auditGrams": 5,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 45
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 5,
+      "kcal": 44.2
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": []
+  },
+  {
+   "name": "Turkey with Plantain, Spinach, and Macadamia Nuts",
+   "lines": [
+    "Turkey Breast: 140g (~4.9 oz)",
+    "Plantain: 100g (~3.5 oz)",
+    "Spinach: 100g (~3.5 oz)",
+    "Macadamia Nuts: 15g (~0.5 oz)",
+    "Olive Oil: 7g (~1.5 tsp)"
+   ],
+   "app": {
+    "protein": 38,
+    "carbs": 38,
+    "fat": 21,
+    "kcal": 475
+   },
+   "audit": null,
+   "auditPartial": {
+    "protein": 37.265,
+    "carbs": 5.67,
+    "fat": 20.87,
+    "kcal": 347.97999999999996
+   },
+   "coverage": 0.8,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": null,
+   "appErr": {
+    "p": -7,
+    "c": -2,
+    "f": 1,
+    "kcal": -45
+   },
+   "auditErr": null,
+   "lineChecks": [
+    {
+     "rawLine": "Turkey Breast: 140g (~4.9 oz)",
+     "appGrams": 140,
+     "auditGrams": 140,
+     "matched": "Turkey, whole, breast, meat only, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "turkey breast",
+     "app": {
+      "protein": 33.123999999999995,
+      "carbs": 0.196,
+      "fat": 2.072,
+      "kcal": 159.6
+     },
+     "audit": {
+      "protein": 33.18,
+      "carbs": 0,
+      "fat": 2.0999999999999996,
+      "kcal": 155.39999999999998
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Plantain: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Plantain, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": null,
+     "app": {
+      "protein": 1.3,
+      "carbs": 31.89,
+      "fat": 0.35,
+      "kcal": 122
+     },
+     "audit": null,
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 2.86,
+      "carbs": 3.63,
+      "fat": 0.39,
+      "kcal": 23
+     },
+     "audit": {
+      "protein": 2.9,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 23
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Macadamia Nuts: 15g (~0.5 oz)",
+     "appGrams": 15,
+     "auditGrams": 15,
+     "matched": "Nuts, macadamia nuts, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "macadamia",
+     "app": {
+      "protein": 1.1864999999999999,
+      "carbs": 2.073,
+      "fat": 11.365499999999999,
+      "kcal": 107.7
+     },
+     "audit": {
+      "protein": 1.185,
+      "carbs": 2.07,
+      "fat": 11.37,
+      "kcal": 107.7
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Olive Oil: 7g (~1.5 tsp)",
+     "appGrams": 7,
+     "auditGrams": 7,
+     "matched": "Olive oil",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olive oil",
+     "app": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 7.000000000000001,
+      "kcal": 63.00000000000001
+     },
+     "audit": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 7.000000000000001,
+      "kcal": 61.88
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": null,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": null,
+   "unparsed": [],
+   "unmatched": []
+  }
+ ],
+ "clarkKent": []
+}

@@ -276,6 +276,12 @@ function declaredFree(lines: string[], g: Group): Set<string> {
   const out = new Set<string>();
   if (!re) return out;
   for (const l of lines) for (const m of normalize(l).matchAll(re)) for (const w of m[1].trim().split(" ")) out.add(w.replace(/s$/, ""));
+  // the marking after the food ("Rolled Oats (dry, gluten-free): 50g"): every food word of that line is declared free
+  const after = new RegExp(re.source.replace(" ((?:[a-z]+ ){1,3})", " "));
+  for (const l of lines) {
+    const n = normalize(l.split(":")[0]);
+    if (after.test(n)) for (const w of n.trim().split(" ")) out.add(w.replace(/s$/, ""));
+  }
   return out;
 }
 const SAME_FOOD: Record<string, string[]> = { oat: ["oatmeal", "oat", "oats", "overnight oats"], bread: ["toast", "bread", "sandwich"], pasta: ["pasta", "spaghetti", "penne"], tortilla: ["tortilla", "wrap", "taco"] };

@@ -1,0 +1,1695 @@
+{
+ "id": "B08",
+ "probe": "rebuild with their requests (client answers) + the client's own 'Not feeling it' retry",
+ "rationale": "Built from Sam's standing target: 2,000 kcal · 150 P · 200 C · 67 F.",
+ "archetype": "omnivore",
+ "favoritesUsed": "more chicken please, no fish, quick breakfasts",
+ "effectiveRules": {
+  "allergies": [],
+  "intolerances": [],
+  "dislikes": [],
+  "dietType": "omnivore"
+ },
+ "libraryNotes": [],
+ "expectedMeals": 4,
+ "day": [
+  {
+   "bucket": "daily",
+   "title": "Meal 1: Breakfast",
+   "target": {
+    "p": 38,
+    "c": 50,
+    "f": 17
+   },
+   "options": [
+    {
+     "name": "White Fish, Egg-White Scramble & Sourdough Toast",
+     "source": "library",
+     "key": "t:b_white_fish_scramble_toast",
+     "lines": [
+      "Preparation: Pan-sear the cod in olive oil. Scramble the egg whites, toast the sourdough, and serve with fresh berries.",
+      "White Fish (Cod, Raw): 117g (~4.1 oz)",
+      "Liquid Egg Whites: 77g",
+      "Sourdough Bread: 2 slice(s)",
+      "Mixed Berries: 66g",
+      "Olive Oil: 3.1 tsp"
+     ],
+     "macros": {
+      "protein": 39,
+      "carbs": 50,
+      "fat": 17,
+      "kcal": 507
+     },
+     "audit": {
+      "protein": 37.766,
+      "carbs": 47.799,
+      "fat": 18.542,
+      "kcal": 514.2872
+     },
+     "hits": [
+      {
+       "kind": "dislike",
+       "label": "fish",
+       "matched": "fish",
+       "line": "White Fish, Egg-White Scramble & Sourdough Toast",
+       "certain": true
+      },
+      {
+       "kind": "dislike",
+       "label": "fish",
+       "matched": "cod",
+       "line": "Preparation: Pan-sear the cod in olive oil. Scramble the egg whites, toast the sourdough, and serve with fresh berries.",
+       "certain": true
+      },
+      {
+       "kind": "dislike",
+       "label": "fish",
+       "matched": "fish",
+       "line": "White Fish (Cod, Raw): 117g (~4.1 oz)",
+       "certain": true
+      }
+     ]
+    },
+    {
+     "name": "Salmon, Eggs & Avocado Plate",
+     "source": "library",
+     "key": "t:b_salmon_eggs_avocado",
+     "lines": [
+      "Preparation: Pan-sear the salmon fillet. Scramble the whole eggs with the egg whites, toast the sourdough, and serve with sliced avocado and berries.",
+      "Atlantic Salmon: 58g (~2.0 oz)",
+      "Whole Eggs: 1 large",
+      "Liquid Egg Whites: 101g",
+      "Sourdough Bread: 2 slice(s)",
+      "Mixed Berries: 51g",
+      "Avocado: 15g"
+     ],
+     "macros": {
+      "protein": 39,
+      "carbs": 50,
+      "fat": 17,
+      "kcal": 505
+     },
+     "audit": {
+      "protein": 37.049,
+      "carbs": 47.942,
+      "fat": 17.773,
+      "kcal": 505.94000000000005
+     },
+     "hits": [
+      {
+       "kind": "dislike",
+       "label": "fish",
+       "matched": "salmon",
+       "line": "Salmon, Eggs & Avocado Plate",
+       "certain": true
+      },
+      {
+       "kind": "dislike",
+       "label": "fish",
+       "matched": "salmon",
+       "line": "Preparation: Pan-sear the salmon fillet. Scramble the whole eggs with the egg whites, toast the sourdough, and serve with sliced avocado and berries.",
+       "certain": true
+      },
+      {
+       "kind": "dislike",
+       "label": "fish",
+       "matched": "salmon",
+       "line": "Atlantic Salmon: 58g (~2.0 oz)",
+       "certain": true
+      }
+     ]
+    },
+    {
+     "name": "Chicken & Sweet Potato Breakfast Hash",
+     "source": "library",
+     "key": "t:b_chicken_sweet_potato_hash",
+     "lines": [
+      "Preparation: Dice sweet potato and pan-fry until golden. Add diced chicken breast and cook through. Season with paprika and pepper.",
+      "Chicken Breast (Raw): 151g (~5.3 oz)",
+      "Sweet Potato (Diced): 249g",
+      "Olive Oil: 2.9 tsp"
+     ],
+     "macros": {
+      "protein": 38,
+      "carbs": 50,
+      "fat": 17,
+      "kcal": 507
+     },
+     "audit": {
+      "protein": 37.959,
+      "carbs": 50.04900000000001,
+      "fat": 17.175,
+      "kcal": 510.26000000000005
+     },
+     "hits": []
+    }
+   ],
+   "shortfall": 0,
+   "leftOutForRules": 0
+  },
+  {
+   "bucket": "daily",
+   "title": "Meal 2: Midday Meal 1",
+   "target": {
+    "p": 38,
+    "c": 50,
+    "f": 17
+   },
+   "options": [
+    {
+     "name": "Turkey & Quinoa Power Bowl",
+     "source": "library",
+     "key": "t:l_turkey_quinoa_broccoli_bowl",
+     "lines": [
+      "Preparation: Cook quinoa. Grill or pan-sear turkey breast and slice. Steam broccoli. Combine in a bowl with olive oil.",
+      "Turkey Breast: 108g (~3.8 oz)",
+      "Quinoa (Dry): 63g",
+      "Broccoli Florets: 150g",
+      "Olive Oil: 2.5 tsp"
+     ],
+     "macros": {
+      "protein": 38,
+      "carbs": 50,
+      "fat": 18,
+      "kcal": 512
+     },
+     "audit": {
+      "protein": 38.679,
+      "carbs": 50.346000000000004,
+      "fat": 17.186999999999998,
+      "kcal": 501.05616000000003
+     },
+     "hits": []
+    },
+    {
+     "name": "Chicken, Sweet Potato & Asparagus Plate",
+     "source": "library",
+     "key": "t:l_chicken_sweet_potato_asparagus",
+     "lines": [
+      "Preparation: Roast cubed sweet potato and asparagus at 400°F. Grill or bake seasoned chicken breast until cooked through.",
+      "Chicken Breast (Raw): 151g (~5.3 oz)",
+      "Sweet Potato (Raw): 249g",
+      "Asparagus: 100g",
+      "Olive Oil: 2.9 tsp"
+     ],
+     "macros": {
+      "protein": 40,
+      "carbs": 54,
+      "fat": 17,
+      "kcal": 532
+     },
+     "audit": {
+      "protein": 40.159000000000006,
+      "carbs": 53.949000000000005,
+      "fat": 17.275,
+      "kcal": 530.26
+     },
+     "hits": []
+    },
+    {
+     "name": "Pork Tenderloin & Bell Pepper Stir-Fry",
+     "source": "library",
+     "key": "t:l_pork_tenderloin_peppers",
+     "lines": [
+      "Preparation: Sauté sliced pork tenderloin, bell peppers, and zucchini in a hot pan. Serve over boiled or roasted russet potatoes.",
+      "Pork Tenderloin (Raw): 149g (~5.3 oz)",
+      "Russet Potatoes (Raw): 229g",
+      "Bell Peppers (Sliced): 120g",
+      "Zucchini: 100g",
+      "Olive Oil: 2.4 tsp"
+     ],
+     "macros": {
+      "protein": 38,
+      "carbs": 50,
+      "fat": 17,
+      "kcal": 503
+     },
+     "audit": {
+      "protein": 37.82300000000001,
+      "carbs": 50.37500000000001,
+      "fat": 16.863,
+      "kcal": 504.43956
+     },
+     "hits": []
+    }
+   ],
+   "shortfall": 0,
+   "leftOutForRules": 0
+  },
+  {
+   "bucket": "daily",
+   "title": "Meal 3: Midday Meal 2",
+   "target": {
+    "p": 37,
+    "c": 50,
+    "f": 17
+   },
+   "options": [
+    {
+     "name": "Top Sirloin, Quinoa & Cabbage Slaw",
+     "source": "library",
+     "key": "t:l_sirloin_quinoa_slaw",
+     "lines": [
+      "Preparation: Boil quinoa. Grill sirloin steak and slice thin. Toss shredded green cabbage and carrots with olive oil and vinegar.",
+      "Top Sirloin (Raw): 120g (~4.2 oz)",
+      "Quinoa (Dry): 61g",
+      "Green Cabbage (Shredded): 100g",
+      "Carrots (Shredded): 50g",
+      "Olive Oil: 1.4 tsp"
+     ],
+     "macros": {
+      "protein": 37,
+      "carbs": 50,
+      "fat": 17,
+      "kcal": 500
+     },
+     "audit": {
+      "protein": 36.150999999999996,
+      "carbs": 49.76199999999999,
+      "fat": 17.437,
+      "kcal": 493.81344
+     },
+     "hits": []
+    },
+    {
+     "name": "Lean Chicken, Rice & Roasted Broccoli",
+     "source": "library",
+     "key": "t:l_chicken_rice_broccoli",
+     "lines": [
+      "Preparation: Cook rice. Bake seasoned chicken breast and broccoli florets at 400°F until tender. Drizzle with olive oil.",
+      "Chicken Breast (Raw): 127g (~4.5 oz)",
+      "Jasmine Rice (Dry): 50g",
+      "Broccoli Florets: 150g",
+      "Olive Oil: 3.0 tsp"
+     ],
+     "macros": {
+      "protein": 36,
+      "carbs": 49,
+      "fat": 17,
+      "kcal": 498
+     },
+     "audit": {
+      "protein": 36.325,
+      "carbs": 49.9,
+      "fat": 17.539,
+      "kcal": 503.35708
+     },
+     "hits": []
+    },
+    {
+     "name": "Shrimp, Rice & Broccoli Bowl",
+     "source": "library",
+     "key": "t:l_shrimp_rice_broccoli_bowl",
+     "lines": [
+      "Preparation: Cook jasmine rice. Sauté shrimp with garlic. Steam broccoli florets. Combine in a bowl and drizzle with olive oil.",
+      "Raw Shrimp: 143g (~5.0 oz)",
+      "Jasmine Rice (Dry): 50g",
+      "Broccoli Florets: 150g",
+      "Olive Oil: 3.4 tsp"
+     ],
+     "macros": {
+      "protein": 36,
+      "carbs": 49,
+      "fat": 17,
+      "kcal": 494
+     },
+     "audit": {
+      "protein": 36.492999999999995,
+      "carbs": 49.9,
+      "fat": 16.954000000000004,
+      "kcal": 490.20476
+     },
+     "hits": []
+    }
+   ],
+   "shortfall": 0,
+   "leftOutForRules": 0
+  },
+  {
+   "bucket": "daily",
+   "title": "Meal 4: Dinner & Recovery",
+   "target": {
+    "p": 37,
+    "c": 50,
+    "f": 16
+   },
+   "options": [
+    {
+     "name": "Tropical Salmon & Mango Salsa Bowl",
+     "source": "library",
+     "key": "t:d_salmon_mango_salsa",
+     "lines": [
+      "Preparation: Bake salmon at 400°F. Dice mango and mix with red onions and lime juice for salsa. Serve salmon over rice topped with salsa.",
+      "Atlantic Salmon (Raw): 112g (~4.0 oz)",
+      "Raw Shrimp Booster: 45g",
+      "Jasmine Rice (Dry): 41g",
+      "Diced Mango: 93g",
+      "Zucchini (Side): 100g"
+     ],
+     "macros": {
+      "protein": 37,
+      "carbs": 50,
+      "fat": 16,
+      "kcal": 489
+     },
+     "audit": {
+      "protein": 36.748000000000005,
+      "carbs": 49.85,
+      "fat": 16.192000000000004,
+      "kcal": 493.66
+     },
+     "hits": [
+      {
+       "kind": "dislike",
+       "label": "fish",
+       "matched": "salmon",
+       "line": "Tropical Salmon & Mango Salsa Bowl",
+       "certain": true
+      },
+      {
+       "kind": "dislike",
+       "label": "fish",
+       "matched": "salmon",
+       "line": "Preparation: Bake salmon at 400°F. Dice mango and mix with red onions and lime juice for salsa. Serve salmon over rice topped with salsa.",
+       "certain": true
+      },
+      {
+       "kind": "dislike",
+       "label": "fish",
+       "matched": "salmon",
+       "line": "Atlantic Salmon (Raw): 112g (~4.0 oz)",
+       "certain": true
+      }
+     ]
+    },
+    {
+     "name": "Pineapple Chicken Teriyaki",
+     "source": "library",
+     "key": "t:d_chicken_pineapple_broccoli",
+     "lines": [
+      "Preparation: Sauté cubed chicken breast. Add broccoli florets and diced pineapple. Toss in sugar-free teriyaki sauce and serve over rice.",
+      "Chicken Breast (Raw): 135g (~4.8 oz)",
+      "Jasmine Rice (Dry): 35g",
+      "Fresh Pineapple: 92g",
+      "Broccoli Florets: 150g",
+      "Sesame Oil: 2.5 tsp"
+     ],
+     "macros": {
+      "protein": 37,
+      "carbs": 50,
+      "fat": 15,
+      "kcal": 486
+     },
+     "audit": {
+      "protein": 37.52000000000001,
+      "carbs": 49.952,
+      "fat": 15.648000000000001,
+      "kcal": 485.76684
+     },
+     "hits": []
+    },
+    {
+     "name": "Chuck Roast & Root Veggie Dinner",
+     "source": "library",
+     "key": "t:d_chuck_roast_root_veggie_dinner",
+     "lines": [
+      "Preparation: Trim the visible fat from the chuck roast and slow-cook it with russet potatoes and carrots until fork-tender. Shred beef before serving.",
+      "Trimmed Chuck Roast (Raw): 142g (~5.0 oz)",
+      "Russet Potatoes (Raw): 234g",
+      "Carrots: 80g",
+      "Butter: 2.6 tsp"
+     ],
+     "macros": {
+      "protein": 37,
+      "carbs": 50,
+      "fat": 16,
+      "kcal": 490
+     },
+     "audit": {
+      "protein": 36.886165999999996,
+      "carbs": 48.641574,
+      "fat": 15.73294,
+      "kcal": 477.7255799999999
+     },
+     "hits": []
+    }
+   ],
+   "shortfall": 0,
+   "leftOutForRules": 0
+  }
+ ],
+ "aiCalls": [],
+ "dayScores": [
+  {
+   "date": "2026-11-29",
+   "bucket": "daily",
+   "meals": 4,
+   "target": {
+    "calories": 2000,
+    "protein": 150,
+    "carbs": 200,
+    "fats": 67
+   },
+   "featured": {
+    "protein": 151,
+    "carbs": 200,
+    "fat": 68,
+    "kcal": 2008
+   },
+   "featuredAudit": {
+    "protein": 149.344,
+    "carbs": 197.757,
+    "fat": 69.358,
+    "kcal": 2002.8168000000003
+   },
+   "kcalPct": 0.004,
+   "proteinPct": 0.006666666666666667,
+   "emptyMeals": 0,
+   "shortMeals": 0
+  }
+ ],
+ "week": {
+  "days": [
+   {
+    "date": "2026-11-29",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2000,
+     "protein": 150,
+     "carbs": 200,
+     "fats": 67
+    },
+    "featured": {
+     "protein": 151,
+     "carbs": 200,
+     "fat": 68,
+     "kcal": 2008
+    },
+    "featuredAudit": {
+     "protein": 149.344,
+     "carbs": 197.757,
+     "fat": 69.358,
+     "kcal": 2002.8168000000003
+    },
+    "kcalPct": 0.004,
+    "proteinPct": 0.006666666666666667,
+    "emptyMeals": 0,
+    "shortMeals": 0
+   },
+   {
+    "date": "2026-11-30",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2000,
+     "protein": 150,
+     "carbs": 200,
+     "fats": 67
+    },
+    "featured": {
+     "protein": 151,
+     "carbs": 202,
+     "fat": 66,
+     "kcal": 2011
+    },
+    "featuredAudit": {
+     "protein": 152.18099999999998,
+     "carbs": 204.41500000000002,
+     "fat": 59.433,
+     "kcal": 1942.8736399999998
+    },
+    "kcalPct": 0.0055,
+    "proteinPct": 0.006666666666666667,
+    "emptyMeals": 0,
+    "shortMeals": 0
+   },
+   {
+    "date": "2026-12-01",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2000,
+     "protein": 150,
+     "carbs": 200,
+     "fats": 67
+    },
+    "featured": {
+     "protein": 156,
+     "carbs": 208,
+     "fat": 68,
+     "kcal": 2068
+    },
+    "featuredAudit": null,
+    "kcalPct": 0.034,
+    "proteinPct": 0.04,
+    "emptyMeals": 0,
+    "shortMeals": 0
+   },
+   {
+    "date": "2026-12-02",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2000,
+     "protein": 150,
+     "carbs": 200,
+     "fats": 67
+    },
+    "featured": {
+     "protein": 149,
+     "carbs": 199,
+     "fat": 70,
+     "kcal": 2026
+    },
+    "featuredAudit": null,
+    "kcalPct": 0.013,
+    "proteinPct": -0.006666666666666667,
+    "emptyMeals": 0,
+    "shortMeals": 0
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2000,
+     "protein": 150,
+     "carbs": 200,
+     "fats": 67
+    },
+    "featured": {
+     "protein": 155,
+     "carbs": 206,
+     "fat": 67,
+     "kcal": 2046
+    },
+    "featuredAudit": {
+     "protein": 152.269,
+     "carbs": 208.359,
+     "fat": 66.948,
+     "kcal": 2035.8899999999999
+    },
+    "kcalPct": 0.023,
+    "proteinPct": 0.03333333333333333,
+    "emptyMeals": 0,
+    "shortMeals": 0
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2000,
+     "protein": 150,
+     "carbs": 200,
+     "fats": 67
+    },
+    "featured": {
+     "protein": 155,
+     "carbs": 211,
+     "fat": 68,
+     "kcal": 2078
+    },
+    "featuredAudit": {
+     "protein": 154.89600000000002,
+     "carbs": 210.989,
+     "fat": 66.13999999999999,
+     "kcal": 2015.4299999999998
+    },
+    "kcalPct": 0.039,
+    "proteinPct": 0.03333333333333333,
+    "emptyMeals": 0,
+    "shortMeals": 0
+   },
+   {
+    "date": "2026-12-05",
+    "bucket": "daily",
+    "meals": 4,
+    "target": {
+     "calories": 2000,
+     "protein": 150,
+     "carbs": 200,
+     "fats": 67
+    },
+    "featured": {
+     "protein": 150,
+     "carbs": 199,
+     "fat": 67,
+     "kcal": 1992
+    },
+    "featuredAudit": {
+     "protein": 147.439166,
+     "carbs": 196.24557399999998,
+     "fat": 67.85194,
+     "kcal": 1970.76438
+    },
+    "kcalPct": -0.004,
+    "proteinPct": 0,
+    "emptyMeals": 0,
+    "shortMeals": 0
+   }
+  ],
+  "meals": [
+   {
+    "date": "2026-11-29",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_white_fish_scramble_toast",
+    "options": [
+     "t:b_white_fish_scramble_toast",
+     "t:b_salmon_eggs_avocado",
+     "t:b_chicken_sweet_potato_hash"
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "bucket": "daily",
+    "title": "Meal 2: Midday Meal 1",
+    "featured": "t:l_turkey_quinoa_broccoli_bowl",
+    "options": [
+     "t:l_turkey_quinoa_broccoli_bowl",
+     "t:l_chicken_sweet_potato_asparagus",
+     "t:l_pork_tenderloin_peppers"
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "bucket": "daily",
+    "title": "Meal 3: Midday Meal 2",
+    "featured": "t:l_sirloin_quinoa_slaw",
+    "options": [
+     "t:l_sirloin_quinoa_slaw",
+     "t:l_chicken_rice_broccoli",
+     "t:l_shrimp_rice_broccoli_bowl"
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "bucket": "daily",
+    "title": "Meal 4: Dinner & Recovery",
+    "featured": "t:d_salmon_mango_salsa",
+    "options": [
+     "t:d_salmon_mango_salsa",
+     "t:d_chicken_pineapple_broccoli",
+     "t:d_chuck_roast_root_veggie_dinner"
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_egg_white_black_bean_wrap",
+    "options": [
+     "t:b_egg_white_black_bean_wrap",
+     "t:b_cherry_oats",
+     "t:b_turkey_sweet_potato_skillet"
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "bucket": "daily",
+    "title": "Meal 2: Midday Meal 1",
+    "featured": "t:l_chicken_sweet_potato_asparagus",
+    "options": [
+     "t:l_turkey_quinoa_broccoli_bowl",
+     "t:l_chicken_sweet_potato_asparagus",
+     "t:l_beef_black_bean_wrap"
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "bucket": "daily",
+    "title": "Meal 3: Midday Meal 2",
+    "featured": "t:l_chicken_thigh_broccoli_rice_bowl",
+    "options": [
+     "t:l_chicken_thigh_broccoli_rice_bowl",
+     "t:l_pork_pear_skillet",
+     "t:l_salmon_potato_avocado_bowl"
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "bucket": "daily",
+    "title": "Meal 4: Dinner & Recovery",
+    "featured": "t:d_steak_plum_salad",
+    "options": [
+     "t:d_steak_plum_salad",
+     "t:d_pork_tenderloin_rice_skillet",
+     "t:d_salmon_sweet_potato_kale"
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_salmon_eggs_avocado",
+    "options": [
+     "t:b_white_fish_scramble_toast",
+     "t:b_salmon_eggs_avocado",
+     "t:b_cottage_cheese_walnut_berry_bowl"
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "bucket": "daily",
+    "title": "Meal 2: Midday Meal 1",
+    "featured": "t:l_chuck_roast_sweet_potato_bowl",
+    "options": [
+     "t:l_turkey_quinoa_broccoli_bowl",
+     "t:l_chicken_sweet_potato_asparagus",
+     "t:l_chuck_roast_sweet_potato_bowl"
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "bucket": "daily",
+    "title": "Meal 3: Midday Meal 2",
+    "featured": "t:l_citrus_shrimp_quinoa",
+    "options": [
+     "t:l_citrus_shrimp_quinoa",
+     "t:l_turkey_apple_salad",
+     "t:l_pork_tenderloin_peppers"
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "bucket": "daily",
+    "title": "Meal 4: Dinner & Recovery",
+    "featured": "t:d_chicken_pineapple_broccoli",
+    "options": [
+     "t:d_salmon_mango_salsa",
+     "t:d_chicken_pineapple_broccoli",
+     "t:d_shrimp_avocado_rice_bowl"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_chicken_sweet_potato_hash",
+    "options": [
+     "t:b_egg_white_black_bean_wrap",
+     "t:b_white_fish_scramble_toast",
+     "t:b_chicken_sweet_potato_hash"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "bucket": "daily",
+    "title": "Meal 2: Midday Meal 1",
+    "featured": "t:l_turkey_quinoa_broccoli_bowl",
+    "options": [
+     "t:l_turkey_quinoa_broccoli_bowl",
+     "t:l_chicken_sweet_potato_asparagus",
+     "t:l_sirloin_quinoa_slaw"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "bucket": "daily",
+    "title": "Meal 3: Midday Meal 2",
+    "featured": "t:l_chicken_rice_broccoli",
+    "options": [
+     "t:l_chicken_rice_broccoli",
+     "t:l_shrimp_rice_broccoli_bowl",
+     "t:l_pork_tenderloin_peppers"
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "bucket": "daily",
+    "title": "Meal 4: Dinner & Recovery",
+    "featured": "t:d_chicken_thigh_root_veg",
+    "options": [
+     "t:d_steak_plum_salad",
+     "t:d_salmon_mango_salsa",
+     "t:d_chicken_thigh_root_veg"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_cherry_oats",
+    "options": [
+     "t:b_cherry_oats",
+     "t:b_salmon_eggs_avocado",
+     "t:b_turkey_sweet_potato_skillet"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 2: Midday Meal 1",
+    "featured": "t:l_beef_black_bean_wrap",
+    "options": [
+     "t:l_turkey_quinoa_broccoli_bowl",
+     "t:l_chicken_sweet_potato_asparagus",
+     "t:l_beef_black_bean_wrap"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 3: Midday Meal 2",
+    "featured": "t:l_pork_pear_skillet",
+    "options": [
+     "t:l_chicken_thigh_broccoli_rice_bowl",
+     "t:l_pork_pear_skillet",
+     "t:l_salmon_potato_avocado_bowl"
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "bucket": "daily",
+    "title": "Meal 4: Dinner & Recovery",
+    "featured": "t:d_pork_tenderloin_rice_skillet",
+    "options": [
+     "t:d_pork_tenderloin_rice_skillet",
+     "t:d_chicken_pineapple_broccoli",
+     "t:d_salmon_sweet_potato_kale"
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_cottage_cheese_walnut_berry_bowl",
+    "options": [
+     "t:b_white_fish_scramble_toast",
+     "t:b_egg_white_black_bean_wrap",
+     "t:b_cottage_cheese_walnut_berry_bowl"
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "title": "Meal 2: Midday Meal 1",
+    "featured": "t:l_chicken_sweet_potato_asparagus",
+    "options": [
+     "t:l_turkey_quinoa_broccoli_bowl",
+     "t:l_chicken_sweet_potato_asparagus",
+     "t:l_chuck_roast_sweet_potato_bowl"
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "title": "Meal 3: Midday Meal 2",
+    "featured": "t:l_turkey_apple_salad",
+    "options": [
+     "t:l_citrus_shrimp_quinoa",
+     "t:l_turkey_apple_salad",
+     "t:l_pork_tenderloin_peppers"
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "bucket": "daily",
+    "title": "Meal 4: Dinner & Recovery",
+    "featured": "t:d_shrimp_avocado_rice_bowl",
+    "options": [
+     "t:d_salmon_mango_salsa",
+     "t:d_steak_plum_salad",
+     "t:d_shrimp_avocado_rice_bowl"
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "bucket": "daily",
+    "title": "Meal 1: Breakfast",
+    "featured": "t:b_salmon_eggs_avocado",
+    "options": [
+     "t:b_salmon_eggs_avocado",
+     "t:b_white_fish_scramble_toast",
+     "t:b_chicken_sweet_potato_hash"
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "bucket": "daily",
+    "title": "Meal 2: Midday Meal 1",
+    "featured": "t:l_sirloin_quinoa_slaw",
+    "options": [
+     "t:l_turkey_quinoa_broccoli_bowl",
+     "t:l_chicken_sweet_potato_asparagus",
+     "t:l_sirloin_quinoa_slaw"
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "bucket": "daily",
+    "title": "Meal 3: Midday Meal 2",
+    "featured": "t:l_shrimp_rice_broccoli_bowl",
+    "options": [
+     "t:l_chicken_rice_broccoli",
+     "t:l_shrimp_rice_broccoli_bowl",
+     "t:l_pork_tenderloin_peppers"
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "bucket": "daily",
+    "title": "Meal 4: Dinner & Recovery",
+    "featured": "t:d_chuck_roast_root_veggie_dinner",
+    "options": [
+     "t:d_chicken_pineapple_broccoli",
+     "t:d_salmon_mango_salsa",
+     "t:d_chuck_roast_root_veggie_dinner"
+    ]
+   }
+  ],
+  "distinctFeatured": 24,
+  "featuredSlots": 28,
+  "maxSameFeatured": 2,
+  "distinctOffered": 28,
+  "offeredSlots": 84,
+  "sameFeaturedConsecutive": 0,
+  "violations": [
+   {
+    "date": "2026-11-29",
+    "title": "Meal 1: Breakfast",
+    "option": "White Fish, Egg-White Scramble & Sourdough Toast",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "fish",
+      "line": "White Fish, Egg-White Scramble & Sourdough Toast",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "cod",
+      "line": "Preparation: Pan-sear the cod in olive oil. Scramble the egg whites, toast the sourdough, and serve with fresh berries.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "fish",
+      "line": "White Fish (Cod, Raw): 117g (~4.1 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "title": "Meal 1: Breakfast",
+    "option": "Salmon, Eggs & Avocado Plate",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Salmon, Eggs & Avocado Plate",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Pan-sear the salmon fillet. Scramble the whole eggs with the egg whites, toast the sourdough, and serve with sliced avocado and berries.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon: 58g (~2.0 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-11-29",
+    "title": "Meal 4: Dinner & Recovery",
+    "option": "Tropical Salmon & Mango Salsa Bowl",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Tropical Salmon & Mango Salsa Bowl",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Bake salmon at 400°F. Dice mango and mix with red onions and lime juice for salsa. Serve salmon over rice topped with salsa.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon (Raw): 112g (~4.0 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "title": "Meal 3: Midday Meal 2",
+    "option": "Salmon, Potato & Avocado Bowl",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Salmon, Potato & Avocado Bowl",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Roast diced russet potatoes until crisp. Pan-sear salmon. Combine in a bowl with sliced avocado and steamed asparagus.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon: 148g (~5.2 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "title": "Meal 4: Dinner & Recovery",
+    "option": "Atlantic Salmon, Sweet Potato & Kale",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon, Sweet Potato & Kale",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Bake sweet potato wedges and salmon at 400°F. Massage fresh kale with olive oil and roast lightly for a crispy bed.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon (Raw): 109g (~3.8 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "title": "Meal 1: Breakfast",
+    "option": "White Fish, Egg-White Scramble & Sourdough Toast",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "fish",
+      "line": "White Fish, Egg-White Scramble & Sourdough Toast",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "cod",
+      "line": "Preparation: Pan-sear the cod in olive oil. Scramble the egg whites, toast the sourdough, and serve with fresh berries.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "fish",
+      "line": "White Fish (Cod, Raw): 117g (~4.1 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "title": "Meal 1: Breakfast",
+    "option": "Salmon, Eggs & Avocado Plate",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Salmon, Eggs & Avocado Plate",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Pan-sear the salmon fillet. Scramble the whole eggs with the egg whites, toast the sourdough, and serve with sliced avocado and berries.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon: 58g (~2.0 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "title": "Meal 4: Dinner & Recovery",
+    "option": "Tropical Salmon & Mango Salsa Bowl",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Tropical Salmon & Mango Salsa Bowl",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Bake salmon at 400°F. Dice mango and mix with red onions and lime juice for salsa. Serve salmon over rice topped with salsa.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon (Raw): 112g (~4.0 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "title": "Meal 1: Breakfast",
+    "option": "White Fish, Egg-White Scramble & Sourdough Toast",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "fish",
+      "line": "White Fish, Egg-White Scramble & Sourdough Toast",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "cod",
+      "line": "Preparation: Pan-sear the cod in olive oil. Scramble the egg whites, toast the sourdough, and serve with fresh berries.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "fish",
+      "line": "White Fish (Cod, Raw): 117g (~4.1 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "title": "Meal 4: Dinner & Recovery",
+    "option": "Tropical Salmon & Mango Salsa Bowl",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Tropical Salmon & Mango Salsa Bowl",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Bake salmon at 400°F. Dice mango and mix with red onions and lime juice for salsa. Serve salmon over rice topped with salsa.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon (Raw): 112g (~4.0 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "title": "Meal 1: Breakfast",
+    "option": "Salmon, Eggs & Avocado Plate",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Salmon, Eggs & Avocado Plate",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Pan-sear the salmon fillet. Scramble the whole eggs with the egg whites, toast the sourdough, and serve with sliced avocado and berries.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon: 58g (~2.0 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "title": "Meal 3: Midday Meal 2",
+    "option": "Salmon, Potato & Avocado Bowl",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Salmon, Potato & Avocado Bowl",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Roast diced russet potatoes until crisp. Pan-sear salmon. Combine in a bowl with sliced avocado and steamed asparagus.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon: 148g (~5.2 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "title": "Meal 4: Dinner & Recovery",
+    "option": "Atlantic Salmon, Sweet Potato & Kale",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon, Sweet Potato & Kale",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Bake sweet potato wedges and salmon at 400°F. Massage fresh kale with olive oil and roast lightly for a crispy bed.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon (Raw): 109g (~3.8 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "title": "Meal 1: Breakfast",
+    "option": "White Fish, Egg-White Scramble & Sourdough Toast",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "fish",
+      "line": "White Fish, Egg-White Scramble & Sourdough Toast",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "cod",
+      "line": "Preparation: Pan-sear the cod in olive oil. Scramble the egg whites, toast the sourdough, and serve with fresh berries.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "fish",
+      "line": "White Fish (Cod, Raw): 117g (~4.1 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-04",
+    "title": "Meal 4: Dinner & Recovery",
+    "option": "Tropical Salmon & Mango Salsa Bowl",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Tropical Salmon & Mango Salsa Bowl",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Bake salmon at 400°F. Dice mango and mix with red onions and lime juice for salsa. Serve salmon over rice topped with salsa.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon (Raw): 112g (~4.0 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "title": "Meal 1: Breakfast",
+    "option": "Salmon, Eggs & Avocado Plate",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Salmon, Eggs & Avocado Plate",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Pan-sear the salmon fillet. Scramble the whole eggs with the egg whites, toast the sourdough, and serve with sliced avocado and berries.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon: 58g (~2.0 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "title": "Meal 1: Breakfast",
+    "option": "White Fish, Egg-White Scramble & Sourdough Toast",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "fish",
+      "line": "White Fish, Egg-White Scramble & Sourdough Toast",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "cod",
+      "line": "Preparation: Pan-sear the cod in olive oil. Scramble the egg whites, toast the sourdough, and serve with fresh berries.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "fish",
+      "line": "White Fish (Cod, Raw): 117g (~4.1 oz)",
+      "certain": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-05",
+    "title": "Meal 4: Dinner & Recovery",
+    "option": "Tropical Salmon & Mango Salsa Bowl",
+    "hits": [
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Tropical Salmon & Mango Salsa Bowl",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Preparation: Bake salmon at 400°F. Dice mango and mix with red onions and lime juice for salsa. Serve salmon over rice topped with salsa.",
+      "certain": true
+     },
+     {
+      "kind": "dislike",
+      "label": "fish",
+      "matched": "salmon",
+      "line": "Atlantic Salmon (Raw): 112g (~4.0 oz)",
+      "certain": true
+     }
+    ]
+   }
+  ],
+  "favoriteShare": 0.23809523809523808
+ },
+ "savedDayGrocery": {
+  "items": 16,
+  "unstructured": [],
+  "splitUnstructured": [],
+  "mismatches": []
+ },
+ "weekGrocery": {
+  "items": 45,
+  "unstructured": [],
+  "splitUnstructured": [],
+  "mismatches": []
+ },
+ "clarkKent": [],
+ "youthWording": [],
+ "usage": {
+  "calls": 1,
+  "inputTokens": 2903,
+  "outputTokens": 4246,
+  "costUsd": 0.048266,
+  "ms": 37669
+ },
+ "ms": 38359,
+ "retry": {
+  "understood": true,
+  "summary": "fish (never offered) · avoids more chicken",
+  "likes": [],
+  "dislikes": [
+   "fish",
+   "more chicken"
+  ],
+  "rows": 7,
+  "hasEmptyMeal": false,
+  "changed": true,
+  "optionsBefore": 84,
+  "optionsAfter": 84,
+  "fishBefore": 18,
+  "fishAfter": 0,
+  "chickenBefore": 20,
+  "chickenAfter": 25
+ },
+ "grade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 4,
+    "portions": 5,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Egg-white scramble has no seasoning or flavor component, making it bland."
+     },
+     {
+      "severity": "LOW",
+      "text": "Fish plus egg-white scramble is an unusual breakfast pairing for most clients."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Avocado portion (15g) is almost negligible, barely noticeable in the dish."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 4,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Chicken breast as the sole protein for breakfast is atypical and may feel like lunch food."
+     },
+     {
+      "severity": "LOW",
+      "text": "249g sweet potato is a large carb load for a single breakfast portion."
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "No sauce or dressing specified beyond olive oil, could taste flat."
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "realDish": 5,
+    "portions": 3,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "249g raw sweet potato is an oversized single-meal carb portion."
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "realDish": 4,
+    "portions": 3,
+    "appetizing": 4,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "229g raw russet potatoes is a large single-serving starch portion."
+     },
+     {
+      "severity": "LOW",
+      "text": "Serving stir-fry over boiled potatoes instead of rice is an unconventional pairing."
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Prep mentions vinegar for the slaw dressing but vinegar isn't listed as an ingredient."
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 8,
+    "realDish": 5,
+    "portions": 5,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": []
+   },
+   {
+    "index": 9,
+    "realDish": 3,
+    "portions": 3,
+    "appetizing": 3,
+    "slotFit": 3,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Adding a separate 'Raw Shrimp Booster' to a salmon-mango dish creates an incoherent, non-standard recipe."
+     },
+     {
+      "severity": "LOW",
+      "text": "Two different seafood proteins combined in one bowl is unusual and may not taste cohesive."
+     }
+    ]
+   },
+   {
+    "index": 10,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "35g dry rice is on the smaller side for a teriyaki rice bowl, may need more carb volume."
+     }
+    ]
+   },
+   {
+    "index": 11,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "234g raw potato is a somewhat generous starch portion for one person."
+     }
+    ]
+   }
+  ]
+ }
+}

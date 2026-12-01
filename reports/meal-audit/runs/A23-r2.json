@@ -26,39 +26,1151 @@
   "dietType": "omnivore"
  },
  "call": {
-  "status": 502,
-  "ms": 67735,
-  "error": "Couldn't generate a suggestion: Claude's response was cut off before finishing — the request was too large for the configured token limit.",
-  "rawOptions": [],
-  "rawTexts": [
+  "status": 200,
+  "ms": 43109,
+  "error": null,
+  "rawOptions": [
    {
-    "status": "truncated",
-    "outputTokens": 2048,
-    "text": "[blocks thinking:0]\n"
+    "recipeName": "Spicy Beef Lettuce Wraps",
+    "ingredients": [
+     "Lean Ground Beef (95/5, raw): 230g (~8.1 oz)",
+     "Cheddar Cheese, shredded: 30g (~1.1 oz)",
+     "Avocado: 40g (~1.4 oz)",
+     "Black Beans (cooked): 50g (~1.8 oz)",
+     "Romaine Lettuce leaves: 100g (~3.5 oz)",
+     "Spicy Salsa: 50g (~1.8 oz)"
+    ]
    },
    {
-    "status": "truncated",
-    "outputTokens": 4096,
-    "text": "[blocks thinking:0,text:989]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Spicy Beef & Broccoli Stir-Fry\",\n      \"ingredients\": [\n        \"Beef sirloin, sliced: 220g (~7.8 oz)\",\n        \"Broccoli florets: 150g (~5.3 oz)\",\n        \"Olive oil: 10g (~2 tsp)\",\n        \"Sriracha sauce: 15g (~1 tbsp)\",\n        \"Peanuts, chopped: 15g (~2 tbsp)\",\n        \"Honey: 7g (~1 tsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Spicy Beef Taco Bowl\",\n      \"ingredients\": [\n        \"Ground beef (93% lean): 200g (~7.1 oz)\",\n        \"Black beans, cooked: 40g (~1.4 oz)\",\n        \"Shredded cheddar cheese: 30g (~1.1 oz)\",\n        \"Salsa (spicy): 30g (~2 tbsp)\",\n        \"Corn kernels: 30g (~2 tbsp)\",\n        \"Sour cream: 15g (~1 tbsp)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Spicy Beef & Egg Lettuce Wraps with Black Beans\",\n      \"ingredients\": [\n        \"Ground beef (90% lean): 230g (~8.1 oz)\",\n        \"Egg: 1 large (50g)\",\n        \"Avocado: 30g (~2 tbsp)\",\n        \"Black beans, cooked: 60g (~2.1 oz)\",\n        \"Hot sauce: 10g ("
+    "recipeName": "Spicy Beef and Egg Skillet Bowl",
+    "ingredients": [
+     "Lean Ground Beef (93/7, raw): 200g (~7.1 oz)",
+     "Eggs: 2 large",
+     "Roasted Sweet Potato (cooked): 60g (~2.1 oz)",
+     "Spinach: 100g (~3.5 oz)",
+     "Pepper Jack Cheese, shredded: 20g (~0.7 oz)",
+     "Salsa Verde: 40g (~1.4 oz)"
+    ]
+   },
+   {
+    "recipeName": "Spicy Turkey Taco Skillet",
+    "ingredients": [
+     "Ground Turkey (93/7, raw): 240g (~8.5 oz)",
+     "Pepper Jack Cheese, shredded: 25g (~0.9 oz)",
+     "Cauliflower Rice (cooked): 100g (~3.5 oz)",
+     "Black Olives, sliced: 20g (~0.7 oz)",
+     "Diced Tomatoes with Green Chilies: 50g (~1.8 oz)",
+     "Corn Tortilla, small: 20g (~0.7 oz)"
+    ]
    }
   ],
-  "serverOptions": [],
+  "rawTexts": [
+   {
+    "status": "ok",
+    "outputTokens": 4002,
+    "text": "[blocks thinking:0,text:1158]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Spicy Beef Lettuce Wraps\",\n      \"ingredients\": [\n        \"Lean Ground Beef (95/5, raw): 230g (~8.1 oz)\",\n        \"Cheddar Cheese, shredded: 30g (~1.1 oz)\",\n        \"Avocado: 40g (~1.4 oz)\",\n        \"Black Beans (cooked): 50g (~1.8 oz)\",\n        \"Romaine Lettuce leaves: 100g (~3.5 oz)\",\n        \"Spicy Salsa: 50g (~1.8 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Spicy Beef and Egg Skillet Bowl\",\n      \"ingredients\": [\n        \"Lean Ground Beef (93/7, raw): 200g (~7.1 oz)\",\n        \"Eggs: 2 large\",\n        \"Roasted Sweet Potato (cooked): 60g (~2.1 oz)\",\n        \"Spinach: 100g (~3.5 oz)\",\n        \"Pepper Jack Cheese, shredded: 20g (~0.7 oz)\",\n        \"Salsa Verde: 40g (~1.4 oz)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Spicy Turkey Taco Skillet\",\n      \"ingredients\": [\n        \"Ground Turkey (93/7, raw): 240g (~8.5 oz)\",\n        \"Pepper Jack Cheese, shredded: 25g (~0.9 oz)\",\n        \"Cauliflower Rice (cooked): 100g (~3.5 oz)\",\n        \"Black Olives, sliced: 20g (~0.7 oz)\",\n        \"Diced Tomatoes with Green Chilies: 50g (~1.8 oz)\",\n        \"Corn Tortilla, small: 20g (~0.7 oz)\"\n      ]\n    }\n  ]\n}"
+   }
+  ],
+  "serverOptions": [
+   {
+    "recipeName": "Spicy Beef and Egg Skillet Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Lean Ground Beef (93/7, raw): 200g (~7.1 oz)",
+      "name": "Lean Ground Beef (93/7, raw)",
+      "grams": 200,
+      "matchedFdcId": 173110,
+      "matchedDescription": "Beef, ground, 93% lean meat / 7% fat, raw",
+      "matchScore": 1,
+      "protein": 41.7,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     {
+      "rawLine": "Eggs: 2 large",
+      "name": "Eggs",
+      "grams": 100,
+      "matchedFdcId": 2707152,
+      "matchedDescription": "Egg, whole, raw",
+      "matchScore": 1,
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     {
+      "rawLine": "Roasted Sweet Potato (cooked): 60g (~2.1 oz)",
+      "name": "Roasted Sweet Potato (cooked)",
+      "grams": 60,
+      "matchedFdcId": 2709699,
+      "matchedDescription": "Sweet potato, baked, no added fat",
+      "matchScore": 1,
+      "protein": 0.9839999999999999,
+      "carbs": 10.788,
+      "fat": 0.23399999999999999,
+      "kcal": 49.199999999999996
+     },
+     {
+      "rawLine": "Spinach: 100g (~3.5 oz)",
+      "name": "Spinach",
+      "grams": 100,
+      "matchedFdcId": 2709614,
+      "matchedDescription": "Spinach, raw",
+      "matchScore": 1,
+      "protein": 2.85,
+      "carbs": 2.41,
+      "fat": 0.62,
+      "kcal": 27
+     },
+     {
+      "rawLine": "Pepper Jack Cheese, shredded: 20g (~0.7 oz)",
+      "name": "Pepper Jack Cheese, shredded",
+      "grams": 20,
+      "matchedFdcId": 2705720,
+      "matchedDescription": "Cheese, Monterey",
+      "matchScore": 1,
+      "protein": 4.524,
+      "carbs": 0.38,
+      "fat": 6.526000000000001,
+      "kcal": 78.4
+     },
+     {
+      "rawLine": "Salsa Verde: 40g (~1.4 oz)",
+      "name": "Salsa Verde",
+      "grams": 40,
+      "matchedFdcId": 2709743,
+      "matchedDescription": "Salsa verde or salsa, green",
+      "matchScore": 1,
+      "protein": 0.45199999999999996,
+      "carbs": 2.5440000000000005,
+      "fat": 0.35600000000000004,
+      "kcal": 15.200000000000001
+     }
+    ],
+    "totalProtein": 63,
+    "totalCarbs": 17,
+    "totalFat": 32,
+    "totalKcal": 617,
+    "confident": true
+   }
+  ],
   "droppedForPreferences": 0,
-  "droppedForMacros": 0,
-  "droppedUnverified": 0,
-  "seen": [],
+  "droppedForMacros": 1,
+  "droppedUnverified": 1,
+  "seen": [
+   {
+    "recipeName": "Spicy Beef and Egg Skillet Bowl",
+    "ingredients": [
+     {
+      "rawLine": "Lean Ground Beef (93/7, raw): 200g (~7.1 oz)",
+      "name": "Lean Ground Beef (93/7, raw)",
+      "grams": 200,
+      "matchedFdcId": 173110,
+      "matchedDescription": "Beef, ground, 93% lean meat / 7% fat, raw",
+      "matchScore": 1,
+      "protein": 41.7,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     {
+      "rawLine": "Eggs: 2 large",
+      "name": "Eggs",
+      "grams": 100,
+      "matchedFdcId": 2707152,
+      "matchedDescription": "Egg, whole, raw",
+      "matchScore": 1,
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     {
+      "rawLine": "Roasted Sweet Potato (cooked): 60g (~2.1 oz)",
+      "name": "Roasted Sweet Potato (cooked)",
+      "grams": 60,
+      "matchedFdcId": 2709699,
+      "matchedDescription": "Sweet potato, baked, no added fat",
+      "matchScore": 1,
+      "protein": 0.9839999999999999,
+      "carbs": 10.788,
+      "fat": 0.23399999999999999,
+      "kcal": 49.199999999999996
+     },
+     {
+      "rawLine": "Spinach: 100g (~3.5 oz)",
+      "name": "Spinach",
+      "grams": 100,
+      "matchedFdcId": 2709614,
+      "matchedDescription": "Spinach, raw",
+      "matchScore": 1,
+      "protein": 2.85,
+      "carbs": 2.41,
+      "fat": 0.62,
+      "kcal": 27
+     },
+     {
+      "rawLine": "Pepper Jack Cheese, shredded: 20g (~0.7 oz)",
+      "name": "Pepper Jack Cheese, shredded",
+      "grams": 20,
+      "matchedFdcId": 2705720,
+      "matchedDescription": "Cheese, Monterey",
+      "matchScore": 1,
+      "protein": 4.524,
+      "carbs": 0.38,
+      "fat": 6.526000000000001,
+      "kcal": 78.4
+     },
+     {
+      "rawLine": "Salsa Verde: 40g (~1.4 oz)",
+      "name": "Salsa Verde",
+      "grams": 40,
+      "matchedFdcId": 2709743,
+      "matchedDescription": "Salsa verde or salsa, green",
+      "matchScore": 1,
+      "protein": 0.45199999999999996,
+      "carbs": 2.5440000000000005,
+      "fat": 0.35600000000000004,
+      "kcal": 15.200000000000001
+     }
+    ],
+    "totalProtein": 63,
+    "totalCarbs": 17,
+    "totalFat": 32,
+    "totalKcal": 617,
+    "confident": true
+   }
+  ],
   "droppedByBrowser": 0,
   "usage": {
-   "calls": 2,
-   "inputTokens": 1390,
-   "outputTokens": 6144,
-   "costUsd": 0.06422,
-   "ms": 67735
+   "calls": 1,
+   "inputTokens": 821,
+   "outputTokens": 4002,
+   "costUsd": 0.041662,
+   "ms": 40659
   }
  },
- "scores": [],
- "rawHits": [],
- "rawAppHits": [],
- "rawScored": [],
- "clarkKent": []
+ "scores": [
+  {
+   "name": "Spicy Beef and Egg Skillet Bowl",
+   "lines": [
+    "Lean Ground Beef (93/7, raw): 200g (~7.1 oz)",
+    "Eggs: 2 large",
+    "Roasted Sweet Potato (cooked): 60g (~2.1 oz)",
+    "Spinach: 100g (~3.5 oz)",
+    "Pepper Jack Cheese, shredded: 20g (~0.7 oz)",
+    "Salsa Verde: 40g (~1.4 oz)"
+   ],
+   "app": {
+    "protein": 63,
+    "carbs": 17,
+    "fat": 32,
+    "kcal": 617
+   },
+   "audit": {
+    "protein": 64,
+    "carbs": 19.66,
+    "fat": 30.5,
+    "kcal": 618.4
+   },
+   "auditPartial": {
+    "protein": 64,
+    "carbs": 19.66,
+    "fat": 30.5,
+    "kcal": 618.4
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": -3,
+    "f": 2,
+    "kcal": 27
+   },
+   "auditErr": {
+    "p": 4,
+    "c": -0.33999999999999986,
+    "f": 0.5,
+    "kcal": 28.399999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lean Ground Beef (93/7, raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 41.7,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     "audit": {
+      "protein": 41.8,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Eggs: 2 large",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Roasted Sweet Potato (cooked): 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Sweet potato, baked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 0.9839999999999999,
+      "carbs": 10.788,
+      "fat": 0.23399999999999999,
+      "kcal": 49.199999999999996
+     },
+     "audit": {
+      "protein": 1.2,
+      "carbs": 12.42,
+      "fat": 0.12,
+      "kcal": 54
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 2.85,
+      "carbs": 2.41,
+      "fat": 0.62,
+      "kcal": 27
+     },
+     "audit": {
+      "protein": 2.9,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 23
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pepper Jack Cheese, shredded: 20g (~0.7 oz)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cheese, Monterey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 4.524,
+      "carbs": 0.38,
+      "fat": 6.526000000000001,
+      "kcal": 78.4
+     },
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salsa Verde: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Salsa verde or salsa, green",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salsa",
+     "app": {
+      "protein": 0.45199999999999996,
+      "carbs": 2.5440000000000005,
+      "fat": 0.35600000000000004,
+      "kcal": 15.200000000000001
+     },
+     "audit": {
+      "protein": 0.6000000000000001,
+      "carbs": 2.64,
+      "fat": 0.08000000000000002,
+      "kcal": 14.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true
+  }
+ ],
+ "rawHits": [
+  {
+   "name": "Spicy Beef Lettuce Wraps",
+   "hits": []
+  },
+  {
+   "name": "Spicy Beef and Egg Skillet Bowl",
+   "hits": []
+  },
+  {
+   "name": "Spicy Turkey Taco Skillet",
+   "hits": []
+  }
+ ],
+ "rawAppHits": [
+  {
+   "name": "Spicy Beef Lettuce Wraps",
+   "hits": 0
+  },
+  {
+   "name": "Spicy Beef and Egg Skillet Bowl",
+   "hits": 0
+  },
+  {
+   "name": "Spicy Turkey Taco Skillet",
+   "hits": 0
+  }
+ ],
+ "rawScored": [
+  {
+   "name": "Spicy Beef Lettuce Wraps",
+   "lines": [
+    "Lean Ground Beef (95/5, raw): 230g (~8.1 oz)",
+    "Cheddar Cheese, shredded: 30g (~1.1 oz)",
+    "Avocado: 40g (~1.4 oz)",
+    "Black Beans (cooked): 50g (~1.8 oz)",
+    "Romaine Lettuce leaves: 100g (~3.5 oz)",
+    "Spicy Salsa: 50g (~1.8 oz)"
+   ],
+   "app": {
+    "protein": 62,
+    "carbs": 20,
+    "fat": 28,
+    "kcal": 589
+   },
+   "audit": {
+    "protein": 63.96999999999999,
+    "carbs": 22.4,
+    "fat": 27.630000000000003,
+    "kcal": 601.0999999999999
+   },
+   "auditPartial": {
+    "protein": 63.96999999999999,
+    "carbs": 22.4,
+    "fat": 27.630000000000003,
+    "kcal": 601.0999999999999
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 2,
+    "c": 0,
+    "f": -2,
+    "kcal": -1
+   },
+   "auditErr": {
+    "p": 3.9699999999999918,
+    "c": 2.3999999999999986,
+    "f": -2.3699999999999974,
+    "kcal": 11.099999999999909
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lean Ground Beef (95/5, raw): 230g (~8.1 oz)",
+     "appGrams": 230,
+     "auditGrams": 230,
+     "matched": "Beef, ground, 95% lean meat / 5% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 95",
+     "app": {
+      "protein": 49.242999999999995,
+      "carbs": 0,
+      "fat": 11.5,
+      "kcal": 315.09999999999997
+     },
+     "audit": {
+      "protein": 49.21999999999999,
+      "carbs": 0,
+      "fat": 11.5,
+      "kcal": 315.09999999999997
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cheddar Cheese, shredded: 30g (~1.1 oz)",
+     "appGrams": 30,
+     "auditGrams": 30,
+     "matched": "Cheese, Cheddar",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 6.99,
+      "carbs": 0.732,
+      "fat": 10.2,
+      "kcal": 122.69999999999999
+     },
+     "audit": {
+      "protein": 7.35,
+      "carbs": 0.44999999999999996,
+      "fat": 9.6,
+      "kcal": 120
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Avocado: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Avocado, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "avocado",
+     "app": {
+      "protein": 0.8,
+      "carbs": 3.412,
+      "fat": 5.864000000000001,
+      "kcal": 64
+     },
+     "audit": {
+      "protein": 0.8,
+      "carbs": 3.4000000000000004,
+      "fat": 5.88,
+      "kcal": 64
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Beans (cooked): 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Beans, black, mature seeds, cooked, boiled, without salt",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "black beans",
+     "app": {
+      "protein": 4.43,
+      "carbs": 11.855,
+      "fat": 0.27,
+      "kcal": 66
+     },
+     "audit": {
+      "protein": 4.45,
+      "carbs": 11.85,
+      "fat": 0.25,
+      "kcal": 66
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Romaine Lettuce leaves: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Romaine lettuce, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "lettuce",
+     "app": {
+      "protein": 0.98,
+      "carbs": 4.06,
+      "fat": 0.07,
+      "kcal": 21
+     },
+     "audit": {
+      "protein": 1.4,
+      "carbs": 3.4,
+      "fat": 0.3,
+      "kcal": 18
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spicy Salsa: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": null,
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salsa",
+     "app": null,
+     "audit": {
+      "protein": 0.75,
+      "carbs": 3.3,
+      "fat": 0.1,
+      "kcal": 18
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": false,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [
+    "Spicy Salsa: 50g (~1.8 oz)"
+   ],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Spicy Beef and Egg Skillet Bowl",
+   "lines": [
+    "Lean Ground Beef (93/7, raw): 200g (~7.1 oz)",
+    "Eggs: 2 large",
+    "Roasted Sweet Potato (cooked): 60g (~2.1 oz)",
+    "Spinach: 100g (~3.5 oz)",
+    "Pepper Jack Cheese, shredded: 20g (~0.7 oz)",
+    "Salsa Verde: 40g (~1.4 oz)"
+   ],
+   "app": {
+    "protein": 63,
+    "carbs": 17,
+    "fat": 32,
+    "kcal": 617
+   },
+   "audit": {
+    "protein": 64,
+    "carbs": 19.66,
+    "fat": 30.5,
+    "kcal": 618.4
+   },
+   "auditPartial": {
+    "protein": 64,
+    "carbs": 19.66,
+    "fat": 30.5,
+    "kcal": 618.4
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": true,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": 3,
+    "c": -3,
+    "f": 2,
+    "kcal": 27
+   },
+   "auditErr": {
+    "p": 4,
+    "c": -0.33999999999999986,
+    "f": 0.5,
+    "kcal": 28.399999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Lean Ground Beef (93/7, raw): 200g (~7.1 oz)",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Beef, ground, 93% lean meat / 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground beef 93",
+     "app": {
+      "protein": 41.7,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     "audit": {
+      "protein": 41.8,
+      "carbs": 0,
+      "fat": 14,
+      "kcal": 304
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Eggs: 2 large",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Egg, whole, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "egg",
+     "app": {
+      "protein": 12.4,
+      "carbs": 0.96,
+      "fat": 9.96,
+      "kcal": 143
+     },
+     "audit": {
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "kcal": 143
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Roasted Sweet Potato (cooked): 60g (~2.1 oz)",
+     "appGrams": 60,
+     "auditGrams": 60,
+     "matched": "Sweet potato, baked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 0.9839999999999999,
+      "carbs": 10.788,
+      "fat": 0.23399999999999999,
+      "kcal": 49.199999999999996
+     },
+     "audit": {
+      "protein": 1.2,
+      "carbs": 12.42,
+      "fat": 0.12,
+      "kcal": 54
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Spinach: 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Spinach, raw",
+     "lineState": null,
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "spinach",
+     "app": {
+      "protein": 2.85,
+      "carbs": 2.41,
+      "fat": 0.62,
+      "kcal": 27
+     },
+     "audit": {
+      "protein": 2.9,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "kcal": 23
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pepper Jack Cheese, shredded: 20g (~0.7 oz)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Cheese, Monterey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 4.524,
+      "carbs": 0.38,
+      "fat": 6.526000000000001,
+      "kcal": 78.4
+     },
+     "audit": {
+      "protein": 4.9,
+      "carbs": 0.30000000000000004,
+      "fat": 6.4,
+      "kcal": 80
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Salsa Verde: 40g (~1.4 oz)",
+     "appGrams": 40,
+     "auditGrams": 40,
+     "matched": "Salsa verde or salsa, green",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "salsa",
+     "app": {
+      "protein": 0.45199999999999996,
+      "carbs": 2.5440000000000005,
+      "fat": 0.35600000000000004,
+      "kcal": 15.200000000000001
+     },
+     "audit": {
+      "protein": 0.6000000000000001,
+      "carbs": 2.64,
+      "fat": 0.08000000000000002,
+      "kcal": 14.4
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": true,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  },
+  {
+   "name": "Spicy Turkey Taco Skillet",
+   "lines": [
+    "Ground Turkey (93/7, raw): 240g (~8.5 oz)",
+    "Pepper Jack Cheese, shredded: 25g (~0.9 oz)",
+    "Cauliflower Rice (cooked): 100g (~3.5 oz)",
+    "Black Olives, sliced: 20g (~0.7 oz)",
+    "Diced Tomatoes with Green Chilies: 50g (~1.8 oz)",
+    "Corn Tortilla, small: 20g (~0.7 oz)"
+   ],
+   "app": {
+    "protein": 51,
+    "carbs": 18,
+    "fat": 34,
+    "kcal": 577
+   },
+   "audit": {
+    "protein": 54.654999999999994,
+    "carbs": 17.445,
+    "fat": 31.040000000000003,
+    "kcal": 560.6
+   },
+   "auditPartial": {
+    "protein": 54.654999999999994,
+    "carbs": 17.445,
+    "fat": 31.040000000000003,
+    "kcal": 560.6
+   },
+   "coverage": 1,
+   "auditAlt": null,
+   "appSumMatches": true,
+   "appWithin10": {
+    "p": false,
+    "c": true,
+    "f": false,
+    "kcal": true
+   },
+   "auditWithin10": {
+    "p": true,
+    "c": false,
+    "f": true,
+    "kcal": true
+   },
+   "appErr": {
+    "p": -9,
+    "c": -2,
+    "f": 4,
+    "kcal": -13
+   },
+   "auditErr": {
+    "p": -5.345000000000006,
+    "c": -2.5549999999999997,
+    "f": 1.0400000000000027,
+    "kcal": -29.399999999999977
+   },
+   "lineChecks": [
+    {
+     "rawLine": "Ground Turkey (93/7, raw): 240g (~8.5 oz)",
+     "appGrams": 240,
+     "auditGrams": 240,
+     "matched": "Turkey, ground, 93% lean/ 7% fat, raw",
+     "lineState": "raw",
+     "matchedState": "raw",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "ground turkey",
+     "app": {
+      "protein": 41.625,
+      "carbs": 0,
+      "fat": 23.018399999999996,
+      "kcal": 378.216
+     },
+     "audit": {
+      "protein": 44.879999999999995,
+      "carbs": 0,
+      "fat": 19.92,
+      "kcal": 360
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Pepper Jack Cheese, shredded: 25g (~0.9 oz)",
+     "appGrams": 25,
+     "auditGrams": 25,
+     "matched": "Cheese, Monterey",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cheddar",
+     "app": {
+      "protein": 5.655,
+      "carbs": 0.475,
+      "fat": 8.1575,
+      "kcal": 98
+     },
+     "audit": {
+      "protein": 6.125,
+      "carbs": 0.375,
+      "fat": 8,
+      "kcal": 100
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Cauliflower Rice (cooked): 100g (~3.5 oz)",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Cauliflower, fresh, cooked, no added fat",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "cauliflower rice",
+     "app": {
+      "protein": 1.99,
+      "carbs": 5.16,
+      "fat": 0.29,
+      "kcal": 26
+     },
+     "audit": {
+      "protein": 1.9,
+      "carbs": 5,
+      "fat": 0.3,
+      "kcal": 25
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Black Olives, sliced: 20g (~0.7 oz)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Olives, black",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "olives",
+     "app": {
+      "protein": 0.168,
+      "carbs": 1.2080000000000002,
+      "fat": 2.18,
+      "kcal": 23.200000000000003
+     },
+     "audit": {
+      "protein": 0.16000000000000003,
+      "carbs": 1.2000000000000002,
+      "fat": 2.14,
+      "kcal": 23
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Diced Tomatoes with Green Chilies: 50g (~1.8 oz)",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Tomatoes, red, ripe, canned, with green chilies",
+     "lineState": null,
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "tomato",
+     "app": {
+      "protein": 0.345,
+      "carbs": 1.81,
+      "fat": 0.04,
+      "kcal": 7.5
+     },
+     "audit": {
+      "protein": 0.45,
+      "carbs": 1.95,
+      "fat": 0.1,
+      "kcal": 9
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Corn Tortilla, small: 20g (~0.7 oz)",
+     "appGrams": 20,
+     "auditGrams": 20,
+     "matched": "Tortilla, corn",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "corn tortilla",
+     "app": {
+      "protein": 1.1400000000000001,
+      "carbs": 8.928,
+      "fat": 0.5700000000000001,
+      "kcal": 43.6
+     },
+     "audit": {
+      "protein": 1.1400000000000001,
+      "carbs": 8.92,
+      "fat": 0.58,
+      "kcal": 43.6
+     },
+     "wrongFood": false
+    }
+   ],
+   "hits": [],
+   "certainHits": [],
+   "favoriteHit": true,
+   "confident": true,
+   "appOnTarget": false,
+   "auditOnTarget": true,
+   "unparsed": [],
+   "unmatched": [],
+   "minorUnpriced": []
+  }
+ ],
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 5,
+    "slotFit": 5,
+    "overall": 5,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "230g raw beef (~8 oz) is on the high end for a single lunch portion, though needed to hit protein target."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 4,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Combining ground beef and eggs in one skillet is a slightly unusual flavor pairing, though workable with the right spices."
+     },
+     {
+      "severity": "LOW",
+      "text": "100g raw spinach is a large volume but will cook down significantly, so it's fine but worth noting."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 3,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 2,
+    "overall": 2,
+    "issues": [
+     {
+      "severity": "HIGH",
+      "text": "Coach explicitly requested beef, but this dish uses ground turkey instead, directly ignoring the request."
+     },
+     {
+      "severity": "LOW",
+      "text": "Carb total from cauliflower rice, tortilla, and diced tomatoes may land slightly under the 20g target, though close."
+     }
+    ]
+   }
+  ]
+ }
 }

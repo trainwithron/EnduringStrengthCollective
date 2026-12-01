@@ -40,4 +40,16 @@ Options:
 - `--part=graderaw` grades every option the model wrote, shown or not;
 - `--only=A01,B03`, `--cap=10`, `--suffix=-r2` (a second Part A run, saved beside the first), `--nograde`.
 
-`match-probe.mts` (plain `node --env-file=... scripts/meal-audit/match-probe.mts`, read-only, free) shows how the app's matcher reads 30 common ingredient lines; its output is `reports/meal-audit/runs/match-probe.txt`.
+`match-probe.mts` (plain `node --env-file=... scripts/meal-audit/match-probe.mts`, read-only, free) is the v1 probe of the old matcher: how it read 30 common ingredient lines. Its output is `reports/meal-audit/runs-v1/match-probe.txt`. `--part=probe` runs the same 30 lines (`probe-lines.ts`) through the app's current verifier.
+
+## v2 (Dec 1, master 949cdbe8)
+
+The audit was re-run after the fixes, with the same cases, scoring, grader and model. The results are in `reports/meal-audit/RESULTS.md` (before/after at the top), and the v1 report and runs are in `RESULTS-v1.md` and `runs-v1/`. What changed in the harness:
+
+- The planner mirror and its source check were updated for the new calls:
+  - the note-aware generate step;
+  - "Rebuild with their requests" split into restrictions and favorites;
+  - the library fallback on a 200 with zero options;
+  - 3-at-a-time AI Suggest All (its wall time is worked out from the measured call times);
+  - the empty-meal save guard.
+- The fake database forwards the two read-only food-search functions the verifier now calls (`search_usda_foods`, `correct_food_search_words`), and stands in for `client_intake` (a case's date of birth).

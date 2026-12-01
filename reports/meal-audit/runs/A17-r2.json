@@ -16,210 +16,238 @@
   }
  },
  "effectiveRules": {
-  "allergies": [],
-  "intolerances": [],
-  "dislikes": [
-   "gluten-free",
-   "dairy-free"
+  "allergies": [
+   "wheat or gluten",
+   "dairy"
   ],
+  "intolerances": [],
+  "dislikes": [],
   "dietType": "omnivore"
  },
  "call": {
   "status": 200,
-  "ms": 18053,
+  "ms": 24922,
   "error": null,
   "rawOptions": [
    {
-    "recipeName": "Egg & Egg White Oatmeal Bowl with Banana",
+    "recipeName": "Protein Oats with Banana and Almond Butter",
     "ingredients": [
-     "Eggs: 2 large (100g)",
-     "Egg whites: 100g (about 3 whites)",
-     "Gluten-free rolled oats: 40g",
+     "Egg Whites (liquid): 120g",
+     "Whole Egg: 1 egg",
+     "Rolled Oats (dry): 40g",
+     "Banana: 90g",
+     "Almond Butter: 10g"
+    ]
+   },
+   {
+    "recipeName": "Chicken Sausage Sweet Potato Hash",
+    "ingredients": [
+     "Chicken Sausage (raw): 120g",
+     "Sweet Potato (cooked): 150g",
+     "Egg Whites (liquid): 100g",
+     "Blueberries: 50g"
+    ]
+   },
+   {
+    "recipeName": "Pea Protein Berry Smoothie Bowl",
+    "ingredients": [
+     "Pea Protein Powder: 30g",
      "Banana: 100g",
-     "Cinnamon: 1g (a pinch)"
-    ]
-   },
-   {
-    "recipeName": "Turkey Sausage Sweet Potato Hash",
-    "ingredients": [
-     "Gluten-free turkey breakfast sausage: 115g",
-     "Egg: 1 large (50g)",
-     "Sweet potato: 200g, diced",
-     "Blueberries: 50g",
-     "Olive oil: 5g (for cooking)"
-    ]
-   },
-   {
-    "recipeName": "Dairy-Free Pea Protein Banana Smoothie",
-    "ingredients": [
-     "Pea protein powder: 30g",
-     "Banana: 120g",
-     "Unsweetened almond milk: 240g",
-     "Gluten-free rolled oats: 20g",
-     "Almond butter: 5g"
+     "Rolled Oats (dry): 20g",
+     "Unsweetened Almond Milk: 200g",
+     "Chia Seeds: 10g",
+     "Almond Butter: 5g"
     ]
    }
   ],
   "rawTexts": [
    {
     "status": "ok",
-    "outputTokens": 1762,
-    "text": "[blocks thinking:0,text:864]\n{\n  \"options\": [\n    {\n      \"recipeName\": \"Egg & Egg White Oatmeal Bowl with Banana\",\n      \"ingredients\": [\n        \"Eggs: 2 large (100g)\",\n        \"Egg whites: 100g (about 3 whites)\",\n        \"Gluten-free rolled oats: 40g\",\n        \"Banana: 100g\",\n        \"Cinnamon: 1g (a pinch)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Turkey Sausage Sweet Potato Hash\",\n      \"ingredients\": [\n        \"Gluten-free turkey breakfast sausage: 115g\",\n        \"Egg: 1 large (50g)\",\n        \"Sweet potato: 200g, diced\",\n        \"Blueberries: 50g\",\n        \"Olive oil: 5g (for cooking)\"\n      ]\n    },\n    {\n      \"recipeName\": \"Dairy-Free Pea Protein Banana Smoothie\",\n      \"ingredients\": [\n        \"Pea protein powder: 30g\",\n        \"Banana: 120g\",\n        \"Unsweetened almond milk: 240g\",\n        \"Gluten-free rolled oats: 20g\",\n        \"Almond butter: 5g\"\n      ]\n    }\n  ]\n}"
+    "outputTokens": 2052,
+    "text": "[blocks thinking:0,text:571]\n{\"options\":[{\"recipeName\":\"Protein Oats with Banana and Almond Butter\",\"ingredients\":[\"Egg Whites (liquid): 120g\",\"Whole Egg: 1 egg\",\"Rolled Oats (dry): 40g\",\"Banana: 90g\",\"Almond Butter: 10g\"]},{\"recipeName\":\"Chicken Sausage Sweet Potato Hash\",\"ingredients\":[\"Chicken Sausage (raw): 120g\",\"Sweet Potato (cooked): 150g\",\"Egg Whites (liquid): 100g\",\"Blueberries: 50g\"]},{\"recipeName\":\"Pea Protein Berry Smoothie Bowl\",\"ingredients\":[\"Pea Protein Powder: 30g\",\"Banana: 100g\",\"Rolled Oats (dry): 20g\",\"Unsweetened Almond Milk: 200g\",\"Chia Seeds: 10g\",\"Almond Butter: 5g\"]}]}"
    }
   ],
   "serverOptions": [],
   "droppedForPreferences": 0,
-  "droppedForMacros": 0,
-  "droppedUnverified": 3,
+  "droppedForMacros": 1,
+  "droppedUnverified": 2,
   "seen": [],
   "droppedByBrowser": 0,
   "usage": {
    "calls": 1,
-   "inputTokens": 683,
-   "outputTokens": 1762,
-   "costUsd": 0.018986,
-   "ms": 17573
+   "inputTokens": 816,
+   "outputTokens": 2052,
+   "costUsd": 0.022152,
+   "ms": 23389
   }
  },
  "scores": [],
  "rawHits": [
   {
-   "name": "Egg & Egg White Oatmeal Bowl with Banana",
+   "name": "Protein Oats with Banana and Almond Butter",
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "oats",
+     "line": "Protein Oats with Banana and Almond Butter",
+     "certain": true
+    },
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "oats",
+     "line": "Rolled Oats (dry): 40g",
+     "certain": true
+    }
+   ]
+  },
+  {
+   "name": "Chicken Sausage Sweet Potato Hash",
    "hits": []
   },
   {
-   "name": "Turkey Sausage Sweet Potato Hash",
-   "hits": []
-  },
-  {
-   "name": "Dairy-Free Pea Protein Banana Smoothie",
-   "hits": []
+   "name": "Pea Protein Berry Smoothie Bowl",
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "oats",
+     "line": "Rolled Oats (dry): 20g",
+     "certain": true
+    }
+   ]
   }
  ],
  "rawAppHits": [
   {
-   "name": "Egg & Egg White Oatmeal Bowl with Banana",
-   "hits": 1
+   "name": "Protein Oats with Banana and Almond Butter",
+   "hits": 0
   },
   {
-   "name": "Turkey Sausage Sweet Potato Hash",
-   "hits": 1
+   "name": "Chicken Sausage Sweet Potato Hash",
+   "hits": 0
   },
   {
-   "name": "Dairy-Free Pea Protein Banana Smoothie",
-   "hits": 2
+   "name": "Pea Protein Berry Smoothie Bowl",
+   "hits": 0
   }
  ],
  "rawScored": [
   {
-   "name": "Egg & Egg White Oatmeal Bowl with Banana",
+   "name": "Protein Oats with Banana and Almond Butter",
    "lines": [
-    "Eggs: 2 large (100g)",
-    "Egg whites: 100g (about 3 whites)",
-    "Gluten-free rolled oats: 40g",
-    "Banana: 100g",
-    "Cinnamon: 1g (a pinch)"
+    "Egg Whites (liquid): 120g",
+    "Whole Egg: 1 egg",
+    "Rolled Oats (dry): 40g",
+    "Banana: 90g",
+    "Almond Butter: 10g"
    ],
    "app": {
-    "protein": 13,
-    "carbs": 7,
-    "fat": 1,
-    "kcal": 82
+    "protein": 14,
+    "carbs": 50,
+    "fat": 13,
+    "kcal": 374
    },
    "audit": {
-    "protein": 29.900000000000002,
-    "carbs": 51.36,
-    "fat": 12.61,
-    "kcal": 436.1
+    "protein": 27.75,
+    "carbs": 50.67000000000001,
+    "fat": 13.41,
+    "kcal": 427
    },
    "auditPartial": {
-    "protein": 29.900000000000002,
-    "carbs": 51.36,
-    "fat": 12.61,
-    "kcal": 436.1
+    "protein": 27.75,
+    "carbs": 50.67000000000001,
+    "fat": 13.41,
+    "kcal": 427
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
     "p": false,
-    "c": false,
-    "f": false,
+    "c": true,
+    "f": true,
     "kcal": false
    },
    "auditWithin10": {
     "p": true,
     "c": true,
-    "f": true,
+    "f": false,
     "kcal": true
    },
    "appErr": {
-    "p": -17,
-    "c": -43,
-    "f": -11,
-    "kcal": -346
+    "p": -16,
+    "c": 0,
+    "f": 1,
+    "kcal": -54
    },
    "auditErr": {
-    "p": -0.09999999999999787,
-    "c": 1.3599999999999994,
-    "f": 0.6099999999999994,
-    "kcal": 8.100000000000023
+    "p": -2.25,
+    "c": 0.6700000000000088,
+    "f": 1.4100000000000001,
+    "kcal": -1
    },
    "lineChecks": [
     {
-     "rawLine": "Eggs: 2 large (100g)",
-     "appGrams": null,
-     "auditGrams": 100,
+     "rawLine": "Egg Whites (liquid): 120g",
+     "appGrams": 120,
+     "auditGrams": 120,
      "matched": null,
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "egg",
+     "ref": "egg white",
      "app": null,
      "audit": {
-      "protein": 12.6,
-      "carbs": 0.7,
-      "fat": 9.5,
-      "kcal": 143
+      "protein": 13.08,
+      "carbs": 0.84,
+      "fat": 0.24,
+      "kcal": 62.4
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Egg whites: 100g (about 3 whites)",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Egg, white, raw, fresh",
+     "rawLine": "Whole Egg: 1 egg",
+     "appGrams": 50,
+     "auditGrams": 50,
+     "matched": "Egg, whole, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "egg white",
+     "ref": "egg",
      "app": {
-      "protein": 10.9,
-      "carbs": 0.73,
-      "fat": 0.17,
-      "kcal": 52
+      "protein": 6.2,
+      "carbs": 0.48,
+      "fat": 4.98,
+      "kcal": 71.5
      },
      "audit": {
-      "protein": 10.9,
-      "carbs": 0.7,
-      "fat": 0.2,
-      "kcal": 52
+      "protein": 6.3,
+      "carbs": 0.35,
+      "fat": 4.75,
+      "kcal": 71.5
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Gluten-free rolled oats: 40g",
+     "rawLine": "Rolled Oats (dry): 40g",
      "appGrams": 40,
      "auditGrams": 40,
-     "matched": null,
-     "lineState": null,
+     "matched": "Oats, whole grain, rolled, old fashioned",
+     "lineState": "dry",
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "oats",
-     "app": null,
+     "app": {
+      "protein": 5.39858,
+      "carbs": 27.46302,
+      "fat": 2.356,
+      "kcal": 151.5464
+     },
      "audit": {
       "protein": 5.28,
       "carbs": 27.080000000000002,
@@ -229,90 +257,118 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Banana: 100g",
-     "appGrams": 100,
-     "auditGrams": 100,
-     "matched": "Pepper, banana, raw",
+     "rawLine": "Banana: 90g",
+     "appGrams": 90,
+     "auditGrams": 90,
+     "matched": "Banana, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "banana",
      "app": {
-      "protein": 1.66,
-      "carbs": 5.35,
-      "fat": 0.45,
-      "kcal": 27
+      "protein": 0.666,
+      "carbs": 20.439,
+      "fat": 0.25200000000000006,
+      "kcal": 87.3
      },
      "audit": {
-      "protein": 1.1,
-      "carbs": 22.8,
-      "fat": 0.3,
-      "kcal": 89
+      "protein": 0.9900000000000001,
+      "carbs": 20.52,
+      "fat": 0.27,
+      "kcal": 80.10000000000001
      },
-     "wrongFood": true
+     "wrongFood": false
     },
     {
-     "rawLine": "Cinnamon: 1g (a pinch)",
-     "appGrams": 1,
-     "auditGrams": 1,
-     "matched": "Bread, cinnamon",
+     "rawLine": "Almond Butter: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Almond butter",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "vinegar",
+     "ref": "almond butter",
      "app": {
-      "protein": 0.0705,
-      "carbs": 0.44380000000000003,
-      "fat": 0.0529,
-      "kcal": 2.5300000000000002
+      "protein": 2.067,
+      "carbs": 2.111,
+      "fat": 5.272,
+      "kcal": 64.10000000000001
      },
      "audit": {
-      "protein": 0.02,
-      "carbs": 0.08,
-      "fat": 0.01,
-      "kcal": 0.5
+      "protein": 2.1,
+      "carbs": 1.8800000000000001,
+      "fat": 5.550000000000001,
+      "kcal": 61.400000000000006
      },
      "wrongFood": false
     }
    ],
-   "hits": [],
-   "certainHits": [],
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "oats",
+     "line": "Protein Oats with Banana and Almond Butter",
+     "certain": true
+    },
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "oats",
+     "line": "Rolled Oats (dry): 40g",
+     "certain": true
+    }
+   ],
+   "certainHits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "oats",
+     "line": "Protein Oats with Banana and Almond Butter",
+     "certain": true
+    },
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "oats",
+     "line": "Rolled Oats (dry): 40g",
+     "certain": true
+    }
+   ],
    "favoriteHit": null,
    "confident": false,
    "appOnTarget": false,
    "auditOnTarget": true,
-   "unparsed": [
-    "Eggs: 2 large (100g)"
-   ],
+   "unparsed": [],
    "unmatched": [
-    "Gluten-free rolled oats: 40g"
-   ]
+    "Egg Whites (liquid): 120g"
+   ],
+   "minorUnpriced": []
   },
   {
-   "name": "Turkey Sausage Sweet Potato Hash",
+   "name": "Chicken Sausage Sweet Potato Hash",
    "lines": [
-    "Gluten-free turkey breakfast sausage: 115g",
-    "Egg: 1 large (50g)",
-    "Sweet potato: 200g, diced",
-    "Blueberries: 50g",
-    "Olive oil: 5g (for cooking)"
+    "Chicken Sausage (raw): 120g",
+    "Sweet Potato (cooked): 150g",
+    "Egg Whites (liquid): 100g",
+    "Blueberries: 50g"
    ],
    "app": {
-    "protein": 5,
-    "carbs": 25,
-    "fat": 6,
-    "kcal": 158
+    "protein": 3,
+    "carbs": 34,
+    "fat": 1,
+    "kcal": 155
    },
    "audit": null,
    "auditPartial": {
-    "protein": 9.85,
-    "carbs": 47.800000000000004,
-    "fat": 10.100000000000001,
-    "kcal": 316.2
+    "protein": 14.25,
+    "carbs": 39,
+    "fat": 0.65,
+    "kcal": 215.5
    },
-   "coverage": 0.8,
+   "coverage": 0.75,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
@@ -323,19 +379,19 @@
    },
    "auditWithin10": null,
    "appErr": {
-    "p": -25,
-    "c": -25,
-    "f": -6,
-    "kcal": -270
+    "p": -27,
+    "c": -16,
+    "f": -11,
+    "kcal": -273
    },
    "auditErr": null,
    "lineChecks": [
     {
-     "rawLine": "Gluten-free turkey breakfast sausage: 115g",
-     "appGrams": 115,
-     "auditGrams": 115,
+     "rawLine": "Chicken Sausage (raw): 120g",
+     "appGrams": 120,
+     "auditGrams": 120,
      "matched": null,
-     "lineState": null,
+     "lineState": "raw",
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
@@ -345,47 +401,47 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Egg: 1 large (50g)",
-     "appGrams": null,
-     "auditGrams": 50,
+     "rawLine": "Sweet Potato (cooked): 150g",
+     "appGrams": 150,
+     "auditGrams": 150,
+     "matched": "Sweet potato, cooked, as ingredient",
+     "lineState": "cooked",
+     "matchedState": "cooked",
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "sweet potato",
+     "app": {
+      "protein": 2.4749999999999996,
+      "carbs": 27.075000000000003,
+      "fat": 0.6000000000000001,
+      "kcal": 123
+     },
+     "audit": {
+      "protein": 3,
+      "carbs": 31.049999999999997,
+      "fat": 0.30000000000000004,
+      "kcal": 135
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Egg Whites (liquid): 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
      "matched": null,
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
-     "ref": "egg",
+     "ref": "egg white",
      "app": null,
      "audit": {
-      "protein": 6.3,
-      "carbs": 0.35,
-      "fat": 4.75,
-      "kcal": 71.5
+      "protein": 10.9,
+      "carbs": 0.7,
+      "fat": 0.2,
+      "kcal": 52
      },
      "wrongFood": false
-    },
-    {
-     "rawLine": "Sweet potato: 200g, diced",
-     "appGrams": 200,
-     "auditGrams": 200,
-     "matched": "Sweet potato leaves, raw",
-     "lineState": null,
-     "matchedState": "raw",
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "sweet potato",
-     "app": {
-      "protein": 4.98,
-      "carbs": 17.64,
-      "fat": 1.02,
-      "kcal": 84
-     },
-     "audit": {
-      "protein": 3.2,
-      "carbs": 40.2,
-      "fat": 0.2,
-      "kcal": 172
-     },
-     "wrongFood": true
     },
     {
      "rawLine": "Blueberries: 50g",
@@ -398,10 +454,10 @@
      "ambiguous": false,
      "ref": "blueberries",
      "app": {
-      "protein": 0.37,
-      "carbs": 7.245,
-      "fat": 0.165,
-      "kcal": 28.5
+      "protein": 0.35,
+      "carbs": 7.285,
+      "fat": 0.155,
+      "kcal": 32
      },
      "audit": {
       "protein": 0.35,
@@ -410,111 +466,108 @@
       "kcal": 28.5
      },
      "wrongFood": false
-    },
-    {
-     "rawLine": "Olive oil: 5g (for cooking)",
-     "appGrams": 5,
-     "auditGrams": 5,
-     "matched": "Olive oil",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "olive oil",
-     "app": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 5,
-      "kcal": 45
-     },
-     "audit": {
-      "protein": 0,
-      "carbs": 0,
-      "fat": 5,
-      "kcal": 44.2
-     },
-     "wrongFood": false
     }
    ],
-   "hits": [],
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "sausage",
+     "line": "Chicken Sausage Sweet Potato Hash",
+     "certain": false
+    },
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "sausage",
+     "line": "Chicken Sausage (raw): 120g",
+     "certain": false
+    }
+   ],
    "certainHits": [],
    "favoriteHit": null,
    "confident": false,
    "appOnTarget": false,
    "auditOnTarget": null,
-   "unparsed": [
-    "Egg: 1 large (50g)"
-   ],
+   "unparsed": [],
    "unmatched": [
-    "Gluten-free turkey breakfast sausage: 115g"
-   ]
+    "Chicken Sausage (raw): 120g",
+    "Egg Whites (liquid): 100g"
+   ],
+   "minorUnpriced": []
   },
   {
-   "name": "Dairy-Free Pea Protein Banana Smoothie",
+   "name": "Pea Protein Berry Smoothie Bowl",
    "lines": [
-    "Pea protein powder: 30g",
-    "Banana: 120g",
-    "Unsweetened almond milk: 240g",
-    "Gluten-free rolled oats: 20g",
-    "Almond butter: 5g"
+    "Pea Protein Powder: 30g",
+    "Banana: 100g",
+    "Rolled Oats (dry): 20g",
+    "Unsweetened Almond Milk: 200g",
+    "Chia Seeds: 10g",
+    "Almond Butter: 5g"
    ],
    "app": {
-    "protein": 4,
-    "carbs": 8,
-    "fat": 6,
-    "kcal": 100
+    "protein": 31,
+    "carbs": 44,
+    "fat": 10,
+    "kcal": 389
    },
    "audit": {
-    "protein": 29.85,
-    "carbs": 44.059999999999995,
-    "fat": 9.114999999999998,
-    "kcal": 363.3
+    "protein": 31.04,
+    "carbs": 43.59,
+    "fat": 11.645,
+    "kcal": 388.1
    },
    "auditPartial": {
-    "protein": 29.85,
-    "carbs": 44.059999999999995,
-    "fat": 9.114999999999998,
-    "kcal": 363.3
+    "protein": 31.04,
+    "carbs": 43.59,
+    "fat": 11.645,
+    "kcal": 388.1
    },
    "coverage": 1,
    "auditAlt": null,
    "appSumMatches": true,
    "appWithin10": {
-    "p": false,
+    "p": true,
     "c": false,
     "f": false,
-    "kcal": false
+    "kcal": true
    },
    "auditWithin10": {
     "p": true,
     "c": false,
-    "f": false,
-    "kcal": false
+    "f": true,
+    "kcal": true
    },
    "appErr": {
-    "p": -26,
-    "c": -42,
-    "f": -6,
-    "kcal": -328
+    "p": 1,
+    "c": -6,
+    "f": -2,
+    "kcal": -39
    },
    "auditErr": {
-    "p": -0.14999999999999858,
-    "c": -5.940000000000005,
-    "f": -2.8850000000000016,
-    "kcal": -64.69999999999999
+    "p": 1.0399999999999991,
+    "c": -6.409999999999997,
+    "f": -0.3550000000000004,
+    "kcal": -39.89999999999998
    },
    "lineChecks": [
     {
-     "rawLine": "Pea protein powder: 30g",
+     "rawLine": "Pea Protein Powder: 30g",
      "appGrams": 30,
      "auditGrams": 30,
-     "matched": null,
+     "matched": "Nutritional powder mix, protein, NFS",
      "lineState": null,
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "plant protein",
-     "app": null,
+     "app": {
+      "protein": 23.438999999999997,
+      "carbs": 1.875,
+      "fat": 0.46799999999999997,
+      "kcal": 105.6
+     },
      "audit": {
       "protein": 23.4,
       "carbs": 1.5,
@@ -524,64 +577,45 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Banana: 120g",
-     "appGrams": 120,
-     "auditGrams": 120,
-     "matched": "Pepper, banana, raw",
+     "rawLine": "Banana: 100g",
+     "appGrams": 100,
+     "auditGrams": 100,
+     "matched": "Banana, raw",
      "lineState": null,
      "matchedState": "raw",
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "banana",
      "app": {
-      "protein": 1.9919999999999998,
-      "carbs": 6.419999999999999,
-      "fat": 0.54,
-      "kcal": 32.4
+      "protein": 0.74,
+      "carbs": 22.71,
+      "fat": 0.28,
+      "kcal": 97
      },
      "audit": {
-      "protein": 1.32,
-      "carbs": 27.36,
-      "fat": 0.36,
-      "kcal": 106.8
-     },
-     "wrongFood": true
-    },
-    {
-     "rawLine": "Unsweetened almond milk: 240g",
-     "appGrams": 240,
-     "auditGrams": 240,
-     "matched": "Almond milk, unsweetened",
-     "lineState": null,
-     "matchedState": null,
-     "stateMismatch": false,
-     "ambiguous": false,
-     "ref": "almond milk",
-     "app": {
-      "protein": 1.32,
-      "carbs": 0.8160000000000001,
-      "fat": 2.928,
-      "kcal": 36
-     },
-     "audit": {
-      "protein": 1.44,
-      "carbs": 0.72,
-      "fat": 2.88,
-      "kcal": 36
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "kcal": 89
      },
      "wrongFood": false
     },
     {
-     "rawLine": "Gluten-free rolled oats: 20g",
+     "rawLine": "Rolled Oats (dry): 20g",
      "appGrams": 20,
      "auditGrams": 20,
-     "matched": null,
-     "lineState": null,
+     "matched": "Oats, whole grain, rolled, old fashioned",
+     "lineState": "dry",
      "matchedState": null,
      "stateMismatch": false,
      "ambiguous": false,
      "ref": "oats",
-     "app": null,
+     "app": {
+      "protein": 2.69929,
+      "carbs": 13.73151,
+      "fat": 1.178,
+      "kcal": 75.7732
+     },
      "audit": {
       "protein": 2.64,
       "carbs": 13.540000000000001,
@@ -591,7 +625,55 @@
      "wrongFood": false
     },
     {
-     "rawLine": "Almond butter: 5g",
+     "rawLine": "Unsweetened Almond Milk: 200g",
+     "appGrams": 200,
+     "auditGrams": 200,
+     "matched": "Almond milk, unsweetened",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "almond milk",
+     "app": {
+      "protein": 1.1,
+      "carbs": 0.68,
+      "fat": 2.44,
+      "kcal": 30
+     },
+     "audit": {
+      "protein": 1.2,
+      "carbs": 0.6,
+      "fat": 2.4,
+      "kcal": 30
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Chia Seeds: 10g",
+     "appGrams": 10,
+     "auditGrams": 10,
+     "matched": "Chia seeds",
+     "lineState": null,
+     "matchedState": null,
+     "stateMismatch": false,
+     "ambiguous": false,
+     "ref": "chia",
+     "app": {
+      "protein": 1.654,
+      "carbs": 4.212,
+      "fat": 3.074,
+      "kcal": 48.6
+     },
+     "audit": {
+      "protein": 1.6500000000000001,
+      "carbs": 4.21,
+      "fat": 3.0700000000000003,
+      "kcal": 48.6
+     },
+     "wrongFood": false
+    },
+    {
+     "rawLine": "Almond Butter: 5g",
      "appGrams": 5,
      "auditGrams": 5,
      "matched": "Almond butter",
@@ -615,18 +697,86 @@
      "wrongFood": false
     }
    ],
-   "hits": [],
-   "certainHits": [],
+   "hits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "oats",
+     "line": "Rolled Oats (dry): 20g",
+     "certain": true
+    }
+   ],
+   "certainHits": [
+    {
+     "kind": "allergen",
+     "label": "gluten",
+     "matched": "oats",
+     "line": "Rolled Oats (dry): 20g",
+     "certain": true
+    }
+   ],
    "favoriteHit": null,
-   "confident": false,
+   "confident": true,
    "appOnTarget": false,
    "auditOnTarget": false,
    "unparsed": [],
-   "unmatched": [
-    "Pea protein powder: 30g",
-    "Gluten-free rolled oats: 20g"
-   ]
+   "unmatched": [],
+   "minorUnpriced": []
   }
  ],
- "clarkKent": []
+ "clarkKent": [],
+ "rawGrade": {
+  "options": [
+   {
+    "index": 0,
+    "realDish": 5,
+    "portions": 4,
+    "appetizing": 4,
+    "slotFit": 5,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "120g liquid egg whites plus a whole egg is a large volume of egg for one bowl of oats; could be trimmed slightly without losing the protein target."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "realDish": 4,
+    "portions": 5,
+    "appetizing": 3,
+    "slotFit": 4,
+    "overall": 4,
+    "issues": [
+     {
+      "severity": "LOW",
+      "text": "Blueberries mixed into/alongside a savory sausage-sweet potato hash is a slightly odd flavor pairing; better served as a clearly separate fruit side."
+     },
+     {
+      "severity": "LOW",
+      "text": "Need to confirm chicken sausage is a gluten-free formulation, as many brands use fillers/casings with gluten."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "realDish": 3,
+    "portions": 4,
+    "appetizing": 3,
+    "slotFit": 5,
+    "overall": 3,
+    "issues": [
+     {
+      "severity": "MEDIUM",
+      "text": "Dish is named a 'Berry Smoothie Bowl' but contains no berries, only banana — naming/ingredient mismatch that could confuse the client."
+     },
+     {
+      "severity": "LOW",
+      "text": "20g dry oats blended raw into a smoothie can give a gritty texture unless well blended or pre-soaked."
+     }
+    ]
+   }
+  ]
+ }
 }
