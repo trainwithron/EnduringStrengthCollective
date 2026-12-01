@@ -1,4 +1,4 @@
-import { isRestrictionFragment, rulesFromTypedText } from "@/lib/typed-restrictions";
+import { requestPieces, rulesFromTypedText } from "@/lib/typed-restrictions";
 
 // "Rebuild with their requests" (a client's answers about their meal plan, audit Nov 21): the answers panel asks the meal plan builder on the same page to build again with the client's
 // requests in it. One browser event, so the two parts of the page need no shared state.
@@ -22,12 +22,10 @@ export interface SplitRequests {
 export function splitRequests(text: string | null | undefined): SplitRequests {
   const restrictions: string[] = [];
   const favorites: string[] = [];
-  // Split on commas and line breaks only: "no nuts and eggs" is one piece, so its "eggs" is never read as a food asked for. A piece with any restriction in it goes to the note whole
-  // (the note reader reads its likes as likes too: "more chicken and no fish").
-  for (const raw of (text ?? "").split(/[,;\n]/)) {
-    const piece = raw.replace(/\s+/g, " ").replace(/^[\s.!]+|[\s.!]+$/g, "");
-    if (!piece) continue;
-    if (isRestrictionFragment(piece)) {
+  // Split on sentences and commas only: "no nuts and eggs" is one piece, so its "eggs" is never read as a food asked for. A piece with any restriction in it goes to the note whole
+  // (the note reader reads its likes as likes too: "more chicken and no fish"). A bare food in a list after a restricting lead ("avoid: dairy, eggs") is carried as out too.
+  for (const { text: piece, restricts } of requestPieces(text)) {
+    if (restricts) {
       restrictions.push(piece);
       continue;
     }
@@ -48,7 +46,7 @@ export function noteWithRestrictions(note: string, restrictions: string): string
   return [note.trim(), ...add].filter(Boolean).join(", ");
 }
 
-// The requests of the answers still open, in the box's own form: each one trimmed, empty ones left out, the same request said twice kept once.
+// The requests of the answers still open: each one trimmed, empty ones left out, the same request said twice kept once, one answer per sentence.
 export function requestsFromAnswers(answers: { requestsText: string; status: string }[]): string {
   const seen = new Set<string>();
   const out: string[] = [];
@@ -59,5 +57,6 @@ export function requestsFromAnswers(answers: { requestsText: string; status: str
     seen.add(text.toLowerCase());
     out.push(text);
   }
-  return out.join(", ");
+  // Each answer is its own sentence ("; "), so a restricting list in one answer ("no fish, eggs") never carries into the next answer ("quick breakfasts").
+  return out.join("; ");
 }

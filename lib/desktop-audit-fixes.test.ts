@@ -204,7 +204,8 @@ describe("client pages", () => {
       { requestsText: "", status: "new" },
       { requestsText: "pizza", status: "handled" },
       { requestsText: "sweet  potato", status: "new" },
-    ])).toBe("steak, sweet potato");
+    // one answer per sentence, so a restricting list in one answer never carries into the next (Code Chat review, Nov 30)
+    ])).toBe("steak; sweet potato");
     const panel = read("components/coach/nutrition/client-answers-panel.tsx");
     expect(panel).toContain("window.dispatchEvent(new CustomEvent<RebuildWithRequests>(REBUILD_WITH_REQUESTS_EVENT, { detail }));");
     expect(panel).not.toContain('<a href="#meal-plan"');

@@ -163,7 +163,7 @@ describe("fix 10: 'more X', 'extra X', 'add X' are likes", () => {
 
 // Code Chat's review of 5b0c5797 (H1-H4 and LOW): every phrasing through ALL THREE readers. `a` allergies, `d` dislikes, `diet`, `l` likes from the note reader; `kind` is where
 // "Rebuild with their requests" files the piece. The client retry saves a + d as foods avoided and l as likes, so a restriction can never land in its likes.
-type Row = { t: string; a?: string[]; d?: string[]; diet?: string; l?: string[]; kind: "restriction" | "favorite" | "none" };
+type Row = { t: string; a?: string[]; d?: string[]; diet?: string; l?: string[]; kind: "restriction" | "favorite" | "none"; splitAs?: string };
 // A piece that makes NO rule (a food said to be fine, a diet no longer kept, a macro goal): nothing from the note, nothing understood by the retry (so nothing is saved), not a restriction.
 const N = (t: string): Row => ({ t, kind: "none" });
 const R = (t: string, o: Omit<Row, "t" | "kind"> = {}): Row => ({ t, kind: "restriction", ...o });
@@ -274,6 +274,27 @@ const PHRASES: Row[] = [
   N("keep it low carb"),
   N("high protein"),
   N("no added sugar"),
+  // Re-review of 5004c3c9. 1: zero / 0
+  R("zero dairy", { a: ["dairy"] }),
+  R("0 dairy", { a: ["dairy"] }),
+  // 2: a label then a word that says it is out (the split writes it as "no <label>")
+  { ...R("dairy: none", { a: ["dairy"] }), splitAs: "no dairy" },
+  { ...R("Dairy: none", { a: ["dairy"] }), splitAs: "no Dairy" },
+  { ...R("gluten = no", { a: ["wheat or gluten"] }), splitAs: "no gluten" },
+  { ...R("eggs - avoid", { a: ["egg"] }), splitAs: "no eggs" },
+  R("breakfast: no eggs", { a: ["egg"] }),
+  // 3: a list after a restricting lead carries across its commas
+  R("avoid: dairy, eggs", { a: ["dairy", "egg"] }),
+  R("allergic to peanuts, cashews", { a: ["peanut", "tree nut"] }),
+  R("allergies: peanuts, shellfish", { a: ["peanut", "shellfish"] }),
+  R("no dairy, eggs", { a: ["dairy", "egg"] }),
+  // 4: "it" / "them" is the food named earlier in the same piece
+  R("not allergic to dairy but avoids it", { a: ["dairy"] }),
+  R("fine with eggs but stays away from them", { a: ["egg"] }),
+  R("likes fish but avoids it", { a: ["fish"] }),
+  // LOW: an answer naming which group
+  R("just peanuts", { a: ["peanut"] }),
+  N("peanuts fine"),
   // shellfish names
   R("no prawns", { a: ["shellfish"] }),
   R("likes seafood but not crab", { d: ["crab"], l: ["seafood"] }),
@@ -301,13 +322,23 @@ describe("Code Chat review: every phrasing through the note, the client retry an
       }
       // 3. "Rebuild with their requests": a restriction goes into the note whole, never into favorites
       const split = splitRequests(row.t);
-      if (row.kind === "restriction") expect(split).toEqual({ restrictions: row.t, favorites: "" });
+      if (row.kind === "restriction") expect(split).toEqual({ restrictions: row.splitAs ?? row.t, favorites: "" });
       else {
         expect(split.restrictions).toBe("");
         expect(split.favorites.length).toBeGreaterThan(0);
       }
     });
   }
+  it("mixed pieces: each part goes where it belongs", () => {
+    // LOW: tree nuts are out, the peanuts said to be fine make no rule (and stay as request text)
+    expect(splitRequests("tree nuts only, peanuts fine")).toEqual({ restrictions: "tree nuts only", favorites: "peanuts fine" });
+    expect(rulesFromTypedText("tree nuts only, peanuts fine").allergies).toEqual(["tree nut"]);
+    const retry = readRetryNote("tree nuts only, peanuts fine");
+    expect(retry.ok && retry.dislikes).toEqual(["tree nut"]);
+    // a restricting list ends at the sentence, and a like piece ends it too
+    expect(splitRequests("avoid: dairy, eggs. more chicken")).toEqual({ restrictions: "avoid: dairy, eggs", favorites: "chicken" });
+    expect(splitRequests("no dairy, more chicken")).toEqual({ restrictions: "no dairy", favorites: "chicken" });
+  });
   it("bare foods and cuisines asked for stay favorites", () => {
     for (const t of ["salmon", "Mexican", "quick breakfasts", "free range eggs", "steak and sweet potato"]) expect(splitRequests(t).restrictions, t).toBe("");
   });
