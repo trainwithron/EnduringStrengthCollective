@@ -82,6 +82,31 @@ describe("verifyMealOption", () => {
   });
 });
 
+describe("when the words together find nothing (review fix, Nov 30)", () => {
+  const more: Row[] = [
+    ...FOODS,
+    { fdc_id: 20, description: "Chicken breast, fried, coated, prepared skinless, coating eaten, from raw", kcal: 219, protein_g: 24.6, carbs_g: 6, fat_g: 10 },
+    { fdc_id: 21, description: "Turkey, whole, breast, meat only, cooked, roasted", kcal: 147, protein_g: 30, carbs_g: 0, fat_g: 2 },
+    { fdc_id: 22, description: "Whopper (Burger King)", kcal: 226, protein_g: 11.3, carbs_g: 17, fat_g: 12.7 },
+    { fdc_id: 23, description: "Noodles, cooked", kcal: 137, protein_g: 4.5, carbs_g: 25, fat_g: 2 },
+    { fdc_id: 24, description: "Pasta, dry, enriched", kcal: 371, protein_g: 13, carbs_g: 75, fat_g: 1.5 },
+  ];
+  it("drops only a describing word: the skinless roasted turkey breast is turkey, never fried chicken", async () => {
+    const { client, calls } = fakeSupabase(more);
+    const v = await verifyMealOption(client, { recipeName: "Turkey", ingredients: ["Turkey Breast (roasted, skinless): 150g"] });
+    expect(v.ingredients[0].matchedDescription).toBe("Turkey, whole, breast, meat only, cooked, roasted");
+    expect(calls).not.toContain("breast skinless");
+  });
+  it("never drops the word that names the food: a Beyond Burger, shirataki noodles and chickpea pasta stay unmatched (the option goes to the library)", async () => {
+    const { client } = fakeSupabase(more);
+    for (const line of ["Beyond Burger: 113g", "Shirataki noodles: 200g", "Chickpea pasta (dry): 60g", "Protein pasta (dry): 60g"]) {
+      const v = await verifyMealOption(client, { recipeName: "x", ingredients: [line] });
+      expect(v.ingredients[0].matchedFdcId, line).toBeNull();
+      expect(v.confident, line).toBe(false);
+    }
+  });
+});
+
 describe("verifyMealOptions", () => {
   it("returns only the confident options, and searches each set of words once across the options", async () => {
     const { client, calls } = fakeSupabase();

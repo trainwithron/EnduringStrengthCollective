@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { candidateState, defaultState, isMinorIngredient, parseIngredientLine, pickBestFoodMatch, readIngredientLine, searchWordsOf } from "./food-matching";
+import { candidateState, defaultState, droppableWordsOf, isMinorIngredient, parseIngredientLine, pickBestFoodMatch, readIngredientLine, searchWordsOf } from "./food-matching";
 
 // Meal audit round 2 (Nov 30, reports/meal-audit/RESULTS.md items 3, 4 and 6): the cases the audit found, each with the real USDA names the
 // app's food search returns for them. Each list is what the search found for every word of the line (searchScore 1), in the search's order.
@@ -114,7 +114,7 @@ describe("the plain food, not a food that only mentions it (fix 4)", () => {
   it("salt is not salt pork; pumpkin seeds are not a fish", () => {
     expect(pick("Salt", cands("Pork, cured, salt pork, raw", "Salt, table"))).toBe("Salt, table");
     expect(pick("Salt", cands("Pork, cured, salt pork, raw"))).toBeNull();
-    expect(pick("Pumpkin seeds", cands("Fish, sunfish, pumpkin seed, raw", "Seeds, pumpkin and squash seed kernels, dried"))).toBe("Seeds, pumpkin and squash seed kernels, dried");
+    expect(pick("Pumpkin seeds", cands("Fish, sunfish, pumpkin seed, raw", "Seeds, pumpkin and squash seed kernels, dried", "Pumpkin seeds, unsalted"))).toBe("Pumpkin seeds, unsalted");
     expect(pick("Pumpkin seeds", cands("Fish, sunfish, pumpkin seed, raw"))).toBeNull();
   });
   it("no cookie, baby food, sweetened, oil or bread form when the line names the plain food", () => {
@@ -143,5 +143,77 @@ describe("small seasoning lines (fix 7)", () => {
     expect(isMinorIngredient("Soy sauce", 60)).toBe(false);
     expect(isMinorIngredient("Brown rice", 10)).toBe(false);
     expect(isMinorIngredient("Olive oil", 5)).toBe(false);
+  });
+});
+
+// Code Chat's review of 62c7d3e1 (Nov 30), against the live tables: each case with the records the food search really returns for it.
+describe("review fixes: a different food is never picked", () => {
+  it("a mixed dish is never a single food: dry brown rice is the dry rice, never 'Beans and brown rice'", () => {
+    const rice = cands("Beans and brown rice", "Black beans and brown rice", "Rice, brown, long grain, unenriched, raw");
+    expect(pick("Brown rice", rice, "Brown rice (dry): 50g")).toBe("Rice, brown, long grain, unenriched, raw");
+    expect(pick("Brown rice", cands("Beans and brown rice"), "Brown rice (dry): 50g")).toBeNull();
+    // Another food named beside the line's food: almond milk is not milk, peanut butter is not peanuts.
+    expect(pick("Milk", cands("Almond milk, unsweetened", "Milk, whole"))).toBe("Milk, whole");
+    expect(pick("Peanuts", cands("Peanut butter", "Peanuts, all types, raw"))).toBe("Peanuts, all types, raw");
+    // The line itself joins two foods: then a joined record is allowed.
+    expect(pick("Beans and rice", cands("Beans and brown rice"))).toBe("Beans and brown rice");
+    // An everyday name that is the plain food keeps a record whose USDA name mentions another food.
+    expect(pick("Zucchini", cands(["Summer squash, green, raw", "Zucchini, raw"]))).toBe("Summer squash, green, raw");
+  });
+  it("full-fat and nonfat are different foods, in both directions", () => {
+    const yogurt = cands("Yogurt, Greek, nonfat milk, plain", "Yogurt, Greek, whole milk, plain", "Yogurt, Greek, low fat milk, plain");
+    expect(pick("Plain full-fat Greek yogurt", yogurt)).toBe("Yogurt, Greek, whole milk, plain");
+    expect(pick("Plain full-fat Greek yogurt", cands("Yogurt, Greek, nonfat milk, plain"))).toBeNull();
+    expect(pick("Plain nonfat Greek yogurt", cands("Yogurt, Greek, whole milk, plain", "Yogurt, Greek, nonfat milk, plain"))).toBe("Yogurt, Greek, nonfat milk, plain");
+    expect(pick("Whole milk", cands("Milk, reduced fat (2%)", "Milk, whole"))).toBe("Milk, whole");
+    expect(pick("Whole wheat bread", cands("Bread, whole wheat"))).toBe("Bread, whole wheat");
+    expect(searchWordsOf("Plain full-fat Greek yogurt")).toEqual(["plain", "whole", "greek", "yogurt"]);
+  });
+  it("the audit's turkey lines: turkey, cooked or raw as written, never chicken", () => {
+    const turkey = cands(
+      "Chicken breast, fried, coated, prepared skinless, coating eaten, from raw",
+      "Turkey, whole, breast, meat only, raw",
+      "Turkey, whole, breast, meat only, cooked, roasted"
+    );
+    expect(pick("Turkey Breast", turkey, "Turkey Breast (roasted, skinless): 150g")).toBe("Turkey, whole, breast, meat only, cooked, roasted");
+    expect(pick("Turkey Breast", turkey, "Turkey Breast, cooked: 180g")).toBe("Turkey, whole, breast, meat only, cooked, roasted");
+    expect(pick("Turkey Breast", turkey, "Turkey Breast (raw): 200g")).toBe("Turkey, whole, breast, meat only, raw");
+    expect(pick("Turkey breast", turkey, "Turkey breast, cooked and sliced: 150g")).toBe("Turkey, whole, breast, meat only, cooked, roasted");
+    expect(searchWordsOf("Ground Turkey Breast (99% lean, cooked)")).toEqual(["turkey", "ground", "fat", "free"]);
+  });
+  it("the audit's protein powder lines: whey for whey or an unlabelled powder, the plain protein mix for a plant one, egg white powder for egg white", () => {
+    expect(searchWordsOf("Vanilla Protein Powder")).toEqual(["whey", "protein", "powder"]);
+    expect(searchWordsOf("Vanilla whey protein powder")).toEqual(["whey", "protein", "powder"]);
+    expect(searchWordsOf("Chocolate Whey Protein Isolate Powder")).toEqual(["whey", "protein", "powder"]);
+    expect(searchWordsOf("Vegan Protein Powder")).toEqual(["nutritional", "powder", "mix", "protein"]);
+    expect(searchWordsOf("Pea protein powder")).toEqual(["nutritional", "powder", "mix", "protein"]);
+    expect(searchWordsOf("Egg White Protein Powder")).toEqual(["egg", "white", "powder"]);
+    expect(searchWordsOf("Nutritional yeast")).toEqual(["yeast"]);
+    expect(searchWordsOf("Water chestnuts")).toEqual(["waterchestnuts"]);
+  });
+  it("only describing words may be dropped when the words together find nothing; never the food or its base", () => {
+    expect(droppableWordsOf(searchWordsOf("Turkey Breast (roasted, skinless)"))).toEqual(["skinless"]);
+    expect(droppableWordsOf(searchWordsOf("Cooked green lentils"))).toEqual(["green"]);
+    expect(droppableWordsOf(searchWordsOf("Mixed blueberries"))).toEqual(["mixed"]);
+    for (const name of ["Beyond Burger", "Shirataki noodles", "Chickpea pasta (dry)", "Protein pasta (dry)", "Cherry tomatoes"]) {
+      expect(droppableWordsOf(searchWordsOf(name)), name).toEqual([]);
+    }
+  });
+});
+
+describe("review fixes: a seasoning only when the seasoning is the food", () => {
+  it("a powder, protein, nut or other food named with a seasoning word is a main ingredient", () => {
+    expect(isMinorIngredient("Vanilla Protein Powder", 15)).toBe(false);
+    expect(isMinorIngredient("Vanilla whey protein powder", 20)).toBe(false);
+    expect(isMinorIngredient("Water chestnuts", 60)).toBe(false);
+    expect(isMinorIngredient("Nutritional yeast", 10)).toBe(false);
+    expect(isMinorIngredient("Ginger snaps", 20)).toBe(false);
+    expect(isMinorIngredient("Coconut milk", 20)).toBe(false);
+    expect(isMinorIngredient("Almond butter", 15)).toBe(false);
+  });
+  it("the seasoning as the whole name or the last word stays small", () => {
+    for (const [name, g] of [["Vanilla extract", 5], ["Garlic powder", 2], ["Salt and pepper", 2], ["Lime & Cilantro", null], ["Red pepper flakes", 1], ["Water", 250], ["Black coffee", 240]] as [string, number | null][]) {
+      expect(isMinorIngredient(name, g), name).toBe(true);
+    }
   });
 });

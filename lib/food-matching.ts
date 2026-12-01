@@ -195,9 +195,9 @@ const FILLER = new Set([
   "dry", "dried", "uncooked", "raw", "cooked", "canned", "drained", "tinned", "grilled", "baked", "roasted", "boiled", "steamed", "sauteed", "seared",
   "broiled", "poached", "scrambled", "fried", "braised", "stewed", "simmered", "prepared", "microwaved", "blanched", "pan", "stir", "air",
   "lb", "lbs", "pound", "pounds", "kg", "g", "ml", "grams", "gram", "peeled", "deveined", "shelled", "julienned", "spiralized", "unflavored",
-  "unflavoured", "style", "optional", "garnish", "topping", "side", "e", "eg",
+  "unflavoured", "style", "optional", "garnish", "topping", "side", "e", "eg", "cube", "cubes", "certified",
 ]);
-const LABEL_PHRASES = /\b(?:gluten|dairy|lactose|grain|soy|nut|egg|sugar|added sugar|refined sugar)[- ]free\b|\blow[- ]sodium\b|\breduced[- ]sodium\b|\bno[- ]salt[- ]added\b|\bvegan\b|\bplant[- ]based\b|\bkosher\b|\bhalal\b|\bpasture[- ]raised\b|\bgrass[- ]fed\b|\bfree[- ]range\b|\bwild[- ]caught\b|\bskin[- ]?on\b/gi;
+const LABEL_PHRASES = /\b(?:gluten|dairy|lactose|grain|soy|nut|egg|sugar|added sugar|refined sugar)[- ]free\b|\blow[- ]sodium\b|\breduced[- ]sodium\b|\bno[- ]salt[- ]added\b|\bno[- ]added[- ]sugars?\b|\bno[- ]sugar[- ]added\b|\bvegan\b|\bplant[- ]based\b|\bkosher\b|\bhalal\b|\bpasture[- ]raised\b|\bgrass[- ]fed\b|\bfree[- ]range\b|\bwild[- ]caught\b|\bskin[- ]?on\b/gi;
 
 // Foods USDA names differently from how a line usually writes them. Only names the food search does not already find.
 const NAME_ALIASES: [RegExp, string][] = [
@@ -209,7 +209,9 @@ const NAME_ALIASES: [RegExp, string][] = [
   [/\begg white protein(?: powder)?\b|\begg white powder\b/i, "egg white powder"],
   [/\bcollagen(?: peptides| powder| protein)?\b/i, "gelatins dry powder unsweetened"],
   [/\b(?:sugar )?snap peas\b|\bsnow ?peas\b|\bpea pods\b/i, "peas edible podded"],
-  [/\bwhey\b|^\s*protein powder\s*$/i, "whey protein powder"],
+  // Whey, or a protein powder the line does not say is plant based ("Vanilla Protein Powder"): the whey record (and it reads as dairy).
+  [/\bwhey\b|\bprotein powder\b/i, "whey protein powder"],
+  [/\bwater ?chestnuts?\b/i, "waterchestnuts"],
   [/\bmct oil\b/i, "coconut oil"],
   [/^\s*(?:sea |kosher )?salt (?:and|&) (?:black )?pepper\s*$/i, "salt"],
   [/\b(?:flax ?seed meal|flax meal|ground flax(?: ?seeds?)?|milled flax(?: ?seeds?)?)\b/i, "flaxseed"],
@@ -222,9 +224,27 @@ const NAME_ALIASES: [RegExp, string][] = [
   [/\bstring cheese\b/i, "mozzarella part skim"],
   [/\bskyr\b/i, "greek yogurt nonfat"],
   [/\bliquid egg whites?\b/i, "egg whites"],
+  // No USDA record of its own; dry yeast ("Yeast", about 40 g protein per 100 g) is the nearest food and is priced, never left out as a seasoning.
+  [/\bnutritional yeast\b/i, "yeast"],
 ];
 
 const NO_USDA_RECORD = /\bseitan\b/i;
+
+// The only words a search may drop when the line's words together find nothing: describing words (freshness, size, colour, cut, cooking).
+// Never the word that names the food or its base ("turkey" in "turkey breast", "chickpea" in "chickpea pasta", "shirataki", "beyond",
+// "protein"): without it the search finds a different food (fried chicken for turkey, plain pasta for chickpea pasta, a Whopper for a
+// Beyond Burger). When nothing is left to drop, the line is unmatched and the option goes to the library.
+export const DROPPABLE_WORDS = new Set([
+  "fresh", "frozen", "organic", "natural", "mixed", "assorted", "large", "medium", "small", "jumbo", "baby", "mini", "thick", "thin",
+  "red", "green", "yellow", "orange", "purple", "golden", "white", "skinless", "boneless", "lean", "extra", "plain", "unsweetened", "sweetened",
+  "lightly", "salted", "unsalted", "roasted", "grilled", "baked", "toasted", "steamed", "sauteed", "seared", "shredded", "sliced", "diced",
+  "chopped", "cubed", "crumbled", "wild", "farmed", "atlantic", "pacific", "homemade", "classic", "regular", "pure", "raw", "cooked", "dry",
+]);
+
+// The words of a search that may be dropped (in the order written), for the fallback search.
+export function droppableWordsOf(words: string[]): string[] {
+  return words.filter((w) => DROPPABLE_WORDS.has(w));
+}
 
 function aliasOf(name: string): string {
   for (const [re, alias] of NAME_ALIASES) if (re.test(name)) return alias;
@@ -237,7 +257,9 @@ export function searchWordsOf(name: string): string[] {
   // Seitan has no USDA record: the only food the search finds for it is a fried cereal-and-vegetable meat substitute with half its protein,
   // so the line is left unmatched rather than priced as the wrong food.
   if (NO_USDA_RECORD.test(name)) return [];
-  const base = aliasOf(name.replace(LABEL_PHRASES, " "));
+  // USDA says "whole milk" where a line says "full-fat".
+  // The alias is read first, on the words as written ("Vegan Protein Powder" is a plant protein, not whey).
+  const base = aliasOf(name).replace(LABEL_PHRASES, " ").replace(/\bfull[- ]fat\b/gi, "whole");
   const words = base
     .toLowerCase()
     .replace(/(\d+)\s*%/g, " $1pct ")
@@ -320,6 +342,28 @@ const PREP_WORDS: [RegExp, number][] = [
 ];
 
 const lowerWords = (s: string): string[] => s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean).map(destem);
+
+// Foods that, named in a record's own name beside the line's food, make it a mixed dish ("Beans and brown rice" for brown rice, "Almond milk"
+// for milk, "Peanut butter" for peanuts). Compared singular.
+const FOOD_WORDS = new Set(
+  [
+    "bean", "rice", "chicken", "beef", "pork", "turkey", "ham", "bacon", "sausage", "fish", "tuna", "salmon", "shrimp", "crab", "cheese", "egg",
+    "potato", "pasta", "noodle", "macaroni", "spaghetti", "bread", "tortilla", "corn", "pea", "carrot", "tomato", "onion", "mushroom", "pepper",
+    "spinach", "broccoli", "apple", "banana", "berry", "raisin", "nut", "almond", "peanut", "cashew", "walnut", "coconut", "chocolate", "cream",
+    "milk", "yogurt", "butter", "sugar", "honey", "oat", "granola", "cereal", "squash", "lentil", "chickpea", "tofu", "seed", "gravy", "vegetable",
+    "fruit", "meat", "lamb", "veal", "jelly", "jam", "cracker",
+  ].map(destem)
+);
+
+// Fat level of a dairy food, as a line or a record names it. A line that names one never gets the other ("full-fat Greek yogurt" is never the
+// nonfat record), the same as a stated cooked or dry.
+function fatLevel(text: string): "full" | "low" | null {
+  const t = text.toLowerCase();
+  if (!/\b(?:milk|yogurt|yoghurt|cheese|cottage|kefir|ricotta|cream|skyr)\b/.test(t)) return null;
+  if (/\bnon[- ]?fat\b|\bfat[- ]free\b|\blow[- ]?fat\b|\blowfat\b|\breduced[- ]fat\b|\bpart[- ]skim\b|\bskim\b|\b[012] ?%|\blight\b|\blite\b/.test(t)) return "low";
+  if (/\bfull[- ]fat\b|\bwhole\b(?! wheat| grain| egg)|\b(?:3\.25|4|5) ?%/.test(t)) return "full";
+  return null;
+}
 const firstSegment = (s: string): string => s.split(",")[0] ?? "";
 const secondSegment = (s: string): string => s.split(",")[1] ?? "";
 // A brand or chain written in capitals ("DENNY'S, top sirloin steak", "MORI-NU, Tofu"): a restaurant or packaged product, not the plain food.
@@ -356,15 +400,40 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   const modifierOnly = q.size > 0 && !namesIt(desc) && !namesIt(plain);
 
   // Extra words in the food's own name that the line did not ask for ("Sweet potato leaves", "Rose-apples", "Black beans and brown rice").
-  const extraIn = (name: string): number => {
-    if (!name) return Infinity;
-    const seg = groupFirst(firstSegment(name)) ? `${firstSegment(name)} ${secondSegment(name)}` : firstSegment(name);
-    const generic = new Set(["and", "or", "with", "nfs", "raw", "fresh", "whole", "plain", "regular", "all", "commercial", "variety", "varieties", "type"]);
-    return lowerWords(seg).filter((w) => !q.has(w) && !generic.has(w) && !GROUP_HEADS.has(w) && !/^\d/.test(w)).length;
+  // The part of a record's name that names the food (the group's second part too), without a bracketed note ("(includes boston and bibb types)").
+  const namingSegment = (name: string) =>
+    (groupFirst(firstSegment(name)) ? `${firstSegment(name)} ${secondSegment(name)}` : firstSegment(name)).replace(/\([^)]*\)/g, " ");
+  const generic = new Set(["and", "or", "with", "nfs", "raw", "fresh", "whole", "plain", "regular", "all", "commercial", "variety", "varieties", "type"]);
+  // The words of the record's own name the line did not ask for; a group word leading the name ("Fish" in "Fish, salmon") is not one.
+  const extraWords = (name: string): string[] => {
+    const group = groupFirst(firstSegment(name)) ? new Set(lowerWords(firstSegment(name))) : new Set<string>();
+    return lowerWords(namingSegment(name)).filter((w) => !q.has(w) && !generic.has(w) && !group.has(w) && !/^\d/.test(w));
   };
+  const extraIn = (name: string): number => (name ? extraWords(name).length : Infinity);
   const extra = Math.min(extraIn(desc), extraIn(plain));
 
   const queryText = queryName.toLowerCase();
+  // A mixed dish is never a single food (review fix, Nov 30: "Brown rice (dry)" was priced as "Beans and brown rice"): the record's own name
+  // joins another food ("and", "with") or names another food the line did not ask for. Judged on the USDA name and on the everyday name: a
+  // record is mixed only when both are.
+  // The line itself joins two foods ("Lime & Cilantro"), not two prep words ("Turkey breast, cooked and sliced").
+  const lineTokens = queryText.replace(/&/g, " and ").replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w && !FILLER.has(w));
+  const lineIsMixed = lineTokens.some((w, i) => (w === "and" || w === "with") && i > 0 && i < lineTokens.length - 1);
+  // A sauce, dressing or soup is named by what it is made of ("Spaghetti sauce" for a marinara): there the other food word only describes it.
+  const queryHead = queryWords.length > 0 ? destem(queryWords[queryWords.length - 1]) : "";
+  const describedByFood = /^(?:sauce|dressing|soup|broth|stock|dip|spread|gravy|seasoning|salsa)$/.test(queryHead);
+  const mixedIn = (name: string): boolean => {
+    const seg = namingSegment(name).toLowerCase();
+    const others = extraWords(name);
+    if (/\band\b|\bwith\b|&/.test(seg) && others.length > 0) return true;
+    if (describedByFood && lowerWords(seg).slice(-1)[0] === queryHead) return false;
+    return others.some((w) => FOOD_WORDS.has(w));
+  };
+  const mixed = !lineIsMixed && mixedIn(desc) && (!plain || mixedIn(plain));
+  // Full-fat against nonfat (or the other way) is a different food.
+  const wantFat = fatLevel(queryText);
+  const hasFat = fatLevel(`${desc} ${plain}`);
+  const fatConflict = wantFat !== null && hasFat !== null && wantFat !== hasFat;
   let prep = 0;
   const descLower = `${desc} ${plain}`.toLowerCase().replace(/\bskin not eaten\b|\bno added fat\b|\bnot fried\b/g, " ");
   for (const [re, weight] of PREP_WORDS) {
@@ -384,7 +453,7 @@ function judge(queryName: string, queryWords: string[], c: FoodCandidate, index:
   const same = (a: FoodState | null, b: FoodState | null) => a === b || (grain && ((a === "raw" && b === "dry") || (a === "dry" && b === "raw")));
   const close = (a: FoodState, b: FoodState | null) => (a === "cooked" && b === "canned") || (a === "canned" && b === "cooked");
   // Baby food and infant formula are never what a meal line means ("Coconut Aminos" is not "Infant formula, amino acids").
-  let excluded = BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText);
+  let excluded = (BABY_FOOD.test(descLower) && !BABY_FOOD.test(queryText)) || mixed || fatConflict;
   let stateCost = 0;
   if (want) {
     if (same(want, has)) stateCost = 0;
@@ -419,18 +488,47 @@ export function pickBestFoodMatch(queryName: string, candidates: FoodCandidate[]
 
 // A seasoning or condiment: salt, pepper, spices, herbs, a splash of vinegar, a squeeze of lemon. When such a line is small and cannot be
 // matched, it does not fail the whole option (its calories are a rounding error); a main ingredient that cannot be matched still does.
-const SEASONING =
-  /\b(?:salt|black pepper|white pepper|cracked pepper|pepper flakes|red pepper flakes|chili flakes|chil[ie] powder|cayenne|spices?|seasonings?|herbs?|garlic|ginger|cumin|paprika|cinnamon|turmeric|oregano|basil|thyme|rosemary|dill|parsley|cilantro|coriander|mint|chives|sage|bay leaf|bay leaves|nutmeg|cloves|cardamom|curry powder|garam masala|za'?atar|sumac|everything bagel|italian seasoning|taco seasoning|onion powder|garlic powder|lemon pepper|vanilla(?: extract)?|extract|zest|vinegar|mustard|hot sauce|sriracha|tabasco|soy sauce|tamari|coconut aminos|liquid aminos|fish sauce|worcestershire|lemon(?: juice)?|lime(?: juice)?|salsa|pico de gallo|stevia|sweetener|monk fruit|erythritol|baking (?:soda|powder)|cooking spray|nonstick spray|ice|water|sparkling water|black coffee|coffee|tea|broth|stock|bouillon|nutritional yeast|capers|pickles?|jalape[nñ]o)\b/i;
-const ZERO_CALORIE = /^(?:water|ice|sparkling water|black coffee|coffee|tea|green tea|herbal tea|cooking spray|nonstick spray)\b/i;
+//
+// Review fix (Nov 30): a line is small only when the seasoning IS the food: the whole name is a seasoning phrase ("garlic powder", "soy sauce",
+// "water"), or its last word is a seasoning word and nothing in the name makes it a food. "Vanilla Protein Powder" is a protein powder,
+// "Water chestnuts" are chestnuts, and "Nutritional yeast" is priced like any food.
+const SEASONING_WORDS = new Set([
+  "salt", "pepper", "spice", "spices", "seasoning", "seasonings", "herb", "herbs", "garlic", "ginger", "cumin", "paprika", "cinnamon", "turmeric",
+  "oregano", "basil", "thyme", "rosemary", "dill", "parsley", "cilantro", "coriander", "mint", "chives", "sage", "nutmeg", "cloves", "cardamom",
+  "cayenne", "sumac", "zaatar", "zest", "vinegar", "mustard", "sriracha", "tabasco", "tamari", "aminos", "worcestershire", "lemon", "lime",
+  "salsa", "stevia", "sweetener", "erythritol", "extract", "vanilla", "capers", "pickle", "pickles", "jalapeno", "jalapenos", "bouillon", "broth",
+  "stock", "flakes",
+]);
+const SEASONING_PHRASES = new Set([
+  "garlic powder", "onion powder", "chili powder", "chile powder", "curry powder", "garam masala", "baking powder", "baking soda", "hot sauce",
+  "soy sauce", "fish sauce", "lemon juice", "lime juice", "pico de gallo", "monk fruit", "bay leaf", "bay leaves", "lemon pepper", "italian seasoning",
+  "taco seasoning", "everything bagel seasoning", "red pepper flakes", "chili flakes", "black pepper", "salt pepper", "sea salt", "kosher salt",
+]);
+// The whole name, never its first word ("Water chestnuts" are not water).
+const ZERO_CALORIE = new Set(["water", "ice", "sparkling water", "black coffee", "coffee", "tea", "green tea", "herbal tea", "cooking spray", "nonstick spray"]);
+// Words that make a line a food, whatever seasoning word it also has.
+const NOT_A_SEASONING =
+  /\b(?:powder|protein|milk|yogurt|butter|oil|nuts?|seeds?|cheese|flour|chestnuts?|chicken|beef|pork|turkey|salmon|tuna|cod|shrimp|fish|steak|tofu|tempeh|rice|pasta|bread|potato(?:es)?|beans?|oats?|eggs?|yeast)\b/;
 export const MINOR_LINE_MAX_G = 30;
+
+const seasoningWords = (name: string): string[] =>
+  name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w && !STOPWORDS.has(w) && !FILLER.has(w));
 
 // Is this line a small seasoning or condiment (safe to leave unpriced when it cannot be matched)? A line with no grams counts as small
 // ("to taste").
 export function isMinorIngredient(name: string, grams: number | null): boolean {
-  const n = name.trim();
-  if (ZERO_CALORIE.test(n)) return true;
-  if (!SEASONING.test(n)) return false;
-  // "Garlic Chicken" or "Lemon Pepper Salmon" is a main food named after its seasoning: only a line whose own food is the seasoning is small.
-  if (/\b(?:chicken|beef|pork|turkey|salmon|tuna|cod|shrimp|fish|steak|tofu|tempeh|rice|pasta|bread|potato|beans?|oats?|yogurt|cheese|eggs?)\b/i.test(n)) return false;
-  return grams === null || grams <= MINOR_LINE_MAX_G;
+  const words = seasoningWords(name);
+  if (words.length === 0) return false;
+  const phrase = words.join(" ");
+  if (ZERO_CALORIE.has(phrase)) return true;
+  const small = grams === null || grams <= MINOR_LINE_MAX_G;
+  if (SEASONING_PHRASES.has(phrase)) return small;
+  if (NOT_A_SEASONING.test(phrase)) return false;
+  return SEASONING_WORDS.has(words[words.length - 1]) && small;
 }

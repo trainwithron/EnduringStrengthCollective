@@ -14,6 +14,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { searchFoods, type FoodHit } from "@/lib/food-search";
 import {
   defaultState,
+  droppableWordsOf,
   isMinorIngredient,
   MIN_CONFIDENT_MATCH_SCORE,
   pickBestFoodMatch,
@@ -97,41 +98,51 @@ function cachedSearch(supabase: SupabaseClient): Search {
 }
 
 // The candidates for one line: the food search on the food's own words, plus the same search with the state's word ("rice white cooked") so the
-// stated (or usual) form is among them even when many prepared dishes rank above it. When the words together find nothing, one word at a time
-// is dropped (never the last, the food itself: "cherry tomatoes" -> tomatoes), and what is found is marked with the share of words used.
-// A small seasoning line is never searched with fewer words: "black pepper" with a word dropped is any pepper, and an unpriced seasoning does
-// not fail the option anyway.
-async function candidatesFor(search: Search, name: string, state: FoodState | null, mayDropWords: boolean): Promise<Candidate[]> {
-  const words = searchWordsOf(name);
-  if (words.length === 0) return [];
-  const [base, stated] = await Promise.all([
+// stated (or usual) form is among them even when many prepared dishes rank above it (USDA calls dry rice, pasta and beans "raw", so a dry line
+// is searched with both words).
+async function searchWithState(search: Search, words: string[], state: FoodState | null, score: number): Promise<Candidate[]> {
+  // The search reads at most six words, so the state's word takes the sixth place when the name is long.
+  const withWord = (w: string) => search([...words.slice(0, 5), w], STATE_SEARCH_LIMIT);
+  const [base, stated, statedRaw] = await Promise.all([
     search(words, SEARCH_LIMIT),
-    // The search reads at most six words, so the state's word takes the sixth place when the name is long.
-    state ? search([...words.slice(0, 5), STATE_WORD[state]], STATE_SEARCH_LIMIT) : Promise.resolve([] as FoodHit[]),
+    state ? withWord(STATE_WORD[state]) : Promise.resolve([] as FoodHit[]),
+    state === "dry" ? withWord("raw") : Promise.resolve([] as FoodHit[]),
   ]);
-  let found: { hits: FoodHit[]; score: number }[] = [
-    { hits: stated, score: 1 },
-    { hits: base, score: 1 },
+  // The food search's own order is the base search's; a food only the state's search found comes after it (the state word can match inside
+  // another word: "raw" is in "strawberry"), and the state rule, not the order, is what prefers it.
+  const found: { hits: FoodHit[]; offset: number }[] = [
+    { hits: base, offset: 0 },
+    { hits: stated, offset: base.length },
+    { hits: statedRaw, offset: base.length },
   ];
-  if (mayDropWords && base.length === 0 && stated.length === 0 && words.length > 1) {
-    found = [];
-    for (let drop = 0; drop < words.length - 1 && found.length === 0; drop++) {
-      const fewer = words.filter((_, i) => i !== drop);
-      const hits = await search(fewer, SEARCH_LIMIT);
-      // The food itself (the last word) is still searched, so a dropped describing word ("green lentils" -> lentils) keeps the match usable.
-      if (hits.length > 0) found.push({ hits, score: Math.max(MIN_CONFIDENT_MATCH_SCORE, fewer.length / words.length) });
-    }
-  }
   const byId = new Map<number, Candidate>();
-  for (const { hits, score } of found) {
+  for (const { hits, offset } of found) {
     hits.forEach((h, i) => {
-      const c = candidateOf(h, i, score);
+      const c = candidateOf(h, offset + i, score);
       if (!c) return;
-      const had = byId.get(c.fdcId);
-      if (!had || (had.rank ?? 0) > i) byId.set(c.fdcId, c);
+      if (!byId.has(c.fdcId)) byId.set(c.fdcId, c);
     });
   }
   return [...byId.values()];
+}
+
+async function candidatesFor(search: Search, name: string, state: FoodState | null): Promise<Candidate[]> {
+  const words = searchWordsOf(name);
+  return words.length === 0 ? [] : searchWithState(search, words, state, 1);
+}
+
+// When nothing the words found is the food, only DESCRIBING words are dropped (fresh, mixed, sizes, colours, cuts, cooking: "cooked green
+// lentils" -> lentils, "turkey breast skinless" -> turkey breast): one at a time, then all of them. Never the word that names the food or its
+// base: a "Beyond Burger", "Shirataki noodles" or "Chickpea pasta" the tables do not have stays unmatched, and the option goes to the library.
+// A small seasoning line is never searched with fewer words ("black pepper" with a word dropped is any pepper).
+async function relaxedCandidatesFor(search: Search, name: string, state: FoodState | null): Promise<Candidate[][]> {
+  const words = searchWordsOf(name);
+  const droppable = droppableWordsOf(words);
+  if (droppable.length === 0) return [];
+  const tries = [...droppable.map((d) => words.filter((w) => w !== d)), words.filter((w) => !droppable.includes(w))].filter((t) => t.length > 0);
+  const out: Candidate[][] = [];
+  for (const fewer of tries) out.push(await searchWithState(search, fewer, state, Math.max(MIN_CONFIDENT_MATCH_SCORE, fewer.length / words.length)));
+  return out;
 }
 
 const emptyLine = (rawLine: string, name: string | null, grams: number | null, minor = false): VerifiedIngredientLine => ({
@@ -155,10 +166,20 @@ async function verifyIngredientLine(search: Search, rawLine: string): Promise<Ve
   if (read.grams === null) return emptyLine(rawLine, read.name, null, minor);
 
   const state = read.state ?? defaultState(read.name);
-  const candidates = await candidatesFor(search, read.name, state, !minor);
-  const match = pickBestFoodMatch(read.name, candidates, { state, stateStated: read.stateStated });
-  const food = match ? candidates.find((c) => c.fdcId === match.fdcId) : undefined;
-  if (!match || !food) return emptyLine(rawLine, read.name, read.grams, minor);
+  const pickFrom = (candidates: Candidate[]) => {
+    const match = pickBestFoodMatch(read.name, candidates, { state, stateStated: read.stateStated });
+    const food = match ? candidates.find((c) => c.fdcId === match.fdcId) : undefined;
+    return match && food ? { match, food } : null;
+  };
+  let picked = pickFrom(await candidatesFor(search, read.name, state));
+  if (!picked && !minor) {
+    for (const relaxed of await relaxedCandidatesFor(search, read.name, state)) {
+      picked = pickFrom(relaxed);
+      if (picked) break;
+    }
+  }
+  if (!picked) return emptyLine(rawLine, read.name, read.grams, minor);
+  const { match, food } = picked;
 
   const scale = read.grams / 100;
   return {
