@@ -62,7 +62,9 @@ describe("how it is wired", () => {
     // the route calls the shared one-meal helper (lib/ai-meal-slot.ts, also used by the allergy rebuild), which runs the pipeline
     const route = src("app/api/ai/generate-meal-plan/route.ts");
     expect(route).toContain("await suggestMealSlotOptions(supabase, {");
-    expect(src("lib/ai-meal-slot.ts")).toContain("return checkMealOptions(allVerified, req.rules,");
+    // the best three of what passed are shown (meal round 2, A); every option still goes through the pipeline first
+    expect(src("lib/ai-meal-slot.ts")).toContain("const checked = checkMealOptions(allVerified, req.rules, target);");
+    expect(src("lib/ai-meal-slot.ts")).toContain("return { options: bestOptions(checked.options, target),");
     expect(route).toContain("droppedForPreferences, droppedForMacros });");
     const screen = src("components/coach/desktop/meal-plan-generator.tsx");
     expect(screen).toContain("None of the suggestions landed close enough to this meal's macros");

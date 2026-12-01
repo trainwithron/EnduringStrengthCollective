@@ -1,8 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { callClaude, extractJson } from "@/lib/anthropic-client";
+import { AiTruncatedError, callClaude, extractJson } from "@/lib/anthropic-client";
 import type { AiCallMeta } from "@/lib/ai-usage";
 import { verifyMealOptions, type RawMealOption, type VerifiedMealOption } from "@/lib/meal-option-verification";
 import { checkMealOptions } from "@/lib/meal-option-pipeline";
+import { KCAL_TOLERANCE_MIN, MACRO_TOLERANCE_MIN_G, MACRO_TOLERANCE_PCT, targetKcal, type MacroTargets, type OptionMacros } from "@/lib/meal-option-tolerance";
 import { rulesForPrompt } from "@/lib/plan-preference-check";
 import type { FoodRules } from "@/lib/allergen-check";
 import type { MealRecipeChoice } from "@/lib/meal-plan-assignment";
@@ -10,15 +11,25 @@ import type { MealRecipeChoice } from "@/lib/meal-plan-assignment";
 // The Nutrition Spot's one-meal suggestion, shared by the coach's planner (app/api/ai/generate-meal-plan) and the automatic allergy rebuild (app/api/nutrition/allergy-rebuild): the model is
 // told the client's rules and the meal's target, and NOTHING it returns is trusted as-is. Every option's lines are matched to real food data and recomputed (lib/meal-option-verification.ts),
 // then checked against the client's rules and the target (lib/meal-option-pipeline.ts). Throws what callClaude throws (not configured, the coach's AI budget or a limit reached).
-export const MEAL_SLOT_SYSTEM_PROMPT = `You are a nutrition coach building three real, appetizing meal options for one meal
+
+// How many options the model is asked for, and how many are shown (meal re-audit Dec 1, N3: asked for three, about one a request passed the macro check). The model writes five and
+// the best three that pass the food rules and the macro check are shown, closest to the target first. A retry after a cut-off answer asks for three (N4).
+export const MEAL_SLOT_ASK = 5;
+export const MEAL_SLOT_SHOW = 3;
+export const MEAL_SLOT_RETRY_ASK = 3;
+
+const COUNT_WORDS: Record<number, string> = { 3: "three", 4: "four", 5: "five" };
+
+export function mealSlotSystemPrompt(count: number): string {
+  const n = COUNT_WORDS[count] ?? String(count);
+  const shape = Array.from({ length: count }, () => `    { "recipeName": string, "ingredients": string[] }`).join(",\n");
+  return `You are a nutrition coach building ${n} real, appetizing meal options for one meal
 slot, each landing close to the same macro target. Respond with ONLY a JSON object shaped exactly like
 this, no other text and no markdown code fence:
 
 {
   "options": [
-    { "recipeName": string, "ingredients": string[] },
-    { "recipeName": string, "ingredients": string[] },
-    { "recipeName": string, "ingredients": string[] }
+${shape}
   ]
 }
 
@@ -38,8 +49,15 @@ Rules:
   a restricted or disliked ingredient.
 - Each ingredient line is plain text only — no HTML tags, no markdown, no asterisks.
 - Prefer favorite/requested foods when they're compatible with the targets and restrictions.
-- Make the three options genuinely different from each other — vary the main protein source, the carb
-  source, or the overall dish style — not three near-duplicates with minor amount tweaks.`;
+- Make the ${n} options genuinely different from each other — vary the main protein source, the carb
+  source, or the overall dish style — not ${n} near-duplicates with minor amount tweaks.`;
+}
+
+export const MEAL_SLOT_SYSTEM_PROMPT = mealSlotSystemPrompt(MEAL_SLOT_ASK);
+
+// The second ask after an answer was cut off at the token limit (meal re-audit Dec 1, N4: a vegan "Thai food" request ran to the limit in both runs). Fewer options and terse lines.
+export const SHORTER_RETRY_NOTE =
+  "Keep this answer short: exactly three options, 3 to 5 ingredient lines each, only the recipe name and the lines. Decide quickly, without long deliberation.";
 
 export class AiMealShapeError extends Error {}
 
@@ -55,9 +73,17 @@ export interface MealSlotRequest {
   rules: FoodRules | null;
   // True only when the client's date of birth on file says under 18. The age band is told to the model (never the date); nothing else about the request changes.
   youth?: boolean;
+  // One shorter retry when the answer is cut off at the token limit (default true). The allergy rebuild passes false: it runs inside a 120 s request and must reach its apply step.
+  retryShorter?: boolean;
+  // A time limit for the first ask (the allergy rebuild's remaining time). The planner's retry is always held to the time left in its own request.
+  timeoutMs?: number;
 }
 
 export const MEAL_SLOT_MAX_TOKENS = 8000;
+
+// The planner's route may run 300 s (maxDuration); the retry is given what is left of this, and is not tried at all with less than MEAL_SLOT_RETRY_MIN_MS left.
+export const MEAL_SLOT_RETRY_BUDGET_MS = 270_000;
+export const MEAL_SLOT_RETRY_MIN_MS = 30_000;
 
 // The age band line for a client under 18 (meal audit Nov 30, item 13). It asks for ordinary, filling meals for a growing athlete and rules out any diet or deficit framing; the
 // macro target itself is the coach's and is not changed here (the youth calorie rules live in lib/minor-safety.ts).
@@ -75,15 +101,64 @@ Dietary restrictions / dislikes: ${req.dietaryRestrictions || "none given"}
 Favorite foods / requests: ${req.favoriteFoods || "none given"}${rulesText ? `\n${rulesText}` : ""}${req.youth ? `\n${YOUTH_MEAL_LINE}` : ""}`;
 }
 
+// How far an option's real macros are from the target, each macro measured in units of its own tolerance (lib/meal-option-tolerance.ts), so a gram of fat and a gram of carbs
+// on a big target weigh the same as they do in the check. Smaller is closer.
+export function macroDistance(o: OptionMacros, t: MacroTargets): number {
+  const off = (actual: number, target: number, floor: number) => Math.abs(actual - target) / Math.max(target * MACRO_TOLERANCE_PCT, floor);
+  return (
+    off(o.totalProtein, t.proteinG, MACRO_TOLERANCE_MIN_G) +
+    off(o.totalCarbs, t.carbsG, MACRO_TOLERANCE_MIN_G) +
+    off(o.totalFat, t.fatG, MACRO_TOLERANCE_MIN_G) +
+    off(o.totalKcal, targetKcal(t), KCAL_TOLERANCE_MIN)
+  );
+}
+
+// The options shown: the closest to the target first, at most `count` (ties keep the model's order).
+export function bestOptions<T extends OptionMacros>(options: T[], target: MacroTargets, count: number = MEAL_SLOT_SHOW): T[] {
+  return options
+    .map((o, i) => ({ o, i, d: macroDistance(o, target) }))
+    .sort((a, b) => a.d - b.d || a.i - b.i)
+    .slice(0, count)
+    .map((x) => x.o);
+}
+
+// The model's answer. Room for its hidden thinking as well as the answer (meal audit Nov 30: at 2,048 tokens 80% of first calls were cut off before any text; a finished answer
+// used 1,700 to 2,900), and no doubling retry. An answer cut off at this size is a runaway (N4), so it is asked ONCE more for a shorter answer: three options, terse lines.
+// Ron's Oct 17 rule: the cut-off call was already logged as a use by callClaude (status "truncated"), and the retry is logged as its own; nothing here changes the usage or
+// credit accounting. A retry that is cut off too, runs out of time, or is refused by a limit, ends the request with that error. No retry when the caller turns it off
+// (req.retryShorter === false, the allergy rebuild) or when too little of the request's time is left.
+async function askModel(req: MealSlotRequest, userText: string): Promise<string> {
+  const started = Date.now();
+  try {
+    return await callClaude({
+      meta: req.meta,
+      system: MEAL_SLOT_SYSTEM_PROMPT,
+      userText,
+      maxTokens: MEAL_SLOT_MAX_TOKENS,
+      retryOnTruncation: false,
+      ...(req.timeoutMs ? { timeoutMs: req.timeoutMs } : {}),
+    });
+  } catch (err) {
+    if (!(err instanceof AiTruncatedError) || req.retryShorter === false) throw err;
+    const left = MEAL_SLOT_RETRY_BUDGET_MS - (Date.now() - started);
+    if (left < MEAL_SLOT_RETRY_MIN_MS) throw err;
+    return await callClaude({
+      meta: req.meta,
+      system: mealSlotSystemPrompt(MEAL_SLOT_RETRY_ASK),
+      userText: `${userText}\n${SHORTER_RETRY_NOTE}`,
+      maxTokens: MEAL_SLOT_MAX_TOKENS,
+      retryOnTruncation: false,
+      timeoutMs: left,
+    });
+  }
+}
+
 export async function suggestMealSlotOptions(
   supabase: SupabaseClient,
   req: MealSlotRequest
 ): Promise<{ options: VerifiedMealOption[]; droppedForPreferences: number; droppedForMacros: number }> {
   const userText = mealSlotUserText(req);
-
-  // Room for the model's hidden thinking as well as the ~400-token answer (meal audit Nov 30: at 2,048 tokens 80% of first calls were cut off before any text, and every request
-  // paid for a second call; a finished answer used 1,700 to 2,900). One call, no doubling retry: an answer cut off at this size is a runaway, and a retry would only double its cost.
-  const text = await callClaude({ meta: req.meta, system: MEAL_SLOT_SYSTEM_PROMPT, userText, maxTokens: MEAL_SLOT_MAX_TOKENS, retryOnTruncation: false });
+  const text = await askModel(req, userText);
   const parsed = JSON.parse(extractJson(text));
   const isValidOption = (o: unknown): o is RawMealOption => {
     const r = o as Record<string, unknown>;
@@ -92,8 +167,12 @@ export async function suggestMealSlotOptions(
   if (!Array.isArray(parsed?.options) || parsed.options.length === 0 || !parsed.options.every(isValidOption)) {
     throw new AiMealShapeError("AI response wasn't in the expected shape — try again.");
   }
-  const allVerified = await verifyMealOptions(supabase, parsed.options as RawMealOption[]);
-  return checkMealOptions(allVerified, req.rules, { proteinG: req.proteinTarget, carbsG: req.carbsTarget, fatG: req.fatTarget });
+  // At most the number asked for is checked (a model that writes more does not get more chances, or more food-data lookups).
+  const allVerified = await verifyMealOptions(supabase, (parsed.options as RawMealOption[]).slice(0, MEAL_SLOT_ASK));
+  const target = { proteinG: req.proteinTarget, carbsG: req.carbsTarget, fatG: req.fatTarget };
+  const checked = checkMealOptions(allVerified, req.rules, target);
+  // Every option that passed is safe and on target; the closest three of them are shown.
+  return { options: bestOptions(checked.options, target), droppedForPreferences: checked.droppedForPreferences, droppedForMacros: checked.droppedForMacros };
 }
 
 /** A verified AI option as it is saved in a plan (the same fields the coach's planner saves for an AI option). */

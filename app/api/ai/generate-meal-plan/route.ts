@@ -1,7 +1,7 @@
 import { safeErrorDetail } from "@/lib/safe-error";
 import { NextResponse } from "next/server";
 import { createServerClient } from "@/lib/supabase/server";
-import { isAiConfigured, AiNotConfiguredError } from "@/lib/anthropic-client";
+import { isAiConfigured, AiNotConfiguredError, AiTimeoutError, AiTruncatedError } from "@/lib/anthropic-client";
 import { AiRateLimitedError } from "@/lib/ai-usage";
 import { MEAL_SLOT_DELIVERED_FEATURE } from "@/lib/ai-refund-decision";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
@@ -27,6 +27,7 @@ import { athleteIsMinor } from "@/lib/youth-block";
 // shown with an unverified number. The prompt and the checks live in lib/ai-meal-slot.ts (the automatic allergy rebuild uses the same ones).
 
 const VALID_SLOTS = ["breakfast", "lunch", "dinner", "snack", "any"];
+const MEAL_SLOT_TOO_LONG = "These suggestions ran too long to finish. Try again, or shorten the restrictions and favorites.";
 const VALID_ARCHETYPES = ["omnivore", "vegetarian", "vegan", "carnivore", "keto", "paleo"];
 
 // AI generation can take well over the platform default; without this the request is cut off mid-way.
@@ -169,6 +170,10 @@ export async function POST(request: Request) {
     }
     if (err instanceof AiMealShapeError) {
       return NextResponse.json({ error: err.message }, { status: 502 });
+    }
+    // Both asks ran too long (the first, and the shorter retry in lib/ai-meal-slot.ts), or the retry ran out of the request's time. The planner falls back to library meals on any error.
+    if (err instanceof AiTruncatedError || err instanceof AiTimeoutError) {
+      return NextResponse.json({ error: MEAL_SLOT_TOO_LONG }, { status: 502 });
     }
     const message = safeErrorDetail(err);
     return NextResponse.json({ error: `Couldn't generate a suggestion: ${message}` }, { status: 502 });

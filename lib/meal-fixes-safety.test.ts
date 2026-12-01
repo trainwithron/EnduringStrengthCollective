@@ -455,7 +455,7 @@ describe("fix 13: the prompt is told the age band when under 18", () => {
     const rebuild = src("app/api/nutrition/allergy-rebuild/route.ts");
     expect(rebuild).toContain('import { athleteIsMinor } from "@/lib/youth-block";');
     expect(rebuild).toContain("athleteIsMinor(supabase, user.id).catch(() => false)");
-    expect(rebuild).toMatch(/rules,\s+youth: await isYouth\(\),\s+\}\);/);
+    expect(rebuild).toMatch(/rules,\s+youth: await isYouth\(\),\s+retryShorter: false,/);
     expect(rebuild).not.toMatch(/date_of_birth|birthday/);
   });
 });
@@ -504,7 +504,7 @@ describe("fix 6: the meal slot has room to finish", () => {
   it("asks for about 8,000 tokens in one call, with no doubling retry", () => {
     expect(MEAL_SLOT_MAX_TOKENS).toBe(8000);
     const slot = src("lib/ai-meal-slot.ts");
-    expect(slot).toContain("maxTokens: MEAL_SLOT_MAX_TOKENS, retryOnTruncation: false");
+    expect(slot).toMatch(/maxTokens: MEAL_SLOT_MAX_TOKENS,\s+retryOnTruncation: false,/);
     expect(slot).not.toContain("maxTokens: 2048");
   });
 });
