@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkLines } from "./allergen-check";
+import R7 from "./fixtures/gluten-review-r7.json";
 
 // Gluten-free follow-ups (Dec 1), from a probe of the gluten-free meal matcher. Each line is checked the way the meal pipeline checks it: "<line> (matched: <USDA food>)".
 // 1. a corn tortilla is safe in either word order, labelled or not (USDA writes "Tortilla, corn"); flour, wheat and mixed tortillas stay blocked
@@ -25,7 +26,6 @@ describe("1. corn tortillas", () => {
       "Tortillas, corn: 2",
       "Tortillas, corn: 2 (matched: Tortilla, corn)",
       "Tortilla (corn): 1 (matched: Tortillas, ready-to-bake or -fry, corn)",
-      "Tortillas (corn, 6 inch): 2 (matched: Tortilla, corn)",
       "Gluten-free corn tortillas: 2 (matched: Tortilla, corn)",
       "Corn tortillas (gluten-free): 2 (matched: Tortillas, ready-to-bake or -fry, corn)",
       "2 corn tortillas",
@@ -261,7 +261,9 @@ describe("8. shoyu and meatballs are gluten", () => {
       "Gluten-free meatballs (if available): 150g",
       "Gluten-free meatballs: 150g (matched: Meatballs, with breadcrumbs)",
     ]);
-    expectPass(["Gluten-free meatballs: 150g", "Meatballs (gluten-free): 150g", "Gluten-free spaghetti and gluten-free meatballs (matched: Pasta, gluten free)"]);
+    expectPass(["Gluten-free meatballs: 150g", "Meatballs (gluten-free): 150g", "Gluten-free spaghetti and gluten-free meatballs"]);
+    // (round 7 allowlist: "and" another food is no "with X" part, so the pasta record is not relaxed)
+    expectBlocked(["Gluten-free spaghetti and gluten-free meatballs (matched: Pasta, gluten free)"]);
   });
 });
 
@@ -269,10 +271,11 @@ describe("9. corn tortillas beside other mixed foods, and gluten-free sourdough 
   it("a mix word on another food does not void the corn tortilla", () => {
     expectPass([
       "Corn tortillas with mixed greens (matched: Tortilla, corn)",
+    ]);
+    // (round 7 allowlist: only a "with X" part is another food beside a relaxed food; any other word in the line means no relaxation)
+    expectBlocked([
       "Corn tortillas: 2. Mixed berries on the side (matched: Tortilla, corn)",
       "Corn tortillas and a mixed salad (matched: Tortillas, ready-to-bake or -fry, corn)",
-    ]);
-    expectBlocked([
       "Mixed corn tortillas: 2 (matched: Tortilla, corn)",
       "Corn tortilla blend: 2 (matched: Tortilla, corn)",
       "Corn tortillas (blend): 2 (matched: Tortilla, corn)",
@@ -547,12 +550,10 @@ const REVIEW_PASS: string[] = [
   "Tortillas,corn:2",
   "Tortilla(corn):1",
   "Corn tortillas: 2 (matched: Tortillas, corn, soft, enriched)",
-  "Corn tortillas (Mission soft): 2 (matched: Tortilla, corn)",
   "[soy] Corn tortillas (matched: Tortilla, corn)",
   "[soy] Gluten-free penne (matched: Pasta, gluten free)",
   "[wheat] Gluten-free penne (matched: Pasta, gluten free)",
   "[wheat] Gluten-free English muffin (matched: Muffin, English)",
-  "GF penne (Barilla) (matched: Pasta, gluten free)",
   "G.F. penne (matched: Pasta, gluten free)",
   "GLUTEN FREE PENNE (matched: PASTA, GLUTEN FREE)",
   "Gluten‐free penne (matched: Pasta, gluten free)",
@@ -564,7 +565,6 @@ const REVIEW_PASS: string[] = [
   "Gluten-free orzo (matched: Pasta, gluten free)",
   "Gluten-free spaghetti with GF meatballs (matched: Pasta, gluten free)",
   "Gluten-free spaghetti (matched: Spaghetti, gluten free)",
-  "Gluten-free macaroni and cheese (matched: Pasta, gluten free)",
   "English muffin, gluten-free (matched: Muffin, English)",
   "Gluten-free blueberry muffin (matched: Muffin, English)",
   "Gluten-free muffin (matched: Muffin, English)",
@@ -572,19 +572,14 @@ const REVIEW_PASS: string[] = [
   "Gluten-free wraps: 2 (matched: Sandwich wrap, NFS)",
   "Gluten-free wrap with turkey (matched: Sandwich wrap, NFS)",
   "Gluten-free sourdough breads (matched: Breads, gluten free)",
-  "Gluten-free sourdough bread (matched: Bread, gluten-free, multigrain)",
   "Sourdough bread, gluten-free (matched: Bread, gluten free)",
   "GF sourdough bread: 2 slices (matched: Bread, gluten-free)",
-  "Gluten-free burger bun (matched: Roll, gluten free, sweet)",
-  "Gluten-free burger bun (matched: Roll, gluten free, cinnamon)",
-  "Gluten-free burger bun (matched: Rolls, gluten-free, hamburger)",
   "Gluten-free burger buns: 2 (matched: Roll, gluten free)",
   "Gluten-free sushi roll (matched: Roll, gluten free)",
   "Gluten-free kaiser roll (matched: Roll, gluten free)",
   "Gluten-free bread roll (matched: Roll, gluten free)",
   "Gluten-free hot dog buns (matched: Rolls, gluten free)",
   "Gluten-free bun with turkey burger (matched: Roll, gluten free)",
-  "Turkey burger on a gluten-free bun (matched: Roll, gluten free)",
   "Gluten-free oats: 40g",
   "[soy] Corn tortillas: 2 (matched: Tortilla, corn)",
   "[egg] Gluten-free English muffin (matched: Muffin, English)",
@@ -595,7 +590,6 @@ const REVIEW_PASS: string[] = [
   "Corn tortillas: 2 (matched: Taco shells, baked)",
   "Corn tortillas with a side of mixed nuts (matched: Tortilla, corn)",
   "Fish tacos on corn tortillas (matched: Fish, tilapia)",
-  "Fish tacos (2 corn tortillas) (matched: Tortilla, corn)",
 ];
 const REVIEW_BLOCK: string[] = [
   "Corn tortillas and flour tortillas (matched: Tortilla, corn)",
@@ -648,6 +642,7 @@ const REVIEW_BLOCK: string[] = [
   "Corn tortilla wrap (matched: Tortilla, corn)",
   "Corn tortillas with wheat-free mix (matched: Tortilla, corn)",
   "Corn tortillas and a flour-free mix (matched: Tortilla, corn)",
+  "Corn tortillas (Mission soft): 2 (matched: Tortilla, corn)",
   "Tamari or regular (matched: Soy sauce made from soy (tamari))",
   "Tamari (or regular soy): 15g (matched: Soy sauce made from soy (tamari))",
   "Tamari or light soy: 15g (matched: Soy sauce made from soy (tamari))",
@@ -704,6 +699,7 @@ const REVIEW_BLOCK: string[] = [
   "GF penne with regular (matched: Pasta, gluten free)",
   "GF penne (or any shape) (matched: Pasta, gluten free)",
   "GF penne (any brand) (matched: Pasta, gluten free)",
+  "GF penne (Barilla) (matched: Pasta, gluten free)",
   "G-F penne (matched: Pasta, gluten free)",
   "Glutenfree penne (matched: Pasta, gluten free)",
   "Gluten free: penne (matched: Pasta, gluten free)",
@@ -720,6 +716,7 @@ const REVIEW_BLOCK: string[] = [
   "Gluten-free penne with turkey meatballs (matched: Pasta, gluten free)",
   "Gluten-free penne, spaghetti (matched: Pasta, gluten free)",
   "Gluten-free spaghetti (matched: Spaghetti, with meatballs, gluten free)",
+  "Gluten-free macaroni and cheese (matched: Pasta, gluten free)",
   "Gluten-free mac and cheese (matched: Pasta, gluten free)",
   "Gluten-free spaghetti (matched: Pasta with sauce, gluten free pasta, with breadcrumbs)",
   "Gluten-free English muffin (matched: Muffin, English, raisin-cinnamon)",
@@ -761,6 +758,7 @@ const REVIEW_BLOCK: string[] = [
   "Gluten-free sourdough bread and a bagel (matched: Bread, gluten free)",
   "Gluten-free sourdough bread (matched: Bread, gluten free and bread, white)",
   "Gluten-free sourdough bread (matched: Bread, gluten-free, white, and bread, sourdough)",
+  "Gluten-free sourdough bread (matched: Bread, gluten-free, multigrain)",
   "Gluten-free rye sourdough bread (matched: Bread, gluten free)",
   "Gluten-free spelt sourdough bread (matched: Bread, gluten free)",
   "Gluten-free sourdough bread with garlic bread (matched: Bread, gluten free)",
@@ -774,6 +772,9 @@ const REVIEW_BLOCK: string[] = [
   "Gluten-free burger bun (matched: Roll, gluten free, (not certified))",
   "Gluten-free burger bun (matched: Roll, gluten free, wheat-free)",
   "Gluten-free burger bun (matched: Roll, gluten free, and roll, white)",
+  "Gluten-free burger bun (matched: Roll, gluten free, sweet)",
+  "Gluten-free burger bun (matched: Roll, gluten free, cinnamon)",
+  "Gluten-free burger bun (matched: Rolls, gluten-free, hamburger)",
   "Gluten-free burger bun or regular (matched: Roll, gluten free)",
   "Gluten-free burger bun (any) (matched: Roll, gluten free)",
   "Gluten-free burger bun and a dinner roll (matched: Roll, gluten free)",
@@ -786,6 +787,7 @@ const REVIEW_BLOCK: string[] = [
   "Gluten-free egg roll (matched: Roll, gluten free)",
   "Gluten-free hoagie roll (matched: Roll, gluten free)",
   "Gluten-free bun (matched: Roll, gluten free, wheat starch)",
+  "Turkey burger on a gluten-free bun (matched: Roll, gluten free)",
   "Turkey burger on a bun (matched: Roll, gluten free)",
   "Bagel: 80g",
   "Bread: 60g",
@@ -853,6 +855,7 @@ const REVIEW_BLOCK: string[] = [
   "Corn tortilla quesadilla (matched: Tortilla, corn)",
   "Corn tortillas, no flour (matched: Tortilla, corn)",
   "Corn tortillas, not flour (matched: Tortilla, corn)",
+  "Fish tacos (2 corn tortillas) (matched: Tortilla, corn)",
   "Tacos (matched: Tortilla, corn)",
   "Tacos with corn tortillas or flour (matched: Tortilla, corn)",
   "Corn tortillas: 2 or flour tortillas (matched: Tortilla, corn)",
@@ -1060,5 +1063,110 @@ describe("14. tamari is gluten unless a gluten-free label sits on it", () => {
   it("a labelled soy sauce matched to plain soy sauce still passes through the same-food cover; matched to tamari it does not", () => {
     expectPass(["GF soy sauce: 15g (matched: Soy sauce)", "Gluten-free soy sauce: 15g (matched: Soy sauce)"]);
     expectBlocked([`Gluten-free soy sauce: 15g ${T}`, `Gluten-free tamari: 15g (matched: Soy sauce made from soy and wheat (shoyu))`]);
+  });
+});
+
+
+// Round 7 (adversarial re-review of d89329aa, NOT READY): the gate is an ALLOWLIST. A relaxed line holds only the label, the food's own words, an amount, a few harmless
+// descriptors and a separate "with X" part; a relaxed record holds only its food words, "gluten free" and plain USDA descriptors. Every input of in5-in7 is a fixture
+// (lib/fixtures/gluten-review-r7.json, with the verdict reviewed by hand; in6 runs the earlier inputs for every other allergen).
+describe("15. the allowlist gate: the reviewer's in5-in7 inputs and the listed lines", () => {
+  const ALLERGY = /^\[(wheat or gluten|wheat|soy|peanut|dairy|egg|sesame|fish|shellfish|tree nut)\]\s*(.*)$/;
+  const verdict = (raw: string) => {
+    const m = ALLERGY.exec(raw);
+    return checkLines([m ? m[2] : raw], { allergies: [m ? m[1] : "wheat or gluten"] }).length > 0;
+  };
+  it(`${R7.block.length} inputs are blocked`, () => {
+    for (const l of R7.block) expect(verdict(l), `should be blocked: ${l}`).toBe(true);
+  });
+  it(`${R7.pass.length} inputs pass`, () => {
+    for (const l of R7.pass) expect(verdict(l), `should pass: ${l}`).toBe(false);
+  });
+  it("(1) a relaxed line holds only allowlisted words: every other word means no relaxation", () => {
+    for (const extra of ["classic", "traditional", "plain", "pantry", "Barilla", "when you can", "what you have", "on hand", "multigrain", "store brand", "for the kids"]) {
+      expectBlocked([
+        `Gluten-free penne (${extra}) (matched: Pasta, gluten free)`,
+        `Gluten-free burger bun (${extra}) (matched: Roll, gluten free)`,
+        `Gluten-free English muffin (${extra}) (matched: Muffin, English)`,
+        `Gluten-free sourdough bread (${extra}) (matched: Bread, gluten free)`,
+        `Corn tortillas (${extra}): 2 (matched: Tortilla, corn)`,
+        `Gluten-free tamari (${extra}): 15g (matched: Soy sauce made from soy (tamari))`,
+      ]);
+    }
+    for (const extra of ["dual grain", "fifty-fifty", "60-40", "combination", "part corn", "mixtos", "Mission Super Soft"]) expectBlocked([`Corn tortillas (${extra}): 2 (matched: Tortilla, corn)`]);
+    expectPass([
+      "Gluten-free penne (cooked): 150g (matched: Pasta, gluten free)",
+      "Gluten-free penne (with pesto) (matched: Pasta, gluten free)",
+      "Gluten-free wrap (large) (matched: Sandwich wrap, NFS)",
+      "Corn tortillas (6-inch, soft): 2 (matched: Tortilla, corn)",
+      "Gluten-free burger buns, toasted: 2 (matched: Roll, gluten free)",
+    ]);
+  });
+  it("(2) a relaxed record holds only its food words, gluten free and plain USDA descriptors", () => {
+    for (const extra of ["gluten free-ish", "gluten free option", "gluten free alternative", "gluten free claim", "gluten free, cross-contact possible", "gluten free, shared facility",
+      "gluten free, made on shared lines", "gluten free, lookalike", "gluten free inspired", "gluten free version", "gluten free (except)", "gluten free style", "gluten free type",
+      "gluten free, may contain wheat", "not gluten free", "gluten free, multigrain", "gluten free, sweet"]) {
+      expectBlocked([
+        `Gluten-free penne (matched: Pasta, ${extra})`,
+        `Gluten-free burger bun (matched: Roll, ${extra})`,
+        `Gluten-free sourdough bread (matched: Bread, ${extra})`,
+        `Gluten-free udon (matched: Noodles, udon, ${extra})`,
+      ]);
+    }
+    expectPass([
+      "Gluten-free penne (matched: Pasta, gluten-free, corn, dry)",
+      "Gluten-free penne (matched: Pasta, gluten free, brown rice, cooked)",
+      "Gluten-free udon (matched: Noodles, udon, gluten free)",
+      "Gluten-free ramen (matched: Ramen noodles, gluten free)",
+      "Gluten-free soba noodles (matched: Noodles, soba, gluten free)",
+      "Gluten-free soba noodles (matched: Soba noodles, gluten free)",
+      "Gluten-free soba (matched: Noodles, soba, gluten free)",
+    ]);
+  });
+  it("H1: no soy rides along with a relaxation; light, dark and bare condiment soy are soy sauce", () => {
+    expectBlocked([
+      "Gluten-free tamari, soy: 15g (matched: Soy sauce made from soy (tamari))",
+      "Gluten-free tamari soy: 15g (matched: Soy sauce made from soy (tamari))",
+      "Soy, gluten-free tamari: 15g (matched: Soy sauce made from soy (tamari))",
+      "Gluten-free tamari and soy: 15g",
+      "Gluten-free tamari (light soy): 15g (matched: Soy sauce made from soy (tamari))",
+      "Gluten-free tamari (dark soy): 15g (matched: Soy sauce made from soy (tamari))",
+      "Gluten-free ramen with soy (matched: Ramen noodles, gluten free)",
+      "Light soy: 1 tbsp",
+      "Dark soy: 1 tbsp",
+    ]);
+    // soy the food is not soy sauce
+    expectPass(["Soy milk: 250ml", "Tofu (firm): 100g", "Edamame: 100g"]);
+  });
+  it("H3: '&' and '+' join two foods, never the safe phrase 'corn flour'", () => {
+    expectBlocked([
+      "Corn tortillas (white corn & flour): 2 (matched: Tortilla, corn)",
+      "Corn tortillas (corn + flour): 2 (matched: Tortilla, corn)",
+      "Corn tortillas (white corn & flour): 2",
+      "Corn tortillas (masa & flour): 2 (matched: Tortilla, corn)",
+      "Corn & flour tortillas: 2",
+    ]);
+  });
+  it("M3: the word-order rewrite needs ': <amount>' or the end of the line after 'corn'", () => {
+    expectBlocked(["Tortillas, corn 1 cup, black beans 100g", "Tortillas, corn 2, beans 100g", "Tortillas, corn: 2, beans, salsa", "Tortillas (corn, 6 inch): 2 (matched: Tortilla, corn)"]);
+    expectPass(["Tortillas, corn: 2", "Tortillas, corn", "Tortilla (corn): 1", "2 Tortillas, corn: 2"]);
+  });
+  it("LOW: a duplicate record word is read; NIT: 'Tamari GF', 'Tamari gluten free', 'Tamari [gluten-free]' are closing labels", () => {
+    expectBlocked(["Corn tortillas (matched: Tortilla, corn, tortilla)", "Corn tortillas (matched: Tortilla, corn, plain, tortilla)", "Gluten-free penne (matched: Pasta, gluten free, pastas)"]);
+    expectPass([
+      "Tamari GF (matched: Soy sauce made from soy (tamari))",
+      "Tamari gluten free (matched: Soy sauce made from soy (tamari))",
+      "Tamari [gluten-free]: 15g (matched: Soy sauce made from soy (tamari))",
+      "Tamari sauce GF: 15g",
+    ]);
+  });
+  it("the hedge phrases block an unmatched line too", () => {
+    expectBlocked([
+      "Gluten-free penne (when on hand)",
+      "Gluten-free penne (what you have)",
+      "Gluten-free penne (when you can)",
+      "Gluten-free oats (if you can find them): 40g",
+      "Gluten-free bread (whatever's on hand): 60g",
+    ]);
   });
 });

@@ -384,18 +384,26 @@ function rewriteGluten(own: string): string {
   let t = own.normalize("NFD").replace(/[̀-ͯ]/g, "");
   t = t.replace(/\bporridge\s*\(\s*(rice|quinoa|millet|buckwheat|amaranth|chia|corn|teff|sorghum)(?:[\s-]*based)?\s*\)/gi, "$1 porridge");
   t = t.replace(/\bgroats?\s*\(\s*(buckwheat|kasha)\s*\)/gi, "$1 groats");
-  // "Tortillas, corn" and "Tortilla (corn)" are corn tortillas, the order USDA writes them in. Only when the tortilla starts the line (after an amount) and "corn" ENDS the food:
-  // the end of the line, a closing bracket, a colon and an amount, or an amount ("Tortillas (corn, 6 inch)"). "Tortillas, corn, beans, salsa", "Tortillas (corn, or regular)",
-  // "Tortillas, corn (half & half)" and "Tacos: chicken, tortillas, corn: 2" stay tortillas. (Linear: anchored at the start, no nested scan.)
+  // "&" and "+" are "and": "corn & flour" is corn and flour, never the safe phrase "corn flour"
+  t = t.replace(/\s*[&+]\s*/g, " and ");
   // "Tamari (gluten-free soy sauce)" names the tamari itself as gluten-free soy sauce: a closing label on the tamari ("Tamari (gluten-free)")
   t = t.replace(/\btamari\s*\(\s*((?:certified\s+)?(?:gluten[\s\-‐-―]*free|gf))\s+soy\s+sauce\s*\)/gi, "tamari ($1)");
   // and "Gluten-free soy sauce (tamari)" names the gluten-free soy sauce as tamari: a front label on the tamari
   t = t.replace(/((?:\bcertified\s+)?(?:\bgluten[\s\-‐-―]*free|\bgf))\s+soy\s+sauce\s*\(\s*tamari\s*\)/gi, "$1 tamari");
-  const CORN_ENDS =String.raw`(?=\s*(?:$|:\s*\d|\d))`;
+  // "Tamari GF", "Tamari gluten free", "Tamari [gluten-free]", "Tamari sauce GF": a closing label, the same as "Tamari (gluten-free)"
+  t = t.replace(/\btamari(\s+sauce)?\s*\[?\s*((?:certified\s+)?(?:gluten[\s\-‐-―]*free|gf))\s*\]?(?=\s*(?:$|[:,;.]))/gi, "tamari$1 ($2)");
+  // soy as a condiment ("light soy", "dark soy", "with soy", "tamari, soy", "tamari soy"): soy sauce, which is gluten. Soy as a food ("soy milk", "soy yogurt") is not.
+  t = t.replace(/\b(?:light|dark)\s+soy\b(?!\s+(?:milk|yogurt|yoghurt|protein|beans?|nuts?|flour|lecithin|curls|chunks|mince|crumbles?|sauce))/gi, " soysauce ");
+  // (bare "soy" ending a food only beside tamari, or after "with": "Soy" alone, "soy-free" and "Tofu (soy)" are the bean, not a condiment)
+  const BARE_SOY = /\bsoy\b(?=\s*(?:$|[,;:)\].!]|\s(?:and|or|with)\b))/gi;
+  if (/\btamari\b/i.test(t)) t = t.replace(BARE_SOY, "soysauce");
+  t = t.replace(/\bwith\s+soy\b(?=\s*(?:$|[,;:)\].!]|\s(?:and|or)\b))/gi, "with soysauce");
+  // "Tortillas, corn" and "Tortilla (corn)" are corn tortillas, the order USDA writes them in. Only when the tortilla starts the line (after an amount) and "corn" ENDS the food:
+  // a closing bracket, or the end of the line or a colon and an amount after "Tortillas, corn". "Tortillas, corn, beans, salsa", "Tortillas (corn, or regular)", "Tortillas, corn
+  // 1 cup, black beans" and "Tacos: chicken, tortillas, corn: 2" stay tortillas. (Linear: anchored at the start, no nested scan.)
   t = t
     .replace(/^(\s*(?:\d+\s*)?)(tortillas?)\s*\(\s*corn\s*\)/i, "$1corn $2")
-    .replace(/^(\s*(?:\d+\s*)?)(tortillas?)\s*\(\s*corn\s*,\s*(?=\d)/i, "$1corn $2 (")
-    .replace(new RegExp(String.raw`^(\s*(?:\d+\s*)?)(tortillas?)\s*,\s*corn${CORN_ENDS}`, "i"), "$1corn $2");
+    .replace(/^(\s*(?:\d+\s*)?)(tortillas?)\s*,\s*corn(?=\s*(?:$|:\s*\d))/i, "$1corn $2");
   if (/rice cakes?/i.test(t)) t = t.replace(/\b\d+\s*cakes?(?:\s*\(s\))?/gi, " ");
   // "crumble" the verb on a food that is not gluten ("Crumble the tofu", "Crumble and pan-sear", "pan-crumble tempeh", "crumble the feta") is no crumble topping (read before the
   // line is split into parts). Any other "crumble" stays a crumble ("Peach crumble the size of a fist", "Crumble it in").
@@ -448,7 +456,8 @@ for (const w of DOUBT_WORDS) STRICT_HEDGE_WORDS.add(w);
 for (const w of ["almost", "nearly", "sorta", "kinda", "pseudo", "faux", "marketed", "apparently", "reportedly", "presumably", "typically", "usual", "everyday", "except", "allegedly"]) {
   STRICT_HEDGE_WORDS.add(w);
 }
-const STRICT_HEDGE_PHRASES = / (?:where possible|when possible|will do|cross contact|look for|also good|is good|are good|if possible|works too|in a pinch|see note|see below|so called)(?= )/;
+const STRICT_HEDGE_PHRASES =
+  / (?:where possible|when possible|will do|cross contact|look for|also good|is good|are good|if possible|works too|in a pinch|see note|see below|so called|when you can|if you can|you can find|what you have|whatever you have|whichever you have|you have|on hand|in the pantry|hard to find|can find|if needed|in place of|of choice|your pick|your choice|favorite brand|vs|versus|etc)(?= )/;
 // Words that hedge only when they sit on a gluten food, an oat word or the label ("regular oats", "not gluten-free", "check the label", "any oats"), or stand alone as a choice
 // ("(not really)"): "with regular milk", "any nut butter", "not too dark", "no crust" and "check sodium" are about something else.
 const SCOPED_HEDGE_WORDS = new Set(["regular", "standard", "any", "not", "no", "non", "without", "check"]);
@@ -574,20 +583,34 @@ const CORN_TORTILLA_MATCH = new Set(["tortilla", "tortillas", "corn", "without",
 const PLAIN_MUFFIN_MATCH = new Set(["plain", "enriched", "unenriched", "toasted", "untoasted", "nfs", "white", "commercially", "prepared"]);
 const PLAIN_WRAP_MATCH = new Set(["nfs", "plain"]);
 
-// THE RELAXATION GATE (adversarial review of 145011ee, Dec 1). Every relaxation (a corn tortilla, tamari, and each record-side "same food" rule) goes through it:
-//   (i) the line is not voided (strictLabelsVoided) and names no choice, hedge or "X-free" on the food ("or", "/", "any", "sub", "else", "whatever", "store-bought", "if
-//       available", "optional", "not", "-free" other than the gluten-free label itself, "style", "type", "kind", "regular" ...);
+// THE RELAXATION GATE (adversarial reviews of 145011ee and d89329aa, Dec 1). Every relaxation (a corn tortilla, tamari, and each record-side "same food" rule) goes through it,
+// and since round 7 it is an ALLOWLIST, not a list of bad words:
+//   (i) the line is not voided (strictLabelsVoided, relaxGate), and its relaxed part (the line before any "with": a "with X" part is a food of its own, read on its own) holds
+//       ONLY the gluten-free label, the relaxed food's own words, an amount, and a few harmless descriptors (lineAllowlisted). Any other word ("classic", "pantry", a brand,
+//       "multigrain", "60 40", "part corn", "soy") means no relaxation.
 //   (ii) the relaxed food is its part's sole food (checked where the parts are read, glutenWords);
-//   (iii) a record-side relaxation also needs the record itself to read gluten-free (recordReadsGf) where the rule says so.
+//   (iii) a record-side relaxation also needs the record to hold ONLY its food words, "gluten free" and plain USDA descriptors (recordReadsGf).
 // Over-blocking an odd phrasing is acceptable; missing one is not.
 const GATE_WORDS = new Set([
   "or", "any", "anything", "sub", "subs", "substitute", "substituted", "else", "whatever", "store", "bought", "storebought", "if", "available", "unavailable", "optional",
   "optionally", "not", "non", "free", "style", "type", "kind", "regular", "standard", "normal", "instead", "alternative", "alternatively", "either", "similar", "like",
 ]);
-function relaxGate(own: string): boolean {
-  if (/[/\\]/.test(own) || strictLabelsVoided(own)) return false;
+function relaxGate(own: string, voided = strictLabelsVoided(own)): boolean {
+  if (voided || /[/\\]/.test(own)) return false;
   const n = normalizeText(own).replace(/ (?:certified gluten free|gluten free|gf)(?= )/g, " ");
   return !n.trim().split(" ").some((w) => GATE_WORDS.has(w));
+}
+// The only words besides the label, the food and an amount that a relaxed part may hold.
+const HARMLESS_WORDS = new Set([
+  "cooked", "uncooked", "dry", "raw", "warmed", "toasted", "heated", "split", "sliced", "whole", "small", "medium", "large", "mini", "thin", "thick", "white", "yellow", "blue",
+  "soft", "inch", "inches", "a", "an",
+]);
+function lineAllowlisted(own: string, food: RegExp): boolean {
+  // a ratio or a share is no amount ("60-40", "50/50", "50% corn", "1 to 1")
+  if (/\d\s*(?:[-–—/:%]|\bto\b)\s*\d|\d\s*%/.test(own.replace(/:\s*(?=\d)/g, " "))) return false;
+  const n = normalizeText(own).replace(/ (?:certified gluten free|gluten free|gf)(?= )/g, " ").replace(/ +/g, " ");
+  const ws = n.split(/ with (?=[a-z0-9])/)[0].trim().split(" ").filter(Boolean);
+  return ws.some((w) => food.test(w)) && ws.every((w) => food.test(w) || HARMLESS_WORDS.has(w) || isAmountWord(w));
 }
 // A mix word in the same food as the tortilla ("Mixed corn tortillas", "Corn tortilla blend", "Corn tortillas (half and half)", "or mixed"). A food joined on with "with", "and"
 // and the like is another food ("Corn tortillas with mixed greens"); "or" does not split (it is a choice of the same food).
@@ -596,82 +619,120 @@ const cornTortillaMixed = (own: string) =>
   normalizeText(own.replace(/[;.!\n]/g, " zzsepzz "))
     .split(/ (?:with|and|plus|on|over|topped|served|alongside|zzsepzz)(?= )/)
     .some((seg) => / tortillas? /.test(` ${seg} `) && TORTILLA_MIX.test(` ${seg} `));
-// A corn tortilla may be read as safe (the safe phrase, and the record): the line passes the gate and names no mix.
-const cornTortillaOk = (own: string) => relaxGate(own) && !cornTortillaMixed(own);
-// Does the matched record itself read gluten-free? "Not gluten free pasta", "Non-gluten-free", "gluten free style / type", "(not certified)", "may contain traces", "no", "without"
-// and "regular" all say no.
-const RECORD_NOT_GF = new Set(["not", "non", "no", "without", "style", "type", "may", "contain", "contains", "trace", "traces", "regular", "uncertified", "imitation", "like"]);
-function recordReadsGf(record: string): boolean {
+// A corn tortilla may be read as safe (the safe phrase, and the record): the line passes the gate, names no mix, and its corn tortilla part holds only allowlisted words.
+const CORN_TORTILLA_WORDS = /^(?:corn|tortillas?)$/;
+const cornTortillaOk = (own: string, gate: boolean) => gate && !cornTortillaMixed(own) && lineAllowlisted(own, CORN_TORTILLA_WORDS);
+// The safe phrase on the line's own words (no record): the same gate, with the allowlist read on each food the line joins on ("Shrimp tacos on corn tortillas" names two foods;
+// "Corn tortillas (multigrain)" names one, with an extra word).
+const cornSafePhraseOk = (own: string, gate: boolean) =>
+  gate &&
+  !cornTortillaMixed(own) &&
+  normalizeText(own.replace(/[;.!\n]/g, " zzsepzz "))
+    .split(/ (?:with|and|on|over|topped|served|alongside|plus|in|zzsepzz)(?= )/)
+    .filter((seg) => / corn tortillas? /.test(` ${seg} `))
+    .every((seg) => lineAllowlisted(seg, CORN_TORTILLA_WORDS));
+// Does the matched record itself read gluten-free? Only its food words, "gluten free" and plain USDA descriptors may stand in it ("Pasta, gluten free", "Pasta, gluten-free, corn,
+// dry"); "not", "style", "option", "claim", "shared facility", "may contain", "-ish" or any other word means no.
+const RECORD_PLAIN_WORDS = new Set(["gluten", "free", "cooked", "dry", "enriched", "unenriched", "plain", "corn", "rice", "brown", "quinoa", "ready", "to", "bake", "or", "fry", "nfs",
+  "prepared", "without", "added", "salt"]);
+function recordReadsGf(record: string, food: RegExp): boolean {
   const n = normalizeText(record);
-  return / gluten free /.test(n) && !n.trim().split(" ").some((w) => RECORD_NOT_GF.has(w));
+  if (!/ gluten free /.test(n)) return false;
+  return n.trim().split(" ").filter(Boolean).every((w) => food.test(w) || RECORD_PLAIN_WORDS.has(w));
 }
 // Removes ONE occurrence of a word or phrase from normalized text (a record-side relaxation covers one food, never every copy: "Pasta, gluten free, and pasta, enriched").
 const removeOnce = (text: string, re: RegExp) => text.replace(new RegExp(re.source), " ");
 interface Relax {
-  // the line passes the gate (i)
-  gate: boolean;
+  // the line's relaxed part holds only the food's words (food), the label, an amount and harmless descriptors, and the line passes relaxGate (i)
+  lineOk: (food: RegExp) => boolean;
   // the labelled words whose part has no other food (ii)
   sole: string[];
-  // a corn tortilla is its part's sole food, and the line passes the corn tortilla gate
+  // the line's corn tortilla passes cornTortillaOk and is its part's sole food
   cornTortilla: boolean;
-  // the line is pure tamari ("Tamari", "Gluten-free tamari sauce"), and passes the gate
+  // the line is gluten-free labelled tamari alone, through the gate
   tamari: boolean;
 }
 // Pasta shapes: a gluten-free label on one covers the word "pasta" in a matched record that reads gluten-free itself ("Pasta, gluten free", "Pasta, gluten-free, corn, dry").
 const PASTA_SHAPE = /^(?:spaghetti|penne|fusilli|rotini|macaroni|elbow|elbow macaroni|linguine|fettuccine|rigatoni|farfalle|ziti|orzo)(?:s|es)?(?: pasta(?:s|es)?)?$/;
+const PASTA_WORDS = /^(?:spaghetti|penne|fusilli|rotini|macaroni|elbows?|linguine|fettuccine|rigatoni|farfalle|ziti|orzo|pastas?)$/;
+const BUN_WORDS = /^(?:burger|hamburger|hot|dog|buns?|rolls?|dinner|bread)$/;
+const NOODLE_WORDS = /^(?:soba|udon|ramen|somen|noodles?)$/;
 // Breads named for a wheat (or rye) bread: a record that names one is that bread unless it reads gluten-free itself.
 const NAMED_WHEAT_BREAD =
   /(?:^| )(?:sourdough|challah|brioche|matz(?:o|oh|ah|a)|panettone|focaccia|ciabatta|naan|pita|baguette|croissant|pumpernickel|lavash|paratha|bialy|stollen|chapati|roti)(?:s|es)?(?: |$)/;
 function matchedForGluten(matched: string, covered: string[], relax: Relax): string {
   let text = normalizeText(matched.replace(/\(\s*matched\s*:/i, " "));
-  // the corn tortilla the line names, as its part's sole food, matched to USDA's corn tortilla (labelled or not): the gate, then an allowlist record
+  const record = text;
+  // the corn tortilla the line names, as its part's sole food, matched to USDA's corn tortilla (labelled or not): the gate, then an allowlist record with ONE tortilla in it
   if (relax.cornTortilla) {
     const words = text.replace(/ ready to bake or fry /g, " ").trim().split(" ").filter(Boolean);
-    if (words.includes("corn") && words.every((w) => CORN_TORTILLA_MATCH.has(w))) text = removeOnce(text, / tortillas?(?= )/);
+    if (words.includes("corn") && words.every((w) => CORN_TORTILLA_MATCH.has(w)) && words.filter((w) => /^tortillas?$/.test(w)).length === 1) text = removeOnce(text, / tortillas?(?= )/);
   }
-  // a pure tamari line matched to USDA's wheat-free tamari ("Soy sauce made from soy (tamari)"); "Soy sauce made from soy and wheat (shoyu)" is read in full
+  // a gluten-free labelled tamari line matched to USDA's wheat-free tamari ("Soy sauce made from soy (tamari)"); "Soy sauce made from soy and wheat (shoyu)" is read in full
   const tamariRecord = / soy sauce made from soy tamari /.test(text);
   if (relax.tamari && tamariRecord) text = removeOnce(text, / soy sauce made from soy tamari(?= )/);
   if (covered.length === 0) return text;
   const oats = covered.some((w) => /^oat/.test(w) || /oats?$/.test(w) || / oat/.test(w));
   const plainOats = text.trim().split(" ").filter(Boolean).every((w) => PLAIN_OAT_MATCH.has(w) || /^\d+$/.test(w));
   if (oats) return plainOats ? " " : text;
-  const sole = relax.gate ? relax.sole : [];
+  const sole = relax.sole;
   // the same foods as USDA names them: a labelled English muffin is a PLAIN "Muffin, English" record, and a labelled wrap is a plain "Sandwich wrap" record (that exact phrase
   // only; a grain, flavour or filling in the record, or any other dish record, is read in full)
-  if (sole.some((w) => /^english muffins?$/.test(w)) && / muffins? english /.test(text)) {
+  if (sole.some((w) => /^english muffins?$/.test(w)) && relax.lineOk(/^(?:english|muffins?)$/) && / muffins? english /.test(text)) {
     const rest = removeOnce(text, / muffins? english(?= )/);
     if (rest.trim().split(" ").filter(Boolean).every((w) => PLAIN_MUFFIN_MATCH.has(w))) text = rest;
   }
-  if (sole.some((w) => /^wraps?$/.test(w)) && / sandwich wraps? /.test(text)) {
+  if (sole.some((w) => /^wraps?$/.test(w)) && relax.lineOk(/^wraps?$/) && / sandwich wraps? /.test(text)) {
     const rest = removeOnce(text, / sandwich wraps?(?= )/);
     if (rest.trim().split(" ").filter(Boolean).every((w) => PLAIN_WRAP_MATCH.has(w))) text = rest;
   }
-  // A wheat bread by name in the record (sourdough, challah, brioche, naan ...) is the regular bread unless the record itself reads gluten-free: the label on the line does not
-  // cover it ("Gluten-free naan (matched: Naan)" is blocked; "Gluten-free sourdough (matched: Sourdough, gluten free)" passes).
-  const recordGf = recordReadsGf(text);
   // Wheat noodles by name in the record (soba, udon, ramen, somen, lo mein, chow mein, egg noodles, "Noodles, egg") make it the regular noodle unless it reads gluten-free: the
   // record is read in full ("Gluten-free noodles (matched: Noodles, japanese, soba, cooked)" is blocked; "Rice noodles" is a safe phrase and passes).
-  if (!recordGf && / (?:soba|udon|ramen|somen|lo mein|chow mein|egg noodles?|noodles? egg) /.test(text)) return text;
-  // the line's own labelled soy sauce is no tamari: a tamari record is relaxed only by a line that says tamari (above)
-  for (const w of covered.filter((x) => (recordGf || !NAMED_WHEAT_BREAD.test(x)) && !(tamariRecord && /^soy sauces?$/.test(x)))) {
+  if (/ (?:soba|udon|ramen|somen|lo mein|chow mein|egg noodles?|noodles? egg) /.test(text) && !recordReadsGf(record, NOODLE_WORDS)) return text;
+  // a labelled soba (udon, ramen, somen) matched to a gluten-free record of that noodle, in either word order ("Noodles, soba, gluten free", "Soba noodles, gluten free"): the
+  // record's noodle name and its "noodles" are that noodle
+  const noodle = sole.find((w) => /^(?:soba|udon|ramen|somen)s?(?: noodles?)?$/.test(w));
+  if (noodle && relax.lineOk(NOODLE_WORDS) && recordReadsGf(record, NOODLE_WORDS)) {
+    const name = noodle.split(" ")[0].replace(/s$/, "");
+    if (new RegExp(` ${name}s? `).test(text)) {
+      text = removeOnce(text, new RegExp(` ${name}s?(?= )`));
+      text = removeOnce(text, / noodles?(?= )/);
+    }
+  }
+  // A wheat bread by name in the record (sourdough, challah, brioche, naan ...) is the regular bread unless the record itself reads gluten-free: the label on the line does not
+  // cover it ("Gluten-free naan (matched: Naan)" is blocked; "Gluten-free sourdough (matched: Sourdough, gluten free)" passes). The line's own labelled soy sauce is no tamari.
+  for (const w of covered) {
+    if (NAMED_WHEAT_BREAD.test(w) && !recordReadsGf(record, new RegExp(`^(?:${w.split(" ").map((x) => `${escapeRe(x.replace(/s$/, ""))}s?`).join("|")}|breads?)$`))) continue;
+    if (tamariRecord && /^soy sauces?$/.test(w)) continue;
     text = removeOnce(text, termRegex(w));
     if (/s$/.test(w)) text = removeOnce(text, termRegex(w.replace(/s$/, "")));
   }
-  // a labelled soba (udon, ramen, somen) matched to a record of that noodle that reads gluten-free: the record's "noodles" is that noodle
-  if (recordGf && sole.some((w) => /^(?:soba|udon|ramen|somen)s?(?: noodles?)?$/.test(w))) text = removeOnce(text, / noodles?(?= )/);
   // crumbs are the same food however the record names them: labelled breadcrumbs / panko matched to a PLAIN crumb record ("Bread, crumbs, dry, grated, plain"). A seasoned,
   // white-bread, stuffing or crouton record is read in full, and so is any record for a crumble or crumb topping.
   const crumbRecord = / (?:crumbs?|breadcrumbs?|panko) /.test(text) && text.trim().split(" ").every((w) => PLAIN_CRUMB_MATCH.has(w));
   if (crumbRecord && covered.some((w) => /^(?:breadcrumbs?|panko|crumbs?|pankostyle)$/.test(w))) text = text.replace(/ (?:breadcrumbs?|bread|crumbs?|panko)(?= )/g, " ");
   // a labelled pasta shape matched to a gluten-free pasta record: the record's "pasta" is that shape. A regular pasta record ("Pasta, cooked") is read in full.
-  if (recordGf && sole.some((w) => PASTA_SHAPE.test(w)) && / (?:pasta gluten free|gluten free pasta) /.test(text)) text = removeOnce(text, / pasta(?= )/);
+  if (sole.some((w) => PASTA_SHAPE.test(w)) && relax.lineOk(PASTA_WORDS) && recordReadsGf(record, PASTA_WORDS) && / (?:pastas? gluten free|gluten free pastas?) /.test(text)) {
+    text = removeOnce(text, / pastas?(?= )/);
+  }
   // the same for a labelled bun or roll and a roll record that reads gluten-free ("Roll, gluten free"); "Roll, white, hamburger bun" and wheat rolls are read in full
-  if (recordGf && sole.some((w) => /^(?:(?:burger|hamburger|hot dog) )?buns?$|^(?:(?:dinner|bread) )?rolls?$/.test(w)) && / (?:rolls? gluten free|gluten free rolls?) /.test(text)) {
+  if (
+    sole.some((w) => /^(?:(?:burger|hamburger|hot dog) )?buns?$|^(?:(?:dinner|bread) )?rolls?$/.test(w)) &&
+    relax.lineOk(BUN_WORDS) &&
+    recordReadsGf(record, /^rolls?$/) &&
+    / (?:rolls? gluten free|gluten free rolls?) /.test(text)
+  ) {
     text = removeOnce(text, / rolls?(?= )/);
   }
   // the same for a labelled sourdough bread and a bread record that reads gluten-free ("Bread, gluten free"); a plain sourdough record is read in full
-  if (recordGf && sole.some((w) => /^sourdough breads?$/.test(w)) && / (?:breads? gluten free|gluten free breads?) /.test(text)) text = removeOnce(text, / breads?(?= )/);
+  if (
+    sole.some((w) => /^sourdough breads?$/.test(w)) &&
+    relax.lineOk(/^(?:sourdough|breads?)$/) &&
+    recordReadsGf(record, /^breads?$/) &&
+    / (?:breads? gluten free|gluten free breads?) /.test(text)
+  ) {
+    text = removeOnce(text, / breads?(?= )/);
+  }
   return text.replace(/ cereals? /g, " ").replace(/\s+/g, " ");
 }
 
@@ -710,20 +771,23 @@ function glutenWords(text: string, all: boolean): string[] {
   const at = text.search(/\(\s*matched\s*:/i);
   const own = rewriteGluten(at >= 0 ? text.slice(0, at) : text).toLowerCase();
   const matched = at >= 0 ? text.slice(at) : "";
+  const voided = strictLabelsVoided(own);
+  const gateOwn = relaxGate(own, voided);
+  const ownN = normalizeText(own);
   // a corn tortilla is read as safe only through the gate ("Corn tortillas or regular", "Corn tortillas (if available)", "Mixed corn tortillas" are tortillas)
-  const cornOk = cornTortillaOk(own);
-  const safe = (SAFE_PHRASES[GLUTEN] ?? []).filter((p) => !p.startsWith("gluten free ") && (cornOk || !/^corn tortillas?$/.test(p)));
+  const namesCorn = / corn tortillas? /.test(ownN);
+  const cornOk = namesCorn && cornTortillaOk(own, gateOwn);
+  const cornSafe = namesCorn && cornSafePhraseOk(own, gateOwn);
+  const safe = (SAFE_PHRASES[GLUTEN] ?? []).filter((p) => !p.startsWith("gluten free ") && (cornSafe || !/^corn tortillas?$/.test(p)));
   const covered: string[] = [];
   // the labelled words that are their part's sole food (gate ii)
   const sole: string[] = [];
   const parts = foodParts(own);
-  const voided = strictLabelsVoided(own);
   if (voided) for (const p of parts) p.voided = true;
   const sameOats = !voided && sameOatFood(own);
-  const gateOwn = relaxGate(own);
-  // the line names tamari and nothing else but "sauce" (labels, amounts and descriptors aside): "Gluten-free tamari: 15g", "GF tamari sauce"
-  const tamariWords = foodWordsOf(normalizeText(own).replace(/ (?:certified gluten free|gluten free|gf)(?= )/g, " "));
-  const tamariLine = tamariWords.some((w) => /^tamaris?$/.test(w)) && tamariWords.every((w) => /^(?:tamaris?|sauces?|soy)$/.test(w));
+  // the line is tamari alone: its relaxed part holds tamari, "sauce", the label, an amount and harmless descriptors, nothing else ("Gluten-free tamari: 15g", "GF tamari sauce";
+  // no "soy", no "with" part)
+  const tamariLine = / tamaris? /.test(ownN) && !/ with /.test(ownN) && lineAllowlisted(own, /^(?:tamaris?|sauces?)$/);
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i];
     // a descriptor after a food ("Gluten-free oats, rolled or quick") describes that food; on its own, or joined on as another food ("... and steel cut"), it is a food
@@ -778,14 +842,15 @@ function glutenWords(text: string, all: boolean): string[] {
   if (matched) {
     const gate = gateOwn;
     const relax: Relax = {
-      gate,
+      lineOk: (food: RegExp) => gate && lineAllowlisted(own, food),
       sole,
       cornTortilla: cornOk && parts.some((p) => / corn tortillas? /.test(p.text) && foodWordsOf(p.text.replace(/ corn tortillas?(?= )/, " ")).length === 0),
       // only a pure tamari or tamari-sauce line whose tamari is labelled gluten-free ("Gluten-free tamari: 15g", "GF tamari sauce"); a dish ("Tamari marinade", "Tamari almonds")
       // has other ingredients, and an unlabelled tamari is gluten (above)
       tamari: gate && tamariLine && covered.some((w) => /^tamaris?$/.test(w)),
     };
-    const m = stripPhrases(matchedForGluten(matched, covered, relax), safe);
+    // (the corn tortilla safe phrase is never read in the record: a record's corn tortilla is relaxed only by the rule above, once)
+    const m = stripPhrases(matchedForGluten(matched, covered, relax), safe.filter((p) => !/^corn tortillas?$/.test(p)));
     for (const h of partHits(m, ALLERGEN_TERMS[GLUTEN])) {
       found.push(h.word);
       if (!all) return found;
