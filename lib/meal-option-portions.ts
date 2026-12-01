@@ -17,7 +17,7 @@ const NOT_THE_FOOD =
   /\b(?:bread|muffins?|cakes?|cookies?|bars?|chips|crisps|crackers?|juice|milk|drink|smoothie|shake|jam|jelly|sauce|soup|pie|pudding|yogurt|flour|cereal|granola|dried|candied|syrup|vinegar|noodles?|pasta|paper|toast|sandwich|wrap|bowl|parfait|salad|dressing|curry|stir[- ]?fry|pancakes?|waffles?|cups?)\b/i;
 const AI_PORTION_FOODS: { re: RegExp; key: FoodKey; state?: StateNeed; anyForm?: boolean }[] = [
   // A protein powder (never a shake, bar or yogurt made with one), before the egg whites ("Egg white protein powder" is a powder).
-  { re: /\bprotein (?:powder|isolate)\b|\bwhey\b|\bcasein\b|\b(?:pea|plant|vegan|hemp|soy|rice) protein\b/i, key: "whey_isolate" },
+  { re: /\bprotein (?:powder|isolate)\b|\b(?:whey|casein)(?: protein)?(?: powder| isolate)?\b|\b(?:pea|plant|vegan|hemp|soy|rice) protein\b/i, key: "whey_isolate" },
   // Tofu and egg whites in any form: a tofu scramble or an egg-white cup is the food itself.
   { re: /\btofu\b/i, key: "tofu_extra_firm", anyForm: true },
   { re: /\begg whites?\b/i, key: "egg_whites_liquid", anyForm: true },
@@ -48,14 +48,34 @@ const AI_PORTION_FOODS: { re: RegExp; key: FoodKey; state?: StateNeed; anyForm?:
   },
 ];
 
+// The food a line is named after: the end of its name, before any comma or note in brackets ("Extra-firm tofu (raw)" is tofu, "Egg whites,
+// scrambled" egg whites). A food that only flavours, coats or comes before another food is not the line's food ("Butter chicken", "Honey garlic
+// salmon", "Almond-crusted chicken", "Orange chicken", "Peach salsa", "Tofu noodles", "Egg white wrap", "Black bean burger", "Sweet potato fries").
+const HEAD_TAIL =
+  "scramble|scrambled|cubes|cubed|blocks?|steaks?|slices|sliced|crumbles|crumbled|halves|pieces|chunks|raw|cooked|dry|uncooked|fresh|frozen|mashed|baked|roasted|boiled|steamed|grilled|seared|whole|diced|chopped|liquid|scoops?|pressed|drained";
+function headOf(name: string): string {
+  return name
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\([^)]*\)/g, " ")
+    .split(/[,;]/)[0]
+    .replace(/\s+/g, " ")
+    .trim();
+}
+const atHead = (re: RegExp) => new RegExp(`(?:${re.source})(?:\\s+(?:${HEAD_TAIL}))*\\s*$`, "i");
+const HEAD_RES = new Map<RegExp, RegExp>();
+
 // The library's cap for the food a line names, or null when no cap applies to it.
 export function aiPortionCapOf(line: Pick<VerifiedIngredientLine, "rawLine" | "name">): { key: FoodKey; max: number } | null {
   const read = readIngredientLine(line.rawLine);
   const name = (line.name ?? read?.name ?? "").trim();
   if (!name) return null;
+  const head = headOf(name);
   for (const food of AI_PORTION_FOODS) {
-    if (!food.re.test(name)) continue;
-    if (!food.anyForm && NOT_THE_FOOD.test(name)) return null;
+    let headRe = HEAD_RES.get(food.re);
+    if (!headRe) HEAD_RES.set(food.re, (headRe = atHead(food.re)));
+    // Only the food the line is named after (review fix, Dec 1: "Butter chicken" was held to the butter cap, "Egg white bites" to the egg-white one).
+    if (!headRe.test(head)) continue;
+    if (!food.anyForm && NOT_THE_FOOD.test(head)) return null;
     const state = read?.state ?? null;
     if (food.state === "dry" && state !== "dry") return null;
     if (food.state === "cooked" && state !== "cooked" && state !== "canned") return null;
@@ -66,22 +86,35 @@ export function aiPortionCapOf(line: Pick<VerifiedIngredientLine, "rawLine" | "n
   return null;
 }
 
-// The line with its amount brought down to `grams`: the gram figure is changed when it is the only number after the colon ("Extra-firm tofu
-// (raw): 320g (~11.3 oz)" -> "Extra-firm tofu (raw): 250g"); any other shape ("Egg whites: 8 large (264g)", millilitres) is written again
-// plainly as the food and its grams.
+// An amount written next to the grams ("1.5 cups (360g)", "320g (~11.3 oz)", "8 large (264g)") or alone ("12 oz", "1.5 cups").
+const NUM = String.raw`\d+(?:\.\d+)?(?:\s*\/\s*\d+)?|\d+\s+\d\/\d|[½¼¾⅓⅔]`;
+const UNIT = String.raw`cups?|c\.|oz|ounces?|tbsp|tablespoons?|tsp|teaspoons?|large|medium|small|whole|blocks?|slices?|scoops?|pieces?|servings?|handfuls?|lbs?|pounds?|cans?|links?|patties|fillets?`;
+const OTHER_AMOUNT = String.raw`(?:~\s*)?(?:${NUM})\s*(?:${UNIT})\b(?:\s+(?:dry|cooked|raw|uncooked))?`;
+const GRAM_FIGURE = /(\d+(?:\.\d+)?)\s*(?:g|grams?|gr)\b|(\d+(?:\.\d+)?)\s*kg\b|(\d+(?:\.\d+)?)\s*(?:ml|millilit(?:er|re)s?)\b/i;
+const MARK = "\u0000G\u0000";
+
+// The line with its amount brought down to `grams`, every other word kept (review fix, Dec 1: "Egg whites: 1.5 cups (360g), scrambled in 1 tsp
+// butter" had become "Egg whites: 200g", losing the butter a dairy rule must see; a gluten-free label was lost the same way). Only the gram figure
+// changes; a cup, ounce or count written next to it is taken out so the line does not contradict itself.
 export function lineWithGrams(rawLine: string, name: string, grams: number): string {
-  const colon = rawLine.indexOf(":");
-  if (colon >= 0) {
-    const amount = rawLine.slice(colon + 1).replace(/\s*\(~[^)]*\)/g, "");
-    const numbers = amount.match(/\d+(?:\.\d+)?/g) ?? [];
-    if (numbers.length === 1 && /\d+(?:\.\d+)?\s*g\b/i.test(amount)) {
-      return `${rawLine.slice(0, colon + 1)}${amount.replace(/\d+(?:\.\d+)?\s*g\b/i, `${grams}g`)}`.trimEnd();
-    }
+  let text = rawLine;
+  if (GRAM_FIGURE.test(text)) {
+    text = text.replace(GRAM_FIGURE, MARK);
+    text = text.replace(new RegExp(String.raw`${OTHER_AMOUNT}\s*\(\s*${MARK}\s*\)`, "i"), MARK);
+    text = text.replace(new RegExp(String.raw`${MARK}\s*\(\s*${OTHER_AMOUNT}\s*\)`, "i"), MARK);
+    return text.replace(MARK, `${grams}g`);
   }
-  return `${name}: ${grams}g`;
+  // No grams written: the first amount after the name ("Tofu: 12 oz", "Egg whites: 1.5 cups").
+  const colon = text.indexOf(":");
+  const from = colon >= 0 ? colon + 1 : 0;
+  const amount = new RegExp(OTHER_AMOUNT, "i").exec(text.slice(from));
+  if (amount) return `${text.slice(0, from + amount.index)}${amount[0].startsWith(" ") ? " " : ""}${grams}g${text.slice(from + amount.index + amount[0].length)}`;
+  // No amount at all: the grams go after the name, the rest of the line kept.
+  return colon >= 0 ? `${text.slice(0, colon + 1)} ${grams}g${text.slice(colon + 1)}`.replace(/\s+$/, "") : `${name}: ${grams}g (${text.trim()})`;
 }
 
-// The option with every line held to its cap, and its totals worked out again from the lines. Lines that are not over a cap are returned as they are.
+// The option with every line held to its cap, and its totals worked out again from the lines (rounded as the verifier rounds them). Lines that are
+// not over a cap are returned as they are.
 export function capAiPortions<T extends VerifiedMealOption>(option: T): { option: T; capped: string[] } {
   const capped: string[] = [];
   const ingredients = option.ingredients.map((line) => {
@@ -102,7 +135,7 @@ export function capAiPortions<T extends VerifiedMealOption>(option: T): { option
     };
   });
   if (capped.length === 0) return { option, capped };
-  const sum = (k: "protein" | "carbs" | "fat" | "kcal") => ingredients.reduce((t, l) => t + (l[k] ?? 0), 0);
+  const sum = (k: "protein" | "carbs" | "fat" | "kcal") => Math.round(ingredients.reduce((t, l) => t + (l[k] ?? 0), 0));
   return {
     option: { ...option, ingredients, totalProtein: sum("protein"), totalCarbs: sum("carbs"), totalFat: sum("fat"), totalKcal: sum("kcal") },
     capped,

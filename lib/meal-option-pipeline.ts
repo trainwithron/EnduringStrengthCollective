@@ -16,6 +16,19 @@ export interface CheckableOption {
   totalKcal: number;
 }
 
+// The client's food rules alone (step 1), on the options as they are. Used before the portion caps rewrite any line (lib/meal-option-portions.ts):
+// an option whose lines break a rule as the model wrote them is never kept because a rewritten line reads differently.
+export function checkFoodRules<T extends CheckableOption>(options: T[], rules: FoodRules | null): { options: T[]; dropped: number } {
+  if (!rules) return { options, dropped: 0 };
+  const checked = options.map((o) => ({
+    recipeName: o.recipeName,
+    ingredients: o.ingredients.map((l) => (l.matchedDescription ? `${l.rawLine} (matched: ${l.matchedDescription})` : l.rawLine)),
+    original: o,
+  }));
+  const { kept, dropped } = filterOptionsByRules(checked, rules);
+  return { options: kept.map((k) => k.original), dropped: dropped.length };
+}
+
 export function checkMealOptions<T extends CheckableOption>(options: T[], rules: FoodRules | null, target: MacroTargets): { options: T[]; droppedForPreferences: number; droppedForMacros: number } {
   const checked = options.map((o) => ({
     recipeName: o.recipeName,

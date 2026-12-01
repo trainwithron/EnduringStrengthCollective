@@ -123,13 +123,14 @@ describe("D: the library's portion caps on AI options, and egg whites capped in 
     expect(option.ingredients[0].grams).toBe(250);
     expect(option.ingredients[0].kcal).toBeCloseTo(461 * (250 / 320), 6);
     expect(option.ingredients[1]).toBe(o.ingredients[1]);
-    expect(option.totalKcal).toBeCloseTo(461 * (250 / 320) + 195, 6);
-    expect(option.totalProtein).toBeCloseTo(55 * (250 / 320) + 4, 6);
+    // the totals are rounded, as the verifier rounds them (review fix, Dec 1: the coach saw "6.953125 g carbs")
+    expect(option.totalKcal).toBe(Math.round(461 * (250 / 320) + 195));
+    expect(option.totalProtein).toBe(Math.round(55 * (250 / 320) + 4));
     const small = { ...o, ingredients: [line("Extra-firm tofu (raw): 200g", 200, 288)] };
     expect(capAiPortions(small).option).toBe(small);
   });
 
-  it("the line is rewritten with the capped grams; any other amount shape is written plainly", () => {
+  it("the line is rewritten with the capped grams; a cup, ounce or count next to the grams is taken out", () => {
     expect(lineWithGrams("Liquid egg whites: 270g", "Liquid egg whites", 200)).toBe("Liquid egg whites: 200g");
     expect(lineWithGrams("Liquid egg whites: 270 g (~9.5 oz)", "Liquid egg whites", 200)).toBe("Liquid egg whites: 200g");
     expect(lineWithGrams("Egg whites: 8 large (264g)", "Egg whites", 200)).toBe("Egg whites: 200g");

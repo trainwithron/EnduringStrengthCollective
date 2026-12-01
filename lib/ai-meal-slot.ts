@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { AiTruncatedError, callClaude, extractJson } from "@/lib/anthropic-client";
 import type { AiCallMeta } from "@/lib/ai-usage";
 import { verifyMealOptions, type RawMealOption, type VerifiedMealOption } from "@/lib/meal-option-verification";
-import { checkMealOptions } from "@/lib/meal-option-pipeline";
+import { checkFoodRules, checkMealOptions } from "@/lib/meal-option-pipeline";
 import { capAiPortions } from "@/lib/meal-option-portions";
 import { requestFit, requestGroupsOf } from "@/lib/meal-request-fit";
 import { KCAL_TOLERANCE_MIN, MACRO_TOLERANCE_MIN_G, MACRO_TOLERANCE_PCT, targetKcal, type MacroTargets, type OptionMacros } from "@/lib/meal-option-tolerance";
@@ -198,15 +198,19 @@ export async function suggestMealSlotOptions(
   }
   // At most the number asked for is checked (a model that writes more does not get more chances, or more food-data lookups).
   const verified = await verifyMealOptions(supabase, (parsed.options as RawMealOption[]).slice(0, MEAL_SLOT_ASK));
+  // The client's food rules first, on the lines as the model wrote them: a portion cap rewrites a line, and a line that breaks a rule before the
+  // cap must break it after (review fix, Dec 1: "Egg whites: 1.5 cups (360g), scrambled in 1 tsp butter" lost its butter when capped).
+  const safe = checkFoodRules(verified, req.rules);
   // The library's one-sitting portion caps (lib/meal-option-portions.ts, meal audit v3 N5): a line over its cap is brought down to it and the
   // option's macros worked out again, so the macro check below decides whether it still lands (an option that no longer does is left out).
-  const allVerified = verified.map((o) => capAiPortions(o).option);
+  const allVerified = safe.options.map((o) => capAiPortions(o).option);
   const target = { proteinG: req.proteinTarget, carbsG: req.carbsTarget, fatG: req.fatTarget };
+  // The rules again on the capped lines, then the macros.
   const checked = checkMealOptions(allVerified, req.rules, target);
   // Every option that passed is safe and on target; three of them are shown, the ones that answer the coach's request first.
   return {
     options: bestOptions(checked.options, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null),
-    droppedForPreferences: checked.droppedForPreferences,
+    droppedForPreferences: safe.dropped + checked.droppedForPreferences,
     droppedForMacros: checked.droppedForMacros,
   };
 }

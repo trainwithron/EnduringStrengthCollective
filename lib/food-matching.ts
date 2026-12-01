@@ -298,8 +298,10 @@ const NAME_ALIASES: [RegExp, string][] = [
 // Plain firm tofu as a line names it: "Tofu", "Extra-firm tofu (raw)", "Firm tofu, pressed", "Tofu, baked", "Crispy baked tofu cubes".
 const TOFU_WORD =
   "(?:organic|plain|pressed|drained|extra[- ]firm|super[- ]firm|firm|high[- ]protein|baked|oven[- ]baked|grilled|seared|pan[- ]seared|roasted|crispy|air[- ]fried|cubed|diced|sliced|crumbled|raw|cooked|uncooked|weight)";
+// (Review fix, Dec 1: the words are joined by ONE kind of separator each, so a long line cannot backtrack exponentially. Before the food a comma or
+// a space; after it, a comma or bracket starts each group and "and" or a space joins words inside it.)
 const TOFU_FIRM = new RegExp(
-  `^\\s*(?:${TOFU_WORD}\\s*,?\\s*)*tofu(?:\\s+(?:cubes|block|blocks|steaks?|slices|bites|crumbles))?(?:\\s*[,(]\\s*${TOFU_WORD}(?:\\s*(?:,|and|&)?\\s*${TOFU_WORD})*\\s*\\)?)*\\s*$`,
+  `^\\s*(?:${TOFU_WORD}(?:\\s*,\\s*|\\s+))*tofu(?:\\s+(?:cubes|block|blocks|steaks?|slices|bites|crumbles))?(?:\\s*[,(]\\s*(?:and\\s+)?${TOFU_WORD}(?:\\s+(?:(?:and|&)\\s+)?${TOFU_WORD})*\\s*\\)?)*\\s*$`,
   "i"
 );
 export const DEFINED_FOODS: { re: RegExp; searchWords: string[]; record: RegExp; perGramOfRecord: number; label: string }[] = [

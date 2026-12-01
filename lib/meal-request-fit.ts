@@ -16,25 +16,31 @@ const NOT_A_FOOD = new Set(
     "need needs needed busy work office school home"
   ).split(" ")
 );
-// Words that turn a part of the request into something NOT wanted ("no fish", "hates mushrooms"): that part is not a request.
-const NEGATED = /\b(?:no|not|non|never|without|avoid\w*|hates?|dislikes?|allergic|allergy|except|skip\w*|can'?t|cannot|won'?t|doesn'?t|don'?t)\b/i;
+// Words that turn a part of the request into something NOT wanted ("no fish", "hates mushrooms", "Allergies: peanuts", "gluten free", "low sugar"):
+// that part is not a request, and nor are the parts that follow it in the same clause ("no shrimp or crab", "avoid pork and beef").
+const NEGATED =
+  /\b(?:no|not|non|never|nothing|none|without|avoid\w*|hat(?:e|es|ed|ing)|dislik\w*|allerg\w*|intoleran\w*|sensitiv\w*|except|skip\w*|can'?t|cannot|won'?t|doesn'?t|don'?t|isn'?t|aren'?t|stay away|free of|not a fan|can'?t stand|won'?t eat)\b|\b[a-z]+[- ]free\b|\b(?:low|reduced)[- ][a-z]+/i;
+// A part that asks for a food again ("no fish, loves salmon") ends a negation carried from the parts before it.
+const POSITIVE = /\b(?:loves?|loved|likes?|liked|enjoys?|enjoyed|prefers?|preferred|wants?|wanted|favou?rites?|craves?|craving)\b/i;
 
 // A cuisine is answered by its name or a food typical of it.
 const CUISINE_FOODS: Record<string, string[]> = {
-  mexican: ["mexican", "taco", "burrito", "fajita", "salsa", "tortilla", "enchilada", "quesadilla", "black bean", "pinto", "cilantro", "chipotle", "jalapeno", "pico", "guacamole", "carnitas", "ancho", "southwest", "tex mex", "elote", "cumin"],
-  thai: ["thai", "curry", "coconut", "lemongrass", "peanut sauce", "satay", "pad", "basil", "lime", "fish sauce", "galangal", "sriracha"],
-  asian: ["asian", "stir fry", "stir fried", "teriyaki", "ginger", "sesame", "bok choy", "thai", "korean", "japanese", "chinese", "curry", "coconut aminos", "rice noodle", "fried rice", "bibimbap", "bulgogi", "lemongrass", "miso", "sriracha", "gochujang", "edamame", "soy sauce", "tamari"],
-  chinese: ["chinese", "stir fry", "stir fried", "ginger", "garlic", "bok choy", "fried rice", "sesame", "hoisin", "szechuan", "kung pao", "lo mein", "soy sauce", "tamari"],
-  japanese: ["japanese", "teriyaki", "miso", "sushi", "edamame", "soba", "udon", "ramen", "ginger", "sesame", "poke", "seaweed", "nori"],
-  korean: ["korean", "bibimbap", "bulgogi", "gochujang", "kimchi", "sesame", "ginger"],
-  vietnamese: ["vietnamese", "pho", "banh mi", "rice noodle", "lemongrass", "fish sauce", "mint", "cilantro"],
+  // Signature foods only (review fix, Dec 1): garlic, ginger, sesame, olive oil, lemon, lime, basil, coconut, cumin, oregano, paprika, cucumber,
+  // mint, cilantro, "smoked" and "pulled" are in every kitchen, so a turkey burger with garlic was "Chinese" and a smoked-salmon bagel "BBQ".
+  mexican: ["mexican", "taco", "burrito", "fajita", "salsa", "tortilla", "enchilada", "quesadilla", "black bean", "pinto", "chipotle", "jalapeno", "pico", "guacamole", "carnitas", "ancho", "southwest", "tex mex", "elote"],
+  thai: ["thai", "curry", "lemongrass", "peanut sauce", "satay", "pad thai", "fish sauce", "galangal", "sriracha", "coconut curry"],
+  asian: ["asian", "stir fry", "stir fried", "teriyaki", "bok choy", "thai", "korean", "japanese", "chinese", "curry", "coconut aminos", "rice noodle", "fried rice", "bibimbap", "bulgogi", "lemongrass", "miso", "sriracha", "gochujang", "edamame", "soy sauce", "tamari"],
+  chinese: ["chinese", "stir fry", "stir fried", "bok choy", "fried rice", "hoisin", "szechuan", "kung pao", "lo mein", "soy sauce", "tamari"],
+  japanese: ["japanese", "teriyaki", "miso", "sushi", "edamame", "soba", "udon", "ramen", "poke", "seaweed", "nori"],
+  korean: ["korean", "bibimbap", "bulgogi", "gochujang", "kimchi"],
+  vietnamese: ["vietnamese", "pho", "banh mi", "rice noodle", "lemongrass", "fish sauce"],
   indian: ["indian", "curry", "masala", "tikka", "tandoori", "dal", "dahl", "garam", "turmeric", "chickpea", "basmati", "paneer", "korma", "biryani"],
-  italian: ["italian", "pasta", "spaghetti", "penne", "marinara", "pesto", "parmesan", "basil", "tomato sauce", "risotto", "bolognese", "caprese", "oregano", "meatball", "lasagna", "zucchini noodle", "polenta", "gnocchi"],
-  mediterranean: ["mediterranean", "greek", "feta", "tzatziki", "hummus", "olive", "cucumber", "oregano", "pita", "falafel", "lemon", "chickpea"],
-  greek: ["greek", "feta", "tzatziki", "gyro", "souvlaki", "olive", "cucumber", "oregano", "pita", "lemon"],
+  italian: ["italian", "pasta", "spaghetti", "penne", "marinara", "pesto", "parmesan", "tomato sauce", "risotto", "bolognese", "caprese", "meatball", "lasagna", "zucchini noodle", "polenta", "gnocchi"],
+  mediterranean: ["mediterranean", "greek", "feta", "tzatziki", "hummus", "pita", "falafel", "chickpea", "kalamata"],
+  greek: ["greek", "feta", "tzatziki", "gyro", "souvlaki", "pita", "kalamata"],
   "middle eastern": ["middle eastern", "hummus", "falafel", "tahini", "shawarma", "za atar", "zaatar", "pita", "tabbouleh", "chickpea"],
-  cajun: ["cajun", "creole", "blackened", "andouille", "jambalaya", "gumbo", "paprika"],
-  bbq: ["bbq", "barbecue", "barbeque", "smoked", "pulled", "brisket"],
+  cajun: ["cajun", "creole", "blackened", "andouille", "jambalaya", "gumbo"],
+  bbq: ["bbq", "barbecue", "barbeque", "brisket"],
   spicy: ["spicy", "chili", "chile", "jalapeno", "sriracha", "chipotle", "cayenne", "hot sauce", "gochujang", "harissa", "red pepper flakes", "buffalo", "habanero"],
 };
 const CUISINE_ALIASES: Record<string, string> = {
@@ -53,7 +59,9 @@ const norm = (text: string) =>
     .trim()} `;
 
 // One word or phrase as written in a request, plural or not ("tacos" finds "taco", "berries" finds "berry").
+const KEEP_IES: Record<string, string> = { fries: "fries", cookies: "cookie", brownies: "brownie", smoothies: "smoothie", veggies: "veggie", calories: "calorie", pies: "pie", movies: "movie" };
 function singular(word: string): string {
+  if (word in KEEP_IES) return KEEP_IES[word];
   if (word.length > 4 && word.endsWith("ies")) return `${word.slice(0, -3)}y`;
   if (word.length > 4 && /(?:o|ch|sh|x|s)es$/.test(word)) return word.slice(0, -2);
   if (word.length > 3 && word.endsWith("s") && !word.endsWith("ss")) return word.slice(0, -1);
@@ -62,7 +70,7 @@ function singular(word: string): string {
 function phraseRe(phrase: string): RegExp {
   const words = phrase.split(" ").filter(Boolean);
   const last = singular(words[words.length - 1]);
-  const lastRe = last.endsWith("y") && last.length > 3 ? `${last.slice(0, -1)}(?:y|ies)` : `${last}(?:e?s)?`;
+  const lastRe = last === "fries" ? "fries" : last.endsWith("y") && last.length > 3 ? `${last.slice(0, -1)}(?:y|ies)` : `${last}(?:e?s)?`;
   return new RegExp(` ${[...words.slice(0, -1), lastRe].join(" ")} `);
 }
 
@@ -70,25 +78,46 @@ function phraseRe(phrase: string): RegExp {
 export function requestGroupsOf(request: string | null | undefined): string[][] {
   if (!request) return [];
   const groups: string[][] = [];
-  for (const part of request.split(/[,;.\n/]+|\s+(?:and|&|\+|or)\s+/i)) {
-    if (!part.trim() || NEGATED.test(part)) continue;
-    const text = norm(part).trim();
-    if (!text) continue;
-    // A cuisine named anywhere in the part ("loves Mexican food", "Thai food", "anything spicy"); the part's other food words are a group of their
-    // own ("bbq chicken": BBQ, and chicken).
-    let rest = ` ${text} `;
-    for (const name of [...Object.keys(CUISINE_ALIASES), ...Object.keys(CUISINE_FOODS)]) {
-      if (new RegExp(` ${name} `).test(rest)) {
-        groups.push(CUISINE_FOODS[CUISINE_ALIASES[name] ?? name]);
-        rest = rest.replace(new RegExp(` ${name} `), " ");
-        break;
-      }
+  // A clause ends at a full stop, semicolon, exclamation or question mark, or a new line; a negation carries through the rest of its clause
+  // ("no shrimp or crab", "Allergies: peanuts, shellfish") until a part asks for a food again ("no fish, loves salmon").
+  for (const clause of request.slice(0, 2000).split(/[.;!?\n]+/)) {
+    let negated = false;
+    for (const part of clause.split(/[,/]+|\s+(?:and|&|\+|or)\s+/i)) {
+      if (!part.trim()) continue;
+      if (NEGATED.test(part)) negated = true;
+      else if (POSITIVE.test(part)) negated = false;
+      if (negated) continue;
+      const text = norm(part).trim();
+      if (!text) continue;
+      groups.push(...groupsOfPart(text));
     }
-    const words = rest.trim().split(" ").filter((w) => w.length >= 3 && !/^\d/.test(w) && !NOT_A_FOOD.has(w));
-    if (words.length === 0) continue;
-    // The food as written ("stir fry", "sweet potato"), or any one of its words when the whole phrase is not there.
-    groups.push(words.length > 1 ? [words.join(" "), ...words] : words);
   }
+  return groups;
+}
+
+// A cuisine word that names a food, not the cuisine ("Greek yogurt", "Italian dressing", "Mexican rice").
+const CUISINE_FOOD_AFTER = "(?!yogurt |cheese |sausage |dressing |seasoning |rice |basil |fries |toast )";
+
+// The groups of one part of a request.
+function groupsOfPart(text: string): string[][] {
+  const groups: string[][] = [];
+  // Every cuisine named in the part ("loves Mexican food", "Thai Mexican", "anything spicy"); the part's other food words are a group of their
+  // own ("bbq chicken": BBQ, and chicken).
+  let rest = ` ${text} `;
+  const seen = new Set<string>();
+  for (const name of [...Object.keys(CUISINE_ALIASES), ...Object.keys(CUISINE_FOODS)]) {
+    const re = new RegExp(` ${name} ${CUISINE_FOOD_AFTER}`);
+    if (re.test(rest)) {
+      const cuisine = CUISINE_ALIASES[name] ?? name;
+      if (!seen.has(cuisine)) groups.push(CUISINE_FOODS[cuisine]);
+      seen.add(cuisine);
+      rest = rest.replace(new RegExp(` ${name} `), " ");
+    }
+  }
+  const words = rest.trim().split(" ").filter((w) => w.length >= 3 && !/^\d/.test(w) && !NOT_A_FOOD.has(w));
+  if (words.length === 0) return groups;
+  // The food as written ("stir fry", "sweet potato"), or any one of its words when the whole phrase is not there.
+  groups.push(words.length > 1 ? [words.join(" "), ...words] : words);
   return groups;
 }
 

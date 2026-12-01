@@ -64,7 +64,10 @@ describe("how it is wired", () => {
     expect(route).toContain("await suggestMealSlotOptions(supabase, {");
     // the best three of what passed are shown (meal round 2, A); every option still goes through the pipeline first
     expect(src("lib/ai-meal-slot.ts")).toContain("const checked = checkMealOptions(allVerified, req.rules, target);");
-    expect(src("lib/ai-meal-slot.ts")).toContain("const allVerified = verified.map((o) => capAiPortions(o).option);");
+    // the food rules run on the lines as written BEFORE a portion cap rewrites any line, and again after
+    expect(src("lib/ai-meal-slot.ts")).toContain("const safe = checkFoodRules(verified, req.rules);");
+    expect(src("lib/ai-meal-slot.ts")).toContain("const allVerified = safe.options.map((o) => capAiPortions(o).option);");
+    expect(src("lib/ai-meal-slot.ts")).toContain("droppedForPreferences: safe.dropped + checked.droppedForPreferences,");
     expect(src("lib/ai-meal-slot.ts")).toContain("options: bestOptions(checked.options, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null),");
     expect(route).toContain("droppedForPreferences, droppedForMacros });");
     const screen = src("components/coach/desktop/meal-plan-generator.tsx");
