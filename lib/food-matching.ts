@@ -216,6 +216,8 @@ const NAME_ALIASES: [RegExp, string][] = [
   [/^\s*scrambled eggs?\s*$|^\s*eggs?,? scrambled\s*$/i, "egg whole cooked scrambled"],
   // Sweet tea is tea brewed with sugar (about 80 kcal a glass), never plain tea.
   [/\bsweet(?:ened)? (?:iced )?tea\b/i, "tea iced black sweetened sugar"],
+  // ...in any word order ("Lemon iced tea, sweetened"); "unsweetened" never matches.
+  [/\biced tea\b.*\bsweet(?:ened)?\b|\bsweet(?:ened)?\b.*\biced tea\b/i, "tea iced black sweetened sugar"],
   // Pasta in a tomato sauce is USDA's "Pasta with tomato-based sauce", priced as the whole dish (never the sauce alone).
   [/\b(?:spaghetti|pasta|penne|linguine|rigatoni|ziti)\b.*\b(?:marinara|tomato sauce|red sauce|pomodoro|napolitana)\b|\b(?:marinara|pomodoro) (?:pasta|spaghetti|penne)\b(?! sauce)/i, "pasta with tomato sauce"],
   // A jar of pasta sauce or marinara on its own is USDA's "Spaghetti sauce" (never the pasta dish "Pasta with sauce, NFS").
@@ -223,9 +225,13 @@ const NAME_ALIASES: [RegExp, string][] = [
   // A salsa however it is described ("Spicy salsa", "Chunky salsa") is red salsa.
   [/^\s*(?:(?:spicy|hot|mild|medium|chunky|jarred|fresh|restaurant[- ]style|red|tomato)\s+)+salsa\s*$/i, "salsa red"],
   // Vegetables with no vegetable named ("Roasted vegetables", "Veggies", "Vegetable medley") are USDA's mixed vegetables; stir-fry ones are its stir-fry mix.
-  [/\bstir[- ]?fry (?:vegetables|veggies|vegetable mix)\b/i, "asian stir fry vegetables"],
+  [/\bstir[- ]?fry (?:vegetables|veggies|vegetable mix|veggie mix)\b/i, "asian stir fry vegetables"],
+  // A vegetable mix by its use ("Fajita veggie mix (bell peppers, onion, corn)", "Frozen veggie mix") is mixed vegetables.
+  [/\b(?:veggie|vegetable) mix\b|\bfajita (?:veggies|vegetables)\b/i, "mixed vegetables"],
   [/^\s*(?:(?:roasted|grilled|steamed|sauteed|sautéed|frozen|fresh|mixed|assorted|seasonal|chopped|cooked|seasoned)\s+)*(?:veggies|vegetables|vegetable medley|vegetable mix)\s*$/i, "mixed vegetables"],
   // Cooked turkey breakfast sausage is "Sausage, turkey, fresh, cooked" (USDA's breakfast links are raw only); raw, it stays the breakfast links.
+  // Chicken (breakfast) sausage is USDA's "Turkey or chicken sausage" (the FNDDS record, as eaten); there is no chicken-only breakfast link.
+  [/^\s*(?:(?:cooked|grilled|baked|browned|pan[- ]fried|seared)\s+)?(?:chicken breakfast|breakfast chicken|chicken) sausages?(?: links?| patties)?\b(?!\s+(?:and|with|&))/i, "turkey or chicken sausage"],
   [/\b(?:turkey breakfast|breakfast turkey) sausages?\b.*\b(?:cooked|grilled|baked|browned|pan[- ]fried|seared)\b|\b(?:cooked|grilled|baked|browned|pan[- ]fried|seared)\b.*\b(?:turkey breakfast|breakfast turkey) sausages?\b/i, "turkey sausage"],
   // Breadcrumbs are USDA's dry grated bread crumbs (panko is the same food); seasoned ones are their own record.
   [/\bseasoned (?:panko |bread ?)crumbs\b|\bitalian (?:panko |bread ?)crumbs\b/i, "bread crumbs dry grated seasoned"],
@@ -735,7 +741,10 @@ const SEASONING_PHRASES = new Set([
 // Plain black coffee and unsweetened tea in any form (decaf, americano, cold brew, iced) are here too: only a line that says sweet or
 // sweetened, or names milk, cream or sugar, has calories.
 const ZERO_CALORIE = new Set([
-  "water", "ice", "sparkling water", "cooking spray", "nonstick spray",
+  // A diet soft drink has no calories ("Diet ginger ale", "Diet soda", "Coke Zero").
+  "diet soda", "diet ginger ale", "diet cola", "diet coke", "diet pepsi", "diet root beer", "diet lemonade", "diet tonic", "coke zero", "pepsi zero", "zero sugar soda",
+  "sugar free soda", "diet soft drink", "sparkling water", "club soda", "seltzer", "soda water",
+  "water", "ice", "cooking spray", "nonstick spray",
   "coffee", "black coffee", "brewed coffee", "hot coffee", "decaf", "decaf coffee", "black decaf coffee", "decaf black coffee", "brewed decaf coffee",
   "americano", "decaf americano", "coldbrew", "coldbrew coffee", "black coldbrew", "black coldbrew coffee", "iced coffee", "black iced coffee",
   "iced black coffee", "unsweetened iced coffee", "iced americano", "decaf iced coffee",

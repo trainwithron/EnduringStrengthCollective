@@ -577,3 +577,32 @@ describe("more common foods (round 2 C, re-audit N5)", () => {
     expect(pick("Greenland halibut", list)).toBe("Fish, halibut, Greenland, raw");
   });
 });
+
+describe("more common foods, probe fixes (Code Chat on b3132346)", () => {
+  it("chicken breakfast sausage is USDA's turkey or chicken sausage; a chicken-and-apple sausage is not folded in", () => {
+    for (const name of ["Chicken breakfast sausage, cooked", "Chicken breakfast sausage (cooked)", "Chicken sausage links", "Breakfast chicken sausage"]) {
+      expect(searchWordsOf(name), name).toEqual(["turkey", "chicken", "sausage"]);
+    }
+    expect(searchWordsOf("Chicken and apple sausage")).not.toEqual(["turkey", "chicken", "sausage"]);
+    const list = cands("Turkey or chicken and pork sausage", "Turkey or chicken sausage", "Turkey or chicken sausage, reduced sodium");
+    expect(pick("Chicken breakfast sausage", list, "Chicken breakfast sausage, cooked: 130g")).toBe("Turkey or chicken sausage");
+  });
+  it("a veggie mix is mixed vegetables; a stir-fry veggie mix is the stir-fry mix", () => {
+    expect(searchWordsOf("Fajita veggie mix (bell peppers, onion, corn)")).toEqual(["mixed", "vegetables"]);
+    expect(searchWordsOf("Frozen veggie mix")).toEqual(["mixed", "vegetables"]);
+    expect(searchWordsOf("Fajita vegetables")).toEqual(["mixed", "vegetables"]);
+    expect(searchWordsOf("Stir fry veggie mix")).toEqual(["asian", "fry", "vegetables"]);
+  });
+  it("a diet soft drink has no calories; the regular one is priced", () => {
+    for (const name of ["Diet ginger ale", "Diet soda", "Coke Zero", "Club soda", "Seltzer"]) expect(isZeroCalorie(name), name).toBe(true);
+    expect(isZeroCalorie("Ginger ale")).toBe(false);
+  });
+  it("sweetened iced tea in any word order is the sugared tea; unsweetened never is", () => {
+    expect(searchWordsOf("Lemon iced tea, sweetened")).toEqual(["tea", "iced", "black", "sweetened", "sugar"]);
+    expect(searchWordsOf("Sweetened lemon iced tea")).toEqual(["tea", "iced", "black", "sweetened", "sugar"]);
+    expect(searchWordsOf("Unsweetened lemon iced tea")).not.toContain("sugar");
+  });
+  it("gluten-free breadcrumbs: there is no gluten-free crumbs record, so they are priced as plain crumbs", () => {
+    expect(searchWordsOf("Gluten-free breadcrumbs")).toEqual(["bread", "crumbs", "plain"]);
+  });
+});
