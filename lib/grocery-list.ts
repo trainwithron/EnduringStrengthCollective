@@ -243,13 +243,28 @@ const STAPLES: { name: string; re: RegExp }[] = [
   { name: "Seasoning", re: /\bseasoning(?: blend)?\b/i },
   { name: "Cooking spray", re: /\b(?:cooking|nonstick|non-stick|oil) spray\b/i },
   { name: "Water", re: /(?<!packed in |coconut )\b(?:cold |warm |hot |boiling )?water\b(?! ?chestnut)/i },
+  // Prep staples the recipes call for in their steps (a clove or two of garlic, a splash of vinegar, some broth), not as counted lines. Read from text only: a recipe LINE named
+  // "Garlic" is a real food to buy. "No added broth" and "soy broth" are label notes on canned tuna, not a call for broth.
+  { name: "Garlic", re: /\bgarlic\b(?! ?(?:powder|salt))/i },
+  { name: "Vinegar", re: /\bvinegar\b/i },
+  { name: "Broth", re: /(?<!\b(?:added|soy) )\bbroth\b/i },
 ];
+// The staples that are never a line on their own (a line "Garlic (minced): 10 g" is garlic to buy).
+const PREP_ONLY_STAPLES = new Set(["Garlic", "Vinegar", "Broth"]);
 const STAPLE_ORDER = STAPLES.map((s) => s.name);
 
 // The staples one piece of text calls for.
 export function staplesIn(text: string): string[] {
   const plain = text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   return STAPLES.filter((s) => s.re.test(plain)).map((s) => s.name);
+}
+
+// The staples one printed line of a meal calls for. A food line ("Garlic (minced): 10 g", "<strong>Chicken Breast:</strong> 150g") never makes garlic, vinegar or broth a staple:
+// that food is on the list itself. Preparation lines are read in full.
+export function staplesInPrintedLine(line: string): string[] {
+  const plain = line.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const isFoodLine = !/^preparation\b/i.test(plain) && /^[^:.]{1,80}:\s*[^\s]*\d/.test(plain);
+  return isFoodLine ? staplesIn(plain).filter((s) => !PREP_ONLY_STAPLES.has(s)) : staplesIn(plain);
 }
 
 // Staple phrases and words, and the modifiers that may go with them. A name is a staple only when NOTHING is left after these are taken out: "Smoked paprika" and "Salt and pepper"
@@ -262,7 +277,7 @@ const STAPLE_MODIFIERS = new Set(["ground", "smoked", "dried", "sea", "kosher", 
 // A line that IS a staple (a coach's or an AI line named "Salt" or "Cooking spray"), so it goes under "Check you have these" and not on the list.
 export function isStapleName(name: string): boolean {
   const n = name.replace(/<[^>]+>/g, " ").replace(/[:(].*$/, "").replace(/\s+/g, " ").trim();
-  if (!n || staplesIn(n).length === 0) return false;
+  if (!n || staplesIn(n).filter((s) => !PREP_ONLY_STAPLES.has(s)).length === 0) return false;
   const left = n
     .replace(STAPLE_PHRASES, " ")
     .toLowerCase()
@@ -476,7 +491,7 @@ export function compileGroceryList(days: PlanDay[], opts: GroceryOptions = {}): 
         const choices = mode === "featured" ? choicesFeaturedFirst(entry).slice(0, 1) : mealRecipeChoices(entry);
         const share = weight / Math.max(1, choices.length);
         for (const choice of choices) {
-          for (const s of choice.ingredients ?? []) for (const st of staplesIn(s)) staples.add(st);
+          for (const s of choice.ingredients ?? []) for (const st of staplesInPrintedLine(s)) staples.add(st);
           for (const line of choice.lines ?? []) {
             if (isStructuredLine(line)) {
               // One row per FOOD as it is bought: "Whole Eggs", "Hard-Boiled Eggs" and hard-boiled egg whites are all eggs; a swap names its line with the food's own name.

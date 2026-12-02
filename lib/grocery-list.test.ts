@@ -17,6 +17,7 @@ import {
   pickTrainingWeekdays,
   stapleId,
   staplesIn,
+  staplesInPrintedLine,
   weekMondayOf,
   weightText,
   type GroceryList,
@@ -238,7 +239,7 @@ describe("staples", () => {
   it("salt and pepper are read the way a cook means them", () => {
     expect(staplesIn("Use salt-free seasoning.")).toEqual(["Seasoning"]);
     expect(staplesIn("Rinse the no-salt-added beans.")).toEqual([]);
-    expect(staplesIn("Low-salt broth.")).toEqual([]);
+    expect(staplesIn("Low-salt broth.")).toEqual(["Broth"]);
     expect(staplesIn("Spread with salted butter.")).toEqual([]);
     expect(staplesIn("Season with paprika and pepper.")).toEqual(["Pepper", "Paprika"]);
     expect(staplesIn("Season with pepper and salt.")).toEqual(["Salt", "Pepper"]);
@@ -246,6 +247,26 @@ describe("staples", () => {
     expect(staplesIn("Top with pepper jack and sliced red pepper.")).toEqual([]);
     expect(staplesIn("Sprinkle red pepper flakes.")).toEqual(["Chili flakes"]);
     expect(staplesIn("Saute the green pepper and the jalapeño pepper.")).toEqual([]);
+  });
+  it("garlic, vinegar and broth named in the steps are staples to check; a garlic LINE is garlic to buy", () => {
+    expect(staplesIn("Season with salt, pepper, and garlic.")).toEqual(["Salt", "Pepper", "Garlic"]);
+    expect(staplesIn("Toss with olive oil and vinegar.")).toEqual(["Vinegar"]);
+    expect(staplesIn("Simmer in low-sodium chicken broth.")).toEqual(["Broth"]);
+    expect(staplesIn("Use tuna packed in water or olive oil with no added broth (many brands add soy broth); check the label.")).toEqual([]);
+    expect(staplesIn("Dust with garlic powder.")).toEqual(["Garlic powder"]);
+    expect(isStapleName("Garlic")).toBe(false);
+    expect(isStapleName("Garlic (minced)")).toBe(false);
+    expect(isStapleName("Balsamic vinegar")).toBe(false);
+    expect(staplesInPrintedLine("Garlic (minced): 10 g")).toEqual([]);
+    expect(staplesInPrintedLine("<strong>Preparation:</strong> Saute the garlic.")).toEqual(["Garlic"]);
+
+    const prep = choice("A", [chicken(150)], ["<strong>Preparation:</strong> Season with salt, pepper and garlic, then splash with vinegar."]);
+    const coach: MealRecipeChoice = { recipeId: "r", recipeName: "Mine", ingredients: ["Garlic (minced): 10 g"], lines: [{ name: "Garlic", label: "Garlic (minced)", grams: 10 }] };
+    const list = compileGroceryList(week([{ mealId: "1", recipes: [prep] }], 1), { metric: true });
+    expect(list.staples).toEqual(["Salt", "Pepper", "Garlic", "Vinegar"]);
+    const withLine = compileGroceryList(week([{ mealId: "1", recipes: [coach] }], 1), { metric: true });
+    expect(items(withLine).map((i) => [i.name, i.aisle])).toEqual([["Garlic (minced)", "other"]]);
+    expect(withLine.staples).toEqual([]);
   });
   it("a food that is not a staple always appears on the list (under Other when it has no food key)", () => {
     const names = ["Cinnamon raisin bagel", "Paprika chicken", "Sea salt almonds", "Thyme roasted potatoes", "Cumin-spiced chickpeas", "Cinnamon Toast Crunch cereal"];
