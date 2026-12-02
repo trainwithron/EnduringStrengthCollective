@@ -173,8 +173,9 @@ async function resolveMeals(
 
 // The errors that are the gate's answer (the allowance, the AI being off or busy): passed on, never turned into a library week.
 export function isGateError(err: unknown): boolean {
-  const name = (err as { name?: string; constructor?: { name?: string } })?.constructor?.name ?? "";
-  return /RateLimited|NotConfigured|Budget/i.test(name);
+  // The error's own name first: the AI errors set it explicitly, and it survives a minified production build (a class name may not).
+  const e = err as { name?: string; constructor?: { name?: string } } | null;
+  return /RateLimited|NotConfigured|Budget/i.test(`${e?.name ?? ""} ${e?.constructor?.name ?? ""}`);
 }
 
 // ---- build ------------------------------------------------------------------------------------------------------------------------------------------------------------

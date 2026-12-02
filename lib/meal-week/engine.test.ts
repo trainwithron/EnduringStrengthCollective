@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import type { VerifiedMealOption, RawMealOption } from "@/lib/meal-option-verification";
 import type { FoodRules } from "@/lib/allergen-check";
-import { buildWeek, editMeal, lockMeal, rebuildWeek, redoDay, redoMeal, rescaleWeek, fitDays, type WeekEngineDeps } from "./engine";
+import { buildWeek, editMeal, isGateError, lockMeal, rebuildWeek, redoDay, redoMeal, rescaleWeek, fitDays, type WeekEngineDeps } from "./engine";
 import { recheckOption } from "./check";
 import { fitDay } from "./portions";
 import { prepTasksFor } from "./prep";
@@ -406,5 +406,18 @@ describe("days", () => {
     const ctx = { input: INPUT, specs: designSpecs(weekDayPlans(INPUT)), rules: null, coachMeals: [], locked: [] };
     expect(weekUserText({ ...ctx, youth: true })).toMatch(/under 18/);
     expect(weekUserText({ ...ctx, youth: false })).not.toMatch(/under 18/);
+  });
+});
+
+describe("isGateError", () => {
+  it("knows the AI gate errors by their own name, so a minified build (where a class name can change) still stops the week with the gate's message", () => {
+    const Minified = class extends Error {};
+    const e = new Minified("limit");
+    e.name = "AiRateLimitedError";
+    expect(Minified.name === "" || Minified.name === "Minified").toBe(true);
+    expect(isGateError(e)).toBe(true);
+    expect(isGateError(Object.assign(new Error("x"), { name: "AiNotConfiguredError" }))).toBe(true);
+    expect(isGateError(new Error("the model answered nothing useful"))).toBe(false);
+    expect(isGateError(null)).toBe(false);
   });
 });

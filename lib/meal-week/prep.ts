@@ -223,3 +223,36 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
   }
   return tasks;
 }
+
+// About how long each cook day takes, in minutes ("about 70 minutes" on the client's prep screen). Pure, from the tasks above:
+//   - the oven: preheat once (10 min); jobs at the same temperature share the oven and take as long as the longest; a different temperature runs after;
+//   - the stove (and the pot or rice cooker) runs while the oven does, on two burners;
+//   - before: 5 min to season each batch; after: 2 min to pack each box;
+//   - rounded up to the next 5 minutes. A day with nothing to cook or pack is left out.
+export const OVEN_PREHEAT_MIN = 10;
+const SEASON_MIN = 5;
+const PACK_MIN_PER_BOX = 2;
+const BURNERS = 2;
+export function prepMinutesFor(tasks: PrepTask[]): Partial<Record<Weekday, number>> {
+  const out: Partial<Record<Weekday, number>> = {};
+  const days = [...new Set(tasks.map((t) => t.cookDay))];
+  for (const day of days) {
+    const mine = tasks.filter((t) => t.cookDay === day);
+    const cooks = mine.filter((t) => t.kind === "cook" && (t.minutes ?? 0) > 0);
+    const byTemp = new Map<number, number>();
+    for (const t of cooks) if (t.ovenTempF) byTemp.set(t.ovenTempF, Math.max(byTemp.get(t.ovenTempF) ?? 0, t.minutes!));
+    const oven = byTemp.size > 0 ? OVEN_PREHEAT_MIN + [...byTemp.values()].reduce((a, b) => a + b, 0) : 0;
+    // longest job first onto whichever burner frees up first
+    const burners = new Array<number>(BURNERS).fill(0);
+    for (const m of cooks.filter((t) => !t.ovenTempF).map((t) => t.minutes!).sort((a, b) => b - a)) {
+      const i = burners.indexOf(Math.min(...burners));
+      burners[i] += m;
+    }
+    const stove = Math.max(...burners);
+    const season = mine.filter((t) => t.kind === "season").length * SEASON_MIN;
+    const pack = mine.filter((t) => t.kind === "pack").reduce((n, t) => n + t.covers.length, 0) * PACK_MIN_PER_BOX;
+    const total = season + Math.max(oven, stove) + pack;
+    if (total > 0) out[day] = Math.ceil(total / 5) * 5;
+  }
+  return out;
+}
