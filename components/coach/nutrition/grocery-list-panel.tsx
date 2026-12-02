@@ -35,6 +35,7 @@ export function GroceryListPanel({
   const [openId, setOpenId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [shareFallback, setShareFallback] = useState<string | null>(null);
+  const [touchDevice, setTouchDevice] = useState(false);
   const [inCart, setInCart] = useState<Set<string>>(new Set());
   // The checks from this device (a private window, or storage that is blocked, simply starts with none).
   useEffect(() => {
@@ -108,8 +109,13 @@ export function GroceryListPanel({
       if (copiedTimer.current) clearTimeout(copiedTimer.current);
       copiedTimer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Neither sharing nor copying works here: show the text, selected, to copy by hand.
+      // Neither sharing nor copying works here: show the text, selected, to copy by hand (long-press on a touch screen, select and copy with a mouse).
       setCopied(false);
+      try {
+        setTouchDevice(window.matchMedia("(pointer: coarse)").matches);
+      } catch {
+        setTouchDevice(false);
+      }
       setShareFallback(text);
     }
   }
@@ -198,8 +204,9 @@ export function GroceryListPanel({
           Print
         </button>
       </div>
-      <p role="status" aria-live="polite" className="no-print font-body text-sm text-chalk empty:hidden">
-        {copied ? "Copied" : shareFallback ? "Couldn't share. Long-press to copy." : ""}
+      {/* Always in the page (sr-only while empty, never display:none) so screen readers hear the message when it arrives. */}
+      <p role="status" aria-live="polite" className={copied || shareFallback ? "no-print font-body text-sm text-chalk" : "sr-only"}>
+        {copied ? "Copied" : shareFallback ? (touchDevice ? "Couldn't share. Long-press to copy." : "Couldn't share. Select and copy the text below.") : ""}
       </p>
       {shareFallback && (
         <textarea

@@ -224,13 +224,17 @@ export function isUnbrokenRun(dates: string[]): boolean {
 
 // ---------- staples ----------
 
-// Staples the meals call for, matched in the ingredient lines and the preparation text. Salt is never "salt-free", "no-salt-added", "low-salt" or "salted". Pepper is the spice
-// ("pepper to taste", "paprika and pepper", "black pepper"), never a bell, red, green or chili pepper, pepper jack or red pepper flakes. Water in "packed in water" (a label note on
-// canned tuna) and coconut water are not something to have at home.
-const NOT_PEPPER_BEFORE = "(?<!\\b(?:bell|red|green|yellow|orange|sweet|chil[ie]|jalape[nñ]o|banana|hot|stuffed|roasted|cayenne|poblano|serrano) )";
+// Staples the meals call for, read from the preparation text. Salt is never "salt-free", "no-salt-added", "no added salt", "without salt", "low-salt", "salted" or garlic salt (its
+// own staple). Pepper is the spice ("pepper to taste", "paprika and pepper", "black pepper"), never a bell, red, green, chili, diced or sliced pepper, pepper jack or red pepper
+// flakes. Water in "packed in water" (a label note on canned tuna) and coconut water are not something to have at home.
+const NOT_PEPPER_BEFORE =
+  "(?<!\\b(?:bell|red|green|yellow|orange|sweet|chil[ie]|jalape[nñ]o|banana|hot|stuffed|roasted|cayenne|poblano|serrano|lemon|diced|sliced|chopped|minced|seeded|halved|julienned) )";
 const STAPLES: { name: string; re: RegExp }[] = [
-  { name: "Salt", re: /(?<!\b(?:no|low|reduced)[- ])\bsalt\b(?![- ](?:free|added))/i },
+  { name: "Salt", re: /(?<!\b(?:no|low|reduced|without|no added|garlic|onion|celery)[- ])\bsalt\b(?![- ](?:free|added))/i },
   { name: "Pepper", re: new RegExp(`${NOT_PEPPER_BEFORE}\\bpepper\\b(?![- ]?(?:jack|flakes|corns?|mill|sauce))`, "i") },
+  { name: "Garlic salt", re: /\bgarlic salt\b/i },
+  { name: "Lemon pepper", re: /\blemon pepper\b/i },
+  { name: "Cayenne", re: /\bcayenne\b/i },
   { name: "Paprika", re: /\bpaprika\b/i },
   { name: "Cinnamon", re: /\bcinnamon\b/i },
   { name: "Cumin", re: /\bcumin\b/i },
@@ -243,8 +247,8 @@ const STAPLES: { name: string; re: RegExp }[] = [
   { name: "Seasoning", re: /\bseasoning(?: blend)?\b/i },
   { name: "Cooking spray", re: /\b(?:cooking|nonstick|non-stick|oil) spray\b/i },
   { name: "Water", re: /(?<!packed in |coconut )\b(?:cold |warm |hot |boiling )?water\b(?! ?chestnut)/i },
-  // Prep staples the recipes call for in their steps (a clove or two of garlic, a splash of vinegar, some broth), not as counted lines. Read from text only: a recipe LINE named
-  // "Garlic" is a real food to buy. "No added broth" and "soy broth" are label notes on canned tuna, not a call for broth.
+  // Prep staples the recipes call for in their steps (a clove or two of garlic, a splash of vinegar, some broth), not as counted lines. A recipe LINE named "Garlic" is a real food
+  // to buy. "No added broth" and "soy broth" are label notes on canned tuna, not a call for broth.
   { name: "Garlic", re: /\bgarlic\b(?! ?(?:powder|salt))/i },
   { name: "Vinegar", re: /\bvinegar\b/i },
   { name: "Broth", re: /(?<!\b(?:added|soy) )\bbroth\b/i },
@@ -259,32 +263,60 @@ export function staplesIn(text: string): string[] {
   return STAPLES.filter((s) => s.re.test(plain)).map((s) => s.name);
 }
 
-// The staples one printed line of a meal calls for. A food line ("Garlic (minced): 10 g", "<strong>Chicken Breast:</strong> 150g") never makes garlic, vinegar or broth a staple:
-// that food is on the list itself. Preparation lines are read in full.
+// The staples one printed line of a meal calls for. Only preparation text is read: a food line ("Garlic (minced): 10 g", "<strong>Sea Salt Rice Cakes:</strong> 3 rice cakes")
+// is a food on the list itself, and the words in a food's name ("Sea Salt", "Cinnamon Toast") never ask for a staple.
 export function staplesInPrintedLine(line: string): string[] {
   const plain = line.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   const isFoodLine = !/^preparation\b/i.test(plain) && /^[^:.]{1,80}:\s*[^\s]*\d/.test(plain);
-  return isFoodLine ? staplesIn(plain).filter((s) => !PREP_ONLY_STAPLES.has(s)) : staplesIn(plain);
+  return isFoodLine ? [] : staplesIn(plain);
 }
 
-// Staple phrases and words, and the modifiers that may go with them. A name is a staple only when NOTHING is left after these are taken out: "Smoked paprika" and "Salt and pepper"
-// are staples; "Paprika chicken", "Sea salt almonds", "Cinnamon raisin bagel" and "Thyme roasted potatoes" are foods to buy.
+// Staple phrases and words, and the modifiers that may go with them. A name is a staple only when NOTHING is left after these (and any amount: "1 tsp", "1/4 tsp", "a pinch of")
+// are taken out: "Smoked paprika", "Salt and pepper", "Taco seasoning", "Garlic salt" and "1 tsp cinnamon" are staples; "Paprika chicken", "Sea salt almonds", "Cinnamon raisin
+// bagel" and "Thyme roasted potatoes" are foods to buy.
 const STAPLE_PHRASES =
-  /\b(?:(?:olive|canola|avocado|vegetable|coconut) oil spray|cooking spray|nonstick spray|non-stick spray|oil spray|garlic powder|onion powder|chil[ie] powder|chil[ie] flakes|red pepper flakes|italian seasoning|seasoning blend|dried herbs|italian herbs|to taste|pinch of|dash of)\b/gi;
-const STAPLE_WORDS = new Set(["salt", "pepper", "paprika", "cinnamon", "cumin", "oregano", "thyme", "spice", "spices", "seasoning", "water"]);
-const STAPLE_MODIFIERS = new Set(["ground", "smoked", "dried", "sea", "kosher", "table", "black", "white", "cracked", "fresh", "flakes", "flaky", "cold", "warm", "hot", "and", "or", "a", "of"]);
+  /\b(?:(?:olive|canola|avocado|vegetable|coconut) oil spray|cooking spray|nonstick spray|non-stick spray|oil spray|garlic powder|onion powder|chil[ie] powder|chil[ie] flakes|red pepper flakes|garlic salt|onion salt|celery salt|lemon pepper|cayenne pepper|(?:[a-z]+[- ]){0,2}seasoning(?: blend| mix)?|dried herbs|italian herbs|to taste|pinch of|dash of)\b/gi;
+const STAPLE_WORDS = new Set(["salt", "pepper", "paprika", "cinnamon", "cumin", "cayenne", "turmeric", "nutmeg", "oregano", "thyme", "spice", "spices", "seasoning", "water"]);
+const STAPLE_MODIFIERS = new Set([
+  "ground", "smoked", "dried", "sea", "kosher", "table", "himalayan", "pink", "iodized", "fine", "coarse", "flaky", "flakes", "black", "white", "cracked", "crushed", "whole",
+  "fresh", "freshly", "cold", "warm", "hot", "and", "or", "a", "an", "of", "to", "taste",
+]);
+const AMOUNT_WORDS = new Set(["tsp", "teaspoon", "teaspoons", "tbsp", "tablespoon", "tablespoons", "pinch", "pinches", "dash", "dashes", "cup", "cups", "g", "gram", "grams", "ml", "oz"]);
+const PREP_WORDS = new Set(["minced", "chopped", "diced", "sliced", "peeled", "clove", "cloves", "raw"]);
 
-// A line that IS a staple (a coach's or an AI line named "Salt" or "Cooking spray"), so it goes under "Check you have these" and not on the list.
+const cleanName = (name: string) => name.replace(/<[^>]+>/g, " ").replace(/[:(].*$/, "").replace(/\s+/g, " ").trim();
+const wordsOf = (s: string) => s.toLowerCase().split(/[^a-z]+/).filter((w) => w && !AMOUNT_WORDS.has(w));
+
+// A line that IS a staple (a coach's or an AI line named "Salt", "1/4 tsp salt" or "Taco seasoning"), so it goes under "Check you have these" and not on the list.
 export function isStapleName(name: string): boolean {
-  const n = name.replace(/<[^>]+>/g, " ").replace(/[:(].*$/, "").replace(/\s+/g, " ").trim();
+  const n = cleanName(name);
   if (!n || staplesIn(n).filter((s) => !PREP_ONLY_STAPLES.has(s)).length === 0) return false;
-  const left = n
-    .replace(STAPLE_PHRASES, " ")
-    .toLowerCase()
-    .split(/[^a-z&]+/)
-    .filter((w) => w && w !== "&" && !STAPLE_WORDS.has(w) && !STAPLE_MODIFIERS.has(w));
-  return left.length === 0;
+  return wordsOf(n.replace(STAPLE_PHRASES, " ")).filter((w) => !STAPLE_WORDS.has(w) && !STAPLE_MODIFIERS.has(w)).length === 0;
 }
+
+// What a staple line is called under "Check you have these": "Sea salt" and "1/4 tsp salt" are Salt; a named blend keeps its name ("Taco seasoning", "Garlic salt").
+export function stapleLabel(name: string): string {
+  const n = cleanName(name)
+    .replace(/^[\d\s¼½¾⅓⅔⅛./-]*(?:(?:tsp|teaspoons?|tbsp|tablespoons?|pinch(?:es)?|dash(?:es)?|cups?|g|grams?|ml|oz)\.?\s+)?(?:of\s+)?/i, "")
+    .replace(/,?\s*to taste$/i, "")
+    .trim();
+  const found = staplesIn(n);
+  const core = wordsOf(n).filter((w) => !STAPLE_MODIFIERS.has(w)).join(" ");
+  const canonical = found.find((s) => s.toLowerCase() === core);
+  if (canonical) return canonical;
+  return n ? n.charAt(0).toUpperCase() + n.slice(1) : found[0] ?? name;
+}
+
+// The food a name stands for, without its preparation and modifiers ("Garlic (minced)" -> "garlic"), so a staple that is also a real line on the list is not asked for twice.
+const foodCore = (name: string) => wordsOf(cleanName(name)).filter((w) => !STAPLE_MODIFIERS.has(w) && !PREP_WORDS.has(w)).join(" ");
+
+// A staple line with more than this much saved is a real amount to buy, not a pinch to check at home.
+const STAPLE_MAX_G = 15;
+
+const stapleRank = (s: string) => {
+  const i = STAPLE_ORDER.indexOf(s);
+  return i === -1 ? STAPLE_ORDER.length : i;
+};
 
 // ---------- what to buy ----------
 
@@ -292,10 +324,10 @@ const round1 = (n: number) => Math.round(n * 10) / 10;
 const G_PER_LB = 453.592;
 const G_PER_OZ = 28.3495;
 const SLICES_PER_LOAF = 16;
-// Rice is bought by the bag only when a lot is needed (above about 3 lb); a smaller amount is just its weight. Potatoes are counted like other produce.
+// Rice is bought by the bag only when a lot is needed (above about 3.5 lb); a smaller amount is just its weight. Potatoes are counted like other produce.
 const BAG_SIZES_LBS = [5, 10, 20, 25];
 const BAG_FOOD_KEYS = new Set(["jasmine_rice_dry", "brown_rice_dry"]);
-const BAG_FROM_LBS = 3;
+const BAG_FROM_LBS = 3.5;
 // Oils are measured by volume: about 0.92 g per ml.
 const OIL_KEYS = new Set(["olive_oil_g", "sesame_oil_g"]);
 const OIL_G_PER_ML = 0.92;
@@ -308,7 +340,8 @@ const LIQUID_KEYS = new Set(["milk_skim", "milk_whole", "milk_2_pct", "milk_almo
 
 // "about N" (the usual size of one, rounded) or a pack count (always enough, rounded up). Weights are what the recipe counts (edible part, drained for a can), from USDA household
 // measures where one exists; the pack sizes are common US sizes.
-const PACKS: Partial<Record<FoodKey, { g: number; noun?: [string, string]; pack?: boolean }>> = {
+// size: the pack's size as a US shopper reads it, then as a metric shopper does. strict: always enough (a carton short is a carton more), with no allowance for a little under.
+const PACKS: Partial<Record<FoodKey, { g: number; noun?: [string, string]; size?: [string, string]; pack?: boolean; strict?: boolean }>> = {
   chicken_breast: { g: 200 },
   chicken_thigh: { g: 110 },
   pork_chop: { g: 170 },
@@ -339,18 +372,18 @@ const PACKS: Partial<Record<FoodKey, { g: number; noun?: [string, string]; pack?
   romaine_lettuce: { g: 626, noun: ["head", "heads"], pack: true },
   asparagus_raw: { g: 454, noun: ["bunch", "bunches"], pack: true },
   kale_raw: { g: 200, noun: ["bunch", "bunches"], pack: true },
-  spinach_raw: { g: 142, noun: ["bag (5 oz)", "bags (5 oz)"], pack: true },
-  tofu_extra_firm: { g: 397, noun: ["block (14 oz)", "blocks (14 oz)"], pack: true },
-  tempeh_organic: { g: 227, noun: ["pack (8 oz)", "packs (8 oz)"], pack: true },
-  seitan: { g: 227, noun: ["pack (8 oz)", "packs (8 oz)"], pack: true },
-  black_beans_cooked: { g: 240, noun: ["can (15 oz)", "cans (15 oz)"], pack: true },
-  chickpeas_cooked: { g: 240, noun: ["can (15 oz)", "cans (15 oz)"], pack: true },
-  lentils_cooked: { g: 240, noun: ["can (15 oz)", "cans (15 oz)"], pack: true },
-  tuna_canned: { g: 113, noun: ["can (5 oz)", "cans (5 oz)"], pack: true },
+  spinach_raw: { g: 142, noun: ["bag", "bags"], size: ["5 oz", "142 g"], pack: true },
+  tofu_extra_firm: { g: 397, noun: ["block", "blocks"], size: ["14 oz", "400 g"], pack: true },
+  tempeh_organic: { g: 227, noun: ["pack", "packs"], size: ["8 oz", "225 g"], pack: true },
+  seitan: { g: 227, noun: ["pack", "packs"], size: ["8 oz", "225 g"], pack: true },
+  black_beans_cooked: { g: 240, noun: ["can", "cans"], size: ["15 oz", "425 g"], pack: true },
+  chickpeas_cooked: { g: 240, noun: ["can", "cans"], size: ["15 oz", "425 g"], pack: true },
+  lentils_cooked: { g: 240, noun: ["can", "cans"], size: ["15 oz", "425 g"], pack: true },
+  tuna_canned: { g: 113, noun: ["can", "cans"], size: ["5 oz", "142 g"], pack: true },
   // A US carton of liquid egg whites is 16 fl oz (473 ml, about 473 g).
-  egg_whites_liquid: { g: 473, noun: ["carton (16 oz)", "cartons (16 oz)"], pack: true },
-  cottage_cheese_2pct: { g: 454, noun: ["tub (16 oz)", "tubs (16 oz)"], pack: true },
-  cream_of_rice_dry: { g: 397, noun: ["box (14 oz)", "boxes (14 oz)"], pack: true },
+  egg_whites_liquid: { g: 473, noun: ["carton", "cartons"], size: ["16 oz", "473 ml"], pack: true, strict: true },
+  cottage_cheese_2pct: { g: 454, noun: ["tub", "tubs"], size: ["16 oz", "454 g"], pack: true },
+  cream_of_rice_dry: { g: 397, noun: ["box", "boxes"], size: ["14 oz", "400 g"], pack: true },
   butter_grassfed: { g: 14.2, noun: ["tbsp", "tbsp"] },
   peanut_butter_nat: { g: 16, noun: ["tbsp", "tbsp"] },
   honey_raw: { g: 21, noun: ["tbsp", "tbsp"] },
@@ -437,8 +470,9 @@ export function buyAmount(key: string, qty: number, unit: string, metric: boolea
   const p = PACKS[key as FoodKey];
   if (!p) return w;
   if (p.pack) {
-    const n = Math.max(1, Math.ceil(qty / p.g - 0.1));
-    return `${w} · ${n} ${p.noun ? plural(n, p.noun[0], p.noun[1]) : ""}`.trimEnd();
+    const n = Math.max(1, Math.ceil(qty / p.g - (p.strict ? 0 : 0.1)));
+    const size = p.size ? ` (${metric ? p.size[1] : p.size[0]})` : "";
+    return `${w} · ${n} ${p.noun ? plural(n, p.noun[0], p.noun[1]) : ""}${size}`.trimEnd();
   }
   const n = Math.max(1, Math.round(qty / p.g));
   return `${w} · about ${n}${p.noun ? ` ${plural(n, p.noun[0], p.noun[1])}` : ""}`;
@@ -503,12 +537,13 @@ export function compileGroceryList(days: PlanDay[], opts: GroceryOptions = {}): 
             } else {
               const name = plainName(line.label || line.name || "");
               if (!name) continue;
-              if (isStapleName(name)) {
-                for (const st of staplesIn(name)) staples.add(st);
+              const grams = typeof line.grams === "number" && line.grams > 0 ? line.grams : null;
+              // A staple line ("Salt", "Taco seasoning") goes under "Check you have these", unless the plan saved a real amount of it (over 15 g of pepper is a food to buy).
+              if (isStapleName(name) && !(grams !== null && grams > STAPLE_MAX_G)) {
+                staples.add(stapleLabel(name));
                 continue;
               }
               // A line with no food key is listed by its own name; its grams are added up when the plan kept them.
-              const grams = typeof line.grams === "number" && line.grams > 0 ? line.grams : null;
               const id = `name:${name.toLowerCase()}`;
               const t = totalFor(id, () => ({ key: null, name, unit: "g", noAmount: grams === null }));
               if (grams === null) t.noAmount = true;
@@ -522,7 +557,10 @@ export function compileGroceryList(days: PlanDay[], opts: GroceryOptions = {}): 
               const text = plainName(s);
               if (!text || !/\d/.test(text) || /^preparation\b/i.test(text)) continue;
               const name = text.replace(/:.*$/, "").trim() || text;
-              if (isStapleName(name)) continue;
+              if (isStapleName(name)) {
+                staples.add(stapleLabel(name));
+                continue;
+              }
               const t = totalFor(`name:${name.toLowerCase()}`, () => ({ key: null, name, unit: "g", noAmount: true }));
               t.noAmount = true;
               noteUse(t, meal, day.date);
@@ -547,9 +585,16 @@ export function compileGroceryList(days: PlanDay[], opts: GroceryOptions = {}): 
       usedIn: usedInText(t.uses),
     }));
   const aisles = AISLE_ORDER.map((key) => ({ key, label: AISLE_LABEL[key], items: items.filter((i) => i.aisle === key).sort((a, b) => a.name.localeCompare(b.name)) })).filter((a) => a.items.length > 0);
+  // A staple that is also a real line on the list (a garlic line, 30 g of pepper) is not asked for twice. Staples are listed once each, in the usual order, named blends after.
+  const onList = new Set(items.map((i) => foodCore(i.name)));
+  const seen = new Set<string>();
+  const stapleList = [...staples]
+    .filter((s) => !onList.has(foodCore(s)))
+    .filter((s) => (seen.has(s.toLowerCase()) ? false : (seen.add(s.toLowerCase()), true)))
+    .sort((a, b) => stapleRank(a) - stapleRank(b) || a.localeCompare(b));
   return {
     aisles,
-    staples: [...staples].sort((a, b) => STAPLE_ORDER.indexOf(a) - STAPLE_ORDER.indexOf(b)),
+    staples: stapleList,
     daysCounted: dates.length,
     itemCount: items.length,
     dates,

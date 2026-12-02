@@ -16,6 +16,7 @@ import {
   kitchenVolume,
   pickTrainingWeekdays,
   stapleId,
+  stapleLabel,
   staplesIn,
   staplesInPrintedLine,
   weekMondayOf,
@@ -134,7 +135,7 @@ describe("the food's form follows the recipe (problem 11)", () => {
     expect(groceryListText(list)).not.toMatch(/liquid|carton/i);
 
     const scramble = compileGroceryList(week([{ mealId: "1", recipes: [choice("B", [liquid])] }]), { metric: true });
-    expect(items(scramble).map((i) => [i.name, i.amount])).toEqual([["Liquid egg whites", "1.4 kg · 3 cartons (16 oz)"]]);
+    expect(items(scramble).map((i) => [i.name, i.amount])).toEqual([["Liquid egg whites", "1.4 kg · 3 cartons (473 ml)"]]);
   });
   it("whole eggs, hard-boiled eggs and the eggs for boiled whites are one line", () => {
     const list = compileGroceryList([
@@ -247,6 +248,10 @@ describe("staples", () => {
     expect(staplesIn("Top with pepper jack and sliced red pepper.")).toEqual([]);
     expect(staplesIn("Sprinkle red pepper flakes.")).toEqual(["Chili flakes"]);
     expect(staplesIn("Saute the green pepper and the jalapeño pepper.")).toEqual([]);
+    expect(staplesIn("Cook with no added salt.")).toEqual([]);
+    expect(staplesIn("Season without salt.")).toEqual([]);
+    expect(staplesIn("Add the diced pepper and the sliced pepper.")).toEqual([]);
+    expect(staplesIn("Sprinkle with garlic salt and lemon pepper.")).toEqual(["Garlic salt", "Lemon pepper"]);
   });
   it("garlic, vinegar and broth named in the steps are staples to check; a garlic LINE is garlic to buy", () => {
     expect(staplesIn("Season with salt, pepper, and garlic.")).toEqual(["Salt", "Pepper", "Garlic"]);
@@ -267,6 +272,44 @@ describe("staples", () => {
     const withLine = compileGroceryList(week([{ mealId: "1", recipes: [coach] }], 1), { metric: true });
     expect(items(withLine).map((i) => [i.name, i.aisle])).toEqual([["Garlic (minced)", "other"]]);
     expect(withLine.staples).toEqual([]);
+  });
+  it("seasonings with an extra word, and staples written with an amount, are staples", () => {
+    for (const s of ["Garlic salt", "Lemon pepper", "Cayenne pepper", "Himalayan pink salt", "Taco seasoning", "Salt-free seasoning", "1 tsp cinnamon", "1/4 tsp salt", "½ tsp ground cumin", "2 tbsp taco seasoning", "A pinch of salt", "Dash of cayenne"]) {
+      expect(isStapleName(s), s).toBe(true);
+    }
+    expect(stapleLabel("1/4 tsp salt")).toBe("Salt");
+    expect(stapleLabel("Himalayan pink salt")).toBe("Salt");
+    expect(stapleLabel("1 tsp cinnamon")).toBe("Cinnamon");
+    expect(stapleLabel("Garlic salt")).toBe("Garlic salt");
+    expect(stapleLabel("2 tbsp taco seasoning")).toBe("Taco seasoning");
+    expect(stapleLabel("Salt-free seasoning")).toBe("Salt-free seasoning");
+    // an older plan's text line "1 tsp cinnamon" is a staple, never an "Amount not saved" item
+    const old = choice("Old", []);
+    old.ingredients = ["1 tsp cinnamon", "1/4 tsp salt", "<strong>Greek yogurt:</strong> 200g"];
+    const list = compileGroceryList(week([{ mealId: "1", recipes: [old] }], 1));
+    expect(items(list).map((i) => i.name)).toEqual(["Greek yogurt"]);
+    expect(list.staples).toEqual(["Salt", "Cinnamon"]);
+  });
+  it("a line named only for a staple, with more than 15 g saved, is a food to buy (and not asked for twice)", () => {
+    const ai: MealRecipeChoice = { recipeId: null, recipeName: "AI", ingredients: ["<strong>Preparation:</strong> Season with salt and pepper."], lines: [{ name: "Pepper", label: "Pepper", grams: 30 }, { name: "Salt", label: "Salt", grams: 2 }] };
+    const list = compileGroceryList(week([{ mealId: "1", recipes: [ai] }], 1), { metric: true });
+    expect(items(list).map((i) => [i.name, i.amount])).toEqual([["Pepper", "30 g"]]);
+    expect(list.staples).toEqual(["Salt"]);
+  });
+  it("a staple named in the steps is not asked for again when the meal has a real line of it (garlic once)", () => {
+    const coach: MealRecipeChoice = { recipeId: "r", recipeName: "Mine", ingredients: ["Garlic (minced): 10 g", "<strong>Preparation:</strong> Saute the garlic, then season with salt."], lines: [{ name: "Garlic", label: "Garlic (minced)", grams: 10 }] };
+    const list = compileGroceryList(week([{ mealId: "1", recipes: [coach] }], 1), { metric: true });
+    expect(items(list).map((i) => i.name)).toEqual(["Garlic (minced)"]);
+    expect(list.staples).toEqual(["Salt"]);
+  });
+  it("a food's own name never asks for a staple; only the preparation text is read", () => {
+    expect(staplesInPrintedLine("<strong>Sea Salt Rice Cakes:</strong> 3 rice cakes")).toEqual([]);
+    expect(staplesInPrintedLine("Cinnamon Toast Crunch: 40 g")).toEqual([]);
+    expect(staplesInPrintedLine("<strong>Preparation:</strong> Dust with cinnamon.")).toEqual(["Cinnamon"]);
+    const coach: MealRecipeChoice = { recipeId: "r", recipeName: "Mine", ingredients: ["Sea Salt Rice Cakes: 27 g", "Cinnamon Toast Crunch: 40 g"], lines: [{ name: "Sea Salt Rice Cakes", label: "Sea Salt Rice Cakes", grams: 27 }, { name: "Cinnamon Toast Crunch", label: "Cinnamon Toast Crunch", grams: 40 }] };
+    const list = compileGroceryList(week([{ mealId: "1", recipes: [coach] }], 1));
+    expect(list.staples).toEqual([]);
+    expect(list.itemCount).toBe(2);
   });
   it("a food that is not a staple always appears on the list (under Other when it has no food key)", () => {
     const names = ["Cinnamon raisin bagel", "Paprika chicken", "Sea salt almonds", "Thyme roasted potatoes", "Cumin-spiced chickpeas", "Cinnamon Toast Crunch cereal"];
@@ -374,7 +417,7 @@ describe("what to buy", () => {
   });
   it("counts, packs and bags", () => {
     expect(buyAmount("broccoli_raw", 630, "g", true)).toBe("630 g · 2 heads");
-    expect(buyAmount("black_beans_cooked", 420, "g", true)).toBe("420 g · 2 cans (15 oz)");
+    expect(buyAmount("black_beans_cooked", 420, "g", true)).toBe("420 g · 2 cans (425 g)");
     expect(buyAmount("chicken_breast", 1050, "g", true)).toBe("1.05 kg · about 5");
     expect(buyAmount("egg_whole_large", 14, "large", true)).toBe("14 large · 2 dozen");
     expect(buyAmount("sourdough_slice", 20, "slices", true)).toBe("20 slices · 2 loaves");
@@ -394,9 +437,10 @@ describe("what to buy", () => {
     expect(buyAmount("potato_russet_raw", 13000, "g", false)).not.toContain("bag");
     expect(buyAmount("jasmine_rice_dry", 460, "g", false)).toBe("1 lb (460 g)");
     expect(buyAmount("jasmine_rice_dry", 1300, "g", false)).toBe("2.9 lb (1.3 kg)");
-    expect(buyAmount("brown_rice_dry", 1500, "g", false)).toBe("3.3 lb (1.5 kg) · a 5 lb bag");
+    expect(buyAmount("brown_rice_dry", 1500, "g", false)).toBe("3.3 lb (1.5 kg)");
+    expect(buyAmount("brown_rice_dry", 1700, "g", false)).toBe("3.7 lb (1.7 kg) · a 5 lb bag");
     expect(buyAmount("cream_of_rice_dry", 300, "g", false)).toBe("10.6 oz (300 g) · 1 box (14 oz)");
-    expect(buyAmount("cream_of_rice_dry", 900, "g", true)).toBe("900 g · 3 boxes (14 oz)");
+    expect(buyAmount("cream_of_rice_dry", 900, "g", true)).toBe("900 g · 3 boxes (400 g)");
   });
   it("small amounts read in kitchen measures, never '0 cups' or '0 oz'", () => {
     expect(buyAmount("milk_skim", 50, "g", false)).toBe("3½ tbsp (50 ml)");
@@ -420,7 +464,16 @@ describe("what to buy", () => {
     expect(groceryNameOfKey("egg_whole_large")).toBe("Eggs");
     expect(buyAmount("egg_whole_large", 1, "large", true)).toBe("1 large · a half dozen");
     expect(buyAmount("egg_whole_large", 14, "large", true)).toBe("14 large · 2 dozen");
-    expect(buyAmount("egg_whites_liquid", 473, "g", true)).toBe("473 g · 1 carton (16 oz)");
+    expect(buyAmount("egg_whites_liquid", 473, "g", true)).toBe("473 g · 1 carton (473 ml)");
+    // a carton short is a carton more
+    expect(buyAmount("egg_whites_liquid", 960, "g", false)).toBe("2.1 lb (960 g) · 3 cartons (16 oz)");
+  });
+  it("metric clients see metric pack sizes, pound users US sizes", () => {
+    expect(buyAmount("tofu_extra_firm", 300, "g", true)).toBe("300 g · 1 block (400 g)");
+    expect(buyAmount("tofu_extra_firm", 300, "g", false)).toBe("10.6 oz (300 g) · 1 block (14 oz)");
+    expect(buyAmount("tuna_canned", 200, "g", true)).toBe("200 g · 2 cans (142 g)");
+    expect(buyAmount("cottage_cheese_2pct", 400, "g", true)).toBe("400 g · 1 tub (454 g)");
+    expect(buyAmount("spinach_raw", 100, "g", true)).toBe("100 g · 1 bag (142 g)");
   });
 });
 

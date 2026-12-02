@@ -37,9 +37,13 @@ describe("GroceryListPanel", () => {
     expect(html).not.toContain("Next 2 days");
   });
   it("share messages are announced: an aria-live status, and a manual-copy fallback when sharing and copying both fail", () => {
-    expect(render(week([line]), true)).toMatch(/<p role="status" aria-live="polite"/);
+    // in the page while empty, hidden visually (sr-only), never display:none
+    expect(render(week([line]), true)).toContain('<p role="status" aria-live="polite" class="sr-only"></p>');
     const panel = src("components/coach/nutrition/grocery-list-panel.tsx");
+    expect(panel).not.toContain("empty:hidden");
     expect(panel).toContain(`"Couldn't share. Long-press to copy."`);
+    expect(panel).toContain(`"Couldn't share. Select and copy the text below."`);
+    expect(panel).toContain('window.matchMedia("(pointer: coarse)").matches');
     expect(panel).toContain("if (copiedTimer.current) clearTimeout(copiedTimer.current);");
   });
   it("staples go under 'Check you have these' and are not counted", () => {
