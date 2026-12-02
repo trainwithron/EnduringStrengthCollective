@@ -28,7 +28,7 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
     "egg", "albumin", "ovalbumin", "mayonnaise", "mayo", "aioli", "hollandaise", "meringue", "eggnog", "omelet", "omelette", "frittata", "quiche", "souffle", "shakshuka",
     "carbonara", "challah", "french toast", "benedict",
   ],
-  soy: ["soy", "soya", "soybean", "tofu", "tempeh", "edamame", "miso", "tamari", "teriyaki", "hoisin", "natto"],
+  soy: ["soy", "soya", "soybean", "tofu", "tempeh", "edamame", "miso", "tamari", "teriyaki", "hoisin", "natto", "shoyu", "soysauce", "gochujang", "ponzu", "doenjang"],
   "wheat or gluten": [
     "wheat", "gluten", "flour", "bread", "breadcrumb", "pasta", "spaghetti", "macaroni", "noodle", "couscous", "semolina", "bulgur", "farro", "orzo", "panko", "tortilla",
     "barley", "rye", "seitan", "bagel", "pita", "naan", "cracker", "pretzel", "croissant", "udon", "ramen", "spelt", "kamut", "durum", "malt", "soy sauce",
@@ -58,15 +58,36 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
     "crumble", "crumble topping", "oat crumble", "apple crumble", "berry crumble", "fruit crumble", "streusel", "cobbler", "crumb topping",
     ...["blueberry", "strawberry", "raspberry", "blackberry", "mixed berry", "mango", "banana", "peach", "pear", "plum", "cherry", "rhubarb", "apple"].flatMap((f) => [`${f} crumble`, `${f} cobbler`]),
     "apple crisp", "peach crisp", "pear crisp", "berry crisp", "fruit crisp", "cherry crisp", "rhubarb crisp", "plum crisp",
+    // BLOCK-ONLY additions (gf-simple, Dec 1). Grains and breads by name: couscous and its kin, rye pumpernickel, and the wheat breads that were missing.
+    "cous cous", "ptitim", "fregola", "pumpernickel", "challah", "matzo", "matzoh", "matzah", "matza", "panettone", "lavash", "paratha", "bialy", "stollen", "bao", "baozi",
+    "pig in a blanket", "pigs in a blanket", "pigs in blanket",
+    // pasta shapes and wheat noodles (soba is usually part wheat, so it is no safe phrase any more)
+    "rotini", "farfalle", "ziti", "elbow", "elbow macaroni", "rotini pasta", "farfalle pasta", "ziti pasta", "elbow pasta", "soba", "soba noodle", "somen", "lo mein",
+    "chow mein",
+    // soy sauce and the sauces and pastes made with it or with barley: shoyu, soya sauce, light / dark soy (read as "soysauce"), gochujang, ponzu, doenjang, mugi miso, tamari
+    // (tamari is not always wheat-free: no label covers it). Plain miso stays soy only.
+    "shoyu", "soya sauce", "soysauce", "gochujang", "ponzu", "doenjang", "mugi miso", "tamari", "soy glaze", "splash of soy", "oyster sauce", "worcestershire",
+    // breaded, battered and flour-thickened foods, and wheat-based seasonings ("cream of ... soup" is read as "creamsoup")
+    "breading", "battered", "gravy", "roux", "bechamel", "stuffing", "schnitzel", "nugget", "chicken nugget", "tenders", "fish stick", "fish finger", "onion ring", "meatloaf",
+    "meatball", "creamsoup", "cream of mushroom", "cream of chicken", "cream of celery", "bouillon", "seasoning packet", "soup base", "brewer s yeast", "brewers yeast",
+    "licorice", "liquorice", "surimi",
+    // dishes named for plain foods that are breaded, battered or made with wheat soy sauce ("sweet and sour" and "beef and broccoli" are read as one word each)
+    "chicken parmesan", "parmesan chicken", "chicken parmigiana", "eggplant parmigiana", "veal parmigiana", "eggplant parmesan", "veal parmesan", "chicken parm", "veal parm",
+    "eggplant parm", "orange chicken", "orange beef", "general tso", "general tsos", "general tso s", "sesame chicken", "sweetandsour", "katsu", "tonkatsu", "chicken fried steak",
+    "country fried", "beefandbroccoli", "broccoli beef", "mongolian beef", "kung pao", "fried rice", "egg roll", "potsticker",
   ],
   fish: [
     "fish", "salmon", "tuna", "cod", "tilapia", "halibut", "trout", "sardine", "anchovy", "mackerel", "haddock", "snapper", "mahi", "swordfish", "herring", "pollock",
     "catfish", "sea bass", "fish sauce", "worcestershire", "caesar",
     "roe", "caviar", "surimi", "dashi", "bonito", "eel", "flounder", "sole", "perch", "carp", "grouper", "barramundi", "monkfish", "lox", "gravlax", "sushi", "sashimi", "poke",
     "nigiri", "bass",
+    // (gf-simple, Dec 1) pastes and sauces that usually hold fish or shrimp
+    "curry paste", "massaman paste", "panang paste", "shrimp paste", "belacan", "terasi", "sambal", "nam pla",
   ],
   shellfish: ["shrimp", "prawn", "crab", "lobster", "mussel", "clam", "scallop", "oyster", "crawfish", "crayfish", "shellfish", "squid", "calamari", "octopus",
     "krill", "abalone", "langoustine", "cuttlefish", "conch", "whelk", "cockle", "scampi", "paella", "bisque", "cioppino", "etouffee",
+    // (gf-simple, Dec 1) the same pastes, and fish sauce, which is often made with shrimp too
+    "curry paste", "massaman paste", "panang paste", "shrimp paste", "belacan", "terasi", "sambal", "fish sauce", "nam pla",
   ],
   sesame: ["sesame", "tahini", "hummus", "halva", "zaatar", "za atar", "gomashio", "benne", "baba ganoush", "baba ghanoush"],
 };
@@ -74,7 +95,7 @@ export const ALLERGEN_TERMS: Record<AllergenKey, string[]> = {
 // "Gluten free pasta" is a pasta that names gluten only to say it has none. Each of these is stripped as a whole phrase, so the food word after it does not flag.
 const GLUTEN_FREE_FOODS = [
   "bread", "pasta", "tortilla", "wrap", "noodle", "flour", "bun", "bagel", "cracker", "cereal", "pizza", "crust", "spaghetti", "penne", "macaroni", "waffle", "pancake",
-  "muffin", "toast", "granola", "pita", "naan", "roll", "cookie", "brownie", "cake", "couscous", "gnocchi", "lasagna", "ravioli", "pretzel", "breadcrumb", "panko", "beer", "teriyaki",
+  "muffin", "toast", "granola", "pita", "naan", "roll", "cookie", "brownie", "cake", "gnocchi", "lasagna", "ravioli", "pretzel", "breadcrumb", "panko", "beer", "teriyaki",
 ];
 
 // Phrases that contain an allergen word but are NOT that allergen. Removed before matching that allergen.
@@ -90,7 +111,7 @@ export const SAFE_PHRASES: Partial<Record<AllergenKey, string[]>> = {
   egg: ["flax egg", "chia egg", "egg free", "egg replacer", "vegan mayo", "vegan mayonnaise", "eggless"],
   "wheat or gluten": [
     "almond flour", "coconut flour", "rice flour", "chickpea flour", "corn flour", "tapioca flour", "cassava flour", "buckwheat flour", "potato flour", "banana flour",
-    "rice noodle", "rice noodles", "rice pasta", "corn tortilla", "corn tortillas", "rice cracker", "rice crackers", "glass noodle", "glass noodles", "soba",
+    "rice noodle", "rice noodles", "rice pasta", "corn tortilla", "corn tortillas", "rice cracker", "rice crackers", "glass noodle", "glass noodles",
     "lettuce wrap", "collard wrap", "nori wrap", "rice cake", "root beer", "ginger beer", "rice paper wrap", "egg muffin", "lettuce wrap sandwich",
     "roll up", "roll ups", "rice paper roll",
     "buckwheat groat porridge", "buckwheat groat", "kasha groat", "kasha", "zucchini noodle", "zoodle", "veggie noodle", "vegetable noodle", "kelp noodle", "shirataki noodle",
@@ -100,8 +121,8 @@ export const SAFE_PHRASES: Partial<Record<AllergenKey, string[]>> = {
     "crumble tofu", "crumble tempeh", "crumble feta", "crumble cheese", "crumble bacon",
     "rice porridge", "quinoa porridge", "millet porridge", "buckwheat porridge", "amaranth porridge", "chia porridge", "corn porridge", "cream of rice",
     ...GLUTEN_FREE_FOODS.map((w) => `gluten free ${w}`),
-    // "wheat-free" is NOT gluten-free (oats, barley, rye): the words "wheat free" are not wheat, but the food after them is still checked.
-    "gluten free", "wheat free",
+    // ("wheat free" is no safe phrase: wheat-free is not gluten-free, and "wheat" in it is read as wheat, gf-simple Dec 1)
+    "gluten free",
   ],
   "tree nut": ["peanut butter", "butternut", "nutmeg", "water chestnut", "water chestnuts", "nut free"],
   peanut: ["peanut free", "nut free", "pine nut", "brazil nut", "tree nut"],
@@ -186,7 +207,10 @@ function firstMatch(normalized: string, terms: string[]): string | null {
 //   * The matched food the checks append ("(matched: ...)") is read in full, minus only the words a label covered (and the oat words and USDA's "cereals" when oats were covered).
 // Gluten whatever a line's label says: the grains, malt in every form, and Cheerios (celiac groups advise against them even when they are labelled gluten-free).
 // (Oatly too: its oat drink is not sold gluten-free everywhere.)
-const HARD_GLUTEN = ["wheat", "gluten", "barley", "rye", "spelt", "kamut", "durum", "semolina", "bulgur", "farro", "freekeh", "einkorn", "emmer", "triticale", "seitan", "malt", "malted", "cheerio", "oatly"];
+const HARD_GLUTEN = ["wheat", "gluten", "barley", "rye", "spelt", "kamut", "durum", "semolina", "bulgur", "farro", "freekeh", "einkorn", "emmer", "triticale", "seitan", "malt", "malted", "cheerio", "oatly",
+  // (gf-simple, Dec 1) couscous and its kin, rye pumpernickel, shoyu, bao, barley miso, tamari and gochujang: no label covers them
+  "couscous", "cous cous", "ptitim", "fregola", "pumpernickel", "shoyu", "bao", "baozi", "mugi miso", "tamari", "gochujang",
+];
 const GLUTEN_DISH_WORDS = new Set([
   "pancake", "waffle", "muffin", "bread", "wrap", "cake", "cookie", "brownie", "pizza", "pie crust", "toast", "bun", "biscuit", "cracker", "batter", "breaded", "tempura",
   "dumpling", "donut", "doughnut", "tortilla", "flour", "crouton",
@@ -357,6 +381,15 @@ function rewriteGluten(own: string): string {
   let t = own.normalize("NFD").replace(/[̀-ͯ]/g, "");
   t = t.replace(/\bporridge\s*\(\s*(rice|quinoa|millet|buckwheat|amaranth|chia|corn|teff|sorghum)(?:[\s-]*based)?\s*\)/gi, "$1 porridge");
   t = t.replace(/\bgroats?\s*\(\s*(buckwheat|kasha)\s*\)/gi, "$1 groats");
+  // (gf-simple, Dec 1; each of these only ever adds a gluten word)
+  // "&" and "+" are "and": "corn & flour" is corn and flour, never the safe phrase "corn flour"
+  t = t.replace(/[&+]/g, " and ").replace(/ {2,}/g, " ");
+  // "cream of mushroom (chicken, celery ...) soup" is thickened with flour; "sweet and sour" and "beef and broccoli" are one dish each, not two foods
+  t = t.replace(/\bcream\s+of\s+[a-z]+(?:\s+[a-z]+)?\s+soup\b/gi, " creamsoup ");
+  t = t.replace(/\bsweet\s+(?:and|n)\s+sour\b/gi, "sweetandsour");
+  t = t.replace(/\bbeef\s+(?:and|n)\s+broccoli\b/gi, "beefandbroccoli");
+  // "light soy" and "dark soy" are soy sauce
+  t = t.replace(/\b(?:light|dark)\s+soy\b(?!\s+(?:milk|yogurt|yoghurt|protein|beans?|nuts?|flour|lecithin|curls|chunks|mince|crumbles?|sauce))/gi, " soysauce ");
   if (/rice cakes?/i.test(t)) t = t.replace(/\b\d+\s*cakes?(?:\s*\(s\))?/gi, " ");
   // "crumble" the verb on a food that is not gluten ("Crumble the tofu", "Crumble and pan-sear", "pan-crumble tempeh", "crumble the feta") is no crumble topping (read before the
   // line is split into parts). Any other "crumble" stays a crumble ("Peach crumble the size of a fist", "Crumble it in").
@@ -409,7 +442,8 @@ for (const w of DOUBT_WORDS) STRICT_HEDGE_WORDS.add(w);
 for (const w of ["almost", "nearly", "sorta", "kinda", "pseudo", "faux", "marketed", "apparently", "reportedly", "presumably", "typically", "usual", "everyday", "except", "allegedly"]) {
   STRICT_HEDGE_WORDS.add(w);
 }
-const STRICT_HEDGE_PHRASES = / (?:where possible|when possible|will do|cross contact|look for|also good|is good|are good|if possible|works too|in a pinch|see note|see below|so called)(?= )/;
+const STRICT_HEDGE_PHRASES =
+  / (?:where possible|when possible|will do|cross contact|look for|also good|is good|are good|if possible|works too|in a pinch|see note|see below|so called|when you can|if you can|you can find|what you have|whatever you have|whichever you have|you have|on hand|in the pantry|hard to find|can find|if needed|in place of|of choice|your pick|your choice|favorite brand|vs|versus|etc)(?= )/;
 // Words that hedge only when they sit on a gluten food, an oat word or the label ("regular oats", "not gluten-free", "check the label", "any oats"), or stand alone as a choice
 // ("(not really)"): "with regular milk", "any nut butter", "not too dark", "no crust" and "check sodium" are about something else.
 const SCOPED_HEDGE_WORDS = new Set(["regular", "standard", "any", "not", "no", "non", "without", "check"]);
@@ -527,12 +561,17 @@ const OAT_FRONT_OK = new Set([
 const PLAIN_OAT_MATCH = new Set(["cereals", "cereal", "oats", "oat", "oatmeal", "rolled", "regular", "and", "quick", "not", "fortified", "dry", "raw", "cooked", "old", "fashioned",
   "steel", "cut", "instant", "whole", "grain", "plain", "with", "water", "without", "salt", "unenriched", "enriched", "prepared", "uncooked"]);
 const PLAIN_CRUMB_MATCH = new Set(["bread", "crumbs", "crumb", "breadcrumbs", "breadcrumb", "panko", "dry", "grated", "plain", "japanese", "style", "unseasoned"]);
+const NAMED_WHEAT_RECORD =
+  / (?:sourdough|challah|brioche|matz(?:o|oh|ah|a)|panettone|focaccia|ciabatta|naan|pita|baguette|croissant|pumpernickel|lavash|paratha|bialy|stollen|chapati|roti|soba|udon|ramen|somen|lo mein|chow mein|egg noodles?|noodles? egg)s? /;
 function matchedForGluten(matched: string, covered: string[]): string {
   let text = normalizeText(matched.replace(/\(\s*matched\s*:/i, " "));
   if (covered.length === 0) return text;
   const oats = covered.some((w) => /^oat/.test(w) || /oats?$/.test(w) || / oat/.test(w));
   const plainOats = text.trim().split(" ").filter(Boolean).every((w) => PLAIN_OAT_MATCH.has(w) || /^\d+$/.test(w));
   if (oats) return plainOats ? " " : text;
+  // (gf-simple, Dec 1, block-only) a record that names a wheat bread or a wheat noodle is that bread or noodle: the line's label covers none of its words ("Gluten-free naan
+  // (matched: Naan)", "Gluten-free noodles (matched: Noodles, egg)" and "(matched: Noodles, japanese, udon)" are read in full)
+  if (NAMED_WHEAT_RECORD.test(text)) return text.replace(/ cereals? /g, " ").replace(/\s+/g, " ");
   for (const w of covered) text = text.replace(new RegExp(termRegex(w).source, "g"), " ").replace(new RegExp(termRegex(w.replace(/s$/, "")).source, "g"), " ");
   // crumbs are the same food however the record names them: labelled breadcrumbs / panko matched to a PLAIN crumb record ("Bread, crumbs, dry, grated, plain"). A seasoned,
   // white-bread, stuffing or crouton record is read in full, and so is any record for a crumble or crumb topping.
