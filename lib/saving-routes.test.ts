@@ -49,6 +49,8 @@ const NOT_A_SAVE = new Set([
   "/api/coach/message-template",
   "/api/admin/trivia/generate",
   "/api/ai/generate-meal-plan",
+  // the week meal planner (Dec 2): returns a draft; the coach's save goes through the meal plan save path
+  "/api/ai/meal-week",
   "/api/ai/generate-program",
   "/api/ai/parse-food-log",
   "/api/ai/parse-food-photo",

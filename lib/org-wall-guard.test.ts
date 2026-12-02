@@ -36,6 +36,8 @@ const REVIEWED_PERMISSION_ONLY = new Set([
   "app/(coach)/groups/[groupId]/dashboard/page.tsx",
   "app/(coach)/groups/[groupId]/messages/announce/page.tsx",
   "app/api/ai/generate-meal-plan/route.ts",
+  // the week meal planner (Dec 2): checks the caller is a coach of the one group the request names, and that the client is in that group
+  "app/api/ai/meal-week/route.ts",
   "app/api/ai/suggest-patterns/route.ts",
   "app/api/biomech-tags/suggest/route.ts",
   "app/api/broadcast/send/route.ts",
