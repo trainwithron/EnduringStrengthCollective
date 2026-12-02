@@ -1,7 +1,8 @@
 // What the AI meal planner's review screen shows, worked out from a week draft (pure, so it is tested without a browser). The grid is meal × day: one row per meal of the day,
 // one cell per day showing the option the client sees first, at that day's portions. A meal that repeats is ONE meal of the draft (one mealKey) placed on several days, so it
 // looks alike everywhere it repeats and every change to it goes to all of those days.
-import type { MacroTargets } from "@/lib/meal-engine";
+import { computeCarbCyclingTargets, type MacroTargets } from "@/lib/meal-engine";
+import { DAY_TYPE_LABEL } from "@/lib/client-meal-view";
 import { scaleOption } from "@/lib/meal-week/scale";
 import { WEEKDAY_SHORT, type MealCheck, type WeekDraft, type WeekMeal, type WeekOption, type WeekTargets, type Weekday } from "@/lib/meal-week/types";
 
@@ -60,6 +61,8 @@ export interface DayColumn {
   totals: Numbers;
   // Calories and protein both within 5% of the day's targets (the engine says so).
   onTarget: boolean;
+  // On a carb-cycling week, "Training day" or "Rest day" (the client's screen says the same); null otherwise.
+  dayType: string | null;
 }
 
 export interface WeekGrid {
@@ -78,7 +81,14 @@ export function shortTitle(title: string): string {
 export const slotRowId = (draft: Pick<WeekDraft, "meals">, slot: { mealKey: string; specId?: string }): string | null => slot.specId ?? draft.meals[slot.mealKey]?.spec.id ?? null;
 
 export function weekGrid(draft: WeekDraft): WeekGrid {
-  const days: DayColumn[] = draft.days.map((d) => ({ date: d.date, weekday: d.weekday, label: WEEKDAY_SHORT[d.weekday], totals: { ...d.totals }, onTarget: d.withinTolerance }));
+  const days: DayColumn[] = draft.days.map((d) => ({
+    date: d.date,
+    weekday: d.weekday,
+    label: WEEKDAY_SHORT[d.weekday],
+    totals: { ...d.totals },
+    onTarget: d.withinTolerance,
+    dayType: d.bucket === "train" || d.bucket === "rest" ? DAY_TYPE_LABEL[d.bucket] : null,
+  }));
   // One row per slot of the day, in the order the slots come (the first day that has each one sets its place). A meal used in two slots shows in both rows.
   const order: { rowId: string; title: string }[] = [];
   for (const d of draft.days)
@@ -158,6 +168,17 @@ export function weekStartFor(todayKey: string): string {
 // "Sun, Dec 6".
 export const dayLabel = (dateKey: string): string =>
   new Date(`${dateKey}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+
+// The week's targets: the client's one standing target, or (high carb training / low carb rest days, as the per-meal builder splits it) a training-day and a rest-day target
+// with the weekdays that are training days. Only the split changes: the week's calories stay the client's.
+export const MIN_TRAINING_DAYS = 1;
+export const MAX_TRAINING_DAYS = 6;
+export function weekTargetsFor(daily: MacroTargets, carbCycling: boolean, trainingDays: Weekday[]): WeekTargets {
+  const days = [...new Set(trainingDays)].sort((a, b) => a - b) as Weekday[];
+  if (!carbCycling || days.length < MIN_TRAINING_DAYS || days.length > MAX_TRAINING_DAYS) return { daily };
+  const { trainingDay, restDay } = computeCarbCyclingTargets(daily, days.length);
+  return { train: trainingDay, rest: restDay, trainingDays: days };
+}
 
 // The targets line(s) for the form: one line, or a training-day and a rest-day line on a carb-cycling client.
 export function targetLines(t: WeekTargets): { label: string | null; macros: MacroTargets }[] {

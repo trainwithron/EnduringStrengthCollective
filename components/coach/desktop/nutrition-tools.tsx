@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MealPlanGenerator, type PlanTarget } from "@/components/coach/desktop/meal-plan-generator";
 import { AiWeekPlanner, type PlannerPrefs } from "@/components/coach/desktop/ai-week/ai-week-planner";
+import type { Weekday } from "@/lib/meal-week/types";
 import type { FoodRules } from "@/lib/allergen-check";
 
 interface SavedPlanShape {
@@ -32,6 +33,7 @@ export function NutritionTools({
   clientName,
   plannerPrefs = null,
   metric = false,
+  trainingWeekdays = null,
 }: {
   athleteId: string;
   groupId: string;
@@ -53,6 +55,8 @@ export function NutritionTools({
   // The client's saved food preferences, which prefill the AI week planner (null: the planner is not offered).
   plannerPrefs?: PlannerPrefs | null;
   metric?: boolean;
+  // The weekdays the client trains on (their active programs), for a carb-cycling week.
+  trainingWeekdays?: Weekday[] | null;
 }) {
   // Ron, Dec 2: the AI meal planner builds the whole week first; the per-meal builder stays one tap away ("Build one day").
   const [mode, setMode] = useState<"week" | "day">(plannerPrefs ? "week" : "day");
@@ -91,6 +95,7 @@ export function NutritionTools({
           rulesReadable={rulesReadable}
           allergiesAsked={allergiesAsked}
           metric={metric}
+          trainingWeekdays={trainingWeekdays}
         />
       ) : (
       <MealPlanGenerator

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { createServerClient } from "@/lib/supabase/server";
 import { NutritionTools } from "@/components/coach/desktop/nutrition-tools";
+import { getActivePrograms } from "@/lib/active-programs";
+import type { Weekday } from "@/lib/meal-week/types";
 import { WeeklyCheckinPanel } from "@/components/coach/desktop/weekly-checkin-panel";
 import { NutritionCheckinSuggestionsList } from "@/components/coach/desktop/nutrition-checkin-suggestions-list";
 import { NutritionSpotterPanel, type NutritionSpotterFinding } from "@/components/coach/desktop/nutrition-spotter-panel";
@@ -90,6 +92,14 @@ export async function ClientNutrition({
   const supabase = await createServerClient();
   const timezone = await getGroupCoachTimezone(supabase, groupId);
   const todayKey = dateKeyInZone(timezone);
+  // The weekdays the client trains on (every active program's), read as the client's own meal-plan screen reads them, for a carb-cycling week.
+  let trainingWeekdays: Weekday[] | null = null;
+  try {
+    const days = [...new Set((await getActivePrograms(supabase, groupId, athleteId)).flatMap((p) => p.trainingDays ?? []))].filter((d): d is Weekday => Number.isInteger(d) && d >= 0 && d <= 6);
+    trainingWeekdays = days.length > 0 ? days.sort((a, b) => a - b) : null;
+  } catch {
+    trainingWeekdays = null;
+  }
   const weekStartKey = addDaysToKey(todayKey, -6);
   const sixWeeksAgoKey = addDaysToKey(todayKey, -42);
   const firstName = clientName.split(" ")[0] || "this client";
@@ -845,6 +855,7 @@ export async function ClientNutrition({
               clientName={clientName}
               plannerPrefs={{ likes: prefs.likes, dislikes: prefs.dislikes, allergies: prefs.allergies, intolerances: prefs.intolerances, dietType: prefs.dietType, mealsPerDay: prefs.mealsPerDay, includeSnack: prefs.includeSnack, notes: prefs.notes }}
               metric={bodyProfile.weightUnit === "kg"}
+              trainingWeekdays={trainingWeekdays}
             />
           </div>
           {planTries.length > 0 && (

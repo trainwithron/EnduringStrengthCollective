@@ -71,6 +71,7 @@ export function WeekReview({
   assignStatus: string | null;
 }) {
   const grid = weekGrid(draft);
+  const offTarget = grid.days.filter((d) => !d.onTarget).length;
   const prep = draft.prep;
   const styleLabel = prep.style === "variety" ? "More variety" : "Meal prep";
   const busyAny = weekBusy != null || panelBusy != null;
@@ -170,7 +171,7 @@ export function WeekReview({
               Carbs (comma between)
               <input value={carbsText} onChange={(e) => setCarbsText(e.target.value)} className="min-h-11 rounded-token-md border border-steel/60 bg-surface-2 text-chalk font-body text-[15px] px-3" />
             </label>
-            <button type="submit" disabled={!list(proteinsText).length || !list(carbsText).length} className="min-h-11 px-4 rounded-token-md bg-rust text-graphite font-body text-sm font-bold disabled:opacity-40">
+            <button type="submit" disabled={busyAny || !list(proteinsText).length || !list(carbsText).length} className="min-h-11 px-4 rounded-token-md bg-rust text-graphite font-body text-sm font-bold disabled:opacity-40">
               Redo the week
             </button>
             <button
@@ -211,6 +212,7 @@ export function WeekReview({
                 {grid.days.map((d) => (
                   <th key={d.date} scope="col" className="px-1 py-1.5 text-left font-semibold text-chalk align-bottom">
                     {d.label}
+                    {d.dayType && <span className="block font-normal text-steel">{d.dayType}</span>}
                     {cookDays.has(d.weekday) && <span className="block font-medium text-rust-ink">Cook day</span>}
                   </th>
                 ))}
@@ -286,7 +288,9 @@ export function WeekReview({
             </tbody>
           </table>
           <p className="mt-3 mx-1 font-body text-[13px] text-steel">
-            Calories · protein. Every day lands within 5% of {firstName}&apos;s targets. Click a meal to change it.
+            {offTarget === 0
+              ? `Calories · protein. Every day lands within 5% of ${firstName}'s targets. Click a meal to change it.`
+              : `Calories · protein. ${offTarget === 1 ? "1 day is" : `${offTarget} days are`} off target: redo the day or change a meal.`}
           </p>
         </section>
 
@@ -302,6 +306,7 @@ export function WeekReview({
             chips={quickChips(selectedMeal, prep.bases.carbs)}
             recipes={recipes}
             busy={panelBusy}
+            disabled={weekBusy != null}
             error={panelError}
             onAsk={(t) => onAsk(selection!.mealKey, t)}
             onPick={(key) => onPick(selection!.mealKey, key)}

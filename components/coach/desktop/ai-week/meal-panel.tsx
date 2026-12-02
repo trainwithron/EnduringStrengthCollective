@@ -6,7 +6,7 @@ import { foodMacroLine } from "@/lib/client-meal-view";
 import type { WeekMeal, WeekOption } from "@/lib/meal-week/types";
 import { checkedLine, checkNote, shortTitle, shownOption, type Numbers } from "./view";
 
-// One of the coach's own recipes or starred favourites for "Pick from my recipes": key is the builder key the engine resolves ("r:<recipe id>", or a star's "r:"/"t:" builder meal).
+// One of the coach's own recipes or starred favourites for "Pick from my recipes": key is the one the engine resolves ("r:<recipe id>", "fav:<star key>").
 export interface PickableRecipe {
   key: string;
   name: string;
@@ -27,6 +27,7 @@ export function MealPanel({
   chips,
   recipes,
   busy,
+  disabled = false,
   error,
   onAsk,
   onPick,
@@ -46,6 +47,8 @@ export function MealPanel({
   // The coach's own recipes for "Pick from my recipes" (null while loading or unreadable).
   recipes: PickableRecipe[] | null;
   busy: PanelBusy;
+  // A change to the whole week is running: nothing here can be pressed until it is done (two changes at once would lose one).
+  disabled?: boolean;
   error: string | null;
   onAsk: (instruction: string) => void;
   onPick: (recipeKey: string) => void;
@@ -57,7 +60,7 @@ export function MealPanel({
   const ids = useId();
   const opt = option === undefined ? shownOption(meal) : option;
   const locked = !!meal.locked;
-  const working = busy != null;
+  const working = busy != null || disabled;
   const note = checkNote(meal.check);
 
   function submit(text: string) {

@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { DIET_LABELS } from "@/lib/nutrition-preferences";
 import { DIET_TYPES, type DietType } from "@/lib/meal-templates/types";
 import { WEEKDAY_SHORT, type WeekBases, type WeekStyle, type WeekTargets, type Weekday } from "@/lib/meal-week/types";
-import { dayLabel, targetLines } from "./view";
+import { dayLabel, MAX_TRAINING_DAYS, MIN_TRAINING_DAYS, targetLines, weekTargetsFor } from "./view";
 
 // Screen 1 of the AI meal planner (Ron's approved mockup, Dec 2): the client's targets (never changed by the plan), what they want, and how to build the week. Prefilled from
 // the client's saved preferences; the saved allergies stay (a build can add foods to avoid, never drop one the client gave).
@@ -22,7 +22,13 @@ export interface WeekFormValues {
   useMyRecipesFirst: boolean;
   cookDays: Weekday[];
   bases: WeekBases;
+  // High carb training / low carb rest days (as the per-meal builder offers), and which weekdays are training days.
+  carbCycling: boolean;
+  trainingDays: Weekday[];
 }
+
+// Carb cycling is never used on a carnivore diet (the per-meal builder does the same).
+export const cyclingOn = (v: Pick<WeekFormValues, "carbCycling" | "diet">): boolean => v.carbCycling && v.diet !== "carnivore";
 
 export const DEFAULT_COOK_DAYS: Weekday[] = [0, 3];
 
@@ -30,6 +36,7 @@ export function WeekForm({
   firstName,
   weekStart,
   targets,
+  trainingDaysNote = null,
   savedAvoid,
   initial,
   busy = false,
@@ -39,6 +46,8 @@ export function WeekForm({
   firstName: string;
   weekStart: string;
   targets: WeekTargets;
+  // Where the training days came from, said under them ("From Sam's programs"); null when they are a default.
+  trainingDaysNote?: string | null;
   // The client's saved allergies, intolerances and dislikes, labelled ("Mushrooms (dislikes)").
   savedAvoid: { label: string; kind: "allergy" | "intolerance" | "dislike" }[];
   initial: WeekFormValues;
@@ -57,7 +66,11 @@ export function WeekForm({
 
   const list = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 4);
   const basesValid = !basesMine || (list(proteinsText).length > 0 && list(carbsText).length > 0);
-  const canBuild = !busy && !blocked && v.cookDays.length > 0 && basesValid;
+  const cycling = cyclingOn(v);
+  const trainingOk = !cycling || (v.trainingDays.length >= MIN_TRAINING_DAYS && v.trainingDays.length <= MAX_TRAINING_DAYS);
+  const canBuild = !busy && !blocked && v.cookDays.length > 0 && basesValid && trainingOk;
+  // The targets the week is built to: the standing one, or its training-day and rest-day split.
+  const shownTargets = targets.daily ? weekTargetsFor(targets.daily, cycling, v.trainingDays) : targets;
 
   function submit() {
     if (!canBuild) return;
@@ -73,7 +86,7 @@ export function WeekForm({
 
       <section aria-label="Targets" className="bg-surface rounded-card px-5 py-4 flex flex-wrap items-center gap-x-7 gap-y-3 [font-variant-numeric:tabular-nums]">
         <span className="font-body text-[13px] font-semibold uppercase tracking-wider text-steel">{firstName}&apos;s targets</span>
-        {targetLines(targets).map(({ label, macros }) => (
+        {targetLines(shownTargets).map(({ label, macros }) => (
           <span key={label ?? "daily"} className="flex flex-wrap items-center gap-x-7 gap-y-1">
             {label && <span className="font-body text-sm text-steel">{label}</span>}
             <span className="font-body text-base text-chalk"><strong>{macros.calories.toLocaleString("en-US")}</strong> calories</span>
@@ -82,7 +95,11 @@ export function WeekForm({
             <span className="font-body text-base text-chalk">Fat <strong>{macros.fats} g</strong></span>
           </span>
         ))}
-        <span className="font-body text-sm text-steel ml-auto">From {firstName}&apos;s profile · not changed by this plan</span>
+        <span className="font-body text-sm text-steel ml-auto">
+          {shownTargets.train && !targets.train
+            ? `Split from ${firstName}'s standing target · the same calories over the week`
+            : `From ${firstName}'s profile · not changed by this plan`}
+        </span>
       </section>
 
       <div className="flex flex-wrap gap-5">
@@ -162,6 +179,42 @@ export function WeekForm({
             Use my recipes and favourites first
             <input type="checkbox" checked={v.useMyRecipesFirst} onChange={(e) => set("useMyRecipesFirst", e.target.checked)} className="w-[22px] h-[22px] accent-rust" />
           </label>
+
+          <div className="flex flex-col gap-2">
+            <label className="flex items-center justify-between gap-3 min-h-11 font-body text-[15px] text-chalk">
+              High carb training / low carb rest days
+              <input type="checkbox" checked={v.carbCycling} onChange={(e) => set("carbCycling", e.target.checked)} className="w-[22px] h-[22px] accent-rust" />
+            </label>
+            {v.carbCycling && v.diet === "carnivore" && <span className="font-body text-sm text-steel">Not used on a carnivore diet: every day gets the same target.</span>}
+            {cycling && (
+              <>
+                <span id={`${ids}-train`} className="font-body text-sm text-steel">
+                  Training days{trainingDaysNote ? ` · ${trainingDaysNote}` : ""}
+                </span>
+                <div role="group" aria-labelledby={`${ids}-train`} className="flex flex-wrap gap-2">
+                  {([0, 1, 2, 3, 4, 5, 6] as Weekday[]).map((d) => {
+                    const on = v.trainingDays.includes(d);
+                    return (
+                      <button
+                        key={d}
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => set("trainingDays", on ? v.trainingDays.filter((x) => x !== d) : [...v.trainingDays, d].sort((a, b) => a - b))}
+                        className={`min-h-11 min-w-11 px-3 rounded-token-md font-body text-sm ${on ? "bg-rust text-graphite font-semibold" : "border border-steel/40 text-chalk"}`}
+                      >
+                        {WEEKDAY_SHORT[d]}
+                      </button>
+                    );
+                  })}
+                </div>
+                {!trainingOk && (
+                  <span className="font-body text-sm text-alert" role="status">
+                    Pick {MIN_TRAINING_DAYS} to {MAX_TRAINING_DAYS} training days (a week needs at least one rest day).
+                  </span>
+                )}
+              </>
+            )}
+          </div>
 
           <div className="flex flex-col gap-2">
             <span id={`${ids}-cook`} className="font-body text-sm text-steel">Cook days</span>

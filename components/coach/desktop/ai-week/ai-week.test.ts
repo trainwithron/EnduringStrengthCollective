@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { assignTemplate, listTemplates, readWeekStream, savedWeekDays } from "./api";
 import { quickChips } from "./meal-panel";
-import { checkNote, checkedLine, mealDayLabels, mealNumbersOnFirstDay, optionNumbers, shortLine, shortTitle, targetLines, weekGrid, weekStartFor } from "./view";
+import { checkNote, checkedLine, mealDayLabels, mealNumbersOnFirstDay, optionNumbers, shortLine, shortTitle, targetLines, weekGrid, weekStartFor, weekTargetsFor } from "./view";
+import { cyclingOn } from "./week-form";
 import { pickableRecipes } from "./ai-week-planner";
 import { FIXTURE_MEALS, fixtureDraft } from "./week-fixture";
 import type { MealWeekProgress } from "@/lib/meal-week/types";
@@ -71,16 +72,16 @@ describe("the engine's slots", () => {
     expect(shortTitle("Snack: Between-Meal Fuel")).toBe("Snack");
     expect(shortTitle("Dinner")).toBe("Dinner");
   });
-  it("Pick from my recipes sends the keys the planner reads: a star as its builder meal, each recipe once, a star with no builder meal left out", () => {
+  it("Pick from my recipes: usable stars as fav: keys, then each recipe once; a star with no recipe behind it (a logged meal) is left out", () => {
     const stars = [
-      { name: "Steak and rice", meal: { key: "r:abc" } },
-      { name: "Starter oats", meal: { key: "t:oats-1" } },
-      { name: "A logged meal", meal: { key: "logged-xyz" } },
+      { key: "steak-and-rice", name: "Steak and rice", meal: { key: "r:abc" } },
+      { key: "starter-oats", name: "Starter oats", meal: { key: "t:oats-1" } },
+      { key: "a-logged-meal", name: "A logged meal", meal: { key: "logged-xyz" } },
     ];
     const list = pickableRecipes(stars as never, [{ id: "abc", name: "Steak and rice", slot: "dinner" }, { id: "def", name: "Turkey chili", slot: "lunch" }] as never);
     expect(list).toEqual([
-      { key: "r:abc", name: "Steak and rice", slot: "dinner", favourite: true },
-      { key: "t:oats-1", name: "Starter oats", slot: null, favourite: true },
+      { key: "fav:steak-and-rice", name: "Steak and rice", slot: "dinner", favourite: true },
+      { key: "fav:starter-oats", name: "Starter oats", slot: null, favourite: true },
       { key: "r:def", name: "Turkey chili", slot: "lunch", favourite: false },
     ]);
   });
@@ -99,6 +100,35 @@ describe("the side panel's words", () => {
     expect(quickChips(FIXTURE_MEALS.l1, ["White rice", "Potatoes"])).toEqual(["Cheaper", "More protein", "Dairy-free", "Swap white rice for potatoes"]);
     expect(quickChips(FIXTURE_MEALS.d1, ["White rice", "Potatoes"])).toContain("Swap potatoes for white rice");
     expect(quickChips(FIXTURE_MEALS.s1, ["White rice", "Potatoes"])).toEqual(["Cheaper", "More protein", "Dairy-free"]);
+  });
+});
+
+describe("carb cycling", () => {
+  const daily = { calories: 2200, protein: 170, carbs: 220, fats: 70 };
+  it("a training-day and a rest-day target split as the per-meal builder splits them, with the training weekdays; the week's calories stay the client's", () => {
+    const t = weekTargetsFor(daily, true, [5, 1, 2, 4]);
+    expect(t.trainingDays).toEqual([1, 2, 4, 5]);
+    expect(t.train!.calories).toBeGreaterThan(daily.calories);
+    expect(t.rest!.calories).toBeLessThan(daily.calories);
+    expect(t.train!.protein).toBe(170);
+    expect(Math.abs(t.train!.calories * 4 + t.rest!.calories * 3 - daily.calories * 7)).toBeLessThan(7 * 25);
+  });
+  it("off, no training days or every day a training day: the one standing target", () => {
+    expect(weekTargetsFor(daily, false, [1, 2])).toEqual({ daily });
+    expect(weekTargetsFor(daily, true, [])).toEqual({ daily });
+    expect(weekTargetsFor(daily, true, [0, 1, 2, 3, 4, 5, 6])).toEqual({ daily });
+  });
+  it("never on a carnivore diet", () => {
+    expect(cyclingOn({ carbCycling: true, diet: "carnivore" })).toBe(false);
+    expect(cyclingOn({ carbCycling: true, diet: "omnivore" })).toBe(true);
+  });
+  it("the grid names each day's type as the client's screen does", () => {
+    const draft = fixtureDraft();
+    draft.days.forEach((d) => (d.bucket = [1, 2, 4, 5].includes(d.weekday) ? "train" : "rest"));
+    const days = weekGrid(draft).days;
+    expect(days[1].dayType).toBe("Training day");
+    expect(days[0].dayType).toBe("Rest day");
+    expect(weekGrid(fixtureDraft()).days[0].dayType).toBeNull();
   });
 });
 

@@ -7,8 +7,9 @@ import { AiUsageMeter } from "@/components/coach/ai-usage-meter";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { compileGroceryList } from "@/lib/grocery-list";
 import { loadLibraryContext } from "@/lib/library-data";
-import { starBuilderKey } from "@/lib/starred-in-plans";
 import type { StarredMeal } from "@/lib/starred-meals";
+import { usableStars } from "@/lib/meal-week/pick";
+import { starBuilderKey } from "@/lib/starred-in-plans";
 import type { MealEntryPayload } from "@/lib/meal-plan-assignment";
 import type { DietType } from "@/lib/meal-templates/types";
 import { ALLERGY_LABELS } from "@/lib/nutrition-preferences";
@@ -19,9 +20,12 @@ import { assignTemplate, buildWeek, listTemplates, saveTemplate, savedWeekDays, 
 import type { PanelBusy, PickableRecipe } from "./meal-panel";
 import { BuildProgress } from "./build-progress";
 import { TemplatePicker, type TemplateList } from "./template-picker";
-import { DEFAULT_COOK_DAYS, WeekForm, type WeekFormValues } from "./week-form";
+import { cyclingOn, DEFAULT_COOK_DAYS, WeekForm, type WeekFormValues } from "./week-form";
 import { WeekReview, type MealSelection, type WeekBusy } from "./week-review";
-import { slotRowId, weekStartFor } from "./view";
+import { slotRowId, weekStartFor, weekTargetsFor } from "./view";
+
+// Training days when the client has no program with set days: four, spread through the week.
+export const DEFAULT_TRAINING_DAYS: Weekday[] = [1, 2, 4, 5];
 
 // What the planner is prefilled from: the client's saved food preferences.
 export interface PlannerPrefs {
@@ -35,17 +39,18 @@ export interface PlannerPrefs {
   notes: string;
 }
 
-// "Pick from my recipes": the coach's starred meals first, then their own recipes, each once.
-export function pickableRecipes(
-  starred: Pick<StarredMeal, "name" | "meal">[],
-  coachRecipes: { id: string; name: string; slot: PickableRecipe["slot"] }[]
-): PickableRecipe[] {
+// "Pick from my recipes": the coach's starred meals first (only the ones that stand for a recipe the planner can size and check: lib/meal-week/pick.ts usableStars), then
+// their own recipes, each once (a starred recipe is not listed again as a recipe).
+export function pickableRecipes(starred: StarredMeal[], coachRecipes: { id: string; name: string; slot: PickableRecipe["slot"] }[]): PickableRecipe[] {
   const out: PickableRecipe[] = [];
-  for (const s of starred) {
-    const key = starBuilderKey(s);
-    if (key && !out.some((x) => x.key === key)) out.push({ key, name: s.name, slot: coachRecipes.find((r) => `r:${r.id}` === key)?.slot ?? null, favourite: true });
+  const starredRecipes = new Set<string>();
+  for (const s of usableStars(starred)) {
+    const builderKey = starBuilderKey(s);
+    if (!builderKey || starredRecipes.has(builderKey)) continue;
+    starredRecipes.add(builderKey);
+    out.push({ key: `fav:${s.key}`, name: s.name, slot: coachRecipes.find((r) => `r:${r.id}` === builderKey)?.slot ?? null, favourite: true });
   }
-  for (const r of coachRecipes) if (!out.some((x) => x.key === `r:${r.id}`)) out.push({ key: `r:${r.id}`, name: r.name, slot: r.slot, favourite: false });
+  for (const r of coachRecipes) if (!starredRecipes.has(`r:${r.id}`)) out.push({ key: `r:${r.id}`, name: r.name, slot: r.slot, favourite: false });
   return out;
 }
 
@@ -61,6 +66,7 @@ export function AiWeekPlanner({
   rulesReadable,
   allergiesAsked,
   metric = false,
+  trainingWeekdays = null,
 }: {
   athleteId: string;
   groupId: string;
@@ -72,6 +78,8 @@ export function AiWeekPlanner({
   rulesReadable: boolean;
   allergiesAsked: boolean;
   metric?: boolean;
+  // The weekdays the client trains on (every active program's), as the client's own screen reads them; null when none are set.
+  trainingWeekdays?: Weekday[] | null;
 }) {
   const router = useRouter();
   const firstName = clientName.trim().split(/\s+/)[0] || "your client";
@@ -89,6 +97,8 @@ export function AiWeekPlanner({
     useMyRecipesFirst: true,
     cookDays: DEFAULT_COOK_DAYS,
     bases: { mode: "ai" },
+    carbCycling: false,
+    trainingDays: trainingWeekdays && trainingWeekdays.length > 0 ? trainingWeekdays : DEFAULT_TRAINING_DAYS,
   };
   const [phase, setPhase] = useState<"form" | "building" | "review">("form");
   const [formKey, setFormKey] = useState(0);
@@ -110,6 +120,8 @@ export function AiWeekPlanner({
   const [usingTemplate, setUsingTemplate] = useState<string | null>(null);
   const [useError, setUseError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  // One change at a time: a second change sent while one runs would be made to the old week, and one of them would be lost.
+  const inFlight = useRef(false);
   useEffect(() => () => abortRef.current?.abort(), []);
 
   const blocked = !rulesReadable
@@ -172,7 +184,7 @@ export function AiWeekPlanner({
       athleteId,
       groupId,
       weekStart,
-      targets: targets!,
+      targets: targets?.daily ? weekTargetsFor(targets.daily, cyclingOn(v), v.trainingDays) : targets!,
       mealsPerDay: v.mealsPerDay,
       includeSnack: v.includeSnack,
       diet: v.diet,
@@ -244,12 +256,16 @@ export function AiWeekPlanner({
 
   function cancelBuild() {
     abortRef.current?.abort();
+    // a call that was already sent still counts against the allowance
+    setMeterKey((k) => k + 1);
     setPhase("form");
     setBuildError("Stopped. Nothing was saved.");
   }
 
   // One change to the draft (a meal or the whole week). The draft only changes when the engine says ok; the error shows where the change was asked.
   async function change(request: Exclude<MealWeekRequest, { action: "build" | "rescale" }>, where: "panel" | "week", busy: PanelBusy | WeekBusy) {
+    if (inFlight.current) return;
+    inFlight.current = true;
     if (where === "panel") {
       setPanelBusy(busy as PanelBusy);
       setPanelError(null);
@@ -258,7 +274,12 @@ export function AiWeekPlanner({
       setWeekError(null);
     }
     setAssignStatus(null);
-    const result = await weekAction(request);
+    let result: MealWeekResult;
+    try {
+      result = await weekAction(request);
+    } finally {
+      inFlight.current = false;
+    }
     noteBudget(result);
     if (where === "panel") setPanelBusy(null);
     else setWeekBusy(null);
@@ -280,7 +301,7 @@ export function AiWeekPlanner({
   }
 
   async function handleAssign() {
-    if (!draft) return;
+    if (!draft || inFlight.current) return;
     setWeekError(null);
     setAssignStatus(null);
     const rows = planRows;
@@ -289,6 +310,7 @@ export function AiWeekPlanner({
       return;
     }
     setWeekBusy("assign");
+    inFlight.current = true;
     try {
       const supabase = createBrowserClient();
       const {
@@ -329,18 +351,23 @@ export function AiWeekPlanner({
       setAssignStatus(`Assigned to ${firstName}: ${dayList(replacement.write)}. ${firstName} sees it on their Nutrition page.`);
       router.refresh();
     } finally {
+      inFlight.current = false;
       setWeekBusy(null);
     }
   }
 
   async function handleSaveTemplate(name: string) {
+    if (inFlight.current) return;
     setTemplateStatus(null);
     if (!planRows) {
       setTemplateStatus("The week couldn't be made ready to save. Try again.");
       return;
     }
     setWeekBusy("template");
-    const result = await saveTemplate(name, savedWeekDays(planRows));
+    inFlight.current = true;
+    const result = await saveTemplate(name, savedWeekDays(planRows)).finally(() => {
+      inFlight.current = false;
+    });
     setWeekBusy(null);
     setTemplateStatus(result.ok ? `Saved "${name}" to your templates.` : result.error);
   }
@@ -403,6 +430,7 @@ export function AiWeekPlanner({
         firstName={firstName}
         weekStart={weekStart}
         targets={targets ?? {}}
+        trainingDaysNote={trainingWeekdays && trainingWeekdays.length > 0 ? `From ${firstName}'s programs` : null}
         savedAvoid={[
           ...prefs.allergies.map((a) => ({ label: ALLERGY_LABELS[a] ?? a, kind: "allergy" as const })),
           ...prefs.intolerances.map((label) => ({ label, kind: "intolerance" as const })),

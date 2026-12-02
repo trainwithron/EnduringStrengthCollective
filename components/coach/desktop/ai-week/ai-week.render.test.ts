@@ -27,6 +27,8 @@ const values: WeekFormValues = {
   useMyRecipesFirst: true,
   cookDays: DEFAULT_COOK_DAYS,
   bases: { mode: "ai" },
+  carbCycling: false,
+  trainingDays: [1, 2, 4, 5],
 };
 const form = (props: Record<string, unknown> = {}) =>
   renderToStaticMarkup(
@@ -128,10 +130,29 @@ describe("screen 2: the review", () => {
     expect(html).toContain("Every day lands within 5% of Sam&#x27;s targets. Click a meal to change it.");
   });
 
-  it("a day off target says so in words, not colour alone", () => {
+  it("a day off target says so in words, not colour alone, and the note under the week counts them instead of saying every day lands", () => {
     const draft = fixtureDraft();
     draft.days[3].withinTolerance = false;
-    expect(review({ draft })).toContain("· off target");
+    const html = review({ draft });
+    expect(html).toContain("· off target");
+    expect(html).toContain("1 day is off target: redo the day or change a meal.");
+    expect(html).not.toContain("Every day lands within 5%");
+    draft.days[4].withinTolerance = false;
+    expect(review({ draft })).toContain("2 days are off target");
+  });
+
+  it("a carb-cycling week names each day's type in the header", () => {
+    const draft = fixtureDraft();
+    draft.days.forEach((d) => (d.bucket = d.weekday === 0 ? "rest" : "train"));
+    const html = review({ draft });
+    expect(html).toContain(">Rest day<");
+    expect(html.match(/>Training day</g)?.length).toBe(6);
+  });
+
+  it("while a change to the whole week runs, nothing in the meal panel can be pressed (two changes at once would lose one)", () => {
+    const html = review({ weekBusy: "day:1" });
+    const panel = html.slice(html.indexOf("data-meal-panel"));
+    for (const b of panel.match(/<button[^>]*>/g) ?? []) expect(b).toContain('disabled=""');
   });
 
   it("the selected meal: its days, lines, numbers in plain words, the Checked line, the ask box and chips, and its actions", () => {
@@ -287,6 +308,14 @@ describe("wired", () => {
   it("the per-meal builder stays one tap away", () => {
     expect(tools).toContain('["day", "Build one day"]');
     expect(tools).toContain("<MealPlanGenerator");
+  });
+  it("one change at a time: a change, Assign or a template save is refused while another runs", () => {
+    expect(planner).toContain("if (inFlight.current) return;");
+    expect(planner).toContain("if (!draft || inFlight.current) return;");
+  });
+  it("Stop refreshes the usage meter (a call already sent still counts)", () => {
+    const cancel = planner.slice(planner.indexOf("function cancelBuild() {"));
+    expect(cancel.slice(0, cancel.indexOf("\n  }\n"))).toContain("setMeterKey((k) => k + 1);");
   });
   it("a template opens in the review like a built week; nothing is saved until Assign", () => {
     expect(planner).toContain("assignTemplate(template.id, { athleteId, groupId, weekStart, targets: targets! })");
