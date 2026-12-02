@@ -628,6 +628,8 @@ export default async function GroupHubPage(
   let dayEaten: FoodTotals | null = null;
   // The coach's food tracking switch for this client (on unless turned off): the Nutrition card's "Eaten today" and the Log food tile (CL10) need it on.
   let foodTrackingOn = true;
+  // The group's nutrition youth mode (a young athlete's group): the day's numbers show without calories.
+  let nutritionYouthMode = false;
   let weekDays: HomeDaySummary[] = [];
   let monthSummaryByDateKey = new Map<string, HomeDaySummary>();
   let weekRangeStart = targetDate;
@@ -813,6 +815,14 @@ export default async function GroupHubPage(
           foodTrackingOn = (trackingRow as { food_tracking_enabled?: boolean | null } | null)?.food_tracking_enabled !== false;
         } catch {
           foodTrackingOn = true;
+        }
+      }
+      if (dayMacros) {
+        try {
+          const { data: youthRow } = await supabase.from("groups").select("nutrition_youth_mode").eq("id", params.groupId).maybeSingle();
+          nutritionYouthMode = (youthRow as { nutrition_youth_mode?: boolean | null } | null)?.nutrition_youth_mode ?? false;
+        } catch {
+          nutritionYouthMode = false;
         }
       }
       if (isToday && macrosEnabled) {
@@ -1049,6 +1059,7 @@ export default async function GroupHubPage(
                 eaten={dayEaten}
                 // Log food (CL10): today, for anyone who can log food on Nutrition (food tracking on), whatever their tier
                 foodTile={isToday && foodTrackingOn}
+                proteinOnly={nutritionYouthMode}
                 sessionsLeft={sessionsLeft}
                 bookHref={bookHref}
                 doneSessionByWorkout={doneSessionByWorkout}

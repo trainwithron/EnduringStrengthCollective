@@ -1,6 +1,7 @@
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { dateKeyInZone, DEFAULT_COACH_TIMEZONE } from "@/lib/timezone";
 import { isValidTimeZone } from "@/lib/format-in-timezone";
+import { mealIdOfSlot } from "@/lib/client-meal-view";
 
 // calorie_tracking_ux_research_and_plan.md — the guardian-visibility
 // page. Deliberately reads through the service-role client only, keyed
@@ -96,7 +97,8 @@ export async function getGuardianView(token: string): Promise<GuardianView | nul
   ]);
 
   const plan = guardianMealsFrom(mealPlan?.meals, (mealPlan as { macros?: unknown } | null)?.macros);
-  const statusBySlot = new Map((logRows ?? []).map((r) => [String(r.meal_slot), r.status as string]));
+  // A log on a training-day or rest-day menu names its menu ("train:breakfast"); the meal is the same id.
+  const statusBySlot = new Map((logRows ?? []).map((r) => [mealIdOfSlot(String(r.meal_slot)), r.status as string]));
 
   const meals: GuardianMeal[] = plan.meals.map((m) => {
     const status = statusBySlot.get(m.id);

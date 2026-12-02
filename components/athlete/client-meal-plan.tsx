@@ -15,6 +15,7 @@ import {
   mealsForDay,
   nextOpenMeal,
   partDescription,
+  planMealSlot,
   plainMacroLine,
   planTotals,
   progressAgainstPlan,
@@ -91,42 +92,45 @@ export function ClientMealPlan({
   );
   const progress = progressAgainstPlan(eaten.calories, plan.calories);
   const proteinShare = plan.proteinG > 0 ? Math.min(1, eaten.proteinG / plan.proteinG) : 0;
-  const done = live.filter(({ meal }) => mealState(entryForMeal(entries, meal.mealId)) != null).length;
+  const done = live.filter(({ bucket, meal }) => mealState(entryForMeal(entries, meal.mealId, bucket)) != null).length;
   const openFirst = readOnly ? null : nextOpenMeal(live, entries);
 
-  async function save(meal: MealEntryPayload, status: "ate_it" | "modified" | "skipped", choice: MealRecipeChoice | null, share = 1) {
-    if (inFlight.current.has(meal.mealId) || entryForMeal(entries, meal.mealId)) return;
-    inFlight.current.add(meal.mealId);
+  // A log is saved under the meal's slot with its menu (planMealSlot), so a training-day check does not show on the rest-day menu.
+  async function save(bucket: string, meal: MealEntryPayload, status: "ate_it" | "modified" | "skipped", choice: MealRecipeChoice | null, share = 1) {
+    const slot = planMealSlot(bucket, meal.mealId);
+    if (inFlight.current.has(slot) || entryForMeal(entries, meal.mealId, bucket)) return;
+    inFlight.current.add(slot);
     setError(null);
-    setSaving(meal.mealId);
+    setSaving(slot);
     const name = choice?.recipeName ?? meal.title;
     const m = status === "skipped" ? { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 } : scaledMacros(exactOptionMacros(meal, choice), share);
     const description = status === "ate_it" ? (choice?.recipeName ?? null) : status === "modified" ? partDescription(share === 0.5 ? 0.5 : 0.75, name) : null;
     const { data, error: insertError } = await createBrowserClient()
       .from("food_log_entries")
-      .insert({ athlete_id: athleteId, group_id: groupId, log_date: logDate, meal_slot: meal.mealId, status, description, calories: m.calories, protein_g: m.proteinG, carbs_g: m.carbsG, fat_g: m.fatG })
+      .insert({ athlete_id: athleteId, group_id: groupId, log_date: logDate, meal_slot: slot, status, description, calories: m.calories, protein_g: m.proteinG, carbs_g: m.carbsG, fat_g: m.fatG })
       .select("id")
       .single();
     setSaving(null);
-    inFlight.current.delete(meal.mealId);
+    inFlight.current.delete(slot);
     if (insertError || !data) {
       setError("Couldn't save that. Try again.");
       return;
     }
-    onEntryLogged({ id: data.id, mealSlot: meal.mealId, status, description, calories: m.calories, proteinG: m.proteinG, carbsG: m.carbsG, fatG: m.fatG });
+    onEntryLogged({ id: data.id, mealSlot: slot, status, description, calories: m.calories, proteinG: m.proteinG, carbsG: m.carbsG, fatG: m.fatG });
   }
 
   // Tapping the check again takes the meal's row back out (C6): the meal is open to log again.
-  async function undo(meal: MealEntryPayload) {
-    const entry = entryForMeal(entries, meal.mealId);
-    if (!entry || inFlight.current.has(meal.mealId)) return;
-    inFlight.current.add(meal.mealId);
+  async function undo(bucket: string, meal: MealEntryPayload) {
+    const slot = planMealSlot(bucket, meal.mealId);
+    const entry = entryForMeal(entries, meal.mealId, bucket);
+    if (!entry || inFlight.current.has(slot)) return;
+    inFlight.current.add(slot);
     setError(null);
-    setSaving(meal.mealId);
+    setSaving(slot);
     // .select() returns the rows really deleted: none back means nothing was removed (a row the database would not let go), so the check stays and the client is told.
     const { data: removed, error: deleteError } = await createBrowserClient().from("food_log_entries").delete().eq("id", entry.id).select("id");
     setSaving(null);
-    inFlight.current.delete(meal.mealId);
+    inFlight.current.delete(slot);
     if (deleteError || (removed ?? []).length !== 1) {
       setError("Couldn't undo that. Try again.");
       return;
@@ -218,9 +222,10 @@ export function ClientMealPlan({
 
       <div className="space-y-3">
         {dayMeals.map(({ bucket, meal }) => {
-          const entry = entryForMeal(entries, meal.mealId);
+          const entry = entryForMeal(entries, meal.mealId, bucket);
           const state = mealState(entry);
           const key = `${bucket}-${meal.mealId}`;
+          const slot = planMealSlot(bucket, meal.mealId);
           return (
             <PlanMealCard
               key={key}
@@ -231,11 +236,11 @@ export function ClientMealPlan({
               proteinOnly={proteinOnly}
               defaultOpen={meal.mealId === openFirst}
               emptied={emptiedMeals.some((e) => e.bucket === bucket && e.mealId === meal.mealId)}
-              busy={saving === meal.mealId}
-              onCheck={readOnly ? undefined : (choice) => void save(meal, "ate_it", choice)}
-              onUndo={readOnly ? undefined : () => void undo(meal)}
-              onPart={readOnly ? undefined : (choice, share) => void save(meal, "modified", choice, share)}
-              onSkip={readOnly ? undefined : () => void save(meal, "skipped", null)}
+              busy={saving === slot}
+              onCheck={readOnly ? undefined : (choice) => void save(bucket, meal, "ate_it", choice)}
+              onUndo={readOnly ? undefined : () => void undo(bucket, meal)}
+              onPart={readOnly ? undefined : (choice, share) => void save(bucket, meal, "modified", choice, share)}
+              onSkip={readOnly ? undefined : () => void save(bucket, meal, "skipped", null)}
               elseSlot={readOnly ? undefined : {
                 open: elseOpen === key,
                 toggle: () => setElseOpen((k) => (k === key ? null : key)),
@@ -244,7 +249,7 @@ export function ClientMealPlan({
                     athleteId={athleteId}
                     groupId={groupId}
                     logDate={logDate}
-                    mealSlot={meal.mealId}
+                    mealSlot={slot}
                     status="modified"
                     placeholder="What did you have instead?"
                     showNumbers={showNumbers}
@@ -282,7 +287,9 @@ export function ClientMealPlan({
 
 // Which kind of day it is, when the client's training days are not known: remembered for the day on this device only (it never leaves the browser).
 const dayTypeKey = (athleteId: string, logDate: string) => `meal-daytype-${athleteId}-${logDate}`;
-function readDayType(athleteId: string, logDate: string): DayType | null {
+// Sent when the client picks the day's type, so the youth targets on the same page follow the pick.
+export const DAY_TYPE_EVENT = "meal-daytype-change";
+export function readDayType(athleteId: string, logDate: string): DayType | null {
   try {
     const v = typeof window === "undefined" ? null : window.localStorage.getItem(dayTypeKey(athleteId, logDate));
     return v === "train" || v === "rest" ? v : null;
@@ -296,4 +303,5 @@ function writeDayType(athleteId: string, logDate: string, v: DayType) {
   } catch {
     // Not remembered; the client is simply asked again next time.
   }
+  window.dispatchEvent(new Event(DAY_TYPE_EVENT));
 }

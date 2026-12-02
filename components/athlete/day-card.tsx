@@ -53,6 +53,7 @@ export function DayCard({
   eaten = null,
   resume = null,
   foodTile = false,
+  proteinOnly = false,
 }: {
   groupId: string;
   athleteId: string;
@@ -95,6 +96,8 @@ export function DayCard({
   resume?: { sessionId: string; workoutId: string } | null;
   // The Log food tile and its pop-up (CL10): for anyone who can log food on Nutrition (the coach has food tracking on for this client).
   foodTile?: boolean;
+  // The group's nutrition youth mode: the day's numbers without calories.
+  proteinOnly?: boolean;
 }) {
   return (
     <div className="space-y-4">
@@ -124,7 +127,7 @@ export function DayCard({
 
       {isToday ? (
         <>
-          <TodayWidget todayDate={dateKey} macros={macros} habits={habits} mealLine={mealLine ?? null} mealHref={`/groups/${groupId}/nutrition`} eaten={eaten} />
+          <TodayWidget todayDate={dateKey} macros={macros} habits={habits} mealLine={mealLine ?? null} mealHref={`/groups/${groupId}/nutrition`} eaten={eaten} proteinOnly={proteinOnly} />
           {/* The Log weight and Log food tiles open these (CL1: no second weight row; CL10: InBody is on My progress, not Home). */}
           <div id="log-weight" className="scroll-mt-4">
             <WeightLogWidget athleteId={athleteId} groupId={groupId} initialLogs={weightLogs} weightUnit={weightUnit} opensFromTile />
@@ -132,7 +135,7 @@ export function DayCard({
           {foodTile && <LogFoodSheet athleteId={athleteId} groupId={groupId} logDate={dateKey} />}
         </>
       ) : (
-        <ReadOnlyDaySummary macros={macros} habits={habits} />
+        <ReadOnlyDaySummary macros={macros} habits={habits} proteinOnly={proteinOnly} />
       )}
     </div>
   );
@@ -454,12 +457,15 @@ function ViewWholeProgramLink({ groupId, programId }: { groupId: string; program
   );
 }
 
+// A young athlete's group (nutrition youth mode): no calories.
 function ReadOnlyDaySummary({
   macros,
   habits,
+  proteinOnly = false,
 }: {
   macros: TodayMacros | null;
   habits: TodayHabit[];
+  proteinOnly?: boolean;
 }) {
   const hasMacros = macros && (macros.calories != null || macros.proteinG != null);
   if (!hasMacros && habits.length === 0) return null;
@@ -469,11 +475,13 @@ function ReadOnlyDaySummary({
       {hasMacros && (
         <>
           <p className="font-body text-[13px] font-semibold text-steel mb-1">Targets</p>
-          <div className="grid grid-cols-4 gap-2 text-center mb-3">
-            <div>
-              <p className="font-display text-lg leading-none">{macros!.calories ?? "--"}</p>
-              <p className="font-body text-xs text-steel mt-1">Kcal</p>
-            </div>
+          <div className={`grid ${proteinOnly ? "grid-cols-3" : "grid-cols-4"} gap-2 text-center mb-3`}>
+            {!proteinOnly && (
+              <div>
+                <p className="font-display text-lg leading-none">{macros!.calories ?? "--"}</p>
+                <p className="font-body text-xs text-steel mt-1">Kcal</p>
+              </div>
+            )}
             <div>
               <p className="font-display text-lg leading-none">{macros!.proteinG ?? "--"}</p>
               <p className="font-body text-xs text-steel mt-1">Protein</p>

@@ -11,6 +11,7 @@ import { MealPlanWeek } from "@/components/athlete/meal-plan-week";
 import { NoPlanTodayCard } from "@/components/athlete/no-plan-today-card";
 import { PlanMealCard } from "@/components/athlete/plan-meal-card";
 import { partDescription } from "@/lib/client-meal-view";
+import { YouthTargets } from "@/components/athlete/youth-targets";
 
 // The client's meal-plan screen, rendered (Ron approved the mockup, Dec 1).
 const breakfast = {
@@ -228,5 +229,35 @@ describe("review fixes, rendered", () => {
     expect(html).not.toContain(" cal ");
     expect(html).toContain("Your coach is updating these meals");
     expect(html.match(/<a /g)?.length).toBe(1);
+  });
+});
+
+// The LOW round on dd894e5a (Dec 1).
+describe("low round, rendered", () => {
+  const restBreakfast = { ...breakfast, recipes: [{ recipeId: "t:r", recipeName: "Oat Bowl", ingredients: [], macros: { proteinG: 30, carbsG: 30, fatG: 10, calories: 330 } }] };
+  const cycling = { meals: { train: [breakfast], rest: [restBreakfast] }, hiddenCount: 0, emptiedMeals: [] };
+  const trainLog = [{ id: "e1", mealSlot: "train:breakfast", status: "ate_it", description: "Greek Yogurt Bowl", calories: 520, proteinG: 42, carbsG: 50, fatG: 14 }];
+
+  it("a training-day check shows on the training menu only, not on the rest-day menu (1)", () => {
+    const train = render({ trackingOn: true, plan: cycling, trainingDayType: "train", initialEntries: trainLog });
+    expect(train).toContain("Undo: Breakfast, Greek Yogurt Bowl, eaten");
+    const rest = render({ trackingOn: true, plan: cycling, trainingDayType: "rest", initialEntries: trainLog });
+    expect(rest).toContain("Mark Breakfast, Oat Bowl, as eaten");
+    expect(rest).not.toContain("Undo:");
+  });
+
+  it("a preview with no plan shows no logger (2)", () => {
+    expect(render({ trackingOn: true, plan: null, readOnly: true })).toBe("");
+    expect(render({ trackingOn: true, plan: null })).not.toBe("");
+  });
+
+  it("a young athlete's targets: the day target before a pick, both days with none (3)", () => {
+    const byType = { train: { proteinG: 140, carbsG: 200, fatG: 60 }, rest: { proteinG: 120, carbsG: 120, fatG: 60 } };
+    const withTarget = renderToStaticMarkup(createElement(YouthTargets, { athleteId: "a1", dateKey: "2026-12-01", targets: { proteinG: 130, carbsG: 160, fatG: 60 }, byType }));
+    expect(withTarget).toContain("130g");
+    expect(withTarget).not.toMatch(/calor|Kcal/i);
+    const none = renderToStaticMarkup(createElement(YouthTargets, { athleteId: "a1", dateKey: "2026-12-01", targets: null, byType }));
+    expect(none).toContain("Protein target: 140 g on a training day, 120 g on a rest day");
+    expect(renderToStaticMarkup(createElement(YouthTargets, { athleteId: "a1", dateKey: "2026-12-01", targets: null }))).toBe("");
   });
 });

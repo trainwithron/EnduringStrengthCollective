@@ -21,6 +21,7 @@ import { TrendChart } from "@/components/coach/desktop/trend-chart";
 import { resolveDayMacros, standingForDate, coachRowsOnly } from "@/lib/macro-resolution";
 import { fetchStandingHistory } from "@/lib/standing-macros";
 import { SetMyTargetsCard } from "@/components/athlete/set-my-targets-card";
+import { YouthTargets, type YouthTargetNumbers } from "@/components/athlete/youth-targets";
 import { SetMyTargetsSheet } from "@/components/athlete/set-my-targets-sheet";
 import { estimateRealMaintenance } from "@/lib/real-maintenance";
 import { computeBaseline } from "@/lib/nutrition-baseline";
@@ -60,7 +61,7 @@ import { ClientGroceryList } from "@/components/athlete/client-grocery-list";
 import { FoodCheckinCard } from "@/components/athlete/food-checkin-card";
 import { getActivePrograms } from "@/lib/active-programs";
 import { getWeekDates } from "@/lib/meal-plan-assignment";
-import { bucketsForDay, dayTypeForDate, liveMeals, mealsForDay, noPlanCase, planTotals, weekRow, type NoPlanCase, type PlanMeals, type WeekRow } from "@/lib/client-meal-view";
+import { bucketsForDay, dayTypeForDate, liveMeals, mealsForDay, noPlanCase, planTotals, weekRow, type DayType, type NoPlanCase, type PlanMeals, type WeekRow } from "@/lib/client-meal-view";
 import { NoPlanTodayCard } from "@/components/athlete/no-plan-today-card";
 import { MealPlanWeek } from "@/components/athlete/meal-plan-week";
 import { loadOpenFoodCheckin } from "@/lib/food-checkin-server";
@@ -565,15 +566,23 @@ export default async function NutritionPage(
 
   // A young athlete's "Today's targets": with a plan for today, the plan's own numbers (the same ones the plan shows: the featured options of the meals there is something to
   // eat in, for the day's type); otherwise the day's target.
-  const todayPlanTotals = (() => {
+  // On a carb-cycling day whose type the client picks on the device, both types' totals go to the page: it shows the picked one's (the plan line's own), the day target before.
+  const todayPlanTargets = (() => {
     if (!macrosEnabled || !hasMeals(savedPlanMeals)) return null;
     const view = clientRules === "unreadable" ? hidePlanRecipes(savedPlanMeals) : filterPlanForClient(savedPlanMeals, clientRules);
-    const { buckets, choose } = bucketsForDay(view.meals, dayTypeForDate(todayKey, trainingWeekdays));
-    if (choose) return null;
-    const live = liveMeals(mealsForDay(view.meals, buckets), view.emptiedMeals);
-    return live.length > 0 ? planTotals(live) : null;
+    const totalsFor = (type: DayType | null) => {
+      const live = liveMeals(mealsForDay(view.meals, bucketsForDay(view.meals, type).buckets), view.emptiedMeals);
+      return live.length > 0 ? planTotals(live) : null;
+    };
+    const todayType = dayTypeForDate(todayKey, trainingWeekdays);
+    if (!bucketsForDay(view.meals, todayType).choose) return { single: totalsFor(todayType), byType: null };
+    const [train, rest] = [totalsFor("train"), totalsFor("rest")];
+    return { single: null, byType: train && rest ? { train, rest } : null };
   })();
-  const youthTargets = todayPlanTotals ?? (todayMacros ? { proteinG: todayMacros.proteinG, carbsG: todayMacros.carbsG, fatG: todayMacros.fatG } : null);
+  const youthTargets: YouthTargetNumbers | null =
+    todayPlanTargets?.single ?? (todayMacros ? { proteinG: todayMacros.proteinG ?? null, carbsG: todayMacros.carbsG ?? null, fatG: todayMacros.fatG ?? null } : null);
+  const youthByType = todayPlanTargets?.byType ?? null;
+  const youthTargetsShown = youthMode && (youthTargets?.proteinG != null || youthByType != null);
 
   const micronutrients = macrosEnabled
     ? await computeTodaysMicronutrients(supabase, todayMeals)
@@ -736,11 +745,12 @@ export default async function NutritionPage(
                       nextDayHref={noPlan.kind === "free_day" ? dayPageHref(params.groupId, noPlan.nextKey, todayKey) : null}
                       nextDayLabel={noPlan.kind === "free_day" ? foodDayLabel(noPlan.nextKey, todayKey) : null}
                       messagesHref={`/groups/${params.groupId}/messages`}
-                      logFoodHref={trackingOn ? "#log-food" : null}
+                      logFoodHref={trackingOn && !previewKey ? "#log-food" : null}
                     />
                   </div>
                 )}
-                {trackingOn || shownHasPlan ? (
+                {/* A preview of a later day is read-only everywhere: its plan's cards, never the logger. */}
+                {shownHasPlan || (trackingOn && !previewKey) ? (
                 <FoodLogSection
                   // A new day is a fresh log (its own entries, plan and totals).
                   key={shownDay}
@@ -767,7 +777,7 @@ export default async function NutritionPage(
                   shoppingListHref={macrosEnabled ? "#shopping-list" : null}
                   readOnly={!!previewKey}
                 />
-                ) : (
+                ) : previewKey ? null : (
                   <p className="font-body text-sm text-chalk bg-surface rounded-card p-4" data-testid="tracking-off">
                     {FOOD_TRACKING_OFF_LINE}
                   </p>
@@ -779,26 +789,11 @@ export default async function NutritionPage(
           {/* Targets are on the totals ring at the top (CL4, Nov 21: this card repeated the same four numbers, and showed today's even on another day). It stays only to
              hold "Set my targets" for a client who sets their own. */}
           {/* Youth/Team mode keeps its protein-first targets here, a deliberate safety choice (no calorie framing); the totals ring does not do that itself. */}
-          {macrosEnabled && (setMyTargets || (youthMode && youthTargets?.proteinG != null)) && (
+          {macrosEnabled && (setMyTargets || youthTargetsShown) && (
           <section id="my-targets" className="bg-surface rounded-card p-4 scroll-mt-4">
             <p className="font-body text-[13px] font-semibold text-steel mb-2">{youthMode ? "Today's targets" : "Your targets"}</p>
-            {youthMode && youthTargets?.proteinG != null ? (
-              <div className={setMyTargets ? "mb-4 pb-4 border-b border-steel/15" : ""}>
-                <div className="text-center pb-3 mb-3 border-b border-steel/15">
-                  <p className="font-display text-4xl leading-none">{youthTargets.proteinG ?? "--"}g</p>
-                  <p className="font-body text-xs text-steel mt-1">Protein target</p>
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-center">
-                  <div>
-                    <p className="font-display text-lg leading-none">{youthTargets.carbsG ?? "--"}</p>
-                    <p className="font-body text-xs text-steel mt-1">Carbs</p>
-                  </div>
-                  <div>
-                    <p className="font-display text-lg leading-none">{youthTargets.fatG ?? "--"}</p>
-                    <p className="font-body text-xs text-steel mt-1">Fat</p>
-                  </div>
-                </div>
-              </div>
+            {youthTargetsShown ? (
+              <YouthTargets athleteId={athleteId} dateKey={todayKey} targets={youthTargets} byType={youthByType} className={setMyTargets ? "mb-4 pb-4 border-b border-steel/15" : ""} />
             ) : null}
             {setMyTargets && <SetMyTargetsCard {...setMyTargets} />}
             {setMyTargets && <SetMyTargetsSheet {...setMyTargets} />}

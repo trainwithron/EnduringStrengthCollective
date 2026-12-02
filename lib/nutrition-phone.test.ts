@@ -31,8 +31,9 @@ describe("page order (item 1)", () => {
   });
   it("youth mode's protein-first targets are unchanged", () => {
     // with a plan for today, the plan's own protein (youthTargets), so the box and the plan agree
-    expect(page).toContain("youthMode && youthTargets?.proteinG != null ? (");
-    expect(page).toContain("Protein target");
+    expect(page).toContain("{youthTargetsShown ? (");
+    expect(page).toContain("<YouthTargets athleteId={athleteId} dateKey={todayKey} targets={youthTargets} byType={youthByType}");
+    expect(read("components/athlete/youth-targets.tsx")).toContain("Protein target");
     expect(page).toContain("showCalories={!youthMode}");
   });
 });
