@@ -31,8 +31,8 @@ export interface WeekEngineDeps {
   coachMeals: string[];
   // A meal from the coach's recipes and the library for a slot (already checked against the client's rules by the library's own selection), or null.
   library: (slot: Slot, target: SlotTarget, exclude: Set<string>) => WeekOption | null;
-  // One of the coach's recipes, starred meals or library recipes by its key ("r:<id>", "fav:<key>", "t:<id>"), scaled to the target, or null.
-  pick: (recipeKey: string, slot: Slot, target: SlotTarget) => WeekOption | null;
+  // One of the coach's recipes, starred meals or library recipes by its key ("r:<id>", "fav:<key>", "t:<id>"), scaled to the target, or why it can't be used (lib/meal-week/pick.ts).
+  pick: (recipeKey: string, slot: Slot, target: SlotTarget) => WeekOption | string;
   progress?: (p: MealWeekProgress) => void;
   newId?: () => string;
 }
@@ -173,8 +173,9 @@ async function resolveMeals(
 
 // The errors that are the gate's answer (the allowance, the AI being off or busy): passed on, never turned into a library week.
 export function isGateError(err: unknown): boolean {
-  const name = (err as { name?: string; constructor?: { name?: string } })?.constructor?.name ?? "";
-  return /RateLimited|NotConfigured|Budget/i.test(name);
+  // The error's own name first: the AI errors set it explicitly, and it survives a minified production build (a class name may not).
+  const e = err as { name?: string; constructor?: { name?: string } } | null;
+  return /RateLimited|NotConfigured|Budget/i.test(`${e?.name ?? ""} ${e?.constructor?.name ?? ""}`);
 }
 
 // ---- build ------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -371,7 +372,7 @@ export function pickRecipe(draft: WeekDraft, mealKey: string, recipeKey: string,
   const meal = draft.meals[mealKey];
   if (!meal) return { draft, calls: 0, problem: "That meal isn't in this week." };
   const picked = deps.pick(recipeKey, slotOf(meal.slot), targetOf(meal.spec));
-  if (!picked) return { draft, calls: 0, problem: "That recipe can't be used for this meal." };
+  if (typeof picked === "string") return { draft, calls: 0, problem: picked };
   const problem = recheckOption(picked, deps.rules);
   if (problem) return { draft, calls: 0, problem: `That recipe breaks the client's food rules: ${problem}.` };
   return { draft: replaceMeal(draft, mealKey, picked, okCheck()), calls: 0 };
