@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { assignTemplate, listTemplates, readWeekStream, savedWeekDays } from "./api";
 import { quickChips } from "./meal-panel";
-import { checkNote, checkedLine, mealDayLabels, mealNumbersOnFirstDay, optionNumbers, shortLine, targetLines, weekGrid, weekStartFor } from "./view";
+import { checkNote, checkedLine, mealDayLabels, mealNumbersOnFirstDay, optionNumbers, shortLine, shortTitle, targetLines, weekGrid, weekStartFor } from "./view";
+import { pickableRecipes } from "./ai-week-planner";
 import { FIXTURE_MEALS, fixtureDraft } from "./week-fixture";
 import type { MealWeekProgress } from "@/lib/meal-week/types";
 
@@ -49,6 +50,39 @@ describe("the week grid", () => {
     expect(mealNumbersOnFirstDay(draft, "l1")).toEqual({ calories: 640, proteinG: 55, carbsG: 68, fatG: 15 });
     expect(shortLine({ calories: 2190, proteinG: 170, carbsG: 0, fatG: 0 })).toBe("2,190 · 170 g");
     expect(optionNumbers(null)).toEqual({ calories: 0, proteinG: 0, carbsG: 0, fatG: 0 });
+  });
+});
+
+describe("the engine's slots", () => {
+  it("rows follow each day's slot, so a meal the engine puts in two slots shows in both rows", () => {
+    const draft = fixtureDraft();
+    draft.days.forEach((d) => d.slots.forEach((s, i) => (s.specId = ["1", "2", "snack", "3"][i])));
+    // Tuesday's dinner slot gets the lunch meal
+    draft.days[2].slots[3] = { mealKey: "l1", scale: 1, specId: "3" };
+    const grid = weekGrid(draft);
+    expect(grid.rows.map((r) => r.rowId)).toEqual(["1", "2", "snack", "3"]);
+    expect(grid.rows[1].cells[2]?.name).toBe("Chipotle chicken rice bowl");
+    expect(grid.rows[3].cells[2]?.name).toBe("Chipotle chicken rice bowl");
+    expect(grid.rows[3].cells[0]?.name).toBe("Lemon-herb chicken + potatoes");
+  });
+  it("the builder's long meal names are shortened for the grid and the panel", () => {
+    expect(shortTitle("Meal 1: Breakfast")).toBe("Breakfast");
+    expect(shortTitle("Meal 2: Lunch")).toBe("Lunch");
+    expect(shortTitle("Snack: Between-Meal Fuel")).toBe("Snack");
+    expect(shortTitle("Dinner")).toBe("Dinner");
+  });
+  it("Pick from my recipes sends the keys the planner reads: a star as its builder meal, each recipe once, a star with no builder meal left out", () => {
+    const stars = [
+      { name: "Steak and rice", meal: { key: "r:abc" } },
+      { name: "Starter oats", meal: { key: "t:oats-1" } },
+      { name: "A logged meal", meal: { key: "logged-xyz" } },
+    ];
+    const list = pickableRecipes(stars as never, [{ id: "abc", name: "Steak and rice", slot: "dinner" }, { id: "def", name: "Turkey chili", slot: "lunch" }] as never);
+    expect(list).toEqual([
+      { key: "r:abc", name: "Steak and rice", slot: "dinner", favourite: true },
+      { key: "t:oats-1", name: "Starter oats", slot: null, favourite: true },
+      { key: "r:def", name: "Turkey chili", slot: "lunch", favourite: false },
+    ]);
   });
 });
 

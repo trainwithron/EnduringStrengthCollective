@@ -2,6 +2,7 @@
 // one cell per day showing the option the client sees first, at that day's portions. A meal that repeats is ONE meal of the draft (one mealKey) placed on several days, so it
 // looks alike everywhere it repeats and every change to it goes to all of those days.
 import type { MacroTargets } from "@/lib/meal-engine";
+import { scaleOption } from "@/lib/meal-week/scale";
 import { WEEKDAY_SHORT, type MealCheck, type WeekDraft, type WeekMeal, type WeekOption, type WeekTargets, type Weekday } from "@/lib/meal-week/types";
 
 export interface Numbers {
@@ -25,6 +26,14 @@ export function optionNumbers(opt: WeekOption | null, scale = 1): Numbers {
   return { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 };
 }
 
+// An option at one day's portions, scaled exactly as the engine scales it (so a day's cells add up to its total), and its numbers there.
+export function optionOnDay(opt: WeekOption | null, scale: number): { option: WeekOption | null; numbers: Numbers } {
+  if (!opt || Math.abs(scale - 1) < 1e-9) return { option: opt, numbers: optionNumbers(opt) };
+  const scaled = scaleOption(opt, scale);
+  // an option with no lines to scale keeps its lines; its numbers move with the portion
+  return scaled === opt ? { option: opt, numbers: optionNumbers(opt, scale) } : { option: scaled, numbers: optionNumbers(scaled) };
+}
+
 export interface GridCell {
   date: string;
   weekday: Weekday;
@@ -38,7 +47,7 @@ export interface GridCell {
 }
 
 export interface GridRow {
-  // The meal of the day this row is (the spec id: "breakfast", "meal-2", "snack").
+  // The meal of the day this row is (the day slot's spec id: "1", "2", "snack").
   rowId: string;
   title: string;
   cells: (GridCell | null)[];
@@ -58,19 +67,31 @@ export interface WeekGrid {
   rows: GridRow[];
 }
 
+// A meal of the day's name as a row or panel heading: "Meal 2: Lunch" → "Lunch", "Snack: Between-Meal Fuel" → "Snack".
+export function shortTitle(title: string): string {
+  if (/^snack\b/i.test(title)) return "Snack";
+  const m = /^Meal \d+:\s*(.+)$/.exec(title);
+  return m ? m[1] : title;
+}
+
+// The day slot a meal fills: the engine's slot id when it gives one, else the meal's own design slot.
+export const slotRowId = (draft: Pick<WeekDraft, "meals">, slot: { mealKey: string; specId?: string }): string | null => slot.specId ?? draft.meals[slot.mealKey]?.spec.id ?? null;
+
 export function weekGrid(draft: WeekDraft): WeekGrid {
   const days: DayColumn[] = draft.days.map((d) => ({ date: d.date, weekday: d.weekday, label: WEEKDAY_SHORT[d.weekday], totals: { ...d.totals }, onTarget: d.withinTolerance }));
-  // Rows in the order the meals come in the day (the first day that has each one sets its place).
+  // One row per slot of the day, in the order the slots come (the first day that has each one sets its place). A meal used in two slots shows in both rows.
   const order: { rowId: string; title: string }[] = [];
   for (const d of draft.days)
     for (const s of d.slots) {
-      const meal = draft.meals[s.mealKey];
-      if (meal && !order.some((o) => o.rowId === meal.spec.id)) order.push({ rowId: meal.spec.id, title: meal.spec.title });
+      const rowId = slotRowId(draft, s);
+      if (!rowId || !draft.meals[s.mealKey] || order.some((o) => o.rowId === rowId)) continue;
+      const named = Object.values(draft.meals).find((m) => m.spec.id === rowId)?.spec.title ?? draft.meals[s.mealKey].spec.title;
+      order.push({ rowId, title: shortTitle(named) });
     }
   const rows: GridRow[] = order.map(({ rowId, title }) => {
     const shades = new Map<string, 0 | 1>();
     const cells = draft.days.map((d) => {
-      const slot = d.slots.find((s) => draft.meals[s.mealKey]?.spec.id === rowId);
+      const slot = d.slots.find((s) => slotRowId(draft, s) === rowId);
       const meal = slot ? draft.meals[slot.mealKey] : undefined;
       if (!slot || !meal) return null;
       if (!shades.has(slot.mealKey)) shades.set(slot.mealKey, (shades.size % 2) as 0 | 1);
@@ -81,7 +102,7 @@ export function weekGrid(draft: WeekDraft): WeekGrid {
         mealKey: slot.mealKey,
         meal,
         name: opt?.recipeName ?? meal.spec.title,
-        numbers: optionNumbers(opt, slot.scale),
+        numbers: optionOnDay(opt, slot.scale).numbers,
         shade: shades.get(slot.mealKey)!,
         locked: !!meal.locked,
       };
@@ -94,11 +115,21 @@ export function weekGrid(draft: WeekDraft): WeekGrid {
 // The days a meal is on ("Mon, Tue, Wed, Sun"), in the week's order.
 export const mealDayLabels = (draft: WeekDraft, mealKey: string): string[] => draft.days.filter((d) => d.slots.some((s) => s.mealKey === mealKey)).map((d) => WEEKDAY_SHORT[d.weekday]);
 
-// The meal's numbers on the first day it is on (its portions there), for the side panel.
+// The meal's numbers on the first day it is on (its portions there).
 export function mealNumbersOnFirstDay(draft: WeekDraft, mealKey: string): Numbers {
   const meal = draft.meals[mealKey];
   const slot = draft.days.flatMap((d) => d.slots).find((s) => s.mealKey === mealKey);
-  return optionNumbers(meal ? shownOption(meal) : null, slot?.scale ?? 1);
+  return optionOnDay(meal ? shownOption(meal) : null, slot?.scale ?? 1).numbers;
+}
+
+// The meal as the side panel shows it: its lines and numbers at the portions of the day the coach clicked (else its first day), and whether other days differ.
+export function mealOnDay(draft: WeekDraft, mealKey: string, date: string): { option: WeekOption | null; numbers: Numbers; dayLabel: string; varies: boolean } {
+  const meal = draft.meals[mealKey];
+  const placed = draft.days.flatMap((d) => d.slots.filter((s) => s.mealKey === mealKey).map((s) => ({ day: d, scale: s.scale })));
+  const here = placed.find((p) => p.day.date === date) ?? placed[0];
+  const { option, numbers } = optionOnDay(meal ? shownOption(meal) : null, here?.scale ?? 1);
+  const varies = placed.some((p) => Math.abs(p.scale - (here?.scale ?? 1)) > 1e-9);
+  return { option, numbers, dayLabel: here ? WEEKDAY_SHORT[here.day.weekday] : "", varies };
 }
 
 // The side panel's "Checked" line, from what the checks said about the meal.

@@ -7,6 +7,8 @@ import { AiUsageMeter } from "@/components/coach/ai-usage-meter";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { compileGroceryList } from "@/lib/grocery-list";
 import { loadLibraryContext } from "@/lib/library-data";
+import { starBuilderKey } from "@/lib/starred-in-plans";
+import type { StarredMeal } from "@/lib/starred-meals";
 import type { MealEntryPayload } from "@/lib/meal-plan-assignment";
 import type { DietType } from "@/lib/meal-templates/types";
 import { ALLERGY_LABELS } from "@/lib/nutrition-preferences";
@@ -19,7 +21,7 @@ import { BuildProgress } from "./build-progress";
 import { TemplatePicker, type TemplateList } from "./template-picker";
 import { DEFAULT_COOK_DAYS, WeekForm, type WeekFormValues } from "./week-form";
 import { WeekReview, type MealSelection, type WeekBusy } from "./week-review";
-import { weekStartFor } from "./view";
+import { slotRowId, weekStartFor } from "./view";
 
 // What the planner is prefilled from: the client's saved food preferences.
 export interface PlannerPrefs {
@@ -31,6 +33,20 @@ export interface PlannerPrefs {
   mealsPerDay: number;
   includeSnack: boolean;
   notes: string;
+}
+
+// "Pick from my recipes": the coach's starred meals first, then their own recipes, each once.
+export function pickableRecipes(
+  starred: Pick<StarredMeal, "name" | "meal">[],
+  coachRecipes: { id: string; name: string; slot: PickableRecipe["slot"] }[]
+): PickableRecipe[] {
+  const out: PickableRecipe[] = [];
+  for (const s of starred) {
+    const key = starBuilderKey(s);
+    if (key && !out.some((x) => x.key === key)) out.push({ key, name: s.name, slot: coachRecipes.find((r) => `r:${r.id}` === key)?.slot ?? null, favourite: true });
+  }
+  for (const r of coachRecipes) if (!out.some((x) => x.key === `r:${r.id}`)) out.push({ key: `r:${r.id}`, name: r.name, slot: r.slot, favourite: false });
+  return out;
 }
 
 // The AI meal planner for coaches (Ron approved the mockup, Dec 2): screen 1 builds the whole week in one go (with progress while it runs), screen 2 reviews and changes it,
@@ -104,7 +120,8 @@ export function AiWeekPlanner({
         ? `Set ${firstName}'s standing target (calories, protein, carbs and fat) first: the plan is built to it.`
         : null;
 
-  // The coach's own recipes and starred favourites, for "Pick from my recipes" (read once, when the review opens).
+  // The coach's own recipes and starred favourites, for "Pick from my recipes" (read once, when the review opens). A star is picked by the builder meal it stands for
+  // ("r:<recipe id>" or "t:<starter meal id>"), the key the planner scales and checks; a star with no such meal (a logged meal, an AI option) can't be picked.
   useEffect(() => {
     if (phase !== "review" || recipes !== null) return;
     let live = true;
@@ -116,10 +133,7 @@ export function AiWeekPlanner({
         } = await supabase.auth.getUser();
         if (!user) throw new Error("signed out");
         const ctx = await loadLibraryContext(supabase, { coachId: user.id, athleteId, todayKey });
-        const list: PickableRecipe[] = [
-          ...ctx.starred.map((s) => ({ key: `fav:${s.key}`, name: s.name, slot: null, favourite: true })),
-          ...ctx.coachRecipes.map((r) => ({ key: `r:${r.id}`, name: r.name, slot: r.slot, favourite: false })),
-        ];
+        const list = pickableRecipes(ctx.starred, ctx.coachRecipes);
         if (live) setRecipes(list);
       } catch {
         if (live) setRecipes([]);
@@ -257,9 +271,10 @@ export function AiWeekPlanner({
     // A meal that was replaced may have a new key: keep the panel on the same day's meal in that row.
     setSelection((s) => {
       if (!s || result.draft.meals[s.mealKey]) return s;
-      const oldRow = draft?.meals[s.mealKey]?.spec.id;
+      const oldSlot = draft?.days.find((d) => d.date === s.date)?.slots.find((x) => x.mealKey === s.mealKey);
+      const oldRow = draft && oldSlot ? slotRowId(draft, oldSlot) : null;
       const day = result.draft.days.find((d) => d.date === s.date);
-      const slot = day?.slots.find((x) => result.draft.meals[x.mealKey]?.spec.id === oldRow);
+      const slot = day?.slots.find((x) => slotRowId(result.draft, x) === oldRow);
       return slot ? { mealKey: slot.mealKey, date: s.date } : null;
     });
   }

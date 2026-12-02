@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { WEEKDAY_SHORT, type WeekBases, type WeekDraft, type Weekday } from "@/lib/meal-week/types";
 import { MealPanel, quickChips, type PanelBusy, type PickableRecipe } from "./meal-panel";
-import { mealDayLabels, mealNumbersOnFirstDay, shortLine, weekGrid } from "./view";
+import { mealDayLabels, mealOnDay, shortLine, weekGrid } from "./view";
 
 // The word that names a base food in a template's name: "Chicken breast" → "chicken", "Lean ground turkey" → "turkey".
 const CUT_WORDS = new Set(["lean", "extra", "ground", "boneless", "skinless", "fresh", "frozen", "raw", "cooked", "breast", "breasts", "thigh", "thighs", "fillet", "fillets", "mince"]);
@@ -294,7 +294,10 @@ export function WeekReview({
           <MealPanel
             key={selection!.mealKey}
             meal={selectedMeal}
-            numbers={mealNumbersOnFirstDay(draft, selection!.mealKey)}
+            {...(() => {
+              const shown = mealOnDay(draft, selection!.mealKey, selection!.date);
+              return { option: shown.option, numbers: shown.numbers, portionNote: shown.varies ? `Portions on ${shown.dayLabel}. Other days are adjusted to their own targets.` : null };
+            })()}
             days={mealDayLabels(draft, selection!.mealKey)}
             chips={quickChips(selectedMeal, prep.bases.carbs)}
             recipes={recipes}

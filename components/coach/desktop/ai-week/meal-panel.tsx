@@ -3,10 +3,10 @@
 import { useId, useState } from "react";
 import { IngredientLine } from "@/components/shared/ingredient-line";
 import { foodMacroLine } from "@/lib/client-meal-view";
-import type { WeekMeal } from "@/lib/meal-week/types";
-import { checkedLine, checkNote, shownOption, type Numbers } from "./view";
+import type { WeekMeal, WeekOption } from "@/lib/meal-week/types";
+import { checkedLine, checkNote, shortTitle, shownOption, type Numbers } from "./view";
 
-// One of the coach's own recipes or starred favourites for "Pick from my recipes": key is the library-selection key the engine resolves ("r:<recipe id>", "fav:<star key>").
+// One of the coach's own recipes or starred favourites for "Pick from my recipes": key is the builder key the engine resolves ("r:<recipe id>", or a star's "r:"/"t:" builder meal).
 export interface PickableRecipe {
   key: string;
   name: string;
@@ -20,7 +20,9 @@ export type PanelBusy = "edit" | "redo" | "pick" | "lock" | null;
 // recipes", Lock and "Redo this meal". Every change goes to this meal on every day it repeats, and is checked again before the coach sees it.
 export function MealPanel({
   meal,
+  option,
   numbers: n,
+  portionNote = null,
   days,
   chips,
   recipes,
@@ -32,8 +34,11 @@ export function MealPanel({
   onRedo,
 }: {
   meal: WeekMeal;
-  // Its numbers at the portions of the first day it is on.
+  // The meal at the portions of the day the coach clicked (its lines and its numbers agree); the meal as built when not given.
+  option?: WeekOption | null;
   numbers: Numbers;
+  // Said when other days have other portions.
+  portionNote?: string | null;
   // The days this meal is on ("Mon, Tue, Wed, Sun").
   days: string[];
   // Quick asks for this meal ("Cheaper", "More protein", "Dairy-free", a swap).
@@ -50,7 +55,7 @@ export function MealPanel({
   const [ask, setAsk] = useState("");
   const [picking, setPicking] = useState(false);
   const ids = useId();
-  const opt = shownOption(meal);
+  const opt = option === undefined ? shownOption(meal) : option;
   const locked = !!meal.locked;
   const working = busy != null;
   const note = checkNote(meal.check);
@@ -69,11 +74,13 @@ export function MealPanel({
     <aside aria-label="Selected meal" className="flex-[1_1_360px] min-w-0 bg-surface rounded-card p-[18px] flex flex-col gap-3.5" data-meal-panel>
       <div className="flex flex-col gap-1">
         <span className="font-body text-xs font-semibold uppercase tracking-wider text-steel">
-          {meal.spec.title} · {days.join(", ")}
+          {shortTitle(meal.spec.title)} · {days.join(", ")}
         </span>
         <h4 className="font-body text-xl font-semibold text-chalk break-words">{opt?.recipeName ?? meal.spec.title}</h4>
         <span className="font-body text-sm text-steel [font-variant-numeric:tabular-nums]">{foodMacroLine(n)}</span>
       </div>
+
+      {portionNote && <p className="font-body text-[13px] text-steel">{portionNote}</p>}
 
       {opt && opt.ingredients.length > 0 && (
         <ul className="flex flex-col gap-1.5 font-body text-[15px] leading-snug text-chalk">

@@ -150,6 +150,29 @@ describe("screen 2: the review", () => {
     expect(html.match(/aria-pressed="true"[^>]*data-meal-key="l1"/g)?.length).toBe(1);
   });
 
+  it("the panel shows the clicked day's portions: its lines and numbers agree, and it says other days differ", () => {
+    const draft = fixtureDraft();
+    // an AI meal with its verified lines, a bigger portion on Monday
+    draft.meals.l1 = {
+      ...draft.meals.l1,
+      options: [
+        {
+          ...draft.meals.l1.options[0],
+          ingredients: ["160 g chicken breast, raw"],
+          aiLines: [{ rawLine: "160 g chicken breast, raw", name: "chicken breast", grams: 160, fdcId: 1, proteinG: 50, carbsG: 0, fatG: 4 }],
+        },
+      ],
+    } as never;
+    draft.days[1].slots[1].scale = 1.25;
+    const html = review({ draft, selection: { mealKey: "l1", date: "2026-12-07" } });
+    expect(html).toMatch(/200 ?g(<\/strong>)? chicken breast, raw/);
+    expect(html).toContain("Protein 63 g");
+    expect(html).toContain("Portions on Mon. Other days are adjusted to their own targets.");
+    const sunday = review({ draft, selection: { mealKey: "l1", date: "2026-12-06" } });
+    expect(sunday).toMatch(/160 ?g(<\/strong>)? chicken breast, raw/);
+    expect(sunday).toContain("Portions on Sun.");
+  });
+
   it("every control is a labelled button at least 44px tall", () => {
     const html = review();
     const buttons = html.match(/<button[^>]*>/g) ?? [];
