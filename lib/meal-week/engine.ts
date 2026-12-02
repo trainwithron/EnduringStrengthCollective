@@ -11,12 +11,12 @@ import type { Slot } from "@/lib/meal-templates/types";
 import type { SlotTarget } from "@/lib/meal-templates/tolerance";
 import type { MealCheck, MealWeekProgress, SavedRecipeChoice, SavedWeekDay, WeekBases, WeekBuildInput, WeekDay, WeekDraft, WeekMeal, WeekOption, WeekPrepSettings, WeekTargets, Weekday } from "./types";
 import { WEEKDAY_SHORT } from "./types";
-import { designSpecs, targetsProblem, weekDayPlans, weekdayOf, type DayPlan } from "./days";
+import { designSpecs, specKcal, targetsProblem, weekDayPlans, weekdayOf, type DayPlan } from "./days";
 import { mealsSystemPrompt, mealsUserText, parseMeals, parseWeekAnswer, weekSystemPrompt, weekUserText, WeekShapeError, type MealAsk, type RawWeekMeal } from "./prompt";
-import { checkRawMeals, recheckOption, type CheckOutcome, type Verify } from "./check";
+import { checkRawMeals, recheckOption, youthNamed, type CheckOutcome, type Verify } from "./check";
 import { fitDay, type ScalableMeal } from "./portions";
 import { isScalable, maxScaleOf, MIN_SCALE, optionTotals, scaleOption } from "./scale";
-import { prepPartsOf, prepTasksFor, roleOf } from "./prep";
+import { foodNameOf, prepPartsOf, prepTasksFor, roleOf } from "./prep";
 
 export const WEEK_MAX_TOKENS = 16_000;
 export const MEALS_MAX_TOKENS = 8_000;
@@ -51,8 +51,15 @@ const okCheck = (extra: Partial<MealCheck> = {}): MealCheck => ({ verified: true
 const defaultId = () => `w${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
 // A library or coach meal as a week option: its prep parts read from its lines (the protein, carb and vegetables are cooked ahead).
+// Each line is read as it is PRINTED ("Jasmine Rice (Dry): 60g"), so its state (dry, raw, cooked) and its amount are what the client sees; a line with no printed text gets
+// its state from its food-table key ("jasmine_rice_dry").
 export function libraryWeekOption(o: WeekOption, week: WeekPrepSettings, mealKey: string): WeekOption {
-  const lines = (o.lines ?? []).map((l) => ({ rawLine: `${l.label}: ${l.grams ?? ""}`, grams: l.grams }));
+  const lines = (o.lines ?? []).map((l) => {
+    const printed = (l.text ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    if (printed.includes(":")) return { rawLine: printed, grams: l.grams };
+    const state = /_dry$/.test(l.foodKey ?? "") ? " (dry)" : /_raw$/.test(l.foodKey ?? "") ? " (raw)" : "";
+    return { rawLine: `${l.label}${state}: ${l.grams != null ? `${l.grams}g` : ""}`, grams: l.grams };
+  });
   const batchIdx = lines.map((l, i) => i).filter((i) => /protein|carb|veg/.test(prepRoleQuick(o.lines![i].label)));
   const parts = prepPartsOf(lines, batchIdx);
   return { ...o, prep: { mealKey, cookDay: week.cookDays[0] ?? 0, batch: parts.batch, fresh: parts.fresh, week } };
@@ -66,13 +73,15 @@ const prepRoleQuick = (label: string) => roleOf(label.replace(/<[^>]+>/g, ""));
 export function fitDays(draft: Pick<WeekDraft, "days" | "meals">, onlyWeekday?: Weekday): WeekDay[] {
   return draft.days.map((day) => {
     if (onlyWeekday !== undefined && day.weekday !== onlyWeekday) return day;
-    const opts = day.slots.map((s) => draft.meals[s.mealKey]?.options[0]).filter((o): o is WeekOption => !!o);
-    const meals: ScalableMeal[] = opts.map((o) => {
+    // each slot keeps its own index: a slot whose meal is missing is left out of the fit and never shifts the scales of the slots after it
+    const present = day.slots.map((s, i) => ({ i, o: draft.meals[s.mealKey]?.options[0] })).filter((x): x is { i: number; o: WeekOption } => !!x.o);
+    const meals: ScalableMeal[] = present.map(({ o }) => {
       const t = optionTotals(o);
       return isScalable(o) ? { calories: t.calories, proteinG: t.proteinG, min: MIN_SCALE, max: maxScaleOf(o) } : { calories: t.calories, proteinG: t.proteinG, min: 1, max: 1 };
     });
     const fit = fitDay(meals, { calories: day.targets.calories, proteinG: day.targets.protein });
-    const slots = day.slots.map((s, i) => ({ ...s, scale: fit.scales[i] ?? 1 }));
+    const scaleAt = new Map(present.map((x, k) => [x.i, fit.scales[k] ?? 1]));
+    const slots = day.slots.map((s, i) => ({ ...s, scale: scaleAt.get(i) ?? 1 }));
     // the real totals of the scaled portions (each line rounded as it is printed)
     const totals = slots.reduce(
       (t, s) => {
@@ -126,7 +135,7 @@ async function resolveMeals(
   const known = opts.knownFailures ?? new Map<string, string>();
   const toCheck = raws.filter((r) => !known.has(r.key));
   if (toCheck.length > 0) deps.progress?.({ type: "progress", stage: "checking", message: `Checking ${toCheck.length} ${toCheck.length === 1 ? "meal" : "meals"} against real food data and the client's food rules`, total: toCheck.length });
-  const first = await checkRawMeals(toCheck, specFor, deps.verify, deps.rules, week);
+  const first = await checkRawMeals(toCheck, specFor, deps.verify, deps.rules, week, deps.youth);
   for (const [key, reason] of known) first.set(key, { ok: false, reason });
   const failed = raws.filter((r) => !first.get(r.key)?.ok);
   for (const r of raws) {
@@ -147,7 +156,7 @@ async function resolveMeals(
     const byKey = new Map(parseMeals(JSON.parse(extractJson(text))).map((m) => [m.key, m]));
     // only the keys asked for, each kept on its own slot
     rewrites = failed.map((r) => byKey.get(r.key)).filter((m): m is RawWeekMeal => !!m).map((m) => ({ ...m, slot: failed.find((f) => f.key === m.key)!.slot }));
-    second = await checkRawMeals(rewrites, specFor, deps.verify, deps.rules, week);
+    second = await checkRawMeals(rewrites, specFor, deps.verify, deps.rules, week, deps.youth);
   } catch (err) {
     // the rewrite call itself failed: every failed meal goes to the library (a refused call, the allowance or the model's limits, is passed on)
     if (isGateError(err)) throw err;
@@ -173,8 +182,9 @@ async function resolveMeals(
 
 // The errors that are the gate's answer (the allowance, the AI being off or busy): passed on, never turned into a library week.
 export function isGateError(err: unknown): boolean {
-  const name = (err as { name?: string; constructor?: { name?: string } })?.constructor?.name ?? "";
-  return /RateLimited|NotConfigured|Budget/i.test(name);
+  // The error's own name first: the AI errors set it explicitly, and it survives a minified production build (a class name may not).
+  const e = err as { name?: string; constructor?: { name?: string } } | null;
+  return /RateLimited|NotConfigured|Budget/i.test(`${e?.name ?? ""} ${e?.constructor?.name ?? ""}`);
 }
 
 // ---- build ------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -245,7 +255,8 @@ export async function buildWeek(input: WeekBuildInput, deps: WeekEngineDeps, opt
   }
   const specFor = (m: RawWeekMeal): MealSpec => specOfKey.get(m.key) ?? specs.find((s) => s.slot === m.slot) ?? specs[0];
 
-  const exclude = new Set<string>();
+  // the library never offers again a recipe a locked meal already is
+  const exclude = new Set<string>(locked.meals.map((m) => m.options[0]?.key ?? "").filter(Boolean));
   const fresh = (answer?.meals ?? []).filter((m) => !lockedKeys.has(m.key));
   const resolved = fresh.length > 0 ? await resolveMeals(fresh, specFor, { input, deps, week, calls, exclude }) : new Map<string, Resolved>();
   for (const r of resolved.values()) if (r.note) notes.push(r.note);
@@ -259,8 +270,8 @@ export async function buildWeek(input: WeekBuildInput, deps: WeekEngineDeps, opt
     meals[m.key] = { spec, mealKey: m.key, slot: m.slot === "any" ? spec.slot : m.slot, options: [r.option], check: r.check, restrictionDropped: false };
   }
   for (const m of locked.meals) {
-    const opt = m.options[0];
-    const problemNow = opt ? recheckOption(opt, deps.rules) : "it has no lines";
+    const opt = m.options[0] && (deps.youth ? youthNamed(m.options[0]) : m.options[0]);
+    const problemNow = opt ? recheckOption(opt, deps.rules, deps.youth) : "it has no lines";
     if (problemNow) {
       notes.push(`The locked meal "${opt?.recipeName ?? m.mealKey}" no longer fits the client's food rules (${problemNow}), so it was replaced.`);
       continue;
@@ -270,6 +281,7 @@ export async function buildWeek(input: WeekBuildInput, deps: WeekEngineDeps, opt
 
   // Place a meal in every slot of every day: the design's choice, else a passing meal of the same kind, else one from the library.
   let libCount = 0;
+  let libMade = 0;
   const weekDays: WeekDay[] = days.map((day) => {
     const slots = day.specs.map((spec, index) => {
       const lockedHere = locked.placements.find((p) => p.weekday === day.weekday && p.index === index && meals[p.mealKey]);
@@ -281,7 +293,10 @@ export async function buildWeek(input: WeekBuildInput, deps: WeekEngineDeps, opt
       const lib = deps.library(slotOf(spec.slot), targetOf(spec), exclude);
       if (!lib) return null;
       exclude.add(lib.key ?? lib.recipeId);
-      const key = `LIB${++libCount}`;
+      // a key no meal has (a rebuild keeps locked meals, which may already be "LIB1")
+      let key = `LIB${++libCount}`;
+      while (meals[key] || lockedKeys.has(key)) key = `LIB${++libCount}`;
+      libMade++;
       meals[key] = { spec, mealKey: key, slot: spec.slot, options: [libraryWeekOption(lib, week, key)], check: okCheck({ fallback: true }), restrictionDropped: false };
       return { mealKey: key, scale: 1, specId: spec.id };
     });
@@ -289,7 +304,7 @@ export async function buildWeek(input: WeekBuildInput, deps: WeekEngineDeps, opt
     if (missing > 0) notes.push(`${WEEKDAY_SHORT[day.weekday]}: ${missing === 1 ? "one meal" : `${missing} meals`} could not be filled safely.`);
     return { weekday: day.weekday, date: day.date, bucket: day.bucket, targets: day.targets, slots: slots.filter((s): s is { mealKey: string; scale: number; specId: string } => !!s), totals: { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 }, withinTolerance: false };
   });
-  if (libCount > 0 && !notes.some((n) => n.includes("library"))) notes.push(`${libCount === 1 ? "One meal comes" : `${libCount} meals come`} from your recipes and the library.`);
+  if (libMade > 0 && !notes.some((n) => n.includes("library"))) notes.push(`${libMade === 1 ? "One meal comes" : `${libMade} meals come`} from your recipes and the library.`);
 
   deps.progress?.({ type: "progress", stage: "portions", message: "Adjusting each day's portions to the targets" });
   const draft: WeekDraft = {
@@ -367,14 +382,53 @@ export const editMeal = (draft: WeekDraft, mealKey: string, instruction: string,
 export const redoMeal = (draft: WeekDraft, mealKey: string, deps: WeekEngineDeps) => oneMeal(draft, mealKey, "Write a different meal for this slot than the current one.", deps, true);
 
 // "Pick from my recipes": one of the coach's recipes, starred meals or library recipes in that meal, checked against the client's rules like any meal.
-export function pickRecipe(draft: WeekDraft, mealKey: string, recipeKey: string, deps: Pick<WeekEngineDeps, "pick" | "rules">): EngineResult {
+export function pickRecipe(draft: WeekDraft, mealKey: string, recipeKey: string, deps: Pick<WeekEngineDeps, "pick" | "rules" | "youth">): EngineResult {
   const meal = draft.meals[mealKey];
   if (!meal) return { draft, calls: 0, problem: "That meal isn't in this week." };
-  const picked = deps.pick(recipeKey, slotOf(meal.slot), targetOf(meal.spec));
-  if (typeof picked === "string") return { draft, calls: 0, problem: picked };
-  const problem = recheckOption(picked, deps.rules);
+  const got = deps.pick(recipeKey, slotOf(meal.slot), targetOf(meal.spec));
+  if (typeof got === "string") return { draft, calls: 0, problem: got };
+  const picked = deps.youth ? youthNamed(got) : got;
+  const problem = recheckOption(picked, deps.rules, deps.youth);
   if (problem) return { draft, calls: 0, problem: `That recipe breaks the client's food rules: ${problem}.` };
   return { draft: replaceMeal(draft, mealKey, picked, okCheck()), calls: 0 };
+}
+
+// ---- a draft sent back by the browser ---------------------------------------------------------------------------------------------------------------------------------
+
+const settingsOf = (draft: WeekDraft): WeekPrepSettings => ({ weekId: draft.prep.weekId, style: draft.prep.style, cookDays: draft.prep.cookDays, bases: draft.prep.bases, flavours: draft.prep.flavours });
+
+// Every meal of a draft the browser sent back, checked again against the client's rules as the SERVER reads them (and, for a client under 18, the diet wording) before any
+// change is made to it: a draft is never taken as checked. No food-data call (its lines were verified when the meal was made). A meal that fails is replaced from the coach's
+// recipes and the library (a locked one too: a lock never keeps a meal the rules refuse); with nothing that fits, it is left out. The same draft back when every meal passes.
+export function recheckDraft(draft: WeekDraft, deps: Pick<WeekEngineDeps, "rules" | "youth" | "library">): WeekDraft {
+  const week = settingsOf(draft);
+  const meals: Record<string, WeekMeal> = {};
+  const notes = [...draft.notes];
+  const exclude = new Set(Object.values(draft.meals).flatMap((m) => (m.options ?? []).map((o) => o.key ?? o.recipeId)).filter(Boolean));
+  let changed = false;
+  for (const [key, meal] of Object.entries(draft.meals)) {
+    const options = (meal.options ?? []).map((o) => (deps.youth ? youthNamed(o) : o));
+    if (options.some((o, i) => o !== meal.options[i])) changed = true;
+    const problem = options.length === 0 ? "it has no lines" : (options.map((o) => recheckOption(o, deps.rules, deps.youth)).find((p): p is string => !!p) ?? null);
+    if (!problem) {
+      meals[key] = { ...meal, options };
+      continue;
+    }
+    changed = true;
+    const name = options[0]?.recipeName ?? "A meal";
+    const lib = deps.library(slotOf(meal.slot), targetOf(meal.spec), exclude);
+    if (lib) {
+      exclude.add(lib.key ?? lib.recipeId);
+      meals[key] = { ...meal, options: [libraryWeekOption(deps.youth ? youthNamed(lib) : lib, week, key)], check: okCheck({ fallback: true, reason: problem }), locked: false };
+      notes.push(`"${name}" doesn't fit the client's food rules (${problem}), so a meal from your recipes and the library is in its place.`);
+    } else {
+      notes.push(`"${name}" doesn't fit the client's food rules (${problem}) and no recipe fits this slot, so it was left out.`);
+    }
+  }
+  if (!changed) return draft;
+  const next: WeekDraft = { ...draft, meals, notes, days: draft.days.map((d) => ({ ...d, slots: d.slots.filter((s) => !!meals[s.mealKey]) })) };
+  next.days = fitDays(next);
+  return withPrep(next);
 }
 
 export function lockMeal(draft: WeekDraft, mealKey: string, locked: boolean): EngineResult {
@@ -451,8 +505,19 @@ const optionFromSaved = (c: SavedRecipeChoice): WeekOption => ({
   ...(c.prep ? { prep: c.prep } : {}),
 });
 
-// The week as a draft for another client: the same meals, each day's portions fitted to their targets, their food rules checked again (a meal that breaks them is rewritten
-// once, then filled from the coach's recipes and the library, as in a build).
+// A saved AI meal as the model's own shape again, so it goes through the same checks as a new one: its lines, the ones cooked ahead (by the prep's batch names; a meal
+// saved with no batch cooks its protein, carb and vegetables ahead), and its flavour.
+function rawOfSaved(key: string, slot: MealSlot, o: WeekOption): RawWeekMeal {
+  const lines = (o.aiLines ?? []).map((l) => l.rawLine);
+  const names = new Set((o.prep?.batch ?? []).map((b) => b.name.toLowerCase()));
+  const idx = lines.map((_, i) => i);
+  const batch = names.size > 0 ? idx.filter((i) => names.has(foodNameOf(lines[i]).toLowerCase())) : idx.filter((i) => /protein|carb|veg/.test(roleOf(foodNameOf(lines[i]))));
+  const flavour = o.prep?.batch.find((b) => b.flavour)?.flavour;
+  return { key, slot, name: o.recipeName, ingredients: lines, batch, ...(flavour ? { flavour } : {}) };
+}
+
+// The week as a draft for another client: the same meals, each day's portions fitted to their targets, every meal checked again for this client (a meal that fails is
+// rewritten once, then filled from the coach's recipes and the library, as in a build).
 export async function rescaleWeek(
   saved: SavedWeekDay[],
   input: WeekBuildInput,
@@ -487,23 +552,49 @@ export async function rescaleWeek(
     });
     byDay.set(wd, keys);
   }
-  // the receiving client's food rules on every meal
-  const failing = Object.values(meals).filter((m) => recheckOption(m.options[0], deps.rules) !== null);
-  if (failing.length > 0) {
-    const raws: RawWeekMeal[] = failing.map((m) => ({ key: m.mealKey, slot: m.slot, name: m.options[0].recipeName, ingredients: m.options[0].ingredients, batch: [] }));
-    const reasonOf = new Map(failing.map((m) => [m.mealKey, recheckOption(m.options[0], deps.rules)!]));
-    // straight to the one rewrite (the meal already broke the rules), then the coach's recipes and the library
-    const resolved = await resolveMeals(raws, (r) => meals[r.key].spec, { input, deps, week, calls, exclude: new Set() }, {
-      rewriteAsk: (r, reason) => `Write a replacement for "${r.name}": it broke the client's food rules (${reason}).`,
-      knownFailures: reasonOf,
-    });
-    for (const m of failing) {
-      const r = resolved.get(m.mealKey);
-      if (r?.option) meals[m.mealKey] = { ...m, options: [r.option], check: r.check };
-      else delete meals[m.mealKey];
+  // Every meal checked again for THIS client (review D). An AI meal is first brought to this client's size (within its portion limits), then goes through exactly the checks
+  // a new meal does: real food data again, the client's rules (and the under-18 wording), the one-sitting caps, and the calories of its slot. A library or coach meal goes
+  // through the client's rules. A meal that fails is rewritten once (a model call, counted like any), then filled from the coach's recipes and the library.
+  const toCheck: RawWeekMeal[] = [];
+  const known = new Map<string, string>();
+  for (const m of Object.values(meals)) {
+    const o = deps.youth ? youthNamed(m.options[0]) : m.options[0];
+    if (o.isAi && (o.aiLines?.length ?? 0) > 0) {
+      const kcal = optionTotals(o).calories;
+      const target = specKcal(m.spec);
+      const factor = kcal > 0 && target > 0 ? Math.max(MIN_SCALE, Math.min(maxScaleOf(o), target / kcal)) : 1;
+      toCheck.push(rawOfSaved(m.mealKey, m.slot, scaleOption(o, factor)));
+      continue;
+    }
+    // a meal first saved on a day no cook day fed has nothing cooked ahead: its batch is read again from its lines
+    const ready = o.prep && o.prep.batch.length > 0 ? o : libraryWeekOption(o, week, m.mealKey);
+    meals[m.mealKey] = { ...m, options: [ready] };
+    const problem = recheckOption(ready, deps.rules, deps.youth);
+    if (problem) {
+      known.set(m.mealKey, problem);
+      toCheck.push({ key: m.mealKey, slot: m.slot, name: ready.recipeName, ingredients: ready.ingredients, batch: [] });
     }
   }
-  const notes: string[] = failing.length > 0 ? [`${failing.length === 1 ? "One meal broke" : `${failing.length} meals broke`} this client's food rules and ${failing.length === 1 ? "was" : "were"} replaced.`] : [];
+  const notes: string[] = [];
+  if (toCheck.length > 0) {
+    const resolved = await resolveMeals(toCheck, (r) => meals[r.key].spec, { input, deps, week, calls, exclude: new Set() }, {
+      rewriteAsk: (r, reason) => `Write a replacement for "${r.name}" for this client: it didn't pass (${reason}).`,
+      knownFailures: known,
+    });
+    let replaced = 0;
+    for (const r of toCheck) {
+      const got = resolved.get(r.key);
+      if (got?.note) notes.push(got.note);
+      if (got?.option) {
+        meals[r.key] = { ...meals[r.key], options: [got.option], check: got.check };
+        if (got.check.rewritten || got.check.fallback) replaced++;
+      } else {
+        delete meals[r.key];
+        replaced++;
+      }
+    }
+    if (replaced > 0) notes.unshift(`${replaced === 1 ? "One meal" : `${replaced} meals`} didn't pass this client's checks and ${replaced === 1 ? "was" : "were"} replaced.`);
+  }
   const days: WeekDay[] = plans.map((p) => ({
     weekday: p.weekday,
     date: p.date,

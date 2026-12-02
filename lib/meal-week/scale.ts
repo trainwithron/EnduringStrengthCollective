@@ -5,7 +5,8 @@ import { aiPortionCapOf, lineWithGrams } from "@/lib/meal-option-portions";
 import { choiceFromOption } from "@/lib/library-meal-plan";
 import { scaleChoice } from "@/lib/plan-scaling";
 import type { MealLine } from "@/lib/meal-line";
-import type { WeekOption } from "./types";
+import type { PrepInfo, WeekOption } from "./types";
+import { freshItemsOf } from "./fresh";
 
 // How far a day may move one meal's portions (a meal is designed for the week's average day).
 export const MIN_SCALE = 0.7;
@@ -49,6 +50,14 @@ export function maxScaleOf(o: WeekOption): number {
 // Whether the meal can be scaled at all (an AI meal with its lines, or a library or coach meal with structured lines).
 export const isScalable = (o: WeekOption): boolean => (o.aiLines?.length ?? 0) > 0 || (o.lines?.length ?? 0) > 0;
 
+// The prep parts at the new portion: the batch grams by the ratio of their own line, and the fresh add-ons read again from the scaled lines (so "½ cup black beans" follows the
+// portion of the day).
+function scaledPrep(prep: PrepInfo | undefined, ingredients: string[], ratioByLabel: Map<string, number>, factor: number): PrepInfo | undefined {
+  if (!prep) return prep;
+  const batch = prep.batch.map((b) => ({ ...b, grams: roundGrams(b.grams * (ratioByLabel.get(b.name.toLowerCase()) ?? factor)) }));
+  return { ...prep, batch, fresh: freshItemsOf({ ingredients, prep: { ...prep, batch } }) };
+}
+
 const labelOf = (line: string) => line.split(":")[0].replace(/<[^>]+>/g, "").trim().toLowerCase();
 
 export function scaleOption(o: WeekOption, factor: number): WeekOption {
@@ -67,7 +76,7 @@ export function scaleOption(o: WeekOption, factor: number): WeekOption {
       ingredients: scaled.choice.ingredients,
       lines: scaled.choice.lines,
       macros: scaled.choice.macros,
-      prep: o.prep && { ...o.prep, batch: o.prep.batch.map((b) => ({ ...b, grams: roundGrams(b.grams * (ratioByLabel.get(b.name.toLowerCase()) ?? factor)) })) },
+      prep: scaledPrep(o.prep, scaled.choice.ingredients, ratioByLabel, factor),
     };
   }
   return o;
@@ -96,6 +105,6 @@ function scaleAiOption(o: WeekOption, factor: number): WeekOption {
     lines,
     macros,
     verifiedMacros: { protein: macros.proteinG, carbs: macros.carbsG, fat: macros.fatG, kcal: macros.calories },
-    prep: o.prep && { ...o.prep, batch: o.prep.batch.map((b) => ({ ...b, grams: roundGrams(b.grams * (ratioByLabel.get(b.name.toLowerCase()) ?? factor)) })) },
+    prep: scaledPrep(o.prep, aiLines.map((l) => l.rawLine), ratioByLabel, factor),
   };
 }

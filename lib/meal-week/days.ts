@@ -62,11 +62,24 @@ export function designSpecs(days: DayPlan[]): MealSpec[] {
 
 export const specKcal = (s: Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget">): number => s.proteinTarget * 4 + s.carbsTarget * 4 + s.fatTarget * 9;
 
-// The cook day a day's food comes from: the latest cook day on or before it (Sunday's cook covers Sunday to Tuesday when the other cook day is Wednesday). A day before the
-// week's first cook day comes from the last cook day (the week repeats). With no cook days, Sunday.
-export function cookDayFor(weekday: Weekday, cookDays: Weekday[]): Weekday {
-  const days = [...new Set(cookDays)].sort((a, b) => a - b);
-  if (days.length === 0) return 0;
-  const before = days.filter((d) => d <= weekday);
-  return (before.length > 0 ? before[before.length - 1] : days[days.length - 1]) as Weekday;
+// The Sunday a date's week starts on (the planner's weeks start on Sunday).
+export function weekSundayOf(dateKey: string): string {
+  const d = new Date(`${dateKey}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - d.getUTCDay());
+  return d.toISOString().slice(0, 10);
+}
+
+// Which cook day a date's food comes from, by real dates: the latest cook day on or before it, no earlier than the week's start (`weekStartKey`). A day before the week's
+// first cook day is NOT covered (null): its food was not cooked by this plan (cook days [Wed] on a Sun–Thu plan cover Wed and Thu only; Sun–Tue are eaten fresh).
+// `ahead` is how many days after its cook day the food is eaten (the fridge and freezer rules read it). With no cook days, Sunday.
+export function coverOf(dateKey: string, weekStartKey: string, cookDays: Weekday[]): { cookDay: Weekday; ahead: number } | null {
+  const set = new Set<number>(cookDays.length > 0 ? cookDays : [0]);
+  const span = Math.round((Date.parse(`${dateKey}T12:00:00Z`) - Date.parse(`${weekStartKey}T12:00:00Z`)) / 86_400_000);
+  if (!Number.isFinite(span) || span < 0) return null;
+  const wd = weekdayOf(dateKey);
+  for (let back = 0; back <= Math.min(span, 6); back++) {
+    const d = (((wd - back) % 7) + 7) % 7;
+    if (set.has(d)) return { cookDay: d as Weekday, ahead: back };
+  }
+  return null;
 }
