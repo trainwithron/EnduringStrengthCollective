@@ -14,11 +14,16 @@ export function DayMealsView({
   meals,
   hiddenCount = 0,
   emptiedMeals = [],
+  showNumbers = true,
+  proteinOnly = false,
 }: {
   meals: Record<string, MealEntryPayload[]> | null;
   // Options left out because they break this client's food preferences (an allergy added after the plan was made), and the meals that now have nothing to show.
   hiddenCount?: number;
   emptiedMeals?: { bucket: string; mealId: string }[];
+  // Food tracking off: no numbers on the cards. A young athlete: protein only.
+  showNumbers?: boolean;
+  proteinOnly?: boolean;
 }) {
   if (!meals) return null;
   const buckets = (Object.keys(meals) as MealPlanBucket[]).filter((b) => (meals[b] ?? []).length > 0);
@@ -36,7 +41,13 @@ export function DayMealsView({
         <div key={bucket} className="space-y-3">
           {buckets.length > 1 && <p className="font-body text-sm font-semibold text-chalk">{BUCKET_LABELS[bucket] ?? bucket}</p>}
           {meals[bucket].map((m) => (
-            <PlanMealCard key={`${bucket}-${m.mealId}`} meal={m} emptied={emptiedMeals.some((e) => e.bucket === bucket && e.mealId === m.mealId)} />
+            <PlanMealCard
+              key={`${bucket}-${m.mealId}`}
+              meal={m}
+              emptied={emptiedMeals.some((e) => e.bucket === bucket && e.mealId === m.mealId)}
+              showNumbers={showNumbers}
+              proteinOnly={proteinOnly}
+            />
           ))}
         </div>
       ))}

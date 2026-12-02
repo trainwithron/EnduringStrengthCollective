@@ -39,6 +39,8 @@ import { computeScheduledDates } from "@/lib/program-schedule";
 import { isHabitDueOn } from "@/lib/habits";
 import { resolveDayMacros, standingForDate } from "@/lib/macro-resolution";
 import { fetchStandingHistory } from "@/lib/standing-macros";
+import { getActivePrograms } from "@/lib/active-programs";
+import { bucketsForDay, dayTypeForDate, liveMeals, mealsForDay, planTotals, type PlanMeals } from "@/lib/client-meal-view";
 import { CalendarPurchasePrompt } from "@/components/athlete/calendar-purchase-prompt";
 import { isStripeConfigured } from "@/lib/stripe";
 import { payeeReadyForGroup } from "@/lib/connect-payee";
@@ -130,6 +132,9 @@ export default async function DayDetailPage(
   let dayMeals: Record<string, any[]> | null = null;
   let dayMealsView: ReturnType<typeof filterPlanForClient> = { meals: null, hiddenCount: 0, emptiedMeals: [] };
   let pinnedLinks: { id: string; title: string; url: string }[] = [];
+  // The coach's food-tracking switch for this client (off: no numbers here) and the group's youth mode (protein only, no calorie framing), as on the Nutrition page.
+  let dayTrackingOn = true;
+  let dayYouthMode = false;
 
   if (viewingAsAthlete) {
     const { data: assignment } = await supabase
@@ -213,6 +218,29 @@ export default async function DayDetailPage(
         dayMeals,
         standingForDate(await fetchStandingHistory(supabase, athleteId), params.date)
       ).target;
+
+      // With a plan for the day, its target IS the plan (the same numbers the Nutrition page shows: the featured options of the meals there is something to eat in, for the
+      // day's type from the client's training days). A carb-cycling day whose type is not known keeps the day's target.
+      const viewMeals = dayMealsView.meals as PlanMeals | null;
+      if (viewMeals && Object.values(viewMeals).some((m) => (m ?? []).length > 0)) {
+        let trainingWeekdays: number[] | null = null;
+        try {
+          const days = [...new Set((await getActivePrograms(supabase, params.groupId, athleteId)).flatMap((p) => p.trainingDays ?? []))];
+          trainingWeekdays = days.length > 0 ? days : null;
+        } catch {
+          trainingWeekdays = null;
+        }
+        const { buckets, choose } = bucketsForDay(viewMeals, dayTypeForDate(params.date, trainingWeekdays));
+        const live = choose ? [] : liveMeals(mealsForDay(viewMeals, buckets), dayMealsView.emptiedMeals);
+        if (live.length > 0) dayMacros = planTotals(live);
+      }
+
+      const [{ data: trackingRow }, { data: youthRow }] = await Promise.all([
+        supabase.from("group_memberships").select("food_tracking_enabled").eq("group_id", params.groupId).eq("profile_id", athleteId).maybeSingle(),
+        supabase.from("groups").select("nutrition_youth_mode").eq("id", params.groupId).maybeSingle(),
+      ]);
+      dayTrackingOn = (trackingRow as { food_tracking_enabled?: boolean | null } | null)?.food_tracking_enabled !== false;
+      dayYouthMode = (youthRow as { nutrition_youth_mode?: boolean | null } | null)?.nutrition_youth_mode ?? false;
     }
 
     const { data: habitDefs } = await supabase
@@ -610,8 +638,14 @@ export default async function DayDetailPage(
               </Link>
             </div>
           )}
-          <TodayWidget todayDate={params.date} macros={dayMacros} habits={dayHabits} pinnedLinks={pinnedLinks} />
-          <DayMealsView meals={dayMealsView.meals} hiddenCount={dayMealsView.hiddenCount} emptiedMeals={dayMealsView.emptiedMeals} />
+          <TodayWidget todayDate={params.date} macros={dayTrackingOn ? dayMacros : null} habits={dayHabits} pinnedLinks={pinnedLinks} proteinOnly={dayYouthMode} />
+          <DayMealsView
+            meals={dayMealsView.meals}
+            hiddenCount={dayMealsView.hiddenCount}
+            emptiedMeals={dayMealsView.emptiedMeals}
+            showNumbers={dayTrackingOn}
+            proteinOnly={dayYouthMode}
+          />
         </section>
       )}
 

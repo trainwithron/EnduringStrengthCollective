@@ -25,8 +25,8 @@ describe("FoodLogSection for a client with no target (any tier)", () => {
 
   it("adds up what was logged and offers the logging tools", () => {
     const html = renderToStaticMarkup(createElement(FoodLogSection, { ...base, initialEntries: [entry], target: null }));
-    expect(html).toContain("150 kcal");
-    expect(html).toContain("15p / 8c / 4f");
+    // in plain words (never "150 kcal · 15p / 8c / 4f")
+    expect(html).toContain("150 calories · Protein 15 g · Carbs 8 g · Fat 4 g");
     expect(html).toContain("Greek yogurt");
     expect(html).not.toContain("hasn&#x27;t set a target yet. You can still track what you eat.</p></div></div><");
   });

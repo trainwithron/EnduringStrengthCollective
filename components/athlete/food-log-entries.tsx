@@ -1,6 +1,7 @@
 "use client";
 
 import { confirmDialog } from "@/components/shared/confirm-dialog";
+import { foodMacroLine } from "@/lib/client-meal-view";
 import { useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { bestEffort } from "@/lib/saved";
@@ -38,6 +39,7 @@ export function FoodLogEntries({
   onDeleted,
   isToday = true,
   showCopyYesterday = true,
+  proteinOnly = false,
 }: {
   athleteId: string;
   groupId: string;
@@ -50,6 +52,8 @@ export function FoodLogEntries({
   isToday?: boolean;
   // The client Nutrition page shows Copy yesterday with the ways to log instead (food-log-section.tsx); elsewhere it heads this list.
   showCopyYesterday?: boolean;
+  // A young athlete: each food shows its protein only (no calorie framing).
+  proteinOnly?: boolean;
 }) {
   const mine = entries.filter(isFreeForm);
   const [notice, setNotice] = useState<string | null>(null);
@@ -158,7 +162,7 @@ export function FoodLogEntries({
           )}
           <ul className="space-y-1.5">
             {g.items.map((e) => (
-              <EntryRow key={e.id} entry={e} athleteId={athleteId} onChanged={onChanged} onDeleted={onDeleted} />
+              <EntryRow key={e.id} entry={e} athleteId={athleteId} onChanged={onChanged} onDeleted={onDeleted} proteinOnly={proteinOnly} />
             ))}
           </ul>
         </section>
@@ -172,11 +176,13 @@ function EntryRow({
   athleteId,
   onChanged,
   onDeleted,
+  proteinOnly = false,
 }: {
   entry: FoodLogEntry;
   athleteId: string;
   onChanged: (entry: FoodLogEntry) => void;
   onDeleted: (id: string) => void;
+  proteinOnly?: boolean;
 }) {
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -309,7 +315,7 @@ function EntryRow({
       <p className="font-body text-sm text-chalk">{entry.description}</p>
       {searched && <p className="font-body text-xs text-steel mt-0.5">{servingText({ servingLabel: entry.servingLabel ?? null, servingQty: entry.servingQty ?? null, amountG: entry.amountG ?? null })}</p>}
       <p className="font-body text-xs text-steel mt-0.5 [font-variant-numeric:tabular-nums]">
-        {entry.calories ?? 0} kcal · {entry.proteinG ?? 0}p / {entry.carbsG ?? 0}c / {entry.fatG ?? 0}f
+        {foodMacroLine(entry, proteinOnly)}
       </p>
       <FoodNutrientPanel nutrients={entry.nutrients} />
       <div className="flex flex-wrap items-center gap-1 mt-1">

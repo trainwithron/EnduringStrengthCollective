@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { foodMacroLine } from "@/lib/client-meal-view";
 import { createBrowserClient } from "@/lib/supabase/client";
 import type { GeneratedMeal } from "@/lib/meal-engine";
 import { FavoriteStar } from "./favorite-star";
@@ -208,6 +209,8 @@ export function FreeTextFoodLog({
   placeholder,
   onLogged,
   onCancel,
+  showNumbers = true,
+  proteinOnly = false,
 }: {
   athleteId: string;
   groupId: string;
@@ -217,6 +220,9 @@ export function FreeTextFoodLog({
   placeholder: string;
   onLogged: (entry: FoodLogEntry) => void;
   onCancel?: () => void;
+  // False with food tracking off: the food is saved with its numbers, but none are shown. A young athlete sees protein only.
+  showNumbers?: boolean;
+  proteinOnly?: boolean;
 }) {
   const [text, setText] = useState("");
   const [estimating, setEstimating] = useState(false);
@@ -333,12 +339,14 @@ export function FreeTextFoodLog({
       ) : (
         <div className="border border-rust/40 bg-rust/5 p-3">
           <p className="font-body text-sm text-chalk">{estimate.description}</p>
-          <p className="font-body text-xs text-steel mt-1">
-            ~{estimate.calories} kcal · {estimate.proteinG}p / {estimate.carbsG}c / {estimate.fatG}f
-          </p>
-          <p className="font-body text-xs text-steel mt-1" data-quick-log-basis>
-            {fromDatabase ? "From the USDA food database, for the amounts you gave." : "Rough estimate — not lab-precise."}
-          </p>
+          {showNumbers && (
+            <>
+              <p className="font-body text-xs text-steel mt-1 [font-variant-numeric:tabular-nums]">{foodMacroLine(estimate, proteinOnly)}</p>
+              <p className="font-body text-xs text-steel mt-1" data-quick-log-basis>
+                {fromDatabase ? "From the USDA food database, for the amounts you gave." : "Rough estimate — not lab-precise."}
+              </p>
+            </>
+          )}
           {error && (
             <p className="font-body text-xs text-rust-ink mt-1" role="alert">
               {error}

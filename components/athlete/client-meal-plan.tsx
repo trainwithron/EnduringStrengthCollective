@@ -8,10 +8,12 @@ import {
   bucketsForDay,
   caloriesProteinLine,
   entryForMeal,
+  exactOptionMacros,
+  liveMeals,
+  loggedChoiceName,
   mealState,
   mealsForDay,
   nextOpenMeal,
-  optionMacros,
   partDescription,
   plainMacroLine,
   planTotals,
@@ -42,6 +44,7 @@ export function ClientMealPlan({
   logFoodHref = null,
   shoppingListHref = null,
   planLabel = "Today's plan",
+  readOnly = false,
 }: {
   athleteId: string;
   groupId: string;
@@ -61,6 +64,8 @@ export function ClientMealPlan({
   shoppingListHref?: string | null;
   // "Today's plan", "Yesterday's plan", "Plan for Mon, Dec 7".
   planLabel?: string;
+  // A plan that starts later, opened with "Preview it": the cards only, nothing to check off yet.
+  readOnly?: boolean;
 }) {
   const [askedType, setAskedType] = useState<DayType | null>(null);
   useEffect(() => {
@@ -69,6 +74,8 @@ export function ClientMealPlan({
   const dayType = trainingDayType ?? askedType;
   const { buckets, carbCycling, choose } = bucketsForDay(meals, dayType);
   const dayMeals = mealsForDay(meals, buckets);
+  // The meals there is something to eat in: a meal the coach is updating (every option hidden by the client's food rules) has no numbers and is not counted.
+  const live = liveMeals(dayMeals, emptiedMeals);
 
   const [saving, setSaving] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -77,15 +84,15 @@ export function ClientMealPlan({
   // Meals with a save in flight: a second tap before the first returns would add a second row.
   const inFlight = useRef<Set<string>>(new Set());
 
-  const plan = planTotals(dayMeals);
+  const plan = planTotals(live);
   const eaten = entries.reduce(
     (acc, e) => (e.status === "skipped" ? acc : { calories: acc.calories + (e.calories ?? 0), proteinG: acc.proteinG + (e.proteinG ?? 0), carbsG: acc.carbsG + (e.carbsG ?? 0), fatG: acc.fatG + (e.fatG ?? 0) }),
     { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 }
   );
   const progress = progressAgainstPlan(eaten.calories, plan.calories);
   const proteinShare = plan.proteinG > 0 ? Math.min(1, eaten.proteinG / plan.proteinG) : 0;
-  const done = dayMeals.filter(({ meal }) => mealState(entryForMeal(entries, meal.mealId)) != null).length;
-  const openFirst = nextOpenMeal(dayMeals, entries);
+  const done = live.filter(({ meal }) => mealState(entryForMeal(entries, meal.mealId)) != null).length;
+  const openFirst = readOnly ? null : nextOpenMeal(live, entries);
 
   async function save(meal: MealEntryPayload, status: "ate_it" | "modified" | "skipped", choice: MealRecipeChoice | null, share = 1) {
     if (inFlight.current.has(meal.mealId) || entryForMeal(entries, meal.mealId)) return;
@@ -93,7 +100,7 @@ export function ClientMealPlan({
     setError(null);
     setSaving(meal.mealId);
     const name = choice?.recipeName ?? meal.title;
-    const m = status === "skipped" ? { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 } : scaledMacros(optionMacros(meal, choice), share);
+    const m = status === "skipped" ? { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 } : scaledMacros(exactOptionMacros(meal, choice), share);
     const description = status === "ate_it" ? (choice?.recipeName ?? null) : status === "modified" ? partDescription(share === 0.5 ? 0.5 : 0.75, name) : null;
     const { data, error: insertError } = await createBrowserClient()
       .from("food_log_entries")
@@ -116,10 +123,11 @@ export function ClientMealPlan({
     inFlight.current.add(meal.mealId);
     setError(null);
     setSaving(meal.mealId);
-    const { error: deleteError } = await createBrowserClient().from("food_log_entries").delete().eq("id", entry.id);
+    // .select() returns the rows really deleted: none back means nothing was removed (a row the database would not let go), so the check stays and the client is told.
+    const { data: removed, error: deleteError } = await createBrowserClient().from("food_log_entries").delete().eq("id", entry.id).select("id");
     setSaving(null);
     inFlight.current.delete(meal.mealId);
-    if (deleteError) {
+    if (deleteError || (removed ?? []).length !== 1) {
       setError("Couldn't undo that. Try again.");
       return;
     }
@@ -128,12 +136,28 @@ export function ClientMealPlan({
 
   return (
     <section aria-label="Meal plan" className="space-y-3" data-client-meal-plan>
-      {carbCycling && dayType && (
+      {carbCycling && dayType && (trainingDayType || readOnly ? (
         <p className="inline-flex items-center min-h-8 px-3 rounded-token-pill border border-steel/40 font-body text-sm text-chalk" data-day-type-chip>
           {DAY_TYPE_LABEL[dayType]}
         </p>
-      )}
-      {choose && (
+      ) : (
+        // The client picked the kind of day themself: a tap switches it (a mis-tap is never stuck).
+        <button
+          type="button"
+          onClick={() => {
+            const other: DayType = dayType === "train" ? "rest" : "train";
+            setAskedType(other);
+            writeDayType(athleteId, logDate, other);
+          }}
+          aria-label={`${DAY_TYPE_LABEL[dayType]}. Switch to ${DAY_TYPE_LABEL[dayType === "train" ? "rest" : "train"].toLowerCase()}`}
+          className="inline-flex items-center gap-2 min-h-11 px-3 rounded-token-pill border border-steel/40 font-body text-sm text-chalk"
+          data-day-type-chip
+        >
+          {DAY_TYPE_LABEL[dayType]}
+          <span className="text-steel underline underline-offset-2">Switch</span>
+        </button>
+      ))}
+      {choose && !readOnly && (
         <div className="bg-surface rounded-card p-4">
           <p className="font-body text-base text-chalk mb-2">Is today a training day or a rest day?</p>
           <div className="flex items-center gap-2">
@@ -154,7 +178,7 @@ export function ClientMealPlan({
         </div>
       )}
 
-      {dayMeals.length > 0 && (
+      {live.length > 0 && (
         <div className="bg-surface rounded-card p-4" data-plan-summary>
           {showNumbers ? (
             <button type="button" onClick={() => setShowDetail((v) => !v)} aria-expanded={showDetail} className="w-full text-left">
@@ -175,7 +199,7 @@ export function ClientMealPlan({
             </button>
           ) : (
             <p className="font-body text-base font-semibold text-chalk [font-variant-numeric:tabular-nums]">
-              {done} of {dayMeals.length} meals done
+              {readOnly ? `${live.length} meal${live.length === 1 ? "" : "s"}` : `${done} of ${live.length} meals done`}
             </p>
           )}
         </div>
@@ -202,17 +226,17 @@ export function ClientMealPlan({
               key={key}
               meal={meal}
               state={state}
-              loggedChoiceName={entry?.status === "ate_it" ? entry.description ?? null : null}
+              loggedChoiceName={loggedChoiceName(entry)}
               showNumbers={showNumbers}
               proteinOnly={proteinOnly}
               defaultOpen={meal.mealId === openFirst}
               emptied={emptiedMeals.some((e) => e.bucket === bucket && e.mealId === meal.mealId)}
               busy={saving === meal.mealId}
-              onCheck={(choice) => void save(meal, "ate_it", choice)}
-              onUndo={() => void undo(meal)}
-              onPart={(choice, share) => void save(meal, "modified", choice, share)}
-              onSkip={() => void save(meal, "skipped", null)}
-              elseSlot={{
+              onCheck={readOnly ? undefined : (choice) => void save(meal, "ate_it", choice)}
+              onUndo={readOnly ? undefined : () => void undo(meal)}
+              onPart={readOnly ? undefined : (choice, share) => void save(meal, "modified", choice, share)}
+              onSkip={readOnly ? undefined : () => void save(meal, "skipped", null)}
+              elseSlot={readOnly ? undefined : {
                 open: elseOpen === key,
                 toggle: () => setElseOpen((k) => (k === key ? null : key)),
                 form: (
@@ -223,6 +247,8 @@ export function ClientMealPlan({
                     mealSlot={meal.mealId}
                     status="modified"
                     placeholder="What did you have instead?"
+                    showNumbers={showNumbers}
+                    proteinOnly={proteinOnly}
                     onLogged={(e) => {
                       onEntryLogged(e);
                       setElseOpen(null);
@@ -236,7 +262,7 @@ export function ClientMealPlan({
         })}
       </div>
 
-      {(logFoodHref || shoppingListHref) && (
+      {!readOnly && (logFoodHref || shoppingListHref) && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {logFoodHref && (
             <a href={logFoodHref} className="inline-flex items-center min-h-11 font-body text-sm text-chalk underline underline-offset-2" data-ate-something-else>

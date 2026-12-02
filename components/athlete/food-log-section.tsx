@@ -52,6 +52,7 @@ export function FoodLogSection({
   trainingDayType = null,
   proteinOnly = false,
   shoppingListHref = null,
+  readOnly = false,
 }: {
   athleteId: string;
   groupId: string;
@@ -85,6 +86,8 @@ export function FoodLogSection({
   // A young athlete's plan: protein only.
   proteinOnly?: boolean;
   shoppingListHref?: string | null;
+  // A day opened with "Preview it" (a plan that starts later): the plan's cards only, nothing to check off or log.
+  readOnly?: boolean;
 }) {
   const planHasMeals = !!plan?.meals && Object.values(plan.meals).some((entries) => (entries ?? []).length > 0);
   const [allEntries, setAllEntries] = useState(initialEntries);
@@ -143,9 +146,10 @@ export function FoodLogSection({
           logFoodHref={trackingOn ? "#log-food" : null}
           shoppingListHref={shoppingListHref}
           planLabel={planHeading ?? "Today's plan"}
+          readOnly={readOnly}
         />
         {planRetry && <MealPlanRetryBox groupId={groupId} state={planRetry} />}
-        {trackingOn && (
+        {trackingOn && !readOnly && (
           <section id="log-food" aria-label="Log other food" className="space-y-4 scroll-mt-4" data-log-below-plan>
             <h3 className="font-body text-[15px] font-semibold text-chalk">Log other food</h3>
             <FoodSearchLog athleteId={athleteId} groupId={groupId} logDate={logDate} onLogged={handleQuickLogged} />
@@ -179,6 +183,7 @@ export function FoodLogSection({
               onChanged={handleChanged}
               onDeleted={handleDeleted}
               isToday={isToday}
+              proteinOnly={proteinOnly}
             />
             {nutrients && (
               <LogNutrients
@@ -266,6 +271,7 @@ export function FoodLogSection({
         onChanged={handleChanged}
         onDeleted={handleDeleted}
         isToday={isToday}
+        proteinOnly={proteinOnly}
       />
 
       {nutrients && (

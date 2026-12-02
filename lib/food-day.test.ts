@@ -69,7 +69,7 @@ describe("the page uses the day for everything in Today's food", () => {
     expect(page).toContain('.eq("log_date", shownDay)');
     expect(page).toContain("logDate={shownDay}");
     expect(page).toContain("key={shownDay}");
-    expect(page).toContain("<FoodDaySwitcher groupId={params.groupId} shownKey={shownDay} todayKey={todayKey} />");
+    expect(page).toContain('<FoodDaySwitcher groupId={params.groupId} shownKey={shownDay} todayKey={todayKey} query={weekView ? "view=week" : ""} />');
     expect(page).toContain("fetchNutrientLog(supabase, athleteId, shownDay)");
     // Today's targets stay on today
     expect(page).toContain(".eq(\"log_date\", todayKey)");

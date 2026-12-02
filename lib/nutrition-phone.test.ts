@@ -30,7 +30,8 @@ describe("page order (item 1)", () => {
     expect(page).toContain("{macrosEnabled && latestCheckin && (");
   });
   it("youth mode's protein-first targets are unchanged", () => {
-    expect(page).toContain("youthMode && todayMacros?.proteinG != null ? (");
+    // with a plan for today, the plan's own protein (youthTargets), so the box and the plan agree
+    expect(page).toContain("youthMode && youthTargets?.proteinG != null ? (");
     expect(page).toContain("Protein target");
     expect(page).toContain("showCalories={!youthMode}");
   });
@@ -52,7 +53,7 @@ describe("inside Today's food (items 2 and 3)", () => {
     // A day WITH a plan (client meal view, Dec 1): the plan first, then every way to log other food below it, and with food tracking off only the plan.
     const withPlan = section.slice(section.indexOf("  if (planHasMeals) {"), section.indexOf("  // Look Refresh (Ron, Nov 20)"));
     last = -1;
-    for (const m of ["<ClientMealPlan", "{trackingOn && (", "<FoodSearchLog", "<BarcodeScanButton", "<FavoriteFoodChips", "<FoodLogEntries", "<LogNutrients"]) {
+    for (const m of ["<ClientMealPlan", "{trackingOn && !readOnly && (", "<FoodSearchLog", "<BarcodeScanButton", "<FavoriteFoodChips", "<FoodLogEntries", "<LogNutrients"]) {
       const i = withPlan.indexOf(m);
       expect(i, m).toBeGreaterThan(last);
       last = i;

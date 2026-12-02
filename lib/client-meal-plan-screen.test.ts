@@ -39,15 +39,18 @@ describe("2. the plan never hides", () => {
     expect(clientBranch).toContain("{trackingOn || shownHasPlan ? (");
     expect(clientBranch).toContain("trackingOn={trackingOn}");
     expect(section).toContain("showNumbers={trackingOn}");
-    expect(section).toContain("{trackingOn && (");
-    expect(plan).toContain("{done} of {dayMeals.length} meals done");
+    expect(section).toContain("{trackingOn && !readOnly && (");
+    expect(plan).toContain("meals done");
     expect(card).toContain("{showNumbers && !emptied && (");
   });
 });
 
 describe("3. one set of numbers, plain words, the day's type", () => {
   it("the day's plan line is the plan's total; eaten is what is logged; past the plan a neutral 'over' line, never a percentage", () => {
-    expect(plan).toContain("const plan = planTotals(dayMeals);");
+    // a meal the coach is updating (every option hidden by the food rules) is not counted
+    expect(plan).toContain("const live = liveMeals(dayMeals, emptiedMeals);");
+    expect(plan).toContain("const plan = planTotals(live);");
+    expect(plan).toContain("${done} of ${live.length} meals done");
     expect(plan).toContain("progress.overLine");
     expect(plan).not.toMatch(/%\s*</);
     expect(plan).toContain("[font-variant-numeric:tabular-nums]");
@@ -115,6 +118,53 @@ describe("10. the week", () => {
     expect(clientBranch).toContain("data-day-week-toggle");
     expect(clientBranch).toContain("weekRows = dates.map((d) =>");
     expect(week).toContain("{r.done}/{r.meals}");
-    expect(week).toContain("href={dayHref(r.dateKey)}");
+    expect(week).toContain("const href = dayHref(r.dateKey);");
+  });
+});
+
+// The independent review of cd5ec41e (Dec 1): the wiring of each fix.
+describe("review fixes, wired", () => {
+  const calendar = read("app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx");
+  const freeText = read("components/athlete/meal-checkoff-list.tsx");
+  const recents = read("lib/recent-food-logs.ts");
+  const switcher = read("components/athlete/food-day-switcher.tsx");
+  it("the free-day aim: protein only for a young athlete, nothing with tracking off (1, 2)", () => {
+    expect(clientBranch).toContain("const aim = trackingOn && shownMacros ? { calories: youthMode ? null : shownMacros.calories ?? null, proteinG: shownMacros.proteinG ?? null } : null;");
+  });
+  it("'Ate something else' shows the food's numbers in plain words, and none with tracking off (2)", () => {
+    expect(plan).toContain("showNumbers={showNumbers}");
+    expect(freeText).toContain("{showNumbers && (");
+    expect(freeText).toContain("foodMacroLine(estimate, proteinOnly)");
+    expect(freeText).not.toContain("kcal · {estimate.proteinG}p");
+  });
+  it("a mis-tapped day type can be switched (5)", () => {
+    expect(plan).toContain("Switch to");
+    expect(plan).toContain('const other: DayType = dayType === "train" ? "rest" : "train";');
+  });
+  it("undo checks the row really went (7)", () => {
+    expect(plan).toContain('.delete().eq("id", entry.id).select("id")');
+    expect(plan).toContain("(removed ?? []).length !== 1");
+  });
+  it("a preview is read-only (8), and links stay inside what the page can show (9)", () => {
+    expect(clientBranch).toContain("readOnly={!!previewKey}");
+    expect(section).toContain("readOnly={readOnly}");
+    expect(page).toContain("if (ahead > PREVIEW_DAYS || ahead < -FOOD_DAY_RANGE) return null;");
+    expect(clientBranch).toContain("previewHref={noPlan.kind === \"starts_later\" ? dayPageHref(params.groupId, noPlan.startKey, todayKey) : null}");
+    expect(clientBranch).toContain('query={weekView ? "view=week" : ""}');
+    expect(clientBranch).toContain('${previewKey ? "&preview=1" : ""}');
+    expect(switcher).toContain("query = \"\"");
+  });
+  it("the calendar day page: the plan is the target, youth mode and tracking off are honoured (10)", () => {
+    expect(calendar).toContain("if (live.length > 0) dayMacros = planTotals(live);");
+    expect(calendar).toContain("macros={dayTrackingOn ? dayMacros : null}");
+    expect(calendar).toContain("proteinOnly={dayYouthMode}");
+    expect(calendar).toContain("showNumbers={dayTrackingOn}");
+  });
+  it("a young athlete's targets match today's plan (11)", () => {
+    expect(clientBranch).toContain("const youthTargets = todayPlanTotals ??");
+    expect(clientBranch).toContain("{youthTargets.proteinG ?? \"--\"}g");
+  });
+  it("part of a plan meal is not a recent food (15)", () => {
+    expect(recents).toContain("isPartDescription(entry.description)) continue;");
   });
 });

@@ -41,14 +41,26 @@ export interface PlainMacros {
 
 const kcal = (p: number, c: number, f: number) => Math.round(p * 4 + c * 4 + f * 9);
 
-// One option's numbers: what it really contains (its saved macros), or, for a plan saved before options carried macros, the meal's own target.
-export function optionMacros(meal: MealEntryPayload, choice: MealRecipeChoice | null | undefined): PlainMacros {
+// One option's numbers as saved (unrounded): what it really contains, or, for a plan saved before options carried macros, the meal's own target.
+export function exactOptionMacros(meal: MealEntryPayload, choice: MealRecipeChoice | null | undefined): PlainMacros {
   const m = choice?.macros;
-  if (m) return { calories: Math.round(m.calories), proteinG: Math.round(m.proteinG), carbsG: Math.round(m.carbsG), fatG: Math.round(m.fatG) };
+  if (m) return { calories: m.calories, proteinG: m.proteinG, carbsG: m.carbsG, fatG: m.fatG };
   return { calories: kcal(meal.proteinTarget, meal.carbsTarget, meal.fatTarget), proteinG: meal.proteinTarget, carbsG: meal.carbsTarget, fatG: meal.fatTarget };
 }
+// The same, in whole numbers, as the card shows them.
+export function optionMacros(meal: MealEntryPayload, choice: MealRecipeChoice | null | undefined): PlainMacros {
+  return scaledMacros(exactOptionMacros(meal, choice), 1);
+}
 
-// The day's target when it has a plan: the sum of the featured option of every meal shown (C11: one set of numbers; the client never sees a second target).
+// A meal whose every option breaks the client's food rules (or whose rules could not be read) shows "Your coach is updating this meal": it has nothing to eat, so it is
+// left out of the day's numbers, the meal count, the meals done and the meal that opens by itself.
+export type EmptiedMeal = { bucket: string; mealId: string };
+export function liveMeals<T extends { bucket: string; meal: MealEntryPayload }>(meals: T[], emptied: EmptiedMeal[]): T[] {
+  return meals.filter(({ bucket, meal }) => !emptied.some((e) => e.bucket === bucket && e.mealId === meal.mealId));
+}
+
+// The day's target when it has a plan: the sum of the featured option of every meal shown (C11: one set of numbers; the client never sees a second target). Pass only the
+// meals there is something to eat in (liveMeals).
 export function planTotals(meals: { meal: MealEntryPayload }[]): PlainMacros {
   return meals.reduce<PlainMacros>(
     (acc, { meal }) => {
@@ -67,6 +79,12 @@ export const plainMacroLine = (m: Pick<PlainMacros, "proteinG" | "carbsG" | "fat
 export const caloriesProteinLine = (m: Pick<PlainMacros, "calories" | "proteinG">, proteinOnly = false): string =>
   proteinOnly ? `${n(m.proteinG)} g protein` : `${n(m.calories)} calories · ${n(m.proteinG)} g protein`;
 
+// A logged food's numbers in plain words: "520 calories · Protein 42 g · Carbs 58 g · Fat 16 g"; protein alone for a young athlete.
+export const foodMacroLine = (m: { calories: number | null; proteinG: number | null; carbsG: number | null; fatG: number | null }, proteinOnly = false): string =>
+  proteinOnly
+    ? `Protein ${n(m.proteinG ?? 0)} g`
+    : `${n(m.calories ?? 0)} calories · ${plainMacroLine({ proteinG: m.proteinG ?? 0, carbsG: m.carbsG ?? 0, fatG: m.fatG ?? 0 })}`;
+
 // How far the day is through its plan: a share (never over 1) and, past the plan, a plain "X calories over today's plan" (C11: no percentages over 100).
 export function progressAgainstPlan(eatenCalories: number, planCalories: number): { share: number; overLine: string | null } {
   if (planCalories <= 0) return { share: 0, overLine: null };
@@ -84,16 +102,25 @@ export interface LoggedMeal {
   status: string;
   description?: string | null;
 }
-const PART = /^(½|¾) of /;
-export const partDescription = (fraction: 0.5 | 0.75, name: string): string => `${fraction === 0.5 ? "½" : "¾"} of ${name}`;
+// The part action writes its row with a no-break space after the fraction and after "of" ("½ of Greek Yogurt Bowl" to the eye). A keyboard does not type that, so a food
+// the client typed in ("½ of a pizza") is never read as a part of the plan's meal.
+const NB = String.fromCharCode(0xa0);
+const PART = new RegExp(`^([½¾])${NB}of${NB}`);
+export const partDescription = (fraction: 0.5 | 0.75, name: string): string => `${fraction === 0.5 ? "½" : "¾"}${NB}of${NB}${name}`;
+// Whether a row was written by "Ate part of it", and the option it was part of (to show that option again after a reload).
+export const isPartDescription = (description: string | null | undefined): boolean => PART.test(description ?? "");
+export const partChoiceName = (description: string | null | undefined): string | null => (isPartDescription(description) ? description!.replace(PART, "") : null);
 
 export function mealState(entry: LoggedMeal | undefined | null): MealState | null {
   if (!entry) return null;
   if (entry.status === "ate_it") return "eaten";
   if (entry.status === "skipped") return "skipped";
-  if (entry.status === "modified") return PART.test(entry.description ?? "") ? "part" : "else";
+  if (entry.status === "modified") return isPartDescription(entry.description) ? "part" : "else";
   return null;
 }
+// The option a logged row ate (the check, or a part of it), by name.
+export const loggedChoiceName = (entry: LoggedMeal | undefined | null): string | null =>
+  !entry ? null : entry.status === "ate_it" ? entry.description ?? null : entry.status === "modified" ? partChoiceName(entry.description) : null;
 // The word that goes with the state's icon (C2: a state is never colour alone).
 export const MEAL_STATE_WORD: Record<MealState, string> = { eaten: "Eaten", part: "Ate part", skipped: "Skipped", else: "Ate something else" };
 
@@ -106,7 +133,7 @@ export function nextOpenMeal(meals: { meal: MealEntryPayload }[], entries: Logge
   return meals.find(({ meal }) => !entryForMeal(entries, meal.mealId))?.meal.mealId ?? null;
 }
 
-// The macros an option logs at a share of it (½ or ¾ for "Ate part of it", 1 for the check).
+// The macros an option logs at a share of it (½ or ¾ for "Ate part of it", 1 for the check). Scale the option's saved (unrounded) numbers, then round.
 export function scaledMacros(m: PlainMacros, share: number): PlainMacros {
   return { calories: Math.round(m.calories * share), proteinG: Math.round(m.proteinG * share), carbsG: Math.round(m.carbsG * share), fatG: Math.round(m.fatG * share) };
 }
@@ -129,12 +156,17 @@ export function splitRecipeLines(lines: string[]): { ingredients: string[]; step
   return { ingredients, steps };
 }
 
-// Sentences, split after ". ", "! " or "? " (never inside a number such as "1.5" or "425°F."), each with its full stop.
+// Sentences, split after ". ", "! " or "? " (never inside a number such as "1.5", and never after an abbreviation such as "4 oz." or "e.g."), each with its full stop.
+const ABBREVIATION = /(?:^|[\s(])(?:oz|tbsp|tsp|lbs?|approx|e\.g|i\.e|vs|fl)\.$/i;
 export function sentences(text: string): string[] {
-  return text
-    .split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/)
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const parts = text.split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/);
+  const out: string[] = [];
+  for (const part of parts) {
+    const last = out[out.length - 1];
+    if (last !== undefined && ABBREVIATION.test(last)) out[out.length - 1] = `${last} ${part}`;
+    else out.push(part);
+  }
+  return out.map((s) => s.trim()).filter(Boolean);
 }
 
 // ---- no plan for the day -----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -159,21 +191,48 @@ export function noPlanCase(dayKey: string, planDates: string[], aim: { calories:
 export interface WeekRow {
   dateKey: string;
   dayType: DayType | null;
+  // A carb-cycling day whose type is not known (no training days): the row asks "Training or rest day?", with its meal count and no numbers.
+  askType: boolean;
+  // The meals there is something to eat in; on an askType day the training-day and rest-day menus can differ, so the smaller and larger counts.
   meals: number;
+  mealsMax: number;
+  // Meals the coach is updating (every option hidden by the client's food rules).
+  updating: number;
   totals: PlainMacros | null;
   done: number;
 }
 
 // One row a day (C8): the day's type, its meals and the plan's numbers, and how many of its meals are logged (eaten, part, skipped or something else: each is a check done).
-export function weekRow(dateKey: string, meals: PlanMeals | null, trainingWeekdays: number[] | null, entries: LoggedMeal[]): WeekRow {
+export function weekRow(dateKey: string, meals: PlanMeals | null, trainingWeekdays: number[] | null, entries: LoggedMeal[], emptied: EmptiedMeal[] = []): WeekRow {
   const dayType = dayTypeForDate(dateKey, trainingWeekdays);
-  const { buckets, carbCycling } = bucketsForDay(meals, dayType);
-  const shown = mealsForDay(meals, buckets);
+  const { buckets, carbCycling, choose } = bucketsForDay(meals, dayType);
+  const isDone = ({ meal }: { meal: MealEntryPayload }) => mealState(entryForMeal(entries, meal.mealId)) != null;
+  if (choose) {
+    const menu = (t: DayType) => liveMeals(mealsForDay(meals, bucketsForDay(meals, t).buckets), emptied);
+    const train = menu("train");
+    const rest = menu("rest");
+    const all = [...train, ...rest.filter((r) => !train.some((t) => t.meal.mealId === r.meal.mealId))];
+    return {
+      dateKey,
+      dayType: null,
+      askType: true,
+      meals: Math.min(train.length, rest.length),
+      mealsMax: Math.max(train.length, rest.length),
+      updating: 0,
+      totals: null,
+      done: all.filter(isDone).length,
+    };
+  }
+  const all = mealsForDay(meals, buckets);
+  const shown = liveMeals(all, emptied);
   return {
     dateKey,
     dayType: carbCycling ? dayType : null,
+    askType: false,
     meals: shown.length,
+    mealsMax: shown.length,
+    updating: all.length - shown.length,
     totals: shown.length > 0 ? planTotals(shown) : null,
-    done: shown.filter(({ meal }) => mealState(entryForMeal(entries, meal.mealId)) != null).length,
+    done: shown.filter(isDone).length,
   };
 }

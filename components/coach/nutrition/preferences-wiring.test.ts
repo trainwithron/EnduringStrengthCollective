@@ -104,7 +104,8 @@ describe("the client side", () => {
   });
   it("the athlete's calendar day shows the same filtered plan", () => {
     expect(dayPage).toContain("filterPlanForClient(dayMeals");
-    expect(dayPage).toContain("<DayMealsView meals={dayMealsView.meals}");
+    expect(dayPage).toContain("<DayMealsView");
+    expect(dayPage).toContain("meals={dayMealsView.meals}");
     expect(dayPage).not.toContain("<DayMealsView meals={dayMeals}");
   });
 });

@@ -9,6 +9,8 @@ import { FoodLogSection } from "@/components/athlete/food-log-section";
 import { DayMealsView } from "@/components/athlete/day-meals-view";
 import { MealPlanWeek } from "@/components/athlete/meal-plan-week";
 import { NoPlanTodayCard } from "@/components/athlete/no-plan-today-card";
+import { PlanMealCard } from "@/components/athlete/plan-meal-card";
+import { partDescription } from "@/lib/client-meal-view";
 
 // The client's meal-plan screen, rendered (Ron approved the mockup, Dec 1).
 const breakfast = {
@@ -74,8 +76,12 @@ describe("Today with a plan", () => {
   });
 
   it("part of a meal is 'Ate part'", () => {
-    const part = { id: "e1", mealSlot: "breakfast", status: "modified" as const, description: "½ of Greek Yogurt Bowl", calories: 260, proteinG: 21, carbsG: 25, fatG: 7 };
-    expect(render({ trackingOn: true, initialEntries: [part] })).toContain(">Ate part<");
+    const part = { id: "e1", mealSlot: "breakfast", status: "modified" as const, description: partDescription(0.5, "Egg Scramble"), calories: 190, proteinG: 15, carbsG: 10, fatG: 10 };
+    const html = render({ trackingOn: true, initialEntries: [part] });
+    expect(html).toContain(">Ate part<");
+    // after a reload the card shows the option that was part-eaten (Option 2), not the first
+    expect(html).toContain("Option 2 of 2");
+    expect(html).toContain('aria-label="Undo: Breakfast, Egg Scramble, ate part"');
   });
 });
 
@@ -140,7 +146,10 @@ describe("the week and no plan", () => {
     const rows = ["2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"].map((d, i) => ({
       dateKey: d,
       dayType: i === 2 ? ("train" as const) : null,
+      askType: false,
       meals: i === 2 ? 5 : 0,
+      mealsMax: i === 2 ? 5 : 0,
+      updating: 0,
       totals: i === 2 ? { calories: 2180, proteinG: 165, carbsG: 210, fatG: 60 } : null,
       done: i === 2 ? 3 : 0,
     }));
@@ -160,5 +169,64 @@ describe("the week and no plan", () => {
     expect(card({ kind: "free_day", nextKey: "2026-12-03", aim: null } as never)).toContain("See Thu, Dec 3&#x27;s plan");
     expect(card({ kind: "ended", lastKey: "2026-11-28" } as never)).toContain("Your last plan ended Nov 28.");
     expect(card({ kind: "none_yet" } as never)).toContain("Your coach hasn&#x27;t shared a meal plan yet. You can still log meals.");
+  });
+});
+
+// The independent review of cd5ec41e (Dec 1).
+describe("review fixes, rendered", () => {
+  it("a meal the coach is updating has no numbers and is not counted (3)", () => {
+    const html = render({ trackingOn: true, plan: { ...plan, hiddenCount: 1, emptiedMeals: [{ bucket: "daily", mealId: "lunch" }] } });
+    expect(html).toContain("Today&#x27;s plan: 520 calories · 42 g protein");
+    expect(html).toContain("Your coach is updating this meal.");
+    const off = render({ trackingOn: false, plan: { ...plan, hiddenCount: 1, emptiedMeals: [{ bucket: "daily", mealId: "lunch" }] } });
+    expect(off).toContain("0 of 1 meals done");
+  });
+  it("food rules that cannot be read: every meal is being updated, and no day total shows (3)", () => {
+    const html = render({ trackingOn: true, plan: { ...plan, hiddenCount: 3, emptiedMeals: [{ bucket: "daily", mealId: "breakfast" }, { bucket: "daily", mealId: "lunch" }] } });
+    expect(html).not.toContain("data-plan-summary");
+    expect(html).not.toContain("calories");
+  });
+  it("a preview is read-only: no checks, no actions, no logger (8)", () => {
+    const html = render({ trackingOn: true, readOnly: true });
+    expect(html).not.toContain("data-meal-check");
+    expect(html).not.toContain("data-meal-actions");
+    expect(html).not.toContain("Log other food");
+    expect(html).not.toContain("Ate something else?");
+    expect(html).toContain("Greek Yogurt Bowl");
+  });
+  it("aria-controls only on an open card, pointing at an id on the page, unique per card (17)", () => {
+    const twin = { meals: { train: [breakfast], rest: [breakfast] }, hiddenCount: 0, emptiedMeals: [] };
+    const html = renderToStaticMarkup(createElement(DayMealsView, { meals: twin.meals }));
+    expect(html).not.toContain("aria-controls");
+    const open = render({ trackingOn: true });
+    const ids = [...open.matchAll(/aria-controls="([^"]+)"/g)].map((m) => m[1]);
+    expect(ids.length).toBe(1);
+    expect(open).toContain(`id="${ids[0]}"`);
+    const two = renderToStaticMarkup(createElement("div", null, createElement(PlanMealCard, { meal: breakfast, defaultOpen: true }), createElement(PlanMealCard, { meal: breakfast, defaultOpen: true })));
+    const both = [...two.matchAll(/aria-controls="([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(both).size).toBe(2);
+  });
+  it("a young athlete's food list and free day: protein only (1, 16)", () => {
+    const entry = { id: "q", mealSlot: null, status: "quick_log" as const, description: "Greek yogurt", calories: 150, proteinG: 15, carbsG: 8, fatG: 4 };
+    const html = render({ trackingOn: true, plan: null, proteinOnly: true, initialEntries: [entry] });
+    expect(html).toContain(">Protein 15 g<");
+    expect(html).not.toContain("150 calories · Protein");
+    const card = renderToStaticMarkup(
+      createElement(NoPlanTodayCard, { noPlan: { kind: "free_day", nextKey: "2026-12-03", aim: { calories: null, proteinG: 160 } }, dayLabel: "today", previewHref: null, nextDayHref: null, nextDayLabel: null, messagesHref: "/m", logFoodHref: null })
+    );
+    expect(card).toContain("No set meals today. Aim for about 160 g protein.");
+    expect(card).not.toContain("calories");
+  });
+  it("the week: a carb-cycling day with no known training days asks, with its meal count; a day too far ahead is not a link (4, 9)", () => {
+    const rows = [
+      { dateKey: "2026-12-01", dayType: null, askType: true, meals: 1, mealsMax: 2, updating: 0, totals: null, done: 0 },
+      { dateKey: "2026-12-02", dayType: null, askType: false, meals: 0, mealsMax: 0, updating: 2, totals: null, done: 0 },
+    ];
+    const html = renderToStaticMarkup(createElement(MealPlanWeek, { rows, todayKey: "2026-12-01", dayHref: (k: string) => (k === "2026-12-01" ? "/n" : null) }));
+    expect(html).toContain(">Training or rest day?<");
+    expect(html).toContain("1–2 meals");
+    expect(html).not.toContain(" cal ");
+    expect(html).toContain("Your coach is updating these meals");
+    expect(html.match(/<a /g)?.length).toBe(1);
   });
 });

@@ -62,7 +62,7 @@ describe("the client's Today's meals shows options and logs the one they ate", (
     expect(cards).toContain("description");
     expect(cards).toContain('"ate_it"');
     // the option's own macros (lib/client-meal-view.ts optionMacros), the meal's target only for a plan saved before options carried macros
-    expect(cards).toContain("scaledMacros(optionMacros(meal, choice), share)");
+    expect(cards).toContain("scaledMacros(exactOptionMacros(meal, choice), share)");
   });
   it("lines are shown as text, never HTML", () => {
     expect(cards).toContain("<IngredientLine text={line} />");

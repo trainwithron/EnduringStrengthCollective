@@ -37,6 +37,7 @@ export function TodayWidget({
   mealLine,
   mealHref,
   eaten = null,
+  proteinOnly = false,
 }: {
   // What is logged so far today (the same sum as the Nutrition page's ring): each number shows as eaten / target (CL22, Nov 21).
   eaten?: { calories: number; proteinG: number; carbsG: number; fatG: number } | null;
@@ -51,6 +52,8 @@ export function TodayWidget({
   // "Meals logged: 2 of 4" and where to log the rest.
   mealLine?: string | null;
   mealHref?: string;
+  // A young athlete (youth mode): no calorie number.
+  proteinOnly?: boolean;
 }) {
   const [state, setState] = useState(habits);
   const [error, setError] = useState<string | null>(null);
@@ -86,9 +89,9 @@ export function TodayWidget({
         // The whole block opens Nutrition, where the food is logged (CL22).
         <Link href={mealHref ?? "#"} className="block mb-4 -mx-1 px-1 rounded-row active:bg-surface-2" data-today-eaten>
           <p className="font-body text-[13px] font-semibold text-steel mb-1">{eaten ? "Eaten today" : "Your targets today"}</p>
-          <div className="grid grid-cols-4 gap-2 text-center">
+          <div className={`grid ${proteinOnly ? "grid-cols-3" : "grid-cols-4"} gap-2 text-center`}>
             {[
-              { label: "Kcal", target: macros!.calories, eaten: eaten?.calories },
+              ...(proteinOnly ? [] : [{ label: "Kcal", target: macros!.calories, eaten: eaten?.calories }]),
               { label: "Protein", target: macros!.proteinG, eaten: eaten?.proteinG },
               { label: "Carbs", target: macros!.carbsG, eaten: eaten?.carbsG },
               { label: "Fat", target: macros!.fatG, eaten: eaten?.fatG },

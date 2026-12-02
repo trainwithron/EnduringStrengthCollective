@@ -8,6 +8,7 @@
 import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
 import { servingText } from "@/lib/food-serving";
 import { isImportedFood } from "@/lib/imported-food";
+import { isPartDescription } from "@/lib/client-meal-view";
 
 export interface RecentFoodLogOption {
   // The description, case- and space-insensitive: one chip per food.
@@ -25,7 +26,8 @@ export function dedupeRecentFoodLogs(entries: FoodLogEntry[], limit: number = RE
   const result: RecentFoodLogOption[] = [];
   for (const entry of entries) {
     // History brought in from another app is not offered as a recent food (the page's read leaves it out too).
-    if (entry.status === "skipped" || !entry.description || isImportedFood(entry)) continue;
+    // Nor is part of a plan meal ("½ of Greek Yogurt Bowl", the meal card's "Ate part of it"): it belongs to that day's plan, not to a food to log again.
+    if (entry.status === "skipped" || !entry.description || isImportedFood(entry) || isPartDescription(entry.description)) continue;
     const key = entry.description.trim().toLowerCase();
     if (!key || seen.has(key)) continue;
     seen.add(key);

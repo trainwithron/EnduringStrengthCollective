@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { dedupeRecentFoodLogs, withJustLogged } from "./recent-food-logs";
+import { partDescription } from "./client-meal-view";
 import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
 
 function entry(description: string, more: Partial<FoodLogEntry> = {}): FoodLogEntry {
@@ -43,5 +44,12 @@ describe("withJustLogged", () => {
     const saved = dedupeRecentFoodLogs(["a", "b", "c", "d", "e", "f", "g", "h"].map((d) => entry(d)), 8);
     const shown = withJustLogged([entry("toast"), entry("b")], saved);
     expect(shown.map((r) => r.key)).toEqual(["b", "toast", "a", "c", "d", "e", "f", "g"]);
+  });
+});
+
+describe("part of a plan meal (review of cd5ec41e, Dec 1)", () => {
+  it("is never a recent food; a food typed as \"½ of a pizza\" still is", () => {
+    const keys = dedupeRecentFoodLogs([entry(partDescription(0.5, "Greek Yogurt Bowl")), entry("½ of a pizza"), entry("Toast")], 8).map((r) => r.key);
+    expect(keys).toEqual(["½ of a pizza", "toast"]);
   });
 });

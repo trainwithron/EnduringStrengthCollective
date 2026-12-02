@@ -4,6 +4,12 @@ import {
   caloriesProteinLine,
   dayTypeForDate,
   entryForMeal,
+  exactOptionMacros,
+  foodMacroLine,
+  isPartDescription,
+  liveMeals,
+  loggedChoiceName,
+  partChoiceName,
   mealState,
   mealsForDay,
   nextOpenMeal,
@@ -83,7 +89,9 @@ describe("a meal's state", () => {
     expect(mealState({ id: "1", status: "modified", description: partDescription(0.5, "Greek Yogurt Bowl") })).toBe("part");
     expect(mealState({ id: "1", status: "modified", description: "Pizza at a party" })).toBe("else");
     expect(mealState(undefined)).toBeNull();
-    expect(partDescription(0.75, "Bowl")).toBe("¾ of Bowl");
+    // the part action's own marker (no-break spaces): a typed "½ of a pizza" is something else, not part of the plan's meal
+    expect(partDescription(0.75, "Bowl")).toBe("¾\u00a0of\u00a0Bowl");
+    expect(mealState({ id: "1", status: "modified", description: "½ of a pizza" })).toBe("else");
     expect(scaledMacros({ calories: 500, proteinG: 41, carbsG: 50, fatG: 15 }, 0.5)).toEqual({ calories: 250, proteinG: 21, carbsG: 25, fatG: 8 });
   });
 
@@ -133,8 +141,62 @@ describe("the week", () => {
   it("each day: its type on a carb-cycling plan, its meals and numbers, and checks done", () => {
     const plan = { train: [meal("b", [{ name: "T", cal: 600, p: 40, c: 80, f: 10 }]), meal("l", [{ name: "L", cal: 700, p: 50, c: 70, f: 20 }])], rest: [meal("b", [{ name: "R", cal: 400, p: 40, c: 20, f: 15 }])] };
     const row = weekRow("2026-12-01", plan, [2], [{ id: "1", mealSlot: "b", status: "ate_it" }, { id: "2", mealSlot: "x", status: "ate_it" }]);
-    expect(row).toEqual({ dateKey: "2026-12-01", dayType: "train", meals: 2, totals: { calories: 1300, proteinG: 90, carbsG: 150, fatG: 30 }, done: 1 });
+    expect(row).toEqual({ dateKey: "2026-12-01", dayType: "train", askType: false, meals: 2, mealsMax: 2, updating: 0, totals: { calories: 1300, proteinG: 90, carbsG: 150, fatG: 30 }, done: 1 });
     expect(weekRow("2026-12-02", plan, [2], []).dayType).toBe("rest");
-    expect(weekRow("2026-12-02", null, [2], [])).toEqual({ dateKey: "2026-12-02", dayType: null, meals: 0, totals: null, done: 0 });
+    expect(weekRow("2026-12-02", null, [2], [])).toEqual({ dateKey: "2026-12-02", dayType: null, askType: false, meals: 0, mealsMax: 0, updating: 0, totals: null, done: 0 });
+  });
+});
+
+// The independent review of cd5ec41e (Dec 1): what each fix must hold.
+describe("review fixes", () => {
+  it("a meal the coach is updating is left out of the numbers, the count, the meals done and the meal that opens (3)", () => {
+    const day = [
+      { bucket: "daily", meal: meal("b", [{ name: "B", cal: 500, p: 40, c: 50, f: 15 }]) },
+      { bucket: "daily", meal: { ...meal("l", []), recipes: [] } },
+    ];
+    const emptied = [{ bucket: "daily", mealId: "l" }];
+    expect(liveMeals(day, emptied).map((d) => d.meal.mealId)).toEqual(["b"]);
+    // the emptied meal's target (30 / 40 / 10) is no longer in the day's plan
+    expect(planTotals(liveMeals(day, emptied)).calories).toBe(500);
+    expect(nextOpenMeal(liveMeals(day, emptied), [{ id: "1", mealSlot: "b", status: "ate_it" }])).toBeNull();
+    const row = weekRow("2026-12-01", { daily: day.map((d) => d.meal) }, null, [], emptied);
+    expect([row.meals, row.updating, row.totals?.calories]).toEqual([1, 1, 500]);
+    // the food rules could not be read: every meal is being updated, so the day has no numbers
+    const all = weekRow("2026-12-01", { daily: [day[0].meal] }, null, [], [{ bucket: "daily", mealId: "b" }]);
+    expect([all.meals, all.updating, all.totals]).toEqual([0, 1, null]);
+  });
+
+  it("a carb-cycling day whose type is not known asks, with its meal count and no numbers (4)", () => {
+    const plan = { train: [meal("b", [{ name: "T", cal: 600, p: 40, c: 80, f: 10 }]), meal("l", [{ name: "L", cal: 700, p: 50, c: 70, f: 20 }])], rest: [meal("b", [{ name: "R", cal: 400, p: 40, c: 20, f: 15 }])] };
+    const row = weekRow("2026-12-01", plan, null, [{ id: "1", mealSlot: "b", status: "ate_it" }]);
+    expect(row).toMatchObject({ askType: true, dayType: null, meals: 1, mealsMax: 2, totals: null, done: 1 });
+  });
+
+  it("part of a meal: the part action's marker, and the option it was part of (6, 14)", () => {
+    const d = partDescription(0.5, "Egg Scramble");
+    expect(isPartDescription(d)).toBe(true);
+    expect(partChoiceName(d)).toBe("Egg Scramble");
+    expect(loggedChoiceName({ id: "1", status: "modified", description: d })).toBe("Egg Scramble");
+    expect(loggedChoiceName({ id: "1", status: "ate_it", description: "Bowl" })).toBe("Bowl");
+    // typed by the client: not a part, and no option to restore
+    expect(isPartDescription("½ of a pizza")).toBe(false);
+    expect(loggedChoiceName({ id: "1", status: "modified", description: "½ of a pizza" })).toBeNull();
+  });
+
+  it("a part is scaled from the saved numbers, then rounded (12)", () => {
+    const m = { ...meal("b", []), recipes: [{ recipeName: "X", ingredients: [], macros: { calories: 211, proteinG: 10.6, carbsG: 20.6, fatG: 7.4 } }] } as unknown as MealEntryPayload;
+    const choice = m.recipes![0];
+    expect(scaledMacros(exactOptionMacros(m, choice), 0.5)).toEqual({ calories: 106, proteinG: 5, carbsG: 10, fatG: 4 });
+    // (rounding first would give 6 g protein: 11 / 2 = 5.5)
+    expect(optionMacros(m, choice).proteinG).toBe(11);
+  });
+
+  it("steps never break after an abbreviation (13)", () => {
+    expect(sentences("Weigh 4 oz. of rice. Add 1 tbsp. olive oil. Season, e.g. with salt. Serve.")).toEqual(["Weigh 4 oz. of rice.", "Add 1 tbsp. olive oil.", "Season, e.g. with salt.", "Serve."]);
+  });
+
+  it("a logged food's numbers in plain words (2, 16)", () => {
+    expect(foodMacroLine({ calories: 520, proteinG: 42, carbsG: 58, fatG: 16 })).toBe("520 calories · Protein 42 g · Carbs 58 g · Fat 16 g");
+    expect(foodMacroLine({ calories: 520, proteinG: 42, carbsG: 58, fatG: 16 }, true)).toBe("Protein 42 g");
   });
 });

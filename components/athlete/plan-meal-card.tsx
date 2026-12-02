@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { IngredientLine } from "@/components/shared/ingredient-line";
 import { choicesFeaturedFirst, type MealEntryPayload, type MealRecipeChoice } from "@/lib/meal-plan-assignment";
 import { MEAL_STATE_WORD, caloriesProteinLine, optionMacros, plainMacroLine, splitRecipeLines, type MealState } from "@/lib/client-meal-view";
@@ -54,7 +54,8 @@ export function PlanMealCard({
   const { ingredients, steps } = splitRecipeLines(choice?.ingredients ?? []);
   const logged = state != null;
   const interactive = !!onCheck;
-  const bodyId = `meal-${meal.mealId}-body`;
+  // Unique on the page (a training-day and a rest-day menu can share a meal id).
+  const bodyId = `meal-body-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   return (
     <article className="bg-surface rounded-card border border-steel/20" data-plan-meal={meal.mealId}>
@@ -63,7 +64,7 @@ export function PlanMealCard({
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          aria-controls={bodyId}
+          aria-controls={open && !emptied ? bodyId : undefined}
           className="flex-1 min-w-0 text-left min-h-11"
         >
           <span className="block font-body text-xs font-semibold uppercase tracking-wide text-steel">{meal.title}</span>
