@@ -171,7 +171,8 @@ export interface WeekDay {
   targets: MacroTargets;
   // The meals of this day in slot order, by key into WeekDraft.meals, with this day's portion scale for each (1 = as the meal was built; the day's portions are adjusted to
   // land within 5% of calories and protein).
-  slots: { mealKey: string; scale: number }[];
+  // specId: the day's slot this meal fills ("1", "2", ..., "snack": lib/meal-engine.ts buildMealSpecs), so a slot that could not be filled never shifts the others.
+  slots: { mealKey: string; scale: number; specId?: string }[];
   totals: DayTotals;
   withinTolerance: boolean; // calories and protein both within 5%
 }
@@ -193,6 +194,8 @@ export interface WeekDraft {
 
 export interface SavedRecipeChoice extends MealRecipeChoice {
   prep?: PrepInfo;
+  // An AI meal's verified lines with their own macros (as MealOption.aiLines), so a saved week or template can be rescaled exactly for another client.
+  aiLines?: MealOption["aiLines"];
 }
 
 export interface SavedMealEntry extends Omit<MealEntryPayload, "recipes"> {

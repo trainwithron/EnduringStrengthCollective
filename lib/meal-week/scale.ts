@@ -1,0 +1,101 @@
+// One meal at a different portion size (a day's portions are adjusted so the day lands on its target). Every printed amount, the macros and the prep grams change together.
+// An AI meal's lines are rewritten by the same safe amount rewriter the portion caps use (lib/meal-option-portions.ts lineWithGrams); a library or coach meal is scaled by
+// the existing plan scaler (lib/plan-scaling.ts scaleChoice). A portion is never scaled past its one-sitting cap. Pure.
+import { aiPortionCapOf, lineWithGrams } from "@/lib/meal-option-portions";
+import { choiceFromOption } from "@/lib/library-meal-plan";
+import { scaleChoice } from "@/lib/plan-scaling";
+import type { MealLine } from "@/lib/meal-line";
+import type { WeekOption } from "./types";
+
+// How far a day may move one meal's portions (a meal is designed for the week's average day).
+export const MIN_SCALE = 0.7;
+export const MAX_SCALE = 1.4;
+
+export interface OptionTotals {
+  calories: number;
+  proteinG: number;
+  carbsG: number;
+  fatG: number;
+}
+
+const kcalOf = (p: number, c: number, f: number) => p * 4 + c * 4 + f * 9;
+
+export function optionTotals(o: WeekOption): OptionTotals {
+  if (o.aiLines && o.aiLines.length > 0) {
+    const sum = (k: "proteinG" | "carbsG" | "fatG") => o.aiLines!.reduce((t, l) => t + (l[k] ?? 0), 0);
+    const p = sum("proteinG");
+    const c = sum("carbsG");
+    const f = sum("fatG");
+    return { calories: kcalOf(p, c, f), proteinG: p, carbsG: c, fatG: f };
+  }
+  const m = o.macros ?? (o.verifiedMacros ? { proteinG: o.verifiedMacros.protein, carbsG: o.verifiedMacros.carbs, fatG: o.verifiedMacros.fat, calories: o.verifiedMacros.kcal } : null);
+  return m ? { calories: m.calories, proteinG: m.proteinG, carbsG: m.carbsG, fatG: m.fatG } : { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 };
+}
+
+// Grams to 5 g, or to 1 g under 20 g.
+export const roundGrams = (g: number): number => (g < 20 ? Math.max(1, Math.round(g)) : Math.round(g / 5) * 5);
+
+// The furthest this meal may be scaled up: no AI line past its one-sitting cap.
+export function maxScaleOf(o: WeekOption): number {
+  let max = MAX_SCALE;
+  for (const l of o.aiLines ?? []) {
+    if (l.grams === null || l.grams <= 0 || l.fdcId === null) continue;
+    const cap = aiPortionCapOf({ rawLine: l.rawLine, name: l.name });
+    if (cap) max = Math.min(max, cap.max / l.grams);
+  }
+  return Math.max(MIN_SCALE, Math.min(MAX_SCALE, max));
+}
+
+// Whether the meal can be scaled at all (an AI meal with its lines, or a library or coach meal with structured lines).
+export const isScalable = (o: WeekOption): boolean => (o.aiLines?.length ?? 0) > 0 || (o.lines?.length ?? 0) > 0;
+
+const labelOf = (line: string) => line.split(":")[0].replace(/<[^>]+>/g, "").trim().toLowerCase();
+
+export function scaleOption(o: WeekOption, factor: number): WeekOption {
+  if (Math.abs(factor - 1) < 1e-9) return o;
+  if (o.aiLines && o.aiLines.length > 0) return scaleAiOption(o, factor);
+  if (o.lines && o.lines.length > 0) {
+    const scaled = scaleChoice(choiceFromOption(o), factor);
+    if (!scaled) return o;
+    const ratioByLabel = new Map<string, number>();
+    o.lines.forEach((l, i) => {
+      const after = scaled.choice.lines?.[i];
+      if (after && l.qty && after.qty) ratioByLabel.set((l.label ?? l.name).toLowerCase(), after.qty / l.qty);
+    });
+    return {
+      ...o,
+      ingredients: scaled.choice.ingredients,
+      lines: scaled.choice.lines,
+      macros: scaled.choice.macros,
+      prep: o.prep && { ...o.prep, batch: o.prep.batch.map((b) => ({ ...b, grams: roundGrams(b.grams * (ratioByLabel.get(b.name.toLowerCase()) ?? factor)) })) },
+    };
+  }
+  return o;
+}
+
+function scaleAiOption(o: WeekOption, factor: number): WeekOption {
+  const ratioByLabel = new Map<string, number>();
+  const aiLines = o.aiLines!.map((l) => {
+    if (l.grams === null || l.grams <= 0) return l;
+    const grams = roundGrams(l.grams * factor);
+    const rawLine = lineWithGrams(l.rawLine, grams);
+    // an amount that cannot be rewritten safely stays as it is (and its macros with it)
+    if (rawLine === null) return l;
+    const r = grams / l.grams;
+    ratioByLabel.set(labelOf(l.rawLine), r);
+    const s = (n: number | null) => (n === null ? null : n * r);
+    return { ...l, rawLine, grams, proteinG: s(l.proteinG), carbsG: s(l.carbsG), fatG: s(l.fatG) };
+  });
+  const lines: MealLine[] | undefined = o.lines?.map((ml, i) => (aiLines[i] ? { ...ml, label: aiLines[i].rawLine, grams: aiLines[i].grams } : ml));
+  const t = optionTotals({ ...o, aiLines });
+  const macros = { proteinG: Math.round(t.proteinG), carbsG: Math.round(t.carbsG), fatG: Math.round(t.fatG), calories: Math.round(t.calories) };
+  return {
+    ...o,
+    aiLines,
+    ingredients: aiLines.map((l) => l.rawLine),
+    lines,
+    macros,
+    verifiedMacros: { protein: macros.proteinG, carbs: macros.carbsG, fat: macros.fatG, kcal: macros.calories },
+    prep: o.prep && { ...o.prep, batch: o.prep.batch.map((b) => ({ ...b, grams: roundGrams(b.grams * (ratioByLabel.get(b.name.toLowerCase()) ?? factor)) })) },
+  };
+}
