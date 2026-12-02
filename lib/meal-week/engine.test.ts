@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import type { VerifiedMealOption, RawMealOption } from "@/lib/meal-option-verification";
 import type { FoodRules } from "@/lib/allergen-check";
-import { buildWeek, editMeal, isGateError, lockMeal, rebuildWeek, redoDay, redoMeal, rescaleWeek, fitDays, type WeekEngineDeps } from "./engine";
+import { buildWeek, editMeal, isGateError, lockMeal, rebuildWeek, recheckDraft, redoDay, redoMeal, rescaleWeek, fitDays, type WeekEngineDeps } from "./engine";
 import { recheckOption } from "./check";
 import { fitDay } from "./portions";
 import { prepTasksFor } from "./prep";
@@ -9,7 +9,7 @@ import { weekToPlanRows, WEEK_PLANNER_RATIONALE } from "./save";
 import { allowanceOutcome } from "./allowance";
 import { cleanCoachText, weekUserText } from "./prompt";
 import { scaleOption } from "./scale";
-import { cookDayFor, designSpecs, weekDayPlans } from "./days";
+import { coverOf, designSpecs, weekDayPlans } from "./days";
 import type { SavedWeekDay, WeekBuildInput, WeekDraft, WeekOption, Weekday } from "./types";
 
 // ---- fixtures ---------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -238,13 +238,13 @@ describe("prep tasks (pure): grams by cook day and what each covers", () => {
   it("each food's grams on a cook day are the sum of every portion that cook day feeds; Sunday's cook feeds Sun-Tue, Wednesday's Wed-Sat", async () => {
     const { d } = deps([weekAnswer([MEAL.B1safe, MEAL.L1, MEAL.D1, MEAL.D2, MEAL.S1])]);
     const { draft } = await buildWeek(INPUT, d);
-    expect([0, 1, 2].map((w) => cookDayFor(w as Weekday, [0, 3]))).toEqual([0, 0, 0]);
-    expect([3, 4, 5, 6].map((w) => cookDayFor(w as Weekday, [0, 3]))).toEqual([3, 3, 3, 3]);
+    const cookOf = (date: string) => coverOf(date, "2026-12-06", [0, 3])?.cookDay;
+    expect(draft.days.map((day) => cookOf(day.date))).toEqual([0, 0, 0, 3, 3, 3, 3]);
     const tasks = prepTasksFor(draft);
     for (const cook of [0, 3] as Weekday[]) {
       const chicken = tasks.find((t) => t.cookDay === cook && t.kind === "cook" && /chicken/i.test(t.text))!;
       const expected = draft.days
-        .filter((day) => cookDayFor(day.weekday, [0, 3]) === cook)
+        .filter((day) => cookOf(day.date) === cook)
         .flatMap((day) => day.slots.filter((s) => s.mealKey === "L1").map((s) => scaleOption(draft.meals.L1.options[0], s.scale).prep!.batch.find((b) => /chicken/i.test(b.name))!.grams))
         .reduce((a, b) => a + b, 0);
       expect(chicken.grams).toBe(expected);
@@ -253,7 +253,8 @@ describe("prep tasks (pure): grams by cook day and what each covers", () => {
       const season = tasks.find((t) => t.cookDay === cook && t.kind === "season" && t.flavour === "lemon-herb")!;
       expect(season.grams).toBe(expected);
       const pack = tasks.find((t) => t.cookDay === cook && t.kind === "pack" && /lemon-herb chicken/.test(t.text))!;
-      expect(pack.text).toBe(`${cook === 0 ? 3 : 4} lunch boxes: lemon-herb chicken breast + jasmine rice + broccoli`);
+      // each box's cooked amounts (a range when the days' portions differ): grams of cooked chicken, cups of cooked rice, grams of broccoli
+      expect(pack.text).toMatch(new RegExp(`^${cook === 0 ? 3 : 4} lunch boxes: \\d+(?:–\\d+)? g lemon-herb chicken breast \\+ [\\d¼½¾⅓⅔]+(?:–[\\d¼½¾⅓⅔]+)? cups? jasmine rice \\+ \\d+(?:–\\d+)? g broccoli$`));
       expect(season.text).toBe(`Chicken breast, ${expected.toLocaleString("en-US")} g: lemon-herb (for lunches)`);
       const rice = tasks.find((t) => t.cookDay === cook && t.kind === "cook" && /rice/i.test(t.text))!;
       expect(rice.text).toMatch(/^Jasmine rice, [\d,]+ g dry\. Cook as the bag says\.$/);
@@ -296,7 +297,7 @@ describe("weekToPlanRows (Assign)", () => {
       for (const e of entries) {
         const c = e.recipes![0];
         expect(c.isAi).toBe(true);
-        expect(c.prep?.cookDay).toBe(cookDayFor(i as Weekday, [0, 3]));
+        expect(c.prep?.cookDay).toBe([0, 0, 0, 3, 3, 3, 3][i]);
         expect(c.prep?.week.weekId).toBe("wk1");
         expect(c.aiLines?.length).toBe(c.ingredients.length);
       }
@@ -367,7 +368,7 @@ describe("rescaleWeek (a saved week or template for another client)", () => {
     expect(asked[0].user).toMatch(/peanut/i);
     for (const o of allOptions(r.draft)) expect(recheckOption(o, { allergies: ["peanut"] })).toBeNull();
     for (const day of r.draft.days) expect(day.withinTolerance, day.date).toBe(true);
-    expect(r.draft.notes[0]).toMatch(/One meal broke/);
+    expect(r.draft.notes[0]).toMatch(/One meal didn't pass this client's checks/);
   });
 });
 
@@ -406,6 +407,93 @@ describe("days", () => {
     const ctx = { input: INPUT, specs: designSpecs(weekDayPlans(INPUT)), rules: null, coachMeals: [], locked: [] };
     expect(weekUserText({ ...ctx, youth: true })).toMatch(/under 18/);
     expect(weekUserText({ ...ctx, youth: false })).not.toMatch(/under 18/);
+  });
+});
+
+describe("the engine review round (Dec 2)", () => {
+  const built = async (rules: FoodRules | null = null) => {
+    const { d } = deps([weekAnswer([MEAL.B1safe, MEAL.L1, MEAL.D1, MEAL.D2, MEAL.S1])], rules);
+    return (await buildWeek(INPUT, d)).draft;
+  };
+
+  it("M3: a draft sent back is checked again, every meal, against the server's rules (the printed text too); a failing meal comes from the library, a locked one included", async () => {
+    const draft = await built();
+    // the browser sends back a lunch whose PRINTED text now names peanuts (its structured lines don't), and it is locked
+    const l1 = draft.meals.L1;
+    const tampered = { ...draft, meals: { ...draft.meals, L1: { ...l1, locked: true, options: [{ ...l1.options[0], ingredients: [...l1.options[0].ingredients, "<strong>Peanut Sauce:</strong> 2 tbsp"] }] } } };
+    const { d } = deps([], { allergies: ["peanut"] });
+    const r = recheckDraft(tampered, d);
+    expect(r.meals.L1.options[0].recipeName).toBe("Turkey, Potatoes & Green Beans");
+    expect(r.meals.L1.check.fallback).toBe(true);
+    expect(r.meals.L1.locked).toBe(false);
+    expect(r.notes.some((n) => /"Lemon-Herb Chicken & Rice" doesn't fit the client's food rules \(.*peanut.*\), so a meal from your recipes and the library is in its place\./i.test(n))).toBe(true);
+    for (const o of allOptions(r)) expect(recheckOption(o, { allergies: ["peanut"] })).toBeNull();
+    // with nothing in the library, the meal is left out of every day
+    const { d: none } = deps([], { allergies: ["peanut"] }, { library: () => null });
+    const r2 = recheckDraft(tampered, none);
+    expect(r2.meals.L1).toBeUndefined();
+    expect(r2.days.every((day) => day.slots.every((s) => s.mealKey !== "L1"))).toBe(true);
+    // a draft that passes comes back as it was
+    expect(recheckDraft(draft, deps([], null).d)).toBe(draft);
+  });
+
+  it("a rebuild that fills from the library never overwrites a locked library meal (keys like LIB1 are not reused)", async () => {
+    // a week built from the library alone (the design couldn't be read): its meals are LIB1, LIB2, ...
+    const { d } = deps(["not json"]);
+    const { draft } = await buildWeek(INPUT, d);
+    expect(draft.meals.LIB1).toBeDefined();
+    const locked = lockMeal(draft, "LIB1", true).draft;
+    const placed = locked.days.flatMap((day) => day.slots.map((s, i) => (s.mealKey === "LIB1" ? `${day.weekday}:${i}` : ""))).filter(Boolean);
+    const { d: d2 } = deps(["not json"]);
+    const r = await rebuildWeek(locked, { mode: "ai" }, d2);
+    expect(r.draft.meals.LIB1.locked).toBe(true);
+    expect(r.draft.meals.LIB1.options[0].recipeName).toBe(locked.meals.LIB1.options[0].recipeName);
+    for (const p of placed) {
+      const [wd, i] = p.split(":").map(Number);
+      expect(r.draft.days[wd].slots[i].mealKey).toBe("LIB1");
+    }
+  });
+
+  it("L4: a slot whose meal is missing never shifts the portions of the slots after it", async () => {
+    const draft = await built();
+    const withGap = { ...draft, days: draft.days.map((x, i) => (i === 1 ? { ...x, slots: [{ ...x.slots[0], mealKey: "GONE" }, ...x.slots.slice(1)] } : x)) };
+    const without = { ...draft, days: draft.days.map((x, i) => (i === 1 ? { ...x, slots: x.slots.slice(1) } : x)) };
+    const a = fitDays(withGap)[1].slots;
+    const b = fitDays(without)[1].slots;
+    expect(a[0].scale).toBe(1);
+    expect(a.slice(1).map((s) => s.scale)).toEqual(b.map((s) => s.scale));
+  });
+
+  it("D: a rescale checks every AI meal again for the new client: real food data, the caps, and its slot's calories (a meal that can't fit is rewritten)", async () => {
+    const draft = await built();
+    const saved: SavedWeekDay[] = weekToPlanRows(draft).map((r) => ({ log_date: r.log_date, meals: r.meals }));
+    const verified: string[] = [];
+    const spy = async (os: RawMealOption[]) => (os.forEach((o) => verified.push(o.recipeName)), fakeVerify(os));
+    // a much smaller client: even the smallest sensible portion of these meals is far over their slots
+    const small = { daily: { calories: 1000, protein: 80, carbs: 100, fats: 30 } };
+    const { d, asked } = deps([], null, { verify: spy });
+    const r = await rescaleWeek(saved, { ...INPUT, targets: small }, d);
+    expect(new Set(verified)).toEqual(new Set(Object.values(draft.meals).map((m) => m.options[0].recipeName)));
+    // the one rewrite was asked for (with the calories as the reason); with no answer the meals came from the library
+    expect(asked).toHaveLength(1);
+    expect(asked[0].user).toMatch(/calories/);
+    expect(r.draft.notes[0]).toMatch(/didn't pass this client's checks/);
+    // at the same size, every meal passes again with no model call
+    const same = deps([], null, { verify: spy });
+    const r2 = await rescaleWeek(saved, INPUT, same.d);
+    expect(same.asked).toHaveLength(0);
+    expect(r2.calls).toBe(0);
+    for (const m of Object.values(r2.draft.meals)) expect(m.check.verified).toBe(true);
+  });
+
+  it("L1: for a client under 18 an AI meal's name is cleaned of diet wording, and a line with it is rewritten", async () => {
+    const skinny = { ...MEAL.L1, name: "Skinny Shred Chicken & Rice" };
+    const detox = { ...MEAL.D1, ingredients: [...MEAL.D1.ingredients, "Detox Tea: 240g"] };
+    const { d, asked } = deps([weekAnswer([MEAL.B1safe, skinny, detox, MEAL.D2, MEAL.S1]), JSON.stringify({ meals: [MEAL.D1] })], null, { youth: true });
+    const r = await buildWeek(INPUT, d);
+    expect(r.draft.meals.L1.options[0].recipeName).toBe("Chicken & Rice");
+    expect(asked[1].user).toMatch(/detox"? is diet wording/);
+    for (const o of allOptions(r.draft)) expect(recheckOption(o, null, true)).toBeNull();
   });
 });
 
