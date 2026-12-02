@@ -46,7 +46,7 @@ import { pastDaysFor, type PlanEstimate } from "@/lib/nutrient-view";
 import { NutritionYouthModeToggle } from "@/components/coach/desktop/nutrition-youth-mode-toggle";
 import { dedupeRecentFoodLogs } from "@/lib/recent-food-logs";
 import { FOOD_LOG_BASE_SELECT, FOOD_LOG_DETAIL_SELECT, entryFromRow, type FoodLogRow } from "@/lib/food-entry";
-import { foodDayHeading, foodDayLabel, loggedTotalsTitle, shownFoodDay } from "@/lib/food-day";
+import { foodDayHeading, foodDayHref, foodDayLabel, loggedTotalsTitle, shownFoodDay } from "@/lib/food-day";
 import { FoodDaySwitcher } from "@/components/athlete/food-day-switcher";
 import { getCoachClients } from "@/lib/coach-clients";
 import { FOOD_TRACKING_OFF_LINE, canDrawTrend, dailyCaloriesFromLog } from "@/lib/nutrition-tracking";
@@ -58,14 +58,25 @@ import { AiBudgetMeter } from "@/components/coach/ai-budget-meter";
 import { retryState as retryStateFor, type RetryState } from "@/lib/meal-plan-retry";
 import { ClientGroceryList } from "@/components/athlete/client-grocery-list";
 import { FoodCheckinCard } from "@/components/athlete/food-checkin-card";
+import { getActivePrograms } from "@/lib/active-programs";
+import { getWeekDates } from "@/lib/meal-plan-assignment";
+import { dayTypeForDate, noPlanCase, weekRow, type NoPlanCase, type PlanMeals, type WeekRow } from "@/lib/client-meal-view";
+import { NoPlanTodayCard } from "@/components/athlete/no-plan-today-card";
+import { MealPlanWeek } from "@/components/athlete/meal-plan-week";
 import { loadOpenFoodCheckin } from "@/lib/food-checkin-server";
 
 export const metadata = { title: "Nutrition" };
 
+// "Today's plan", "Yesterday's plan", "Tomorrow's plan", "Plan for Mon, Dec 7".
+function planLabel(dayKey: string, todayKey: string): string {
+  const label = foodDayLabel(dayKey, todayKey);
+  return label === "Today" || label === "Yesterday" || label === "Tomorrow" ? `${label}'s plan` : `Plan for ${label}`;
+}
+
 export default async function NutritionPage(
   props: {
     params: Promise<{ groupId: string }>;
-    searchParams: Promise<{ athleteId?: string; tab?: string; day?: string; all?: string }>;
+    searchParams: Promise<{ athleteId?: string; tab?: string; day?: string; all?: string; view?: string; preview?: string }>;
   }
 ) {
   const params = await props.params;
@@ -315,9 +326,14 @@ export default async function NutritionPage(
     .eq("profile_id", athleteId)
     .maybeSingle();
   const trackingOn = (trackingRow as { food_tracking_enabled?: boolean | null } | null)?.food_tracking_enabled !== false;
-  // The day Today's food shows (?day=, a week either side of today; today otherwise; always today when there is no food log to switch). Today's targets, the check-in and the
-  // charts stay on today.
-  const shownDay = trackingOn ? shownFoodDay(searchParams.day, todayKey) : todayKey;
+  // The day shown (?day=, a week either side of today; today otherwise). The plan and its checks show with food tracking off too, so the day can be switched either way.
+  // "Preview it" on a plan that starts later opens its first day (?preview=1, up to two months ahead). Today's targets, the check-in and the charts stay on today.
+  const previewKey =
+    searchParams.preview === "1" && typeof searchParams.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(searchParams.day) && searchParams.day > todayKey && searchParams.day <= addDaysToKey(todayKey, 62)
+      ? searchParams.day
+      : null;
+  const shownDay = previewKey ?? shownFoodDay(searchParams.day, todayKey);
+  const weekView = searchParams.view === "week";
   const shownIsToday = shownDay === todayKey;
   // The coach's "No macros for <client>" switch (read on its own, so a database without the column reads as on). With it off the page makes no promise of a meal plan or a target (Oct 19 audit).
   const { data: macrosRow } = await supabase
@@ -411,6 +427,7 @@ export default async function NutritionPage(
   ]);
 
   const todayFoodLog: FoodLogEntry[] = todayFoodLogRows ?? [];
+  const selfCoachedSpace = isActingAsOther && athleteId === user.id;
   // The shown day's plan and day target (today's are already read above).
   const [{ data: shownMealPlan }, { data: shownMacroRow }] = shownIsToday
     ? [{ data: todayMealPlan }, { data: todayMacroRow }]
@@ -423,7 +440,7 @@ export default async function NutritionPage(
   const planMealsObject = (plan: { meals?: unknown } | null | undefined) =>
     plan?.meals && typeof plan.meals === "object" && !Array.isArray(plan.meals) ? (plan.meals as unknown as Record<string, MealEntryPayload[]>) : null;
   // A saved plan's meals are an OBJECT keyed by day type ({ daily | train | rest: [...] }), not a list; the checklist below wants a list, and handing it the
-  // object throws on the client's page the day a coach saves a plan. So the checklist only gets a real list, and the saved plan is shown by TodaysMealCards (inside FoodLogSection).
+  // object throws on the client's page the day a coach saves a plan. So the checklist only gets a real list, and the saved plan is shown by ClientMealPlan (inside FoodLogSection).
   const todayMealsRaw: GeneratedMeal[] = Array.isArray(shownMealPlan?.meals) ? (shownMealPlan?.meals as unknown as GeneratedMeal[]) : [];
   const savedPlanMeals = planMealsObject(todayMealPlan);
   const shownPlanMeals = planMealsObject(shownMealPlan);
@@ -440,6 +457,7 @@ export default async function NutritionPage(
   const clientPlan = clientRules === "unreadable" ? hidePlanRecipes(shownPlanMeals) : filterPlanForClient(shownPlanMeals, clientRules);
 
   const recentFoodOptions = dedupeRecentFoodLogs(recentFoodLogRows ?? [], 8);
+
 
   // "Not feeling it?": only for the client themself (a coach acting as them cannot ask on their behalf), and only when there is a saved plan to change. The state is read from the plan
   // itself (the try number is written on each rebuilt day), so a coach who assigns a new plan starts the count over.
@@ -483,6 +501,56 @@ export default async function NutritionPage(
       ? resolveDayMacros(shownMacroRow ?? null, (shownMealPlan?.macros as any) ?? null, (shownMealPlan?.meals as any) ?? null, standingForDate(standingHistory, shownDay)).target
       : null;
 
+  // The client's meal-plan screen (Ron's approved mockup, Dec 1). The kind of day comes from the client's own training days (every active program's), for a carb-cycling plan.
+  let trainingWeekdays: number[] | null = null;
+  try {
+    const days = [...new Set((await getActivePrograms(supabase, params.groupId, athleteId)).flatMap((p) => p.trainingDays ?? []))];
+    trainingWeekdays = days.length > 0 ? days : null;
+  } catch {
+    trainingWeekdays = null;
+  }
+  const trainingDayType = dayTypeForDate(shownDay, trainingWeekdays);
+  const hasMeals = (meals: PlanMeals | null) => !!meals && Object.values(meals).some((m) => (m ?? []).length > 0);
+  const shownHasPlan = macrosEnabled && hasMeals(shownPlanMeals);
+  // No plan for the day: the first case that fits, from the nearest plan days before and after it (never for a client whose coach does not set macros or meal plans).
+  let noPlan: NoPlanCase | null = null;
+  if (macrosEnabled && coachSetsMacros && !shownHasPlan && !weekView) {
+    const near = (dir: "before" | "after") => {
+      const q = supabase.from("meal_plans").select("log_date, meals").eq("athlete_id", athleteId);
+      return (dir === "after" ? q.gt("log_date", shownDay).order("log_date", { ascending: true }) : q.lt("log_date", shownDay).order("log_date", { ascending: false })).limit(7);
+    };
+    const [after, before] = await Promise.all([near("after"), near("before")]);
+    if (!after.error && !before.error) {
+      const dates = [...(after.data ?? []), ...(before.data ?? [])]
+        .filter((r) => hasMeals(planMealsObject(r as { meals?: unknown })))
+        .map((r) => (r as { log_date: string }).log_date);
+      const found = noPlanCase(shownDay, dates, shownMacros ? { calories: shownMacros.calories ?? null, proteinG: shownMacros.proteinG ?? null } : null);
+      // A coach in their own space has nobody to share a plan with them.
+      noPlan = found.kind === "none_yet" && selfCoachedSpace ? null : found;
+    } else {
+      console.error("[nutrition] could not read the plan days:", (after.error ?? before.error)?.message);
+    }
+  }
+  // The week: one row a day (the Sun..Sat week of the day shown), each with its plan's numbers and its meals done.
+  let weekRows: WeekRow[] = [];
+  if (weekView) {
+    const dates = getWeekDates(shownDay);
+    const [plans, logs] = await Promise.all([
+      macrosEnabled ? supabase.from("meal_plans").select("log_date, meals").eq("athlete_id", athleteId).in("log_date", dates) : Promise.resolve({ data: [], error: null }),
+      supabase.from("food_log_entries").select("id, log_date, meal_slot, status, description").eq("athlete_id", athleteId).in("log_date", dates),
+    ]);
+    const planByDay = new Map(((plans.data ?? []) as { log_date: string; meals?: unknown }[]).map((r) => [r.log_date, planMealsObject(r)]));
+    const logsByDay = new Map<string, { id: string; mealSlot: string | null; status: string; description: string | null }[]>();
+    for (const r of (logs.data ?? []) as { id: string; log_date: string; meal_slot: string | null; status: string; description: string | null }[]) {
+      logsByDay.set(r.log_date, [...(logsByDay.get(r.log_date) ?? []), { id: r.id, mealSlot: r.meal_slot, status: r.status, description: r.description }]);
+    }
+    weekRows = dates.map((d) => {
+      const raw = planByDay.get(d) ?? null;
+      const meals = clientRules === "unreadable" ? hidePlanRecipes(raw).meals : filterPlanForClient(raw, clientRules).meals;
+      return weekRow(d, meals, trainingWeekdays, logsByDay.get(d) ?? []);
+    });
+  }
+
   const micronutrients = macrosEnabled
     ? await computeTodaysMicronutrients(supabase, todayMeals)
     : { totals: {}, coveredIngredientCount: 0, totalIngredientCount: 0, hasAnyData: false };
@@ -514,7 +582,7 @@ export default async function NutritionPage(
   const ownStanding = standingForDate(standingHistory, todayKey);
   const ownSpace = !isActingAsOther || athleteId === user.id;
   // A coach in their own personal space is their own coach (getEffectiveAthlete: acting as themself): no "your coach" lines on their food log.
-  const selfCoached = isActingAsOther && athleteId === user.id;
+  const selfCoached = selfCoachedSpace;
   const showSetMyTargets =
     macrosEnabled && coachSetsMacros && !youthMode && ownSpace && coachRowsOnly(standingHistory).length === 0 && !todayMacroRow && !(todayMealPlan?.macros as unknown);
   let setMyTargets: React.ComponentProps<typeof SetMyTargetsCard> | null = null;
@@ -599,14 +667,55 @@ export default async function NutritionPage(
           {recalcPrompt && (
             <RecalcPromptCard athleteId={athleteId} groupId={params.groupId} effectiveFrom={recalcPrompt.effectiveFrom} calories={recalcPrompt.calories} showCalories={!youthMode} />
           )}
-          {/* On a phone the food comes first (FIX_NUTRITION_PHONE item 1): Today's food, then today's targets, the food rules and the grocery list. */}
+          {/* The meal plan comes first (Ron's approved mockup, Dec 1; spec C1): the day and its plan, then every way to log other food below it. */}
           <section>
             <h2 className="font-body text-[15px] font-semibold text-chalk mb-2">
               {shownIsToday ? <>Today&apos;s food</> : foodDayHeading(shownDay, todayKey)}
             </h2>
-            {trackingOn ? (
+            <FoodDaySwitcher groupId={params.groupId} shownKey={shownDay} todayKey={todayKey} />
+            {macrosEnabled && (
+              <nav aria-label="Day or week" className="flex gap-1 mb-3" data-day-week-toggle>
+                {([["day", "Day"], ["week", "Week"]] as const).map(([v, label]) => {
+                  const href = `/groups/${params.groupId}/nutrition?${v === "week" ? "view=week&" : ""}day=${shownDay}`;
+                  const current = v === "week" ? weekView : !weekView;
+                  return (
+                    <Link
+                      key={v}
+                      href={href}
+                      scroll={false}
+                      aria-current={current ? "page" : undefined}
+                      className={`min-h-11 px-4 inline-flex items-center rounded-token-pill font-body text-sm border ${current ? "bg-rust/10 text-chalk border-rust/40" : "text-chalk border-steel/30"}`}
+                    >
+                      {label}
+                    </Link>
+                  );
+                })}
+              </nav>
+            )}
+            {weekView ? (
+              <MealPlanWeek
+                rows={weekRows}
+                todayKey={todayKey}
+                dayHref={(key) => foodDayHref(params.groupId, key, todayKey)}
+                showNumbers={trackingOn}
+                proteinOnly={youthMode}
+              />
+            ) : (
               <>
-                <FoodDaySwitcher groupId={params.groupId} shownKey={shownDay} todayKey={todayKey} />
+                {noPlan && (
+                  <div className="mb-4">
+                    <NoPlanTodayCard
+                      noPlan={noPlan}
+                      dayLabel={shownIsToday ? "today" : foodDayLabel(shownDay, todayKey)}
+                      previewHref={noPlan.kind === "starts_later" ? `/groups/${params.groupId}/nutrition?day=${noPlan.startKey}&preview=1` : null}
+                      nextDayHref={noPlan.kind === "free_day" ? `/groups/${params.groupId}/nutrition?day=${noPlan.nextKey}${Math.abs((Date.parse(noPlan.nextKey) - Date.parse(todayKey)) / 86400000) > 7 ? "&preview=1" : ""}` : null}
+                      nextDayLabel={noPlan.kind === "free_day" ? foodDayLabel(noPlan.nextKey, todayKey) : null}
+                      messagesHref={`/groups/${params.groupId}/messages`}
+                      logFoodHref={trackingOn ? "#log-food" : null}
+                    />
+                  </div>
+                )}
+                {trackingOn || shownHasPlan ? (
                 <FoodLogSection
                   // A new day is a fresh log (its own entries, plan and totals).
                   key={shownDay}
@@ -624,15 +733,20 @@ export default async function NutritionPage(
                   selfCoached={selfCoached}
                   totalsTitle={loggedTotalsTitle(shownDay, todayKey)}
                   isToday={shownIsToday}
-                  planHeading={shownIsToday ? "Today's meal plan" : `Meal plan: ${foodDayLabel(shownDay, todayKey)}`}
+                  planHeading={planLabel(shownDay, todayKey)}
                   // The totals card's "Set my targets" opens the targets card in a pop-up right there (audit C10; #my-targets further down is the fallback).
                   setTargetsHref={macrosEnabled && setMyTargets ? "#my-targets" : null}
+                  trackingOn={trackingOn}
+                  trainingDayType={trainingDayType}
+                  proteinOnly={youthMode}
+                  shoppingListHref={macrosEnabled ? "#shopping-list" : null}
                 />
+                ) : (
+                  <p className="font-body text-sm text-chalk bg-surface rounded-card p-4" data-testid="tracking-off">
+                    {FOOD_TRACKING_OFF_LINE}
+                  </p>
+                )}
               </>
-            ) : (
-              <p className="font-body text-sm text-steel bg-surface rounded-card p-4" data-testid="tracking-off">
-                {FOOD_TRACKING_OFF_LINE}
-              </p>
             )}
           </section>
 
@@ -667,7 +781,11 @@ export default async function NutritionPage(
 
           {macrosEnabled && <NutritionPreferencesCard athleteId={athleteId} initial={clientPrefs} />}
 
-          {macrosEnabled && <ClientGroceryList athleteId={athleteId} todayKey={todayKey} metric={weightUnit === "kg"} rules={clientRules} />}
+          {macrosEnabled && (
+            <div id="shopping-list" className="scroll-mt-4">
+              <ClientGroceryList athleteId={athleteId} todayKey={todayKey} metric={weightUnit === "kg"} rules={clientRules} />
+            </div>
+          )}
 
           {!trackingOn && nutrientData && planEstimate && (
             <LogNutrients

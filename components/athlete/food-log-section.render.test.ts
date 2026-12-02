@@ -68,10 +68,10 @@ describe("FoodLogSection on a phone (FIX_NUTRITION_PHONE)", () => {
     expect(html).not.toContain("Log something else");
     expect(html).toContain("+ Snack or ate out");
   });
-  it("heads the plan Today's meal plan", () => {
+  it("heads the plan line with the day's plan (client meal view, Dec 1)", () => {
     const plan = { meals: { daily: [{ mealId: "m1", title: "Breakfast", proteinTarget: 30, carbsTarget: 40, fatTarget: 10, recipes: [] }] }, hiddenCount: 0, emptiedMeals: [] };
     const html = renderToStaticMarkup(createElement(FoodLogSection, { ...base, initialEntries: [], plan } as never));
-    expect(html).toContain("Today&#x27;s meal plan");
+    expect(html).toContain("Today&#x27;s plan: 370 calories · 30 g protein");
   });
   it("in the coach's own personal space it says No target yet / No meal plan yet, never 'your coach'", () => {
     const html = renderToStaticMarkup(createElement(FoodLogSection, { ...base, initialEntries: [], selfCoached: true }));

@@ -72,8 +72,8 @@ describe("the hub has two tabs for the coach, and the client's page does not rea
   it("the client's branch (below the coach branch) never reads the tab", () => {
     const clientBranch = hub.slice(hub.indexOf("// Athlete-facing branch"));
     expect(clientBranch.length).toBeGreaterThan(500);
-    // the only thing it reads from the address is the day its food log shows (?day=)
-    expect(clientBranch.match(/searchParams\.\w+/g) ?? []).toEqual(["searchParams.day"]);
+    // it reads only the day shown (?day=), a later plan start to preview (?preview=1) and the Day or Week view (?view=week): never the coach's tab
+    expect([...new Set(clientBranch.match(/searchParams\.\w+/g) ?? [])].sort()).toEqual(["searchParams.day", "searchParams.preview", "searchParams.view"]);
     expect(clientBranch).not.toContain("tab=");
   });
 });

@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 const src = (rel: string) => readFileSync(new URL(rel, import.meta.url), "utf8");
 
 const generator = src("../desktop/meal-plan-generator.tsx");
-const cards = src("../../athlete/todays-meal-cards.tsx");
+// (client meal view, Dec 1: one card per meal with an option switcher and one check, client-meal-plan.tsx and plan-meal-card.tsx)
+const cards = src("../../athlete/client-meal-plan.tsx") + src("../../athlete/plan-meal-card.tsx");
 const foodLog = src("../../athlete/food-log-section.tsx");
 const clientPage = src("../../../app/(coach)/groups/[groupId]/nutrition/page.tsx");
 const data = src("../../../lib/library-data.ts");
@@ -54,16 +55,17 @@ describe("the coach's planner builds from the library first", () => {
 
 describe("the client's Today's meals shows options and logs the one they ate", () => {
   it("is the card list when a plan is saved, and logs the option's own name and macros", () => {
-    expect(foodLog).toContain("<TodaysMealCards");
+    expect(foodLog).toContain("<ClientMealPlan");
     expect(clientPage).toContain("plan={shownPlanMeals ?");
-    expect(cards).toContain("I ate this");
+    expect(cards).toContain("as eaten");
     expect(cards).toContain("choicesFeaturedFirst(meal)");
     expect(cards).toContain("description");
     expect(cards).toContain('"ate_it"');
-    expect(cards).toContain("choice?.macros");
+    // the option's own macros (lib/client-meal-view.ts optionMacros), the meal's target only for a plan saved before options carried macros
+    expect(cards).toContain("scaledMacros(optionMacros(meal, choice), share)");
   });
   it("lines are shown as text, never HTML", () => {
-    expect(cards).toContain("<IngredientLine text={ing} />");
+    expect(cards).toContain("<IngredientLine text={line} />");
     expect(cards).not.toContain("dangerouslySetInnerHTML");
   });
 });
@@ -136,7 +138,7 @@ describe("review fixes", () => {
   });
   it("S3: a carb-cycling client sees only the menu for today's day type, chosen once", () => {
     expect(cards).toContain("Is today a training day or a rest day?");
-    expect(cards).toContain("shownBuckets");
+    expect(cards).toContain("bucketsForDay(meals, dayType)");
     expect(cards).toContain("window.localStorage");
   });
 });

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import type { GeneratedMeal } from "@/lib/meal-engine";
 import { MealCheckoffList, type FoodLogEntry } from "./meal-checkoff-list";
-import { TodaysMealCards } from "./todays-meal-cards";
+import { ClientMealPlan } from "./client-meal-plan";
+import type { DayType } from "@/lib/client-meal-view";
 import { MealPlanRetryBox } from "./meal-plan-retry-box";
 import type { RetryState } from "@/lib/meal-plan-retry";
 import type { MealEntryPayload } from "@/lib/meal-plan-assignment";
@@ -47,6 +48,10 @@ export function FoodLogSection({
   planHeading,
   isToday = true,
   setTargetsHref = null,
+  trackingOn = true,
+  trainingDayType = null,
+  proteinOnly = false,
+  shoppingListHref = null,
 }: {
   athleteId: string;
   groupId: string;
@@ -73,6 +78,13 @@ export function FoodLogSection({
   isToday?: boolean;
   // Where this page's own "Set my targets" is (a client who may set their own target); the totals card links to it when there is no target.
   setTargetsHref?: string | null;
+  // The coach's food-tracking switch. Off, the plan still shows with its checks (only the numbers go) and nothing else here does (Ron's approved mockup, Dec 1).
+  trackingOn?: boolean;
+  // The day's type from the client's training days, for a carb-cycling plan.
+  trainingDayType?: DayType | null;
+  // A young athlete's plan: protein only.
+  proteinOnly?: boolean;
+  shoppingListHref?: string | null;
 }) {
   const planHasMeals = !!plan?.meals && Object.values(plan.meals).some((entries) => (entries ?? []).length > 0);
   const [allEntries, setAllEntries] = useState(initialEntries);
@@ -111,6 +123,86 @@ export function FoodLogSection({
     setAllEntries((prev) => prev.filter((e) => e.id !== id));
   }
 
+  // With a plan for the day, the plan comes first (spec C1): the meals, then every way to log other food below it. With food tracking off only the plan shows.
+  if (planHasMeals) {
+    return (
+      <div className="space-y-6">
+        <ClientMealPlan
+          athleteId={athleteId}
+          groupId={groupId}
+          logDate={logDate}
+          meals={plan!.meals!}
+          hiddenCount={plan!.hiddenCount}
+          emptiedMeals={plan!.emptiedMeals}
+          entries={allEntries}
+          onEntryLogged={handleMealEntryLogged}
+          onEntryRemoved={handleDeleted}
+          trainingDayType={trainingDayType}
+          showNumbers={trackingOn}
+          proteinOnly={proteinOnly}
+          logFoodHref={trackingOn ? "#log-food" : null}
+          shoppingListHref={shoppingListHref}
+          planLabel={planHeading ?? "Today's plan"}
+        />
+        {planRetry && <MealPlanRetryBox groupId={groupId} state={planRetry} />}
+        {trackingOn && (
+          <section id="log-food" aria-label="Log other food" className="space-y-4 scroll-mt-4" data-log-below-plan>
+            <h3 className="font-body text-[15px] font-semibold text-chalk">Log other food</h3>
+            <FoodSearchLog athleteId={athleteId} groupId={groupId} logDate={logDate} onLogged={handleQuickLogged} />
+            <div className="flex flex-wrap gap-2.5" data-log-tiles>
+              <BarcodeScanButton athleteId={athleteId} groupId={groupId} logDate={logDate} onLogged={handleQuickLogged} />
+              <PhotoLogFoodButton athleteId={athleteId} groupId={groupId} logDate={logDate} onLogged={handleQuickLogged} />
+              <MyFoodsPanel athleteId={athleteId} groupId={groupId} logDate={logDate} onLogged={handleAdded} />
+            </div>
+            <div className="flex flex-wrap items-center gap-2" data-log-pills>
+              <CopyYesterdayButton
+                athleteId={athleteId}
+                groupId={groupId}
+                logDate={logDate}
+                isToday={isToday}
+                onAdded={handleAdded}
+                className="min-h-[44px] px-4 rounded-token-pill border border-steel/40 text-chalk font-body text-[13px] font-medium active:border-rust active:text-rust-ink transition-colors disabled:opacity-50"
+              />
+              <QuickLogFoodButton athleteId={athleteId} groupId={groupId} logDate={logDate} onLogged={handleQuickLogged} />
+            </div>
+            <div className="space-y-2">
+              <FavoriteFoodChips athleteId={athleteId} groupId={groupId} logDate={logDate} onLogged={handleQuickLogged} />
+              <RecentFoodChips athleteId={athleteId} groupId={groupId} logDate={logDate} recents={shownRecents} onLogged={handleQuickLogged} />
+            </div>
+            <FoodLogEntries
+              showCopyYesterday={false}
+              athleteId={athleteId}
+              groupId={groupId}
+              logDate={logDate}
+              entries={allEntries}
+              onAdded={handleAdded}
+              onChanged={handleChanged}
+              onDeleted={handleDeleted}
+              isToday={isToday}
+            />
+            {nutrients && (
+              <LogNutrients
+                groupId={groupId}
+                athleteId={athleteId}
+                todayKey={logDate}
+                pastDays={nutrients.pastDays}
+                age={nutrients.age}
+                sex={nutrients.sex}
+                entries={loggedToday}
+                audience="client"
+                planEstimate={nutrients.planEstimate}
+                partialLog={nutrients.partialLog}
+              />
+            )}
+          </section>
+        )}
+      </div>
+    );
+  }
+
+  // With food tracking off there is nothing to log here (only a plan shows, above).
+  if (!trackingOn) return null;
+
   // Look Refresh (Ron, Nov 20): the day's totals first, then one big Search foods bar, the three other ways to log as tiles (Scan, Photo, My foods), the two small extras as pills
   // (Copy yesterday, a snack or a meal out), then the plan, one-tap Favorites and Recent, what was logged, and the vitamins and minerals. Every control is the same one as before;
   // only where it sits and how it looks changed. An open panel (a scan, a photo estimate, My foods, the snack box) takes the full width under its row.
@@ -146,22 +238,7 @@ export function FoodLogSection({
         <QuickLogFoodButton athleteId={athleteId} groupId={groupId} logDate={logDate} onLogged={handleQuickLogged} />
       </div>
 
-      {planHasMeals ? (
-        <>
-          <TodaysMealCards
-            athleteId={athleteId}
-            groupId={groupId}
-            logDate={logDate}
-            meals={plan!.meals}
-            hiddenCount={plan!.hiddenCount}
-            emptiedMeals={plan!.emptiedMeals}
-            entries={allEntries}
-            onEntryLogged={handleMealEntryLogged}
-            heading={planHeading}
-          />
-          {planRetry && <MealPlanRetryBox groupId={groupId} state={planRetry} />}
-        </>
-      ) : coachProgramming ? (
+      {coachProgramming ? (
         // Nothing is promised to a client whose coach does not set macros or a meal plan for them ("Your coach is still setting up your meal plan" would wait forever).
         <MealCheckoffList
           athleteId={athleteId}

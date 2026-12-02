@@ -63,7 +63,8 @@ describe("the page uses the day for everything in Today's food", () => {
   const section = readFileSync(join(__dirname, "..", "components/athlete/food-log-section.tsx"), "utf8").replace(/\r\n/g, "\n");
   const entries = readFileSync(join(__dirname, "..", "components/athlete/food-log-entries.tsx"), "utf8").replace(/\r\n/g, "\n");
   it("logging, the plan cards, what was logged and the nutrients all read the shown day; a new day is a fresh section", () => {
-    expect(page).toContain("const shownDay = trackingOn ? shownFoodDay(searchParams.day, todayKey) : todayKey;");
+    // (client meal view, Dec 1: the plan shows with food tracking off too, so the day switches either way; "Preview it" can open a later start)
+    expect(page).toContain("const shownDay = previewKey ?? shownFoodDay(searchParams.day, todayKey);");
     expect(page).toContain("fetchFoodLogDay(supabase, athleteId, shownDay)");
     expect(page).toContain('.eq("log_date", shownDay)');
     expect(page).toContain("logDate={shownDay}");

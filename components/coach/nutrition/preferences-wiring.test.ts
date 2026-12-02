@@ -96,10 +96,11 @@ describe("the client side", () => {
   it("Today's meals hides an option that breaks their rules, and says the coach will update it", () => {
     expect(clientPage).toContain("filterPlanForClient(shownPlanMeals");
     expect(clientPage).toContain("hiddenCount: clientPlan.hiddenCount");
-    expect(src("../../athlete/todays-meal-cards.tsx")).toContain("Your coach is updating");
-    expect(src("../../athlete/todays-meal-cards.tsx")).toContain("Your coach is updating this meal.");
+    expect(src("../../athlete/client-meal-plan.tsx")).toContain("Your coach is updating");
+    expect(src("../../athlete/plan-meal-card.tsx")).toContain("Your coach is updating this meal.");
     expect(dayView).toContain("Your coach is updating");
-    expect(dayView).toContain("Your coach is updating this meal.");
+    // the day page's cards are the same card (plan-meal-card.tsx), which says it per meal
+    expect(dayView).toContain("emptied={emptiedMeals.some(");
   });
   it("the athlete's calendar day shows the same filtered plan", () => {
     expect(dayPage).toContain("filterPlanForClient(dayMeals");

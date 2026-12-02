@@ -40,14 +40,24 @@ describe("inside Today's food (items 2 and 3)", () => {
   // Look Refresh (Ron, Nov 20): the totals card, Search foods, the three tiles (Scan, Photo, My foods), the pills (Copy yesterday, a snack or a meal out), then the plan, the one-tap
   // chips, what was logged and the nutrients.
   it("totals, search first, the three tiles, the pills, the plan, the one-tap chips, what was logged, then the nutrients", () => {
-    const order = ["<NutritionTotalsCard", "<FoodSearchLog", "<BarcodeScanButton", "<PhotoLogFoodButton", "<MyFoodsPanel", "<CopyYesterdayButton", "<QuickLogFoodButton", "<TodaysMealCards", "<MealCheckoffList", "<FavoriteFoodChips", "<RecentFoodChips", "<FoodLogEntries", "<LogNutrients"];
+    // A day WITHOUT a plan: as before (the totals, search first, the tiles, the pills, the checklist, the chips, what was logged, the nutrients).
+    const noPlan = section.slice(section.indexOf("  // Look Refresh (Ron, Nov 20)"));
+    const order = ["<NutritionTotalsCard", "<FoodSearchLog", "<BarcodeScanButton", "<PhotoLogFoodButton", "<MyFoodsPanel", "<CopyYesterdayButton", "<QuickLogFoodButton", "<MealCheckoffList", "<FavoriteFoodChips", "<RecentFoodChips", "<FoodLogEntries", "<LogNutrients"];
     let last = -1;
     for (const m of order) {
-      const i = section.indexOf(m);
+      const i = noPlan.indexOf(m);
       expect(i, m).toBeGreaterThan(last);
       last = i;
     }
-    expect(read("components/athlete/todays-meal-cards.tsx")).toContain(`heading = "Today's meal plan"`);
+    // A day WITH a plan (client meal view, Dec 1): the plan first, then every way to log other food below it, and with food tracking off only the plan.
+    const withPlan = section.slice(section.indexOf("  if (planHasMeals) {"), section.indexOf("  // Look Refresh (Ron, Nov 20)"));
+    last = -1;
+    for (const m of ["<ClientMealPlan", "{trackingOn && (", "<FoodSearchLog", "<BarcodeScanButton", "<FavoriteFoodChips", "<FoodLogEntries", "<LogNutrients"]) {
+      const i = withPlan.indexOf(m);
+      expect(i, m).toBeGreaterThan(last);
+      last = i;
+    }
+    expect(withPlan).not.toContain("<NutritionTotalsCard");
   });
   it("the chips are no longer inside Log something else", () => {
     const quick = read("components/athlete/quick-log-food-button.tsx");
@@ -143,7 +153,8 @@ describe("a coach in their own personal space", () => {
     expect(noTargetLine(true, true)).toBe(SELF_NO_TARGET_LINE);
     expect(SELF_NO_TARGET_LINE).toBe("No target yet. You can still track what you eat.");
     expect(noTargetLine(true)).toBe(NO_TARGET_LINE);
-    expect(page).toContain("const selfCoached = isActingAsOther && athleteId === user.id;");
+    expect(page).toContain("const selfCoachedSpace = isActingAsOther && athleteId === user.id;");
+    expect(page).toContain("const selfCoached = selfCoachedSpace;");
     expect(page).toContain("selfCoached={selfCoached}");
     // with no plan and no target change there is nothing to say at all now (CL3, Nov 21), so no "your coach" line either
     expect(read("components/athlete/meal-checkoff-list.tsx")).not.toContain("still setting up");

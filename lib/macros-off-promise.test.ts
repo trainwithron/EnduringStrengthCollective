@@ -15,7 +15,8 @@ describe("a client with macros switched off", () => {
   });
   it("the empty meal checklist (with its promise) is drawn only when the coach does programming", () => {
     const section = read("components/athlete/food-log-section.tsx");
-    expect(section).toContain(") : coachProgramming ? (");
+    // (client meal view, Dec 1: a day with a plan returns the plan first; otherwise the checklist only for coach programming)
+    expect(section).toContain("{coachProgramming ? (");
     expect(section).toContain(") : null}");
     // and with no plan it promises nothing at all (CL3, Nov 21: "still setting up" stayed for good)
     expect(read("components/athlete/meal-checkoff-list.tsx")).toContain("if (meals.length === 0) return null;");
