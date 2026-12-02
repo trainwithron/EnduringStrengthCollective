@@ -3,6 +3,7 @@
 // most. A recipe that still cannot land inside the tolerance for THIS target is skipped for that slot (null), never shown.
 import { mealMacros, ZERO_MACROS, type Macros } from "./macros";
 import { applyPortionLimits } from "./portions";
+import { kitchenItem } from "./amounts";
 import { checkTolerance, missScore, type SlotTarget } from "./tolerance";
 import { isIngredient, type TemplateIngredient, type TemplateItem, type TemplateRecipe } from "./types";
 
@@ -67,12 +68,14 @@ export function scaleTemplate(recipe: TemplateRecipe, target: SlotTarget): Scale
   if (!best || !checkTolerance(best.macros, target).ok) return null;
   // A meal that only lands after the formula was aimed very far from the slot's own target can look odd on the plate: it is skipped, not shown.
   if (best.drift > MAX_DRIFT) return null;
+  // The printed amounts in kitchen measures ("3 tbsp (45 g)", "2 slices"); the numbers the macros read are unchanged (amounts.ts).
+  const items = best.items.map(kitchenItem);
   return {
     recipeId: recipe.id,
     name: recipe.name,
     slot: recipe.slot,
-    items: best.items,
-    ingredients: best.items.filter(isIngredient),
+    items,
+    ingredients: items.filter(isIngredient),
     macros: best.macros,
     passes: best.passes,
     drift: best.drift,

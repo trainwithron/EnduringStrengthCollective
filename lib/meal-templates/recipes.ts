@@ -42,7 +42,7 @@ export const RECIPES: TemplateRecipe[] = [
       const corG = Math.round(quickCarbs / FOOD_DENSITY.cream_of_rice_dry.carbs);
 
       return [
-        { text: `<strong>Preparation:</strong> Whisk Cream of Rice with water and microwave 2 mins. Sear NY Strip and fry eggs. Serve with toasted sourdough.` },
+        { text: `<strong>Preparation:</strong> ${corG > 5 ? "Whisk Cream of Rice with water and microwave 2 mins. " : ""}Sear NY Strip and fry eggs. Serve with toasted sourdough.` },
         { name: "New York Strip Steak", category: "proteins", qty: stripG, unit: "g", text: `<strong>NY Strip (Raw):</strong> ${stripG}g ${toOz(stripG)}` },
         { name: "Whole Eggs", category: "proteins", qty: eggs, unit: "large", text: `<strong>Whole Eggs:</strong> ${eggs} large` },
         { name: "Sourdough Bread", category: "starches", qty: slices, unit: "slices", text: `<strong>Sourdough Bread:</strong> ${slices} slice(s)` },
@@ -203,7 +203,7 @@ export const RECIPES: TemplateRecipe[] = [
       const remFat = Math.max(0, f - Math.round(salmonG * FOOD_DENSITY.salmon_raw.fat));
       const avoG = Math.round(remFat / FOOD_DENSITY.avocado_hass.fat);
       return [
-        { text: `<strong>Preparation:</strong> Pan-sear or use pre-smoked salmon. Toast sourdough and top with mashed avocado and flaked salmon.` },
+        { text: `<strong>Preparation:</strong> Pan-sear or use pre-smoked salmon. Toast sourdough and top with ${avoG > 5 ? "mashed avocado and " : ""}flaked salmon.` },
         { name: "Atlantic Salmon", category: "proteins", qty: salmonG, unit: "g", text: `<strong>Atlantic Salmon:</strong> ${salmonG}g ${toOz(salmonG)}` },
         { name: "Sourdough Bread", category: "starches", qty: slices, unit: "slices", text: `<strong>Sourdough Bread:</strong> ${slices} slice(s)` },
         { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado (Mashed):</strong> ${avoG}g` : `` },
@@ -754,12 +754,15 @@ export const RECIPES: TemplateRecipe[] = [
       const riceG = Math.round(Math.max(0, c - Math.round(mangoG * FOOD_DENSITY.mango_raw.carbs)) / FOOD_DENSITY.jasmine_rice_dry.carbs);
       
       const items = [
-        { text: `<strong>Preparation:</strong> Bake salmon at 400°F. Dice mango and mix with red onions and lime juice for salsa. Serve salmon over rice topped with salsa.` },
+        { text: `<strong>Preparation:</strong> Bake salmon at 400°F. Dice mango and mix with red onion and lime juice for salsa. Serve salmon over rice topped with salsa.` },
         { name: "Atlantic Salmon", category: "proteins", qty: salmonG, unit: "g", text: `<strong>Atlantic Salmon (Raw):</strong> ${salmonG}g ${toOz(salmonG)}` }
       ];
       if (shrimpG > 5) items.push({ name: "Raw Shrimp", category: "proteins", qty: shrimpG, unit: "g", text: `<strong>Raw Shrimp Booster:</strong> ${shrimpG}g` });
       items.push({ name: "Jasmine White Rice", category: "starches", qty: riceG, unit: "g", text: `<strong>Jasmine Rice (Dry):</strong> ${riceG}g` });
       items.push({ name: "Mangoes", category: "produce", qty: mangoG, unit: "g", text: `<strong>Diced Mango:</strong> ${mangoG}g` });
+      // The salsa's onion and lime, counted (Dec 1: the steps named them, the list did not).
+      items.push({ name: "Red Onion", category: "produce", qty: 30, unit: "g", text: `<strong>Red Onion (Diced):</strong> 30g` });
+      items.push({ name: "Lime Juice", category: "produce", qty: 15, unit: "g", text: `<strong>Lime Juice:</strong> 3.0 tsp` });
       items.push({ name: "Zucchini", category: "produce", qty: 100, unit: "g", text: `<strong>Zucchini (Side):</strong> 100g` });
       return items;
     }
@@ -772,11 +775,13 @@ export const RECIPES: TemplateRecipe[] = [
       const chickenG = Math.max(60, Math.round((p - Math.round(riceG * FOOD_DENSITY.jasmine_rice_dry.protein)) / FOOD_DENSITY.chicken_breast.protein));
       const remFat = Math.max(0, f - Math.round(chickenG * FOOD_DENSITY.chicken_breast.fat));
       return [
-        { text: `<strong>Preparation:</strong> Sauté cubed chicken breast. Add broccoli florets and diced pineapple. Toss in sugar-free teriyaki sauce and serve over rice.` },
+        { text: `<strong>Preparation:</strong> Sauté cubed chicken breast. Add broccoli florets and diced pineapple. Toss in teriyaki sauce and serve over rice.` },
         { name: "Chicken Breast", category: "proteins", qty: chickenG, unit: "g", text: `<strong>Chicken Breast (Raw):</strong> ${chickenG}g ${toOz(chickenG)}` },
         { name: "Jasmine White Rice", category: "starches", qty: riceG, unit: "g", text: `<strong>Jasmine Rice (Dry):</strong> ${riceG}g` },
         { name: "Pineapple", category: "produce", qty: pineG, unit: "g", text: `<strong>Fresh Pineapple:</strong> ${pineG}g` },
         { name: "Broccoli Florets", category: "produce", qty: 150, unit: "g", text: `<strong>Broccoli Florets:</strong> 150g` },
+        // The sauce the dish is named for, counted (Dec 1): one tablespoon, USDA's 18 g.
+        { name: "Teriyaki Sauce", category: "starches", qty: 18, unit: "g", text: `<strong>Teriyaki Sauce:</strong> 3.0 tsp` },
         { name: "Sesame Oil", category: "fats", qty: remFat, unit: "g", text: remFat > 2 ? `<strong>Sesame Oil:</strong> ${(remFat/4.5).toFixed(1)} tsp` : `` }
       ];
     }
@@ -834,7 +839,7 @@ export const RECIPES: TemplateRecipe[] = [
       const spG = Math.round(c / FOOD_DENSITY.sweet_potato_raw.carbs);
       
       return [
-        { text: `<strong>Preparation:</strong> Bake sweet potato wedges and salmon at 400°F. Massage fresh kale with olive oil and roast lightly for a crispy bed.` },
+        { text: `<strong>Preparation:</strong> Bake sweet potato wedges and salmon at 400°F. Roast fresh kale lightly for a crispy bed.` },
         { name: "Atlantic Salmon", category: "proteins", qty: salmonG, unit: "g", text: `<strong>Atlantic Salmon (Raw):</strong> ${salmonG}g ${toOz(salmonG)}` },
         { name: "Raw Shrimp", category: "proteins", qty: shrimpG > 5 ? shrimpG : 0, unit: "g", text: shrimpG > 5 ? `<strong>Raw Shrimp Booster:</strong> ${shrimpG}g` : `` },
         { name: "Sweet Potato", category: "starches", qty: spG, unit: "g", text: `<strong>Sweet Potato (Raw):</strong> ${spG}g` },
@@ -914,10 +919,11 @@ export const RECIPES: TemplateRecipe[] = [
       const remFat = Math.max(0, f - Math.round(shrimpG * FOOD_DENSITY.shrimp_raw.fat) - Math.round(riceG * FOOD_DENSITY.jasmine_rice_dry.fat));
       const avoG = Math.round(remFat / FOOD_DENSITY.avocado_hass.fat);
       return [
-        { text: `<strong>Preparation:</strong> Cook jasmine rice. Sauté shrimp with lime and chili flakes. Serve over rice topped with sliced avocado and steamed asparagus.` },
+        { text: `<strong>Preparation:</strong> Cook jasmine rice. Sauté shrimp with lime juice and chili flakes. Serve over rice topped with sliced avocado and steamed asparagus.` },
         { name: "Raw Shrimp", category: "proteins", qty: shrimpG, unit: "g", text: `<strong>Raw Shrimp:</strong> ${shrimpG}g ${toOz(shrimpG)}` },
         { name: "Jasmine White Rice", category: "starches", qty: riceG, unit: "g", text: `<strong>Jasmine Rice (Dry):</strong> ${riceG}g` },
         { name: "Asparagus", category: "produce", qty: 100, unit: "g", text: `<strong>Asparagus:</strong> 100g` },
+        { name: "Lime Juice", category: "produce", qty: 10, unit: "g", text: `<strong>Lime Juice:</strong> 2.0 tsp` },
         { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado:</strong> ${avoG}g` : `` }
       ];
     }
@@ -1041,7 +1047,7 @@ export const RECIPES: TemplateRecipe[] = [
       const berryG = Math.round(c / FOOD_DENSITY.berries_mixed.carbs);
       const almondG = Math.round(f / FOOD_DENSITY.almonds_raw.fat);
       return [
-        { text: `<strong>Preparation:</strong> Mix nonfat Greek yogurt and whey. Top with berries and raw almonds.` },
+        { text: `<strong>Preparation:</strong> ${wheyG > 5 ? "Mix nonfat Greek yogurt and whey." : "Spoon nonfat Greek yogurt into a bowl."}${after("Top with", [c > 5 && "berries", "raw almonds"])}` },
         { name: "0% Greek Yogurt", category: "dairy", qty: gyG, unit: "g", text: `<strong>0% Greek Yogurt:</strong> ${gyG}g` },
         { name: "Whey Protein Isolate", category: "proteins", qty: wheyG, unit: "g", text: wheyG > 5 ? `<strong>Whey Isolate:</strong> ${wheyG}g` : `` },
         { name: "Mixed Berries", category: "produce", qty: berryG, unit: "g", text: c > 5 ? `<strong>Fresh Berries:</strong> ${berryG}g` : `` },
@@ -1092,7 +1098,7 @@ export const RECIPES: TemplateRecipe[] = [
       const waterG = Math.min(500, Math.round(c / FOOD_DENSITY.watermelon_raw.carbs));
       const walnutG = Math.round(f / FOOD_DENSITY.walnuts_raw.fat);
       return [
-        { text: `<strong>Preparation:</strong> Mix casein with cold water until thick. Enjoy sweet watermelon cubes and walnuts alongside.` },
+        { text: `<strong>Preparation:</strong> Mix casein with cold water until thick.${parts([waterG > 10 && "sweet watermelon cubes", walnutG > 2 && "walnuts"]).length ? ` Enjoy ${andList([waterG > 10 && "sweet watermelon cubes", walnutG > 2 && "walnuts"])} alongside.` : ""}` },
         { name: "Casein Protein", category: "proteins", qty: caseinG, unit: "g", text: `<strong>Casein Protein:</strong> ${caseinG}g` },
         { name: "Watermelon", category: "produce", qty: waterG, unit: "g", text: waterG > 10 ? `<strong>Watermelon Cubes:</strong> ${waterG}g` : `` },
         { name: "Raw Walnuts", category: "fats", qty: walnutG, unit: "g", text: walnutG > 2 ? `<strong>Raw Walnuts:</strong> ${walnutG}g` : `` }
@@ -1173,8 +1179,9 @@ export const RECIPES: TemplateRecipe[] = [
       const cakes = Math.max(1, Math.min(3, Math.round(c / FOOD_DENSITY.rice_cake.carbs)));
       const avoG = Math.round(f / FOOD_DENSITY.avocado_hass.fat);
       return [
-        { text: `<strong>Preparation:</strong> Ready-to-eat. Mix canned tuna with a squeeze of lemon, serve on rice cakes with mashed avocado.${TUNA_LABEL_NOTE}` },
+        { text: `<strong>Preparation:</strong> Ready-to-eat. Mix canned tuna with a squeeze of lemon juice, serve on rice cakes with mashed avocado.${TUNA_LABEL_NOTE}` },
         { name: "Canned Tuna", category: "proteins", qty: tunaG, unit: "g", text: `<strong>Canned Tuna (Drained):</strong> ${tunaG}g` },
+        { name: "Lemon Juice", category: "produce", qty: 5, unit: "g", text: `<strong>Lemon Juice:</strong> 1.0 tsp` },
         { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${riceCakes(cakes)}` },
         { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado:</strong> ${avoG}g` : `` }
       ];

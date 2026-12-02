@@ -4,6 +4,7 @@ import { caloriesOf, ingredientMacros } from "@/lib/meal-templates/macros";
 import { isStructuredLine, type MealLine, type MealSwap } from "@/lib/meal-line";
 import type { MealOption } from "@/lib/meal-engine";
 import { proteinFamily } from "@/lib/main-protein";
+import { GRAMS_PER_TSP, UNIT_NOUN, countText, kitchenGrams, spoonMeasure } from "@/lib/meal-templates/amounts";
 
 // Ingredient swap ("change this"), ported from Ron's Mix & Macros app (docs/old-app/enduring-strength-collective-checkin-engine.html, getSwapOptions / applySwapsToItems / chooseSwap).
 // A coach changes one food in a meal for another food of the SAME KIND that fits the client's diet; the amount of the new food is worked out so it supplies the same macro the old one
@@ -18,6 +19,8 @@ const ROLE_FIELD: Record<SwapRole, "protein" | "carbs" | "fat"> = { protein: "pr
 // Foods counted in whole units, and the unit each is counted in.
 const UNIT_OF_KEY: Record<string, ItemUnit> = { sourdough_slice: "slices", whole_wheat_wrap: "wraps", rice_cake: "cakes", egg_whole_large: "large" };
 export const MAX_VEGGIE_SWAP_G = 450;
+// A sauce, a salsa's onion or a squeeze of citrus is part of its dish, not a carb or a vegetable to trade: never swapped, and never offered in a swap.
+export const NEVER_SWAPPED: ReadonlySet<string> = new Set(["teriyaki_sauce", "onions_raw", "lime_raw", "lemon_raw"]);
 
 export const roleOfCategory = (c: FoodCategory | undefined): SwapRole | null => (c ? CATEGORY_TO_ROLE[c] ?? null : null);
 
@@ -40,7 +43,7 @@ export function swapChoices(role: SwapRole, diet: DietType, trainingDay: boolean
   for (const [name, key] of names) {
     if (seen.has(key)) continue;
     const density = FOOD_DENSITY[key as keyof typeof FOOD_DENSITY];
-    if (!density || roleOfCategory(density.category) !== role) continue;
+    if (!density || roleOfCategory(density.category) !== role || NEVER_SWAPPED.has(key)) continue;
     if (!(FOOD_ARCHETYPES[key] ?? []).includes(diet)) continue;
     if (TRAINING_DAY_ONLY_KEYS.has(key) && !trainingDay) continue;
     seen.add(key);
@@ -57,10 +60,15 @@ export function safeSwapChoices(role: SwapRole, diet: DietType, trainingDay: boo
 
 export type SwapResult = { ok: true; option: MealOption } | { ok: false; reason: string };
 
-// The line as it is printed on the plan: "<strong>Name:</strong> 120g (~4.2 oz)" or "<strong>Name:</strong> 3 large". Metric clients get no ounce hint.
+// The line as it is printed on the plan: "<strong>Name:</strong> 120g (~4.2 oz)", "<strong>Name:</strong> 3 large", "<strong>Name:</strong> 2 slices", and a fat or a sauce
+// in kitchen spoons with its grams, "<strong>Olive Oil:</strong> 1 tbsp (15 g)" (the same amounts a freshly built library line prints: lib/meal-templates/amounts.ts). Metric
+// clients get no ounce hint.
 export function printLine(name: string, qty: number, unit: ItemUnit, metric = false): string {
+  const key = NAME_TO_KEY[name] ?? EXTRA_NAME_TO_KEY[name];
+  const gramsPerTsp = unit === "g" && key ? GRAMS_PER_TSP[key as keyof typeof GRAMS_PER_TSP] : undefined;
+  if (gramsPerTsp) return `<strong>${name}:</strong> ${spoonMeasure(qty / gramsPerTsp)} (${kitchenGrams(qty)})`;
   // Rice cakes are counted as "3 rice cakes", never "3 cakes" (cake is a gluten word to the food-rule checks).
-  const qtyLabel = unit === "g" ? `${qty}g` : unit === "cakes" ? riceCakes(qty) : `${qty} ${unit}`;
+  const qtyLabel = unit === "g" ? `${qty}g` : unit === "cakes" ? riceCakes(qty) : UNIT_NOUN[unit] ? countText(qty, UNIT_NOUN[unit]) : `${qty} ${unit}`;
   const raw = `<strong>${name}:</strong> ${qtyLabel}${unit === "g" ? ` ${toOz(qty)}` : ""}`;
   return metric ? stripOunceHints(raw) : raw;
 }
@@ -77,7 +85,7 @@ export function lineMacros(line: MealLine) {
 export function swappableRole(line: MealLine): SwapRole | null {
   if (!isStructuredLine(line)) return null;
   const role = roleOfCategory(line.category);
-  if (!role || !(line.foodKey in FOOD_DENSITY)) return null;
+  if (!role || !(line.foodKey in FOOD_DENSITY) || NEVER_SWAPPED.has(line.foodKey)) return null;
   return role;
 }
 
