@@ -517,7 +517,8 @@ describe("more common foods (round 2 C, re-audit N5)", () => {
     expect(seitan?.searchWords).toEqual(["vital", "wheat", "gluten"]);
     expect(seitan?.perGramOfRecord).toBeCloseTo(1 / 3, 6);
     expect(seitan?.record.test("Vital wheat gluten")).toBe(true);
-    expect(definedFoodOf("Tofu")).toBeNull();
+    // (Plain tofu is a defined record since meal round 3: the library's firm tofu, never the vital wheat gluten one.)
+    expect(definedFoodOf("Tofu")?.searchWords).not.toContain("gluten");
     expect(checkLines(["Seitan: 120g"], { allergies: ["wheat or gluten"] }).length).toBeGreaterThan(0);
   });
   it("turkey breakfast sausage is turkey sausage (the cooked record when cooked)", () => {

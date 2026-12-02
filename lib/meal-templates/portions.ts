@@ -48,7 +48,10 @@ export const PORTION_LIMITS: Partial<Record<FoodKey, PortionLimit>> = {
   sesame_oil_g: { max: 25 },
   butter_grassfed: { max: 25 },
   avocado_hass: { max: 200 },
-  egg_whites_liquid: { max: 250 },
+  // Liquid egg whites up to 200 g (about six whites) and tofu up to 250 g (well over half a 14-oz block) in one sitting (meal audit v3, N5 and N8:
+  // 213 to 250 g of egg whites in one breakfast wrap, and AI meals with 300 to 320 g of raw tofu). The AI's meal options are held to these too.
+  egg_whites_liquid: { max: 200 },
+  tofu_extra_firm: { max: 250 },
   whey_isolate: { max: 60 },
   casein_protein: { max: 60 },
   plant_protein: { max: 60 },

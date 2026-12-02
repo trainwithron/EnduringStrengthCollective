@@ -64,11 +64,17 @@ describe("how it is wired", () => {
     expect(route).toContain("await suggestMealSlotOptions(supabase, {");
     // the best three of what passed are shown (meal round 2, A); every option still goes through the pipeline first
     expect(src("lib/ai-meal-slot.ts")).toContain("const checked = checkMealOptions(allVerified, req.rules, target);");
-    expect(src("lib/ai-meal-slot.ts")).toContain("return { options: bestOptions(checked.options, target),");
+    // the food rules run on the lines as written BEFORE a portion cap rewrites any line, and again after
+    expect(src("lib/ai-meal-slot.ts")).toContain("const safe = checkFoodRules(verified, req.rules);");
+    expect(src("lib/ai-meal-slot.ts")).toContain("const cappedAll = safe.options.map((o) => capAiPortions(o));");
+    expect(src("lib/ai-meal-slot.ts")).toContain("const allVerified = cappedAll.filter((c) => !c.unreadable).map((c) => c.option);");
+    expect(src("lib/ai-meal-slot.ts")).toContain("droppedForMacros: checked.droppedForMacros + unreadable,");
+    expect(src("lib/ai-meal-slot.ts")).toContain("droppedForPreferences: safe.dropped + checked.droppedForPreferences,");
+    expect(src("lib/ai-meal-slot.ts")).toContain("options: bestOptions(checked.options, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null),");
     expect(route).toContain("droppedForPreferences, droppedForMacros });");
     const screen = src("components/coach/desktop/meal-plan-generator.tsx");
-    expect(screen).toContain("None of the suggestions landed close enough to this meal's macros");
-    expect(screen).toContain("Some suggestions broke this client's food preferences and the rest didn't land close enough");
+    expect(screen).toContain("None of the suggestions fit this meal's macros and portions.");
+    expect(screen).toContain("Some suggestions broke this client's food preferences and the rest didn't fit this meal's macros and portions.");
     expect(src("lib/meal-option-pipeline.ts").indexOf("filterOptionsByRules(")).toBeLessThan(src("lib/meal-option-pipeline.ts").indexOf("filterByMacroTolerance("));
   });
 });

@@ -2,7 +2,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { AiTruncatedError, callClaude, extractJson } from "@/lib/anthropic-client";
 import type { AiCallMeta } from "@/lib/ai-usage";
 import { verifyMealOptions, type RawMealOption, type VerifiedMealOption } from "@/lib/meal-option-verification";
-import { checkMealOptions } from "@/lib/meal-option-pipeline";
+import { checkFoodRules, checkMealOptions } from "@/lib/meal-option-pipeline";
+import { capAiPortions } from "@/lib/meal-option-portions";
+import { requestFit, requestGroupsOf } from "@/lib/meal-request-fit";
 import { KCAL_TOLERANCE_MIN, MACRO_TOLERANCE_MIN_G, MACRO_TOLERANCE_PCT, targetKcal, type MacroTargets, type OptionMacros } from "@/lib/meal-option-tolerance";
 import { rulesForPrompt } from "@/lib/plan-preference-check";
 import { allergyKeysOf, type FoodRules } from "@/lib/allergen-check";
@@ -132,11 +134,19 @@ export function macroDistance(o: OptionMacros, t: MacroTargets): number {
   );
 }
 
-// The options shown: the closest to the target first, at most `count` (ties keep the model's order).
-export function bestOptions<T extends OptionMacros>(options: T[], target: MacroTargets, count: number = MEAL_SLOT_SHOW): T[] {
+// The options shown, at most `count`: the ones that answer more of what the coach asked for first (lib/meal-request-fit.ts, meal audit v3 N3: a
+// "chicken" request showed shrimp, a Thai one black-bean bowls), then the closest to the target, then the model's own order. An option that misses
+// the request still fills a place when fewer than `count` answer it. Every option here already passed the food rules and the macro check.
+export function bestOptions<T extends OptionMacros & { recipeName?: string; ingredients?: (string | { rawLine: string })[] }>(
+  options: T[],
+  target: MacroTargets,
+  count: number = MEAL_SLOT_SHOW,
+  request: string | null = null
+): T[] {
+  const groups = requestGroupsOf(request);
   return options
-    .map((o, i) => ({ o, i, d: macroDistance(o, target) }))
-    .sort((a, b) => a.d - b.d || a.i - b.i)
+    .map((o, i) => ({ o, i, fit: requestFit(o, groups), d: macroDistance(o, target) }))
+    .sort((a, b) => b.fit - a.fit || a.d - b.d || a.i - b.i)
     .slice(0, count)
     .map((x) => x.o);
 }
@@ -188,11 +198,25 @@ export async function suggestMealSlotOptions(
     throw new AiMealShapeError("AI response wasn't in the expected shape — try again.");
   }
   // At most the number asked for is checked (a model that writes more does not get more chances, or more food-data lookups).
-  const allVerified = await verifyMealOptions(supabase, (parsed.options as RawMealOption[]).slice(0, MEAL_SLOT_ASK));
+  const verified = await verifyMealOptions(supabase, (parsed.options as RawMealOption[]).slice(0, MEAL_SLOT_ASK));
+  // The client's food rules first, on the lines as the model wrote them: a portion cap rewrites a line, and a line that breaks a rule before the
+  // cap must break it after (review fix, Dec 1: "Egg whites: 1.5 cups (360g), scrambled in 1 tsp butter" lost its butter when capped).
+  const safe = checkFoodRules(verified, req.rules);
+  // The library's one-sitting portion caps (lib/meal-option-portions.ts, meal audit v3 N5): a line over its cap is brought down to it and the
+  // option's macros worked out again, so the macro check below decides whether it still lands (an option that no longer does is left out).
+  // An option whose over-cap line could not be rewritten safely (a range, two amounts, an odd shape) is dropped, never shown with a wrong amount.
+  const cappedAll = safe.options.map((o) => capAiPortions(o));
+  const unreadable = cappedAll.filter((c) => c.unreadable).length;
+  const allVerified = cappedAll.filter((c) => !c.unreadable).map((c) => c.option);
   const target = { proteinG: req.proteinTarget, carbsG: req.carbsTarget, fatG: req.fatTarget };
+  // The rules again on the capped lines, then the macros.
   const checked = checkMealOptions(allVerified, req.rules, target);
-  // Every option that passed is safe and on target; the closest three of them are shown.
-  return { options: bestOptions(checked.options, target), droppedForPreferences: checked.droppedForPreferences, droppedForMacros: checked.droppedForMacros };
+  // Every option that passed is safe and on target; three of them are shown, the ones that answer the coach's request first.
+  return {
+    options: bestOptions(checked.options, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null),
+    droppedForPreferences: safe.dropped + checked.droppedForPreferences,
+    droppedForMacros: checked.droppedForMacros + unreadable,
+  };
 }
 
 /** A verified AI option as it is saved in a plan (the same fields the coach's planner saves for an AI option). */

@@ -26,10 +26,11 @@ export interface IngredientLineReading {
   stateStated: boolean;
 }
 
-// Grams: "170g", "170 g", "170 grams". The first one in the line wins ("Chicken Breast: 170g (~6.0 oz)", "Eggs: 2 large (100g)").
-const GRAMS_RE = /(\d+(?:\.\d+)?)\s*(?:g|grams?|gr)\b/i;
-const KG_RE = /(\d+(?:\.\d+)?)\s*kg\b/i;
-const ML_RE = /(\d+(?:\.\d+)?)\s*(?:ml|millilit(?:er|re)s?)\b/i;
+// Grams: "170g", "170 g", "170 grams". The first one in the line wins ("Chicken Breast: 170g (~6.0 oz)", "Eggs: 2 large (100g)"). A decimal may start
+// with its dot (".5 kg") only when no word or dot comes right before it ("approx.30g", "1 c.300g" and "...300g" are 30 g and 300 g).
+const GRAMS_RE = /((?<![\w.])\.\d+|\d+(?:\.\d+)?)\s*(?:g|grams?|gr)\b/i;
+const KG_RE = /((?<![\w.])\.\d+|\d+(?:\.\d+)?)\s*kg\b/i;
+const ML_RE = /((?<![\w.])\.\d+|\d+(?:\.\d+)?)\s*(?:ml|millilit(?:er|re)s?)\b/i;
 
 // Liquids whose millilitres are (close enough to) their grams. An oil or a syrup is not watery: its millilitres are converted by its density.
 const WATERY_LIQUID = /\b(?:water|milk|broth|stock|juice|coffee|tea|kombucha|vinegar|soy sauce|tamari|aminos|sauce|kefir|smoothie|soda|seltzer|lemonade|beverage|drink|shake|egg whites?|latte|cappuccino|mocha|espresso|americano|macchiato|cold brew|cream|half and half|creamer|ale|soft drink|cola|root beer|lemonade)\b/i;
@@ -51,6 +52,9 @@ const COOKED_STATE =
   /\b(?:cooked|grilled|baked|roasted|boiled|steamed|saut[eé]ed|seared|pan[- ]seared|broiled|poached|scrambled|stir[- ]fried|air[- ]fried|air[- ]fryer|fried|braised|stewed|simmered|rotisserie|leftover|prepared(?! with)|microwaved|blanched)\b/i;
 const RAW_STATE = /\b(?:raw|raw weight|uncooked weight)\b/i;
 const SOFT_RAW = /\bfresh\b/i;
+
+const MEASURE_PLUS_WEIGHT =
+  /\b(?:cups?|c\.|tbsp|tablespoons?|tsp|teaspoons?|large|medium|small|whole|scoops?|slices?|pieces?|servings?|blocks?|cans?)\s*\+\s*(?:\d+(?:\.\d+)?|\.\d+)\s*(?:g|grams?|gr|kg|ml|oz|ounces?)\b/i;
 
 export function lineState(text: string): { state: FoodState | null; stated: boolean } {
   // "raw weight" / "uncooked" says how the amount was weighed: the food is weighed before cooking.
@@ -100,8 +104,62 @@ export function readIngredientLine(line: string): IngredientLineReading | null {
     }
   }
   if (grams !== null && !(Number.isFinite(grams) && grams > 0)) grams = null;
+  // A cup, spoon or count joined by "+" to a weight ("Egg whites: 2 cups + 50g"): the weight is only part of the amount, so the line is not
+  // priced from it (it is unverified, and its option left out).
+  if (MEASURE_PLUS_WEIGHT.test(colon >= 0 ? rest : text)) grams = null;
+  // A number with two decimal points ("1.5.300g") is not a weight that can be read.
+  if (/\d\.\d+\.\d/.test(colon >= 0 ? rest : text)) grams = null;
   const { state, stated } = lineState(text);
   return { name, grams, state, stateStated: stated };
+}
+
+// Where a line's amount is written, as readIngredientLine reads it: the amount right after the colon (or at the very start of a line with no
+// colon, "400g tofu scramble"), with any equivalents attached to it ("1.5 cups (360g)", "320g (~11.3 oz)", "2 cups (about 480g)", "320g/11 oz",
+// "1 cup + 2 tbsp (270g)") and the state word written with it ("1.5 cups dry (135g)", "1 cup (185g dry)"). Null when the amount is not ONE clean
+// span: a range of weights ("300-350g"), another weight later in the line ("1 cup (240ml), 250g", "300g + 28g cheddar"), an amount that does not
+// start the line's amount part, or an odd shape. Used to rewrite only the amount of a line (lib/meal-option-portions.ts); every other word stays as written.
+const SPAN_QTY = String.raw`(?:\d+(?:\.\d+)?(?:\s*[-‐–]\s*\d+\/\d+|\s+\d+\/\d+|\s*[½¼¾⅓⅔⅛])?|\d+\/\d+|[½¼¾⅓⅔⅛])`;
+// A cup, spoon or count: the units a "+" may join ("1 cup + 2 tbsp"); a weight never is ("300g + 28g cheddar" is two foods).
+const SPAN_MEASURE = String.raw`(?:cups?|c\.|tbsp|tablespoons?|tsp|teaspoons?|large|medium|small|extra[- ]large|jumbo|whole|blocks?|slices?|scoops?|pieces?|servings?|handfuls?|cans?|links?|patties|fillets?|sticks?)`;
+const SPAN_UNIT = String.raw`(?:g|grams?|gr|kg|kilograms?|ml|millilit(?:er|re)s?|l|liters?|litres?|oz|ounces?|lbs?|pounds?|${SPAN_MEASURE})`;
+// Spaces, a no-break space and tags around an amount ("Tofu:&nbsp;320g", "Tofu: <em>320g</em> (~11 oz)").
+const SPAN_GAP = String.raw`(?:\s|&nbsp;|<\/?[a-z][^>]*>)*`;
+const SPAN_STATE = String.raw`(?:dry|uncooked|cooked|raw|canned|pressed|drained)`;
+const SPAN_WEIGHT = /\d\s*(?:g|grams?|gr|kg|kilograms?|ml|millilit(?:er|re)s?|oz|ounces?|lbs?|pounds?)\b/i;
+export function amountSpanOf(line: string): { start: number; end: number; state: string | null } | null {
+  const colon = line.indexOf(":");
+  let at = colon >= 0 ? colon + 1 : 0;
+  // closing tags and spaces between the colon and the amount ("<strong>Tofu:</strong> 320g")
+  const lead = new RegExp(`^${SPAN_GAP}`, "i").exec(line.slice(at));
+  at += lead ? lead[0].length : 0;
+  const rest = line.slice(at);
+  // (A range of counts is fine when a weight in brackets says how much it is: "6-8 large (300g)".)
+  const one = String.raw`${SPAN_QTY}\s*${SPAN_UNIT}(?![a-z])`;
+  const measure = String.raw`${SPAN_QTY}\s*${SPAN_MEASURE}(?![a-z])`;
+  const main = new RegExp(
+    String.raw`^(?:(?:about|approx\.?|approximately|~)\s*)?(?:${measure}(?:\s*\+\s*${measure})+|${one}|\d+\s*[-‐–]\s*\d+\s*${SPAN_UNIT}(?![a-z])(?=\s*(?:${SPAN_STATE}\s*)?\(\s*(?:about\s+|~\s*)?\d))(?:\s+(${SPAN_STATE})\b)?`,
+    "i"
+  );
+  const m = main.exec(rest);
+  if (!m) return null;
+  let end = m[0].length;
+  let state: string | null = m[1] ?? null;
+  // attached equivalents: "(360g)", "(~11.3 oz)", "(about 1 1/4 cups, 300 g)", "(14 oz / 396g)", "(280g pressed)", "/11 oz"
+  const equiv = String.raw`(?:(?:about|approx\.?|approximately|~)\s*)?${SPAN_QTY}\s*${SPAN_UNIT}(?![a-z])(?:\s+${SPAN_STATE}\b)?`;
+  const attached = new RegExp(String.raw`^${SPAN_GAP}(?:\(\s*${equiv}(?:\s*[,/]\s*${equiv})*\s*\)|\/\s*${equiv})`, "i");
+  const mainEnd = end;
+  for (let a = attached.exec(rest.slice(end)); a; a = attached.exec(rest.slice(end))) end += a[0].length;
+  // a state written inside the equivalents ("1 cup (185g dry)")
+  if (!state) state = new RegExp(String.raw`\b(${SPAN_STATE})\b`, "i").exec(rest.slice(mainEnd, end))?.[1] ?? null;
+  // a state written after the equivalents ("1 cup (185g) uncooked")
+  const after = new RegExp(String.raw`^\s+(${SPAN_STATE})\b`, "i").exec(rest.slice(end));
+  if (after && !state) {
+    state = after[1];
+    end += after[0].length;
+  }
+  // another weight later in the line is a second, conflicting amount
+  if (SPAN_WEIGHT.test(rest.slice(end).replace(/<[^>]+>/g, " ").replace(/\b\d+(?:\.\d+)?\s*(?:tsp|tbsp|teaspoons?|tablespoons?)\b/gi, " "))) return null;
+  return { start: at, end: at + end, state };
 }
 
 // "Chicken Breast: 170g (~6.0 oz)" -> { name: "Chicken Breast", grams: 170 }.
@@ -295,6 +353,15 @@ const NAME_ALIASES: [RegExp, string][] = [
 // Seitan has no USDA record of its own, so it is priced from USDA's "Vital wheat gluten" (SR Legacy: 75.2 g protein, 13.8 g carbs, 1.9 g fat, 370 kcal
 // per 100 g) made into seitan the usual way, one part gluten to two parts water by weight: about 25 g protein, 4.6 g carbs and 0.6 g fat per 100 g,
 // 123 kcal, in line with packaged seitan labels (21 to 25 g protein per 100 g). The line still says seitan, so the gluten rules still flag it.
+// Plain firm tofu as a line names it: "Tofu", "Extra-firm tofu (raw)", "Firm tofu, pressed", "Tofu, baked", "Crispy baked tofu cubes".
+const TOFU_WORD =
+  "(?:organic|plain|pressed|drained|extra[- ]firm|super[- ]firm|firm|high[- ]protein|baked|oven[- ]baked|grilled|seared|pan[- ]seared|roasted|crispy|air[- ]fried|cubed|diced|sliced|crumbled|raw|cooked|uncooked|weight)";
+// (Review fix, Dec 1: the words are joined by ONE kind of separator each, so a long line cannot backtrack exponentially. Before the food a comma or
+// a space; after it, a comma or bracket starts each group and "and" or a space joins words inside it.)
+const TOFU_FIRM = new RegExp(
+  `^\\s*(?:${TOFU_WORD}(?:\\s*,\\s*|\\s+))*tofu(?:\\s+(?:cubes|block|blocks|steaks?|slices|bites|crumbles))?(?:\\s*[,(]\\s*(?:and\\s+)?${TOFU_WORD}(?:\\s+(?:(?:and|&)\\s+)?${TOFU_WORD})*\\s*\\)?)*\\s*$`,
+  "i"
+);
 export const DEFINED_FOODS: { re: RegExp; searchWords: string[]; record: RegExp; perGramOfRecord: number; label: string }[] = [
   { re: /\bseitan\b/i, searchWords: ["vital", "wheat", "gluten"], record: /^vital wheat gluten$/i, perGramOfRecord: 1 / 3, label: "seitan (1 part vital wheat gluten to 2 parts water)" },
   // Light (reduced-fat) canned coconut milk has about a third of the fat and calories of the full one (USDA "Coconut milk, used in cooking",
@@ -303,6 +370,11 @@ export const DEFINED_FOODS: { re: RegExp; searchWords: string[]; record: RegExp;
   // Cooked farro: USDA has only the dry grain (Foundation "Farro, pearled, dry, raw", 344 kcal per 100 g); pearled farro about 2.5 times its weight cooked.
   // (The whole name only: "Cooked chicken and farro bowl" is a dish, never farro alone.)
   { re: /^(?=.*\b(?:cooked|boiled|simmered)\b)\s*(?:(?:cooked|boiled|simmered|pearled|whole|plain)\s+)*farro\s*(?:\((?:cooked|boiled|simmered)\)|,\s*(?:cooked|boiled|simmered))?\s*$/i, searchWords: ["farro"], record: /^farro, pearled, dry, raw$/i, perGramOfRecord: 1 / 2.5, label: "cooked farro (dry farro, about 2.5 times its weight cooked)" },
+  // Firm and extra-firm tofu, plain, baked, grilled or seared, is ONE record, the same the recipe library uses (lib/meal-templates/food-table.ts
+  // tofu_extra_firm, USDA fdc 172475: 144 kcal, 17.3 g protein, 2.8 g carbs and 8.7 g fat per 100 g). Before, the matcher chose "Tofu, extra firm,
+  // prepared with nigari" (83 kcal, 10 g protein), so the same tofu bowl read 457 kcal here and about 650 in the library (meal audit v3, N7).
+  // Silken, soft, fried, dried and fermented tofu, and dishes made with tofu, are searched as before.
+  { re: TOFU_FIRM, searchWords: ["tofu", "raw", "firm", "calcium", "sulfate"], record: /^tofu, raw, firm, prepared with calcium sulfate$/i, perGramOfRecord: 1, label: "firm or extra-firm tofu" },
 ];
 export const definedFoodOf = (name: string) => DEFINED_FOODS.find((d) => d.re.test(name)) ?? null;
 
