@@ -21,6 +21,7 @@ const state = vi.hoisted(() => ({
   inserted: [] as Record<string, unknown>[],
   engineCalls: [] as unknown[],
   engineResult: null as unknown,
+  engineStatus: 200,
   // before step 234 is pasted: the table is not there ("42P01" from Postgres, "PGRST205" from the API layer)
   tableMissing: null as null | string,
 }));
@@ -101,7 +102,7 @@ vi.mock("@/lib/standing-macros", () => ({
 vi.mock("@/lib/meal-prep/engine", () => ({
   runMealWeek: async (_req: Request, body: unknown) => {
     state.engineCalls.push(body);
-    return state.engineResult;
+    return { status: state.engineStatus, result: state.engineResult };
   },
 }));
 
@@ -129,6 +130,7 @@ beforeEach(() => {
   state.inserted = [];
   state.engineCalls = [];
   state.engineResult = { type: "result", ok: true, draft: { id: "d1" } };
+  state.engineStatus = 200;
   state.tableMissing = null;
 });
 
@@ -165,7 +167,7 @@ describe("POST /api/meal-plan-templates (Save as template)", () => {
     expect((await save({ name: "x", days: [{ log_date: "Monday", meals: {} }] })).status).toBe(400);
     expect((await save({ name: "x", days: [{ log_date: "2026-12-06", meals: { lunch: [] } }] })).status).toBe(400);
     expect((await save({ name: "x", days: [{ log_date: "2026-12-06", meals: { daily: [] } }] })).body.error).toBe("The week has no meals in it yet.");
-    expect((await save({ name: "x", days: Array.from({ length: 15 }, (_, i) => ({ log_date: `2026-12-${String(i + 1).padStart(2, "0")}`, meals: { daily: [] } })) })).status).toBe(400);
+    expect((await save({ name: "x", days: Array.from({ length: 8 }, (_, i) => ({ log_date: `2026-12-${String(i + 1).padStart(2, "0")}`, meals: { daily: [] } })) })).status).toBe(400);
     expect(state.inserted).toEqual([]);
   });
 });
@@ -275,9 +277,10 @@ describe("POST /api/meal-plan-templates/[id]/assign", () => {
     expect(r.body.error).toBe("Set this client's calorie and macro targets first, so the template can be fitted to them.");
     expect(state.engineCalls).toEqual([]);
   });
-  it("the engine's own refusal comes back in its words", async () => {
+  it("the engine's own refusal comes back in its words, with its status", async () => {
+    state.engineStatus = 402;
     state.engineResult = { type: "result", ok: false, error: "Your AI allowance is used up for this month.", budget: { level: "out", charged: false } };
-    expect(await assign(T1, good)).toEqual({ status: 422, body: { ok: false, error: "Your AI allowance is used up for this month.", budget: { level: "out", charged: false } } });
+    expect(await assign(T1, good)).toEqual({ status: 402, body: { ok: false, error: "Your AI allowance is used up for this month.", budget: { level: "out", charged: false } } });
   });
 });
 

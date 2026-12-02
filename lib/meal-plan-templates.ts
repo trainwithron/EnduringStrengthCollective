@@ -32,7 +32,8 @@ export const TEMPLATES_OFF = "Templates aren't switched on yet. Try again later.
 export const isTemplatesTableMissing = (error: { code?: string } | null | undefined): boolean => !!error && (error.code === "42P01" || error.code === "PGRST205");
 
 export const TEMPLATE_NAME_MAX = 80;
-export const TEMPLATE_DAYS_MAX = 14;
+// One week: the engine rescales at most 7 saved days.
+export const TEMPLATE_DAYS_MAX = 7;
 // What one template may weigh as JSON (the table refuses over about 500 KB; this answers first with a plain reason).
 export const TEMPLATE_BYTES_MAX = 400_000;
 
@@ -49,7 +50,7 @@ export function cleanTemplateName(v: unknown): { ok: true; name: string } | { ok
   return { ok: true, name };
 }
 
-// The saved days, checked for shape: 1 to 14 days, each a date and its meals ({ daily | train | rest: meals with a title }), and not too big.
+// The saved days, checked for shape: 1 to 7 days, each a date and its meals ({ daily | train | rest: meals with a title }), and not too big.
 export function cleanTemplateDays(v: unknown): { ok: true; days: SavedWeekDay[] } | { ok: false; error: string } {
   if (!Array.isArray(v) || v.length === 0) return { ok: false, error: "There is no week to save yet." };
   if (v.length > TEMPLATE_DAYS_MAX) return { ok: false, error: `A template holds at most ${TEMPLATE_DAYS_MAX} days.` };

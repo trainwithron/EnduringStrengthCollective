@@ -3,13 +3,14 @@ import { createServerClient } from "@/lib/supabase/server";
 import { rateLimitAllows } from "@/lib/rate-limit";
 import { TEMPLATES_OFF, cleanTargets, isTemplatesTableMissing, cleanWeekStart, isUuid, standingWeekTargets } from "@/lib/meal-plan-templates";
 import { runMealWeek } from "@/lib/meal-prep/engine";
-import type { MealWeekResult, SavedWeekDay } from "@/lib/meal-week/types";
+import type { SavedWeekDay } from "@/lib/meal-week/types";
 
-export const maxDuration = 120;
+// The engine's own limit: a rescale may rewrite meals that fail this client's checks.
+export const maxDuration = 300;
 
 // Assign a template to a client (step 234): POST { athleteId, groupId, weekStart, targets? }. The template is read as the signed-in coach (row security: their own, or their
 // organization's as its owner or admin); the coach must coach that client in that group. The engine rescales it to the client's targets (the ones sent, else the client's standing
-// target for that week) and runs THAT client's checks again (POST /api/ai/meal-week "rescale", through the coach's own AI allowance). The answer is the new draft; nothing is saved
+// target for that week) and runs THAT client's checks again (the meal-week route's "rescale", called in process: its own checks, the client's rules read failing closed, the coach's AI allowance). The answer is the new draft; nothing is saved
 // here: the coach's screen reviews it and saves it through the existing plan save path (weekToPlanRows), exactly like a week it built.
 const json = <T,>(body: T, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const fail = (error: string, status: number) => json({ ok: false as const, error }, status);
@@ -63,7 +64,7 @@ export async function POST(request: Request, props: { params: Promise<{ id: stri
   const targets = sentTargets ?? (await standingWeekTargets(supabase, athleteId, groupId, weekStart));
   if (!targets) return fail("Set this client's calorie and macro targets first, so the template can be fitted to them.", 409);
 
-  const result: MealWeekResult = await runMealWeek(request, {
+  const { status, result } = await runMealWeek(request, {
     action: "rescale",
     week: (template as { days: SavedWeekDay[] }).days,
     athleteId,
@@ -71,6 +72,7 @@ export async function POST(request: Request, props: { params: Promise<{ id: stri
     weekStart,
     targets,
   });
-  if (!result.ok) return json({ ok: false as const, error: result.error, ...(result.budget ? { budget: result.budget } : {}) }, 422);
+  // the engine's refusal in its own words and with its own status (403 not their client, 402 allowance used up, 503 food rules unreadable, 422 a week it could not fit)
+  if (!result.ok) return json({ ok: false as const, error: result.error, ...(result.budget ? { budget: result.budget } : {}) }, status >= 400 ? status : 422);
   return json({ ok: true as const, draft: result.draft, ...(result.budget ? { budget: result.budget } : {}) });
 }

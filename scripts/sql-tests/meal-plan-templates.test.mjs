@@ -124,7 +124,7 @@ expect("a blank name is refused", (await add(coach, coach, null, "   ")).error !
 expect("a name over 80 characters is refused", (await add(coach, coach, null, "x".repeat(81))).error !== null);
 expect("days that are not a list are refused", (await add(coach, coach, null, "Object", "{}")).error !== null);
 expect("an empty week is refused", (await add(coach, coach, null, "Empty", "[]")).error !== null);
-expect("more than 14 days is refused", (await add(coach, coach, null, "Long", JSON.stringify(Array.from({ length: 15 }, () => ({}))))).error !== null);
+expect("more than 7 days is refused", (await add(coach, coach, null, "Long", JSON.stringify(Array.from({ length: 8 }, () => ({}))))).error !== null);
 expect("a week over the size limit is refused", (await add(coach, coach, null, "Huge", JSON.stringify([{ blob: "x".repeat(600000) }]))).error !== null);
 
 const mineId = mine.rows[0]?.id, theirsId = theirs.rows[0]?.id, outsideId = outside.rows[0]?.id;

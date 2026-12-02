@@ -64,12 +64,14 @@ export default async function PrepListPage(props: { params: Promise<{ groupId: s
     body = <p className="font-body text-sm text-chalk bg-surface rounded-card p-4">Your prep list could not be read just now. Reload the page to try again.</p>;
   } else if (week === "unreadable") {
     body = <p className="font-body text-sm text-chalk bg-surface rounded-card p-4">Your prep list isn&apos;t available right now. Your coach is updating your meals.</p>;
-  } else if (!week) {
-    // Not a meal-prep week (or no plan): nothing to prep.
+  } else if (!week || week.tasks.length === 0) {
+    // Not a meal-prep week (or no plan), or nothing in it to prep ahead: no list.
     notFound();
   } else {
-    const open = openingCookDay(week.settings.cookDays, todayWeekday, askedCook) ?? week.settings.cookDays[0] ?? 0;
-    body = <MealPrepList athleteId={athleteId} weekId={week.settings.weekId} cookDays={week.settings.cookDays} tasks={week.tasks} weightUnit={weightUnit} openOn={open} />;
+    // the cook days with something to prep (the engine lists only those)
+    const cookDays = [...new Set(week.tasks.map((t) => t.cookDay))];
+    const open = openingCookDay(cookDays, todayWeekday, askedCook) ?? cookDays[0];
+    body = <MealPrepList athleteId={athleteId} weekId={week.settings.weekId} tasks={week.tasks} weightUnit={weightUnit} openOn={open} />;
   }
 
   const actingAsName = effective.isActingAsOther ? ((await supabase.from("profiles").select("full_name").eq("id", athleteId).maybeSingle()).data?.full_name ?? "Client") : null;

@@ -1,18 +1,23 @@
-// The ONE place the client prep list and the templates reach into the meal-week engine (B, branch ai-week-engine). The contract types are real (lib/meal-week/types.ts); the two
-// functions below are STAND-INS with the engine's signatures until its commit lands, then each becomes a one-line re-export:
-//   prepTasksFor  -> export { prepTasksFor } from "@/lib/meal-week/<its file>";
-//   runMealWeek   -> call the engine's route handler (app/api/ai/meal-week/route.ts POST) with the coach's own request headers, so its auth, AI allowance and checks apply.
-import type { MealWeekRequest, MealWeekResult, PrepTask, SavedWeekDay } from "@/lib/meal-week/types";
+// The ONE place the client prep list and the templates reach into the meal-week engine (B: lib/meal-week/*, app/api/ai/meal-week).
+//   prepTasksFor: the engine's own, pure.
+//   runMealWeek:  the engine's route handler, called IN PROCESS (not fetched over HTTP). Everything that decides what the client may eat is read inside that handler, on the
+//                 server, for the signed-in coach's own session (it reads the request's cookies itself): the coach-of-this-client check, the client's saved food rules read
+//                 through row security and failing closed, the diet only ever tightened, the age band, the library fallback, and the AI allowance (the free-tier use taken and
+//                 given back only when no model call was made, the credit spent once delivered). Calling it rather than rescaleWeek with a copy of that setup keeps ONE
+//                 copy of those checks: a change to them reaches "assign a template" too.
+import type { MealWeekRequest, MealWeekResult } from "@/lib/meal-week/types";
+import { POST as mealWeekPost } from "@/app/api/ai/meal-week/route";
 
-// STAND-IN: the engine works the prep tasks out from the saved options (never stored). Until it lands there are none, and the prep list says so.
-export function prepTasksFor(days: SavedWeekDay[]): PrepTask[] {
-  void days;
-  return [];
-}
+export { prepTasksFor } from "@/lib/meal-week/prep";
 
-// STAND-IN: one engine request (here only "rescale": a template for another client, rescaled to their targets with their checks run again).
-export async function runMealWeek(request: Request, body: MealWeekRequest): Promise<MealWeekResult> {
-  void request;
-  void body;
-  return { type: "result", ok: false, error: "Assigning a template isn't available yet." };
+// One engine request (here "rescale": a template for another client, rescaled to their targets with their checks run again). The answer and the status the engine gave.
+export async function runMealWeek(request: Request, body: MealWeekRequest): Promise<{ status: number; result: MealWeekResult }> {
+  const res = await mealWeekPost(
+    new Request(new URL("/api/ai/meal-week", request.url), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+  );
+  try {
+    return { status: res.status, result: (await res.json()) as MealWeekResult };
+  } catch {
+    return { status: 502, result: { type: "result", ok: false, error: "Couldn't plan the week just now. Try again." } };
+  }
 }

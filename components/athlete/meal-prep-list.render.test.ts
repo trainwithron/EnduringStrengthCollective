@@ -37,7 +37,7 @@ const tasks: PrepTask[] = [
   { cookDay: 3, kind: "cook", text: "Chicken breast, 990 g raw. Bake at 425°F for 20–22 minutes.", grams: 990, minutes: 25, covers: ["Thu Lunch", "Fri Lunch", "Sat Lunch", "Thu Dinner"] },
 ];
 const render = (props: Partial<Parameters<typeof MealPrepList>[0]> = {}) =>
-  renderToStaticMarkup(createElement(MealPrepList, { athleteId: "a1", weekId: "w1", cookDays: [0, 3], tasks, weightUnit: "lb", openOn: 0, ...props }));
+  renderToStaticMarkup(createElement(MealPrepList, { athleteId: "a1", weekId: "w1", tasks, weightUnit: "lb", openOn: 0, ...props }));
 
 describe("the prep list", () => {
   it("is titled by the cook day, with what it covers and about how long", () => {
@@ -85,8 +85,11 @@ describe("the prep list", () => {
     expect(src).not.toContain("fetch(");
   });
 
-  it("says so plainly on a cook day with nothing to prep", () => {
-    expect(render({ tasks: [] })).toContain("Nothing to prep on Sunday.");
+  it("a batch to cook says how many portions it makes, unless its line already does", () => {
+    const html = render();
+    expect(html).toContain("Cube and roast at 425°F for 30 minutes. Makes 3 portions.");
+    expect(html).not.toContain("Makes 6 portions. Makes");
+    expect(html).not.toContain("(for lunches). Makes");
   });
 });
 
@@ -94,6 +97,8 @@ describe("the prep list's words", () => {
   it("pounds after the grams they belong to, ounces under a pound, nothing added to a line that already has pounds", () => {
     expect(prepTaskText({ text: "Chicken, 990 g raw. Bake.", grams: 990 }, "lb")).toBe("Chicken, 990 g raw (2.2 lb). Bake.");
     expect(prepTaskText({ text: "Chicken, 1.2 kg raw.", grams: 1200 }, "lb")).toBe("Chicken, 1.2 kg raw (2.6 lb).");
+    // the engine writes thousands with a comma
+    expect(prepTaskText({ text: "Chicken breast, 1,320 g raw. Bake at 425°F.", grams: 1320 }, "lb")).toBe("Chicken breast, 1,320 g raw (2.9 lb). Bake at 425°F.");
     expect(prepTaskText({ text: "Rice, 180 g dry", grams: 180 }, "lb")).toBe("Rice, 180 g dry (6 oz)");
     expect(prepTaskText({ text: "Cook the rice", grams: 180 }, "lb")).toBe("Cook the rice (180 g, 6 oz).");
     expect(prepTaskText({ text: "Chicken, 990 g (2.2 lb)", grams: 990 }, "lb")).toBe("Chicken, 990 g (2.2 lb)");
@@ -110,8 +115,10 @@ describe("the prep list's words", () => {
     expect(coversLine([{ cookDay: 0, kind: "store", text: "x", covers: [] }], 0)).toBeNull();
   });
   it("cook days, the next one and the one the list opens on", () => {
-    expect(prepListByCookDay(tasks, [0, 3]).map((l) => l.cookDay)).toEqual([0, 3]);
-    expect(prepListByCookDay([], [3, 0]).map((l) => l.cookDay)).toEqual([0, 3]);
+    expect(prepListByCookDay(tasks).map((l) => l.cookDay)).toEqual([0, 3]);
+    // only the cook days with something to prep
+    expect(prepListByCookDay(tasks.filter((t) => t.cookDay === 3)).map((l) => l.cookDay)).toEqual([3]);
+    expect(prepListByCookDay([])).toEqual([]);
     expect(nextCookDay([0, 3], 0)).toBe(3);
     expect(nextCookDay([0, 3], 3)).toBe(0);
     expect(nextCookDay([0], 0)).toBe(0);
@@ -169,6 +176,30 @@ describe("a prep week, read from the saved options", () => {
     expect(asked[0]).not.toContain("Peanut Chicken Bowl");
     expect(loadPrepWeek(rows, "unreadable")).toBe("unreadable");
     expect(loadPrepWeek([{ log_date: "2026-12-06", meals: { daily: [lunch(null)] } }], { allergies: [], intolerances: [], dislikes: [], dietType: null } as never)).toBeNull();
+  });
+});
+
+describe("the prep list from the engine's own tasks (lib/meal-week/prep prepTasksFor)", () => {
+  it("a saved prep week becomes Sunday's list: grams with pounds, portions, season, pack and store", () => {
+    const batch = [
+      { name: "Chicken Breast", foodKey: null, grams: 165, state: "raw" as const, role: "protein" as const, flavour: "chipotle", method: "oven" as const },
+      { name: "White Rice", foodKey: null, grams: 60, state: "dry" as const, role: "carb" as const, method: "rice cooker" as const },
+    ];
+    const day = (d: string) => ({ log_date: d, meals: { daily: [lunch(prep({ batch }))] } });
+    const got = loadPrepWeek([day("2026-12-07"), day("2026-12-08")], { allergies: [], intolerances: [], dislikes: [], dietType: null } as never);
+    if (!got || got === "unreadable") throw new Error("expected a prep week");
+    expect(got.tasks.length).toBeGreaterThan(0);
+    const html = render({ tasks: got.tasks, openOn: 0 });
+    expect(html).toContain("Prep list · Sunday");
+    expect(html).toContain("Covers lunch, Mon, Tue");
+    expect(html).toContain("Chicken breast, 330 g raw (12 oz).");
+    expect(html).toContain("Makes 2 portions.");
+    expect(html).toContain("White rice, 120 g dry (4 oz).");
+    expect(html).toContain("chipotle (for lunches)");
+    expect(html).toContain("2 lunch boxes:");
+    expect(html).toContain("eat it by Tuesday.");
+    // only Sunday feeds a meal, so there is no Wednesday list to switch to
+    expect(html).not.toContain('aria-label="Cook day"');
   });
 });
 

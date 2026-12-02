@@ -83,17 +83,24 @@ export function poundsText(grams: number): string {
   return `${round1(grams / G_PER_LB)} lb`;
 }
 
-const WEIGHT_IN_TEXT = /(\d+(?:\.\d+)?)\s?(kg|g)\b/g;
+// "990 g", "1,320 g" (the engine writes thousands with a comma), "1.2 kg"
+const WEIGHT_IN_TEXT = /(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s?(kg|g)\b/g;
 // A task's line as the client reads it. The engine writes grams; a client who uses pounds also gets pounds right after them ("990 g raw (2.2 lb)"), or after the line when the
-// grams are not written in it. A line that already says pounds or ounces is left alone. Cups and spoons in kitchen fractions either way.
-export function prepTaskText(task: Pick<PrepTask, "text" | "grams">, unit: WeightUnit): string {
-  let text = kitchenFractions(task.text.trim());
-  const grams = task.grams;
+// grams are not written in it. A line that already says pounds or ounces is left alone. Cups and spoons in kitchen fractions either way. A batch to cook says how many
+// portions it makes ("Makes 6 portions", which the engine leaves to the screen).
+export function prepTaskText(task: Pick<PrepTask, "text" | "grams"> & Partial<Pick<PrepTask, "kind" | "covers">>, unit: WeightUnit): string {
+  let text = withPounds(kitchenFractions(task.text.trim()), task.grams, unit);
+  const portions = task.kind === "cook" ? (task.covers ?? []).length : 0;
+  if (portions > 0 && !/\bmakes\b/i.test(text)) text = `${text.replace(/[.\s]+$/, "")}. Makes ${portions} ${portions === 1 ? "portion" : "portions"}.`;
+  return text;
+}
+
+function withPounds(text: string, grams: number | undefined, unit: WeightUnit): string {
   if (unit !== "lb" || grams == null || !(grams > 0) || /\b(lb|lbs|oz)\b/.test(text)) return text;
   const pounds = poundsText(grams);
   const matches = [...text.matchAll(WEIGHT_IN_TEXT)];
   const near = matches.find((m) => {
-    const g = Number(m[1]) * (m[2] === "kg" ? 1000 : 1);
+    const g = Number(m[1].replace(/,/g, "") + (m[2] ?? "")) * (m[3] === "kg" ? 1000 : 1);
     return Math.abs(g - grams) <= Math.max(5, grams * 0.03);
   });
   if (near && near.index != null) {
@@ -150,9 +157,9 @@ export function coversLine(tasks: PrepTask[], cookDay: Weekday): string | null {
   return `Covers ${andList(meals)}, ${dayText}`;
 }
 
-// The cook days of the week, each with its tasks by section. A cook day with no tasks is still listed (so the next prep is never missing).
-export function prepListByCookDay(tasks: PrepTask[], cookDays: Weekday[]): CookDayList[] {
-  const days = [...new Set([...(cookDays ?? []), ...tasks.map((t) => t.cookDay)])].filter(isWeekday).sort((a, b) => a - b);
+// The cook days that have something to prep (the engine works out tasks only for a cook day that feeds a meal), each with its tasks by section.
+export function prepListByCookDay(tasks: PrepTask[]): CookDayList[] {
+  const days = [...new Set(tasks.map((t) => t.cookDay))].filter(isWeekday).sort((a, b) => a - b);
   return days.map((cookDay) => {
     const mine = tasks.filter((t) => t.cookDay === cookDay);
     const sections = (["cook", "season", "pack"] as const)

@@ -11,19 +11,17 @@ import { WEEKDAY_LONG, nextCookDay, prepDoneKey, prepListByCookDay, prepTaskId, 
 export function MealPrepList({
   athleteId,
   weekId,
-  cookDays,
   tasks,
   weightUnit,
   openOn,
 }: {
   athleteId: string;
   weekId: string;
-  cookDays: Weekday[];
   tasks: PrepTask[];
   weightUnit: WeightUnit;
   openOn: Weekday;
 }) {
-  const lists = prepListByCookDay(tasks, cookDays);
+  const lists = prepListByCookDay(tasks);
   const [day, setDay] = useState<Weekday>(lists.some((l) => l.cookDay === openOn) ? openOn : (lists[0]?.cookDay ?? openOn));
   const [done, setDone] = useState<Set<string>>(new Set());
   const storageKey = prepDoneKey(athleteId, weekId);
@@ -72,10 +70,6 @@ export function MealPrepList({
             </button>
           ))}
         </div>
-      )}
-
-      {list && list.sections.length === 0 && list.storeLines.length === 0 && (
-        <p className="font-body text-sm text-chalk bg-surface rounded-card p-4">Nothing to prep on {WEEKDAY_LONG[day]}.</p>
       )}
 
       {list?.sections.map((s) => (
