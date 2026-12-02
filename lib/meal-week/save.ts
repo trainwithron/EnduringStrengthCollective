@@ -6,24 +6,28 @@
 import { buildMealSpecs } from "@/lib/meal-engine";
 import { choiceFromOption } from "@/lib/library-meal-plan";
 import type { SavedMealEntry, SavedRecipeChoice, WeekDraft, WeekOption, WeekPlanRow, Weekday } from "./types";
-import { cookDayFor } from "./days";
+import { coverOf, weekSundayOf } from "./days";
 import { scaleOption } from "./scale";
 
 // What the saved days say about where they came from. Not the library's text (lib/week-replace.ts), so "Build the week" treats them as the coach's own and never replaces them
 // without asking.
 export const WEEK_PLANNER_RATIONALE = "Planned for the week with the meal planner.";
 
-export function savedChoiceOf(opt: WeekOption, weekday: Weekday, cookDays: Weekday[]): SavedRecipeChoice {
+// The option as saved on one date. Its prep says which cook day feeds it, by the real dates (days.ts coverOf). On a day no cook day of this week feeds (before the week's
+// first cook day) the option keeps the week's settings but has nothing cooked ahead (no batch, no add-ons), so the client's card never says "From <day> prep" for it.
+export function savedChoiceOf(opt: WeekOption, date: string, weekStart: string, cookDays: Weekday[]): SavedRecipeChoice {
+  const cover = opt.prep ? coverOf(date, weekStart, cookDays) : null;
   return {
     ...choiceFromOption(opt),
     ...(opt.aiLines && opt.aiLines.length > 0 ? { aiLines: opt.aiLines } : {}),
-    ...(opt.prep ? { prep: { ...opt.prep, cookDay: cookDayFor(weekday, cookDays) } } : {}),
+    ...(opt.prep ? { prep: cover ? { ...opt.prep, cookDay: cover.cookDay } : { ...opt.prep, cookDay: cookDays[0] ?? 0, batch: [], fresh: [] } } : {}),
   };
 }
 
 export function weekToPlanRows(draft: WeekDraft): WeekPlanRow[] {
   const { input } = draft;
   const cookDays = draft.prep.cookDays;
+  const weekStart = weekSundayOf(draft.days.map((d) => d.date).sort()[0] ?? input.weekStart);
   return draft.days.map((day) => {
     const specs = buildMealSpecs(day.targets, input.mealsPerDay, input.includeSnack);
     const entries: SavedMealEntry[] = [];
@@ -38,7 +42,7 @@ export function weekToPlanRows(draft: WeekDraft): WeekPlanRow[] {
         proteinTarget: spec.proteinTarget,
         carbsTarget: spec.carbsTarget,
         fatTarget: spec.fatTarget,
-        recipes: [savedChoiceOf(scaleOption(opt, slot.scale), day.weekday, cookDays)],
+        recipes: [savedChoiceOf(scaleOption(opt, slot.scale), day.date, weekStart, cookDays)],
         featuredIndex: 0,
       });
     });

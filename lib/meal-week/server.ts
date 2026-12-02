@@ -21,18 +21,22 @@ import { giveBackFreeTierUse, takeFreeTierUse } from "@/lib/free-tier-server";
 import { canRunAiAction, checkAndSpendCoachCredits } from "@/lib/coach-credits";
 import type { FoodRules } from "@/lib/allergen-check";
 import { resolvePick, usableStars } from "./pick";
-import { buildWeek, editMeal, isGateError, lockMeal, pickRecipe, rebuildWeek, redoDay, redoMeal, rescaleWeek, type EngineResult, type WeekEngineDeps } from "./engine";
+import { buildWeek, editMeal, isGateError, lockMeal, pickRecipe, rebuildWeek, recheckDraft, redoDay, redoMeal, rescaleWeek, type EngineResult, type WeekEngineDeps } from "./engine";
+import { youthNamed, youthWordingProblem } from "./check";
 import { allowanceOutcome, isBigUse } from "./allowance";
 import type { MealWeekProgress, MealWeekRequest, MealWeekResult, WeekBuildInput, WeekDraft, WeekOption, Weekday } from "./types";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 const DIETS = ["omnivore", "vegetarian", "vegan", "carnivore", "keto", "paleo", "pescatarian"];
 const ARCHETYPES = ["omnivore", "vegetarian", "vegan", "carnivore", "keto", "paleo"];
-// The time model calls may use within one request (under the route's maxDuration of 300 s, leaving room for the checks and the answer), one call's own limit, and the least
-// worth starting.
-export const WEEK_REQUEST_BUDGET_MS = 270_000;
+// The time within one request (the route's maxDuration is 300 s). Model calls must END by WEEK_REQUEST_BUDGET_MS, which keeps about 60 s after the last one for the food-data
+// checks, the library fill and the answer; a call is cut at its own limit or at the budget, whichever comes first, and none is started with less than MIN_CALL_MS left (the
+// rewrite is then skipped and the meals that failed go straight to the library). The food-data checks stop waiting at VERIFY_DEADLINE_MS (an unanswered check fails the
+// meal, which then comes from the library: the library is in memory, so filling from it takes no time worth bounding).
+export const WEEK_REQUEST_BUDGET_MS = 240_000;
 export const CALL_TIMEOUT_MS = 170_000;
 export const MIN_CALL_MS = 20_000;
+export const VERIFY_DEADLINE_MS = 280_000;
 
 /** What an action ends with: the HTTP status and the one result line (lib/meal-week/types.ts MealWeekResult). */
 export interface MealWeekOutcome {
@@ -98,6 +102,8 @@ const isDraft = (d: unknown): d is WeekDraft => {
  * (the food rules are read through it, so row security decides); `user` is that coach. Nothing is charged when it answers `done`.
  */
 export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id: string }, requestBody: unknown, signal?: AbortSignal): Promise<PreparedMealWeek> {
+  // the request's clock starts here, before the reads below, so the time budget counts them too
+  const startedAt = Date.now();
   const body = (requestBody ?? {}) as MealWeekRequest;
   // The input this action works for: a new build's settings, or the draft's own (its client and settings are checked again here).
   let input: WeekBuildInput;
@@ -124,7 +130,7 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
   const service = createServiceRoleClient();
   const [{ data: coachSeat }, { data: clientSeat }] = await Promise.all([
     service.from("group_memberships").select("group_id").eq("group_id", input.groupId).eq("profile_id", user.id).eq("role", "coach").maybeSingle(),
-    service.from("group_memberships").select("group_id").eq("group_id", input.groupId).eq("profile_id", input.athleteId).maybeSingle(),
+    service.from("group_memberships").select("group_id").eq("group_id", input.groupId).eq("profile_id", input.athleteId).eq("role", "athlete").maybeSingle(),
   ]);
   if (!coachSeat || !clientSeat) return fail("You don't coach this client in this group.", 403);
 
@@ -153,7 +159,6 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
   // Model calls: every request that reached the model counts (Ron, Oct 17), whether or not its answer was used. Each call gets only the time this request has left (the
   // route may run maxDuration); with too little left no call is made, and the engine fills from the coach's recipes and the library instead.
   let sent = 0;
-  const startedAt = Date.now();
   // The coach pressed Stop (or left): no further model call is made, and the week counts as not delivered (no credit spent).
   const stopped = () => signal?.aborted === true;
   const deps: WeekEngineDeps = {
@@ -170,13 +175,24 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
         throw err;
       }
     },
-    verify: (os) => Promise.all(os.map((o) => verifyMealOption(supabase, o))),
+    // the food-data checks stop waiting at the deadline (the meals then fail the check and come from the library)
+    verify: (os) => {
+      const left = VERIFY_DEADLINE_MS - (Date.now() - startedAt);
+      if (left <= 0) return Promise.reject(new Error("No time left to check the foods."));
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const late = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("The food check ran out of time.")), left);
+      });
+      return Promise.race([Promise.all(os.map((o) => verifyMealOption(supabase, o))), late]).finally(() => clearTimeout(timer));
+    },
     rules,
     youth,
     coachMeals,
+    // For a client under 18, the library's and the coach's meals get the same wording check as an AI meal: the name cleaned, a line with diet wording skipped.
     library: (slot, target, exclude) => {
-      const m = selectOptions(slot, target, { ...ctx, excludeKeys: exclude }, 1).options[0];
-      return m ? (optionFromScaled(m) as WeekOption) : null;
+      const found = selectOptions(slot, target, { ...ctx, excludeKeys: exclude }, youth ? 3 : 1).options.map((m) => optionFromScaled(m) as WeekOption);
+      const m = youth ? found.find((o) => !youthWordingProblem(o.ingredients)) : found[0];
+      return m ? (youth ? youthNamed(m) : m) : null;
     },
     pick: (key, slot, target) => {
       const r = resolvePick(key, slot, target, ctx);
@@ -196,35 +212,47 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
     if (!take.ok) return fail(take.error, 402);
     freeUseId = take.useId ?? null;
   }
+  // The free-tier use is given back at most once, whatever path the request ends on.
+  let gaveBack = false;
+  const giveBack = async () => {
+    if (!freeUseId || gaveBack) return;
+    gaveBack = true;
+    await giveBackFreeTierUse(service, freeUseId);
+  };
 
   const out = (status: number, result: MealWeekResult): MealWeekOutcome => ({ status, result });
-  const run = async (progress?: (p: MealWeekProgress) => void): Promise<MealWeekOutcome> => {
+  // The AI meals THIS request made (a rebuild keeps the locked ones, which were made and paid for before): the credit is spent only for new ones.
+  const mealSig = (o: WeekOption | undefined) => (o ? `${o.recipeName}|${(o.ingredients ?? []).join("|")}` : "");
+  const before = new Set(body.action !== "build" && body.action !== "rescale" && isDraft((body as { draft?: unknown }).draft) ? Object.values(body.draft.meals).map((m) => mealSig(m.options?.[0])) : []);
+  const runAction = async (progress?: (p: MealWeekProgress) => void): Promise<MealWeekOutcome> => {
     let result: EngineResult;
     try {
       const d = { ...deps, progress };
+      // A draft sent back by the browser is checked again first, every meal of it, against the rules read above (no food-data call): never taken as checked.
+      const draft = body.action !== "build" && body.action !== "rescale" ? recheckDraft({ ...body.draft, input }, d) : (null as never);
       switch (body.action) {
         case "build":
           result = await buildWeek(input, d);
           break;
         case "rebuild":
-          result = await rebuildWeek({ ...body.draft, input }, body.bases?.mode === "coach" ? { mode: "coach", proteins: strings(body.bases.proteins, 4), carbs: strings(body.bases.carbs, 4) } : { mode: "ai" }, d);
+          result = await rebuildWeek(draft, body.bases?.mode === "coach" ? { mode: "coach", proteins: strings(body.bases.proteins, 4), carbs: strings(body.bases.carbs, 4) } : { mode: "ai" }, d);
           break;
         case "editMeal":
           if (typeof body.instruction !== "string" || !body.instruction.trim()) return out(400, { type: "result", ok: false, error: "Say what to change." });
-          result = await editMeal({ ...body.draft, input }, String(body.mealKey), body.instruction.slice(0, 300), d);
+          result = await editMeal(draft, String(body.mealKey), body.instruction.slice(0, 300), d);
           break;
         case "redoMeal":
-          result = await redoMeal({ ...body.draft, input }, String(body.mealKey), d);
+          result = await redoMeal(draft, String(body.mealKey), d);
           break;
         case "pickRecipe":
-          result = pickRecipe({ ...body.draft, input }, String(body.mealKey), String(body.recipeKey), d);
+          result = pickRecipe(draft, String(body.mealKey), String(body.recipeKey), d);
           break;
         case "lock":
-          result = lockMeal({ ...body.draft, input }, String(body.mealKey), body.locked === true);
+          result = lockMeal(draft, String(body.mealKey), body.locked === true);
           break;
         case "redoDay":
           if (!Number.isInteger(body.weekday) || body.weekday < 0 || body.weekday > 6) return out(400, { type: "result", ok: false, error: "Pick a day." });
-          result = await redoDay({ ...body.draft, input }, body.weekday, d);
+          result = await redoDay(draft, body.weekday, d);
           break;
         case "rescale":
           result = await rescaleWeek(body.week, input, d);
@@ -234,27 +262,37 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
       }
     } catch (err) {
       const outcome = allowanceOutcome({ action: body.action, calls: sent, delivered: false, aiMeals: 0 });
-      if (freeUseId && outcome.giveBackFreeUse) await giveBackFreeTierUse(service, freeUseId);
+      if (outcome.giveBackFreeUse) await giveBack();
       const status = err instanceof AiRateLimitedError ? 429 : err instanceof AiNotConfiguredError ? 503 : err instanceof AiTimeoutError || err instanceof AiTruncatedError ? 504 : isGateError(err) ? 429 : 502;
       const message = err instanceof AiRateLimitedError || err instanceof AiNotConfiguredError ? err.message : err instanceof Error && /targets/.test(err.message) ? err.message : "Couldn't plan the week just now. Try again.";
       return out(status, { type: "result", ok: false, error: message, budget: { level: "ok", charged: outcome.charged } });
     }
     if (stopped()) {
       const outcome = allowanceOutcome({ action: body.action, calls: sent, delivered: false, aiMeals: 0 });
-      if (freeUseId && outcome.giveBackFreeUse) await giveBackFreeTierUse(service, freeUseId);
+      if (outcome.giveBackFreeUse) await giveBack();
       return out(499, { type: "result", ok: false, error: "Stopped. Nothing was saved.", budget: { level: "ok", charged: outcome.charged } });
     }
     if (result.problem) {
       return out(422, { type: "result", ok: false, error: result.problem, budget: { level: "ok", charged: result.calls > 0 } });
     }
-    const aiMeals = Object.values(result.draft.meals).filter((m) => m.options[0]?.isAi && !m.check.fallback).length;
+    const aiMeals = Object.values(result.draft.meals).filter((m) => m.options[0]?.isAi && !m.check.fallback && !before.has(mealSig(m.options[0]))).length;
     const outcome = allowanceOutcome({ action: body.action, calls: sent, delivered: true, aiMeals });
-    if (freeUseId && outcome.giveBackFreeUse) await giveBackFreeTierUse(service, freeUseId);
+    if (outcome.giveBackFreeUse) await giveBack();
     if (outcome.spendCredit) {
       const spend = await checkAndSpendCoachCredits(service, user.id, "nutrition_plan");
       if (!spend.ok) return out(402, { type: "result", ok: false, error: spend.error ?? "Your AI allowance for this month is used up.", budget: { level: "out", charged: true } });
     }
     return out(200, { type: "result", ok: true, draft: result.draft, budget: { level: "ok", charged: outcome.charged } });
+  };
+  // Anything that throws past the engine (the allowance's own bookkeeping) still ends with ONE calm result: never a broken answer or a stream with no result line.
+  const run = async (progress?: (p: MealWeekProgress) => void): Promise<MealWeekOutcome> => {
+    try {
+      return await runAction(progress);
+    } catch {
+      // the same rule as every other path: given back only when no model call was made
+      if (sent === 0) await giveBack().catch(() => undefined);
+      return out(500, { type: "result", ok: false, error: "Couldn't plan the week just now. Try again.", budget: { level: "ok", charged: sent > 0 } });
+    }
   };
   return { run };
 }

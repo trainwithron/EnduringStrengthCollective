@@ -34,8 +34,52 @@ export function ruleProblem(o: Pick<VerifiedMealOption, "recipeName" | "ingredie
   return hits.length > 0 ? describeHit(hits[0]) : null;
 }
 
+// ---- a client under 18 (the youth block) --------------------------------------------------------------------------------------------------------------------------------
+// No diet-culture wording reaches a minor's plan: a meal's NAME is cleaned of it ("Skinny Shred Burrito Bowl" -> "Burrito Bowl"); a LINE that uses it ("detox tea") fails
+// the meal with the reason, so it is rewritten or replaced. "Shredded" is a way of cutting food and is fine; "light" is dropped from names only ("light mayo" is a food).
+const YOUTH_WORDS = /\b(?:diet|dieting|low[- ]?cal(?:orie)?s?|skinny|cutting|shreds?|fat[- ]?burn(?:er|ers|ing)?|detox\w*|weight[- ]loss|slim(?:ming)?|guilt[- ]free)\b/gi;
+const YOUTH_NAME_ONLY = /\blight\b/gi;
+
+export function youthName(name: string): string {
+  const cleaned = name
+    .replace(YOUTH_WORDS, " ")
+    .replace(YOUTH_NAME_ONLY, " ")
+    .replace(/\s+([,&+/-])(?=\s*(?:[,&+/-]|$))/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s,&+/-]+|[\s,&+/-]+$/g, "")
+    .trim();
+  if (!/[a-z]/i.test(cleaned)) return "Meal";
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+}
+
+// The first diet word a meal's lines use, as a reason, or null.
+export function youthWordingProblem(lines: string[]): string | null {
+  for (const l of lines) {
+    const m = new RegExp(YOUTH_WORDS.source, "i").exec(l.replace(/<[^>]+>/g, ""));
+    if (m) return `"${m[0].toLowerCase()}" is diet wording, kept off plans for clients under 18`;
+  }
+  return null;
+}
+
+// The option with its name cleaned for a client under 18 (the same object when nothing changes).
+export function youthNamed<T extends { recipeName: string }>(o: T): T {
+  const name = youthName(o.recipeName);
+  return name === o.recipeName ? o : { ...o, recipeName: name };
+}
+
 // One verified meal through the checks. `verified` is the verifier's answer for the meal's lines (its `confident` flag says whether every main line matched).
-export function checkVerified(v: VerifiedMealOption, raw: RawWeekMeal, spec: Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget">, rules: FoodRules | null): { ok: true; option: VerifiedMealOption; capped: boolean } | { ok: false; reason: string } {
+export function checkVerified(
+  v: VerifiedMealOption,
+  raw: RawWeekMeal,
+  spec: Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget">,
+  rules: FoodRules | null,
+  youth = false
+): { ok: true; option: VerifiedMealOption; capped: boolean } | { ok: false; reason: string } {
+  if (youth) {
+    v = youthNamed(v);
+    const words = youthWordingProblem(v.ingredients.map((l) => l.rawLine));
+    if (words) return { ok: false, reason: `${words}.` };
+  }
   if (!v.confident) {
     const unmatched = v.ingredients.filter((l) => l.matchedFdcId === null && !l.minor).map((l) => `"${l.rawLine}"`);
     return { ok: false, reason: unmatched.length ? `Some foods couldn't be matched to real food data: ${unmatched.slice(0, 2).join(", ")}.` : "Its foods couldn't be checked against real food data." };
@@ -82,7 +126,8 @@ export async function checkRawMeals(
   specFor: (m: RawWeekMeal) => Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget">,
   verify: Verify,
   rules: FoodRules | null,
-  week: WeekPrepSettings
+  week: WeekPrepSettings,
+  youth = false
 ): Promise<Map<string, CheckOutcome>> {
   const out = new Map<string, CheckOutcome>();
   if (raws.length === 0) return out;
@@ -99,7 +144,7 @@ export async function checkRawMeals(
       out.set(r.key, { ok: false, reason: "Its foods couldn't be checked against real food data." });
       return;
     }
-    const c = checkVerified(v, r, specFor(r), rules);
+    const c = checkVerified(v, r, specFor(r), rules, youth);
     if (!c.ok) {
       out.set(r.key, c);
       return;
@@ -109,10 +154,16 @@ export async function checkRawMeals(
   return out;
 }
 
-// A week option again under (possibly different) food rules: a saved or rescaled meal, or a coach's pick. The lines it carries are read with their matched foods.
-export function recheckOption(o: WeekOption, rules: FoodRules | null): string | null {
-  const ingredients = (o.lines ?? []).length > 0
-    ? o.lines!.map((l) => ({ rawLine: l.label, matchedDescription: l.matched ?? (l.name !== l.label ? l.name : null) }))
-    : o.ingredients.map((rawLine) => ({ rawLine, matchedDescription: null }));
-  return ruleProblem({ recipeName: o.recipeName, ingredients } as never, rules);
+// A week option again under (possibly different) food rules: a saved or rescaled meal, a draft sent back by the browser, or a coach's pick. EVERYTHING it carries is read:
+// its structured lines with their matched foods, the printed ingredient text the client sees, and an AI meal's own lines (a line that only one of them names still counts).
+// For a client under 18, its lines are also read for diet wording (its name is cleaned separately: youthNamed).
+export function recheckOption(o: WeekOption, rules: FoodRules | null, youth = false): string | null {
+  const ingredients = [
+    ...(o.lines ?? []).map((l) => ({ rawLine: l.label, matchedDescription: l.matched ?? (l.name !== l.label ? l.name : null) })),
+    ...(o.ingredients ?? []).map((rawLine) => ({ rawLine, matchedDescription: null })),
+    ...(o.aiLines ?? []).map((l) => ({ rawLine: l.rawLine, matchedDescription: l.name ?? null })),
+  ];
+  const problem = ruleProblem({ recipeName: o.recipeName, ingredients } as never, rules);
+  if (problem) return problem;
+  return youth ? youthWordingProblem([...(o.ingredients ?? []), ...(o.lines ?? []).map((l) => l.label), ...(o.aiLines ?? []).map((l) => l.rawLine)]) : null;
 }

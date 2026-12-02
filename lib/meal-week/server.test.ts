@@ -26,7 +26,8 @@ vi.mock("@/lib/supabase/service-role", () => ({
           filters[k] = v;
           return q;
         },
-        maybeSingle: async () => ({ data: (filters.role === "coach" ? h.seats.coach : h.seats.client) ? { group_id: filters.group_id } : null, error: null }),
+        // the client's seat counts only when it is asked for as an athlete's (a coach or staff seat in the group is not a client)
+        maybeSingle: async () => ({ data: (filters.role === "coach" ? h.seats.coach : filters.role === "athlete" && h.seats.client) ? { group_id: filters.group_id } : null, error: null }),
       };
       return q;
     },
@@ -174,6 +175,68 @@ describe("changes to a draft", () => {
     h.seats.client = false;
     expect((await runMealWeekAction(coachDb(), COACH, { action: "lock", draft, mealKey: key, locked: false })).status).toBe(403);
   });
+
+  it("M3: every meal of the draft sent back is checked against the rules read HERE before the change (a meal the browser changed to break them is replaced)", async () => {
+    h.callClaude.mockRejectedValue(new Error("nothing useful"));
+    const draft = (((await runMealWeekAction(coachDb(), COACH, BUILD)).result) as { draft: WeekDraft }).draft;
+    const [key, meal] = Object.entries(draft.meals)[0];
+    const tampered = { ...draft, meals: { ...draft.meals, [key]: { ...meal, options: [{ ...meal.options[0], ingredients: [...meal.options[0].ingredients, "<strong>Peanut Butter:</strong> 2 tbsp"] }] } } };
+    const peanut = { data: { allergies: ["peanut"], dislikes: [], intolerances: [], diet_type: null } };
+    const r = await runMealWeekAction(coachDb(peanut), COACH, { action: "lock", draft: tampered, mealKey: key, locked: true });
+    expect(r.status).toBe(200);
+    const out = (r.result as { draft: WeekDraft }).draft;
+    for (const m of Object.values(out.meals)) expect(checkLines([m.options[0].recipeName, ...m.options[0].ingredients], { allergies: ["peanut"] }), m.options[0].recipeName).toEqual([]);
+    expect(out.notes.some((n) => /doesn't fit the client's food rules/.test(n))).toBe(true);
+  });
+
+  it("L2: a rebuild spends the credit only for AI meals it made; the locked ones kept from before don't count", async () => {
+    h.callClaude.mockRejectedValue(new Error("nothing useful"));
+    const draft = (((await runMealWeekAction(coachDb(), COACH, BUILD)).result) as { draft: WeekDraft }).draft;
+    // a locked meal the planner made earlier (an AI meal)
+    const [key, meal] = Object.entries(draft.meals)[0];
+    const withAi = { ...draft, meals: { ...draft.meals, [key]: { ...meal, locked: true, check: { ...meal.check, fallback: false }, options: [{ ...meal.options[0], isAi: true }] } } };
+    h.spend.mockClear();
+    const r = await runMealWeekAction(coachDb(), COACH, { action: "rebuild", draft: withAi, bases: { mode: "ai" } } as unknown as MealWeekRequest);
+    expect(r.status).toBe(200);
+    expect(Object.values((r.result as { draft: WeekDraft }).draft.meals).some((m) => m.options[0].isAi)).toBe(true);
+    expect(h.spend).not.toHaveBeenCalled();
+  });
+
+  it("L3: the client must be an ATHLETE of this group (another coach's seat is not a client)", async () => {
+    h.seats.client = false;
+    expect((await runMealWeekAction(coachDb(), COACH, BUILD)).status).toBe(403);
+  });
+});
+
+describe("the end of a request", () => {
+  it("L5: anything that throws past the engine still ends with one calm result (and the free use is given back at most once)", async () => {
+    h.callClaude.mockRejectedValue(new AiRateLimitedError("budget_out", undefined, "You've used this month's AI."));
+    h.giveBack.mockRejectedValue(new Error("the database is down"));
+    const r = await runMealWeekAction(coachDb(), COACH, BUILD);
+    expect(r).toEqual({ status: 500, result: { type: "result", ok: false, error: "Couldn't plan the week just now. Try again.", budget: { level: "ok", charged: false } } });
+    expect(h.giveBack).toHaveBeenCalledTimes(1);
+  });
+  it("M4: with less than the least worth starting left of the model budget, no model call is made and the week comes from the library", async () => {
+    const real = Date.now();
+    let first = true;
+    const spy = vi.spyOn(Date, "now").mockImplementation(() => {
+      if (first) {
+        first = false;
+        return real;
+      }
+      return real + 230_000;
+    });
+    try {
+      const r = await runMealWeekAction(coachDb(), COACH, BUILD);
+      expect(h.callClaude).not.toHaveBeenCalled();
+      expect(r.status).toBe(200);
+      expect(Object.keys((r.result as { draft: WeekDraft }).draft.meals).length).toBeGreaterThan(0);
+      // no model call was made: the free use goes back
+      expect(h.giveBack).toHaveBeenCalledWith(expect.anything(), "use-1");
+    } finally {
+      spy.mockRestore();
+    }
+  });
 });
 
 // What the source must keep saying (moved here from the route's own test with the code).
@@ -181,7 +244,7 @@ const src = readFileSync(join(__dirname, "server.ts"), "utf8").replace(/\r\n/g, 
 describe("lib/meal-week/server.ts keeps", () => {
   it("only a coach of this client in this group", () => {
     expect(src).toContain('.eq("group_id", input.groupId).eq("profile_id", user.id).eq("role", "coach")');
-    expect(src).toContain('.eq("group_id", input.groupId).eq("profile_id", input.athleteId)');
+    expect(src).toContain('.eq("group_id", input.groupId).eq("profile_id", input.athleteId).eq("role", "athlete")');
     expect(src).toContain('if (!coachSeat || !clientSeat) return fail("You don\'t coach this client in this group.", 403);');
   });
   it("the client's food rules read through the coach's session, failing closed; typed items only add; the diet only tightens", () => {
@@ -195,8 +258,13 @@ describe("lib/meal-week/server.ts keeps", () => {
     expect(src).toContain('takeFreeTierUse(service, user.id, "meal_plan")');
     expect(src).toContain('canRunAiAction(supabase, user.id, "nutrition_plan")');
     expect(src).toContain('checkAndSpendCoachCredits(service, user.id, "nutrition_plan")');
-    expect(src.match(/giveBackFreeTierUse\(service, freeUseId\)/g)?.length).toBe(3);
-    expect(src.match(/if \(freeUseId && outcome\.giveBackFreeUse\)/g)?.length).toBe(3);
+    // one give-back, guarded so it happens at most once; called on the error, Stop and delivery paths only when the outcome says so
+    expect(src.match(/giveBackFreeTierUse\(service, freeUseId\)/g)?.length).toBe(1);
+    expect(src).toContain("if (!freeUseId || gaveBack) return;\n    gaveBack = true;");
+    expect(src.match(/if \(outcome\.giveBackFreeUse\) await giveBack\(\);/g)?.length).toBe(3);
+    expect(src).toContain("if (sent === 0) await giveBack().catch(() => undefined);");
+    // L2: the credit counts only the AI meals this request made
+    expect(src).toContain("!before.has(mealSig(m.options[0]))");
     expect(src).toContain("if (!(err instanceof AiRateLimitedError) && !(err instanceof AiNotConfiguredError)) sent++;");
     expect(src).toContain('meta: { feature: "meal_plan_slot", userId: user.id }');
   });
@@ -205,6 +273,18 @@ describe("lib/meal-week/server.ts keeps", () => {
     expect(src).toContain('if (left < MIN_CALL_MS) throw new Error("Not enough time left for another AI call.");');
     expect(src).toContain('if (stopped()) throw new Error("Stopped by the coach.");');
     expect(src.indexOf("if (stopped()) {\n      const outcome")).toBeLessThan(src.indexOf("checkAndSpendCoachCredits(service"));
+  });
+  it("M4: model calls end by 240 s (about 60 s kept for the checks, the library and the answer); the food checks stop waiting at 280 s; the clock starts before the reads", () => {
+    expect(src).toContain("export const WEEK_REQUEST_BUDGET_MS = 240_000;");
+    expect(src).toContain("export const VERIFY_DEADLINE_MS = 280_000;");
+    expect(src).toContain("const left = VERIFY_DEADLINE_MS - (Date.now() - startedAt);");
+    expect(src).toContain("return Promise.race([Promise.all(os.map((o) => verifyMealOption(supabase, o))), late]).finally(() => clearTimeout(timer));");
+    expect(src.indexOf("const startedAt = Date.now();")).toBeLessThan(src.indexOf("const body = (requestBody ?? {}) as MealWeekRequest;"));
+  });
+  it("M3: a draft sent back is rechecked before every change; L1: library meals for a client under 18 are named and read for diet wording", () => {
+    expect(src).toContain('const draft = body.action !== "build" && body.action !== "rescale" ? recheckDraft({ ...body.draft, input }, d) : (null as never);');
+    expect(src).not.toContain("{ ...body.draft, input }, String(");
+    expect(src).toContain("const m = youth ? found.find((o) => !youthWordingProblem(o.ingredients)) : found[0];");
   });
   it("Pick from my recipes resolves r: and fav: keys; stars with no recipe lines stay out of the prompt", () => {
     expect(src).toContain("const r = resolvePick(key, slot, target, ctx);");

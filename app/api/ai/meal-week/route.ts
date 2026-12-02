@@ -38,8 +38,12 @@ export async function POST(request: Request) {
   if ("done" in prepared) return NextResponse.json(prepared.done.result, { status: prepared.done.status });
 
   if ((body as { action?: unknown }).action !== "build") {
-    const { status, result } = await prepared.run();
-    return NextResponse.json(result, { status });
+    try {
+      const { status, result } = await prepared.run();
+      return NextResponse.json(result, { status });
+    } catch {
+      return fail("Couldn't plan the week just now. Try again.", 500);
+    }
   }
 
   // "build": progress lines, then the result line (the screen shows each step while the week is designed, checked and portioned).
@@ -55,7 +59,13 @@ export async function POST(request: Request) {
           stop.abort();
         }
       };
-      const { result } = await prepared.run((p) => send(p));
+      // The stream always ends with ONE result line, even if the run throws (the helper answers calmly itself; this is the last guard).
+      let result: MealWeekResult;
+      try {
+        ({ result } = await prepared.run((p) => send(p)));
+      } catch {
+        result = { type: "result", ok: false, error: "Couldn't plan the week just now. Try again.", budget: { level: "ok", charged: false } };
+      }
       send(result);
       try {
         controller.close();
