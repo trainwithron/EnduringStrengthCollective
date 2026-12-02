@@ -3,7 +3,7 @@ import { bestOptions } from "./ai-meal-slot";
 import { definedFoodOf, readIngredientLine } from "./food-matching";
 import { aiPortionCapOf, capAiPortions, lineWithGrams } from "./meal-option-portions";
 import { requestFit, requestGroupsOf } from "./meal-request-fit";
-const groupsOf = (request: string | null) => requestGroupsOf(request).groups;
+const groupsOf = (request: string | null) => requestGroupsOf(request);
 import { FOOD_DENSITY } from "./meal-templates/food-table";
 import { PORTION_LIMITS, applyPortionLimits } from "./meal-templates/portions";
 import type { VerifiedIngredientLine, VerifiedMealOption } from "./meal-option-verification";
@@ -26,7 +26,7 @@ describe("B: the best three answer the request first, then the macros", () => {
     expect(groupsOf("Thai food")[0]).toContain("curry");
     expect(groupsOf("Asian food, stir fry")[1]).toEqual(["stir fry", "stir", "fry"]);
     expect(groupsOf("beef, spicy")[1]).toContain("sriracha");
-    expect(groupsOf("no fish, loves salmon").map((g) => g[0])).toEqual(["salmon"]);
+    expect(groupsOf("no fish, loves salmon")).toEqual([]); // a trigger turns the ranking off (final design, Dec 1)
     expect(groupsOf("bbq chicken").map((g) => g[0])).toEqual(["bbq", "chicken"]);
     expect(groupsOf("hot cereal").map((g) => g[0])).toEqual(["hot cereal"]);
     expect(groupsOf("travels a lot, needs a quick no-cook breakfast under 5 minutes")).toEqual([]);

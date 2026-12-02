@@ -16,28 +16,23 @@ const NOT_A_FOOD = new Set(
     "need needs needed busy work office school home all anything everything restriction restrictions allergy allergies"
   ).split(" ")
 );
-// How a request is read (review fix, Dec 1). Moving up a food the client ruled out is bad; missing a favourite is harmless. So when the request
-// says anything that rules a food out (a TRIGGER, anywhere), only the foods after an explicit want-word are favourites ("Allergies: peanuts,
-// shellfish. Loves chicken" -> chicken) and every other food it names is ruled out. A request with no trigger at all is read as before: every food
-// it names is a favourite.
-const TRIGGER_WORDS = String.raw`\b(?:no(?!-)|not|never|avoid\w*|allerg\w*|intoleran\w*|sensitiv\w*|hat(?:e|es|ed|ing)|dislik\w*|can['’]?t|cannot|won['’]?t|refus\w*|without|w\/o|sans|nor|except|exclud\w*|minus|zero|none|free of|stay away|keep (?:it )?away|gets? sick|not a fan|(?:anything|everything|all) but|don['’]?t|doesn['’]?t|isn['’]?t|aren['’]?t|nothing)\b`;
-// "-free" ("peanut-free", "gluten free"): the food before it is ruled out, so it is a trigger but is not taken out of the text with the others.
-const FREE = String.raw`\b[a-z]+(?:-| )free\b(?![- ]range)`;
-const TRIGGER = new RegExp(`${TRIGGER_WORDS}|${FREE}`, "i");
-const TRIGGER_ALL = new RegExp(TRIGGER_WORDS, "gi");
-// A trigger that can come AFTER the food it rules out ("shrimp allergy", "peanut-free", "lactose intolerant").
-const AFTER_FOOD = /^(?:allerg|intoleran|sensitiv)|free$/i;
-// A limit, not a food ruled out ("no more than 2 eggs", "not too sweet"): its part is left out before anything else.
-const LIMIT_PART = /[^,.;!?\n]*\b(?:(?:no|not)\s+(?:more|less|fewer)\s+than|(?:not|nothing)\s+(?:too|overly))\b[^,.;!?\n]*/gi;
-// The words that introduce favourites ("loves", "I like", "would like", "favorite"; never a bare "like", which may mean "such as").
-const WANT = /\b(?:loves?|loved|likes|liked|i like|would like|wants?|wanted|enjoys?|enjoyed|prefers?|preferred|favou?rites?|favs?|craves?|craving|into)\b/gi;
-// Where a part ends: a comma, colon, bracket, slash, a full stop, "and", "or", "but", "nor", "&", "+", a dash between words.
-const PART_END = /[,.;:!?\n()\/&+]|\s[-–—]\s|\b(?:and|or|but|nor)\b/gi;
-// A describing word, not a food ("gluten free", "low carb", "high protein", "no-cook", "reduced sodium"): with no trigger in the request, its part
-// names no favourite.
-const DESCRIPTOR = /\b[a-z]+[- ]free\b(?![- ]range)|\b(?:low|high|reduced)[- ][a-z]+|\bno-[a-z]+/i;
-// A cuisine food that is made with another food a request can rule out ("Allergic to peanuts, likes Thai": a satay is peanut).
-const TERM_IMPLIES: Record<string, string[]> = { satay: ["peanut"], "pad thai": ["peanut"], "kung pao": ["peanut"], "peanut sauce": ["peanut"], "fish sauce": ["fish"] };
+// A request that rules anything out, or compares, or names a diet, turns the ranking off (review fix, Dec 1). Moving up a food the client ruled
+// out is bad and missing a favourite is harmless, and free text says "no" in too many ways to read safely ("shellfish allergy, loves seafood",
+// "Prefers beef over pork", "pork is off limits", "vegetarian, loves Mexican"). So any of these words, anywhere, means the options keep the macro
+// order. A word here that rules nothing out only turns the ranking off, which is harmless: when in doubt, it is in.
+const TRIGGER = new RegExp(
+  [
+    String.raw`\b(?:no|not|never|nothing|none|nor|neither|without|sans|sem|sin|ohne|except|excl|ex|exclud\w*|minus|zero|but|instead|rather|other than|over|avoid\w*|allerg\w*|intoleran\w*|sensitiv\w*|celiac|coeliac|hat(?:e|es|ed|ing)|dislik\w*|refus\w*|gross|sick|free|limit\w*|off limits|is out|restrict\w*|careful|cut(?:ting)? out|can['’]?t|cannot|won['’]?t|don['’]?t|doesn['’]?t|didn['’]?t|isn['’]?t|aren['’]?t|shouldn['’]?t|vegetarian|vegan|pescatarian|plant[- ]based|kosher|halal|keto|paleo|stay away|keep (?:it )?away)\b`,
+    // "w/o"; "prefers chicken to beef"
+    String.raw`\bw\/o\b`,
+    String.raw`\bprefer\w*\b[^.;!?\n]{0,200}\bto\b`,
+  ].join("|"),
+  "i"
+);
+// Where a part ends: a comma, colon, bracket, slash, a full stop, "and", "or", "&", "+", a dash between words.
+const PART_END = /[,.;:!?\n()\/&+]|\s[-–—]\s|\b(?:and|or)\b/gi;
+// A describing word, not a food ("low carb", "high protein", "reduced sodium"): its part names no favourite.
+const DESCRIPTOR = /\b(?:low|high|reduced)[- ][a-z]+/i;
 
 // A cuisine is answered by its name or a food typical of it.
 const CUISINE_FOODS: Record<string, string[]> = {
@@ -90,84 +85,20 @@ function phraseRe(phrase: string): RegExp {
   return new RegExp(` ${[...words.slice(0, -1), lastRe].join(" ")} `);
 }
 
-// What a request asks for: the groups, each a list of words or phrases any one of which answers it (empty when the request names no favourite),
-// and the foods it rules out, which an option must not name to answer anything (requestFit).
-export type RequestGroups = { groups: string[][]; avoid: string[] };
-// Words around a trigger that name no food ("stay away from", "severe allergy", "crab either", "chicken is fine").
-const AVOID_FILLER = new Set(
-  "from away keep stay sick gets get the this that them any all fan stand eat eats than too please free also severe mild serious slight bad anaphylactic either fine okay which who what good".split(" ")
-);
-// A word that is no food on its own ("no red meat" rules out meat, not red peppers).
-const NOT_ALONE = new Set(["red", "white", "green", "black", "brown", "yellow", "sweet", "sour", "salty", "savory", "bitter", "sauce", "bar", "more", "less", "bake", "baked", "raw", "plain", "cut", "strips"]);
-const isTrigger = (text: string) => TRIGGER.test(text);
-export function requestGroupsOf(request: string | null | undefined): RequestGroups {
+// What a request asks for: groups, each a list of words or phrases any one of which answers it ("loves Mexican food, chicken" -> Mexican, chicken).
+// Empty when the request names no food, and when it has a trigger (above): then every option answers nothing and the macro order stands.
+export function requestGroupsOf(request: string | null | undefined): string[][] {
+  if (!request) return [];
+  // The whole request is checked, not only the part that is read ("loves salmon, salmon, … no tuna").
+  if (TRIGGER.test(request.normalize("NFKD"))) return [];
+  const text = request.slice(0, 2000).normalize("NFKD");
   const groups: string[][] = [];
-  const avoid = new Set<string>();
-  if (!request) return { groups, avoid: [] };
-  const text = request.slice(0, 2000).normalize("NFKD").replace(LIMIT_PART, " , ");
-  // The favourites of a stretch of text: every food it names, part by part.
-  const favouritesOf = (stretch: string, skipDescribed: boolean) => {
-    for (const part of stretch.split(PART_END)) {
-      if (!part || !part.trim() || (skipDescribed && DESCRIPTOR.test(part))) continue;
-      const t = norm(part).trim();
-      if (t) groups.push(...groupsOfPart(t));
-    }
-  };
-  if (!isTrigger(text)) {
-    favouritesOf(text, true);
-    return { groups, avoid: [] };
+  for (const part of text.split(PART_END)) {
+    if (!part || !part.trim() || DESCRIPTOR.test(part)) continue;
+    const t = norm(part).trim();
+    if (t) groups.push(...groupsOfPart(t));
   }
-  // With a trigger: the favourites are the parts after a want-word, each up to the next trigger, "but", the end of its sentence or line.
-  const wanted: [number, number][] = [];
-  for (const w of text.matchAll(WANT)) {
-    const at = w.index ?? 0;
-    // A want-word that a trigger before it in the same part turns round ("doesn't love fish") is not one.
-    const before = text.slice(0, at);
-    const partStart = Math.max(0, ...[...before.matchAll(PART_END)].map((m) => (m.index ?? 0) + m[0].length));
-    if (isTrigger(before.slice(partStart))) continue;
-    const start = at + w[0].length;
-    // A want-word with nothing after it ("allergic to shrimp, which he loves, and crab") wants nothing.
-    if (/^[\s:]*(?:[,.;!?\n]|$)/.test(text.slice(start))) {
-      wanted.push([at, start]);
-      continue;
-    }
-    let end = text.length;
-    const stop = /[.;!?\n]|\bbut\b/i.exec(text.slice(start));
-    if (stop) end = start + (stop.index ?? 0);
-    const trig = new RegExp(`${TRIGGER_WORDS}|${FREE}`, "i").exec(text.slice(start, end));
-    if (trig) {
-      let cutAt = start + (trig.index ?? 0);
-      // A trigger that follows its food ("loves Thai, peanut-free", "loves chicken, shrimp allergy") ends the part before that food.
-      if (AFTER_FOOD.test(trig[0])) {
-        const head = text.slice(start, cutAt);
-        const ends = [...head.matchAll(PART_END)];
-        cutAt = ends.length ? start + (ends[ends.length - 1].index ?? 0) : start;
-      }
-      end = cutAt;
-    }
-    wanted.push([at, end]);
-    if (end > start) favouritesOf(text.slice(start, end), false);
-  }
-  // Every other food the request names is ruled out, word by word ("Allergies: peanuts, shellfish" -> peanut, shellfish).
-  let rest = text;
-  // (each want-part becomes a comma and spaces of the same length, so the other ranges still line up)
-  for (const [a, b] of wanted) rest = rest.slice(0, a) + `,${" ".repeat(Math.max(0, b - a - 1))}` + rest.slice(b);
-  for (const part of rest.replace(TRIGGER_ALL, " , ").split(PART_END)) {
-    if (!part || !part.trim()) continue;
-    const words = norm(part).trim().split(" ").filter((w) => w.length >= 3 && !/^\d/.test(w) && !NOT_A_FOOD.has(w) && !AVOID_FILLER.has(w));
-    const foods = words.filter((w) => !NOT_ALONE.has(w));
-    for (const w of foods) avoid.add(singular(w));
-    // A phrase of describing words only ("red sauce") is ruled out as a whole.
-    if (foods.length === 0 && words.length > 1) avoid.add([...words.slice(0, -1), singular(words[words.length - 1])].join(" "));
-  }
-  // A term that names, or is made with, a ruled-out food answers nothing ("fish sauce" or "satay" for a client with no fish or no peanuts).
-  const ruledOut = [...avoid];
-  const named = (term: string) => ruledOut.some((food) => phraseRe(food).test(` ${term} `)) || (TERM_IMPLIES[term] ?? []).some((f) => avoid.has(f));
-  const implied = Object.keys(TERM_IMPLIES).filter((term) => TERM_IMPLIES[term].some((f) => avoid.has(f)));
-  return {
-    groups: groups.map((g) => g.filter((term) => !named(term))).filter((g) => g.length > 0),
-    avoid: [...new Set([...ruledOut, ...implied])],
-  };
+  return groups;
 }
 
 // A cuisine word that names a food, not the cuisine ("Greek yogurt", "Italian dressing", "Mexican rice").
@@ -196,11 +127,9 @@ function groupsOfPart(text: string): string[][] {
   return groups;
 }
 
-// How many of the request's groups an option answers (0 when the request names no food, or when the option names a food the request rules out:
-// "no fish, loves Thai" and a Thai salad with fish sauce).
-export function requestFit(option: { recipeName?: string; ingredients?: (string | { rawLine: string })[] }, request: RequestGroups): number {
-  if (request.groups.length === 0) return 0;
+// How many of the request's groups an option answers (0 when the request names no food or has a trigger).
+export function requestFit(option: { recipeName?: string; ingredients?: (string | { rawLine: string })[] }, groups: string[][]): number {
+  if (groups.length === 0) return 0;
   const text = norm([option.recipeName ?? "", ...(option.ingredients ?? []).map((l) => (typeof l === "string" ? l : l.rawLine))].join(" . "));
-  if (request.avoid.some((food) => phraseRe(food).test(text))) return 0;
-  return request.groups.filter((g) => g.some((term) => phraseRe(term).test(text))).length;
+  return groups.filter((g) => g.some((term) => phraseRe(term).test(text))).length;
 }

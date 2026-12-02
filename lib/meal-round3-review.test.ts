@@ -5,7 +5,7 @@ import { definedFoodOf, readIngredientLine } from "./food-matching";
 import { aiPortionCapOf, capAiPortions, lineWithGrams } from "./meal-option-portions";
 import { checkFoodRules, checkMealOptions } from "./meal-option-pipeline";
 import { requestFit, requestGroupsOf } from "./meal-request-fit";
-const groupsOf = (request: string | null) => requestGroupsOf(request).groups;
+const groupsOf = (request: string | null) => requestGroupsOf(request);
 import type { VerifiedIngredientLine, VerifiedMealOption } from "./meal-option-verification";
 
 // Meal round 3, review fixes (Dec 1). Every input of the reviewer's harness (zz-review-harness.test.ts, zz-review-harness2.test.ts) is a fixture here.
@@ -98,10 +98,10 @@ describe("H2: a negation carries through its clause", () => {
       expect(groupsOf(req), req).toEqual([]);
     }
   });
-  it("a part that asks for a food again ends the negation; a new clause starts clean", () => {
-    expect(groupsOf("no fish, loves salmon").map((g) => g[0])).toEqual(["salmon"]);
-    expect(groupsOf("no shrimp. loves chicken").map((g) => g[0])).toEqual(["chicken"]);
-    expect(groupsOf("allergic to peanuts; wants tacos").map((g) => g[0])).toEqual(["tacos"]);
+  it("a request that rules anything out ranks nothing, even its favourites (final design, Dec 1: lib/meal-round3-requests.test.ts)", () => {
+    expect(groupsOf("no fish, loves salmon")).toEqual([]);
+    expect(groupsOf("no shrimp. loves chicken")).toEqual([]);
+    expect(groupsOf("allergic to peanuts; wants tacos")).toEqual([]);
   });
   it("a negated favourite never moves an option up", () => {
     const t = { proteinG: 40, carbsG: 50, fatG: 15 };

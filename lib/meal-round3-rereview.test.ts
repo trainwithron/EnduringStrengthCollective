@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { definedFoodOf, readIngredientLine } from "./food-matching";
 import { aiPortionCapOf, capAiPortions, lineWithGrams } from "./meal-option-portions";
 import { checkFoodRules, checkMealOptions } from "./meal-option-pipeline";
-import { requestFit, requestGroupsOf } from "./meal-request-fit";
-const groupsOf = (request: string | null) => requestGroupsOf(request).groups;
+import { requestGroupsOf } from "./meal-request-fit";
+const groupsOf = (request: string | null) => requestGroupsOf(request);
 import type { VerifiedIngredientLine, VerifiedMealOption } from "./meal-option-verification";
 
 // Meal round 3, re-review fixes (Dec 1, on 375e5033). Every input of the reviewer's third harness (zz-review-harness3.test.ts, frac.txt) is a
@@ -149,77 +149,7 @@ describe("FAIL-SAFE: a line over its cap that cannot be rewritten drops the opti
   });
 });
 
-describe("requestGroupsOf: what a request asks for (N4, N5, N6)", () => {
-  it("N4: describing words are not foods and start no negation; but and except split (a negation now carries past a comma, R1, Dec 1)", () => {
-    const cases: [string, string[][]][] = [
-      ["High protein, low carb, chicken and broccoli", [["chicken"], ["broccoli"]]],
-      ["no dairy, chicken", []],
-      ["No pork, chicken and rice", []],
-      ["gluten free, chicken, tacos", []],
-      ["quick no-cook breakfast, oats, berries", [["oats"], ["berries"]]],
-      ["Hates broccoli but loves chicken", [["chicken"]]],
-      ["loves all fish except tuna", [["fish"]]],
-      ["no fish, loves salmon", [["salmon"]]],
-      ["nut allergy, chicken", []],
-      ["doesnt like fish, shrimp", []],
-      ["no shrimp, likes shrimp tacos", [["tacos"]]],
-      ["Allergies: peanuts\nchicken", []],
-      ["chicken, no fish", []],
-      ["salmon or tuna, not shrimp", []],
-      ["loves chicken and hates fish, likes rice", [["chicken"], ["rice"]]],
-      ["fries", [["fries"]]],
-      ["berries", [["berries"]]],
-      ["Greek yogurt", [["greek yogurt", "greek", "yogurt"]]],
-      ["Mexican rice, chicken", [["mexican rice", "mexican", "rice"], ["chicken"]]],
-    ];
-    for (const [req, want] of cases) expect(groupsOf(req), req).toEqual(want);
-    expect(groupsOf("Dairy-free, Thai food, salmon")).toEqual([]);
-    expect(groupsOf("Thai Mexican").map((g) => g[0])).toEqual(["mexican", "thai"]);
-    expect(groupsOf("Italian dressing on salads")[0][0]).toBe("italian dressing salads");
-  });
-
-  it("the ten earlier negations and N5's new words give no groups", () => {
-    for (const req of [
-      "no shrimp or crab", "avoid pork and beef", "Allergies: peanuts, shellfish", "nothing spicy", "isn't a fan of fish", "disliked: mushrooms", "hated tuna",
-      "stay away from pork", "doesn't like fish or shrimp", "no fish",
-      "refuses fish", "excluding shrimp", "zero shrimp", "gets sick from shrimp", "keep it away from nuts", "minus the shellfish",
-    ]) {
-      expect(groupsOf(req), req).toEqual([]);
-    }
-  });
-
-  it("N6: a cuisine food that is, or is made with, a negated food is dropped from the cuisine", () => {
-    const thai = groupsOf("Allergic to peanuts, likes Thai")[0];
-    expect(thai[0]).toBe("thai");
-    for (const t of ["satay", "pad thai", "peanut sauce"]) expect(thai, t).not.toContain(t);
-    const viet = groupsOf("no fish, loves Vietnamese")[0];
-    expect(viet[0]).toBe("vietnamese");
-    expect(viet).not.toContain("fish sauce");
-  });
-});
-
-describe("requestFit: an option that names a ruled-out food answers nothing", () => {
-  const fit = (req: string, name: string, lines: string[]) => requestFit({ recipeName: name, ingredients: lines }, requestGroupsOf(req));
-  it("N6 and the earlier fit fixtures", () => {
-    expect(fit("Allergic to peanuts, likes Thai", "Chicken Satay", ["Peanut sauce: 30g"])).toBe(0);
-    expect(fit("Allergic to peanuts, likes Thai", "Thai chicken satay", ["Chicken thigh: 150g"])).toBe(0);
-    expect(fit("Allergic to peanuts, likes Thai", "Thai green curry", ["Chicken thigh: 150g", "Coconut milk: 60g"])).toBe(1);
-    expect(fit("no fish, loves Thai", "Thai salad", ["Fish sauce: 10g"])).toBe(0);
-    expect(fit("no fish, loves Thai", "Thai basil chicken", ["Chicken breast: 150g"])).toBe(1);
-    expect(fit("loves all fish except tuna", "Seared tuna", ["Tuna steak: 150g", "Fish sauce: 5g"])).toBe(0);
-    expect(fit("loves all fish except tuna", "Baked white fish", ["White fish: 150g"])).toBe(1);
-    expect(fit("Hates broccoli but loves chicken", "Chicken and broccoli", ["Chicken: 150g", "Broccoli: 100g"])).toBe(0);
-    expect(fit("Hates broccoli but loves chicken", "Chicken and rice", ["Chicken: 150g", "Rice: 60g"])).toBe(1);
-    expect(fit("Thai", "Black Bean Burrito Bowl", ["Black beans (cooked): 150g", "Lime juice: 15g"])).toBe(0);
-    expect(fit("Mediterranean", "Steak & Potatoes", ["Sirloin: 170g", "Olive oil: 10g"])).toBe(0);
-    expect(fit("Chinese food", "Turkey Burger", ["Turkey: 150g", "Garlic: 5g"])).toBe(0);
-    expect(fit("BBQ", "Smoked salmon bagel", ["Smoked salmon: 80g"])).toBe(0);
-    expect(fit("fries", "Chicken stir fry", ["Chicken: 150g"])).toBe(0);
-    expect(fit("berries", "Strawberry bowl", ["Strawberry: 100g"])).toBe(0);
-    expect(fit("Greek yogurt", "Salmon & Rice", ["Salmon: 150g", "Olive oil: 10g"])).toBe(0);
-  });
-});
-
+// The request fixtures of this review are in lib/meal-round3-requests.test.ts (the final design: any trigger turns the ranking off).
 describe("odd inputs stay fast", () => {
   it("the harness ReDoS shapes and long requests", () => {
     const t0 = Date.now();
