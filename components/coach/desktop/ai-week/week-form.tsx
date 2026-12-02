@@ -1,0 +1,285 @@
+"use client";
+
+import { useId, useState } from "react";
+import { DIET_LABELS } from "@/lib/nutrition-preferences";
+import { DIET_TYPES, type DietType } from "@/lib/meal-templates/types";
+import { WEEKDAY_SHORT, type WeekBases, type WeekStyle, type WeekTargets, type Weekday } from "@/lib/meal-week/types";
+import { dayLabel, targetLines } from "./view";
+
+// Screen 1 of the AI meal planner (Ron's approved mockup, Dec 2): the client's targets (never changed by the plan), what they want, and how to build the week. Prefilled from
+// the client's saved preferences; the saved allergies stay (a build can add foods to avoid, never drop one the client gave).
+export interface WeekFormValues {
+  // Main meals, 2-6 (the snack is separate).
+  mealsPerDay: number;
+  includeSnack: boolean;
+  diet: DietType;
+  // Foods to avoid added for this week only (the saved allergies, intolerances and dislikes always apply).
+  extraAvoid: string[];
+  likes: string[];
+  notes: string;
+  style: WeekStyle;
+  simpleAndCheap: boolean;
+  useMyRecipesFirst: boolean;
+  cookDays: Weekday[];
+  bases: WeekBases;
+}
+
+export const DEFAULT_COOK_DAYS: Weekday[] = [0, 3];
+
+export function WeekForm({
+  firstName,
+  weekStart,
+  targets,
+  savedAvoid,
+  initial,
+  busy = false,
+  blocked = null,
+  onBuild,
+}: {
+  firstName: string;
+  weekStart: string;
+  targets: WeekTargets;
+  // The client's saved allergies, intolerances and dislikes, labelled ("Mushrooms (dislikes)").
+  savedAvoid: { label: string; kind: "allergy" | "intolerance" | "dislike" }[];
+  initial: WeekFormValues;
+  busy?: boolean;
+  // Why nothing can be built (food rules unreadable, allergies never asked); the button is off and this says why.
+  blocked?: string | null;
+  onBuild: (values: WeekFormValues) => void;
+}) {
+  const [v, setV] = useState<WeekFormValues>(initial);
+  const [cookOpen, setCookOpen] = useState(false);
+  const [basesMine, setBasesMine] = useState(initial.bases.mode === "coach");
+  const [proteinsText, setProteinsText] = useState(initial.bases.mode === "coach" ? initial.bases.proteins.join(", ") : "");
+  const [carbsText, setCarbsText] = useState(initial.bases.mode === "coach" ? initial.bases.carbs.join(", ") : "");
+  const set = <K extends keyof WeekFormValues>(k: K, val: WeekFormValues[K]) => setV((p) => ({ ...p, [k]: val }));
+  const ids = useId();
+
+  const list = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 4);
+  const basesValid = !basesMine || (list(proteinsText).length > 0 && list(carbsText).length > 0);
+  const canBuild = !busy && !blocked && v.cookDays.length > 0 && basesValid;
+
+  function submit() {
+    if (!canBuild) return;
+    onBuild({ ...v, bases: basesMine ? { mode: "coach", proteins: list(proteinsText), carbs: list(carbsText) } : { mode: "ai" } });
+  }
+
+  return (
+    <div className="space-y-5" data-ai-week-form>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <h3 className="font-display font-bold text-3xl uppercase tracking-wide leading-none text-chalk">Build a meal plan</h3>
+        <span className="font-body text-sm text-steel">Week of {dayLabel(weekStart)}</span>
+      </header>
+
+      <section aria-label="Targets" className="bg-surface rounded-card px-5 py-4 flex flex-wrap items-center gap-x-7 gap-y-3 [font-variant-numeric:tabular-nums]">
+        <span className="font-body text-[13px] font-semibold uppercase tracking-wider text-steel">{firstName}&apos;s targets</span>
+        {targetLines(targets).map(({ label, macros }) => (
+          <span key={label ?? "daily"} className="flex flex-wrap items-center gap-x-7 gap-y-1">
+            {label && <span className="font-body text-sm text-steel">{label}</span>}
+            <span className="font-body text-base text-chalk"><strong>{macros.calories.toLocaleString("en-US")}</strong> calories</span>
+            <span className="font-body text-base text-chalk">Protein <strong>{macros.protein} g</strong></span>
+            <span className="font-body text-base text-chalk">Carbs <strong>{macros.carbs} g</strong></span>
+            <span className="font-body text-base text-chalk">Fat <strong>{macros.fats} g</strong></span>
+          </span>
+        ))}
+        <span className="font-body text-sm text-steel ml-auto">From {firstName}&apos;s profile · not changed by this plan</span>
+      </section>
+
+      <div className="flex flex-wrap gap-5">
+        <section aria-labelledby={`${ids}-wants`} className="flex-[999_1_520px] min-w-0 bg-surface rounded-card p-5 flex flex-col gap-[18px]">
+          <h4 id={`${ids}-wants`} className="font-body text-lg font-semibold text-chalk">What {firstName} wants</h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <label className="flex flex-col gap-1.5 font-body text-sm text-steel">
+              Meals a day
+              <select
+                value={`${v.mealsPerDay}:${v.includeSnack ? 1 : 0}`}
+                onChange={(e) => {
+                  const [n, s] = e.target.value.split(":");
+                  setV((p) => ({ ...p, mealsPerDay: Number(n), includeSnack: s === "1" }));
+                }}
+                className="min-h-11 rounded-token-md border border-steel/60 bg-surface-2 text-chalk font-body text-[15px] px-2.5"
+              >
+                {[2, 3, 4, 5, 6].flatMap((n) => [0, 1].map((s) => (
+                  <option key={`${n}:${s}`} value={`${n}:${s}`}>{`${n} meals${s ? " + 1 snack" : ""}`}</option>
+                )))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1.5 font-body text-sm text-steel">
+              Diet
+              <select value={v.diet} onChange={(e) => set("diet", e.target.value as DietType)} className="min-h-11 rounded-token-md border border-steel/60 bg-surface-2 text-chalk font-body text-[15px] px-2.5">
+                {DIET_TYPES.map((d) => (
+                  <option key={d} value={d}>{DIET_LABELS[d]}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <ChipList
+            label="Allergies and foods to avoid"
+            fixed={savedAvoid.map((a) => (a.kind === "allergy" ? a.label : `${a.label} (${a.kind === "intolerance" ? "intolerance" : "dislikes"})`))}
+            items={v.extraAvoid}
+            onChange={(items) => set("extraAvoid", items)}
+            addLabel="Add a food to avoid"
+          />
+          <ChipList label="Likes" items={v.likes} onChange={(items) => set("likes", items)} addLabel="Add a food they like" />
+
+          <label className="flex flex-col gap-1.5 font-body text-sm text-steel">
+            Anything else for the AI
+            <textarea
+              rows={3}
+              maxLength={500}
+              value={v.notes}
+              onChange={(e) => set("notes", e.target.value)}
+              placeholder="Cooks on Sundays. Eats lunch at work. Likes it spicy."
+              className="rounded-token-md border border-steel/60 bg-surface-2 text-chalk font-body text-[15px] leading-normal px-3 py-2.5 resize-y"
+            />
+          </label>
+        </section>
+
+        <section aria-labelledby={`${ids}-how`} className="flex-[1_1_340px] min-w-0 bg-surface rounded-card p-5 flex flex-col gap-4">
+          <h4 id={`${ids}-how`} className="font-body text-lg font-semibold text-chalk">How to build it</h4>
+          <fieldset className="flex flex-col gap-2">
+            <legend className="sr-only">Week style</legend>
+            {([
+              ["prep", "Meal prep week", "2 proteins and 2 carbs cooked in bulk, a few meals that repeat, short shopping list"],
+              ["variety", "More variety", "Different meals most days"],
+            ] as const).map(([value, title, note]) => (
+              <label key={value} className={`flex gap-3 items-start p-3 rounded-token-md cursor-pointer ${v.style === value ? "bg-rust/10 outline outline-1 outline-rust/50" : "bg-surface-2"}`}>
+                <input type="radio" name={`${ids}-style`} checked={v.style === value} onChange={() => set("style", value)} className="w-5 h-5 mt-0.5 accent-rust" />
+                <span className="flex flex-col gap-0.5">
+                  <strong className="font-body text-[15px] text-chalk">{title}</strong>
+                  <span className="font-body text-sm text-steel">{note}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+
+          <label className="flex items-center justify-between gap-3 min-h-11 font-body text-[15px] text-chalk">
+            Simple and cheap
+            <input type="checkbox" checked={v.simpleAndCheap} onChange={(e) => set("simpleAndCheap", e.target.checked)} className="w-[22px] h-[22px] accent-rust" />
+          </label>
+          <label className="flex items-center justify-between gap-3 min-h-11 font-body text-[15px] text-chalk">
+            Use my recipes and favourites first
+            <input type="checkbox" checked={v.useMyRecipesFirst} onChange={(e) => set("useMyRecipesFirst", e.target.checked)} className="w-[22px] h-[22px] accent-rust" />
+          </label>
+
+          <div className="flex flex-col gap-2">
+            <span id={`${ids}-cook`} className="font-body text-sm text-steel">Cook days</span>
+            <div role="group" aria-labelledby={`${ids}-cook`} className="flex flex-wrap gap-2">
+              {(cookOpen ? ([0, 1, 2, 3, 4, 5, 6] as Weekday[]) : v.cookDays).map((d) => {
+                const on = v.cookDays.includes(d);
+                return (
+                  <button
+                    key={d}
+                    type="button"
+                    aria-pressed={on}
+                    disabled={!cookOpen}
+                    onClick={() => set("cookDays", on ? v.cookDays.filter((x) => x !== d) : [...v.cookDays, d].sort((a, b) => a - b))}
+                    className={`min-h-11 min-w-11 px-3.5 rounded-token-md font-body text-sm ${on ? "bg-rust text-graphite font-semibold" : "border border-steel/40 text-chalk"} disabled:cursor-default`}
+                  >
+                    {WEEKDAY_SHORT[d]}
+                  </button>
+                );
+              })}
+              <button type="button" onClick={() => setCookOpen((o) => !o)} aria-expanded={cookOpen} className="min-h-11 px-3.5 rounded-token-md border border-steel/40 font-body text-sm text-chalk">
+                {cookOpen ? "Done" : "Change"}
+              </button>
+            </div>
+            {v.cookDays.length === 0 && <span className="font-body text-sm text-alert" role="status">Pick at least one cook day.</span>}
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span className="font-body text-sm text-steel">Base foods</span>
+            {basesMine ? (
+              <div className="flex flex-col gap-2.5">
+                <label className="flex flex-col gap-1.5 font-body text-sm text-steel">
+                  Proteins (up to 2, comma between)
+                  <input value={proteinsText} onChange={(e) => setProteinsText(e.target.value)} placeholder="Chicken breast, lean ground turkey" className="min-h-11 rounded-token-md border border-steel/60 bg-surface-2 text-chalk font-body text-[15px] px-3" />
+                </label>
+                <label className="flex flex-col gap-1.5 font-body text-sm text-steel">
+                  Carbs (up to 2, comma between)
+                  <input value={carbsText} onChange={(e) => setCarbsText(e.target.value)} placeholder="White rice, potatoes" className="min-h-11 rounded-token-md border border-steel/60 bg-surface-2 text-chalk font-body text-[15px] px-3" />
+                </label>
+                <button type="button" onClick={() => setBasesMine(false)} className="self-start min-h-11 font-body text-sm font-medium text-rust-ink">
+                  Let the AI pick them
+                </button>
+              </div>
+            ) : (
+              <>
+                <span className="font-body text-[15px] text-chalk">Let the AI pick from what {firstName} likes</span>
+                <button type="button" onClick={() => setBasesMine(true)} className="self-start min-h-11 font-body text-sm font-medium text-rust-ink">
+                  Choose them myself
+                </button>
+              </>
+            )}
+          </div>
+        </section>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <button type="button" onClick={submit} disabled={!canBuild} className="min-h-[52px] px-7 rounded-token-md bg-rust text-graphite font-body font-bold text-base disabled:opacity-40" data-build-week>
+          {busy ? "Building…" : `Build ${firstName}'s week`}
+        </button>
+        <span className="font-body text-sm text-steel max-w-xl">
+          {blocked ?? `About 1–2 minutes. Every meal is checked against USDA food data, ${firstName}'s allergies and portion limits before you see it.`}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+// A list of foods as chips, with an add box. `fixed` chips (the saved allergies) cannot be removed here.
+function ChipList({ label, fixed = [], items, onChange, addLabel }: { label: string; fixed?: string[]; items: string[]; onChange: (items: string[]) => void; addLabel: string }) {
+  const [adding, setAdding] = useState(false);
+  const [text, setText] = useState("");
+  const labelId = useId();
+  function add() {
+    const t = text.trim().slice(0, 60);
+    if (t && !items.some((i) => i.toLowerCase() === t.toLowerCase()) && items.length < 40) onChange([...items, t]);
+    setText("");
+    setAdding(false);
+  }
+  return (
+    <div className="flex flex-col gap-2">
+      <span id={labelId} className="font-body text-sm text-steel">{label}</span>
+      <ul aria-labelledby={labelId} className="flex flex-wrap gap-2">
+        {fixed.map((f) => (
+          <li key={`f-${f}`} className="min-h-11 inline-flex items-center px-3 rounded-token-pill bg-surface-2 font-body text-sm text-chalk">{f}</li>
+        ))}
+        {items.map((i) => (
+          <li key={`i-${i}`} className="min-h-11 inline-flex items-center gap-1 pl-3 rounded-token-pill bg-surface-2 font-body text-sm text-chalk">
+            {i}
+            <button type="button" onClick={() => onChange(items.filter((x) => x !== i))} aria-label={`Remove ${i}`} className="min-w-11 min-h-11 inline-flex items-center justify-center text-steel">
+              ×
+            </button>
+          </li>
+        ))}
+        <li>
+          {adding ? (
+            <span className="inline-flex gap-1.5">
+              <input
+                autoFocus
+                aria-label={addLabel}
+                value={text}
+                maxLength={60}
+                onChange={(e) => setText(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    add();
+                  } else if (e.key === "Escape") setAdding(false);
+                }}
+                className="min-h-11 w-44 rounded-token-pill border border-steel/60 bg-surface-2 text-chalk font-body text-sm px-3"
+              />
+              <button type="button" onClick={add} className="min-h-11 px-3 rounded-token-pill bg-rust text-graphite font-body text-sm font-semibold">Add</button>
+            </span>
+          ) : (
+            <button type="button" onClick={() => setAdding(true)} aria-label={addLabel} className="min-h-11 px-3 rounded-token-pill border border-dashed border-steel/60 font-body text-sm font-medium text-chalk">
+              + Add
+            </button>
+          )}
+        </li>
+      </ul>
+    </div>
+  );
+}

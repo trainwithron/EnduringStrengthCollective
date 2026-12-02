@@ -843,6 +843,8 @@ export async function ClientNutrition({
               rulesReadable={!prefsReadError}
               allergiesAsked={allergiesAsked}
               clientName={clientName}
+              plannerPrefs={{ likes: prefs.likes, dislikes: prefs.dislikes, allergies: prefs.allergies, intolerances: prefs.intolerances, dietType: prefs.dietType, mealsPerDay: prefs.mealsPerDay, includeSnack: prefs.includeSnack, notes: prefs.notes }}
+              metric={bodyProfile.weightUnit === "kg"}
             />
           </div>
           {planTries.length > 0 && (
