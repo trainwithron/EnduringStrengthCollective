@@ -25,6 +25,7 @@ export const AISLE_LABEL: Record<GroceryAisle, string> = {
 
 // The store aisle of every food in the food table. Typed over every key, so a food added to the table without an aisle does not compile.
 export const AISLE_OF_KEY: Record<FoodKey, GroceryAisle> = {
+  teriyaki_sauce: "pantry", lime_juice_raw: "produce", lemon_juice_raw: "produce",
   ground_beef_80_20: "meat", ground_beef_85_15: "meat", ground_beef_90_10: "meat", ground_beef_93_7: "meat", ground_beef_96_4: "meat",
   sirloin_steak: "meat", flank_steak: "meat", ribeye_steak: "meat", ny_strip: "meat", filet_mignon: "meat", skirt_steak: "meat",
   chuck_roast: "meat", chuck_roast_trimmed: "meat", brisket: "meat", flat_iron: "meat", porterhouse: "meat",

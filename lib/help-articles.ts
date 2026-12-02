@@ -102,7 +102,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         ],
       },
       {
-        heading: "Your grocery list",
+        heading: "Your shopping list",
         body: ["When your coach saves a meal plan for you, your Shopping list adds up the next seven days, grouped by store aisle. Tick items as they go in the cart, and use Share as text or Print. Foods that break your food preferences are left off."],
       },
       { heading: "Tracking turned off", body: ["If your coach turned food tracking off for you, the tab says so. Ask them if you want it back."] },

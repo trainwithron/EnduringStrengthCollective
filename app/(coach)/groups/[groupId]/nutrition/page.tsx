@@ -809,7 +809,7 @@ export default async function NutritionPage(
 
           {macrosEnabled && (
             <div id="shopping-list" className="scroll-mt-4">
-              <ClientGroceryList athleteId={athleteId} todayKey={todayKey} metric={weightUnit === "kg"} rules={clientRules} />
+              <ClientGroceryList athleteId={athleteId} todayKey={todayKey} metric={weightUnit === "kg"} rules={clientRules} trainingWeekdays={trainingWeekdays} />
             </div>
           )}
 
