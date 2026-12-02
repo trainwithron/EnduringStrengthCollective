@@ -1,0 +1,186 @@
+// The prompts of the AI meal planner and the shape of the model's answers. NOTHING the model returns is trusted: every meal's lines go through the USDA verification, the
+// client's food rules and the portion caps (lib/meal-week/check.ts) before a coach sees it. Pure.
+import { GLUTEN_FREE_PROMPT_RULE, YOUTH_MEAL_LINE } from "@/lib/ai-meal-slot";
+import { rulesForPrompt } from "@/lib/plan-preference-check";
+import type { FoodRules } from "@/lib/allergen-check";
+import type { MealSlot, MealSpec } from "@/lib/meal-engine";
+import { WEEKDAY_SHORT, type WeekBuildInput, type Weekday } from "./types";
+import { specKcal } from "./days";
+
+export interface RawWeekMeal {
+  key: string;
+  slot: MealSlot;
+  name: string;
+  ingredients: string[];
+  batch: number[]; // indices of the lines cooked ahead on a cook day
+  flavour?: string;
+}
+
+export interface RawWeekAnswer {
+  bases: { proteins: string[]; carbs: string[] };
+  flavours: string[];
+  meals: RawWeekMeal[];
+  // weekday -> slot id ("1", "2", ..., "snack") -> meal key
+  days: Record<Weekday, Record<string, string>>;
+}
+
+export class WeekShapeError extends Error {}
+
+const LINE_RULES = `Each meal's "ingredients" is 3-7 lines, each "Ingredient (state): amount" as plain text, e.g. "Chicken Breast (raw): 170g".
+- Every line MUST give its amount in grams ("170g"): it is checked against real food data afterward.
+- Say raw or cooked for meat and fish, and dry or cooked for every grain, pasta, rice, oat, bean or lentil.
+- Round to amounts a coach would tell a client (nearest 5g; whole eggs as grams of whole egg).
+- Plain text only: no HTML, no markdown, no asterisks.
+- Use real, common grocery-store foods. Respect the diet, allergies, intolerances and dislikes exactly: never include any of them.`;
+
+export function weekSystemPrompt(glutenFree: boolean): string {
+  return `You are a nutrition coach designing a whole week of meals for one client in ONE answer. Respond with ONLY a JSON object, no other text and no
+markdown code fence, shaped exactly like this:
+
+{
+  "bases": { "proteins": string[], "carbs": string[] },
+  "flavours": string[],
+  "meals": [
+    { "key": string, "slot": "breakfast" | "lunch" | "dinner" | "snack", "name": string, "ingredients": string[], "batch": number[], "flavour": string }
+  ],
+  "days": { "Sun": { "<slot id>": "<meal key>", ... }, "Mon": { ... }, "Tue": { ... }, "Wed": { ... }, "Thu": { ... }, "Fri": { ... }, "Sat": { ... } }
+}
+
+- "meals" lists each DIFFERENT meal once, with a short unique key ("B1", "L1", "D2", "S1"). A meal eaten on several days is listed once and its key used on each day.
+- "days" gives, for every day, the meal key for EVERY slot id listed by the coach.
+- "batch" is the list of ingredient positions (0-based) that are cooked ahead in bulk on a cook day (the base protein, the base carb, roasted vegetables). Fresh add-ons
+  (salad leaves, fruit, yogurt, sauces from a jar) are not in it.
+- "flavour" is the seasoning style of the meal's batch protein ("lemon-herb", "taco", "teriyaki-style with coconut aminos").
+- Each meal lands close to its slot's protein, carbs and fat (within about 10%); the coach's software adjusts portions per day afterward.
+
+${LINE_RULES}${glutenFree ? `\n${GLUTEN_FREE_PROMPT_RULE}` : ""}`;
+}
+
+const slotLine = (s: MealSpec) => `- slot id "${s.id}" (${s.slot}): ${s.proteinTarget}g protein, ${s.carbsTarget}g carbs, ${s.fatTarget}g fat (about ${Math.round(specKcal(s))} calories)`;
+
+// Free text from the coach: letters, digits and simple punctuation only, and kept short, so a typed instruction cannot steer the model off its job.
+export const cleanCoachText = (s: string, max = 400): string => s.replace(/[^A-Za-z0-9 ,.'&()/%-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+
+export interface WeekPromptContext {
+  input: WeekBuildInput;
+  specs: MealSpec[];
+  rules: FoodRules | null;
+  youth: boolean;
+  // The coach's own recipes and starred meals by name (used first where they fit).
+  coachMeals: string[];
+  // Meals the coach locked: kept exactly, and placed where they are.
+  locked: { key: string; slot: MealSlot; name: string; ingredients: string[]; days: Partial<Record<Weekday, string>> }[];
+}
+
+export function weekUserText(ctx: WeekPromptContext): string {
+  const { input } = ctx;
+  const prep =
+    input.style === "prep"
+      ? `Style: a MEAL-PREP week. Use exactly 2 base proteins and 2 base carbs, cooked in bulk on the cook days, with 2-3 flavours. Use 1-2 breakfasts, 2 lunches,
+2-3 dinners and 1-2 snacks, each repeating on several days. Cook days: ${input.cookDays.map((d) => WEEKDAY_SHORT[d]).join(" and ") || "Sun"}.`
+      : `Style: MORE VARIETY. Use more distinct meals (a different lunch and dinner on most days); keep breakfasts and snacks simple. Cook days: ${input.cookDays.map((d) => WEEKDAY_SHORT[d]).join(" and ") || "Sun"}.`;
+  const bases =
+    input.bases.mode === "coach"
+      ? `Base foods chosen by the coach (use these as the batch proteins and carbs): proteins ${input.bases.proteins.map((x) => cleanCoachText(x, 40)).join(", ")}; carbs ${input.bases.carbs.map((x) => cleanCoachText(x, 40)).join(", ")}.`
+      : "Pick the base foods yourself.";
+  const lines = [
+    `Diet archetype: ${input.diet}`,
+    "Meal slots for every day (design each meal for its slot):",
+    ...ctx.specs.map(slotLine),
+    prep,
+    bases,
+    input.simpleAndCheap ? "Keep it simple and cheap: few ingredients, everyday grocery staples, short prep." : "",
+    input.likes.length ? `Foods they like: ${input.likes.map((x) => cleanCoachText(x, 40)).join(", ")}` : "",
+    input.dislikes.length ? `Foods they dislike (never use): ${input.dislikes.map((x) => cleanCoachText(x, 40)).join(", ")}` : "",
+    input.allergies.length ? `Allergies (a hard rule, never include any trace): ${input.allergies.map((x) => cleanCoachText(x, 40)).join(", ")}` : "",
+    ctx.rules ? rulesForPrompt(ctx.rules) : "",
+    input.useMyRecipesFirst && ctx.coachMeals.length ? `The coach's own recipes (use one where it fits a slot, by its name): ${ctx.coachMeals.slice(0, 25).map((x) => cleanCoachText(x, 60)).join("; ")}` : "",
+    input.notes.trim() ? `Coach's note: ${cleanCoachText(input.notes)}` : "",
+    ctx.locked.length
+      ? `These meals are LOCKED: include each in "meals" exactly as given (same key, name and lines) and keep it on the days shown:\n${ctx.locked
+          .map((m) => `- ${m.key} (${m.slot}) "${m.name}": ${m.ingredients.join(" | ")}; days: ${Object.entries(m.days).map(([d, s]) => `${WEEKDAY_SHORT[Number(d)]} slot ${s}`).join(", ")}`)
+          .join("\n")}`
+      : "",
+    ctx.youth ? YOUTH_MEAL_LINE : "",
+  ];
+  return lines.filter(Boolean).join("\n");
+}
+
+// ---- one or a few meals (a rewrite after a failed check, an edit, a redo) ----------------------------------------------------------------------------------------
+
+export function mealsSystemPrompt(glutenFree: boolean): string {
+  return `You are a nutrition coach writing replacement meals for a client's week. Respond with ONLY a JSON object, no other text and no markdown code fence:
+
+{ "meals": [ { "key": string, "slot": "breakfast" | "lunch" | "dinner" | "snack", "name": string, "ingredients": string[], "batch": number[], "flavour": string } ] }
+
+Write exactly one meal for each key asked for, using that key. "batch" and "flavour" mean the same as in a meal-prep week: the 0-based positions of the lines cooked
+ahead in bulk, and the batch protein's seasoning style. Each meal lands close to its given protein, carbs and fat (within about 10%).
+
+${LINE_RULES}${glutenFree ? `\n${GLUTEN_FREE_PROMPT_RULE}` : ""}`;
+}
+
+export interface MealAsk {
+  key: string;
+  spec: Pick<MealSpec, "slot" | "proteinTarget" | "carbsTarget" | "fatTarget">;
+  // what to do: the failure to fix, the coach's instruction, or "a different meal"
+  ask: string;
+  current?: { name: string; ingredients: string[] };
+}
+
+export function mealsUserText(asks: MealAsk[], ctx: Pick<WeekPromptContext, "input" | "rules" | "youth">): string {
+  const lines = [
+    `Diet archetype: ${ctx.input.diet}`,
+    ctx.rules ? rulesForPrompt(ctx.rules) : "",
+    ctx.input.dislikes.length ? `Foods they dislike (never use): ${ctx.input.dislikes.map((x) => cleanCoachText(x, 40)).join(", ")}` : "",
+    ctx.input.allergies.length ? `Allergies (a hard rule, never include any trace): ${ctx.input.allergies.map((x) => cleanCoachText(x, 40)).join(", ")}` : "",
+    ctx.input.simpleAndCheap ? "Keep it simple and cheap." : "",
+    "Meals to write:",
+    ...asks.map(
+      (a) =>
+        `- key "${a.key}" (${a.spec.slot}): ${a.spec.proteinTarget}g protein, ${a.spec.carbsTarget}g carbs, ${a.spec.fatTarget}g fat. ${cleanCoachText(a.ask, 300)}${
+          a.current ? ` Current meal "${cleanCoachText(a.current.name, 80)}": ${a.current.ingredients.map((x) => cleanCoachText(x, 80)).join(" | ")}` : ""
+        }`
+    ),
+    ctx.youth ? YOUTH_MEAL_LINE : "",
+  ];
+  return lines.filter(Boolean).join("\n");
+}
+
+// ---- parsing ----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+const SLOTS: MealSlot[] = ["breakfast", "lunch", "dinner", "snack"];
+const DAY_NAMES: Record<string, Weekday> = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+
+function rawMeal(x: unknown): RawWeekMeal | null {
+  const r = x as Record<string, unknown>;
+  if (!r || typeof r.key !== "string" || typeof r.name !== "string" || !Array.isArray(r.ingredients)) return null;
+  const ingredients = r.ingredients.filter((l): l is string => typeof l === "string" && l.trim().length > 0).slice(0, 10);
+  if (ingredients.length === 0) return null;
+  const slot = SLOTS.includes(r.slot as MealSlot) ? (r.slot as MealSlot) : "any";
+  const batch = Array.isArray(r.batch) ? r.batch.filter((i): i is number => Number.isInteger(i)) : [];
+  return { key: r.key.trim().slice(0, 12), slot, name: r.name.trim().slice(0, 120), ingredients, batch, ...(typeof r.flavour === "string" && r.flavour.trim() ? { flavour: r.flavour.trim().slice(0, 40) } : {}) };
+}
+
+export function parseMeals(parsed: unknown): RawWeekMeal[] {
+  const p = parsed as Record<string, unknown>;
+  if (!p || !Array.isArray(p.meals)) throw new WeekShapeError("The AI's answer wasn't in the expected shape.");
+  const meals = p.meals.map(rawMeal).filter((m): m is RawWeekMeal => !!m);
+  const seen = new Set<string>();
+  return meals.filter((m) => (seen.has(m.key) ? false : (seen.add(m.key), true)));
+}
+
+export function parseWeekAnswer(parsed: unknown): RawWeekAnswer {
+  const meals = parseMeals(parsed);
+  if (meals.length === 0) throw new WeekShapeError("The AI's answer had no meals.");
+  const p = parsed as Record<string, unknown>;
+  const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 40)).filter(Boolean).slice(0, 4) : []);
+  const b = (p.bases ?? {}) as Record<string, unknown>;
+  const days = {} as Record<Weekday, Record<string, string>>;
+  const rawDays = (p.days ?? {}) as Record<string, unknown>;
+  for (const [name, slots] of Object.entries(rawDays)) {
+    const wd = DAY_NAMES[name.trim().slice(0, 3).toLowerCase()];
+    if (wd === undefined || !slots || typeof slots !== "object") continue;
+    days[wd] = Object.fromEntries(Object.entries(slots as Record<string, unknown>).filter(([, v]) => typeof v === "string").map(([k, v]) => [k.trim(), (v as string).trim()]));
+  }
+  return { bases: { proteins: strings(b.proteins), carbs: strings(b.carbs) }, flavours: strings(p.flavours), meals, days };
+}

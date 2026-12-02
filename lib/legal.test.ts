@@ -119,6 +119,9 @@ describe("the AI paragraph covers every route that calls the AI", () => {
     "app/api/admin/trivia/generate/route.ts",
     // The Nutrition Spot's one-meal suggestion: the coach's planner (app/api/ai/generate-meal-plan) and the automatic allergy rebuild (app/api/nutrition/allergy-rebuild) both call it.
     "lib/ai-meal-slot.ts",
+    // The week meal planner (Dec 2): the same kinds of data as the one-meal suggestion (the targets, the diet, food rules, likes and dislikes, the coach's note and recipe names,
+    // the under-18 line); no client name. "A meal suggestion is written" covers it.
+    "app/api/ai/meal-week/route.ts",
     "app/api/ai/generate-program/route.ts",
     // One day at a time: the same program-building data as generate-program (the coach's words, the days built so far, the exercise library, a client's injury and age context), so the same paragraph covers it.
     "app/api/ai/build-day/route.ts",
