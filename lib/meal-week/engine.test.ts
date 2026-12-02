@@ -121,7 +121,7 @@ function deps(answers: string[], rules: FoodRules | null = null, extra: Partial<
     youth: false,
     coachMeals: ["Coach's Turkey Chili"],
     library: () => LIB_OPTION(),
-    pick: (key) => (key === "t:lib_turkey" ? LIB_OPTION() : null),
+    pick: (key) => (key === "t:lib_turkey" ? LIB_OPTION() : "That recipe isn't in your recipes any more."),
     newId: () => "wk1",
     ...extra,
   };
