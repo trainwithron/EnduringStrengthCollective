@@ -23,16 +23,29 @@ describe("POST /api/ai/meal-week", () => {
     expect(src).toContain('takeFreeTierUse(service, user.id, "meal_plan")');
     expect(src).toContain('canRunAiAction(supabase, user.id, "nutrition_plan")');
     expect(src).toContain('checkAndSpendCoachCredits(service, user.id, "nutrition_plan")');
-    expect(src.match(/giveBackFreeTierUse\(service, freeUseId\)/g)?.length).toBe(2);
-    expect(src.match(/if \(freeUseId && outcome\.giveBackFreeUse\)/g)?.length).toBe(2);
+    // after an error, after Stop, and after delivery: each only when the outcome says so
+    expect(src.match(/giveBackFreeTierUse\(service, freeUseId\)/g)?.length).toBe(3);
+    expect(src.match(/if \(freeUseId && outcome\.giveBackFreeUse\)/g)?.length).toBe(3);
     // a request that reached the model counts, a refusal by the gate does not
     expect(src).toContain("if (!(err instanceof AiRateLimitedError) && !(err instanceof AiNotConfiguredError)) sent++;");
     expect(src).toContain('meta: { feature: "meal_plan_slot", userId: user.id }');
+  });
+  it("Pick from my recipes resolves r: and fav: keys for any meal of the day; stars with no recipe lines stay out of the prompt", () => {
+    expect(src).toContain("const r = resolvePick(key, slot, target, ctx);");
+    expect(src).toContain("...usableStars(libraryData?.starred).map(");
+    expect(src).not.toContain("scaledCandidates(");
   });
   it("every model call fits in the request's time", () => {
     expect(src).toContain("export const maxDuration = 300;");
     expect(src).toContain("timeoutMs: Math.min(CALL_TIMEOUT_MS, left)");
     expect(src).toContain('if (left < MIN_CALL_MS) throw new Error("Not enough time left for another AI call.");');
+  });
+  it("Stop: no further model call, nothing written to the closed stream, and the week counts as not delivered (no credit)", () => {
+    expect(src).toContain('if (stopped) throw new Error("Stopped by the coach.");');
+    expect(src).toContain("cancel() {\n      stopped = true;\n    },");
+    expect(src).toContain('request.signal?.addEventListener?.("abort", () => {');
+    expect(src).toContain("if (stopped) {\n      const outcome = allowanceOutcome({ action: body.action, calls: sent, delivered: false, aiMeals: 0 });");
+    expect(src.indexOf("if (stopped) {\n      const outcome")).toBeLessThan(src.indexOf("checkAndSpendCoachCredits(service"));
   });
   it("build streams progress, then one result line", () => {
     expect(src).toContain('"content-type": "application/x-ndjson; charset=utf-8"');

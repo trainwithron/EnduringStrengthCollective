@@ -9,7 +9,8 @@ import { athleteIsMinor } from "@/lib/youth-block";
 import { verifyMealOption } from "@/lib/meal-option-verification";
 import { loadLibraryContext } from "@/lib/library-data";
 import { buildSelectionContext, optionFromScaled } from "@/lib/library-meal-plan";
-import { scaledCandidates, selectOptions } from "@/lib/library-selection";
+import { selectOptions } from "@/lib/library-selection";
+import { resolvePick, usableStars } from "@/lib/meal-week/pick";
 import { giveBackFreeTierUse, takeFreeTierUse } from "@/lib/free-tier-server";
 import { canRunAiAction, checkAndSpendCoachCredits } from "@/lib/coach-credits";
 import type { FoodRules } from "@/lib/allergen-check";
@@ -148,14 +149,21 @@ export async function POST(request: Request) {
   // The coach's recipes, starred meals and the library (the fallback, and "Pick from my recipes").
   const libraryData = await loadLibraryContext(supabase, { coachId: user.id, athleteId: input.athleteId, todayKey: input.weekStart }).catch(() => null);
   const ctx = buildSelectionContext({ libraryData, rules, archetype: ARCHETYPES.includes(input.diet) ? input.diet : "omnivore" });
-  const coachMeals = [...(libraryData?.coachRecipes ?? []).map((r) => r.name), ...(libraryData?.starred ?? []).map((s) => s.meal?.recipeName ?? "")].filter(Boolean);
+  // Only stars that stand for a recipe (a client's logged meal never reaches another client's request).
+  const coachMeals = [...(libraryData?.coachRecipes ?? []).map((r) => r.name), ...usableStars(libraryData?.starred).map((s) => s.meal?.recipeName ?? s.name)].filter(Boolean);
 
   // Model calls: every request that reached the model counts (Ron, Oct 17), whether or not its answer was used. Each call gets only the time this request has left (the
   // route may run maxDuration); with too little left no call is made, and the engine fills from the coach's recipes and the library instead.
   let sent = 0;
   const startedAt = Date.now();
+  // The coach pressed Stop (or left): no further model call is made, and the week counts as not delivered (no credit spent).
+  let stopped = false;
+  request.signal?.addEventListener?.("abort", () => {
+    stopped = true;
+  });
   const deps: WeekEngineDeps = {
     ask: async (system, userText, opts) => {
+      if (stopped) throw new Error("Stopped by the coach.");
       const left = WEEK_REQUEST_BUDGET_MS - (Date.now() - startedAt);
       if (left < MIN_CALL_MS) throw new Error("Not enough time left for another AI call.");
       try {
@@ -176,8 +184,8 @@ export async function POST(request: Request) {
       return m ? (optionFromScaled(m) as WeekOption) : null;
     },
     pick: (key, slot, target) => {
-      const m = scaledCandidates(slot, target, ctx).find((x) => x.key === key);
-      return m ? (optionFromScaled(m) as WeekOption) : null;
+      const r = resolvePick(key, slot, target, ctx);
+      return "meal" in r ? (optionFromScaled(r.meal) as WeekOption) : r.problem;
     },
   };
 
@@ -235,6 +243,11 @@ export async function POST(request: Request) {
       const message = err instanceof AiRateLimitedError || err instanceof AiNotConfiguredError ? err.message : err instanceof Error && /targets/.test(err.message) ? err.message : "Couldn't plan the week just now. Try again.";
       return { type: "result", ok: false, error: message, budget: { level: "ok", charged: outcome.charged }, status };
     }
+    if (stopped) {
+      const outcome = allowanceOutcome({ action: body.action, calls: sent, delivered: false, aiMeals: 0 });
+      if (freeUseId && outcome.giveBackFreeUse) await giveBackFreeTierUse(service, freeUseId);
+      return { type: "result", ok: false, error: "Stopped. Nothing was saved.", budget: { level: "ok", charged: outcome.charged }, status: 499 };
+    }
     if (result.problem) {
       return { type: "result", ok: false, error: result.problem, budget: { level: "ok", charged: result.calls > 0 }, status: 422 };
     }
@@ -257,11 +270,26 @@ export async function POST(request: Request) {
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
-      const send = (line: object) => controller.enqueue(encoder.encode(`${JSON.stringify(line)}\n`));
+      // Once the coach stops, nothing more is written (writing to a cancelled stream throws, which must not reach the engine).
+      const send = (line: object) => {
+        if (stopped) return;
+        try {
+          controller.enqueue(encoder.encode(`${JSON.stringify(line)}\n`));
+        } catch {
+          stopped = true;
+        }
+      };
       const { status: _status, ...result } = await run((p) => send(p));
       void _status;
       send(result);
-      controller.close();
+      try {
+        controller.close();
+      } catch {
+        // already cancelled
+      }
+    },
+    cancel() {
+      stopped = true;
     },
   });
   return new Response(stream, { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store" } });
