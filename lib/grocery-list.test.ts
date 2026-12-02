@@ -11,6 +11,11 @@ import {
   groceryListText,
   groceryNameOfKey,
   isStapleName,
+  isUnbrokenRun,
+  kitchenNumber,
+  kitchenVolume,
+  pickTrainingWeekdays,
+  stapleId,
   staplesIn,
   weekMondayOf,
   weightText,
@@ -123,12 +128,12 @@ describe("the food's form follows the recipe (problem 11)", () => {
 
     const snack = week([{ mealId: "1", title: "Snack", recipes: [choice("S", [boiled])] }]);
     const list = compileGroceryList(snack, { metric: true });
-    expect(items(list).map((i) => i.name)).toEqual(["Eggs, large"]);
-    expect(item(list, "Eggs, large")).toMatchObject({ unit: "large", amount: "21 large · 2 dozen", aisle: "dairy" });
+    expect(items(list).map((i) => i.name)).toEqual(["Eggs"]);
+    expect(item(list, "Eggs")).toMatchObject({ unit: "large", amount: "21 large · 2 dozen", aisle: "dairy" });
     expect(groceryListText(list)).not.toMatch(/liquid|carton/i);
 
     const scramble = compileGroceryList(week([{ mealId: "1", recipes: [choice("B", [liquid])] }]), { metric: true });
-    expect(items(scramble).map((i) => [i.name, i.amount])).toEqual([["Liquid egg whites", "1.4 kg · 3 cartons (500 g)"]]);
+    expect(items(scramble).map((i) => [i.name, i.amount])).toEqual([["Liquid egg whites", "1.4 kg · 3 cartons (16 oz)"]]);
   });
   it("whole eggs, hard-boiled eggs and the eggs for boiled whites are one line", () => {
     const list = compileGroceryList([
@@ -137,7 +142,7 @@ describe("the food's form follows the recipe (problem 11)", () => {
         { mealId: "2", recipes: [choice("B", [L("Hard-Boiled Eggs", "egg_whole_large", "proteins", 4, "large"), L("Liquid Egg Whites", "egg_whites_liquid", "proteins", 66, "g", "Hard-Boiled Egg Whites")])] },
       ]),
     ]);
-    expect(items(list).map((i) => [i.name, i.qty])).toEqual([["Eggs, large", 12]]);
+    expect(items(list).map((i) => [i.name, i.qty])).toEqual([["Eggs", 12]]);
     expect(items(list)[0].amount).toBe("12 large · 1 dozen");
   });
 
@@ -222,6 +227,47 @@ describe("staples", () => {
     expect(isStapleName("Bell Pepper")).toBe(false);
     expect(isStapleName("Chicken Breast")).toBe(false);
   });
+  it("a name is a staple only when nothing is left after the staple words and their modifiers", () => {
+    for (const s of ["Salt", "Sea salt", "Kosher salt", "Black pepper", "Ground black pepper", "Salt and pepper", "Salt & pepper, to taste", "Smoked paprika", "Ground cinnamon", "Dried thyme", "Fresh thyme", "Red pepper flakes", "Garlic powder", "Olive oil spray", "Cooking spray", "Cold water", "Italian seasoning", "Pinch of salt"]) {
+      expect(isStapleName(s), s).toBe(true);
+    }
+    for (const s of ["Cinnamon raisin bagel", "Paprika chicken", "Sea salt almonds", "Thyme roasted potatoes", "Cumin-spiced chickpeas", "Cinnamon Toast Crunch cereal", "Salted butter", "Pepper jack cheese", "Coconut water", "Bell pepper", "Water chestnuts", "Chili"]) {
+      expect(isStapleName(s), s).toBe(false);
+    }
+  });
+  it("salt and pepper are read the way a cook means them", () => {
+    expect(staplesIn("Use salt-free seasoning.")).toEqual(["Seasoning"]);
+    expect(staplesIn("Rinse the no-salt-added beans.")).toEqual([]);
+    expect(staplesIn("Low-salt broth.")).toEqual([]);
+    expect(staplesIn("Spread with salted butter.")).toEqual([]);
+    expect(staplesIn("Season with paprika and pepper.")).toEqual(["Pepper", "Paprika"]);
+    expect(staplesIn("Season with pepper and salt.")).toEqual(["Salt", "Pepper"]);
+    expect(staplesIn("Pepper to taste.")).toEqual(["Pepper"]);
+    expect(staplesIn("Top with pepper jack and sliced red pepper.")).toEqual([]);
+    expect(staplesIn("Sprinkle red pepper flakes.")).toEqual(["Chili flakes"]);
+    expect(staplesIn("Saute the green pepper and the jalapeño pepper.")).toEqual([]);
+  });
+  it("a food that is not a staple always appears on the list (under Other when it has no food key)", () => {
+    const names = ["Cinnamon raisin bagel", "Paprika chicken", "Sea salt almonds", "Thyme roasted potatoes", "Cumin-spiced chickpeas", "Cinnamon Toast Crunch cereal"];
+    const coach: MealRecipeChoice = { recipeId: "r", recipeName: "Mine", ingredients: [], lines: names.map((n) => ({ name: n, label: n, grams: 50 })) };
+    const list = compileGroceryList(week([{ mealId: "1", recipes: [coach] }], 1), { metric: true });
+    expect(list.aisles.map((a) => a.key)).toEqual(["other"]);
+    expect(items(list).map((i) => i.name).sort()).toEqual([...names].sort());
+    expect(list.itemCount).toBe(names.length);
+  });
+  it("a library recipe's preparation never makes a vegetable pepper into the pepper staple", () => {
+    const wrong: string[] = [];
+    for (const r of RECIPES) {
+      for (const it of r.build(40, 50, 15)) {
+        if (isIngredient(it)) continue;
+        const prep = it.text.replace(/<[^>]+>/g, " ");
+        // the pepper staple only where the text seasons with pepper ("salt, pepper", "paprika and pepper", "black pepper", "pepper to taste")
+        const seasons = /\b(?:black|ground|cracked) pepper\b|\b(?:salt|paprika),? (?:and |& )?pepper\b|\bpepper,? (?:and|&) salt\b|\bpepper to taste\b/i;
+        if (staplesIn(prep).includes("Pepper") && !seasons.test(prep)) wrong.push(`${r.id}: ${prep}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
   it("go under 'Check you have these' and are not counted as items", () => {
     const meal = choice("A", [chicken(150)], ["<strong>Preparation:</strong> Season the chicken with salt and pepper, then grill."]);
     const ai: MealRecipeChoice = { recipeId: null, recipeName: "AI", ingredients: [], lines: [{ name: "Garlic powder", label: "Garlic powder", grams: 2 }, { name: "Cooking spray", label: "Cooking spray", grams: null }] };
@@ -242,7 +288,7 @@ describe("Used in", () => {
     days[2].meals.daily[1].recipes = [choice("C", [chicken(150), L("Hard-Boiled Eggs", "egg_whole_large", "proteins", 2, "large")])];
     days[5].meals.daily = [days[5].meals.daily[1]];
     const list = compileGroceryList(days);
-    expect(item(list, "Eggs, large").usedIn).toBe("Breakfast Mon–Fri, Sun; Lunch Wed");
+    expect(item(list, "Eggs").usedIn).toBe("Breakfast Mon–Fri and Sun; Lunch Wed");
     expect(item(list, "Chicken Breast").usedIn).toBe("Lunch Mon–Sun");
   });
   it("the plan week of a date is keyed by its Monday (the saved checks last through the week)", () => {
@@ -253,8 +299,12 @@ describe("Used in", () => {
     expect(weekMondayOf("2027-01-01")).toBe("2026-12-28");
   });
   it("day runs read as weekdays", () => {
-    expect(dayRuns(["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-04"])).toBe("Mon–Wed, Fri");
-    expect(dayRuns(["2026-12-01", "2026-12-02"])).toBe("Tue, Wed");
+    expect(dayRuns(["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-04"])).toBe("Mon–Wed and Fri");
+    expect(dayRuns(["2026-12-01", "2026-12-02"])).toBe("Tue and Wed");
+    expect(dayRuns(["2026-11-30", "2026-12-02"])).toBe("Mon and Wed");
+    expect(dayRuns(["2026-11-30", "2026-12-02", "2026-12-04"])).toBe("Mon, Wed and Fri");
+    expect(isUnbrokenRun(["2026-11-30", "2026-12-01"])).toBe(true);
+    expect(isUnbrokenRun(["2026-11-30", "2026-12-02"])).toBe(false);
     expect(dayRuns(["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07"])).toBe("Tue–Mon");
   });
 });
@@ -275,6 +325,15 @@ describe("carb cycling uses the client's real training days", () => {
     expect(items(list)[0].qty).toBeCloseTo(1000, 6);
     // Training every weekday: 5 x 200 + 2 x 100
     expect(items(compileGroceryList(cyclingWeek(), { trainingWeekdays: [1, 2, 3, 4, 5] }))[0].qty).toBeCloseTo(1200, 6);
+  });
+  it("the training days come from a program that has started: their own first, then a shared one; one starting later is skipped", () => {
+    const own = { athleteId: "a1", startDate: "2026-12-14", trainingDays: [1, 3, 5] };
+    const shared = { athleteId: null, startDate: "2026-11-01", trainingDays: [2, 4] };
+    expect(pickTrainingWeekdays([own, shared], "a1", "2026-12-01")).toEqual([2, 4]);
+    expect(pickTrainingWeekdays([own, shared], "a1", "2026-12-14")).toEqual([1, 3, 5]);
+    expect(pickTrainingWeekdays([own], "a1", "2026-12-01")).toBeNull();
+    expect(pickTrainingWeekdays([{ athleteId: "a1", startDate: null, trainingDays: [1] }], "a1", "2026-12-01")).toBeNull();
+    expect(pickTrainingWeekdays([{ athleteId: "a1", startDate: "2026-11-01", trainingDays: [] }], "a1", "2026-12-01")).toBeNull();
   });
   it("without them, a share of both menus by the days-a-week number (default 4)", () => {
     expect(items(compileGroceryList(cyclingWeek()))[0].qty).toBeCloseTo(1100, 6);
@@ -306,7 +365,41 @@ describe("what to buy", () => {
     expect(buyAmount("jasmine_rice_dry", 2500, "g", true)).toBe("2.5 kg");
     expect(buyAmount("milk_skim", 1200, "g", true)).toBe("1.2 L");
     expect(buyAmount("milk_skim", 1200, "g", false)).toBe("5 cups (1.2 L)");
-    expect(buyAmount("olive_oil_g", 60, "g", true)).toBe("60 g · about 4 tbsp");
+    expect(buyAmount("olive_oil_g", 60, "g", true)).toBe("65 ml · about ¼ cup");
+  });
+  it("no bags for produce; rice gets a bag only above about 3 lb; cream of rice is a box", () => {
+    expect(buyAmount("sweet_potato_raw", 500, "g", false)).toBe("1.1 lb (500 g) · about 4");
+    expect(buyAmount("sweet_potato_raw", 500, "g", true)).toBe("500 g · about 4");
+    expect(buyAmount("potato_russet_raw", 13000, "g", false)).not.toContain("bag");
+    expect(buyAmount("jasmine_rice_dry", 460, "g", false)).toBe("1 lb (460 g)");
+    expect(buyAmount("jasmine_rice_dry", 1300, "g", false)).toBe("2.9 lb (1.3 kg)");
+    expect(buyAmount("brown_rice_dry", 1500, "g", false)).toBe("3.3 lb (1.5 kg) · a 5 lb bag");
+    expect(buyAmount("cream_of_rice_dry", 300, "g", false)).toBe("10.6 oz (300 g) · 1 box (14 oz)");
+    expect(buyAmount("cream_of_rice_dry", 900, "g", true)).toBe("900 g · 3 boxes (14 oz)");
+  });
+  it("small amounts read in kitchen measures, never '0 cups' or '0 oz'", () => {
+    expect(buyAmount("milk_skim", 50, "g", false)).toBe("3½ tbsp (50 ml)");
+    expect(buyAmount("milk_skim", 10, "g", false)).toBe("2 tsp (10 ml)");
+    expect(buyAmount("milk_skim", 2, "g", false)).toBe("½ tsp (2 ml)");
+    expect(buyAmount("milk_skim", 120, "g", false)).toBe("½ cup (120 ml)");
+    expect(buyAmount("milk_skim", 300, "g", false)).toBe("1¼ cups (300 ml)");
+    expect(kitchenVolume(0.5)).toBe("¼ tsp");
+    expect(kitchenNumber(2.6, 0.5)).toBe("2½");
+    expect(kitchenNumber(0.1, 0.25)).toBe("¼");
+    expect(weightText(1, false)).toBe("1 g");
+    expect(weightText(5, false)).toBe("0.2 oz (5 g)");
+    for (const g of [0.2, 1, 2, 3, 5, 10, 40, 59]) expect(buyAmount("milk_skim", g, "g", false)).not.toMatch(/(^|\D)0 (cups?|tbsp|tsp|oz)\b/);
+  });
+  it("oil is bought by volume, in bottles when there is a lot of it", () => {
+    expect(buyAmount("olive_oil_g", 30, "g", false)).toBe("2 tbsp (33 ml)");
+    expect(buyAmount("olive_oil_g", 300, "g", true)).toBe("326 ml · about 1½ cups · 1 bottle (500 ml)");
+    expect(buyAmount("olive_oil_g", 300, "g", false)).not.toMatch(/\b(g|oz|lb)\b \(/);
+  });
+  it("eggs: the count once, then the cartons", () => {
+    expect(groceryNameOfKey("egg_whole_large")).toBe("Eggs");
+    expect(buyAmount("egg_whole_large", 1, "large", true)).toBe("1 large · a half dozen");
+    expect(buyAmount("egg_whole_large", 14, "large", true)).toBe("14 large · 2 dozen");
+    expect(buyAmount("egg_whites_liquid", 473, "g", true)).toBe("473 g · 1 carton (16 oz)");
   });
 });
 
@@ -317,5 +410,7 @@ describe("groceryListText", () => {
     const riceId = item(list, "Jasmine rice").id;
     const text = groceryListText(list, "Shopping list", new Set([riceId]), "Next 1 day · Mon · 2 items");
     expect(text).toBe(["Shopping list", "Next 1 day · Mon · 2 items", "", "MEAT & SEAFOOD", "- Chicken Breast: 200 g · about 1", "", "CHECK YOU HAVE THESE", "Salt", "", "ALREADY IN THE CART", "Jasmine rice", ""].join("\n"));
+    // a staple already ticked is not sent
+    expect(groceryListText(list, "Shopping list", new Set([stapleId("Salt")]))).not.toContain("CHECK YOU HAVE THESE");
   });
 });

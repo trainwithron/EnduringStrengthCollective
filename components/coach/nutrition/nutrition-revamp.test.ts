@@ -39,7 +39,7 @@ describe("the grocery list", () => {
 
   it("an uncheck never deletes: the panel toggles the check and keeps the item; the checks live on the device only", () => {
     const panel = src("components/coach/nutrition/grocery-list-panel.tsx");
-    expect(panel).toContain("if (next.has(id)) next.delete(id);\n      else next.add(id);");
+    expect(panel).toContain("if (next.has(id)) next.delete(id);\n    else next.add(id);");
     expect(panel).toContain('got ? "text-steel line-through" : "text-chalk"');
     expect(panel).toContain("window.localStorage.setItem(storageKey");
     // kept per client per plan week (its Monday): they last through the week, and last week's checks never carry onto next week's list

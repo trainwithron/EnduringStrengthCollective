@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
-import { compileGroceryList, dayRuns, groceryListText, stapleId, weekMondayOf, weekdayShort, type GroceryItem, type GroceryOptions, type PlanDay } from "@/lib/grocery-list";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { compileGroceryList, dayRuns, groceryListText, isUnbrokenRun, stapleId, weekMondayOf, weekdayShort, type GroceryItem, type GroceryOptions, type PlanDay } from "@/lib/grocery-list";
 
 // The shopping list from the SAVED meal plan (spec C9): the same food across every meal and day added into one line, bought in the form the recipe uses, grouped by store aisle, with
 // what to buy and its weight. Tap the box to put an item in the cart: it is struck through and moves to "In cart" at the bottom (tap again to take it out). Tap the food to see which
-// meals and days use it. Staples (salt, pepper, spices, cooking spray, water) are listed apart, to check at home. The checks are kept on this device only, per list range. Share as
+// meals and days use it. Staples (salt, pepper, spices, cooking spray, water) are listed apart, to check at home. The checks are kept on this device only, per plan week. Share as
 // text sends the list in plain words (or copies it where sharing is not offered); Print prints just this list.
 export function GroceryListPanel({
   days,
@@ -34,6 +34,7 @@ export function GroceryListPanel({
   const [hideChecked, setHideChecked] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [shareFallback, setShareFallback] = useState<string | null>(null);
   const [inCart, setInCart] = useState<Set<string>>(new Set());
   // The checks from this device (a private window, or storage that is blocked, simply starts with none).
   useEffect(() => {
@@ -46,20 +47,31 @@ export function GroceryListPanel({
     }
   }, [storageKey]);
   function toggle(id: string) {
-    setInCart((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      if (storageKey) {
-        try {
-          window.localStorage.setItem(storageKey, JSON.stringify([...next]));
-        } catch {
-          /* kept for this visit only */
-        }
+    const next = new Set(inCart);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setInCart(next);
+    if (storageKey) {
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify([...next]));
+      } catch {
+        /* kept for this visit only */
       }
-      return next;
-    });
+    }
   }
+  // "Copied" goes away after two seconds; the timer is cleared if the list closes first.
+  const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (copiedTimer.current) clearTimeout(copiedTimer.current);
+  }, []);
+  // When sharing and copying both fail, the list's text is shown selected, ready to copy by hand.
+  const fallbackRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (shareFallback && fallbackRef.current) {
+      fallbackRef.current.focus();
+      fallbackRef.current.select();
+    }
+  }, [shareFallback]);
 
   const selected = useMemo(() => picked ?? new Set(allDates), [picked, allDates]);
   const shownDays = useMemo(() => days.filter((d) => selected.has(d.date)), [days, selected]);
@@ -72,11 +84,14 @@ export function GroceryListPanel({
   const you = audience === "client" ? "you" : "they";
   const your = audience === "client" ? "your" : "their";
   const title = audience === "client" ? "Shopping list" : `Shopping list for ${clientName}`;
-  const allPicked = shownDays.length === days.length;
-  const rangeLine = `${allPicked ? `Next ${days.length} ${days.length === 1 ? "day" : "days"}` : `${shownDays.length} ${shownDays.length === 1 ? "day" : "days"}`} · ${dayRuns(list.dates)} · ${list.itemCount} ${list.itemCount === 1 ? "item" : "items"}`;
+  // "Next 7 days · Tue–Mon" when the list is an unbroken run of days; otherwise just the days themselves ("Mon and Wed").
+  const unbroken = list.dates.length > 1 && isUnbrokenRun(list.dates);
+  const daysPart = unbroken ? `Next ${list.dates.length} days · ${dayRuns(list.dates)}` : dayRuns(list.dates);
+  const rangeLine = `${daysPart} · ${list.itemCount} ${list.itemCount === 1 ? "item" : "items"}`;
 
   async function share() {
     const text = groceryListText(list, title, inCart, rangeLine);
+    setShareFallback(null);
     try {
       if (typeof navigator.share === "function") {
         await navigator.share({ title, text });
@@ -87,11 +102,15 @@ export function GroceryListPanel({
       if ((e as { name?: string })?.name === "AbortError") return;
     }
     try {
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("no clipboard");
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copiedTimer.current) clearTimeout(copiedTimer.current);
+      copiedTimer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
+      // Neither sharing nor copying works here: show the text, selected, to copy by hand.
       setCopied(false);
+      setShareFallback(text);
     }
   }
 
@@ -170,7 +189,7 @@ export function GroceryListPanel({
         </fieldset>
       <div className="no-print flex flex-wrap items-center gap-2">
         <button type="button" onClick={share} className={btn}>
-          {copied ? "Copied" : "Share as text"}
+          Share as text
         </button>
         <button type="button" onClick={() => setHideChecked((v) => !v)} aria-pressed={hideChecked} className={btn}>
           Hide checked
@@ -179,6 +198,20 @@ export function GroceryListPanel({
           Print
         </button>
       </div>
+      <p role="status" aria-live="polite" className="no-print font-body text-sm text-chalk empty:hidden">
+        {copied ? "Copied" : shareFallback ? "Couldn't share. Long-press to copy." : ""}
+      </p>
+      {shareFallback && (
+        <textarea
+          readOnly
+          value={shareFallback}
+          aria-label="Your shopping list as text"
+          rows={8}
+          ref={fallbackRef}
+          onFocus={(e) => e.currentTarget.select()}
+          className="no-print w-full bg-surface border border-steel/30 p-2 font-body text-sm text-chalk"
+        />
+      )}
       <div className="no-print flex flex-wrap items-center gap-3 min-w-0">
         <label className="font-body text-xs text-steel flex flex-wrap items-center gap-2 min-w-0 max-w-full">
           Count

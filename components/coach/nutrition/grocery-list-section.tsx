@@ -1,21 +1,19 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServerClient } from "@/lib/supabase/server";
 import { addDaysToKey } from "@/lib/date-key";
-import { getAthleteCurrentProgram } from "@/lib/active-programs";
+import { getActivePrograms } from "@/lib/active-programs";
 import { GroceryListPanel } from "@/components/coach/nutrition/grocery-list-panel";
-import type { PlanDay } from "@/lib/grocery-list";
+import { pickTrainingWeekdays, type PlanDay } from "@/lib/grocery-list";
 import type { MealEntryPayload } from "@/lib/meal-plan-assignment";
 
-// The client's training weekdays (0 Sunday .. 6 Saturday) from the program they follow (the same "one program to show" the client's pages use), for a carb-cycling plan only: a
-// plan with no training and rest menus does not need them, so nothing is read. Null when there is no program with training days (the list then asks how many a week).
+// The client's training weekdays (0 Sunday .. 6 Saturday), for a carb-cycling plan only: a plan with no training and rest menus does not need them, so nothing is read. Null when no
+// started program has training days (the list then asks how many a week).
 export async function trainingWeekdaysFor(supabase: SupabaseClient, athleteId: string, days: PlanDay[], rows: { group_id?: string | null }[]): Promise<number[] | null> {
   const cycling = days.some((d) => (d.meals.train ?? []).length > 0 && (d.meals.rest ?? []).length > 0);
   const groupId = rows.find((r) => r.group_id)?.group_id;
-  if (!cycling || !groupId) return null;
+  if (!cycling || !groupId || days.length === 0) return null;
   try {
-    const program = await getAthleteCurrentProgram(supabase, groupId, athleteId);
-    const wd = (program?.training_days ?? []).filter((n) => Number.isInteger(n) && n >= 0 && n <= 6);
-    return wd.length > 0 ? wd : null;
+    return pickTrainingWeekdays(await getActivePrograms(supabase, groupId, athleteId), athleteId, days[0].date);
   } catch {
     return null;
   }

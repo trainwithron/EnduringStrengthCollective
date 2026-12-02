@@ -75,7 +75,7 @@ export const aisleOfKey = (key: string): GroceryAisle => (key in AISLE_OF_KEY ? 
 
 // What a food is called on the list, where the recipe name says more than a shopper needs ("Rolled Oats (Dry)" is bought as rolled oats; the amount is the dry weight anyway).
 const GROCERY_NAME: Partial<Record<FoodKey, string>> = {
-  egg_whole_large: "Eggs, large",
+  egg_whole_large: "Eggs",
   egg_whites_liquid: "Liquid egg whites",
   jasmine_rice_dry: "Jasmine rice",
   brown_rice_dry: "Brown rice",
@@ -159,6 +159,19 @@ export interface GroceryList {
   dates: string[];
 }
 
+// The training weekdays of the program a client follows, from their active programs: only a program that has STARTED by the first day of the list (a program starting later is
+// skipped) and has training days; their own personal program first, then a shared one (the same order as getAthleteCurrentProgram). Null when there is none.
+export function pickTrainingWeekdays(
+  programs: { athleteId: string | null; startDate: string | null; trainingDays: number[] | null }[],
+  athleteId: string,
+  firstDate: string
+): number[] | null {
+  const valid = (days: number[] | null) => (days ?? []).filter((n) => Number.isInteger(n) && n >= 0 && n <= 6);
+  const usable = (p: (typeof programs)[number]) => !!p.startDate && p.startDate <= firstDate && valid(p.trainingDays).length > 0;
+  const chosen = programs.find((p) => p.athleteId === athleteId && usable(p)) ?? programs.find(usable);
+  return chosen ? valid(chosen.trainingDays) : null;
+}
+
 // How much of a day each menu counts for. A day that has a daily menu counts it fully. A carb-cycling day counts its own menu when the client's training weekdays are known, and
 // otherwise its training menu for the training-day share of the week and its rest menu for the rest.
 function bucketWeights(day: PlanDay, opts: { trainingWeekdays: number[] | null; trainingDaysPerWeek: number }): { bucket: MealPlanBucket; weight: number }[] {
@@ -199,18 +212,25 @@ export function dayRuns(dates: string[]): string {
     if (last && Math.round((utcOf(d) - utcOf(last[last.length - 1])) / dayMs) === 1) last.push(d);
     else runs.push([d]);
   }
-  return runs
-    .map((r) => (r.length === 1 ? weekdayShort(r[0]) : r.length === 2 ? `${weekdayShort(r[0])}, ${weekdayShort(r[1])}` : `${weekdayShort(r[0])}–${weekdayShort(r[r.length - 1])}`))
-    .join(", ");
+  const pieces = runs.flatMap((r) => (r.length <= 2 ? r.map(weekdayShort) : [`${weekdayShort(r[0])}–${weekdayShort(r[r.length - 1])}`]));
+  return pieces.length <= 1 ? (pieces[0] ?? "") : `${pieces.slice(0, -1).join(", ")} and ${pieces[pieces.length - 1]}`;
+}
+
+// Whether the dates are one unbroken run of consecutive days.
+export function isUnbrokenRun(dates: string[]): boolean {
+  const sorted = [...new Set(dates)].sort();
+  return sorted.every((d, i) => i === 0 || Math.round((utcOf(d) - utcOf(sorted[i - 1])) / dayMs) === 1);
 }
 
 // ---------- staples ----------
 
-// Staples the meals call for, matched in the ingredient lines and the preparation text. "Pepper" alone is a staple only as black or ground pepper or "salt and pepper": a bell pepper
-// is a vegetable. Water in "packed in water" (a label note on canned tuna) is not something to have at home.
+// Staples the meals call for, matched in the ingredient lines and the preparation text. Salt is never "salt-free", "no-salt-added", "low-salt" or "salted". Pepper is the spice
+// ("pepper to taste", "paprika and pepper", "black pepper"), never a bell, red, green or chili pepper, pepper jack or red pepper flakes. Water in "packed in water" (a label note on
+// canned tuna) and coconut water are not something to have at home.
+const NOT_PEPPER_BEFORE = "(?<!\\b(?:bell|red|green|yellow|orange|sweet|chil[ie]|jalape[nñ]o|banana|hot|stuffed|roasted|cayenne|poblano|serrano) )";
 const STAPLES: { name: string; re: RegExp }[] = [
-  { name: "Salt", re: /\b(?:sea |kosher |table )?salt\b/i },
-  { name: "Pepper", re: /\b(?:black|ground|cracked) pepper\b|\bsalt (?:and|&) pepper\b|^pepper$/i },
+  { name: "Salt", re: /(?<!\b(?:no|low|reduced)[- ])\bsalt\b(?![- ](?:free|added))/i },
+  { name: "Pepper", re: new RegExp(`${NOT_PEPPER_BEFORE}\\bpepper\\b(?![- ]?(?:jack|flakes|corns?|mill|sauce))`, "i") },
   { name: "Paprika", re: /\bpaprika\b/i },
   { name: "Cinnamon", re: /\bcinnamon\b/i },
   { name: "Cumin", re: /\bcumin\b/i },
@@ -232,12 +252,23 @@ export function staplesIn(text: string): string[] {
   return STAPLES.filter((s) => s.re.test(plain)).map((s) => s.name);
 }
 
+// Staple phrases and words, and the modifiers that may go with them. A name is a staple only when NOTHING is left after these are taken out: "Smoked paprika" and "Salt and pepper"
+// are staples; "Paprika chicken", "Sea salt almonds", "Cinnamon raisin bagel" and "Thyme roasted potatoes" are foods to buy.
+const STAPLE_PHRASES =
+  /\b(?:(?:olive|canola|avocado|vegetable|coconut) oil spray|cooking spray|nonstick spray|non-stick spray|oil spray|garlic powder|onion powder|chil[ie] powder|chil[ie] flakes|red pepper flakes|italian seasoning|seasoning blend|dried herbs|italian herbs|to taste|pinch of|dash of)\b/gi;
+const STAPLE_WORDS = new Set(["salt", "pepper", "paprika", "cinnamon", "cumin", "oregano", "thyme", "spice", "spices", "seasoning", "water"]);
+const STAPLE_MODIFIERS = new Set(["ground", "smoked", "dried", "sea", "kosher", "table", "black", "white", "cracked", "fresh", "flakes", "flaky", "cold", "warm", "hot", "and", "or", "a", "of"]);
+
 // A line that IS a staple (a coach's or an AI line named "Salt" or "Cooking spray"), so it goes under "Check you have these" and not on the list.
 export function isStapleName(name: string): boolean {
-  const n = name.replace(/<[^>]+>/g, " ").replace(/[:(].*$/, "").trim();
-  if (!n) return false;
-  const words = n.split(/\s+/).length;
-  return words <= 4 && staplesIn(n).length > 0 && !/\bbell\b/i.test(n);
+  const n = name.replace(/<[^>]+>/g, " ").replace(/[:(].*$/, "").replace(/\s+/g, " ").trim();
+  if (!n || staplesIn(n).length === 0) return false;
+  const left = n
+    .replace(STAPLE_PHRASES, " ")
+    .toLowerCase()
+    .split(/[^a-z&]+/)
+    .filter((w) => w && w !== "&" && !STAPLE_WORDS.has(w) && !STAPLE_MODIFIERS.has(w));
+  return left.length === 0;
 }
 
 // ---------- what to buy ----------
@@ -246,8 +277,17 @@ const round1 = (n: number) => Math.round(n * 10) / 10;
 const G_PER_LB = 453.592;
 const G_PER_OZ = 28.3495;
 const SLICES_PER_LOAF = 16;
-const BAG_SIZES_LBS = [5, 10, 15, 20, 25];
-const BAG_FOOD_KEYS = new Set(["jasmine_rice_dry", "brown_rice_dry", "cream_of_rice_dry", "potato_russet_raw", "sweet_potato_raw"]);
+// Rice is bought by the bag only when a lot is needed (above about 3 lb); a smaller amount is just its weight. Potatoes are counted like other produce.
+const BAG_SIZES_LBS = [5, 10, 20, 25];
+const BAG_FOOD_KEYS = new Set(["jasmine_rice_dry", "brown_rice_dry"]);
+const BAG_FROM_LBS = 3;
+// Oils are measured by volume: about 0.92 g per ml.
+const OIL_KEYS = new Set(["olive_oil_g", "sesame_oil_g"]);
+const OIL_G_PER_ML = 0.92;
+const OIL_BOTTLE_ML = 500;
+const ML_PER_TSP = 4.929;
+const ML_PER_TBSP = 14.787;
+const ML_PER_CUP = 236.6;
 // Foods measured by volume (1 g is about 1 ml).
 const LIQUID_KEYS = new Set(["milk_skim", "milk_whole", "milk_2_pct", "milk_almond_unsweet", "milk_oat", "milk_soy_unsweet", "fruit_juice_100", "juice_tart_cherry", "juice_orange", "juice_apple", "juice_cranberry", "coconut_water"]);
 
@@ -292,10 +332,10 @@ const PACKS: Partial<Record<FoodKey, { g: number; noun?: [string, string]; pack?
   chickpeas_cooked: { g: 240, noun: ["can (15 oz)", "cans (15 oz)"], pack: true },
   lentils_cooked: { g: 240, noun: ["can (15 oz)", "cans (15 oz)"], pack: true },
   tuna_canned: { g: 113, noun: ["can (5 oz)", "cans (5 oz)"], pack: true },
-  egg_whites_liquid: { g: 500, noun: ["carton (500 g)", "cartons (500 g)"], pack: true },
+  // A US carton of liquid egg whites is 16 fl oz (473 ml, about 473 g).
+  egg_whites_liquid: { g: 473, noun: ["carton (16 oz)", "cartons (16 oz)"], pack: true },
   cottage_cheese_2pct: { g: 454, noun: ["tub (16 oz)", "tubs (16 oz)"], pack: true },
-  olive_oil_g: { g: 13.5, noun: ["tbsp", "tbsp"] },
-  sesame_oil_g: { g: 13.6, noun: ["tbsp", "tbsp"] },
+  cream_of_rice_dry: { g: 397, noun: ["box (14 oz)", "boxes (14 oz)"], pack: true },
   butter_grassfed: { g: 14.2, noun: ["tbsp", "tbsp"] },
   peanut_butter_nat: { g: 16, noun: ["tbsp", "tbsp"] },
   honey_raw: { g: 21, noun: ["tbsp", "tbsp"] },
@@ -313,14 +353,31 @@ export function metricWeight(g: number): string {
 export function weightText(g: number, metric: boolean): string {
   if (metric) return metricWeight(g);
   const oz = g / G_PER_OZ;
+  // Under a tenth of an ounce there is no sensible ounce figure: the grams alone (never "0 oz").
+  if (round1(oz) < 0.1) return metricWeight(g);
   const us = round1(oz) < 16 ? `${round1(oz)} oz` : `${round1(g / G_PER_LB)} lb`;
   return `${us} (${metricWeight(g)})`;
 }
+
+// A kitchen fraction: n rounded to the nearest `step` (½ or ¼), written "1½", "¾", "2". Never 0: the smallest is one step.
+const FRACTION: Record<number, string> = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
+export function kitchenNumber(n: number, step: 0.25 | 0.5): string {
+  const r = Math.max(step, Math.round(n / step) * step);
+  const whole = Math.floor(r);
+  const frac = Math.round((r - whole) * 100) / 100;
+  if (frac === 0) return String(whole);
+  return `${whole > 0 ? whole : ""}${FRACTION[frac]}`;
+}
+// A volume in kitchen measures: tsp up to a tablespoon, tbsp below ¼ cup, then cups. "1½ tsp", "3½ tbsp", "1¼ cups".
+export function kitchenVolume(ml: number): string {
+  if (ml < ML_PER_TBSP - 0.5) return `${kitchenNumber(ml / ML_PER_TSP, 0.25)} tsp`;
+  if (ml < ML_PER_CUP / 4) return `${kitchenNumber(ml / ML_PER_TBSP, 0.5)} tbsp`;
+  const cups = kitchenNumber(ml / ML_PER_CUP, 0.25);
+  return `${cups} ${cups === "1" || cups === "¼" || cups === "½" || cups === "¾" ? "cup" : "cups"}`;
+}
+const metricVolume = (ml: number) => (ml < 1000 ? `${Math.round(ml)} ml` : `${parseFloat((ml / 1000).toFixed(2))} L`);
 function volumeText(ml: number, metric: boolean): string {
-  const m = ml < 1000 ? `${Math.round(ml)} ml` : `${parseFloat((ml / 1000).toFixed(2))} L`;
-  if (metric) return m;
-  const cups = Math.round((ml / 240) * 2) / 2;
-  return `${cups} ${cups === 1 ? "cup" : "cups"} (${m})`;
+  return metric ? metricVolume(ml) : `${kitchenVolume(ml)} (${metricVolume(ml)})`;
 }
 const countOf = (qty: number) => Math.max(1, Math.ceil(qty - 0.05));
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
@@ -329,6 +386,7 @@ const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 export function buyAmount(key: string, qty: number, unit: string, metric: boolean): string {
   if (unit === "large") {
     const n = countOf(qty);
+    if (n <= 6) return `${n} large · a half dozen`;
     const dozens = Math.ceil(n / 12);
     return `${n} large · ${dozens} dozen`;
   }
@@ -348,8 +406,15 @@ export function buyAmount(key: string, qty: number, unit: string, metric: boolea
   }
   if (unit !== "g") return `${countOf(qty)} ${unit}`;
   if (LIQUID_KEYS.has(key)) return volumeText(qty, metric);
+  if (OIL_KEYS.has(key)) {
+    const ml = qty / OIL_G_PER_ML;
+    const v = metric ? `${metricVolume(ml)} · about ${kitchenVolume(ml)}` : volumeText(ml, false);
+    if (ml <= ML_PER_CUP) return v;
+    const bottles = Math.ceil(ml / OIL_BOTTLE_ML - 0.05);
+    return `${v} · ${bottles} ${plural(bottles, "bottle (500 ml)", "bottles (500 ml)")}`;
+  }
   const w = weightText(qty, metric);
-  if (!metric && BAG_FOOD_KEYS.has(key) && qty >= G_PER_LB) {
+  if (!metric && BAG_FOOD_KEYS.has(key) && qty > BAG_FROM_LBS * G_PER_LB) {
     const lbs = qty / G_PER_LB;
     const maxBag = BAG_SIZES_LBS[BAG_SIZES_LBS.length - 1];
     return `${w} · ${lbs <= maxBag ? `a ${BAG_SIZES_LBS.find((s) => s >= lbs)} lb bag` : `${Math.ceil(lbs / maxBag)} bags (${maxBag} lb)`}`;
@@ -503,9 +568,11 @@ export function groceryListText(list: GroceryList, title = "Shopping list", inCa
     for (const i of left) lines.push(`- ${i.name}: ${i.amount}`);
     lines.push("");
   }
-  if (list.staples.length > 0) {
+  // A staple already ticked off is not sent.
+  const staples = list.staples.filter((s) => !inCart?.has(stapleId(s)));
+  if (staples.length > 0) {
     lines.push("CHECK YOU HAVE THESE");
-    lines.push(list.staples.join(", "));
+    lines.push(staples.join(", "));
     lines.push("");
   }
   if (got.length > 0) {

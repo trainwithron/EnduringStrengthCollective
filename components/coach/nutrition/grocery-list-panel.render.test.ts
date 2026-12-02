@@ -30,6 +30,18 @@ describe("GroceryListPanel", () => {
     expect(html).toContain("Print");
     expect(html).not.toContain("Training days a week");
   });
+  it("days with a gap read as the days themselves, never 'Next 2 days'", () => {
+    const [mon, , wed] = week([line]);
+    const html = render([mon, wed], true);
+    expect(html).toContain("Mon and Wed · 1 item");
+    expect(html).not.toContain("Next 2 days");
+  });
+  it("share messages are announced: an aria-live status, and a manual-copy fallback when sharing and copying both fail", () => {
+    expect(render(week([line]), true)).toMatch(/<p role="status" aria-live="polite"/);
+    const panel = src("components/coach/nutrition/grocery-list-panel.tsx");
+    expect(panel).toContain(`"Couldn't share. Long-press to copy."`);
+    expect(panel).toContain("if (copiedTimer.current) clearTimeout(copiedTimer.current);");
+  });
   it("staples go under 'Check you have these' and are not counted", () => {
     const html = render(week([line]), true);
     expect(html).toContain("Check you have these");
