@@ -123,8 +123,8 @@ const mid = await balance();
 await db.query(`select public.cancel_booking_and_refund_credit($1)`, [b4]);
 check("cancelling a prepaid booking as the coach refunds the one that was taken", (await balance()) === mid + 1);
 
-// no floor
-const bz = (await one(`select public.book_session($1, $2, $3, $4, $5) as id`, [COACH, A, G, hr(150), hr(151)])).id;
+// no floor (a fixed Monday afternoon, so it can never fall on the Tuesday 10:00 UTC series below, whatever time the test runs; it was now + 150 h and collided on Dec 2, 2026)
+const bz = (await one(`select public.book_session($1, $2, $3, $4, $5) as id`, [COACH, A, G, "2026-01-05T15:00:00Z", "2026-01-05T16:00:00Z"])).id;
 await db.query(`select public.set_session_balance($1, $2, 0, 'zero it')`, [A, G]);
 check("the coach can set the balance to zero", (await balance()) === 0);
 await db.query(`select public.mark_booking_attended($1)`, [bz]);
@@ -137,7 +137,9 @@ await expectError("a client cannot mark their own session attended", () => db.qu
 
 // a long series books without credits and keeps its local time across the clock change
 await as(COACH);
-const first = "2026-10-20T10:00:00Z"; // Tuesday 6:00 AM New York (EDT)
+// Fixed dates, all in the past (Oct 21, 2025 to Mar 3, 2026, across the Nov 2, 2025 clock change), so no session of the series can overlap the bookings above, which are hours
+// from now, at whatever time the test runs.
+const first = "2025-10-21T10:00:00Z"; // Tuesday 6:00 AM New York (EDT)
 const bal = await balance();
 const series = await one(`select * from public.create_recurring_booking_series($1, $2, $3, $4, 60, 20)`, [COACH, A, G, first]);
 check("a 20-week series books all 20", series.booked_count === 20 && series.failed_count === 0, JSON.stringify(series));

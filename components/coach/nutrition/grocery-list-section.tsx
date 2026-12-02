@@ -1,19 +1,48 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServerClient } from "@/lib/supabase/server";
 import { addDaysToKey } from "@/lib/date-key";
+import { getActivePrograms } from "@/lib/active-programs";
 import { GroceryListPanel } from "@/components/coach/nutrition/grocery-list-panel";
-import type { PlanDay } from "@/lib/grocery-list";
+import { pickTrainingWeekdays, type PlanDay } from "@/lib/grocery-list";
 import type { MealEntryPayload } from "@/lib/meal-plan-assignment";
 
-// Reads the next seven days of one client's saved meal plan and hands them to the grocery list. Server-fed: the plan rows are read with the signed-in coach's access.
-export async function GroceryListSection({ athleteId, todayKey, clientName, metric }: { athleteId: string; todayKey: string; clientName: string; metric: boolean }) {
+// The client's training weekdays (0 Sunday .. 6 Saturday), for a carb-cycling plan only: a plan with no training and rest menus does not need them, so nothing is read. Null when no
+// started program has training days (the list then asks how many a week).
+export async function trainingWeekdaysFor(supabase: SupabaseClient, athleteId: string, days: PlanDay[], rows: { group_id?: string | null }[]): Promise<number[] | null> {
+  const cycling = days.some((d) => (d.meals.train ?? []).length > 0 && (d.meals.rest ?? []).length > 0);
+  const groupId = rows.find((r) => r.group_id)?.group_id;
+  if (!cycling || !groupId || days.length === 0) return null;
+  try {
+    return pickTrainingWeekdays(await getActivePrograms(supabase, groupId, athleteId), athleteId, days[0].date);
+  } catch {
+    return null;
+  }
+}
+
+// Reads the next seven days of one client's saved meal plan and hands them to the shopping list. Server-fed: the plan rows are read with the signed-in coach's access.
+export async function GroceryListSection({
+  athleteId,
+  todayKey,
+  clientName,
+  metric,
+  trainingWeekdays,
+}: {
+  athleteId: string;
+  todayKey: string;
+  clientName: string;
+  metric: boolean;
+  trainingWeekdays?: number[] | null;
+}) {
   const supabase = await createServerClient();
   const endKey = addDaysToKey(todayKey, 6);
-  const { data, error } = await supabase.from("meal_plans").select("log_date, carb_cycling, meals").eq("athlete_id", athleteId).gte("log_date", todayKey).lte("log_date", endKey).order("log_date", { ascending: true });
+  const { data, error } = await supabase.from("meal_plans").select("log_date, carb_cycling, meals, group_id").eq("athlete_id", athleteId).gte("log_date", todayKey).lte("log_date", endKey).order("log_date", { ascending: true });
   if (error) {
-    return <p className="font-body text-sm text-steel border border-steel/20 p-4">The grocery list could not be read just now. Reload the page to try again.</p>;
+    return <p className="font-body text-sm text-steel border border-steel/20 p-4">The shopping list could not be read just now. Reload the page to try again.</p>;
   }
-  const days: PlanDay[] = ((data ?? []) as { log_date: string; carb_cycling: boolean | null; meals: unknown }[])
+  const rows = (data ?? []) as { log_date: string; carb_cycling: boolean | null; meals: unknown; group_id: string | null }[];
+  const days: PlanDay[] = rows
     .filter((r) => r.meals && typeof r.meals === "object" && !Array.isArray(r.meals))
     .map((r) => ({ date: r.log_date, carbCycling: !!r.carb_cycling, meals: r.meals as Record<string, MealEntryPayload[]> }));
-  return <GroceryListPanel days={days} clientName={clientName} metric={metric} storageKey={`grocery-have:coach:${athleteId}`} />;
+  const weekdays = trainingWeekdays !== undefined ? trainingWeekdays : await trainingWeekdaysFor(supabase, athleteId, days, rows);
+  return <GroceryListPanel days={days} clientName={clientName} metric={metric} storageKey={`grocery-have:coach:${athleteId}`} trainingWeekdays={weekdays} />;
 }

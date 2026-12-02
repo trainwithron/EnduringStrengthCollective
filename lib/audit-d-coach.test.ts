@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { displayFor } from "./grocery-list";
+import { weightText } from "./grocery-list";
 import { readableDay } from "./away-reply";
 import { describeConfirm } from "./confirm-store";
 
@@ -99,10 +99,11 @@ describe("confirm questions", () => {
 
 describe("small fixes", () => {
   it("a grocery weight never reads '16.0 oz' after the pounds", () => {
-    const text = displayFor("Chicken Breast", 906, "g", false);
-    expect(text).toContain("(2 lb)");
+    const text = weightText(906, false);
+    expect(text).toContain("2 lb");
     expect(text).not.toContain("16.0 oz");
-    expect(displayFor("Chicken Breast", 1400, "g", false)).toContain("(3 lb 1.4 oz)");
+    expect(weightText(453, false)).toBe("1 lb (453 g)");
+    expect(weightText(1400, false)).toBe("3.1 lb (1.4 kg)");
   });
   it("the plan-retry refusal speaks as 'We'", () => {
     expect(read("app/api/nutrition/plan-retry/route.ts")).toContain("We couldn't find meals that fit all of that.");
