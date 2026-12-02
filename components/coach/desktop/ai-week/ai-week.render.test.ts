@@ -12,6 +12,7 @@ import { MealPanel } from "./meal-panel";
 import { WeekForm, DEFAULT_COOK_DAYS, type WeekFormValues } from "./week-form";
 import { WeekReview, foodWord } from "./week-review";
 import { FIXTURE_MEALS, fixtureDraft } from "./week-fixture";
+import { TemplatePicker } from "./template-picker";
 
 const noop = () => {};
 const values: WeekFormValues = {
@@ -200,6 +201,44 @@ describe("the side panel", () => {
   });
 });
 
+describe("start from a template", () => {
+  const picker = (props: Record<string, unknown> = {}) =>
+    renderToStaticMarkup(
+      createElement(TemplatePicker, { firstName: "Sam", list: { state: "closed" }, usingId: null, error: null, blocked: false, onOpen: noop, onClose: noop, onUse: noop, ...props } as never)
+    );
+  const templates = [
+    { id: "t1", name: "Meal prep · chicken + turkey · 2,200", createdAt: "2026-12-02T20:00:00Z", mine: true },
+    { id: "t2", name: "Cut week", createdAt: "2026-11-20T20:00:00Z", mine: false },
+  ];
+  it("closed: one button, and nothing is read until it is pressed", () => {
+    const html = picker();
+    expect(html).toContain("Start from a template");
+    expect(html).toContain("checked against Sam&#x27;s food rules again");
+    expect(html).toMatch(/aria-expanded="false"[^>]*>Show my templates</);
+    expect(html).not.toContain("Use for Sam");
+  });
+  it("the list: each template with its date, the organization's marked, a labelled Use button", () => {
+    const html = picker({ list: { state: "ready", templates } });
+    expect(html).toContain("Hide templates");
+    expect(html).toContain("Meal prep · chicken + turkey · 2,200");
+    expect(html).toContain("Saved Dec 2");
+    expect(html).toContain("From your organization");
+    expect(html).toContain('aria-label="Use Cut week for Sam"');
+    for (const b of html.match(/<button[^>]*>/g) ?? []) expect(b).toContain("min-h-11");
+  });
+  it("none saved, a list error, and a client whose rules can't be trusted", () => {
+    expect(picker({ list: { state: "ready", templates: [] } })).toContain("No saved templates yet");
+    expect(picker({ list: { state: "error", error: "Templates aren't switched on yet." } })).toMatch(/role="alert"[^>]*>Templates aren&#x27;t switched on yet/);
+    expect(picker({ list: { state: "ready", templates }, blocked: true }).match(/<button[^>]*disabled=""[^>]*aria-label="Use/g)?.length).toBe(2);
+  });
+  it("while one is being fitted: it says so, nothing is saved yet, and the other buttons wait", () => {
+    const html = picker({ list: { state: "ready", templates }, usingId: "t1" });
+    expect(html).toContain("Fitting it…");
+    expect(html).toContain("Nothing is saved until you press Assign.");
+    expect(html.match(/<button[^>]*disabled=""/g)?.length).toBe(3);
+  });
+});
+
 describe("the build's progress", () => {
   it("the stages in order with the engine's line on the current one, and Stop", () => {
     const html = renderToStaticMarkup(createElement(BuildProgress, { firstName: "Sam", progress: { type: "progress", stage: "checking", message: "Checking 14 meals against Sam's food rules" }, onStop: noop }));
@@ -225,6 +264,12 @@ describe("wired", () => {
   it("the per-meal builder stays one tap away", () => {
     expect(tools).toContain('["day", "Build one day"]');
     expect(tools).toContain("<MealPlanGenerator");
+  });
+  it("a template opens in the review like a built week; nothing is saved until Assign", () => {
+    expect(planner).toContain("assignTemplate(template.id, { athleteId, groupId, weekStart, targets: targets! })");
+    expect(planner).toContain("if (blocked || usingTemplate) return;");
+    expect(planner).toContain("openDraft(result.draft);");
+    expect(planner).toContain("<TemplatePicker");
   });
   it("a build never runs without the client's food rules", () => {
     expect(planner).toContain("if (blocked) return;");

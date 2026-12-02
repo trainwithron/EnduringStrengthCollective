@@ -13,9 +13,10 @@ import { ALLERGY_LABELS } from "@/lib/nutrition-preferences";
 import { weekToPlanRows } from "@/lib/meal-week/save";
 import type { MealWeekProgress, MealWeekRequest, MealWeekResult, WeekBases, WeekBuildInput, WeekDraft, WeekPlanRow, WeekTargets, Weekday } from "@/lib/meal-week/types";
 import { dayList, planWeekReplacement } from "@/lib/week-replace";
-import { buildWeek, saveTemplate, savedWeekDays, weekAction } from "./api";
+import { assignTemplate, buildWeek, listTemplates, saveTemplate, savedWeekDays, weekAction, type TemplateSummary } from "./api";
 import type { PanelBusy, PickableRecipe } from "./meal-panel";
 import { BuildProgress } from "./build-progress";
+import { TemplatePicker, type TemplateList } from "./template-picker";
 import { DEFAULT_COOK_DAYS, WeekForm, type WeekFormValues } from "./week-form";
 import { WeekReview, type MealSelection, type WeekBusy } from "./week-review";
 import { weekStartFor } from "./view";
@@ -89,6 +90,9 @@ export function AiWeekPlanner({
   const [assignStatus, setAssignStatus] = useState<string | null>(null);
   const [budgetNote, setBudgetNote] = useState<string | null>(null);
   const [meterKey, setMeterKey] = useState(0);
+  const [templateList, setTemplateList] = useState<TemplateList>({ state: "closed" });
+  const [usingTemplate, setUsingTemplate] = useState<string | null>(null);
+  const [useError, setUseError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   useEffect(() => () => abortRef.current?.abort(), []);
 
@@ -188,12 +192,40 @@ export function AiWeekPlanner({
       setPhase("form");
       return;
     }
-    setDraft(result.draft);
+    openDraft(result.draft);
+  }
+
+  // A built or template week opens in the review; nothing is saved until Assign.
+  function openDraft(next: WeekDraft) {
+    setDraft(next);
     setSelection(null);
     setAssignStatus(null);
     setTemplateStatus(null);
     setWeekError(null);
+    setPanelError(null);
     setPhase("review");
+  }
+
+  async function openTemplates() {
+    setUseError(null);
+    setTemplateList({ state: "loading" });
+    const result = await listTemplates();
+    setTemplateList(result.ok ? { state: "ready", templates: result.templates } : { state: "error", error: result.error });
+  }
+
+  async function startFromTemplate(template: TemplateSummary) {
+    if (blocked || usingTemplate) return;
+    setUseError(null);
+    setBuildError(null);
+    setUsingTemplate(template.id);
+    const result = await assignTemplate(template.id, { athleteId, groupId, weekStart, targets: targets! });
+    setUsingTemplate(null);
+    noteBudget(result);
+    if (!result.ok) {
+      setUseError(result.error);
+      return;
+    }
+    openDraft(result.draft);
   }
 
   function cancelBuild() {
@@ -363,7 +395,18 @@ export function AiWeekPlanner({
         ]}
         initial={values}
         blocked={blocked}
+        busy={usingTemplate !== null}
         onBuild={handleBuild}
+      />
+      <TemplatePicker
+        firstName={firstName}
+        list={templateList}
+        usingId={usingTemplate}
+        error={useError}
+        blocked={blocked !== null}
+        onOpen={openTemplates}
+        onClose={() => setTemplateList({ state: "closed" })}
+        onUse={startFromTemplate}
       />
       {budgetNote && (
         <p role="status" className="font-body text-sm text-steel">

@@ -1,7 +1,7 @@
 // The coach screens' calls to the AI meal planner (one route, POST /api/ai/meal-week; the contract is lib/meal-week/types.ts). "build" streams NDJSON progress lines and then one
 // result; every other action answers with one JSON result. Anything that is not a result (a platform timeout page, a dropped stream) becomes a calm error, never a parse error.
 import { AI_TOO_LONG_MESSAGE, readAiJson } from "@/lib/ai-fetch";
-import type { MealWeekProgress, MealWeekRequest, MealWeekResult, SavedWeekDay, WeekBuildInput, WeekPlanRow } from "@/lib/meal-week/types";
+import type { MealWeekProgress, MealWeekRequest, MealWeekResult, SavedWeekDay, WeekBuildInput, WeekPlanRow, WeekTargets } from "@/lib/meal-week/types";
 
 export const MEAL_WEEK_ROUTE = "/api/ai/meal-week";
 const DROPPED = "The connection dropped before the week was finished. Try again.";
@@ -108,4 +108,43 @@ export async function saveTemplate(name: string, days: SavedWeekDay[]): Promise<
   } catch {
     return { ok: false, error: "The template couldn't be saved. Check your connection and try again." };
   }
+}
+
+// "Start from a template": the coach's own templates, and their organization's when they own or run it.
+export interface TemplateSummary {
+  id: string;
+  name: string;
+  createdAt: string;
+  mine: boolean;
+}
+
+export async function listTemplates(): Promise<{ ok: true; templates: TemplateSummary[] } | { ok: false; error: string }> {
+  try {
+    const response = await fetch(TEMPLATE_ROUTE, { headers: { Accept: "application/json" } });
+    const body = await readAiJson(response);
+    if (body.ok === true && Array.isArray(body.templates)) {
+      const templates = (body.templates as Partial<TemplateSummary>[])
+        .filter((t) => typeof t?.id === "string" && typeof t?.name === "string")
+        .map((t) => ({ id: t.id!, name: t.name!, createdAt: typeof t.createdAt === "string" ? t.createdAt : "", mine: t.mine !== false }));
+      return { ok: true, templates };
+    }
+    return { ok: false, error: typeof body.error === "string" && body.error !== AI_TOO_LONG_MESSAGE ? body.error : "Your templates couldn't be read. Try again." };
+  } catch {
+    return { ok: false, error: "Your templates couldn't be read. Check your connection and try again." };
+  }
+}
+
+// Fits a template to this client: the engine rescales it to their targets and runs their checks again. Nothing is saved; the draft opens in the review like a built week.
+export async function assignTemplate(
+  templateId: string,
+  body: { athleteId: string; groupId: string; weekStart: string; targets: WeekTargets }
+): Promise<MealWeekResult> {
+  let response: Response;
+  try {
+    response = await fetch(`${TEMPLATE_ROUTE}/${encodeURIComponent(templateId)}/assign`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch {
+    return failed("Couldn't reach the planner. Check your connection and try again.");
+  }
+  const answer = await readAiJson(response);
+  return asResult({ type: "result", ...answer }) ?? failed(typeof answer.error === "string" ? answer.error : AI_TOO_LONG_MESSAGE);
 }

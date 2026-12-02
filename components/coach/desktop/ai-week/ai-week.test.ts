@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { readWeekStream, savedWeekDays } from "./api";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { assignTemplate, listTemplates, readWeekStream, savedWeekDays } from "./api";
 import { quickChips } from "./meal-panel";
 import { checkNote, checkedLine, mealDayLabels, mealNumbersOnFirstDay, optionNumbers, shortLine, targetLines, weekGrid, weekStartFor } from "./view";
 import { FIXTURE_MEALS, fixtureDraft } from "./week-fixture";
@@ -108,5 +108,30 @@ describe("the build stream", () => {
     expect(savedWeekDays([{ log_date: "2026-12-06", archetype: "x", meal_count: 3, include_snack: true, carb_cycling: false, rationale: "r", macros: {}, meals: { daily: [] } }])).toEqual([
       { log_date: "2026-12-06", meals: { daily: [] } },
     ]);
+  });
+});
+
+describe("templates", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const answer = (body: unknown, status = 200) => vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } })));
+  const targets = { daily: { calories: 2200, protein: 170, carbs: 220, fats: 70 } };
+  it("the list keeps each template's name, date and whose it is", async () => {
+    answer({ ok: true, templates: [{ id: "t1", name: "Cut week", createdAt: "2026-12-02T00:00:00Z", mine: false }, { bad: 1 }] });
+    expect(await listTemplates()).toEqual({ ok: true, templates: [{ id: "t1", name: "Cut week", createdAt: "2026-12-02T00:00:00Z", mine: false }] });
+    answer({ ok: false, error: "Templates aren't switched on yet. Try again later." }, 503);
+    expect(await listTemplates()).toEqual({ ok: false, error: "Templates aren't switched on yet. Try again later." });
+  });
+  it("assigning one returns the fitted draft (nothing saved) or the route's own words", async () => {
+    const draft = fixtureDraft();
+    answer({ ok: true, draft, budget: { level: "ok", charged: true } });
+    const r = await assignTemplate("t1", { athleteId: "a1", groupId: "g1", weekStart: "2026-12-06", targets });
+    expect(r.ok && r.draft.id).toBe("w1");
+    expect(r.budget?.charged).toBe(true);
+    const call = (fetch as unknown as { mock: { calls: [string, RequestInit][] } }).mock.calls[0];
+    expect(call[0]).toBe("/api/meal-plan-templates/t1/assign");
+    expect(JSON.parse(String(call[1].body))).toEqual({ athleteId: "a1", groupId: "g1", weekStart: "2026-12-06", targets });
+    answer({ ok: false, error: "Set this client's calorie and macro targets first, so the template can be fitted to them." }, 409);
+    const no = await assignTemplate("t1", { athleteId: "a1", groupId: "g1", weekStart: "2026-12-06", targets });
+    expect(!no.ok && no.error).toMatch(/targets first/);
   });
 });
