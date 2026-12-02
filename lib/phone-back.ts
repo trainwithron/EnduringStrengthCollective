@@ -101,6 +101,7 @@ export const PHONE_PAGES: Record<string, PhonePage> = {
   [`${G}/messages/announce`]: { kind: "app" },
   [`${G}/my-schedule`]: { kind: "app" },
   [`${G}/nutrition/nutrients/[key]`]: { kind: "app" },
+  [`${G}/nutrition/prep`]: { kind: "app" },
   [`${G}/programs`]: { kind: "app" },
   [`${G}/programs/[programId]`]: { kind: "app" },
   [`${G}/programs/[programId]/calendar`]: { kind: "app" },

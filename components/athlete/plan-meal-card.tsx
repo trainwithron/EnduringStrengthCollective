@@ -4,6 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 import { IngredientLine } from "@/components/shared/ingredient-line";
 import { choicesFeaturedFirst, type MealEntryPayload, type MealRecipeChoice } from "@/lib/meal-plan-assignment";
 import { MEAL_STATE_WORD, caloriesProteinLine, optionMacros, plainMacroLine, splitRecipeLines, type MealState } from "@/lib/client-meal-view";
+import { fromPrepLine, prepOf } from "@/lib/meal-prep/view";
 
 // One meal of the plan (spec C2, Ron's approved mockup, Dec 1): the slot, the meal's name and its own numbers, and ONE round check on the right. A meal with several options
 // shows "Option 1 of 3 ‹ ›" and the check logs the option showing. Tapping the card opens it: Ingredients (full contrast, the amount bold first), "How to make it" as numbered
@@ -54,6 +55,8 @@ export function PlanMealCard({
   const { ingredients, steps } = splitRecipeLines(choice?.ingredients ?? []);
   const logged = state != null;
   const interactive = !!onCheck;
+  // An option from a meal-prep week: which prep it comes from, the portion and the fresh add-ons (Ron, Dec 2: the AI meal planner).
+  const prepLine = emptied ? null : fromPrepLine(prepOf(choice), meal.title);
   // Unique on the page (a training-day and a rest-day menu can share a meal id).
   const bodyId = `meal-body-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
@@ -95,6 +98,12 @@ export function PlanMealCard({
           </button>
         )}
       </div>
+
+      {prepLine && (
+        <p className="mx-4 -mt-1 mb-3 px-3 py-2 rounded-card border-l-4 border-moss bg-moss/15 font-body text-[15px] text-chalk leading-snug break-words" data-from-prep>
+          {prepLine}
+        </p>
+      )}
 
       {choices.length > 1 && !emptied && (
         <div className="flex items-center justify-between gap-2 px-4 -mt-2 pb-2" data-option-switcher>

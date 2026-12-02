@@ -106,6 +106,8 @@ const NOT_A_SAVE = new Set([
   "/api/stripe/webhook",
   "/api/twilio/inbound",
   "/api/series/preview",
+  // assigning a meal-plan template (step 234) only answers with a rescaled draft for the coach to review; saving that draft to the client's plan is the save
+  "/api/meal-plan-templates/[id]/assign",
 ]);
 
 describe("every route that can save is either counted as a save or listed as not one", () => {
