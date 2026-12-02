@@ -184,6 +184,11 @@ const dayMs = 86_400_000;
 const utcOf = (dateKey: string) => Date.parse(`${dateKey}T12:00:00Z`);
 export const weekdayOf = (dateKey: string): number => new Date(utcOf(dateKey)).getUTCDay();
 export const weekdayShort = (dateKey: string): string => DAY_SHORT[weekdayOf(dateKey)] ?? dateKey;
+// The Monday of the plan week a date falls in ("2026-12-03" -> "2026-11-30"; a Sunday belongs to the week that started the Monday before).
+export function weekMondayOf(dateKey: string): string {
+  const back = (weekdayOf(dateKey) + 6) % 7;
+  return new Date(utcOf(dateKey) - back * dayMs).toISOString().slice(0, 10);
+}
 
 // Days as runs of weekdays: "Mon–Sun", "Mon–Wed, Fri". Consecutive calendar dates make one run.
 export function dayRuns(dates: string[]): string {

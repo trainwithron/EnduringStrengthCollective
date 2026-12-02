@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState } from "react";
-import { compileGroceryList, dayRuns, groceryListText, stapleId, weekdayShort, type GroceryItem, type GroceryOptions, type PlanDay } from "@/lib/grocery-list";
+import { compileGroceryList, dayRuns, groceryListText, stapleId, weekMondayOf, weekdayShort, type GroceryItem, type GroceryOptions, type PlanDay } from "@/lib/grocery-list";
 
 // The shopping list from the SAVED meal plan (spec C9): the same food across every meal and day added into one line, bought in the form the recipe uses, grouped by store aisle, with
 // what to buy and its weight. Tap the box to put an item in the cart: it is struck through and moves to "In cart" at the bottom (tap again to take it out). Tap the food to see which
@@ -25,8 +25,8 @@ export function GroceryListPanel({
 }) {
   const uid = useId();
   const allDates = useMemo(() => days.map((d) => d.date), [days]);
-  // The checks belong to one list: this client and this range of days.
-  const storageKey = baseKey && days.length > 0 ? `${baseKey}:${allDates[0]}:${allDates[allDates.length - 1]}` : undefined;
+  // The checks belong to one client and one plan week (the Monday the list starts in), so they last from one day to the next during the week and start fresh the next week.
+  const storageKey = baseKey && days.length > 0 ? `${baseKey}:${weekMondayOf(allDates[0])}` : undefined;
   const [mode, setMode] = useState<NonNullable<GroceryOptions["mode"]>>("featured");
   const [trainingDays, setTrainingDays] = useState(4);
   const [picked, setPicked] = useState<Set<string> | null>(null);

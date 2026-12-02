@@ -12,6 +12,7 @@ import {
   groceryNameOfKey,
   isStapleName,
   staplesIn,
+  weekMondayOf,
   weightText,
   type GroceryList,
   type PlanDay,
@@ -243,6 +244,13 @@ describe("Used in", () => {
     const list = compileGroceryList(days);
     expect(item(list, "Eggs, large").usedIn).toBe("Breakfast Mon–Fri, Sun; Lunch Wed");
     expect(item(list, "Chicken Breast").usedIn).toBe("Lunch Mon–Sun");
+  });
+  it("the plan week of a date is keyed by its Monday (the saved checks last through the week)", () => {
+    expect(weekMondayOf("2026-11-30")).toBe("2026-11-30");
+    expect(weekMondayOf("2026-12-03")).toBe("2026-11-30");
+    expect(weekMondayOf("2026-12-06")).toBe("2026-11-30");
+    expect(weekMondayOf("2026-12-07")).toBe("2026-12-07");
+    expect(weekMondayOf("2027-01-01")).toBe("2026-12-28");
   });
   it("day runs read as weekdays", () => {
     expect(dayRuns(["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-04"])).toBe("Mon–Wed, Fri");

@@ -42,8 +42,8 @@ describe("the grocery list", () => {
     expect(panel).toContain("if (next.has(id)) next.delete(id);\n      else next.add(id);");
     expect(panel).toContain('got ? "text-steel line-through" : "text-chalk"');
     expect(panel).toContain("window.localStorage.setItem(storageKey");
-    // kept per client per list range: another range's checks never carry onto this list
-    expect(panel).toContain("const storageKey = baseKey && days.length > 0 ? `${baseKey}:${allDates[0]}:${allDates[allDates.length - 1]}` : undefined;");
+    // kept per client per plan week (its Monday): they last through the week, and last week's checks never carry onto next week's list
+    expect(panel).toContain("const storageKey = baseKey && days.length > 0 ? `${baseKey}:${weekMondayOf(allDates[0])}` : undefined;");
     expect(panel).toContain('typeof navigator.share === "function"');
     expect(src("components/coach/nutrition/grocery-list-section.tsx")).toContain("storageKey={`grocery-have:coach:${athleteId}`}");
     expect(src("components/athlete/client-grocery-list.tsx")).toContain("storageKey={`grocery-have:client:${athleteId}`}");
