@@ -14,8 +14,8 @@ export const GRAMS_PER_TSP: Partial<Record<FoodKey, number>> = {
   butter_grassfed: 4.5,
   teriyaki_sauce: 6,
   // citrus juice, about 5 g a teaspoon
-  lime_raw: 5,
-  lemon_raw: 5,
+  lime_juice_raw: 5,
+  lemon_juice_raw: 5,
 };
 
 const GLYPH: [number, string][] = [
@@ -37,8 +37,8 @@ export function kitchenNumber(v: number): string {
 
 const nearestOf = (x: number, values: number[]): number => values.reduce((best, v) => (Math.abs(v - x) < Math.abs(best - x) - 1e-9 ? v : best), values[0]);
 
-// Teaspoons ¼ ½ ¾ 1 1½ 2; above 2¾ tsp, tablespoons in halves (½ to 4); above 4 tbsp, cups (¼ ⅓ ½ ⅔ ¾, then whole cups and the same fractions).
-const TSP_STEPS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3];
+// Teaspoons ¼ ½ ¾ 1 1½ 2 2½; above 2¾ tsp, tablespoons in halves (½ to 4); above 4 tbsp, cups (¼ ⅓ ½ ⅔ ¾, then whole cups and the same fractions).
+const TSP_STEPS = [0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3];
 const CUP_FRACTIONS = [0, 0.25, 1 / 3, 0.5, 2 / 3, 0.75];
 export function spoonMeasure(tsp: number): string {
   if (tsp <= 2.75) {
@@ -69,7 +69,10 @@ export const UNIT_NOUN: Record<string, string> = { slices: "slice", wraps: "wrap
 // A line is "<strong>Label:</strong> amount..." (or "Label: amount"). The amount part is what changes.
 const LABELLED = /^(\s*(?:<strong>[^<]*<\/strong>|[^<:]+:)\s*)([\s\S]*)$/;
 const LEADING_TSP = /^(\d+(?:\.\d+)?)\s*tsp\b/;
-const ANY_TSP = /(~?)(\d+(?:\.\d+)?)\s*tsp\b/g;
+// A number is read whole: never from after a slash, a digit or a point ("1/4 tsp" is a quarter, not "4 tsp": Code Chat's review of deb5d48c).
+const ANY_TSP = /(~?)(?<![\d/.])(\d+(?:\.\d+)?)\s*tsp\b/g;
+// A written fraction of a teaspoon ("1/4 tsp", "1 1/2 tsp") is printed as the kitchen fraction ("¼ tsp", "1½ tsp").
+const FRACTION_TSP = /(?<![\d/.])(?:(\d+)\s+)?(\d+)\/(\d+)\s*tsp\b/g;
 const S_PLURAL = /(\d+(?:\.\d+)?)\s+([A-Za-z]+)\(s\)/g;
 const FAT_LABEL = /\b(?:oil|butter|ghee|tallow|lard|fat)\b/i;
 
@@ -80,7 +83,9 @@ export function kitchenText(text: string, opts: { grams?: number | null; unit?: 
   const m = LABELLED.exec(text);
   if (!m) return text;
   const [, label, rest] = m;
-  let amount = rest;
+  let amount = rest.replace(FRACTION_TSP, (all, whole: string | undefined, num: string, den: string) =>
+    Number(den) > 0 ? spoonMeasure(Number(whole ?? 0) + Number(num) / Number(den)) : all
+  );
   const lead = LEADING_TSP.exec(amount);
   if (lead && Number(lead[1]) > 0) {
     const tsp = Number(lead[1]);

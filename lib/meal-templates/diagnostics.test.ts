@@ -65,8 +65,8 @@ describe("the library is what the old app had", () => {
 });
 
 describe("the food tables are consistent", () => {
-  it("152 foods (Ron's 150, the trimmed chuck roast and the teriyaki sauce), each with sane per-gram macros (or per-unit for an egg, a slice, a wrap, a cake, a bagel)", () => {
-    expect(Object.keys(FOOD_DENSITY)).toHaveLength(152);
+  it("154 foods (Ron's 150, the trimmed chuck roast, the teriyaki sauce, and lime and lemon juice), each with sane per-gram macros (or per-unit for an egg, a slice, a wrap, a cake, a bagel)", () => {
+    expect(Object.keys(FOOD_DENSITY)).toHaveLength(154);
     for (const [key, d] of Object.entries(FOOD_DENSITY)) {
       for (const n of [d.protein, d.carbs, d.fat]) expect(n, key).toBeGreaterThanOrEqual(0);
       if (!PER_UNIT_KEYS.has(key)) expect(d.protein + d.carbs + d.fat, `${key} cannot weigh more than itself`).toBeLessThanOrEqual(1.001);
@@ -130,7 +130,7 @@ describe("the food tables are consistent", () => {
   it("every row carries its USDA record, except the exact list that has none (supplements, branded cereals, edamame, mixed berries, seitan, the plant blend)", () => {
     const source = readFileSync(new URL("./food-table.ts", import.meta.url), "utf8");
     const rows = [...source.matchAll(/^\s+([a-z0-9_]+):\s*\{[^}]*\},?(.*)$/gm)].filter((m) => m[1] in FOOD_DENSITY);
-    expect(rows).toHaveLength(152);
+    expect(rows).toHaveLength(154);
     const without = rows.filter((m) => !/\/\/ USDA fdc \d+ \(was /.test(m[2])).map((m) => m[1]);
     expect(without.sort()).toEqual(
       ["berries_mixed", "brown_rice_pasta", "casein_protein", "corn_flakes", "cottage_cheese_2pct", "edamame", "milk_2_pct", "milk_skim", "pea_protein", "plant_protein", "rice_krispies", "seitan", "shredded_wheat", "tvp_dry", "whey_isolate"].sort()

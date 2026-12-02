@@ -12,9 +12,9 @@ import { templateAllergens } from "./tags";
 
 // Ron, Dec 1 (client meal plan view, item 5; spec C3): kitchen amounts on every printed line.
 describe("kitchen measures", () => {
-  it("teaspoons ¼ ½ ¾ 1 1½ 2; above 2¾ tsp tablespoons in halves; above 4 tbsp cups", () => {
+  it("teaspoons ¼ ½ ¾ 1 1½ 2 2½; above 2¾ tsp tablespoons in halves; above 4 tbsp cups", () => {
     const cases: [number, string][] = [
-      [0.2, "¼ tsp"], [0.5, "½ tsp"], [0.7, "¾ tsp"], [1.1, "1 tsp"], [1.6, "1½ tsp"], [2.2, "2 tsp"], [2.6, "1 tbsp"],
+      [0.2, "¼ tsp"], [0.5, "½ tsp"], [0.7, "¾ tsp"], [1.1, "1 tsp"], [1.6, "1½ tsp"], [2.2, "2 tsp"], [2.5, "2½ tsp"], [2.6, "2½ tsp"], [2.9, "1 tbsp"],
       [3, "1 tbsp"], [4.4, "1½ tbsp"], [6.4, "2 tbsp"], [8.4, "3 tbsp"], [9.6, "3 tbsp"], [12, "4 tbsp"],
       [13, "¼ cup"], [16, "⅓ cup"], [24, "½ cup"], [36, "¾ cup"], [48, "1 cup"], [60, "1¼ cups"],
     ];
@@ -41,10 +41,25 @@ describe("kitchen measures", () => {
     for (const t of ["<strong>NY Strip (Raw):</strong> 150g (~5.3 oz)", "<strong>Jasmine Rice (Dry):</strong> 60g", "<strong>Whole Eggs:</strong> 2 large", "<strong>Preparation:</strong> Whisk eggs.", "<strong>Plain Rice Cakes:</strong> 2 rice cakes", ""])
       expect(kitchenText(t, { grams: 150, unit: "g" })).toBe(t);
     // the old engine's lines (no grams known): a fat line's grams come from its spoons; "0 tsp" notes are left alone
-    expect(kitchenText("<strong>Extra Virgin Olive Oil:</strong> 2.7 tsp drizzle")).toBe("<strong>Extra Virgin Olive Oil:</strong> 1 tbsp (12 g) drizzle");
+    expect(kitchenText("<strong>Extra Virgin Olive Oil:</strong> 2.7 tsp drizzle")).toBe("<strong>Extra Virgin Olive Oil:</strong> 2½ tsp (12 g) drizzle");
+    expect(kitchenText("<strong>Extra Virgin Olive Oil:</strong> 3.3 tsp drizzle")).toBe("<strong>Extra Virgin Olive Oil:</strong> 1 tbsp (15 g) drizzle");
     expect(kitchenText("<strong>Added Fat:</strong> 0 tsp (Covered by egg yolks)")).toBe("<strong>Added Fat:</strong> 0 tsp (Covered by egg yolks)");
     expect(kitchenText("<strong>Fresh Hass Avocado / Olive Oil:</strong> 30g avocado (~1.3 tsp oil)")).toBe("<strong>Fresh Hass Avocado / Olive Oil:</strong> 30g avocado (~1½ tsp oil)");
     expect(kitchenText("<strong>Sourdough Bread:</strong> 1 slices toasted (15g carbs)")).toBe("<strong>Sourdough Bread:</strong> 1 slice toasted (15g carbs)");
+  });
+  it("a written fraction is read whole and printed as the kitchen fraction (Code Chat's review of deb5d48c: '1/4 tsp' became '1/1½ tbsp')", () => {
+    expect(kitchenText("<strong>Electrolytes:</strong> 1/4 tsp Sea Salt")).toBe("<strong>Electrolytes:</strong> ¼ tsp Sea Salt");
+    expect(kitchenText("<strong>Electrolytes:</strong> 1/2 tsp Redmond Real Salt / Sea Salt")).toBe("<strong>Electrolytes:</strong> ½ tsp Redmond Real Salt / Sea Salt");
+    expect(kitchenText("<strong>Cinnamon:</strong> 1 1/2 tsp")).toBe("<strong>Cinnamon:</strong> 1½ tsp");
+    expect(kitchenText("<strong>Salt:</strong> 3/4 tsp, to taste")).toBe("<strong>Salt:</strong> ¾ tsp, to taste");
+    // a number never starts after a slash, a digit or a point
+    expect(kitchenText("<strong>Note:</strong> 30g (or 2/3 tsp per 10g)")).toBe("<strong>Note:</strong> 30g (or ¾ tsp per 10g)");
+    expect(kitchenText("<strong>Note:</strong> ratio 3/14 tsp")).not.toMatch(/1\/|\/\d*½/);
+    // the two old-engine recipes that print them, end to end
+    const opt = { enableLiquid: false, produce: "<strong>Produce:</strong> 1-2 cups" };
+    const linesOf = (id: string) => RECIPE_DATABASE.find((r) => r.id === id)!.build(40, 30, 20, opt);
+    expect(linesOf("s_carnivore_jerky_eggs")).toContain("<strong>Electrolytes:</strong> ¼ tsp Sea Salt");
+    expect(linesOf("b_carnivore_scramble")).toContain("<strong>Electrolytes:</strong> ½ tsp Redmond Real Salt / Sea Salt");
   });
 });
 
@@ -127,7 +142,7 @@ describe("the teriyaki chicken's sauce is a counted line (Dec 1)", () => {
     expect(linesOf("s_shrimp_mango_avocado").lines).toContain("<strong>Lime Juice:</strong> 1 tsp (5 g)");
     expect(linesOf("s_tuna_rice_cakes_pescatarian").lines).toContain("<strong>Lemon Juice:</strong> 1 tsp (5 g)");
     expect(linesOf("s_tuna_rice_cakes_pineapple").lines).toContain("<strong>Lemon Juice:</strong> 1 tsp (5 g)");
-    for (const key of ["onions_raw", "lime_raw", "lemon_raw"]) expect(swapChoices("veggie", "omnivore", true).map((c) => c.key), key).not.toContain(key);
+    for (const key of ["onions_raw", "lime_juice_raw", "lemon_juice_raw"]) expect(swapChoices("veggie", "omnivore", true).map((c) => c.key), key).not.toContain(key);
   });
   it("the prep check sees a food no recipe prints (the red onion) and a plural ('red onions')", () => {
     expect(COOKING_FOODS).toContain("red onion");

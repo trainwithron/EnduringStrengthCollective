@@ -131,6 +131,9 @@ export const FOOD_DENSITY = {
   lime_raw:            { carbs: 0.105, protein: 0.007, fat: 0.002, category: "produce" }, // USDA fdc 168155 (was 0.01 / 0.11 / 0)
   lemon_raw:           { carbs: 0.093, protein: 0.011, fat: 0.003, category: "produce" }, // USDA fdc 167746 (was 0.01 / 0.09 / 0)
   grapefruit_raw:      { carbs: 0.075, protein: 0.006, fat: 0.001, category: "produce" }, // USDA fdc 174675 (was 0.01 / 0.11 / 0)
+  // Added Dec 1: the juice a recipe squeezes (the salsa's lime, the tuna's lemon), not the whole fruit.
+  lime_juice_raw:      { carbs: 0.0842, protein: 0.0042, fat: 0.0007, category: "produce" }, // USDA fdc 168156 (was none: added Dec 1, "Lime juice, raw")
+  lemon_juice_raw:     { carbs: 0.069, protein: 0.0035, fat: 0.0024, category: "produce" }, // USDA fdc 167747 (was none: added Dec 1, "Lemon juice, raw")
   mango_raw:           { carbs: 0.15, protein: 0.008, fat: 0.004, category: "produce" }, // USDA fdc 169910 (was 0.01 / 0.15 / 0)
   cantaloupe_raw:      { carbs: 0.082, protein: 0.008, fat: 0.002, category: "produce" }, // USDA fdc 327198 (was 0.01 / 0.08 / 0)
   honeydew_raw:        { carbs: 0.081, protein: 0.005, fat: 0.002, category: "produce" }, // USDA fdc 2710816 (was 0.01 / 0.09 / 0)

@@ -20,7 +20,7 @@ const ROLE_FIELD: Record<SwapRole, "protein" | "carbs" | "fat"> = { protein: "pr
 const UNIT_OF_KEY: Record<string, ItemUnit> = { sourdough_slice: "slices", whole_wheat_wrap: "wraps", rice_cake: "cakes", egg_whole_large: "large" };
 export const MAX_VEGGIE_SWAP_G = 450;
 // A sauce, a salsa's onion or a squeeze of citrus is part of its dish, not a carb or a vegetable to trade: never swapped, and never offered in a swap.
-export const NEVER_SWAPPED: ReadonlySet<string> = new Set(["teriyaki_sauce", "onions_raw", "lime_raw", "lemon_raw"]);
+export const NEVER_SWAPPED: ReadonlySet<string> = new Set(["teriyaki_sauce", "onions_raw", "lime_juice_raw", "lemon_juice_raw"]);
 
 export const roleOfCategory = (c: FoodCategory | undefined): SwapRole | null => (c ? CATEGORY_TO_ROLE[c] ?? null : null);
 

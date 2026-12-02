@@ -47,8 +47,8 @@ export const FOOD_ARCHETYPES: Record<string, DietType[]> = {
   teriyaki_sauce:      ["omnivore", "vegetarian", "pescatarian"],
   // Dec 1: a salsa's onion and a squeeze of lime or lemon, counted lines (they were named only in the steps)
   onions_raw:          ["omnivore", "vegetarian", "vegan", "pescatarian", "paleo", "keto"],
-  lime_raw:            ["omnivore", "vegetarian", "vegan", "pescatarian", "paleo", "keto"],
-  lemon_raw:           ["omnivore", "vegetarian", "vegan", "pescatarian", "paleo", "keto"],
+  lime_juice_raw:      ["omnivore", "vegetarian", "vegan", "pescatarian", "paleo", "keto"],
+  lemon_juice_raw:     ["omnivore", "vegetarian", "vegan", "pescatarian", "paleo", "keto"],
 
   // produce (vegetables — low-carb enough for keto too)
   broccoli_raw:        ["omnivore", "vegetarian", "vegan", "keto", "paleo", "pescatarian"],
@@ -156,10 +156,10 @@ export const EXTRA_NAME_TO_KEY: Record<string, FoodKey> = {
   "Grapes": "grapes_raw",
   // Added Dec 1: the teriyaki chicken's sauce (USDA fdc 171167).
   "Teriyaki Sauce": "teriyaki_sauce",
-  // Dec 1: the USDA rows already in the table (onions, limes, lemons, raw), now printed by the recipes whose steps named them.
+  // Dec 1: printed by the recipes whose steps named them: the USDA onion row already in the table, and lime and lemon juice rows added for them.
   "Red Onion": "onions_raw",
-  "Lime Juice": "lime_raw",
-  "Lemon Juice": "lemon_raw",
+  "Lime Juice": "lime_juice_raw",
+  "Lemon Juice": "lemon_juice_raw",
 };
 
 // Quick, sugar-heavy carbs offered as a swap only on a training day.
