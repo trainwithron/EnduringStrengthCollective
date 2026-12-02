@@ -1,4 +1,5 @@
 import { addDaysToKey, weekdayOfKey } from "@/lib/date-key";
+import { mealIdOfSlot } from "@/lib/client-meal-view";
 
 // The coach's read-only view of what a client logged over the last 7 days against their target. Pure: rows in, a week out. Days are plain date keys (the client's
 // own calendar days, ending on the key passed as today), so no time zone can move a meal to the wrong day.
@@ -75,7 +76,7 @@ export function buildFoodWeek(args: {
       weekday: WEEKDAYS[weekdayOfKey(dateKey)] ?? "",
       isToday: dateKey === args.todayKey,
       logged,
-      meals: rows.map((r) => ({ slot: r.meal_slot, description: r.description, calories: r.calories, skipped: r.status === "skipped", proteinG: r.protein_g, carbsG: r.carbs_g, fatG: r.fat_g })),
+      meals: rows.map((r) => ({ slot: r.meal_slot == null ? null : mealIdOfSlot(r.meal_slot), description: r.description, calories: r.calories, skipped: r.status === "skipped", proteinG: r.protein_g, carbsG: r.carbs_g, fatG: r.fat_g })),
       calories: Math.round(calories),
       proteinG: Math.round(eaten.reduce((a, r) => a + n(r.protein_g), 0)),
       carbsG: Math.round(eaten.reduce((a, r) => a + n(r.carbs_g), 0)),

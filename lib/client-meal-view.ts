@@ -124,13 +124,23 @@ export const loggedChoiceName = (entry: LoggedMeal | undefined | null): string |
 // The word that goes with the state's icon (C2: a state is never colour alone).
 export const MEAL_STATE_WORD: Record<MealState, string> = { eaten: "Eaten", part: "Ate part", skipped: "Skipped", else: "Ate something else" };
 
-// The meal's own logged row (a free-form food logged under the same meal name, quick_log, is something else and stays).
-export const entryForMeal = <T extends LoggedMeal>(entries: T[], mealId: string): T | undefined =>
-  entries.find((e) => e.mealSlot === mealId && e.status !== "quick_log");
+// The meal_slot a plan meal's log is saved under. A training-day and a rest-day menu can share meal ids, so a log on one of them names its menu ("train:breakfast"): switching
+// the day's type then shows the other menu unchecked. A plan with one menu keeps the meal id alone.
+export const planMealSlot = (bucket: string, mealId: string): string => (bucket === "train" || bucket === "rest" ? `${bucket}:${mealId}` : mealId);
+// The plan meal a meal_slot names, without its menu (for reading a log against one menu, or showing the slot).
+export const mealIdOfSlot = (slot: string): string => slot.replace(/^(train|rest):/, "");
+
+// The meal's own logged row (a free-form food logged under the same meal name, quick_log, is something else and stays). A log saved before the menu was in the slot (the meal id
+// alone) still counts.
+export const entryForMeal = <T extends LoggedMeal>(entries: T[], mealId: string, bucket: string = "daily"): T | undefined => {
+  const logged = (slot: string) => entries.find((e) => e.mealSlot === slot && e.status !== "quick_log");
+  const slot = planMealSlot(bucket, mealId);
+  return logged(slot) ?? (slot === mealId ? undefined : logged(mealId));
+};
 
 // The meal that opens by itself: the first one with nothing logged.
-export function nextOpenMeal(meals: { meal: MealEntryPayload }[], entries: LoggedMeal[]): string | null {
-  return meals.find(({ meal }) => !entryForMeal(entries, meal.mealId))?.meal.mealId ?? null;
+export function nextOpenMeal(meals: { bucket: string; meal: MealEntryPayload }[], entries: LoggedMeal[]): string | null {
+  return meals.find(({ bucket, meal }) => !entryForMeal(entries, meal.mealId, bucket))?.meal.mealId ?? null;
 }
 
 // The macros an option logs at a share of it (½ or ¾ for "Ate part of it", 1 for the check). Scale the option's saved (unrounded) numbers, then round.
@@ -206,21 +216,21 @@ export interface WeekRow {
 export function weekRow(dateKey: string, meals: PlanMeals | null, trainingWeekdays: number[] | null, entries: LoggedMeal[], emptied: EmptiedMeal[] = []): WeekRow {
   const dayType = dayTypeForDate(dateKey, trainingWeekdays);
   const { buckets, carbCycling, choose } = bucketsForDay(meals, dayType);
-  const isDone = ({ meal }: { meal: MealEntryPayload }) => mealState(entryForMeal(entries, meal.mealId)) != null;
+  const isDone = ({ bucket, meal }: { bucket: string; meal: MealEntryPayload }) => mealState(entryForMeal(entries, meal.mealId, bucket)) != null;
   if (choose) {
-    const menu = (t: DayType) => liveMeals(mealsForDay(meals, bucketsForDay(meals, t).buckets), emptied);
-    const train = menu("train");
-    const rest = menu("rest");
-    const all = [...train, ...rest.filter((r) => !train.some((t) => t.meal.mealId === r.meal.mealId))];
+    const menu = (t: DayType) => mealsForDay(meals, bucketsForDay(meals, t).buckets);
+    const [trainAll, restAll] = [menu("train"), menu("rest")];
+    const [train, rest] = [liveMeals(trainAll, emptied), liveMeals(restAll, emptied)];
     return {
       dateKey,
       dayType: null,
       askType: true,
       meals: Math.min(train.length, rest.length),
       mealsMax: Math.max(train.length, rest.length),
-      updating: 0,
+      updating: Math.max(trainAll.length - train.length, restAll.length - rest.length),
       totals: null,
-      done: all.filter(isDone).length,
+      // The menu the client checked off on (a log names its menu).
+      done: Math.max(train.filter(isDone).length, rest.filter(isDone).length),
     };
   }
   const all = mealsForDay(meals, buckets);

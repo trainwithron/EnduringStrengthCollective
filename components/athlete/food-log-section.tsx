@@ -205,8 +205,8 @@ export function FoodLogSection({
     );
   }
 
-  // With food tracking off there is nothing to log here (only a plan shows, above).
-  if (!trackingOn) return null;
+  // With food tracking off there is nothing to log here (only a plan shows, above). A preview of a later day is read-only: no logger.
+  if (!trackingOn || readOnly) return null;
 
   // Look Refresh (Ron, Nov 20): the day's totals first, then one big Search foods bar, the three other ways to log as tiles (Scan, Photo, My foods), the two small extras as pills
   // (Copy yesterday, a snack or a meal out), then the plan, one-tap Favorites and Recent, what was logged, and the vitamins and minerals. Every control is the same one as before;

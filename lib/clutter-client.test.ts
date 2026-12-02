@@ -127,7 +127,8 @@ describe("Nutrition", () => {
   });
   it("CL4: no second grid of the same targets (youth mode keeps its protein-first view)", () => {
     expect(n).not.toContain('<p className="font-body text-xs text-steel mt-1">Kcal</p>');
-    expect(n).toContain("{macrosEnabled && (setMyTargets || (youthMode && youthTargets?.proteinG != null)) && (");
+    expect(n).toContain("{macrosEnabled && (setMyTargets || youthTargetsShown) && (");
+    expect(n).toContain("const youthTargetsShown = youthMode && (youthTargets?.proteinG != null || youthByType != null);");
   });
   it("DK7: the youth switch only for a team or social group, and it names the group", () => {
     expect(n).toContain('group_kind === "team" || (group as { group_kind?: string | null } | null)?.group_kind === "social"');

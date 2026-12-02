@@ -133,8 +133,8 @@ describe("review fixes", () => {
     expect(selection).toContain("allergenTags");
   });
   it("S2: a second tap on 'I ate this' cannot log twice", () => {
-    expect(cards).toContain("inFlight.current.has(meal.mealId)");
-    expect(cards.indexOf("inFlight.current.has(meal.mealId)")).toBeLessThan(cards.indexOf('.from("food_log_entries")'));
+    expect(cards).toContain("inFlight.current.has(slot)");
+    expect(cards.indexOf("inFlight.current.has(slot)")).toBeLessThan(cards.indexOf('.from("food_log_entries")'));
   });
   it("S3: a carb-cycling client sees only the menu for today's day type, chosen once", () => {
     expect(cards).toContain("Is today a training day or a rest day?");

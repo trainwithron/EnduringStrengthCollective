@@ -36,7 +36,7 @@ describe("1. screen order: the plan first, the logger below it", () => {
 
 describe("2. the plan never hides", () => {
   it("with food tracking off the plan and its checks still show; only the numbers go, and the summary counts meals done", () => {
-    expect(clientBranch).toContain("{trackingOn || shownHasPlan ? (");
+    expect(clientBranch).toContain("{shownHasPlan || (trackingOn && !previewKey) ? (");
     expect(clientBranch).toContain("trackingOn={trackingOn}");
     expect(section).toContain("showNumbers={trackingOn}");
     expect(section).toContain("{trackingOn && !readOnly && (");
@@ -161,10 +161,42 @@ describe("review fixes, wired", () => {
     expect(calendar).toContain("showNumbers={dayTrackingOn}");
   });
   it("a young athlete's targets match today's plan (11)", () => {
-    expect(clientBranch).toContain("const youthTargets = todayPlanTotals ??");
-    expect(clientBranch).toContain("{youthTargets.proteinG ?? \"--\"}g");
+    expect(clientBranch).toContain("todayPlanTargets?.single ??");
+    expect(clientBranch).toContain("targets={youthTargets} byType={youthByType}");
   });
   it("part of a plan meal is not a recent food (15)", () => {
     expect(recents).toContain("isPartDescription(entry.description)) continue;");
+  });
+});
+
+// The LOW round on dd894e5a (Dec 1).
+describe("low round, wired", () => {
+  const youth = read("components/athlete/youth-targets.tsx");
+  const dayCard = read("components/athlete/day-card.tsx");
+  const home = read("app/(coach)/groups/[groupId]/page.tsx");
+  const guardian = read("lib/guardian-view.ts");
+  const foodWeek = read("lib/food-week.ts");
+  it("a plan meal's log is saved under its menu's slot; the guardian view and the coach's week read the meal through it (1)", () => {
+    expect(plan).toContain("meal_slot: slot,");
+    expect(plan).toContain("const slot = planMealSlot(bucket, meal.mealId);");
+    expect(plan).toContain("mealSlot={slot}");
+    expect(guardian).toContain("mealIdOfSlot(String(r.meal_slot))");
+    expect(foodWeek).toContain("mealIdOfSlot(r.meal_slot)");
+  });
+  it("a preview is read-only everywhere: no logger, no add (2)", () => {
+    expect(section).toContain("if (!trackingOn || readOnly) return null;");
+    expect(clientBranch).toContain(") : previewKey ? null : (");
+    expect(clientBranch).toContain('logFoodHref={trackingOn && !previewKey ? "#log-food" : null}');
+  });
+  it("youth targets follow the device's day-type pick (3)", () => {
+    expect(plan).toContain("window.dispatchEvent(new Event(DAY_TYPE_EVENT));");
+    expect(youth).toContain("window.addEventListener(DAY_TYPE_EVENT, read);");
+    expect(youth).toContain("const shown = (picked && byType?.[picked]) || targets;");
+  });
+  it("Home's day card shows no calories to a young athlete (6)", () => {
+    expect(dayCard).toContain("eaten={eaten} proteinOnly={proteinOnly} />");
+    expect(dayCard).toContain("<ReadOnlyDaySummary macros={macros} habits={habits} proteinOnly={proteinOnly} />");
+    expect(home).toContain("proteinOnly={nutritionYouthMode}");
+    expect(home).toContain('.from("groups").select("nutrition_youth_mode").eq("id", params.groupId).maybeSingle()');
   });
 });

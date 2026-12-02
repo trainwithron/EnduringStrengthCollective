@@ -8,6 +8,7 @@ import {
   foodMacroLine,
   isPartDescription,
   liveMeals,
+  mealIdOfSlot,
   loggedChoiceName,
   partChoiceName,
   mealState,
@@ -17,6 +18,7 @@ import {
   optionMacros,
   partDescription,
   plainMacroLine,
+  planMealSlot,
   planTotals,
   progressAgainstPlan,
   scaledMacros,
@@ -198,5 +200,38 @@ describe("review fixes", () => {
   it("a logged food's numbers in plain words (2, 16)", () => {
     expect(foodMacroLine({ calories: 520, proteinG: 42, carbsG: 58, fatG: 16 })).toBe("520 calories · Protein 42 g · Carbs 58 g · Fat 16 g");
     expect(foodMacroLine({ calories: 520, proteinG: 42, carbsG: 58, fatG: 16 }, true)).toBe("Protein 42 g");
+  });
+});
+
+// The LOW round on dd894e5a (Dec 1).
+describe("low round", () => {
+  const plan = { train: [meal("b", [{ name: "T", cal: 600, p: 40, c: 80, f: 10 }]), meal("l", [{ name: "L", cal: 700, p: 50, c: 70, f: 20 }])], rest: [meal("b", [{ name: "R", cal: 400, p: 40, c: 20, f: 15 }])] };
+
+  it("a log names its menu, so a check does not carry across a day-type switch (1)", () => {
+    expect(planMealSlot("train", "b")).toBe("train:b");
+    expect(planMealSlot("rest", "b")).toBe("rest:b");
+    expect(planMealSlot("daily", "b")).toBe("b");
+    expect(mealIdOfSlot("train:b")).toBe("b");
+    expect(mealIdOfSlot("b")).toBe("b");
+    const trainLog = [{ id: "1", mealSlot: "train:b", status: "ate_it" }];
+    expect(entryForMeal(trainLog, "b", "train")?.id).toBe("1");
+    expect(entryForMeal(trainLog, "b", "rest")).toBeUndefined();
+    expect(entryForMeal(trainLog, "b")).toBeUndefined();
+    // a log saved before the menu was in the slot still counts
+    expect(entryForMeal([{ id: "2", mealSlot: "b", status: "ate_it" }], "b", "rest")?.id).toBe("2");
+    // a free-form food under the same name is something else
+    expect(entryForMeal([{ id: "3", mealSlot: "train:b", status: "quick_log" }], "b", "train")).toBeUndefined();
+    expect(nextOpenMeal([{ bucket: "rest", meal: plan.rest[0] }], trainLog)).toBe("b");
+    expect(nextOpenMeal([{ bucket: "train", meal: plan.train[0] }, { bucket: "train", meal: plan.train[1] }], trainLog)).toBe("l");
+    // the week counts the menu checked off on
+    expect(weekRow("2026-12-01", plan, null, [{ id: "1", mealSlot: "train:b", status: "ate_it" }, { id: "2", mealSlot: "train:l", status: "skipped" }]).done).toBe(2);
+    expect(weekRow("2026-12-02", plan, [2], [{ id: "1", mealSlot: "train:b", status: "ate_it" }]).done).toBe(0);
+  });
+
+  it("a day that asks its type, with every meal being updated, says so (4)", () => {
+    const emptied = [{ bucket: "train", mealId: "b" }, { bucket: "train", mealId: "l" }, { bucket: "rest", mealId: "b" }];
+    const row = weekRow("2026-12-01", plan, null, [], emptied);
+    expect(row).toMatchObject({ askType: true, meals: 0, mealsMax: 0, updating: 2 });
+    expect(weekRow("2026-12-01", plan, null, []).updating).toBe(0);
   });
 });
