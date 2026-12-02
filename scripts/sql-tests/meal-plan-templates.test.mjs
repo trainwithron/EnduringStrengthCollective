@@ -32,6 +32,17 @@ await db.exec(`
   create table public.organizations (id uuid primary key, name text, owner_id uuid references public.profiles(id));
   create table public.organization_memberships (organization_id uuid references public.organizations(id) on delete cascade, profile_id uuid references public.profiles(id) on delete cascade,
     role text not null, departing_since timestamptz, primary key (organization_id, profile_id));
+  create table public.group_memberships (group_id uuid not null, profile_id uuid references public.profiles(id) on delete cascade, role text not null);
+  -- the live definition (0453): a coach is anyone with a coach seat in a group
+  create or replace function public.is_any_group_coach()
+  returns boolean
+  language sql
+  stable
+  security definer
+  set search_path = public
+  as $$
+    select exists (select 1 from public.group_memberships where profile_id = (select auth.uid()) and role = 'coach')
+  $$;
   create or replace function public.is_org_member(target_org_id uuid)
   returns boolean language sql security definer stable set search_path = public as $$
     select exists (
@@ -87,6 +98,12 @@ await db.query(
     ($1, $2, 'coach', null), ($1, $3, 'coach', null), ($1, $4, 'owner', null), ($1, $5, 'admin', null), ($6, $7, 'owner', null), ($1, $8, 'coach', now())`,
   [org, coach, otherCoach, owner, admin, otherOrg, outsideCoach, leaving]
 );
+// Coach seats in groups (the client has an athlete seat only; the owner and the admin coach no group).
+const G1 = id(30), G2 = id(31);
+await db.query(
+  `insert into public.group_memberships (group_id, profile_id, role) values ($1, $2, 'coach'), ($1, $3, 'coach'), ($4, $5, 'coach'), ($1, $6, 'coach'), ($1, $7, 'athlete')`,
+  [G1, coach, otherCoach, G2, outsideCoach, leaving, client]
+);
 
 // As a signed-in person (or signed out).
 const as = async (who, sql, params = []) => {
@@ -119,8 +136,13 @@ expect("nobody saves one as another coach", (await add(coach, otherCoach, org)).
 expect("nobody saves one into an organization they are not in", (await add(coach, coach, otherOrg)).error !== null);
 expect("a coach leaving the organization cannot save into it", (await add(leaving, leaving, org)).error !== null);
 expect("a client cannot save one as a coach", (await add(client, coach, org)).error !== null);
+expect("a client cannot save one as themself either (not a coach of any group)", (await add(client, client, null)).error !== null);
+expect("an organization owner who coaches no group cannot save one", (await add(owner, owner, org)).error !== null);
 expect("signed out cannot save one", (await add(null, coach, null)).error !== null);
 expect("a blank name is refused", (await add(coach, coach, null, "   ")).error !== null);
+expect("a name with spaces around it is refused (the app saves it trimmed)", (await add(coach, coach, null, " Prep week ")).error !== null);
+expect("80 characters are fine", (await add(coach, coach, null, "x".repeat(80))).error === null);
+await db.exec(`delete from public.meal_plan_templates where name = '${"x".repeat(80)}'`);
 expect("a name over 80 characters is refused", (await add(coach, coach, null, "x".repeat(81))).error !== null);
 expect("days that are not a list are refused", (await add(coach, coach, null, "Object", "{}")).error !== null);
 expect("an empty week is refused", (await add(coach, coach, null, "Empty", "[]")).error !== null);

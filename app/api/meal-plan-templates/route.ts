@@ -6,6 +6,8 @@ import {
   cleanTemplateDays,
   cleanTemplateName,
   isTemplatesTableMissing,
+  readLimited,
+  TEMPLATE_BODY_MAX,
   TEMPLATES_OFF,
   templateOrganization,
   templateSummaryOf,
@@ -41,9 +43,14 @@ export async function POST(request: Request) {
   if (!user) return fail("Sign in again to save the template.", 401);
   if (!(await rateLimitAllows(`meal-plan-templates-save:${user.id}`, 60, 3600))) return fail("Too many saves just now. Wait a bit and try again.", 429);
 
+  // The size is checked before anything is parsed: the stated length first, then what really arrived (read in pieces, stopped at the limit).
+  const stated = Number(request.headers.get("content-length") ?? "0");
+  if (stated > TEMPLATE_BODY_MAX) return fail("This week is too big to save as a template.", 413);
+  const raw = await readLimited(request, TEMPLATE_BODY_MAX);
+  if (raw === null) return fail("This week is too big to save as a template.", 413);
   let body: { name?: unknown; days?: unknown };
   try {
-    body = await request.json();
+    body = JSON.parse(raw);
   } catch {
     return fail("The template couldn't be read. Try again.", 400);
   }

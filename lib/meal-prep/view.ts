@@ -4,6 +4,7 @@
 import type { PrepInfo, PrepTask, PrepTaskKind, SavedRecipeChoice, Weekday, WeekPrepSettings } from "@/lib/meal-week/types";
 import { WEEKDAY_SHORT } from "@/lib/meal-week/types";
 import { kitchenNumber } from "@/lib/meal-templates/amounts";
+import { prepMinutesFor } from "@/lib/meal-week/prep";
 import type { WeightUnit } from "@/lib/units";
 
 export const WEEKDAY_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
@@ -87,12 +88,27 @@ export function poundsText(grams: number): string {
 const WEIGHT_IN_TEXT = /(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s?(kg|g)\b/g;
 // A task's line as the client reads it. The engine writes grams; a client who uses pounds also gets pounds right after them ("990 g raw (2.2 lb)"), or after the line when the
 // grams are not written in it. A line that already says pounds or ounces is left alone. Cups and spoons in kitchen fractions either way. A batch to cook says how many
-// portions it makes ("Makes 6 portions", which the engine leaves to the screen).
-export function prepTaskText(task: Pick<PrepTask, "text" | "grams"> & Partial<Pick<PrepTask, "kind" | "covers">>, unit: WeightUnit): string {
+// portions it makes ("Makes 6 portions", which the engine leaves to the screen; portionsFor counts them).
+export function prepTaskText(task: Pick<PrepTask, "text" | "grams">, unit: WeightUnit, portions: number | null = null): string {
   let text = withPounds(kitchenFractions(task.text.trim()), task.grams, unit);
-  const portions = task.kind === "cook" ? (task.covers ?? []).length : 0;
-  if (portions > 0 && !/\bmakes\b/i.test(text)) text = `${text.replace(/[.\s]+$/, "")}. Makes ${portions} ${portions === 1 ? "portion" : "portions"}.`;
+  if (portions != null && portions > 0 && !/\bmakes\b/i.test(text)) text = `${text.replace(/[.\s]+$/, "")}. Makes ${portions} ${portions === 1 ? "portion" : "portions"}.`;
   return text;
+}
+
+// How many portions a batch to cook makes: every box packed that day with that food in it. Counted from the pack lines (one per meal, one label per box), not from the
+// cook line's own labels, which name each day and meal kind once (two numbered meals on a Monday are both "Mon Meal"). Null when no box names the food.
+export function portionsFor(cook: Pick<PrepTask, "kind" | "text" | "cookDay">, dayTasks: PrepTask[]): number | null {
+  if (cook.kind !== "cook") return null;
+  const food = cook.text.split(",")[0].trim().toLowerCase();
+  if (!food) return null;
+  let n = 0;
+  for (const t of dayTasks) {
+    if (t.kind !== "pack" || t.cookDay !== cook.cookDay) continue;
+    const colon = t.text.indexOf(":");
+    const parts = (colon >= 0 ? t.text.slice(colon + 1) : "").split("+").map((x) => x.trim().toLowerCase());
+    if (parts.some((x) => x === food || x.endsWith(` ${food}`))) n += (t.covers ?? []).length;
+  }
+  return n > 0 ? n : null;
 }
 
 function withPounds(text: string, grams: number | undefined, unit: WeightUnit): string {
@@ -140,7 +156,8 @@ export function coversLine(tasks: PrepTask[], cookDay: Weekday): string | null {
       if (!m) continue;
       const wd = WEEKDAY_SHORT.findIndex((d) => d.toLowerCase() === m[1].slice(0, 3).toLowerCase());
       if (wd >= 0) days.add(wd as Weekday);
-      const meal = m[2].toLowerCase();
+      // "Mon Meal" (a numbered meal whose title names no kind) reads "Covers meals, ..."
+      const meal = m[2].toLowerCase() === "meal" ? "meals" : m[2].toLowerCase();
       if (!meals.includes(meal)) meals.push(meal);
     }
   }
@@ -160,18 +177,19 @@ export function coversLine(tasks: PrepTask[], cookDay: Weekday): string | null {
 // The cook days that have something to prep (the engine works out tasks only for a cook day that feeds a meal), each with its tasks by section.
 export function prepListByCookDay(tasks: PrepTask[]): CookDayList[] {
   const days = [...new Set(tasks.map((t) => t.cookDay))].filter(isWeekday).sort((a, b) => a - b);
+  const minutes = prepMinutesFor(tasks);
   return days.map((cookDay) => {
     const mine = tasks.filter((t) => t.cookDay === cookDay);
     const sections = (["cook", "season", "pack"] as const)
       .map((kind) => ({ kind, title: SECTION_TITLE[kind], tasks: mine.filter((t) => SECTION_OF[t.kind] === kind) }))
       .filter((s) => s.tasks.length > 0);
-    const total = mine.reduce((s, t) => s + (t.minutes != null && t.minutes > 0 ? t.minutes : 0), 0);
     return {
       cookDay,
       sections,
       storeLines: mine.filter((t) => t.kind === "store"),
       covers: coversLine(mine, cookDay),
-      minutes: total > 0 ? Math.max(5, Math.round(total / 5) * 5) : null,
+      // the engine's own estimate (one oven preheat, shared oven and burners, seasoning and packing)
+      minutes: minutes[cookDay] ?? null,
     };
   });
 }
@@ -191,13 +209,18 @@ export function openingCookDay(cookDays: Weekday[], todayWeekday: Weekday, asked
   return sorted.find((d) => d >= todayWeekday) ?? sorted[sorted.length - 1];
 }
 
-// The line on a meal card whose option comes from a prep: "From Sunday prep: 1 lunch box. Add ½ cup black beans and ¼ cup salsa." Null when the option has no batch part (a
-// variety week's option, or one eaten fresh).
+// The kind of meal a saved title names anywhere in it, as the engine reads it (lib/meal-week/prep.ts kindOf): "Meal 2: Lunch" -> "lunch", "Meal 3: Dinner & Recovery" ->
+// "dinner"; null for "Meal 2: Midday Meal 1".
+const KINDS = ["breakfast", "lunch", "dinner", "snack"] as const;
+export const mealKindOf = (title: string): (typeof KINDS)[number] | null => KINDS.find((k) => new RegExp(`\\b${k}\\b`, "i").test(title)) ?? null;
+
+// The line on a meal card whose option comes from a prep: "From Sunday prep: 1 lunch box. Add ½ cup black beans and ¼ cup salsa." Only in a meal-prep week (a variety
+// week has no prep list to point to), and null when the option has no batch part (one eaten fresh).
 export function fromPrepLine(prep: PrepInfo | null, mealTitle: string): string | null {
-  if (!prep || !Array.isArray(prep.batch) || prep.batch.length === 0) return null;
-  // "1 lunch box" for a named meal; "1 portion" for a numbered one ("Meal 2")
-  const named = /^\s*(breakfast|lunch|dinner|snack)\b/i.exec(mealTitle);
-  const box = named ? `1 ${named[1].toLowerCase()} box` : "1 portion";
+  if (!prep || prep.week?.style !== "prep" || !Array.isArray(prep.batch) || prep.batch.length === 0) return null;
+  // "1 lunch box" for a meal whose title names its kind; "1 portion" otherwise ("Meal 2: Midday Meal 1")
+  const kind = mealKindOf(mealTitle);
+  const box = kind ? `1 ${kind} box` : "1 portion";
   const fresh = (Array.isArray(prep.fresh) ? prep.fresh : []).map((f) => kitchenFractions(String(f).trim())).filter(Boolean);
   return `From ${WEEKDAY_LONG[prep.cookDay]} prep: ${box}.${fresh.length > 0 ? ` Add ${andList(fresh)}.` : ""}`;
 }

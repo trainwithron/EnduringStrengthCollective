@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { PrepTask, Weekday } from "@/lib/meal-week/types";
 import type { WeightUnit } from "@/lib/units";
-import { WEEKDAY_LONG, nextCookDay, prepDoneKey, prepListByCookDay, prepTaskId, prepTaskText } from "@/lib/meal-prep/view";
+import { WEEKDAY_LONG, nextCookDay, prepDoneKey, portionsFor, prepListByCookDay, prepTaskId, prepTaskText } from "@/lib/meal-prep/view";
 
 // The client's prep list (Ron, Dec 2: the AI meal planner, mockup screen 3): one cook day at a time, "Prep list · Sunday", what it covers and about how long, then "Cook in bulk",
 // "Season" and "Pack and store" as rows to tick, the store line, and the next prep. Ticks are kept on this device per client and week (never sent anywhere). Grams, plus pounds or
@@ -91,7 +91,7 @@ export function MealPrepList({
                       className="mt-0.5 h-6 w-6 shrink-0 accent-moss"
                       data-prep-task
                     />
-                    <span className={`font-body text-base leading-snug break-words ${checked ? "text-steel line-through" : "text-chalk"}`}>{prepTaskText(t, weightUnit)}</span>
+                    <span className={`font-body text-base leading-snug break-words ${checked ? "text-steel line-through" : "text-chalk"}`}>{prepTaskText(t, weightUnit, portionsFor(t, tasks))}</span>
                   </label>
                 </li>
               );

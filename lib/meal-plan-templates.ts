@@ -37,7 +37,35 @@ export const TEMPLATE_DAYS_MAX = 7;
 // What one template may weigh as JSON (the table refuses over about 500 KB; this answers first with a plain reason).
 export const TEMPLATE_BYTES_MAX = 400_000;
 
-const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
+// What a save request may weigh before it is read at all (the week itself is held to TEMPLATE_BYTES_MAX after).
+export const TEMPLATE_BODY_MAX = 500_000;
+
+// The request's body as text, read in pieces and stopped as soon as it passes `max` bytes (null then), so an oversized body is never held whole or parsed.
+export async function readLimited(request: Request, max: number): Promise<string | null> {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) {
+    all.set(c, at);
+    at += c.byteLength;
+  }
+  return new TextDecoder().decode(all);
+}
+
+const DATE_KEY =/^\d{4}-\d{2}-\d{2}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isUuid = (v: unknown): v is string => typeof v === "string" && UUID.test(v);
 const isDateKey = (v: unknown): v is string => typeof v === "string" && DATE_KEY.test(v) && !Number.isNaN(Date.parse(`${v}T12:00:00Z`));

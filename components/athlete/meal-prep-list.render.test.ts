@@ -18,21 +18,24 @@ import {
   nextCookDay,
   openingCookDay,
   prepListByCookDay,
+  portionsFor,
   prepTaskText,
   prepWeekOf,
 } from "@/lib/meal-prep/view";
+import { prepMinutesFor } from "@/lib/meal-week/prep";
 import { loadPrepWeek } from "@/lib/meal-prep/load";
 
 // The client's prep list and the "From <day> prep" line (Ron, Dec 2: the AI meal planner, mockup screen 3).
 const week: WeekPrepSettings = { weekId: "w1", style: "prep", cookDays: [0, 3], bases: { proteins: ["chicken breast"], carbs: ["white rice", "potatoes"] }, flavours: ["chipotle", "lemon-herb"] };
 const covers = ["Mon Lunch", "Tue Lunch", "Wed Lunch", "Mon Dinner", "Tue Dinner", "Wed Dinner"];
 const tasks: PrepTask[] = [
-  { cookDay: 0, kind: "cook", text: "Chicken breast, 990 g raw. Bake at 425°F for 20–22 minutes, until 165°F inside. Makes 6 portions", grams: 990, minutes: 25, covers },
+  { cookDay: 0, kind: "cook", text: "Chicken breast, 990 g raw. Bake at 425°F for 20–22 minutes, until 165°F inside. Makes 6 portions", grams: 990, ovenTempF: 425, minutes: 25, covers },
   { cookDay: 0, kind: "cook", text: "White rice, 180 g dry (1 cup). Makes about 3 cups cooked", grams: 180, minutes: 20, covers: covers.slice(0, 3) },
-  { cookDay: 0, kind: "cook", text: "Potatoes, 900 g (about 4). Cube and roast at 425°F for 30 minutes.", grams: 900, minutes: 30, covers: covers.slice(3) },
+  { cookDay: 0, kind: "cook", text: "Potatoes, 900 g (about 4). Cube and roast at 425°F for 30 minutes.", grams: 900, ovenTempF: 425, minutes: 30, covers: covers.slice(3) },
   { cookDay: 0, kind: "season", text: "Half the chicken: chipotle (for lunches)", covers: covers.slice(0, 3) },
   { cookDay: 0, kind: "season", text: "Other half: lemon-herb (for dinners)", covers: covers.slice(3) },
   { cookDay: 0, kind: "pack", text: "3 lunch boxes: 160 g chipotle chicken + 1 cup rice", covers: covers.slice(0, 3) },
+  { cookDay: 0, kind: "pack", text: "3 dinner boxes: lemon-herb chicken breast + potatoes", covers: covers.slice(3) },
   { cookDay: 0, kind: "store", text: "Keep everything in the fridge and eat it by Wednesday.", eatBy: 3, covers: [] },
   { cookDay: 3, kind: "cook", text: "Chicken breast, 990 g raw. Bake at 425°F for 20–22 minutes.", grams: 990, minutes: 25, covers: ["Thu Lunch", "Fri Lunch", "Sat Lunch", "Thu Dinner"] },
 ];
@@ -43,7 +46,10 @@ describe("the prep list", () => {
   it("is titled by the cook day, with what it covers and about how long", () => {
     const html = render();
     expect(html).toContain("Prep list · Sunday");
-    expect(html).toContain("Covers lunch and dinner, Mon–Wed · about 75 minutes");
+    // the engine's own estimate (lib/meal-week/prep.ts prepMinutesFor): one preheat, the oven shared, packing and seasoning
+    const minutes = prepMinutesFor(tasks)[0];
+    expect(minutes).toBeGreaterThan(0);
+    expect(html).toContain(`Covers lunch and dinner, Mon–Wed · about ${minutes} minutes`);
   });
 
   it("has Cook in bulk, Season and Pack and store, in that order, each task a labelled checkbox", () => {
@@ -52,8 +58,8 @@ describe("the prep list", () => {
     expect(cook).toBeGreaterThan(-1);
     expect(cook).toBeLessThan(season);
     expect(season).toBeLessThan(pack);
-    // 6 tickable tasks on Sunday (the store line is read, not ticked); every checkbox sits inside its label with the task's words
-    expect(html.match(/type="checkbox"/g)?.length).toBe(6);
+    // 7 tickable tasks on Sunday (the store line is read, not ticked); every checkbox sits inside its label with the task's words
+    expect(html.match(/type="checkbox"/g)?.length).toBe(7);
     expect(html).toMatch(/<label[^>]*min-h-11[^>]*><input type="checkbox"[^>]*\/><span[^>]*>Half the chicken: chipotle \(for lunches\)<\/span><\/label>/);
     expect(html).toContain("Keep everything in the fridge and eat it by Wednesday.");
   });
@@ -83,6 +89,18 @@ describe("the prep list", () => {
     expect(src).toContain("prepDoneKey(athleteId, weekId)");
     expect(src.match(/try \{/g)?.length).toBeGreaterThanOrEqual(2);
     expect(src).not.toContain("fetch(");
+  });
+
+  it("portions are counted box by box, even when two numbered meals share a day label", () => {
+    const day: PrepTask[] = [
+      { cookDay: 0, kind: "cook", text: "Chicken breast, 330 g raw.", grams: 330, covers: ["Mon Meal"] },
+      { cookDay: 0, kind: "pack", text: "1 meal box: chicken breast + white rice", covers: ["Mon Meal"] },
+      { cookDay: 0, kind: "pack", text: "1 meal box: taco chicken breast", covers: ["Mon Meal"] },
+      { cookDay: 0, kind: "pack", text: "1 meal box: salmon", covers: ["Mon Meal"] },
+    ];
+    expect(portionsFor(day[0], day)).toBe(2);
+    expect(prepTaskText(day[0], "kg", portionsFor(day[0], day))).toBe("Chicken breast, 330 g raw. Makes 2 portions.");
+    expect(portionsFor({ cookDay: 0, kind: "cook", text: "Quinoa, 200 g dry." }, day)).toBeNull();
   });
 
   it("a batch to cook says how many portions it makes, unless its line already does", () => {
@@ -140,7 +158,7 @@ const prep = (over: Partial<PrepInfo> = {}): PrepInfo => ({
 });
 const lunch = (p: PrepInfo | null, name = "Chipotle Chicken Bowl") => ({
   mealId: "lunch",
-  title: "Lunch",
+  title: "Meal 2: Lunch",
   proteinTarget: 40,
   carbsTarget: 50,
   fatTarget: 15,
@@ -203,13 +221,52 @@ describe("the prep list from the engine's own tasks (lib/meal-week/prep prepTask
   });
 });
 
+describe("the ways in", () => {
+  it("the shopping list's Prep list opens the week of the first prep-week day it lists, not today's", () => {
+    const src = readFileSync("components/athlete/client-grocery-list.tsx", "utf8");
+    expect(src).toContain("const prepDay = days.find((d) => prepWeekOf([d])) ?? null;");
+    expect(src).toContain("/nutrition/prep?day=${prepDay.date}");
+    expect(src).not.toContain("prep?day=${todayKey}");
+  });
+  it("a ?day that is not a real date is a page that does not exist", () => {
+    const src = readFileSync("app/(coach)/groups/[groupId]/nutrition/prep/page.tsx", "utf8");
+    expect(src).toContain("if (searchParams.day !== undefined && (typeof searchParams.day !== \"string\" || !validDay(searchParams.day))) notFound();");
+  });
+});
+
+describe("a cook day never lists a day already eaten", () => {
+  it("a Wednesday-only prep week: Wednesday's list covers Wed to Sat of its week, never Sun to Tue, and freezes nothing already past", () => {
+    const batch = [{ name: "Chicken Breast", foodKey: null, grams: 165, state: "raw" as const, role: "protein" as const, flavour: "chipotle", method: "oven" as const }];
+    const wedOnly = { ...week, cookDays: [3 as const] };
+    // Sun Dec 6 to Sat Dec 12, every day's lunch from the Wednesday prep
+    const dates = ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12"];
+    const rows = dates.map((d) => ({ log_date: d, meals: { daily: [lunch(prep({ cookDay: 3, batch, week: wedOnly }))] } }));
+    const got = loadPrepWeek(rows, { allergies: [], intolerances: [], dislikes: [], dietType: null } as never);
+    if (!got || got === "unreadable") throw new Error("expected a prep week");
+    const labels = got.tasks.flatMap((t) => t.covers);
+    expect(labels.length).toBeGreaterThan(0);
+    for (const past of ["Sun", "Mon", "Tue"]) expect(labels.some((l) => l.startsWith(past))).toBe(false);
+    const cook = got.tasks.find((t) => t.kind === "cook")!;
+    expect(cook.grams).toBe(165 * 4); // Wed, Thu, Fri, Sat
+    const store = got.tasks.filter((t) => t.kind === "store").map((t) => t.text).join(" ");
+    for (const past of ["Sunday", "Monday", "Tuesday"]) expect(store).not.toContain(past);
+    const html = render({ tasks: got.tasks, openOn: 3 });
+    expect(html).toContain("Covers lunch, Wed–Sat");
+  });
+});
+
 describe("From <day> prep on the meal card", () => {
   it("the line: the cook day, the portion and the fresh add-ons in kitchen fractions", () => {
-    expect(fromPrepLine(prep(), "Lunch")).toBe("From Sunday prep: 1 lunch box. Add ½ cup black beans and ¼ cup salsa.");
-    expect(fromPrepLine(prep({ fresh: [] }), "Dinner")).toBe("From Sunday prep: 1 dinner box.");
-    expect(fromPrepLine(prep({ cookDay: 3 }), "Meal 2")).toBe("From Wednesday prep: 1 portion. Add ½ cup black beans and ¼ cup salsa.");
-    expect(fromPrepLine(prep({ batch: [] }), "Lunch")).toBeNull();
-    expect(fromPrepLine(null, "Lunch")).toBeNull();
+    // the titles the plan really saves (lib/meal-engine.ts buildMealSpecs)
+    expect(fromPrepLine(prep(), "Meal 2: Lunch")).toBe("From Sunday prep: 1 lunch box. Add ½ cup black beans and ¼ cup salsa.");
+    expect(fromPrepLine(prep({ fresh: [] }), "Meal 3: Dinner & Recovery")).toBe("From Sunday prep: 1 dinner box.");
+    expect(fromPrepLine(prep({ fresh: [] }), "Meal 1: Breakfast")).toBe("From Sunday prep: 1 breakfast box.");
+    expect(fromPrepLine(prep({ fresh: [] }), "Snack: Between-Meal Fuel")).toBe("From Sunday prep: 1 snack box.");
+    expect(fromPrepLine(prep({ cookDay: 3 }), "Meal 2: Midday Meal 1")).toBe("From Wednesday prep: 1 portion. Add ½ cup black beans and ¼ cup salsa.");
+    expect(fromPrepLine(prep({ batch: [] }), "Meal 2: Lunch")).toBeNull();
+    expect(fromPrepLine(null, "Meal 2: Lunch")).toBeNull();
+    // a variety week has no prep list to point to
+    expect(fromPrepLine(prep({ week: { ...week, style: "variety" } }), "Meal 2: Lunch")).toBeNull();
   });
   it("is on the card, highlighted, for an option with prep; not on one without", () => {
     const html = renderToStaticMarkup(createElement(PlanMealCard, { meal: lunch(prep()) as never }));

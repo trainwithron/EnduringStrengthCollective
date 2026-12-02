@@ -35,14 +35,16 @@ export async function ClientGroceryList({
   }
   if (days.length === 0) return null;
   // A meal-prep week: the way to its prep list from here (Ron, Dec 2: the AI meal planner). From the plan as the client is shown it.
-  const prepGroup = prepWeekOf(days) ? (rows.find((r) => r.group_id)?.group_id ?? null) : null;
+  // It opens the week of the first prep-week day listed (the list runs 7 days from today, so it can start in one plan week and end in the next).
+  const prepDay = days.find((d) => prepWeekOf([d])) ?? null;
+  const prepGroup = prepDay ? (rows.find((r) => r.log_date === prepDay.date)?.group_id ?? null) : null;
   const weekdays = trainingWeekdays !== undefined ? trainingWeekdays : await trainingWeekdaysFor(supabase, athleteId, days, rows);
   return (
     <section aria-label="Your shopping list">
       <div className="flex items-center justify-between gap-3 mb-2">
         <h2 className="font-display uppercase text-sm tracking-wide text-steel">Shopping list</h2>
-        {prepGroup && (
-          <a href={`/groups/${prepGroup}/nutrition/prep?day=${todayKey}`} className="inline-flex items-center min-h-11 font-body text-sm text-chalk underline underline-offset-2" data-prep-list-link>
+        {prepGroup && prepDay && (
+          <a href={`/groups/${prepGroup}/nutrition/prep?day=${prepDay.date}`} className="inline-flex items-center min-h-11 font-body text-sm text-chalk underline underline-offset-2" data-prep-list-link>
             Prep list
           </a>
         )}

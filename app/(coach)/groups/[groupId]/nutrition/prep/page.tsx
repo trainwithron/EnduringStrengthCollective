@@ -42,7 +42,10 @@ export default async function PrepListPage(props: { params: Promise<{ groupId: s
 
   const timezone = await getGroupCoachTimezone(supabase, params.groupId);
   const todayKey = dateKeyInZone(timezone);
-  const dayKey = typeof searchParams.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(searchParams.day) ? searchParams.day : todayKey;
+  // A ?day that is not a real date is a page that does not exist (not a read failure).
+  const validDay = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T12:00:00Z`)) && new Date(`${d}T12:00:00Z`).toISOString().slice(0, 10) === d;
+  if (searchParams.day !== undefined && (typeof searchParams.day !== "string" || !validDay(searchParams.day))) notFound();
+  const dayKey = typeof searchParams.day === "string" ? searchParams.day : todayKey;
   const dates = getWeekDates(dayKey);
 
   const { data: prefsRow, error: prefsError } = await supabase.from("client_nutrition_preferences").select("*").eq("athlete_id", athleteId).maybeSingle();

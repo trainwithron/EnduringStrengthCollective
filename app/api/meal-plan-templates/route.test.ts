@@ -100,7 +100,9 @@ vi.mock("@/lib/standing-macros", () => ({
   fetchStandingHistory: async () => (state.standing ? [{ effective_from: "2026-01-01", ...state.standing }] : []),
 }));
 vi.mock("@/lib/meal-prep/engine", () => ({
-  runMealWeek: async (_req: Request, body: unknown) => {
+  // the engine helper gets the coach's own session (never the server key: that mock throws) and the signed-in user
+  runMealWeek: async (db: { auth?: unknown }, user: { id: string }, body: unknown) => {
+    if (!db?.auth || user?.id !== state.user?.id) throw new Error("the engine must get the coach's own session and user");
     state.engineCalls.push(body);
     return { status: state.engineStatus, result: state.engineResult };
   },
@@ -153,6 +155,25 @@ describe("POST /api/meal-plan-templates (Save as template)", () => {
     state.orgMembers[0].departing_since = "2026-11-01";
     expect((await save({ name: "Mine", days: DAYS })).status).toBe(200);
     expect(state.inserted[0].organization_id).toBeNull();
+  });
+  it("an oversized request is refused before it is read whole or parsed", async () => {
+    const { POST } = await import("./route");
+    const stated = new Request("https://app.test/api/meal-plan-templates", { method: "POST", headers: { "content-type": "application/json", "content-length": "600000" }, body: "{}" });
+    expect((await POST(stated)).status).toBe(413);
+    // no stated length: the body is read in pieces and stopped at the limit
+    const big = JSON.stringify({ name: "x", days: [{ log_date: "2026-12-06", meals: { daily: [{ mealId: "1", note: "x".repeat(600_000) }] } }] });
+    const stream = new ReadableStream({
+      start(c) {
+        const bytes = new TextEncoder().encode(big);
+        for (let i = 0; i < bytes.length; i += 64_000) c.enqueue(bytes.slice(i, i + 64_000));
+        c.close();
+      },
+    });
+    const unstated = new Request("https://app.test/api/meal-plan-templates", { method: "POST", body: stream, duplex: "half" } as RequestInit);
+    const res = await POST(unstated);
+    expect(res.status).toBe(413);
+    expect(await res.json()).toEqual({ ok: false, error: "This week is too big to save as a template." });
+    expect(state.inserted).toEqual([]);
   });
   it("a client (not a coach anywhere) cannot save one", async () => {
     state.user = { id: CLIENT };
