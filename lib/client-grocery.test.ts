@@ -18,7 +18,7 @@ const none = { allergies: [], intolerances: [], dislikes: [], dietType: "omnivor
 const names = (rules: Parameters<typeof clientGroceryDays>[1], mode: "split" | "featured" = "split") => {
   const days = clientGroceryDays([row("2026-10-18"), row("2026-10-19")], rules);
   if (!days) return null;
-  return compileGroceryList(days, { mode }).categories.flatMap((c) => c.items.map((i) => i.name));
+  return compileGroceryList(days, { mode }).aisles.flatMap((a) => a.items.map((i) => i.name));
 };
 
 describe("a client's own grocery list", () => {
@@ -58,6 +58,6 @@ describe("how it is wired", () => {
     const panel = src("components/coach/nutrition/grocery-list-panel.tsx");
     expect(panel).toContain("Your coach hasn't saved a meal plan for the coming week yet.");
     expect(panel).toContain("Build the week above");
-    expect(panel).toContain('audience === "client" ? "Grocery list"');
+    expect(panel).toContain('audience === "client" ? "Shopping list"');
   });
 });

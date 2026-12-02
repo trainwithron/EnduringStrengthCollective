@@ -18,32 +18,32 @@ const day = (date: string): PlanDay => ({ date, carbCycling: false, meals: { dai
 describe("the grocery list", () => {
   it("adds the same ingredient across meals and days into one line, grouped by aisle, in grams", () => {
     const list = compileGroceryList([day("2026-11-20"), day("2026-11-21")], { metric: true });
-    expect(list.categories.map((c) => c.label)).toEqual(["Proteins", "Starches and grains"]);
-    expect(list.categories[0].items).toEqual([expect.objectContaining({ name: "Chicken Breast", qty: 800, display: "800g" })]);
-    expect(list.categories[1].items[0].display).toBe("160g");
+    expect(list.aisles.map((a) => a.label)).toEqual(["Meat & seafood", "Bread & grains"]);
+    expect(list.aisles[0].items).toEqual([expect.objectContaining({ name: "Chicken Breast", qty: 800, amount: "800 g · about 4" })]);
+    expect(list.aisles[1].items[0].amount).toBe("160 g");
   });
 
-  it("every item can be ticked as already there; a ticked item stays on the list (crossed off) and is shared as such", () => {
+  it("every item can be checked into the cart; a checked item stays on the list (struck through, under In cart) and is shared as such", () => {
     const html = renderToStaticMarkup(createElement(GroceryListPanel, { days: [day("2026-11-20")], clientName: "Sam", metric: true, storageKey: "k" }));
-    expect(html).toContain('aria-label="Already have Chicken Breast"');
+    expect(html).toMatch(/<span class="sr-only">In cart: (<!-- -->)?Chicken Breast<\/span>/);
     expect(html).toContain('type="checkbox"');
-    expect(html).toContain("it stays on the list, crossed off. Tap it again to untick it.");
-    expect(html).toContain("Share");
+    expect(html).toContain("Share as text");
+    expect(html).toContain("Hide checked");
     expect(html).toContain("Print");
     expect(html).not.toContain("Instacart");
     const list = compileGroceryList([day("2026-11-20")], { metric: true });
-    const have = new Set([groceryItemId(list.categories[0].items[0])]);
-    expect(groceryListText(list, "LIST", have)).toContain("  Chicken Breast: 400g (have it)");
-    expect(groceryListText(list, "LIST", have)).toMatch(/\n {2}Jasmine[^\n]*Rice: 80g\n/);
+    const inCart = new Set([groceryItemId(list.aisles[0].items[0])]);
+    expect(groceryListText(list, "LIST", inCart)).toContain("ALREADY IN THE CART\nChicken Breast");
+    expect(groceryListText(list, "LIST", inCart)).toMatch(/\n- Jasmine rice: 80 g\n/);
   });
 
-  it("an untick never deletes: the panel toggles the tick and keeps the item; the ticks live on the device only", () => {
+  it("an uncheck never deletes: the panel toggles the check and keeps the item; the checks live on the device only", () => {
     const panel = src("components/coach/nutrition/grocery-list-panel.tsx");
     expect(panel).toContain("if (next.has(id)) next.delete(id);\n      else next.add(id);");
     expect(panel).toContain('got ? "text-steel line-through" : "text-chalk"');
     expect(panel).toContain("window.localStorage.setItem(storageKey");
-    // kept per week: last week's ticks never carry onto next week's list
-    expect(panel).toContain("const storageKey = baseKey && days.length > 0 ? `${baseKey}:${getWeekDates(days[0].date)[0]}` : undefined;");
+    // kept per client per list range: another range's checks never carry onto this list
+    expect(panel).toContain("const storageKey = baseKey && days.length > 0 ? `${baseKey}:${allDates[0]}:${allDates[allDates.length - 1]}` : undefined;");
     expect(panel).toContain('typeof navigator.share === "function"');
     expect(src("components/coach/nutrition/grocery-list-section.tsx")).toContain("storageKey={`grocery-have:coach:${athleteId}`}");
     expect(src("components/athlete/client-grocery-list.tsx")).toContain("storageKey={`grocery-have:client:${athleteId}`}");

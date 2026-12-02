@@ -1,23 +1,119 @@
-import { UNIT_WEIGHT_G, riceCakes, toOz } from "@/lib/meal-templates";
+import { FOOD_DENSITY, riceCakes, type FoodKey } from "@/lib/meal-templates";
 import { choicesFeaturedFirst, mealRecipeChoices, type MealEntryPayload, type MealPlanBucket } from "@/lib/meal-plan-assignment";
-import { isStructuredLine } from "@/lib/meal-line";
+import { isStructuredLine, type MealLine } from "@/lib/meal-line";
 import { displayNameOfKey } from "@/lib/meal-swap";
 
-// The grocery list, ported from Ron's Mix & Macros app (generateMasterGroceryList). It reads the SAVED plan: for each day, the option the client's card shows first in each meal
-// (or every option, split evenly), adds up the structured lines across the week (swaps included, because a swap rewrites the line) and rounds the way the old app did: eggs to
-// dozens, sourdough to loaves of 16 slices, liquid egg whites to 500 g cartons, rice and potatoes to bag sizes for a client who uses pounds, foods counted in pieces with their estimated
-// weight, and large weights also in pounds and ounces. Lines that carry no amounts (a coach's own recipe, an AI option, a plan saved before amounts were kept) cannot be added up; they
-// are listed by name so nothing is silently missing. Pure: no database, no network.
+// The shopping list, first ported from Ron's Mix & Macros app (generateMasterGroceryList) and reworked for the client meal plan view (Dec 1, spec C9). It reads the SAVED plan: for
+// each day, the option the client's card shows first in each meal (or every option, split evenly), and adds up the structured lines across the days (swaps included, because a swap
+// rewrites the line). Each line is bought as the food AND form the recipe printed: "Hard-Boiled Egg Whites" are boiled from whole eggs, so they are bought as eggs, never as a carton
+// of liquid whites (the line's food key alone said "liquid"). Items are grouped by store aisle, each with what to buy ("1.05 kg · about 5", "2 cans") and the meals and days that use
+// it. Staples (salt, pepper, spices, cooking spray, water) are listed apart under "Check you have these" and are not counted as items. Lines with no food key (a coach's own recipe,
+// an AI option, an older plan) are still listed, by name, so nothing is silently missing. Pure: no database, no network.
 
-export type GroceryCategory = "proteins" | "starches" | "fats" | "dairy" | "produce";
-export const CATEGORY_ORDER: GroceryCategory[] = ["proteins", "starches", "fats", "dairy", "produce"];
-export const CATEGORY_LABEL: Record<GroceryCategory, string> = {
-  proteins: "Proteins",
-  starches: "Starches and grains",
-  fats: "Fats and oils",
-  dairy: "Dairy and liquids",
-  produce: "Produce and veggies",
+export type GroceryAisle = "produce" | "meat" | "dairy" | "bread" | "canned" | "frozen" | "pantry" | "other";
+export const AISLE_ORDER: GroceryAisle[] = ["produce", "meat", "dairy", "bread", "canned", "frozen", "pantry", "other"];
+export const AISLE_LABEL: Record<GroceryAisle, string> = {
+  produce: "Produce",
+  meat: "Meat & seafood",
+  dairy: "Dairy & eggs",
+  bread: "Bread & grains",
+  canned: "Canned & jars",
+  frozen: "Frozen",
+  pantry: "Oils, spices & sauces",
+  other: "Other",
 };
+
+// The store aisle of every food in the food table. Typed over every key, so a food added to the table without an aisle does not compile.
+export const AISLE_OF_KEY: Record<FoodKey, GroceryAisle> = {
+  ground_beef_80_20: "meat", ground_beef_85_15: "meat", ground_beef_90_10: "meat", ground_beef_93_7: "meat", ground_beef_96_4: "meat",
+  sirloin_steak: "meat", flank_steak: "meat", ribeye_steak: "meat", ny_strip: "meat", filet_mignon: "meat", skirt_steak: "meat",
+  chuck_roast: "meat", chuck_roast_trimmed: "meat", brisket: "meat", flat_iron: "meat", porterhouse: "meat",
+  beef_jerky: "other",
+  chicken_breast: "meat", chicken_thigh: "meat", chicken_drumstick: "meat", chicken_wing: "meat", chicken_tenderloin: "meat",
+  ground_turkey_93_7: "meat", ground_turkey_99_1: "meat", turkey_breast: "meat", turkey_tenderloin: "meat",
+  pork_tenderloin: "meat", pork_chop: "meat", pork_roast: "meat",
+  salmon_raw: "meat", white_fish: "meat", shrimp_raw: "meat", mahi_mahi: "meat", halibut: "meat", scallops: "meat",
+  tuna_canned: "canned",
+  egg_whole_large: "dairy", egg_whites_liquid: "dairy",
+  greek_yogurt_0pct: "dairy", cottage_cheese_2pct: "dairy", ricotta_part_skim: "dairy", string_cheese: "dairy",
+  milk_skim: "dairy", milk_whole: "dairy", milk_2_pct: "dairy", milk_almond_unsweet: "dairy", milk_oat: "dairy", milk_soy_unsweet: "dairy",
+  whey_isolate: "other", casein_protein: "other", pea_protein: "other", plant_protein: "other",
+  // Tofu, tempeh and seitan sit in the chilled case of the produce section in most stores.
+  tofu_extra_firm: "produce", tempeh_organic: "produce", seitan: "produce",
+  tvp_dry: "other",
+  // Shelled edamame is sold frozen.
+  edamame: "frozen",
+  rolled_oats_dry: "bread", sourdough_slice: "bread", shredded_wheat: "bread", bran_flakes: "bread", brown_rice_dry: "bread", whole_wheat_bread: "bread",
+  apple_raw: "produce", pear_raw: "produce",
+  cream_of_rice_dry: "bread", cream_of_wheat_dry: "bread", rice_krispies: "bread", corn_flakes: "bread", white_bread_slice: "bread", bagel_plain: "bread",
+  applesauce_unsweet: "canned",
+  grapes_raw: "produce", banana_raw: "produce", pineapple_raw: "produce",
+  jasmine_rice_dry: "bread", brown_rice_pasta: "bread", quinoa_dry: "bread",
+  potato_russet_raw: "produce", sweet_potato_raw: "produce",
+  whole_wheat_wrap: "bread", rice_cake: "bread",
+  lentils_cooked: "canned", chickpeas_cooked: "canned", black_beans_cooked: "canned",
+  honey_raw: "pantry",
+  fruit_juice_100: "other",
+  butternut_squash: "produce",
+  berries_mixed: "produce", strawberries_raw: "produce", blueberries_raw: "produce", raspberries_raw: "produce", blackberries_raw: "produce",
+  peach_raw: "produce", nectarine_raw: "produce", plum_raw: "produce", cherries_raw: "produce", kiwi_raw: "produce", orange_raw: "produce",
+  lime_raw: "produce", lemon_raw: "produce", grapefruit_raw: "produce", mango_raw: "produce", cantaloupe_raw: "produce", honeydew_raw: "produce", watermelon_raw: "produce",
+  spinach_raw: "produce", broccoli_raw: "produce", cauliflower_raw: "produce", cabbage_green: "produce", kale_raw: "produce", arugula_raw: "produce",
+  swiss_chard_raw: "produce", collard_greens_raw: "produce", bok_choy_raw: "produce", brussels_sprouts: "produce", romaine_lettuce: "produce",
+  radicchio_raw: "produce", carrots_raw: "produce", bell_pepper_raw: "produce", zucchini_raw: "produce", asparagus_raw: "produce", green_beans_raw: "produce",
+  beets_raw: "produce", radishes_raw: "produce", turnips_raw: "produce", parsnips_raw: "produce", eggplant_raw: "produce", sugar_snap_peas: "produce",
+  onions_raw: "produce", celery_raw: "produce", shallots_raw: "produce", leeks_raw: "produce", scallions_raw: "produce", fennel_bulb_raw: "produce",
+  juice_tart_cherry: "other", juice_orange: "other", juice_apple: "other", juice_cranberry: "other", coconut_water: "other",
+  avocado_hass: "produce",
+  olive_oil_g: "pantry", sesame_oil_g: "pantry",
+  butter_grassfed: "dairy",
+  almonds_raw: "other", walnuts_raw: "other", macadamia_raw: "other", chia_seeds: "other", pumpkin_seeds: "other", hemp_seeds: "other",
+  peanut_butter_nat: "canned",
+};
+
+export const aisleOfKey = (key: string): GroceryAisle => (key in AISLE_OF_KEY ? AISLE_OF_KEY[key as FoodKey] : "other");
+
+// What a food is called on the list, where the recipe name says more than a shopper needs ("Rolled Oats (Dry)" is bought as rolled oats; the amount is the dry weight anyway).
+const GROCERY_NAME: Partial<Record<FoodKey, string>> = {
+  egg_whole_large: "Eggs, large",
+  egg_whites_liquid: "Liquid egg whites",
+  jasmine_rice_dry: "Jasmine rice",
+  brown_rice_dry: "Brown rice",
+  quinoa_dry: "Quinoa",
+  rolled_oats_dry: "Rolled oats",
+  cream_of_rice_dry: "Cream of rice",
+  black_beans_cooked: "Black beans, canned",
+  chickpeas_cooked: "Chickpeas, canned",
+  lentils_cooked: "Lentils, canned",
+  tuna_canned: "Canned tuna",
+  sourdough_slice: "Sourdough bread",
+  potato_russet_raw: "Russet potatoes",
+};
+
+// The name a grocery food key is listed under.
+export function groceryNameOfKey(key: string): string {
+  return GROCERY_NAME[key as FoodKey] ?? displayNameOfKey(key);
+}
+
+// About 33 g of white in one large egg (USDA, egg white from one large egg).
+export const EGG_WHITE_G_PER_LARGE_EGG = 33;
+
+export interface GroceryFood {
+  key: string;
+  qty: number;
+  unit: string;
+}
+
+// The food a printed line is bought as. The line's food key decides, except where the printed name says the food is made from something else: hard-boiled egg whites come from
+// whole eggs (bought by count), never from a carton of liquid whites. This is the line's OWN food and form, not a lookup by name: the rule only re-reads the form word on a line whose
+// key it already knows.
+export function groceryFoodOf(line: Pick<MealLine, "label" | "name" | "text"> & { foodKey: string; qty: number; unit: string }): GroceryFood {
+  const printed = `${line.label ?? ""} ${line.name ?? ""} ${line.text ?? ""}`;
+  if (line.foodKey === "egg_whites_liquid" && /\bboiled\b/i.test(printed)) {
+    return { key: "egg_whole_large", qty: line.unit === "g" ? line.qty / EGG_WHITE_G_PER_LARGE_EGG : line.qty, unit: "large" };
+  }
+  return { key: line.foodKey, qty: line.qty, unit: line.unit };
+}
 
 export interface PlanDay {
   date: string;
@@ -28,151 +124,388 @@ export interface PlanDay {
 export interface GroceryOptions {
   // "featured": the option the client's card shows first in each meal, each day. "split": every option in each meal, each counted for an equal share of the days.
   mode?: "featured" | "split";
-  // For a carb-cycling plan (a training-day menu and a rest-day menu): how many of the week's days are training days. Default 4.
+  // For a carb-cycling plan (a training-day menu and a rest-day menu): the client's training weekdays (0 Sunday .. 6 Saturday), from their program. Each day then counts the menu
+  // for its own day type. Without them, each day counts a share of both menus.
+  trainingWeekdays?: number[] | null;
+  // When the training weekdays are not known: how many of the week's days are training days. Default 4.
   trainingDaysPerWeek?: number;
-  // Metric clients get no ounces, pounds or bag sizes.
+  // Metric clients get grams and litres only; others get pounds and cups first, with the metric amount after it.
   metric?: boolean;
 }
 
 export interface GroceryItem {
-  category: GroceryCategory;
+  // Stable for the same food in the same unit (the checks kept on a device are keyed by it).
+  id: string;
+  aisle: GroceryAisle;
+  // The grocery food key, or null for a line listed by name (no food key).
+  key: string | null;
   name: string;
   qty: number;
   unit: string;
-  display: string;
+  // What to buy: "1.05 kg · about 5", "630 g · 2 heads", "14 large · 2 dozen". "Amount not saved" when the plan kept no amount.
+  amount: string;
+  noAmount: boolean;
+  // The meals and days that use it: "Lunch Mon–Sun", "Breakfast Mon–Fri; Lunch Wed".
+  usedIn: string;
 }
 
 export interface GroceryList {
-  categories: { key: GroceryCategory; label: string; items: GroceryItem[] }[];
-  // Foods in the plan whose amounts are not kept (so they could not be added up), by name.
-  unstructured: string[];
+  aisles: { key: GroceryAisle; label: string; items: GroceryItem[] }[];
+  // Staples the meals call for, to check at home: "Salt", "Pepper", "Paprika", "Cooking spray", "Water". Not counted as items.
+  staples: string[];
   daysCounted: number;
+  itemCount: number;
+  // The dates counted, in order.
+  dates: string[];
 }
 
-// How much of a day each menu counts for. A day that has a daily menu counts it fully; a carb-cycling day counts its training menu for the training-day share of the week and its rest
-// menu for the rest.
-function bucketWeights(day: PlanDay, trainingDaysPerWeek: number): { bucket: MealPlanBucket; weight: number }[] {
+// How much of a day each menu counts for. A day that has a daily menu counts it fully. A carb-cycling day counts its own menu when the client's training weekdays are known, and
+// otherwise its training menu for the training-day share of the week and its rest menu for the rest.
+function bucketWeights(day: PlanDay, opts: { trainingWeekdays: number[] | null; trainingDaysPerWeek: number }): { bucket: MealPlanBucket; weight: number }[] {
   const has = (b: MealPlanBucket) => Array.isArray(day.meals[b]) && day.meals[b].length > 0;
   const out: { bucket: MealPlanBucket; weight: number }[] = [];
   if (has("daily")) out.push({ bucket: "daily", weight: 1 });
   if (has("train") && has("rest")) {
-    const t = Math.min(7, Math.max(0, trainingDaysPerWeek)) / 7;
-    out.push({ bucket: "train", weight: t }, { bucket: "rest", weight: 1 - t });
+    if (opts.trainingWeekdays && opts.trainingWeekdays.length > 0) {
+      out.push({ bucket: opts.trainingWeekdays.includes(weekdayOf(day.date)) ? "train" : "rest", weight: 1 });
+    } else {
+      const t = Math.min(7, Math.max(0, opts.trainingDaysPerWeek)) / 7;
+      out.push({ bucket: "train", weight: t }, { bucket: "rest", weight: 1 - t });
+    }
   } else if (has("train")) out.push({ bucket: "train", weight: 1 });
   else if (has("rest")) out.push({ bucket: "rest", weight: 1 });
   return out;
 }
 
+// ---------- dates ----------
+
+const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const dayMs = 86_400_000;
+const utcOf = (dateKey: string) => Date.parse(`${dateKey}T12:00:00Z`);
+export const weekdayOf = (dateKey: string): number => new Date(utcOf(dateKey)).getUTCDay();
+export const weekdayShort = (dateKey: string): string => DAY_SHORT[weekdayOf(dateKey)] ?? dateKey;
+
+// Days as runs of weekdays: "Mon–Sun", "Mon–Wed, Fri". Consecutive calendar dates make one run.
+export function dayRuns(dates: string[]): string {
+  const sorted = [...new Set(dates)].sort();
+  const runs: string[][] = [];
+  for (const d of sorted) {
+    const last = runs[runs.length - 1];
+    if (last && Math.round((utcOf(d) - utcOf(last[last.length - 1])) / dayMs) === 1) last.push(d);
+    else runs.push([d]);
+  }
+  return runs
+    .map((r) => (r.length === 1 ? weekdayShort(r[0]) : r.length === 2 ? `${weekdayShort(r[0])}, ${weekdayShort(r[1])}` : `${weekdayShort(r[0])}–${weekdayShort(r[r.length - 1])}`))
+    .join(", ");
+}
+
+// ---------- staples ----------
+
+// Staples the meals call for, matched in the ingredient lines and the preparation text. "Pepper" alone is a staple only as black or ground pepper or "salt and pepper": a bell pepper
+// is a vegetable. Water in "packed in water" (a label note on canned tuna) is not something to have at home.
+const STAPLES: { name: string; re: RegExp }[] = [
+  { name: "Salt", re: /\b(?:sea |kosher |table )?salt\b/i },
+  { name: "Pepper", re: /\b(?:black|ground|cracked) pepper\b|\bsalt (?:and|&) pepper\b|^pepper$/i },
+  { name: "Paprika", re: /\bpaprika\b/i },
+  { name: "Cinnamon", re: /\bcinnamon\b/i },
+  { name: "Cumin", re: /\bcumin\b/i },
+  { name: "Chili flakes", re: /\bchil[ie] flakes\b|\bred pepper flakes\b/i },
+  { name: "Chili powder", re: /\bchil[ie] (?:powder|spices?)\b/i },
+  { name: "Garlic powder", re: /\bgarlic powder\b/i },
+  { name: "Onion powder", re: /\bonion powder\b/i },
+  { name: "Dried herbs", re: /\b(?:dried herbs|oregano|thyme|italian herbs)\b/i },
+  { name: "Spices", re: /\bspices\b/i },
+  { name: "Seasoning", re: /\bseasoning(?: blend)?\b/i },
+  { name: "Cooking spray", re: /\b(?:cooking|nonstick|non-stick|oil) spray\b/i },
+  { name: "Water", re: /(?<!packed in |coconut )\b(?:cold |warm |hot |boiling )?water\b(?! ?chestnut)/i },
+];
+const STAPLE_ORDER = STAPLES.map((s) => s.name);
+
+// The staples one piece of text calls for.
+export function staplesIn(text: string): string[] {
+  const plain = text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return STAPLES.filter((s) => s.re.test(plain)).map((s) => s.name);
+}
+
+// A line that IS a staple (a coach's or an AI line named "Salt" or "Cooking spray"), so it goes under "Check you have these" and not on the list.
+export function isStapleName(name: string): boolean {
+  const n = name.replace(/<[^>]+>/g, " ").replace(/[:(].*$/, "").trim();
+  if (!n) return false;
+  const words = n.split(/\s+/).length;
+  return words <= 4 && staplesIn(n).length > 0 && !/\bbell\b/i.test(n);
+}
+
+// ---------- what to buy ----------
+
+const round1 = (n: number) => Math.round(n * 10) / 10;
+const G_PER_LB = 453.592;
+const G_PER_OZ = 28.3495;
 const SLICES_PER_LOAF = 16;
 const BAG_SIZES_LBS = [5, 10, 15, 20, 25];
-const G_PER_LB = 453.592;
+const BAG_FOOD_KEYS = new Set(["jasmine_rice_dry", "brown_rice_dry", "cream_of_rice_dry", "potato_russet_raw", "sweet_potato_raw"]);
+// Foods measured by volume (1 g is about 1 ml).
+const LIQUID_KEYS = new Set(["milk_skim", "milk_whole", "milk_2_pct", "milk_almond_unsweet", "milk_oat", "milk_soy_unsweet", "fruit_juice_100", "juice_tart_cherry", "juice_orange", "juice_apple", "juice_cranberry", "coconut_water"]);
+
+// "about N" (the usual size of one, rounded) or a pack count (always enough, rounded up). Weights are what the recipe counts (edible part, drained for a can), from USDA household
+// measures where one exists; the pack sizes are common US sizes.
+const PACKS: Partial<Record<FoodKey, { g: number; noun?: [string, string]; pack?: boolean }>> = {
+  chicken_breast: { g: 200 },
+  chicken_thigh: { g: 110 },
+  pork_chop: { g: 170 },
+  salmon_raw: { g: 170, noun: ["fillet", "fillets"] },
+  white_fish: { g: 170, noun: ["fillet", "fillets"] },
+  avocado_hass: { g: 136 },
+  banana_raw: { g: 118 },
+  apple_raw: { g: 182 },
+  pear_raw: { g: 178 },
+  peach_raw: { g: 150 },
+  plum_raw: { g: 66 },
+  kiwi_raw: { g: 69 },
+  orange_raw: { g: 131 },
+  grapefruit_raw: { g: 246 },
+  mango_raw: { g: 207 },
+  cantaloupe_raw: { g: 552, noun: ["melon", "melons"] },
+  honeydew_raw: { g: 1000, noun: ["melon", "melons"] },
+  sweet_potato_raw: { g: 130 },
+  potato_russet_raw: { g: 213 },
+  bell_pepper_raw: { g: 119 },
+  zucchini_raw: { g: 196 },
+  carrots_raw: { g: 61 },
+  onions_raw: { g: 110 },
+  celery_raw: { g: 40, noun: ["stalk", "stalks"] },
+  broccoli_raw: { g: 350, noun: ["head", "heads"], pack: true },
+  cauliflower_raw: { g: 575, noun: ["head", "heads"], pack: true },
+  cabbage_green: { g: 900, noun: ["head", "heads"], pack: true },
+  romaine_lettuce: { g: 626, noun: ["head", "heads"], pack: true },
+  asparagus_raw: { g: 454, noun: ["bunch", "bunches"], pack: true },
+  kale_raw: { g: 200, noun: ["bunch", "bunches"], pack: true },
+  spinach_raw: { g: 142, noun: ["bag (5 oz)", "bags (5 oz)"], pack: true },
+  tofu_extra_firm: { g: 397, noun: ["block (14 oz)", "blocks (14 oz)"], pack: true },
+  tempeh_organic: { g: 227, noun: ["pack (8 oz)", "packs (8 oz)"], pack: true },
+  seitan: { g: 227, noun: ["pack (8 oz)", "packs (8 oz)"], pack: true },
+  black_beans_cooked: { g: 240, noun: ["can (15 oz)", "cans (15 oz)"], pack: true },
+  chickpeas_cooked: { g: 240, noun: ["can (15 oz)", "cans (15 oz)"], pack: true },
+  lentils_cooked: { g: 240, noun: ["can (15 oz)", "cans (15 oz)"], pack: true },
+  tuna_canned: { g: 113, noun: ["can (5 oz)", "cans (5 oz)"], pack: true },
+  egg_whites_liquid: { g: 500, noun: ["carton (500 g)", "cartons (500 g)"], pack: true },
+  cottage_cheese_2pct: { g: 454, noun: ["tub (16 oz)", "tubs (16 oz)"], pack: true },
+  olive_oil_g: { g: 13.5, noun: ["tbsp", "tbsp"] },
+  sesame_oil_g: { g: 13.6, noun: ["tbsp", "tbsp"] },
+  butter_grassfed: { g: 14.2, noun: ["tbsp", "tbsp"] },
+  peanut_butter_nat: { g: 16, noun: ["tbsp", "tbsp"] },
+  honey_raw: { g: 21, noun: ["tbsp", "tbsp"] },
+  whey_isolate: { g: 30, noun: ["scoop", "scoops"] },
+  casein_protein: { g: 30, noun: ["scoop", "scoops"] },
+  pea_protein: { g: 30, noun: ["scoop", "scoops"] },
+  plant_protein: { g: 30, noun: ["scoop", "scoops"] },
+};
+
+// A weight: "630 g", "1.05 kg".
+export function metricWeight(g: number): string {
+  return g < 1000 ? `${Math.round(g)} g` : `${parseFloat((g / 1000).toFixed(2))} kg`;
+}
+// A weight for a client who uses pounds: "6.2 oz (175 g)", "2.3 lb (1.05 kg)".
+export function weightText(g: number, metric: boolean): string {
+  if (metric) return metricWeight(g);
+  const oz = g / G_PER_OZ;
+  const us = round1(oz) < 16 ? `${round1(oz)} oz` : `${round1(g / G_PER_LB)} lb`;
+  return `${us} (${metricWeight(g)})`;
+}
+function volumeText(ml: number, metric: boolean): string {
+  const m = ml < 1000 ? `${Math.round(ml)} ml` : `${parseFloat((ml / 1000).toFixed(2))} L`;
+  if (metric) return m;
+  const cups = Math.round((ml / 240) * 2) / 2;
+  return `${cups} ${cups === 1 ? "cup" : "cups"} (${m})`;
+}
+const countOf = (qty: number) => Math.max(1, Math.ceil(qty - 0.05));
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
-// The foods the bag-size rule applies to: rice and potatoes (the old app tested the printed name, so cream of rice counted too; a rice cake never does).
-const BAG_FOOD_KEYS = new Set(["jasmine_rice_dry", "cream_of_rice_dry", "potato_russet_raw", "sweet_potato_raw"]);
-
-// How one total reads on the list, by the old app's rules. The food key (when the line has one) decides which rule applies, so every name a food is printed under gets the same rule.
-export function displayFor(name: string, qty: number, unit: string, metric: boolean, foodKey?: string): string {
-  const lower = name.toLowerCase();
-  const rounded = Math.round(qty);
-  if (foodKey === "egg_whole_large" || name.includes("Whole Eggs")) {
-    const dozens = Math.max(1, Math.ceil(qty / 12));
-    return `${rounded} large (~${dozens} dozen, ~${Math.round(qty * UNIT_WEIGHT_G.large)}g)`;
+// What to buy for one total.
+export function buyAmount(key: string, qty: number, unit: string, metric: boolean): string {
+  if (unit === "large") {
+    const n = countOf(qty);
+    const dozens = Math.ceil(n / 12);
+    return `${n} large · ${dozens} dozen`;
   }
-  if ((foodKey === "egg_whites_liquid" || lower.includes("egg whites")) && qty > 0) return `${rounded}g (~${Math.ceil(qty / 500)}x 500g cartons)`;
-  if ((foodKey === "sourdough_slice" || name === "Sourdough Bread") && unit === "slices") {
-    const loaves = Math.max(1, Math.ceil(qty / SLICES_PER_LOAF));
-    return `${loaves} ${plural(loaves, "loaf", "loaves")} (~${rounded} slices needed, ~${Math.round(qty * UNIT_WEIGHT_G.slices)}g)`;
+  if (unit === "slices") {
+    const n = countOf(qty);
+    const loaves = Math.ceil(n / SLICES_PER_LOAF);
+    return `${n} ${plural(n, "slice", "slices")} · ${loaves} ${plural(loaves, "loaf", "loaves")}`;
   }
-  const bagFood = foodKey ? BAG_FOOD_KEYS.has(foodKey) : lower.includes("potato") || (lower.includes("rice") && !lower.includes("rice cake") && !lower.includes("pasta"));
-  if (unit === "g" && !metric && bagFood) {
+  if (unit === "wraps") {
+    const n = countOf(qty);
+    return `${n} ${plural(n, "wrap", "wraps")}`;
+  }
+  if (unit === "cakes") return riceCakes(countOf(qty));
+  if (unit === "pieces") {
+    const n = countOf(qty);
+    return key === "string_cheese" ? `${n} ${plural(n, "stick", "sticks")}` : `${n} ${plural(n, "piece", "pieces")}`;
+  }
+  if (unit !== "g") return `${countOf(qty)} ${unit}`;
+  if (LIQUID_KEYS.has(key)) return volumeText(qty, metric);
+  const w = weightText(qty, metric);
+  if (!metric && BAG_FOOD_KEYS.has(key) && qty >= G_PER_LB) {
     const lbs = qty / G_PER_LB;
     const maxBag = BAG_SIZES_LBS[BAG_SIZES_LBS.length - 1];
-    const bag = lbs <= maxBag ? `${BAG_SIZES_LBS.find((s) => s >= lbs)} lb bag` : `${Math.ceil(lbs / maxBag)}x ${maxBag} lb bags`;
-    return `${rounded}g ${toOz(qty)} → ${bag}`;
+    return `${w} · ${lbs <= maxBag ? `a ${BAG_SIZES_LBS.find((s) => s >= lbs)} lb bag` : `${Math.ceil(lbs / maxBag)} bags (${maxBag} lb)`}`;
   }
-  if (unit !== "g" && (UNIT_WEIGHT_G as Record<string, number>)[unit]) {
-    return `${unit === "cakes" ? riceCakes(rounded) : `${rounded} ${unit}`} (~${Math.round(qty * (UNIT_WEIGHT_G as Record<string, number>)[unit])}g)`;
+  const p = PACKS[key as FoodKey];
+  if (!p) return w;
+  if (p.pack) {
+    const n = Math.max(1, Math.ceil(qty / p.g - 0.1));
+    return `${w} · ${n} ${p.noun ? plural(n, p.noun[0], p.noun[1]) : ""}`.trimEnd();
   }
-  if (unit === "g") {
-    let s = metric ? `${rounded}g` : `${rounded}g ${toOz(qty)}`;
-    if (!metric) {
-      // Round the total ounces to a tenth FIRST, then split into pounds and ounces, so 15.96 oz left over reads "1 lb" and not "0 lb 16.0 oz".
-      const oz = Math.round((qty / 28.3495) * 10) / 10;
-      if (oz > 16) {
-        const lbs = Math.floor(oz / 16);
-        const rest = Math.round((oz - lbs * 16) * 10) / 10;
-        s += rest === 0 ? ` (${lbs} lb)` : ` (${lbs} lb ${rest.toFixed(1)} oz)`;
-      }
-    }
-    return s;
-  }
-  return `${rounded} ${unit}`;
+  const n = Math.max(1, Math.round(qty / p.g));
+  return `${w} · about ${n}${p.noun ? ` ${plural(n, p.noun[0], p.noun[1])}` : ""}`;
 }
+
+// ---------- the list ----------
+
+interface Total {
+  id: string;
+  key: string | null;
+  name: string;
+  qty: number;
+  unit: string;
+  noAmount: boolean;
+  uses: Map<string, Set<string>>;
+}
+
+const plainName = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 export function compileGroceryList(days: PlanDay[], opts: GroceryOptions = {}): GroceryList {
   const mode = opts.mode ?? "featured";
   const metric = !!opts.metric;
-  const trainingDays = opts.trainingDaysPerWeek ?? 4;
-  const totals = new Map<string, { category: GroceryCategory; name: string; foodKey: string; qty: number; unit: string }>();
-  const unstructured = new Set<string>();
-  let daysCounted = 0;
+  const weightsOpts = { trainingWeekdays: opts.trainingWeekdays ?? null, trainingDaysPerWeek: opts.trainingDaysPerWeek ?? 4 };
+  const totals = new Map<string, Total>();
+  const staples = new Set<string>();
+  const dates: string[] = [];
+
+  const noteUse = (t: Total, meal: string, date: string) => {
+    const set = t.uses.get(meal) ?? new Set<string>();
+    set.add(date);
+    t.uses.set(meal, set);
+  };
+  const totalFor = (id: string, init: () => Omit<Total, "uses" | "qty" | "id">): Total => {
+    let t = totals.get(id);
+    if (!t) {
+      t = { id, qty: 0, uses: new Map(), ...init() };
+      totals.set(id, t);
+    }
+    return t;
+  };
 
   for (const day of days) {
-    const weights = bucketWeights(day, trainingDays);
+    const weights = bucketWeights(day, weightsOpts);
     if (weights.length === 0) continue;
-    daysCounted += 1;
+    dates.push(day.date);
     for (const { bucket, weight } of weights) {
+      if (weight <= 0) continue;
       for (const entry of day.meals[bucket] ?? []) {
+        const meal = (entry.title ?? "").trim() || "A meal";
         const choices = mode === "featured" ? choicesFeaturedFirst(entry).slice(0, 1) : mealRecipeChoices(entry);
         const share = weight / Math.max(1, choices.length);
         for (const choice of choices) {
+          for (const s of choice.ingredients ?? []) for (const st of staplesIn(s)) staples.add(st);
           for (const line of choice.lines ?? []) {
-            if (isStructuredLine(line) && line.category in CATEGORY_LABEL) {
-              // One row per FOOD, not per printed name: "Whole Eggs" and "Hard-Boiled Eggs" are the same food, and a swap names its line with the food's first name.
-              const key = `${line.foodKey}|${line.unit}`;
-              const cur = totals.get(key) ?? { category: line.category as GroceryCategory, name: displayNameOfKey(line.foodKey), foodKey: line.foodKey, qty: 0, unit: line.unit };
-              cur.qty += line.qty * share;
-              totals.set(key, cur);
-            } else if (line.name) unstructured.add(line.name);
+            if (isStructuredLine(line)) {
+              // One row per FOOD as it is bought: "Whole Eggs", "Hard-Boiled Eggs" and hard-boiled egg whites are all eggs; a swap names its line with the food's own name.
+              const food = groceryFoodOf(line);
+              const id = `${food.key}|${food.unit}`;
+              const t = totalFor(id, () => ({ key: food.key, name: food.key in FOOD_DENSITY ? groceryNameOfKey(food.key) : plainName(line.label || line.name), unit: food.unit, noAmount: false }));
+              t.qty += food.qty * share;
+              noteUse(t, meal, day.date);
+            } else {
+              const name = plainName(line.label || line.name || "");
+              if (!name) continue;
+              if (isStapleName(name)) {
+                for (const st of staplesIn(name)) staples.add(st);
+                continue;
+              }
+              // A line with no food key is listed by its own name; its grams are added up when the plan kept them.
+              const grams = typeof line.grams === "number" && line.grams > 0 ? line.grams : null;
+              const id = `name:${name.toLowerCase()}`;
+              const t = totalFor(id, () => ({ key: null, name, unit: "g", noAmount: grams === null }));
+              if (grams === null) t.noAmount = true;
+              else t.qty += grams * share;
+              noteUse(t, meal, day.date);
+            }
           }
           // A choice with no lines at all (an older plan) is listed by its ingredient text so it is not lost.
-          if (!choice.lines || choice.lines.length === 0) for (const s of choice.ingredients ?? []) {
-            const text = s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-            if (text && /\d/.test(text)) unstructured.add(text.replace(/:.*$/, "").trim() || text);
+          if (!choice.lines || choice.lines.length === 0) {
+            for (const s of choice.ingredients ?? []) {
+              const text = plainName(s);
+              if (!text || !/\d/.test(text) || /^preparation\b/i.test(text)) continue;
+              const name = text.replace(/:.*$/, "").trim() || text;
+              if (isStapleName(name)) continue;
+              const t = totalFor(`name:${name.toLowerCase()}`, () => ({ key: null, name, unit: "g", noAmount: true }));
+              t.noAmount = true;
+              noteUse(t, meal, day.date);
+            }
           }
         }
       }
     }
   }
 
-  const categories = CATEGORY_ORDER.map((key) => ({
-    key,
-    label: CATEGORY_LABEL[key],
-    items: [...totals.values()]
-      .filter((t) => t.category === key && t.qty > 0)
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map((t) => ({ category: key, name: t.name, qty: t.qty, unit: t.unit, display: displayFor(t.name, t.qty, t.unit, metric, t.foodKey) })),
-  })).filter((c) => c.items.length > 0);
-  return { categories, unstructured: [...unstructured].sort((a, b) => a.localeCompare(b)), daysCounted };
+  const items: GroceryItem[] = [...totals.values()]
+    .filter((t) => t.noAmount || t.qty > 0)
+    .map((t) => ({
+      id: t.id,
+      aisle: t.key ? aisleOfKey(t.key) : "other",
+      key: t.key,
+      name: t.name,
+      qty: t.qty,
+      unit: t.unit,
+      amount: t.noAmount ? "Amount not saved" : t.key ? buyAmount(t.key, t.qty, t.unit, metric) : weightText(t.qty, metric),
+      noAmount: t.noAmount,
+      usedIn: usedInText(t.uses),
+    }));
+  const aisles = AISLE_ORDER.map((key) => ({ key, label: AISLE_LABEL[key], items: items.filter((i) => i.aisle === key).sort((a, b) => a.name.localeCompare(b.name)) })).filter((a) => a.items.length > 0);
+  return {
+    aisles,
+    staples: [...staples].sort((a, b) => STAPLE_ORDER.indexOf(a) - STAPLE_ORDER.indexOf(b)),
+    daysCounted: dates.length,
+    itemCount: items.length,
+    dates,
+  };
 }
 
-// One item's id on the list (the ticks kept on a device are keyed by it): the same food in the same unit is the same line all week.
-export function groceryItemId(i: Pick<GroceryItem, "category" | "name" | "unit">): string {
-  return `${i.category}|${i.name}|${i.unit}`;
+// "Lunch Mon–Sun", "Breakfast Mon–Fri; Lunch Wed".
+function usedInText(uses: Map<string, Set<string>>): string {
+  return [...uses.entries()].map(([meal, ds]) => `${meal} ${dayRuns([...ds])}`).join("; ");
 }
 
-// The list as plain text, for sharing in a note or a message. An item ticked off as already there says so.
-export function groceryListText(list: GroceryList, title = "GROCERY LIST", have?: Set<string>): string {
-  const lines = [title, ""];
-  for (const c of list.categories) {
-    lines.push(c.label.toUpperCase());
-    for (const i of c.items) lines.push(`  ${i.name}: ${i.display}${have?.has(groceryItemId(i)) ? " (have it)" : ""}`);
+// One item's id on the list (the checks kept on a device are keyed by it).
+export function groceryItemId(i: Pick<GroceryItem, "id">): string {
+  return i.id;
+}
+
+// The id a staple is checked under.
+export const stapleId = (name: string) => `staple|${name}`;
+
+// The list as plain text, for sharing with a partner or pasting in a note: what is still to buy, by aisle, then the staples to check, then what is already in the cart.
+export function groceryListText(list: GroceryList, title = "Shopping list", inCart?: Set<string>, subtitle?: string): string {
+  const lines = [title];
+  if (subtitle) lines.push(subtitle);
+  lines.push("");
+  const got: string[] = [];
+  for (const a of list.aisles) {
+    const left = a.items.filter((i) => !inCart?.has(i.id));
+    for (const i of a.items) if (inCart?.has(i.id)) got.push(i.name);
+    if (left.length === 0) continue;
+    lines.push(a.label.toUpperCase());
+    for (const i of left) lines.push(`- ${i.name}: ${i.amount}`);
     lines.push("");
   }
-  if (list.unstructured.length > 0) {
-    lines.push("ALSO IN THE PLAN (amounts not kept, check the plan)");
-    for (const n of list.unstructured) lines.push(`  ${n}`);
+  if (list.staples.length > 0) {
+    lines.push("CHECK YOU HAVE THESE");
+    lines.push(list.staples.join(", "));
+    lines.push("");
+  }
+  if (got.length > 0) {
+    lines.push("ALREADY IN THE CART");
+    lines.push(got.join(", "));
     lines.push("");
   }
   return lines.join("\n").trimEnd() + "\n";
