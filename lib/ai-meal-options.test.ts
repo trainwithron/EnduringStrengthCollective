@@ -235,9 +235,9 @@ describe("gluten-free clients: the prompt says how to write grain lines", () => 
     expect(GLUTEN_FREE_PROMPT_RULE).toBe(
       [
         "- This client must eat gluten-free. Build every meal from naturally gluten-free whole foods: rice,",
-        "  potatoes, sweet potatoes, quinoa, corn tortillas, rice noodles, meat, fish, eggs, dairy (unless restricted),",
-        "  beans, vegetables and fruit. No oats. Do not use gluten-free substitute products (gluten-free pasta, bread,",
-        "  buns, wraps, crackers or flour). Use coconut aminos instead of soy sauce or tamari. No breaded or battered foods.",
+        "  potatoes, sweet potatoes, quinoa, rice noodles, meat, fish, eggs, dairy (unless restricted),",
+        "  beans, vegetables and fruit. No oats. Do not use tortillas or gluten-free substitute products (gluten-free pasta,",
+        "  bread, buns, wraps, crackers or flour). Use coconut aminos instead of soy sauce or tamari. No breaded or battered foods.",
       ].join("\n")
     );
   });

@@ -26,9 +26,9 @@ const COUNT_WORDS: Record<number, string> = { 3: "three", 4: "four", 5: "five" }
 // gluten-free by nature, never from gluten-free substitute products (the gluten check does not relax a labelled pasta, bread or wrap), with no oats, no soy sauce or tamari and
 // nothing breaded. Added to the prompt only for these clients.
 export const GLUTEN_FREE_PROMPT_RULE = `- This client must eat gluten-free. Build every meal from naturally gluten-free whole foods: rice,
-  potatoes, sweet potatoes, quinoa, corn tortillas, rice noodles, meat, fish, eggs, dairy (unless restricted),
-  beans, vegetables and fruit. No oats. Do not use gluten-free substitute products (gluten-free pasta, bread,
-  buns, wraps, crackers or flour). Use coconut aminos instead of soy sauce or tamari. No breaded or battered foods.`;
+  potatoes, sweet potatoes, quinoa, rice noodles, meat, fish, eggs, dairy (unless restricted),
+  beans, vegetables and fruit. No oats. Do not use tortillas or gluten-free substitute products (gluten-free pasta,
+  bread, buns, wraps, crackers or flour). Use coconut aminos instead of soy sauce or tamari. No breaded or battered foods.`;
 
 // True when the client's rules include a gluten or wheat allergy or intolerance, or celiac (the controlled "wheat or gluten" group, a typed alias such as "gluten" or "other: wheat",
 // or any item that names celiac, coeliac, gluten or wheat). A typed note in the planner ("celiac") reaches here already merged into the allergies by the route.
