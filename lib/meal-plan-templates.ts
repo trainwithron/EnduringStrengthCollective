@@ -27,6 +27,10 @@ export type GetTemplateResponse = { ok: true; template: MealPlanTemplate } | { o
 export type DeleteTemplateResponse = { ok: true } | { ok: false; error: string };
 export type AssignTemplateRequest = { athleteId: string; groupId: string; weekStart: string; targets?: WeekTargets };
 
+// Before step 234 is pasted the table is not in the database: every route answers this instead of a generic failure.
+export const TEMPLATES_OFF = "Templates aren't switched on yet. Try again later.";
+export const isTemplatesTableMissing = (error: { code?: string } | null | undefined): boolean => !!error && (error.code === "42P01" || error.code === "PGRST205");
+
 export const TEMPLATE_NAME_MAX = 80;
 export const TEMPLATE_DAYS_MAX = 14;
 // What one template may weigh as JSON (the table refuses over about 500 KB; this answers first with a plain reason).

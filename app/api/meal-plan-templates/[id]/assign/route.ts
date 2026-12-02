@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@/lib/supabase/server";
 import { rateLimitAllows } from "@/lib/rate-limit";
-import { cleanTargets, cleanWeekStart, isUuid, standingWeekTargets } from "@/lib/meal-plan-templates";
+import { TEMPLATES_OFF, cleanTargets, isTemplatesTableMissing, cleanWeekStart, isUuid, standingWeekTargets } from "@/lib/meal-plan-templates";
 import { runMealWeek } from "@/lib/meal-prep/engine";
 import type { MealWeekResult, SavedWeekDay } from "@/lib/meal-week/types";
 
@@ -52,6 +52,7 @@ export async function POST(request: Request, props: { params: Promise<{ id: stri
 
   const { data: template, error: templateError } = await supabase.from("meal_plan_templates").select("id, days").eq("id", id).maybeSingle();
   if (templateError) {
+    if (isTemplatesTableMissing(templateError)) return fail(TEMPLATES_OFF, 503);
     console.error("[meal-plan-templates] could not read:", templateError.message);
     return fail("Couldn't open the template. Try again in a moment.", 500);
   }

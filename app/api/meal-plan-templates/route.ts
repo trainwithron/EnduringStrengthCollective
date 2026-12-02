@@ -5,6 +5,8 @@ import { userIsCoach } from "@/lib/user-is-coach";
 import {
   cleanTemplateDays,
   cleanTemplateName,
+  isTemplatesTableMissing,
+  TEMPLATES_OFF,
   templateOrganization,
   templateSummaryOf,
   type ListTemplatesResponse,
@@ -24,6 +26,7 @@ export async function GET() {
   if (!user) return fail("Sign in again to see your templates.", 401);
   const { data, error } = await supabase.from("meal_plan_templates").select("id, name, created_at, coach_id").order("created_at", { ascending: false }).limit(200);
   if (error) {
+    if (isTemplatesTableMissing(error)) return fail(TEMPLATES_OFF, 503);
     console.error("[meal-plan-templates] could not list:", error.message);
     return fail("Couldn't read your templates. Try again in a moment.", 500);
   }
@@ -60,7 +63,7 @@ export async function POST(request: Request) {
   if (error || !data) {
     console.error("[meal-plan-templates] could not save:", error?.message);
     // The table is not in the database until step 234 is pasted.
-    if (error && (error.code === "42P01" || error.code === "PGRST205")) return fail("Templates aren't switched on yet. Try again later.", 503);
+    if (isTemplatesTableMissing(error)) return fail(TEMPLATES_OFF, 503);
     return fail("Couldn't save the template. Try again.", 500);
   }
   return json<SaveTemplateResponse>({ ok: true, id: data.id as string });

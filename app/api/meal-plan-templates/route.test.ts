@@ -21,6 +21,8 @@ const state = vi.hoisted(() => ({
   inserted: [] as Record<string, unknown>[],
   engineCalls: [] as unknown[],
   engineResult: null as unknown,
+  // before step 234 is pasted: the table is not there ("42P01" from Postgres, "PGRST205" from the API layer)
+  tableMissing: null as null | string,
 }));
 
 const visible = (r: Row, uid: string) =>
@@ -49,6 +51,7 @@ function fakeDb() {
         return [];
       };
       const done = () => {
+        if (table === "meal_plan_templates" && state.tableMissing) return { data: null, error: { code: state.tableMissing, message: "relation \"public.meal_plan_templates\" does not exist" } };
         if (op === "insert" && table === "meal_plan_templates") {
           const p = payload!;
           // the add rule: as yourself, into an organization you belong to (and are not leaving) or none
@@ -126,6 +129,7 @@ beforeEach(() => {
   state.inserted = [];
   state.engineCalls = [];
   state.engineResult = { type: "result", ok: true, draft: { id: "d1" } };
+  state.tableMissing = null;
 });
 
 describe("POST /api/meal-plan-templates (Save as template)", () => {
@@ -275,4 +279,25 @@ describe("POST /api/meal-plan-templates/[id]/assign", () => {
     state.engineResult = { type: "result", ok: false, error: "Your AI allowance is used up for this month.", budget: { level: "out", charged: false } };
     expect(await assign(T1, good)).toEqual({ status: 422, body: { ok: false, error: "Your AI allowance is used up for this month.", budget: { level: "out", charged: false } } });
   });
+});
+
+describe("before step 234 is pasted (no table yet)", () => {
+  const OFF = { ok: false, error: "Templates aren't switched on yet. Try again later." };
+  for (const code of ["42P01", "PGRST205"]) {
+    it(`every route says templates aren't switched on yet (${code})`, async () => {
+      state.tableMissing = code;
+      const root = await import("./route");
+      const one = await import("./[id]/route");
+      const assign = await import("./[id]/assign/route");
+      const answers = [
+        await root.POST(req("POST", { name: "Prep week", days: DAYS })),
+        await root.GET(),
+        await one.GET(req("GET"), params(T1)),
+        await one.DELETE(req("DELETE"), params(T1)),
+        await assign.POST(req("POST", { athleteId: CLIENT, groupId: GROUP, weekStart: "2026-12-06" }), params(T1)),
+      ];
+      for (const res of answers) expect({ status: res.status, body: await res.json() }).toEqual({ status: 503, body: OFF });
+      expect(state.engineCalls).toEqual([]);
+    });
+  }
 });

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@/lib/supabase/server";
-import { isUuid, templateSummaryOf, type DeleteTemplateResponse, type GetTemplateResponse } from "@/lib/meal-plan-templates";
+import { TEMPLATES_OFF, isTemplatesTableMissing, isUuid, templateSummaryOf, type DeleteTemplateResponse, type GetTemplateResponse } from "@/lib/meal-plan-templates";
 import type { SavedWeekDay } from "@/lib/meal-week/types";
 
 // One meal-plan template (step 234). GET opens it (with its days); DELETE removes it. Row security decides who: the coach who saved it, or an owner or admin of their
@@ -19,6 +19,7 @@ export async function GET(_request: Request, props: { params: Promise<{ id: stri
   if (!isUuid(id)) return fail(NOT_FOUND, 404);
   const { data, error } = await supabase.from("meal_plan_templates").select("id, name, created_at, coach_id, days").eq("id", id).maybeSingle();
   if (error) {
+    if (isTemplatesTableMissing(error)) return fail(TEMPLATES_OFF, 503);
     console.error("[meal-plan-templates] could not read:", error.message);
     return fail("Couldn't open the template. Try again in a moment.", 500);
   }
@@ -38,6 +39,7 @@ export async function DELETE(_request: Request, props: { params: Promise<{ id: s
   // .select() returns the rows really deleted: none back means it was not theirs to delete, or already gone.
   const { data, error } = await supabase.from("meal_plan_templates").delete().eq("id", id).select("id");
   if (error) {
+    if (isTemplatesTableMissing(error)) return fail(TEMPLATES_OFF, 503);
     console.error("[meal-plan-templates] could not delete:", error.message);
     return fail("Couldn't delete the template. Try again.", 500);
   }
