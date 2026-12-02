@@ -242,9 +242,10 @@ describe("N6: no false gluten drops for a line that is gluten-free", () => {
     expect(blocked("Almond flour and rolled oats muffin")).toBe(true);
     expect(blocked("Chickpea flour and wheat flour flatbread")).toBe(true);
   });
-  it("tamari labelled gluten-free is not gluten, and is still soy", () => {
+  // (gf-simple, Dec 1: tamari is not always wheat-free, so it is gluten whatever its label says)
+  it("tamari is gluten whatever its label says, and is still soy", () => {
     const tamari = "Tamari (gluten-free soy sauce): 15g";
-    expect(blocked(tamari)).toBe(false);
+    expect(blocked(tamari)).toBe(true);
     expect(blocked(tamari, SOY)).toBe(true);
     expect(blocked("Soy sauce: 15g")).toBe(true);
     expect(blocked("Tamari: 15g", SOY)).toBe(true);

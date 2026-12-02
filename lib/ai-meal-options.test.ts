@@ -79,6 +79,11 @@ describe("A: five options asked, the best three shown", () => {
     expect(MEAL_SLOT_SYSTEM_PROMPT).toContain("You are a nutrition coach building five real, appetizing meal options");
     expect(MEAL_SLOT_SYSTEM_PROMPT.match(/\{ "recipeName": string, "ingredients": string\[\] \}/g)).toHaveLength(5);
     expect(MEAL_SLOT_SYSTEM_PROMPT).toContain("Make the five options genuinely different");
+    // every client: simple, cheap meals (Ron, Dec 1)
+    expect(MEAL_SLOT_SYSTEM_PROMPT).toContain(
+      "- Keep meals simple and cheap: few ingredients, short prep, inexpensive everyday grocery staples. Avoid\n  specialty or pricey ingredients unless the client asked for them.",
+    );
+    expect(mealSlotSystemPrompt(3)).toContain("Keep meals simple and cheap");
     expect(MEAL_SLOT_SYSTEM_PROMPT).not.toContain("three");
     const retry = mealSlotSystemPrompt(3);
     expect(retry).toContain("building three real, appetizing meal options");
@@ -229,11 +234,10 @@ describe("gluten-free clients: the prompt says how to write grain lines", () => 
   it("the rule's wording is exact", () => {
     expect(GLUTEN_FREE_PROMPT_RULE).toBe(
       [
-        "- This client must eat gluten-free. Write every grain, bread, pasta, oat, cereal, cracker or tortilla line",
-        '  exactly as "Gluten-free <food> (<cooked/dry>): <amount>", e.g. "Gluten-free rolled oats (dry): 40g" or',
-        '  "Gluten-free bread: 60g (2 slices)". Never offer alternatives ("or regular"), hedges ("if available") or',
-        "  brand fallbacks. Never name a dish after a gluten food that is not labelled gluten-free: write",
-        '  "Gluten-free oat bowl", not "Oat bowl".',
+        "- This client must eat gluten-free. Build every meal from naturally gluten-free whole foods: rice,",
+        "  potatoes, sweet potatoes, quinoa, corn tortillas, rice noodles, meat, fish, eggs, dairy (unless restricted),",
+        "  beans, vegetables and fruit. No oats. Do not use gluten-free substitute products (gluten-free pasta, bread,",
+        "  buns, wraps, crackers or flour). Use coconut aminos instead of soy sauce or tamari. No breaded or battered foods.",
       ].join("\n")
     );
   });

@@ -20,14 +20,13 @@ export const MEAL_SLOT_RETRY_ASK = 3;
 
 const COUNT_WORDS: Record<number, string> = { 3: "three", 4: "four", 5: "five" };
 
-// The extra rule for a client who must eat gluten-free (a gluten or wheat allergy or intolerance, or celiac). The gluten check only accepts a plain "Gluten-free" label in front of
-// the food, so the model is told to write every grain-type line that way and never to hedge, offer a regular fallback, or name a dish after an unlabelled gluten food; otherwise its
-// options are dropped by the check. Added to the prompt only for these clients.
-export const GLUTEN_FREE_PROMPT_RULE = `- This client must eat gluten-free. Write every grain, bread, pasta, oat, cereal, cracker or tortilla line
-  exactly as "Gluten-free <food> (<cooked/dry>): <amount>", e.g. "Gluten-free rolled oats (dry): 40g" or
-  "Gluten-free bread: 60g (2 slices)". Never offer alternatives ("or regular"), hedges ("if available") or
-  brand fallbacks. Never name a dish after a gluten food that is not labelled gluten-free: write
-  "Gluten-free oat bowl", not "Oat bowl".`;
+// The extra rule for a client who must eat gluten-free (a gluten or wheat allergy or intolerance, or celiac). Ron's simple way (Dec 1): meals are built from foods that are
+// gluten-free by nature, never from gluten-free substitute products (the gluten check does not relax a labelled pasta, bread or wrap), with no oats, no soy sauce or tamari and
+// nothing breaded. Added to the prompt only for these clients.
+export const GLUTEN_FREE_PROMPT_RULE = `- This client must eat gluten-free. Build every meal from naturally gluten-free whole foods: rice,
+  potatoes, sweet potatoes, quinoa, corn tortillas, rice noodles, meat, fish, eggs, dairy (unless restricted),
+  beans, vegetables and fruit. No oats. Do not use gluten-free substitute products (gluten-free pasta, bread,
+  buns, wraps, crackers or flour). Use coconut aminos instead of soy sauce or tamari. No breaded or battered foods.`;
 
 // True when the client's rules include a gluten or wheat allergy or intolerance, or celiac (the controlled "wheat or gluten" group, a typed alias such as "gluten" or "other: wheat",
 // or any item that names celiac, coeliac, gluten or wheat). A typed note in the planner ("celiac") reaches here already merged into the allergies by the route.
@@ -67,6 +66,8 @@ Rules:
   a restricted or disliked ingredient.
 - Each ingredient line is plain text only — no HTML tags, no markdown, no asterisks.
 - Prefer favorite/requested foods when they're compatible with the targets and restrictions.
+- Keep meals simple and cheap: few ingredients, short prep, inexpensive everyday grocery staples. Avoid
+  specialty or pricey ingredients unless the client asked for them.
 - Make the ${n} options genuinely different from each other — vary the main protein source, the carb
   source, or the overall dish style — not ${n} near-duplicates with minor amount tweaks.${glutenFree ? `\n${GLUTEN_FREE_PROMPT_RULE}` : ""}`;
 }
