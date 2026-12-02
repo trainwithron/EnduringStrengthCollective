@@ -14,12 +14,15 @@ export function MealPrepList({
   tasks,
   weightUnit,
   openOn,
+  summaries = {},
 }: {
   athleteId: string;
   weekId: string;
   tasks: PrepTask[];
   weightUnit: WeightUnit;
   openOn: Weekday;
+  // One food line per cook day for the next-prep box ("Ground turkey, rice and potatoes for Thu–Sat": the engine's prepSummariesFor).
+  summaries?: Partial<Record<Weekday, string>>;
 }) {
   const lists = prepListByCookDay(tasks);
   const [day, setDay] = useState<Weekday>(lists.some((l) => l.cookDay === openOn) ? openOn : (lists[0]?.cookDay ?? openOn));
@@ -121,7 +124,7 @@ export function MealPrepList({
             // another cook day this week: opens its list
             <button type="button" onClick={() => setDay(next)} className="w-full text-left min-h-11">
               <span className="block font-body text-base font-semibold text-chalk">Next prep · {WEEKDAY_LONG[next]}</span>
-              {nextList?.covers && <span className="block font-body text-sm text-chalk mt-1">{nextList.covers}</span>}
+              {(summaries[next] ?? nextList?.covers) && <span className="block font-body text-sm text-chalk mt-1" data-next-prep-foods>{summaries[next] ?? nextList?.covers}</span>}
             </button>
           ) : (
             // one cook day a week: the same day next week

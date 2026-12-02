@@ -12,6 +12,7 @@ import { getWeekDates } from "@/lib/meal-plan-assignment";
 import { rowToPreferences } from "@/lib/nutrition-preferences";
 import { asWeightUnit } from "@/lib/units";
 import { loadPrepWeek } from "@/lib/meal-prep/load";
+import { prepSummariesFor } from "@/lib/meal-week/prep";
 import { openingCookDay, weekdayOfKey } from "@/lib/meal-prep/view";
 import type { Weekday } from "@/lib/meal-week/types";
 
@@ -74,7 +75,7 @@ export default async function PrepListPage(props: { params: Promise<{ groupId: s
     // the cook days with something to prep (the engine lists only those)
     const cookDays = [...new Set(week.tasks.map((t) => t.cookDay))];
     const open = openingCookDay(cookDays, todayWeekday, askedCook) ?? cookDays[0];
-    body = <MealPrepList athleteId={athleteId} weekId={week.settings.weekId} tasks={week.tasks} weightUnit={weightUnit} openOn={open} />;
+    body = <MealPrepList athleteId={athleteId} weekId={week.settings.weekId} tasks={week.tasks} weightUnit={weightUnit} openOn={open} summaries={prepSummariesFor(week.days)} />;
   }
 
   const actingAsName = effective.isActingAsOther ? ((await supabase.from("profiles").select("full_name").eq("id", athleteId).maybeSingle()).data?.full_name ?? "Client") : null;

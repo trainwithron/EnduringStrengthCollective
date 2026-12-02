@@ -5,6 +5,7 @@ import type { PrepInfo, PrepTask, PrepTaskKind, SavedRecipeChoice, Weekday, Week
 import { WEEKDAY_SHORT } from "@/lib/meal-week/types";
 import { kitchenNumber } from "@/lib/meal-templates/amounts";
 import { prepMinutesFor } from "@/lib/meal-week/prep";
+import { coverOf, weekSundayOf } from "@/lib/meal-week/days";
 import type { WeightUnit } from "@/lib/units";
 
 export const WEEKDAY_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
@@ -216,11 +217,14 @@ export const mealKindOf = (title: string): (typeof KINDS)[number] | null => KIND
 
 // The line on a meal card whose option comes from a prep: "From Sunday prep: 1 lunch box. Add ½ cup black beans and ¼ cup salsa." Only in a meal-prep week (a variety
 // week has no prep list to point to), and null when the option has no batch part (one eaten fresh).
-export function fromPrepLine(prep: PrepInfo | null, mealTitle: string): string | null {
+export function fromPrepLine(prep: PrepInfo | null, mealTitle: string, dateKey: string | null = null): string | null {
   if (!prep || prep.week?.style !== "prep" || !Array.isArray(prep.batch) || prep.batch.length === 0) return null;
+  // On the plan's own day, the cook day is the engine's, by real dates; a day before the week's first cook day is not covered by any prep (it is eaten fresh): no line.
+  const cover = dateKey ? coverOf(dateKey, weekSundayOf(dateKey), prep.week.cookDays ?? []) : { cookDay: prep.cookDay };
+  if (!cover) return null;
   // "1 lunch box" for a meal whose title names its kind; "1 portion" otherwise ("Meal 2: Midday Meal 1")
   const kind = mealKindOf(mealTitle);
   const box = kind ? `1 ${kind} box` : "1 portion";
   const fresh = (Array.isArray(prep.fresh) ? prep.fresh : []).map((f) => kitchenFractions(String(f).trim())).filter(Boolean);
-  return `From ${WEEKDAY_LONG[prep.cookDay]} prep: ${box}.${fresh.length > 0 ? ` Add ${andList(fresh)}.` : ""}`;
+  return `From ${WEEKDAY_LONG[cover.cookDay]} prep: ${box}.${fresh.length > 0 ? ` Add ${andList(fresh)}.` : ""}`;
 }

@@ -9,7 +9,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {}, push:
 import { MealPrepList } from "@/components/athlete/meal-prep-list";
 import { PlanMealCard } from "@/components/athlete/plan-meal-card";
 import { ClientMealPlan } from "@/components/athlete/client-meal-plan";
-import type { PrepInfo, PrepTask, WeekPrepSettings } from "@/lib/meal-week/types";
+import type { PrepInfo, PrepTask, Weekday, WeekPrepSettings } from "@/lib/meal-week/types";
 import {
   cookDayOn,
   coversLine,
@@ -22,7 +22,8 @@ import {
   prepTaskText,
   prepWeekOf,
 } from "@/lib/meal-prep/view";
-import { prepMinutesFor } from "@/lib/meal-week/prep";
+import { prepMinutesFor, prepSummariesFor } from "@/lib/meal-week/prep";
+import { freshItemsOf } from "@/lib/meal-week/fresh";
 import { loadPrepWeek } from "@/lib/meal-prep/load";
 
 // The client's prep list and the "From <day> prep" line (Ron, Dec 2: the AI meal planner, mockup screen 3).
@@ -221,6 +222,36 @@ describe("the prep list from the engine's own tasks (lib/meal-week/prep prepTask
   });
 });
 
+describe("the engine's amounts and food summaries, on screen", () => {
+  it("fresh add-ons and per-box amounts render as the engine writes them; the next prep names its foods", () => {
+    const batch = [
+      { name: "Chicken Breast", foodKey: null, grams: 120, state: "raw" as const, role: "protein" as const, flavour: "chipotle", method: "oven" as const },
+      { name: "White Rice", foodKey: null, grams: 75, state: "dry" as const, role: "carb" as const, method: "rice cooker" as const },
+    ];
+    const ingredients = ["<strong>Chicken Breast (raw):</strong> 120g", "<strong>White Rice (dry):</strong> 75g", "<strong>Black Beans (canned):</strong> ½ cup (86 g)", "<strong>Salsa:</strong> ¼ cup (65 g)"];
+    // the add-ons as the engine stores them on the option (lib/meal-week/fresh.ts)
+    const fresh = freshItemsOf({ ingredients, prep: { batch } as never });
+    expect(fresh).toEqual(["½ cup black beans", "¼ cup salsa"]);
+    const option = (cookDay: Weekday) => ({ ...lunch(prep({ cookDay, batch, fresh })), recipes: [{ ...lunch(prep({ cookDay, batch, fresh })).recipes[0], ingredients }] });
+    const rows = [
+      { log_date: "2026-12-07", meals: { daily: [option(0)] } },
+      { log_date: "2026-12-08", meals: { daily: [option(0)] } },
+      { log_date: "2026-12-10", meals: { daily: [option(3)] } },
+      { log_date: "2026-12-11", meals: { daily: [option(3)] } },
+    ];
+    const got = loadPrepWeek(rows, { allergies: [], intolerances: [], dislikes: [], dietType: null } as never);
+    if (!got || got === "unreadable") throw new Error("expected a prep week");
+    const summaries = prepSummariesFor(got.days);
+    expect(summaries[3]).toBe("Chicken and rice for Thu–Fri");
+    const html = render({ tasks: got.tasks, openOn: 0, summaries });
+    expect(html).toContain("2 lunch boxes: 90 g chipotle chicken breast + 1½ cups white rice");
+    expect(html).toContain("Next prep · Wednesday");
+    expect(html).toContain("Chicken and rice for Thu–Fri");
+    const card = renderToStaticMarkup(createElement(PlanMealCard, { meal: rows[0].meals.daily[0] as never, logDate: "2026-12-07" }));
+    expect(card).toContain("From Sunday prep: 1 lunch box. Add ½ cup black beans and ¼ cup salsa.");
+  });
+});
+
 describe("the ways in", () => {
   it("the shopping list's Prep list opens the week of the first prep-week day it lists, not today's", () => {
     const src = readFileSync("components/athlete/client-grocery-list.tsx", "utf8");
@@ -268,12 +299,25 @@ describe("From <day> prep on the meal card", () => {
     // a variety week has no prep list to point to
     expect(fromPrepLine(prep({ week: { ...week, style: "variety" } }), "Meal 2: Lunch")).toBeNull();
   });
-  it("is on the card, highlighted, for an option with prep; not on one without", () => {
-    const html = renderToStaticMarkup(createElement(PlanMealCard, { meal: lunch(prep()) as never }));
+  it("is on the card, highlighted, for an option with prep on its own day; not on one without", () => {
+    const card = (meal: unknown, extra: Record<string, unknown> = {}) => renderToStaticMarkup(createElement(PlanMealCard, { meal: meal as never, logDate: "2026-12-07", ...extra }));
+    const html = card(lunch(prep()));
     expect(html).toContain("data-from-prep");
     expect(html).toContain("From Sunday prep: 1 lunch box. Add ½ cup black beans and ¼ cup salsa.");
-    expect(renderToStaticMarkup(createElement(PlanMealCard, { meal: lunch(null) as never }))).not.toContain("data-from-prep");
-    expect(renderToStaticMarkup(createElement(PlanMealCard, { meal: lunch(prep()) as never, emptied: true }))).not.toContain("data-from-prep");
+    expect(card(lunch(null))).not.toContain("data-from-prep");
+    expect(card(lunch(prep()), { emptied: true })).not.toContain("data-from-prep");
+    // without the plan's day the card cannot tell which prep feeds it: no line
+    expect(renderToStaticMarkup(createElement(PlanMealCard, { meal: lunch(prep()) as never }))).not.toContain("data-from-prep");
+  });
+  it("the cook day comes from the date (the engine's coverOf); a day no prep covers has no line", () => {
+    // cook days Sun + Wed: Monday is from Sunday's prep, Thursday from Wednesday's, whatever the option's own field says
+    expect(fromPrepLine(prep(), "Meal 2: Lunch", "2026-12-07")).toBe("From Sunday prep: 1 lunch box. Add ½ cup black beans and ¼ cup salsa.");
+    expect(fromPrepLine(prep(), "Meal 2: Lunch", "2026-12-10")).toBe("From Wednesday prep: 1 lunch box. Add ½ cup black beans and ¼ cup salsa.");
+    // a Wednesday-only week: Sun to Tue are before its first cook day, so eaten fresh
+    const wedOnly = prep({ cookDay: 3, week: { ...week, cookDays: [3] } });
+    for (const d of ["2026-12-06", "2026-12-07", "2026-12-08"]) expect(fromPrepLine(wedOnly, "Meal 2: Lunch", d)).toBeNull();
+    expect(fromPrepLine(wedOnly, "Meal 2: Lunch", "2026-12-09")).toBe("From Wednesday prep: 1 lunch box. Add ½ cup black beans and ¼ cup salsa.");
+    expect(renderToStaticMarkup(createElement(PlanMealCard, { meal: lunch(wedOnly) as never, logDate: "2026-12-07" }))).not.toContain("data-from-prep");
   });
   it("the day's plan links to the prep list on a cook day only", () => {
     const props = { athleteId: "a1", groupId: "g1", entries: [], onEntryLogged: () => {}, onEntryRemoved: () => {} };

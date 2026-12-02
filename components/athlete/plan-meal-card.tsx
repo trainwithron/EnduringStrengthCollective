@@ -24,6 +24,7 @@ export function PlanMealCard({
   onPart,
   onSkip,
   elseSlot,
+  logDate = null,
 }: {
   meal: MealEntryPayload;
   state?: MealState | null;
@@ -43,6 +44,8 @@ export function PlanMealCard({
   onSkip?: () => void;
   // "Ate something else": the free-text log, rendered by the parent when it is open.
   elseSlot?: { open: boolean; toggle: () => void; form: ReactNode };
+  // The plan's day (YYYY-MM-DD). The "From <day> prep" line needs it: which cook day feeds this date, and none on a day no prep covers.
+  logDate?: string | null;
 }) {
   const choices = choicesFeaturedFirst(meal);
   const loggedIndex = loggedChoiceName ? choices.findIndex((c) => c.recipeName === loggedChoiceName) : -1;
@@ -56,7 +59,7 @@ export function PlanMealCard({
   const logged = state != null;
   const interactive = !!onCheck;
   // An option from a meal-prep week: which prep it comes from, the portion and the fresh add-ons (Ron, Dec 2: the AI meal planner).
-  const prepLine = emptied ? null : fromPrepLine(prepOf(choice), meal.title);
+  const prepLine = emptied || !logDate ? null : fromPrepLine(prepOf(choice), meal.title, logDate);
   // Unique on the page (a training-day and a rest-day menu can share a meal id).
   const bodyId = `meal-body-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 

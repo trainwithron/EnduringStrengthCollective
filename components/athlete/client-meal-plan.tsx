@@ -244,6 +244,7 @@ export function ClientMealPlan({
             <PlanMealCard
               key={key}
               meal={meal}
+              logDate={logDate}
               state={state}
               loggedChoiceName={loggedChoiceName(entry)}
               showNumbers={showNumbers}

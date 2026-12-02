@@ -16,6 +16,7 @@ export function DayMealsView({
   emptiedMeals = [],
   showNumbers = true,
   proteinOnly = false,
+  logDate = null,
 }: {
   meals: Record<string, MealEntryPayload[]> | null;
   // Options left out because they break this client's food preferences (an allergy added after the plan was made), and the meals that now have nothing to show.
@@ -24,6 +25,8 @@ export function DayMealsView({
   // Food tracking off: no numbers on the cards. A young athlete: protein only.
   showNumbers?: boolean;
   proteinOnly?: boolean;
+  // The plan's day: a meal-prep card says which prep its box comes from on that date ("From Sunday prep").
+  logDate?: string | null;
 }) {
   if (!meals) return null;
   const buckets = (Object.keys(meals) as MealPlanBucket[]).filter((b) => (meals[b] ?? []).length > 0);
@@ -47,6 +50,7 @@ export function DayMealsView({
               emptied={emptiedMeals.some((e) => e.bucket === bucket && e.mealId === m.mealId)}
               showNumbers={showNumbers}
               proteinOnly={proteinOnly}
+              logDate={logDate}
             />
           ))}
         </div>
