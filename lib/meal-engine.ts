@@ -8,6 +8,7 @@
 import type { NutritionPhase } from "./nutrition-checkin";
 import type { MealLine, MealSwap } from "./meal-line";
 import { riceCakes as riceCakesText } from "./meal-templates/render";
+import { kitchenText } from "./meal-templates/amounts";
 
 export type Archetype = "omnivore" | "vegetarian" | "vegan" | "carnivore" | "keto" | "paleo";
 export type MealSlot = "breakfast" | "lunch" | "dinner" | "snack" | "any";
@@ -89,7 +90,7 @@ export const FOOD_DENSITY = {
 // =============================================================================
 // MASTER RECIPE DATABASE
 // =============================================================================
-export const RECIPE_DATABASE: Recipe[] = [
+const BUILT_IN_RECIPES: Recipe[] = [
   // --- BREAKFAST ---
   {
     id: "b_egg_toast",
@@ -859,6 +860,10 @@ export const RECIPE_DATABASE: Recipe[] = [
     },
   },
 ];
+
+// The built-in recipes with their printed amounts in kitchen measures ("1 tbsp (14 g)", "2 slices"; Ron, Dec 1: lib/meal-templates/amounts.ts). A coach's own recipes keep
+// their text as written.
+export const RECIPE_DATABASE: Recipe[] = BUILT_IN_RECIPES.map((r) => ({ ...r, build: (p, c, f, opt) => r.build(p, c, f, opt).map((line) => kitchenText(line)) }));
 
 export const FUNCTIONAL_CATEGORIES = [
   { group: "Dark Polyphenol & Nitric Oxide Category", produceOptions: "Baby spinach, Swiss chard, Arugula, or Steamed kale" },

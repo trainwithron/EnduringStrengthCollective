@@ -740,8 +740,9 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       const pineappleG = Math.round(pos(c - cakes * D.rice_cake.carbs - avoG * D.avocado_hass.carbs) / D.pineapple_raw.carbs);
       const tunaG = Math.round(pos(p - cakes * D.rice_cake.protein - avoG * D.avocado_hass.protein - pineappleG * D.pineapple_raw.protein) / D.tuna_canned.protein);
       return [
-        { text: `<strong>Preparation:</strong> Mix the canned tuna with a squeeze of lemon${avoG > 5 ? " and the mashed avocado" : ""}, and spoon it onto the rice cakes.${pineappleG > 10 ? " Serve with pineapple." : ""}${TUNA_LABEL_NOTE}` },
+        { text: `<strong>Preparation:</strong> Mix the canned tuna with a squeeze of lemon juice${avoG > 5 ? " and the mashed avocado" : ""}, and spoon it onto the rice cakes.${pineappleG > 10 ? " Serve with pineapple." : ""}${TUNA_LABEL_NOTE}` },
         { name: "Canned Tuna", category: "proteins", qty: tunaG, unit: "g", text: `<strong>Canned Tuna (Drained):</strong> ${tunaG}g` },
+        { name: "Lemon Juice", category: "produce", qty: 5, unit: "g", text: `<strong>Lemon Juice:</strong> 1.0 tsp` },
         { name: "Rice Cakes", category: "starches", qty: cakes, unit: "cakes", text: `<strong>Plain Rice Cakes:</strong> ${riceCakes(cakes)}` },
         { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado:</strong> ${avoG}g` : `` },
         { name: "Pineapple", category: "produce", qty: pineappleG, unit: "g", text: pineappleG > 10 ? `<strong>Pineapple:</strong> ${pineappleG}g` : `` },
@@ -772,8 +773,9 @@ export const ADDED_RECIPES: TemplateRecipe[] = [
       const mangoG = Math.round(pos(c - avoG * D.avocado_hass.carbs) / D.mango_raw.carbs);
       const shrimpG = Math.round(pos(p - avoG * D.avocado_hass.protein - mangoG * D.mango_raw.protein) / D.shrimp_raw.protein);
       return [
-        { text: `<strong>Preparation:</strong> Poach the shrimp, chill, and toss with diced mango${avoG > 5 ? " and avocado" : ""} and a squeeze of lime.` },
+        { text: `<strong>Preparation:</strong> Poach the shrimp, chill, and toss with diced mango${avoG > 5 ? " and avocado" : ""} and a squeeze of lime juice.` },
         { name: "Raw Shrimp", category: "proteins", qty: shrimpG, unit: "g", text: `<strong>Shrimp (Raw):</strong> ${shrimpG}g ${toOz(shrimpG)}` },
+        { name: "Lime Juice", category: "produce", qty: 5, unit: "g", text: `<strong>Lime Juice:</strong> 1.0 tsp` },
         { name: "Mangoes", category: "produce", qty: mangoG, unit: "g", text: `<strong>Mango:</strong> ${mangoG}g` },
         { name: "Hass Avocado", category: "fats", qty: avoG, unit: "g", text: avoG > 5 ? `<strong>Avocado:</strong> ${avoG}g` : `` },
       ];
