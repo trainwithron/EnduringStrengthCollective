@@ -12,7 +12,7 @@ import { capAiPortions } from "@/lib/meal-option-portions";
 import type { MealSlot, MealSpec } from "@/lib/meal-engine";
 import type { MealLine } from "@/lib/meal-line";
 import type { MealCheck, PrepInfo, WeekOption, WeekPrepSettings } from "./types";
-import type { RawWeekMeal } from "./prompt";
+import { flavourLabel, type RawWeekMeal } from "./prompt";
 import { specKcal } from "./days";
 import { prepPartsOf } from "./prep";
 import { foodNameOf } from "./fresh";
@@ -219,7 +219,7 @@ export function checkVerified(
 export function weekOptionFromVerified(v: VerifiedMealOption, raw: RawWeekMeal, week: WeekPrepSettings): WeekOption {
   const macros = { proteinG: Math.round(v.totalProtein), carbsG: Math.round(v.totalCarbs), fatG: Math.round(v.totalFat), calories: Math.round(v.totalKcal) };
   const lines: MealLine[] = v.ingredients.map((l) => ({ name: l.matchedDescription ?? l.name ?? l.rawLine, label: l.rawLine, grams: l.grams, ...(l.matchedDescription ? { matched: l.matchedDescription } : {}) }));
-  const parts = prepPartsOf(v.ingredients.map((l) => ({ rawLine: l.rawLine, grams: l.grams })), raw.batch, raw.flavour);
+  const parts = prepPartsOf(v.ingredients.map((l) => ({ rawLine: l.rawLine, grams: l.grams })), raw.batch, flavourLabel(raw.flavour, week.flavours));
   const prep: PrepInfo = { mealKey: raw.key, cookDay: week.cookDays[0] ?? 0, batch: parts.batch, fresh: parts.fresh, week };
   return {
     recipeId: `ai-week-${week.weekId}-${raw.key}`,

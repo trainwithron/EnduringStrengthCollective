@@ -164,6 +164,54 @@ export function mealsUserText(asks: MealAsk[], ctx: Pick<WeekPromptContext, "inp
   return lines.filter(Boolean).join("\n");
 }
 
+// ---- labels the coach reads ------------------------------------------------------------------------------------------------------------------------------------------
+
+// A base as the coach's chip reads it: the food's name only ("Chicken Breast (raw): 1200g" -> "Chicken breast"; Dec 2, the live week's bases carried amounts).
+export function baseLabel(s: string): string {
+  const name = s
+    .split(":")[0]
+    .replace(/<[^>]+>/g, "")
+    .replace(/\([^)]*\)/g, "")
+    .replace(/\b(?:raw|dry|uncooked|cooked)\b/gi, "")
+    .replace(/\b\d+(?:\.\d+)?\s*(?:g|kg|oz|lbs?)\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+  return name ? name.charAt(0).toUpperCase() + name.slice(1) : "";
+}
+const uniqueBy = (xs: string[], key: (x: string) => string): string[] => {
+  const seen = new Set<string>();
+  return xs.filter((x) => {
+    const k = key(x);
+    return !k || seen.has(k) ? false : (seen.add(k), true);
+  });
+};
+export const baseLabels = (xs: string[]): string[] => uniqueBy(xs.map(baseLabel), (x) => x.toLowerCase());
+
+// A flavour's core words ("taco-seasoned" and "Taco style" are both "taco").
+const flavourCore = (s: string): string =>
+  s
+    .toLowerCase()
+    .replace(/[-_/]/g, " ")
+    .replace(/\b(?:seasoned|seasoning|style|flavou?red|flavou?r|spiced|rub|marinated|inspired)\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+export const uniqueFlavours = (xs: string[]): string[] => uniqueBy(xs, flavourCore);
+// One label per flavour (Dec 2: "taco-seasoned" and "taco" in one week): a meal's flavour as the week's list names it; a flavour the list doesn't have stays as written.
+export function flavourLabel(f: string | undefined, list: string[]): string | undefined {
+  if (!f) return f;
+  const core = flavourCore(f);
+  const words = new Set(core.split(" "));
+  const exact = list.find((x) => flavourCore(x) === core);
+  if (exact) return exact;
+  // the list's flavour whose words are all in this one ("teriyaki with coconut aminos" is "teriyaki"); the longest such, so "garlic herb" beats "garlic"
+  const within = list
+    .map((x) => ({ x, w: flavourCore(x).split(" ").filter(Boolean) }))
+    .filter(({ w }) => w.length > 0 && w.every((y) => words.has(y)))
+    .sort((a, b) => b.w.length - a.w.length)[0];
+  return within?.x ?? f;
+}
+
 // ---- parsing ----------------------------------------------------------------------------------------------------------------------------------------------------------
 
 const SLOTS: MealSlot[] = ["breakfast", "lunch", "dinner", "snack"];
@@ -222,5 +270,11 @@ export function parseWeekAnswer(parsed: unknown): RawWeekAnswer {
       }
     }
   }
-  return { bases: { proteins: strings(b.proteins ?? b.p), carbs: strings(b.carbs ?? b.c) }, flavours: strings(p.flavours ?? p.fl), meals, days };
+  const flavours = uniqueFlavours(strings(p.flavours ?? p.fl));
+  return {
+    bases: { proteins: baseLabels(strings(b.proteins ?? b.p)), carbs: baseLabels(strings(b.carbs ?? b.c)) },
+    flavours,
+    meals: meals.map((m) => (m.flavour ? { ...m, flavour: flavourLabel(m.flavour, flavours) } : m)),
+    days,
+  };
 }

@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
-import { basesOf, libraryPrepPlan } from "./engine";
+import { basesOf, fitDays, libraryPrepPlan, rebalanceDays } from "./engine";
 import { prepPartsOf, prepTasksFor, roleOf } from "./prep";
-import { FEWER_MEALS_LINE, parseWeekAnswer, weekSystemPrompt, weekUserText, WEEK_MEAL_LIMIT } from "./prompt";
-import type { PrepComponent, PrepInfo, SavedWeekDay, WeekBuildInput, WeekOption, WeekPrepSettings } from "./types";
+import { baseLabel, baseLabels, FEWER_MEALS_LINE, flavourLabel, parseWeekAnswer, uniqueFlavours, weekSystemPrompt, weekUserText, WEEK_MEAL_LIMIT } from "./prompt";
+import type { PrepComponent, PrepInfo, SavedWeekDay, WeekBuildInput, WeekDay, WeekMeal, WeekOption, WeekPrepSettings } from "./types";
 
 // Dec 2, the second live week: the answer was cut off at its token limit (150 s, 16,000 tokens) and the week fell back to 4 unrelated library meals. The compact answer, the
 // meal limit, the prep week from the library, and the prep lines with nothing to cook. Pure.
@@ -18,7 +18,7 @@ describe("the compact week answer", () => {
         { k: "L2", s: "lunch", n: "Turkey & Rice", i: ["Ground Turkey (raw): 170g", "Jasmine Rice (dry): 60g", "Green Beans: 100g"], b: [0, 1], on: { "2": "Tue, Wed Thu" } },
       ],
     });
-    expect(a.bases).toEqual({ proteins: ["chicken breast"], carbs: ["jasmine rice"] });
+    expect(a.bases).toEqual({ proteins: ["Chicken breast"], carbs: ["Jasmine rice"] });
     expect(a.flavours).toEqual(["taco"]);
     expect(a.meals.map((m) => [m.key, m.slot, m.name, m.batch, m.flavour])).toEqual([
       ["L1", "lunch", "Chicken & Rice", [0, 1, 2], "taco"],
@@ -78,8 +78,8 @@ describe("3: a prep week from the library shares 2 proteins and 2 carbs", () => 
     expect(plan.bases.carbs.length).toBeLessThanOrEqual(2);
     for (const o of all) {
       const b = basesOf(o);
-      expect(plan.bases.proteins).toContain(b.protein);
-      expect(plan.bases.carbs).toContain(b.carb);
+      expect(plan.bases.proteins.map((x) => x.toLowerCase())).toContain(b.protein);
+      expect(plan.bases.carbs.map((x) => x.toLowerCase())).toContain(b.carb);
     }
   });
   it("the client's liked foods are chosen as bases first", () => {
@@ -87,7 +87,7 @@ describe("3: a prep week from the library shares 2 proteins and 2 carbs", () => 
       { id: "2", pool: [CHICKEN_RICE, CHICKEN_POTATO, SALMON_RICE, SALMON_POTATO, PORK_QUINOA] },
       { id: "3", pool: [CHICKEN_POTATO, CHICKEN_RICE, SALMON_POTATO, SALMON_RICE, PORK_QUINOA] },
     ];
-    expect(libraryPrepPlan(pools, ["pork"])!.bases.proteins).toContain("pork tenderloin");
+    expect(libraryPrepPlan(pools, ["pork"])!.bases.proteins).toContain("Pork tenderloin");
   });
   it("null when no 2 proteins and 2 carbs fill every slot", () => {
     expect(libraryPrepPlan([{ id: "2", pool: [CHICKEN_RICE] }, { id: "3", pool: [PORK_QUINOA] }, { id: "4", pool: [SHRIMP_PASTA] }], [])).toBeNull();
@@ -128,5 +128,93 @@ describe("the server's calls (source)", () => {
   });
   it("wires the library pool for a prep week from the library", () => {
     expect(src).toMatch(/libraryPool: \(slot, target, exclude\) =>/);
+  });
+});
+
+// ---- the last polish before ship (Dec 2, third live week) ----
+
+// Meals with fixed portions (no lines, so the day fit cannot scale them): only a different meal can move the day.
+const fixedMeal = (key: string, slot: WeekMeal["slot"], calories: number, proteinG: number, locked = false): WeekMeal =>
+  ({
+    mealKey: key,
+    slot,
+    spec: { id: slot, slot },
+    locked,
+    check: { verified: true, rulesOk: true, portionsCapped: false, rewritten: false, fallback: false },
+    options: [{ recipeId: key, recipeName: key, ingredients: [], macros: { calories, proteinG, carbsG: 0, fatG: 0 } }],
+  }) as unknown as WeekMeal;
+const dayOf = (weekday: number, keys: string[]): WeekDay =>
+  ({ weekday, date: `2026-12-0${6 + weekday}`, bucket: "daily", targets: { calories: 2400, protein: 180, carbs: 250, fats: 70 }, slots: keys.map((mealKey) => ({ mealKey, scale: 1 })), totals: { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 }, withinTolerance: false }) as unknown as WeekDay;
+
+describe("1: every day lands within 5% (a day that can't with its own meals tries the week's other meals of the same kind)", () => {
+  const meals = (lockS1 = false) =>
+    Object.fromEntries(
+      [
+        fixedMeal("B1", "breakfast", 600, 40),
+        fixedMeal("B2", "breakfast", 650, 30),
+        fixedMeal("L1", "lunch", 700, 55),
+        fixedMeal("D1", "dinner", 700, 60),
+        fixedMeal("S1", "snack", 250, 35, lockS1),
+        fixedMeal("S2", "snack", 400, 20),
+      ].map((m) => [m.mealKey, m])
+    );
+  it("the off day takes the one change that lands it (the closest such); the days that land keep their meals", () => {
+    const m = meals();
+    const days = fitDays({ days: [dayOf(0, ["B1", "L1", "D1", "S2"]), dayOf(5, ["B1", "L1", "D1", "S1"])], meals: m });
+    expect(days.map((d) => d.withinTolerance)).toEqual([true, false]);
+    const fixed = rebalanceDays({ days, meals: m });
+    expect(fixed[0]).toBe(days[0]);
+    expect(fixed[1].slots.map((s) => s.mealKey)).toEqual(["B1", "L1", "D1", "S2"]);
+    expect(fixed[1].withinTolerance).toBe(true);
+  });
+  it("a locked meal stays: another slot changes instead", () => {
+    const m = meals(true);
+    const days = fitDays({ days: [dayOf(5, ["B1", "L1", "D1", "S1"])], meals: m });
+    const fixed = rebalanceDays({ days, meals: m });
+    expect(fixed[0].slots.map((s) => s.mealKey)).toEqual(["B2", "L1", "D1", "S1"]);
+    expect(fixed[0].withinTolerance).toBe(true);
+  });
+  it("no other meal of the same kind in the week: the day keeps its own meals", () => {
+    const m = { B1: fixedMeal("B1", "breakfast", 300, 20), L1: fixedMeal("L1", "lunch", 300, 20) };
+    const days = fitDays({ days: [dayOf(1, ["B1", "L1"])], meals: m });
+    expect(rebalanceDays({ days, meals: m })[0].slots.map((s) => s.mealKey)).toEqual(["B1", "L1"]);
+  });
+});
+
+describe("2: tortillas and bread are fresh add-ons whatever state word they carry", () => {
+  it("\"Corn Tortilla (cooked)\" marked for the batch is a fresh add-on", () => {
+    const parts = prepPartsOf([{ rawLine: "Corn Tortilla (cooked): 120g", grams: 120 }, { rawLine: "Chicken Breast (raw): 150g", grams: 150 }], [0, 1]);
+    expect(parts.batch.map((b) => b.name)).toEqual(["Chicken Breast"]);
+    expect(parts.fresh.join(" ")).toMatch(/tortilla/i);
+  });
+  it("a saved week's batched tortilla is ready to eat, never cooked as the package says", () => {
+    const tasks = prepTasksFor([savedDay([comp("Corn tortilla", 240, "cooked")])]).filter((t) => t.kind === "cook");
+    expect(tasks.map((t) => t.text)).toEqual(["Corn tortilla, 240 g cooked. Ready to eat: portion it into the boxes."]);
+  });
+});
+
+describe("3: the week's bases are food names only", () => {
+  it("amounts, states and brackets are dropped; the same food once", () => {
+    expect(baseLabel("Chicken Breast (raw): 1200g")).toBe("Chicken breast");
+    expect(baseLabel("Brown Rice (dry): 600g")).toBe("Brown rice");
+    expect(baseLabel("ground turkey 93/7 1200 g")).toBe("Ground turkey 93/7");
+    expect(baseLabels(["Chicken Breast (raw): 1200g", "chicken breast", "Brown Rice (dry): 600g"])).toEqual(["Chicken breast", "Brown rice"]);
+    const a = parseWeekAnswer({ bases: { p: ["Chicken Breast (raw): 1200g"], c: ["Brown Rice (dry): 600g"] }, m: [{ k: "L1", s: "lunch", n: "Bowl", i: ["Chicken Breast (raw): 150g"] }] });
+    expect(a.bases).toEqual({ proteins: ["Chicken breast"], carbs: ["Brown rice"] });
+  });
+});
+
+describe("4: one label per flavour", () => {
+  it("a meal's flavour is named as the week's list names it; the list itself has each flavour once", () => {
+    const list = ["taco", "lemon-herb", "teriyaki"];
+    expect(flavourLabel("taco-seasoned", list)).toBe("taco");
+    expect(flavourLabel("Taco style", list)).toBe("taco");
+    expect(flavourLabel("lemon herb", list)).toBe("lemon-herb");
+    expect(flavourLabel("teriyaki-style with coconut aminos", list)).toBe("teriyaki");
+    expect(flavourLabel("smoky chipotle", list)).toBe("smoky chipotle");
+    expect(uniqueFlavours(["taco", "taco-seasoned", "Lemon herb", "lemon-herb"])).toEqual(["taco", "Lemon herb"]);
+    const a = parseWeekAnswer({ fl: ["taco", "taco-seasoned", "lemon-herb"], m: [{ k: "L1", s: "lunch", n: "Taco Chicken Bowl", i: ["Chicken Breast (raw): 150g"], f: "taco-seasoned" }] });
+    expect(a.flavours).toEqual(["taco", "lemon-herb"]);
+    expect(a.meals[0].flavour).toBe("taco");
   });
 });

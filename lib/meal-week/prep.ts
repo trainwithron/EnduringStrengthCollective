@@ -113,6 +113,9 @@ export function boxAmountOf(c: Pick<PrepComponent, "name" | "grams" | "state">):
   return { value: Math.round(cooked), unit: "g" };
 }
 
+// Bread and its kind, whatever state word a line gives them ("Corn Tortilla (cooked)"): warmed at the meal, never batch-cooked.
+const BREADS = /\b(?:tortillas?|wraps?|bread|toast|pitas?|bagels?|buns?|english muffins?|naan|rice cakes?|crackers?)\b/i;
+
 // A meal's batch-cooked parts and its fresh add-ons (with their amounts: "½ cup black beans"), from its lines and the indices marked as cooked ahead.
 export function prepPartsOf(lines: { rawLine: string; grams: number | null }[], batchIdx: number[], flavour?: string): { batch: PrepComponent[]; fresh: string[] } {
   const inBatch = new Set(batchIdx.filter((i) => Number.isInteger(i) && i >= 0 && i < lines.length));
@@ -126,7 +129,7 @@ export function prepPartsOf(lines: { rawLine: string; grams: number | null }[], 
       const { method } = cookingOf(name, role);
       const state = stateOf(l.rawLine);
       // nothing to cook (fresh greens, a ready-to-eat protein, bread or tortillas): a fresh add-on, never a batch with no step (Dec 2: "Fresh spinach, 90 g.")
-      if (method === "no cook" && !isCannedLegume({ name, state }) && (role === "veg" || role === "protein" || (role === "carb" && state === "as is"))) {
+      if (method === "no cook" && !isCannedLegume({ name, state }) && (role === "veg" || role === "protein" || (role === "carb" && (state === "as is" || BREADS.test(name))))) {
         fresh.push(freshText(l.rawLine, l.grams));
         return;
       }
@@ -307,7 +310,7 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
           tasks.push({ cookDay: cook, kind: "cook", text: `Wash and pack fresh ${c.name.replace(/^fresh\s+/i, "").toLowerCase()}, ${gramsText(grams)}.`, grams, covers: [...covers] });
           continue;
         }
-        step = c.role === "protein" ? "Ready to eat: portion it into the boxes." : "Cook as the package says.";
+        step = c.role === "protein" || BREADS.test(c.name) ? "Ready to eat: portion it into the boxes." : "Cook as the package says.";
       }
       const text = `${head} ${step}`;
       tasks.push({ cookDay: cook, kind: "cook", text, ...(c.foodKey ? { foodKey: c.foodKey } : {}), grams, ...(how.ovenTempF ? { ovenTempF: how.ovenTempF } : {}), ...(how.minutes ? { minutes: how.minutes[1] } : {}), covers: [...covers] });

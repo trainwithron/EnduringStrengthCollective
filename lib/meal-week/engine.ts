@@ -12,7 +12,7 @@ import type { SlotTarget } from "@/lib/meal-templates/tolerance";
 import type { MealCheck, MealWeekProgress, SavedRecipeChoice, SavedWeekDay, WeekBases, WeekBuildInput, WeekDay, WeekDraft, WeekMeal, WeekOption, WeekPrepSettings, WeekTargets, Weekday } from "./types";
 import { WEEKDAY_SHORT } from "./types";
 import { designSpecs, specKcal, targetsProblem, weekDayPlans, weekdayOf, type DayPlan } from "./days";
-import { FEWER_MEALS_LINE, mealsSystemPrompt, mealsUserText, parseMeals, parseWeekAnswer, weekSystemPrompt, weekUserText, WeekShapeError, type MealAsk, type RawWeekMeal } from "./prompt";
+import { baseLabels, FEWER_MEALS_LINE, mealsSystemPrompt, mealsUserText, parseMeals, parseWeekAnswer, weekSystemPrompt, weekUserText, WeekShapeError, type MealAsk, type RawWeekMeal } from "./prompt";
 import { checkRawMeals, recheckOption, varietyProblems, youthNamed, type CheckOutcome, type Verify } from "./check";
 import { fitDay, type ScalableMeal } from "./portions";
 import { isScalable, maxScaleOf, MIN_SCALE, optionTotals, scaleOption } from "./scale";
@@ -147,7 +147,7 @@ export function libraryPrepPlan(slots: { id: string; pool: WeekOption[] }[], lik
   const picks = new Map<string, WeekOption[]>(slots.map((slot, i) => [slot.id, best!.picked[i].map((x) => x.o)]));
   const all = [...picks.values()].flat().map(basesOf);
   return {
-    bases: { proteins: [...new Set(all.map((b) => b.protein).filter((x): x is string => !!x))], carbs: [...new Set(all.map((b) => b.carb).filter((x): x is string => !!x))] },
+    bases: { proteins: baseLabels(all.map((b) => b.protein).filter((x): x is string => !!x)), carbs: baseLabels(all.map((b) => b.carb).filter((x): x is string => !!x)) },
     picks,
   };
 }
@@ -182,6 +182,46 @@ export function fitDays(draft: Pick<WeekDraft, "days" | "meals">, onlyWeekday?: 
       Math.abs(totals.calories - day.targets.calories) / day.targets.calories <= 0.05 + 1e-9 &&
       (day.targets.protein <= 0 || Math.abs(totals.proteinG - day.targets.protein) / day.targets.protein <= 0.05 + 1e-9);
     return { ...day, slots, totals: { calories: Math.round(totals.calories), proteinG: Math.round(totals.proteinG), carbsG: Math.round(totals.carbsG), fatG: Math.round(totals.fatG) }, withinTolerance: within };
+  });
+}
+
+// A day that cannot land within 5% with its own meals tries the week's OTHER meals of the same kind in its slots (Dec 2: Fri and Sat missed while the other days, with the
+// same targets, landed): the fewest changes that land it, else the closest. Locked meals stay. Only a new week does this; an edit never moves meals between days.
+const MAX_TRIES = 400;
+export function rebalanceDays(draft: Pick<WeekDraft, "days" | "meals">): WeekDay[] {
+  const missOf = (d: WeekDay) => {
+    const c = d.targets.calories > 0 ? Math.abs(d.totals.calories - d.targets.calories) / d.targets.calories : 0;
+    const p = d.targets.protein > 0 ? Math.abs(d.totals.proteinG - d.targets.protein) / d.targets.protein : 0;
+    return Math.max(c, p);
+  };
+  return draft.days.map((day) => {
+    if (day.withinTolerance) return day;
+    const choices = day.slots.map((s) => {
+      const meal = draft.meals[s.mealKey];
+      if (!meal || meal.locked) return [s.mealKey];
+      const others = Object.values(draft.meals).filter((m) => m.mealKey !== s.mealKey && m.slot === meal.slot && !m.locked && m.options[0]).map((m) => m.mealKey);
+      return [s.mealKey, ...others];
+    });
+    let best: { day: WeekDay; changes: number; miss: number } = { day, changes: 0, miss: missOf(day) };
+    let tries = 0;
+    const walk = (i: number, keys: string[], changes: number) => {
+      if (tries >= MAX_TRIES) return;
+      if (i === choices.length) {
+        if (changes === 0) return;
+        tries++;
+        const trial: WeekDay = { ...day, slots: day.slots.map((s, k) => ({ ...s, mealKey: keys[k], scale: 1 })) };
+        const [fitted] = fitDays({ days: [trial], meals: draft.meals });
+        const m = missOf(fitted);
+        const better = fitted.withinTolerance
+          ? !best.day.withinTolerance || changes < best.changes || (changes === best.changes && m < best.miss)
+          : !best.day.withinTolerance && m < best.miss - 1e-9;
+        if (better) best = { day: fitted, changes, miss: m };
+        return;
+      }
+      for (const key of choices[i]) walk(i + 1, [...keys, key], changes + (key === day.slots[i].mealKey ? 0 : 1));
+    };
+    walk(0, [], 0);
+    return best.day;
   });
 }
 
@@ -474,7 +514,7 @@ export async function buildWeek(input: WeekBuildInput, deps: WeekEngineDeps, opt
     notes,
     aiCalls: calls.n,
   };
-  draft.days = fitDays(draft);
+  draft.days = rebalanceDays({ days: fitDays(draft), meals: draft.meals });
   deps.progress?.({ type: "progress", stage: "prep", message: "Writing the prep list" });
   const done = withPrep(draft);
   deps.progress?.({ type: "progress", stage: "done", message: "Done" });
