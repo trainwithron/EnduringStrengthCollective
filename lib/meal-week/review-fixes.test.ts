@@ -55,7 +55,7 @@ describe("M2: a carb (or meat) given in COOKED grams", () => {
   });
   it("a food with no known yield stays in cooked grams and says so", () => {
     const tasks = prepTasksFor([lunchDay("2026-12-06", prep([comp("Oats", 200, "cooked")]))]);
-    expect(tasks.find((t) => t.kind === "cook")!.text).toBe("Oats, 200 g cooked.");
+    expect(tasks.find((t) => t.kind === "cook")!.text).toBe("Oats, 200 g cooked. Cook as the package says.");
   });
   it("dry and raw lines are unchanged (the client screen's own pounds and portions still fit)", () => {
     const tasks = prepTasksFor([lunchDay("2026-12-07", prep([comp("White Rice", 60, "dry")])), lunchDay("2026-12-08", prep([comp("White Rice", 60, "dry")]))]);

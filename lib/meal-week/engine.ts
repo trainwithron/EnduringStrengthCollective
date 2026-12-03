@@ -12,13 +12,17 @@ import type { SlotTarget } from "@/lib/meal-templates/tolerance";
 import type { MealCheck, MealWeekProgress, SavedRecipeChoice, SavedWeekDay, WeekBases, WeekBuildInput, WeekDay, WeekDraft, WeekMeal, WeekOption, WeekPrepSettings, WeekTargets, Weekday } from "./types";
 import { WEEKDAY_SHORT } from "./types";
 import { designSpecs, specKcal, targetsProblem, weekDayPlans, weekdayOf, type DayPlan } from "./days";
-import { mealsSystemPrompt, mealsUserText, parseMeals, parseWeekAnswer, weekSystemPrompt, weekUserText, WeekShapeError, type MealAsk, type RawWeekMeal } from "./prompt";
+import { FEWER_MEALS_LINE, mealsSystemPrompt, mealsUserText, parseMeals, parseWeekAnswer, weekSystemPrompt, weekUserText, WeekShapeError, type MealAsk, type RawWeekMeal } from "./prompt";
 import { checkRawMeals, recheckOption, varietyProblems, youthNamed, type CheckOutcome, type Verify } from "./check";
 import { fitDay, type ScalableMeal } from "./portions";
 import { isScalable, maxScaleOf, MIN_SCALE, optionTotals, scaleOption } from "./scale";
 import { foodNameOf, prepPartsOf, prepTasksFor, roleOf } from "./prep";
 
-export const WEEK_MAX_TOKENS = 16_000;
+// The week answer's token limit (Dec 2: the answer of up to 8-10 meals, listed once each on one line, is about 3,000 tokens, and the model's thinking counts against the limit
+// too, so it is asked to think little; at about 110 tokens a second the limit is also a time limit, about 90 s). An answer cut off or unreadable is asked ONCE more for fewer
+// meals, inside WEEK_RETRY_MAX_TOKENS, before the week falls back to the library; the request's time budget (server.ts) bounds both.
+export const WEEK_MAX_TOKENS = 10_000;
+export const WEEK_RETRY_MAX_TOKENS = 6_000;
 export const MEALS_MAX_TOKENS = 8_000;
 
 export interface WeekEngineDeps {
@@ -33,6 +37,8 @@ export interface WeekEngineDeps {
   library: (slot: Slot, target: SlotTarget, exclude: Set<string>) => WeekOption | null;
   // One of the coach's recipes, starred meals or library recipes by its key ("r:<id>", "fav:<key>", "t:<id>"), scaled to the target, or why it can't be used (lib/meal-week/pick.ts).
   pick: (recipeKey: string, slot: Slot, target: SlotTarget) => WeekOption | string;
+  // Many library meals for a slot, best first, by the same selection and rules as `library` (a prep week built from the library when the design failed: Dec 2).
+  libraryPool?: (slot: Slot, target: SlotTarget, exclude: Set<string>) => WeekOption[];
   progress?: (p: MealWeekProgress) => void;
   newId?: () => string;
 }
@@ -66,6 +72,85 @@ export function libraryWeekOption(o: WeekOption, week: WeekPrepSettings, mealKey
 }
 // (the batch pick above reads the same roles as the prep list)
 const prepRoleQuick = (label: string) => roleOf(label.replace(/<[^>]+>/g, ""));
+
+// ---- a prep week from the library (Dec 2: when the week's design failed, a prep week was 4 unrelated meals) ------------------------------------------------------------
+
+// A food as a base: its plain name ("Chicken Breast (raw)" -> "chicken breast").
+const baseNameOf = (name: string): string =>
+  foodNameOf(name)
+    .replace(/\s*\([^)]*\)/g, "")
+    .replace(/\b(?:raw|dry|uncooked|cooked|boneless|skinless)\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+// A library meal's batch protein and carb, from its lines (the food table's category first, else the prep list's own roles).
+export function basesOf(o: WeekOption): { protein: string | null; carb: string | null } {
+  const lines = (o.lines ?? []).map((l) => ({ name: (l.name || l.label || "").replace(/<[^>]+>/g, ""), category: l.category }));
+  const named = lines.length > 0 ? lines : o.ingredients.map((x) => ({ name: foodNameOf(x), category: undefined }));
+  const protein = named.find((l) => l.category === "proteins") ?? named.find((l) => roleOf(l.name) === "protein");
+  const carb = named.find((l) => l.category === "starches") ?? named.find((l) => roleOf(l.name) === "carb");
+  return { protein: protein ? baseNameOf(protein.name) : null, carb: carb ? baseNameOf(carb.name) : null };
+}
+
+export interface LibraryPrepPlan {
+  bases: WeekPrepSettings["bases"];
+  // each lunch and dinner design slot (by its spec id): its meals, 1 or 2, eaten in turn through the week
+  picks: Map<string, WeekOption[]>;
+}
+
+// The library's best prep week for the lunch and dinner slots: at most 2 base proteins and 2 base carbs (the client's liked foods first), every slot filled by meals made of
+// them, up to 2 meals a slot, no meal in two slots. Null when no such week exists.
+export function libraryPrepPlan(slots: { id: string; pool: WeekOption[] }[], likes: string[]): LibraryPrepPlan | null {
+  if (slots.length === 0) return null;
+  const cands = slots.map((s) => s.pool.map((o) => ({ o, ...basesOf(o) })).filter((c) => c.protein));
+  const liked = (food: string) => likes.some((l) => {
+    const like = l.toLowerCase().replace(/^other:\s*/, "").trim();
+    return like.length >= 3 && (food.includes(like) || like.includes(food));
+  });
+  const proteins = [...new Set(cands.flat().map((c) => c.protein!))];
+  const carbs = [...new Set(cands.flat().map((c) => c.carb).filter((c): c is string => !!c))];
+  const subsets = (xs: string[]) => [...xs.map((x) => [x]), ...xs.flatMap((x, i) => xs.slice(i + 1).map((y) => [x, y]))];
+  const carbSets = carbs.length > 0 ? subsets(carbs) : [[]];
+  type Cand = (typeof cands)[number][number];
+  const keyOf = (x: Cand) => x.o.key ?? x.o.recipeId;
+  // The meals for each slot with these bases, no meal in two slots: first one meal for every slot, then a second (a different protein or carb where there is one).
+  const pickFor = (p: string[], c: string[]): Cand[][] | null => {
+    const fits = cands.map((list) => list.filter((x) => p.includes(x.protein!) && (!x.carb || c.includes(x.carb))));
+    const used = new Set<string>();
+    const chosen: Cand[][] = fits.map(() => []);
+    for (let round = 0; round < 2; round++) {
+      fits.forEach((fit, i) => {
+        const free = fit.filter((x) => !used.has(keyOf(x)));
+        const first = chosen[i][0];
+        const x = !first ? free[0] : (free.find((y) => y.protein !== first.protein || y.carb !== first.carb) ?? free[0]);
+        if (!x) return;
+        chosen[i].push(x);
+        used.add(keyOf(x));
+      });
+      if (round === 0 && chosen.some((list) => list.length === 0)) return null;
+    }
+    return chosen;
+  };
+  let best: { score: number; picked: Cand[][] } | null = null;
+  for (const p of subsets(proteins)) {
+    for (const c of carbSets) {
+      const picked = pickFor(p, c);
+      if (!picked) continue;
+      // the liked bases first (Commander, Dec 2: pick the bases from the client's likes), then 2 meals to rotate in each slot, then the better-ranked meals
+      const rank = picked.reduce((t, list, i) => t + list.reduce((u, x) => u + cands[i].indexOf(x), 0), 0);
+      const usedBases = new Set(picked.flat().flatMap((x) => [x.protein!, ...(x.carb ? [x.carb] : [])]));
+      const score = picked.reduce((t, list) => t + list.length * 100, 0) + [...usedBases].filter(liked).length * 10_000 - rank * 0.01;
+      if (!best || score > best.score) best = { score, picked };
+    }
+  }
+  if (!best) return null;
+  const picks = new Map<string, WeekOption[]>(slots.map((slot, i) => [slot.id, best!.picked[i].map((x) => x.o)]));
+  const all = [...picks.values()].flat().map(basesOf);
+  return {
+    bases: { proteins: [...new Set(all.map((b) => b.protein).filter((x): x is string => !!x))], carbs: [...new Set(all.map((b) => b.carb).filter((x): x is string => !!x))] },
+    picks,
+  };
+}
 
 // ---- the week's days and portions ------------------------------------------------------------------------------------------------------------------------------------
 
@@ -189,6 +274,27 @@ export function isGateError(err: unknown): boolean {
   return /RateLimited|NotConfigured|Budget/i.test(`${e?.name ?? ""} ${e?.constructor?.name ?? ""}`);
 }
 
+// ---- why a week design failed ---------------------------------------------------------------------------------------------------------------------------------------
+
+// By the error's own name (it survives a minified build, as isGateError does).
+const errName = (err: unknown): string => (err as { name?: string } | null)?.name ?? "";
+const isModelFailure = (err: unknown): boolean => /AiTruncatedError|AiTimeoutError/.test(errName(err));
+// The failure in a few plain words for the server log: cut off at the token limit, too slow, JSON that could not be read (with where), the wrong shape, or the error as it is.
+export function weekFailureOf(err: unknown): string {
+  const name = errName(err);
+  const message = err instanceof Error ? err.message : String(err);
+  if (name === "AiTruncatedError") return "truncated (the answer hit its token limit)";
+  if (name === "AiTimeoutError") return "timeout (the call ran past its time limit)";
+  if (err instanceof SyntaxError) return `unreadable JSON (${message.slice(0, 160)})`;
+  if (err instanceof WeekShapeError) return `wrong shape (${message})`;
+  return `${name || "Error"}: ${message.slice(0, 160)}`;
+}
+export const isRetryableWeekFailure = (err: unknown): boolean => errName(err) === "AiTruncatedError" || err instanceof SyntaxError || err instanceof WeekShapeError;
+const weekFailureNote = (err: unknown): string =>
+  err instanceof WeekShapeError || err instanceof SyntaxError || errName(err) === "AiTruncatedError"
+    ? "The week's design couldn't be read, so it was built from your recipes and the library."
+    : "The week's design didn't finish, so it was built from your recipes and the library.";
+
 // ---- build ------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 export interface BuildOptions {
@@ -210,31 +316,51 @@ export async function buildWeek(input: WeekBuildInput, deps: WeekEngineDeps, opt
 
   deps.progress?.({ type: "progress", stage: "designing", message: "Designing the week" });
   let answer: ReturnType<typeof parseWeekAnswer> | null = null;
+  const userText = weekUserText({
+    input,
+    specs,
+    rules: deps.rules,
+    youth: deps.youth,
+    coachMeals: input.useMyRecipesFirst ? deps.coachMeals : [],
+    locked: locked.meals.map((m) => ({
+      key: m.mealKey,
+      slot: m.slot,
+      name: m.options[0]?.recipeName ?? "",
+      ingredients: m.options[0]?.ingredients ?? [],
+      days: Object.fromEntries(locked.placements.filter((p) => p.mealKey === m.mealKey).map((p) => [p.weekday, specs[p.index]?.id ?? ""])),
+    })),
+  });
+  const designWeek = async (fewer: boolean) => {
+    const started = Date.now();
+    try {
+      const text = await deps.ask(weekSystemPrompt(needsGlutenFreeLabels(deps.rules)), fewer ? `${userText}\n${FEWER_MEALS_LINE}` : userText, {
+        maxTokens: fewer ? WEEK_RETRY_MAX_TOKENS : WEEK_MAX_TOKENS,
+      });
+      calls.n++;
+      return parseWeekAnswer(JSON.parse(extractJson(text)));
+    } catch (err) {
+      if (isGateError(err)) throw err;
+      // a call that reached the model and failed (cut off, too slow) still counts as a call
+      if (!(err instanceof WeekShapeError || err instanceof SyntaxError) && isModelFailure(err)) calls.n++;
+      // the server's log says which failure it was (Dec 2: a live week fell back to the library and only the usage log could say why)
+      console.warn(`[meal-week] week design ${fewer ? "retry " : ""}failed after ${Date.now() - started} ms: ${weekFailureOf(err)}`);
+      throw err;
+    }
+  };
   try {
-    const text = await deps.ask(
-      weekSystemPrompt(needsGlutenFreeLabels(deps.rules)),
-      weekUserText({
-        input,
-        specs,
-        rules: deps.rules,
-        youth: deps.youth,
-        coachMeals: input.useMyRecipesFirst ? deps.coachMeals : [],
-        locked: locked.meals.map((m) => ({
-          key: m.mealKey,
-          slot: m.slot,
-          name: m.options[0]?.recipeName ?? "",
-          ingredients: m.options[0]?.ingredients ?? [],
-          days: Object.fromEntries(locked.placements.filter((p) => p.mealKey === m.mealKey).map((p) => [p.weekday, specs[p.index]?.id ?? ""])),
-        })),
-      }),
-      { maxTokens: WEEK_MAX_TOKENS }
-    );
-    calls.n++;
-    answer = parseWeekAnswer(JSON.parse(extractJson(text)));
+    answer = await designWeek(false);
   } catch (err) {
+    // the gate's answer (the allowance, the AI off or busy) is passed on, never turned into a library week
     if (isGateError(err)) throw err;
-    // An answer that could not be read (or a call that ran too long): the week is built from the coach's recipes and the library instead, and the coach is told.
-    notes.push(err instanceof WeekShapeError || err instanceof SyntaxError ? "The week's design couldn't be read, so it was built from your recipes and the library." : "The week's design didn't finish, so it was built from your recipes and the library.");
+    // ONE retry for fewer meals when the answer was cut off or could not be read; anything else (too slow, no time left) goes to the library at once
+    if (isRetryableWeekFailure(err)) {
+      try {
+        answer = await designWeek(true);
+      } catch (again) {
+        if (isGateError(again)) throw again;
+        notes.push(weekFailureNote(again));
+      }
+    } else notes.push(weekFailureNote(err));
   }
 
   const week: WeekPrepSettings = {
@@ -286,20 +412,48 @@ export async function buildWeek(input: WeekBuildInput, deps: WeekEngineDeps, opt
   // Place a meal in every slot of every day: the design's choice, else a passing meal of the same kind, else one from the library.
   let libCount = 0;
   let libMade = 0;
+  const libKey = () => {
+    // a key no meal has (a rebuild keeps locked meals, which may already be "LIB1")
+    let key = `LIB${++libCount}`;
+    while (meals[key] || lockedKeys.has(key)) key = `LIB${++libCount}`;
+    return key;
+  };
+  // No design for a prep week: its lunches and dinners come from the library as a prep week (shared bases), not one unrelated meal a slot.
+  const planned = new Map<string, string[]>();
+  if (!answer && input.style === "prep" && deps.libraryPool) {
+    const ld = specs.filter((sp) => sp.slot === "lunch" || sp.slot === "dinner");
+    const plan = libraryPrepPlan(ld.map((sp) => ({ id: sp.id, pool: deps.libraryPool!(slotOf(sp.slot), targetOf(sp), exclude) })), input.likes);
+    if (plan) {
+      if (input.bases.mode !== "coach") week.bases = plan.bases;
+      for (const sp of ld) {
+        const keys = (plan.picks.get(sp.id) ?? []).map((o) => {
+          exclude.add(o.key ?? o.recipeId);
+          const key = libKey();
+          libMade++;
+          meals[key] = { spec: sp, mealKey: key, slot: sp.slot, options: [libraryWeekOption(o, week, key)], check: okCheck({ fallback: true }), restrictionDropped: false };
+          return key;
+        });
+        if (keys.length > 0) planned.set(sp.id, keys);
+      }
+    } else if (ld.length > 0) {
+      notes.push("The library has no lunches and dinners for this client that share 2 proteins and 2 carbs, so this week's meals don't share their bases.");
+    }
+  }
   const weekDays: WeekDay[] = days.map((day) => {
     const slots = day.specs.map((spec, index) => {
       const lockedHere = locked.placements.find((p) => p.weekday === day.weekday && p.index === index && meals[p.mealKey]);
       if (lockedHere) return { mealKey: lockedHere.mealKey, scale: 1, specId: spec.id };
       const wanted = answer?.days[day.weekday]?.[spec.id];
       if (wanted && meals[wanted]) return { mealKey: wanted, scale: 1, specId: spec.id };
+      // the library prep week: its meals for this slot in turn (the first early in the week, the second later)
+      const plannedKeys = planned.get(spec.id);
+      if (plannedKeys) return { mealKey: plannedKeys[Math.min(plannedKeys.length - 1, Math.floor((day.weekday * plannedKeys.length) / 7))], scale: 1, specId: spec.id };
       const sameKind = Object.values(meals).filter((m) => m.slot === spec.slot && !m.locked);
       if (sameKind.length > 0) return { mealKey: sameKind[(day.weekday + index) % sameKind.length].mealKey, scale: 1, specId: spec.id };
       const lib = deps.library(slotOf(spec.slot), targetOf(spec), exclude);
       if (!lib) return null;
       exclude.add(lib.key ?? lib.recipeId);
-      // a key no meal has (a rebuild keeps locked meals, which may already be "LIB1")
-      let key = `LIB${++libCount}`;
-      while (meals[key] || lockedKeys.has(key)) key = `LIB${++libCount}`;
+      const key = libKey();
       libMade++;
       meals[key] = { spec, mealKey: key, slot: spec.slot, options: [libraryWeekOption(lib, week, key)], check: okCheck({ fallback: true }), restrictionDropped: false };
       return { mealKey: key, scale: 1, specId: spec.id };

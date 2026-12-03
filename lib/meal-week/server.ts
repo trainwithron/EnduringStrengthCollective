@@ -37,6 +37,11 @@ export const WEEK_REQUEST_BUDGET_MS = 240_000;
 export const CALL_TIMEOUT_MS = 170_000;
 export const MIN_CALL_MS = 20_000;
 export const VERIFY_DEADLINE_MS = 280_000;
+// Every meal-planner call asks the model to think little (Dec 2: its thinking counts against the answer's token limit, and a week answer was cut off): the answers are
+// structured lists checked afterward against real food data and the client's rules, so deep thinking buys little and costs the time budget.
+export const MEAL_WEEK_EFFORT = "low" as const;
+// How many of the library's meals a prep-week fallback chooses among for each lunch and dinner slot.
+export const LIBRARY_POOL_SIZE = 40;
 
 /** What an action ends with: the HTTP status and the one result line (lib/meal-week/types.ts MealWeekResult). */
 export interface MealWeekOutcome {
@@ -167,7 +172,7 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
       const left = WEEK_REQUEST_BUDGET_MS - (Date.now() - startedAt);
       if (left < MIN_CALL_MS) throw new Error("Not enough time left for another AI call.");
       try {
-        const text = await callClaude({ meta: { feature: "meal_plan_slot", userId: user.id }, system, userText, maxTokens: opts.maxTokens, retryOnTruncation: false, timeoutMs: Math.min(CALL_TIMEOUT_MS, left) });
+        const text = await callClaude({ meta: { feature: "meal_plan_slot", userId: user.id }, system, userText, maxTokens: opts.maxTokens, retryOnTruncation: false, timeoutMs: Math.min(CALL_TIMEOUT_MS, left), effort: MEAL_WEEK_EFFORT });
         sent++;
         return text;
       } catch (err) {
@@ -193,6 +198,11 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
       const found = selectOptions(slot, target, { ...ctx, excludeKeys: exclude }, youth ? 3 : 1).options.map((m) => optionFromScaled(m) as WeekOption);
       const m = youth ? found.find((o) => !youthWordingProblem(o.ingredients)) : found[0];
       return m ? (youth ? youthNamed(m) : m) : null;
+    },
+    // Many of them, best first (the same selection and the same rules), for a prep week that shares its bases when the week's design failed.
+    libraryPool: (slot, target, exclude) => {
+      const found = selectOptions(slot, target, { ...ctx, excludeKeys: exclude }, LIBRARY_POOL_SIZE).options.map((m) => optionFromScaled(m) as WeekOption);
+      return youth ? found.filter((o) => !youthWordingProblem(o.ingredients)).map((o) => youthNamed(o)) : found;
     },
     pick: (key, slot, target) => {
       const r = resolvePick(key, slot, target, ctx);

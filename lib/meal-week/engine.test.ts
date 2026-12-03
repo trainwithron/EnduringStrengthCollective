@@ -1,13 +1,13 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import type { VerifiedMealOption, RawMealOption } from "@/lib/meal-option-verification";
 import type { FoodRules } from "@/lib/allergen-check";
-import { buildWeek, editMeal, isGateError, lockMeal, rebuildWeek, recheckDraft, redoDay, redoMeal, rescaleWeek, fitDays, type WeekEngineDeps } from "./engine";
+import { buildWeek, editMeal, isGateError, isRetryableWeekFailure, lockMeal, rebuildWeek, recheckDraft, redoDay, redoMeal, rescaleWeek, fitDays, weekFailureOf, WEEK_MAX_TOKENS, WEEK_RETRY_MAX_TOKENS, type WeekEngineDeps } from "./engine";
 import { recheckOption } from "./check";
 import { fitDay } from "./portions";
 import { prepTasksFor } from "./prep";
 import { weekToPlanRows, WEEK_PLANNER_RATIONALE } from "./save";
 import { allowanceOutcome } from "./allowance";
-import { cleanCoachText, weekUserText } from "./prompt";
+import { cleanCoachText, FEWER_MEALS_LINE, weekUserText } from "./prompt";
 import { scaleOption } from "./scale";
 import { coverOf, designSpecs, weekDayPlans } from "./days";
 import type { SavedWeekDay, WeekBuildInput, WeekDraft, WeekOption, Weekday } from "./types";
@@ -199,11 +199,12 @@ describe("no unsafe meal is ever returned", () => {
     expect(r.draft.notes.join(" ")).toMatch(/Mystery Superfood Powder/);
   });
 
-  it("an answer that cannot be read builds the week from the library (never empty), and the coach is told", async () => {
-    const { d } = deps(["sorry, I can't do that"]);
+  it("an answer that cannot be read is asked once more; if that can't be read either, the week comes from the library (never empty), and the coach is told", async () => {
+    const { d, asked } = deps(["sorry, I can't do that", "still not JSON"]);
     const r = await buildWeek(INPUT, d);
-    // the call was made, so it counts (Ron, Oct 17)
-    expect(r.calls).toBe(1);
+    // both calls were made, so both count (Ron, Oct 17)
+    expect(r.calls).toBe(2);
+    expect(asked[1].user).toContain(FEWER_MEALS_LINE);
     for (const day of r.draft.days) expect(day.slots).toHaveLength(4);
     expect(r.draft.notes[0]).toMatch(/couldn't be read/);
   });
@@ -212,6 +213,170 @@ describe("no unsafe meal is ever returned", () => {
     class AiRateLimitedError extends Error {}
     const { d } = deps([], null, { ask: async () => { throw new AiRateLimitedError("limit"); } });
     await expect(buildWeek(INPUT, d)).rejects.toThrow("limit");
+  });
+});
+
+// The compact answer (Dec 2): each meal once, with the slot ids and days it fills.
+function compactWeek(meals: (typeof MEAL)[keyof typeof MEAL][], dinner: (d: number) => string = (d) => (d % 2 === 0 ? "D1" : "D2")) {
+  const slotOf = (i: number): Record<string, string> => ({ "1": "B1", "2": "L1", "3": dinner(i), snack: "S1" });
+  return JSON.stringify({
+    bases: { p: ["chicken breast", "salmon"], c: ["jasmine rice", "sweet potato"] },
+    fl: ["lemon-herb", "garlic"],
+    m: meals.map((m) => {
+      const on: Record<string, string[]> = {};
+      DAYS.forEach((day, i) => {
+        for (const [specId, key] of Object.entries(slotOf(i))) if (key === m.key) (on[specId] ??= []).push(day);
+      });
+      return { k: m.key, s: m.slot, n: m.name, i: m.ingredients, b: m.batch, f: m.flavour, on };
+    }),
+  });
+}
+
+describe("the week call finishes (Dec 2: a live week was cut off at its token limit and fell back to the library)", () => {
+  const truncated = () => Object.assign(new Error("Claude's response was cut off"), { name: "AiTruncatedError" });
+  const meals = [MEAL.B1safe, MEAL.L1, MEAL.D1, MEAL.D2, MEAL.S1];
+
+  it("the compact answer (meals once, with the days they fill) builds the same week as the long one", async () => {
+    const long = await buildWeek(INPUT, deps([weekAnswer(meals)]).d);
+    const short = await buildWeek(INPUT, deps([compactWeek(meals)]).d);
+    expect(short.draft.days.map((d) => d.slots.map((s) => s.mealKey))).toEqual(long.draft.days.map((d) => d.slots.map((s) => s.mealKey)));
+    expect(short.draft.prep.bases).toEqual({ proteins: ["chicken breast", "salmon"], carbs: ["jasmine rice", "sweet potato"] });
+    expect(short.draft.prep.flavours).toEqual(["lemon-herb", "garlic"]);
+  });
+
+  it("asks for a one-line answer with a meal limit, inside WEEK_MAX_TOKENS", async () => {
+    const limits: number[] = [];
+    const { d, asked } = deps([compactWeek(meals)]);
+    const ask = d.ask;
+    d.ask = (s, u, o) => (limits.push(o.maxTokens), ask(s, u, o));
+    await buildWeek(INPUT, d);
+    expect(limits).toEqual([WEEK_MAX_TOKENS]);
+    expect(asked[0].system).toMatch(/JSON object on ONE line/);
+    expect(asked[0].user).toMatch(/at most 8 meals in all/);
+  });
+
+  it("an answer cut off at its token limit is asked ONCE more for fewer meals (smaller limit); the retry's week is used", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const limits: number[] = [];
+    const users: string[] = [];
+    const answers = [compactWeek(meals)];
+    const { d } = deps([], null, {
+      ask: async (_s, user, o) => {
+        limits.push(o.maxTokens);
+        users.push(user);
+        if (limits.length === 1) throw truncated();
+        return answers.shift()!;
+      },
+    });
+    const r = await buildWeek(INPUT, d);
+    expect(limits).toEqual([WEEK_MAX_TOKENS, WEEK_RETRY_MAX_TOKENS]);
+    expect(users[1]).toContain(FEWER_MEALS_LINE);
+    expect(r.calls).toBe(2);
+    expect(r.draft.notes.join(" ")).not.toMatch(/library/);
+    expect(r.draft.meals.L1.options[0].recipeName).toBe("Lemon-Herb Chicken & Rice");
+    // the server log says which failure it was
+    expect(warn.mock.calls.map((c) => String(c[0])).join("\n")).toMatch(/\[meal-week\] week design failed after \d+ ms: truncated \(the answer hit its token limit\)/);
+    warn.mockRestore();
+  });
+
+  it("a call that ran out of time is not retried (no time left for it): the week comes from the library", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    let n = 0;
+    const { d } = deps([], null, {
+      ask: async () => {
+        n++;
+        throw Object.assign(new Error("That took too long."), { name: "AiTimeoutError" });
+      },
+    });
+    const r = await buildWeek(INPUT, d);
+    expect(n).toBe(1);
+    expect(r.calls).toBe(1);
+    expect(r.draft.notes[0]).toMatch(/didn't finish/);
+    expect(String(warn.mock.calls[0][0])).toMatch(/timeout/);
+    warn.mockRestore();
+  });
+
+  it("a gate error on the retry is still passed on", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    class AiRateLimitedError extends Error {}
+    let n = 0;
+    const { d } = deps([], null, {
+      ask: async () => {
+        n++;
+        if (n === 1) throw truncated();
+        throw new AiRateLimitedError("limit");
+      },
+    });
+    await expect(buildWeek(INPUT, d)).rejects.toThrow("limit");
+    vi.restoreAllMocks();
+  });
+
+  it("the failure names: truncated, timeout, unreadable JSON with where, wrong shape", () => {
+    expect(weekFailureOf(truncated())).toBe("truncated (the answer hit its token limit)");
+    expect(weekFailureOf(Object.assign(new Error("x"), { name: "AiTimeoutError" }))).toBe("timeout (the call ran past its time limit)");
+    let parse: unknown;
+    try {
+      JSON.parse('{"m":[{"k":"B1"');
+    } catch (e) {
+      parse = e;
+    }
+    expect(weekFailureOf(parse)).toMatch(/^unreadable JSON \(.+\)$/);
+    expect(isRetryableWeekFailure(parse)).toBe(true);
+    expect(isRetryableWeekFailure(truncated())).toBe(true);
+    expect(isRetryableWeekFailure(Object.assign(new Error("x"), { name: "AiTimeoutError" }))).toBe(false);
+  });
+});
+
+describe("3: a prep week from the library when the design fails (Dec 2: it was 4 unrelated meals)", () => {
+  const libOpt = (key: string, lines: string[]): WeekOption => {
+    const v = fakeVerifyOne({ recipeName: key, ingredients: lines });
+    return {
+      recipeId: key,
+      recipeName: lines.map((l) => l.split(" (")[0].split(":")[0]).join(", "),
+      ingredients: lines,
+      source: "library",
+      key,
+      macros: { proteinG: v.totalProtein, carbsG: v.totalCarbs, fatG: v.totalFat, calories: v.totalKcal },
+      lines: v.ingredients.map((l) => ({ name: l.name ?? "", label: l.rawLine, grams: l.grams, matched: l.matchedDescription!, text: l.rawLine })),
+    };
+  };
+  const POOL = [
+    libOpt("t:turkey-potato", ["Ground Turkey (raw): 150g", "Potato (raw): 250g", "Green Beans: 120g"]),
+    libOpt("t:chicken-rice", ["Chicken Breast (raw): 160g", "Jasmine Rice (dry): 80g", "Broccoli: 120g"]),
+    libOpt("t:salmon-potato", ["Salmon (raw): 160g", "Sweet Potato (raw): 250g", "Broccoli: 120g"]),
+    libOpt("t:chicken-potato", ["Chicken Breast (raw): 160g", "Sweet Potato (raw): 250g", "Green Beans: 120g"]),
+    libOpt("t:salmon-rice", ["Salmon (raw): 160g", "Jasmine Rice (dry): 80g", "Green Beans: 120g"]),
+  ];
+  const failing = { ask: async () => { throw Object.assign(new Error("slow"), { name: "AiTimeoutError" }); } };
+
+  it("lunches and dinners share at most 2 proteins and 2 carbs; the week's bases say which", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { d } = deps([], null, { ...failing, libraryPool: (_slot, _t, exclude) => POOL.filter((o) => !exclude.has(o.key!)) });
+    const r = await buildWeek(INPUT, d);
+    vi.restoreAllMocks();
+    const ld = Object.values(r.draft.meals).filter((m) => m.slot === "lunch" || m.slot === "dinner");
+    expect(ld.length).toBeGreaterThanOrEqual(3);
+    expect(r.draft.prep.bases.proteins.length).toBeGreaterThan(0);
+    expect(r.draft.prep.bases.proteins.length).toBeLessThanOrEqual(2);
+    expect(r.draft.prep.bases.carbs.length).toBeLessThanOrEqual(2);
+    // every lunch and dinner is made of the week's bases, and each slot of each day is filled
+    for (const m of ld) {
+      const names = m.options[0].ingredients.join(" ").toLowerCase();
+      expect(r.draft.prep.bases.proteins.some((p) => names.includes(p)), m.options[0].recipeName).toBe(true);
+    }
+    for (const day of r.draft.days) expect(day.slots).toHaveLength(4);
+    // the prep list cooks the shared bases in bulk
+    expect(r.draft.prep.tasks.filter((t) => t.kind === "cook").length).toBeGreaterThan(0);
+    expect(r.draft.notes.join(" ")).toMatch(/didn't finish/);
+  });
+
+  it("says so in a note when the library has no such week", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { d } = deps([], null, { ...failing, libraryPool: () => [] });
+    const r = await buildWeek(INPUT, d);
+    vi.restoreAllMocks();
+    expect(r.draft.notes.join(" ")).toMatch(/share 2 proteins and 2 carbs/);
+    for (const day of r.draft.days) expect(day.slots).toHaveLength(4);
   });
 });
 

@@ -65,6 +65,7 @@ const COOKING: (Cooking & { re: RegExp })[] = [
   { re: /quinoa/i, method: "stovetop", minutes: [15, 15] },
   { re: /pasta|noodles?|spaghetti|penne|macaroni/i, method: "boil", minutes: [9, 11] },
   { re: /lentils?/i, method: "boil", minutes: [20, 25] },
+  { re: /onions?|mushrooms?|bok choy/i, method: "stovetop", minutes: [6, 8] },
   { re: /broccoli|asparagus|green beans|zucchini|peppers?|carrots?|cauliflower|brussels|vegetables?|veggies|squash/i, method: "oven", ovenTempF: 425, minutes: [18, 22] },
 ];
 // Food that is already cooked or cured when bought: nothing to cook.
@@ -123,6 +124,12 @@ export function prepPartsOf(lines: { rawLine: string; grams: number | null }[], 
     if (inBatch.has(i) && l.grams !== null && l.grams > 0) {
       const role = roleOf(name);
       const { method } = cookingOf(name, role);
+      const state = stateOf(l.rawLine);
+      // nothing to cook (fresh greens, a ready-to-eat protein, bread or tortillas): a fresh add-on, never a batch with no step (Dec 2: "Fresh spinach, 90 g.")
+      if (method === "no cook" && !isCannedLegume({ name, state }) && (role === "veg" || role === "protein" || (role === "carb" && state === "as is"))) {
+        fresh.push(freshText(l.rawLine, l.grams));
+        return;
+      }
       batch.push({ name, foodKey: null, grams: Math.round(l.grams), state: stateOf(l.rawLine), role, ...(flavour && role === "protein" ? { flavour } : {}), method });
     } else fresh.push(freshText(l.rawLine, l.grams));
   });
@@ -294,7 +301,15 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
       // a grain given in cooked grams: what the dry amount makes, so the client can check it ("Cook as the bag says, to make about 600 g cooked.")
       const y = converted && state === "dry" ? yieldOf(c.name) : undefined;
       if (y && step) step = `${step.replace(/\.$/, "")}, to make about ${gramsText(Math.round((grams * y.cooked) / 10) * 10)} cooked.`;
-      const text = step ? `${head} ${step}` : head;
+      // a batch food with no cook step (a week saved before Dec 2): what to do with it, never a bare amount
+      if (!step) {
+        if (c.role === "veg") {
+          tasks.push({ cookDay: cook, kind: "cook", text: `Wash and pack fresh ${c.name.replace(/^fresh\s+/i, "").toLowerCase()}, ${gramsText(grams)}.`, grams, covers: [...covers] });
+          continue;
+        }
+        step = c.role === "protein" ? "Ready to eat: portion it into the boxes." : "Cook as the package says.";
+      }
+      const text = `${head} ${step}`;
       tasks.push({ cookDay: cook, kind: "cook", text, ...(c.foodKey ? { foodKey: c.foodKey } : {}), grams, ...(how.ovenTempF ? { ovenTempF: how.ovenTempF } : {}), ...(how.minutes ? { minutes: how.minutes[1] } : {}), covers: [...covers] });
     }
 

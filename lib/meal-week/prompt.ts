@@ -48,24 +48,18 @@ export const MEAL_RULES = `Food rules for every meal:
 - The client's likes guide some meals, not every meal.`;
 
 export function weekSystemPrompt(glutenFree: boolean): string {
-  return `You are a nutrition coach designing a whole week of meals for one client in ONE answer. Respond with ONLY a JSON object, no other text and no
-markdown code fence, shaped exactly like this:
+  return `You are a nutrition coach designing a whole week of meals for one client in ONE answer. Respond with ONLY a JSON object on ONE line (no indentation, no
+line breaks, no other text, no markdown code fence), shaped exactly like this:
 
-{
-  "bases": { "proteins": string[], "carbs": string[] },
-  "flavours": string[],
-  "meals": [
-    { "key": string, "slot": "breakfast" | "lunch" | "dinner" | "snack", "name": string, "ingredients": string[], "batch": number[], "flavour": string }
-  ],
-  "days": { "Sun": { "<slot id>": "<meal key>", ... }, "Mon": { ... }, "Tue": { ... }, "Wed": { ... }, "Thu": { ... }, "Fri": { ... }, "Sat": { ... } }
-}
+{"bases":{"p":[string],"c":[string]},"fl":[string],"m":[{"k":string,"s":"breakfast"|"lunch"|"dinner"|"snack","n":string,"i":[string],"b":[number],"f":string,"on":{"<slot id>":["Sun","Mon",...]}}]}
 
-- "meals" lists each DIFFERENT meal once, with a short unique key ("B1", "L1", "D2", "S1"). A meal eaten on several days is listed once and its key used on each day.
-- "days" gives, for every day, the meal key for EVERY slot id listed by the coach.
-- "batch" is the list of ingredient positions (0-based) that are cooked ahead in bulk on a cook day (the base protein, the base carb, roasted vegetables). Fresh add-ons
-  (salad leaves, fruit, yogurt, sauces from a jar) are not in it.
-- "flavour" is the seasoning style of the meal's batch protein ("lemon-herb", "taco", "teriyaki-style with coconut aminos").
+- "bases": the batch-cooked base proteins ("p") and carbs ("c"); "fl": the week's flavours.
+- "m" lists each DIFFERENT meal ONCE: "k" a short unique key ("B1", "L1", "D2", "S1"), "s" its slot, "n" its name, "i" its ingredient lines, "b" the positions (0-based) of
+  the lines cooked ahead in bulk on a cook day (the base protein, the base carb, roasted vegetables; not salad leaves, fruit, yogurt or sauces from a jar), "f" the seasoning
+  style of its batch protein ("lemon-herb", "taco"), and "on" the slot ids it fills with the days it fills each one.
+- Every slot id listed by the coach is filled on every day by exactly one meal.
 - Each meal lands close to its slot's protein, carbs and fat (within about 10%); the coach's software adjusts portions per day afterward.
+- Never write more meals than the coach's limit; repeat meals across days instead.
 
 ${MEAL_RULES}
 
@@ -88,13 +82,19 @@ export interface WeekPromptContext {
   locked: { key: string; slot: MealSlot; name: string; ingredients: string[]; days: Partial<Record<Weekday, string>> }[];
 }
 
+// The most distinct meals a week answer may list (the answer must fit its token limit: Dec 2, a week of too many meals was cut off and fell back to the library).
+export const WEEK_MEAL_LIMIT = { prep: 8, variety: 10 } as const;
+// The one retry after an answer that was cut off or could not be read: fewer meals, so it fits.
+export const FEWER_MEALS_LINE =
+  "IMPORTANT: your last answer was too long and was cut off. Use at most 4 meals in all: 1 breakfast, 2 meals shared by the lunches and dinners, and 1 snack (only if a snack slot is listed).";
+
 export function weekUserText(ctx: WeekPromptContext): string {
   const { input } = ctx;
   const prep =
     input.style === "prep"
       ? `Style: a MEAL-PREP week. Use exactly 2 base proteins and 2 base carbs, cooked in bulk on the cook days, with 2-3 flavours. Use 1-2 breakfasts, 2 lunches,
-2-3 dinners and 1-2 snacks, each repeating on several days. Cook days: ${input.cookDays.map((d) => WEEKDAY_SHORT[d]).join(" and ") || "Sun"}.`
-      : `Style: MORE VARIETY. Use more distinct meals (a different lunch and dinner on most days); keep breakfasts and snacks simple. Cook days: ${input.cookDays.map((d) => WEEKDAY_SHORT[d]).join(" and ") || "Sun"}.`;
+2-3 dinners and 1-2 snacks, each repeating on several days (at most ${WEEK_MEAL_LIMIT.prep} meals in all). Cook days: ${input.cookDays.map((d) => WEEKDAY_SHORT[d]).join(" and ") || "Sun"}.`
+      : `Style: MORE VARIETY. Use more distinct meals (3 lunches and 3 dinners rotated through the week); keep breakfasts and snacks simple (at most ${WEEK_MEAL_LIMIT.variety} meals in all). Cook days: ${input.cookDays.map((d) => WEEKDAY_SHORT[d]).join(" and ") || "Sun"}.`;
   const bases =
     input.bases.mode === "coach"
       ? `Base foods chosen by the coach (use these as the batch proteins and carbs): proteins ${input.bases.proteins.map((x) => cleanCoachText(x, 40)).join(", ")}; carbs ${input.bases.carbs.map((x) => cleanCoachText(x, 40)).join(", ")}.`
@@ -169,8 +169,13 @@ export function mealsUserText(asks: MealAsk[], ctx: Pick<WeekPromptContext, "inp
 const SLOTS: MealSlot[] = ["breakfast", "lunch", "dinner", "snack"];
 const DAY_NAMES: Record<string, Weekday> = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
 
+// The compact answer's short keys, read as the long ones ("k" is "key", "i" is "ingredients", ...).
+const SHORT: Record<string, string> = { k: "key", s: "slot", n: "name", i: "ingredients", b: "batch", f: "flavour" };
+const longKeys = (x: unknown): Record<string, unknown> | null =>
+  x && typeof x === "object" ? Object.fromEntries(Object.entries(x as Record<string, unknown>).map(([k, v]) => [SHORT[k] ?? k, v])) : null;
+
 function rawMeal(x: unknown): RawWeekMeal | null {
-  const r = x as Record<string, unknown>;
+  const r = longKeys(x) as Record<string, unknown>;
   if (!r || typeof r.key !== "string" || typeof r.name !== "string" || !Array.isArray(r.ingredients)) return null;
   const ingredients = r.ingredients.filter((l): l is string => typeof l === "string" && l.trim().length > 0).slice(0, 10);
   if (ingredients.length === 0) return null;
@@ -181,8 +186,9 @@ function rawMeal(x: unknown): RawWeekMeal | null {
 
 export function parseMeals(parsed: unknown): RawWeekMeal[] {
   const p = parsed as Record<string, unknown>;
-  if (!p || !Array.isArray(p.meals)) throw new WeekShapeError("The AI's answer wasn't in the expected shape.");
-  const meals = p.meals.map(rawMeal).filter((m): m is RawWeekMeal => !!m);
+  const list = p ? (Array.isArray(p.meals) ? p.meals : p.m) : undefined;
+  if (!Array.isArray(list)) throw new WeekShapeError("The AI's answer wasn't in the expected shape.");
+  const meals = list.map(rawMeal).filter((m): m is RawWeekMeal => !!m);
   const seen = new Set<string>();
   return meals.filter((m) => (seen.has(m.key) ? false : (seen.add(m.key), true)));
 }
@@ -200,5 +206,21 @@ export function parseWeekAnswer(parsed: unknown): RawWeekAnswer {
     if (wd === undefined || !slots || typeof slots !== "object") continue;
     days[wd] = Object.fromEntries(Object.entries(slots as Record<string, unknown>).filter(([, v]) => typeof v === "string").map(([k, v]) => [k.trim(), (v as string).trim()]));
   }
-  return { bases: { proteins: strings(b.proteins), carbs: strings(b.carbs) }, flavours: strings(p.flavours), meals, days };
+  // the compact shape: each meal says the slot ids it fills and on which days ("on": {"2": ["Sun", "Mon"]}); the first meal to claim a day's slot keeps it
+  const list = (Array.isArray(p.meals) ? p.meals : p.m) as unknown[];
+  for (const x of list) {
+    const r = longKeys(x);
+    const key = typeof r?.key === "string" ? r.key.trim().slice(0, 12) : "";
+    if (!key || !meals.some((m) => m.key === key) || !r?.on || typeof r.on !== "object") continue;
+    for (const [specId, dayList] of Object.entries(r.on as Record<string, unknown>)) {
+      const names = Array.isArray(dayList) ? dayList : typeof dayList === "string" ? dayList.split(/[\s,]+/) : [];
+      for (const name of names) {
+        const wd = typeof name === "string" ? DAY_NAMES[name.trim().slice(0, 3).toLowerCase()] : undefined;
+        if (wd === undefined) continue;
+        days[wd] = days[wd] ?? {};
+        if (!days[wd][specId.trim()]) days[wd][specId.trim()] = key;
+      }
+    }
+  }
+  return { bases: { proteins: strings(b.proteins ?? b.p), carbs: strings(b.carbs ?? b.c) }, flavours: strings(p.flavours ?? p.fl), meals, days };
 }
