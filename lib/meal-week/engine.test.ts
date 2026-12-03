@@ -552,7 +552,7 @@ describe("real food in the week (Ron, Dec 2, after the first live week)", () => 
     const tasks = prepTasksFor(r.draft);
     const rinse = tasks.filter((t) => /canned black beans/.test(t.text));
     expect(rinse.length).toBeGreaterThan(0);
-    for (const t of rinse) expect(t.text).toMatch(/^Rinse and drain the canned black beans \(\d+ cans?, 425 g each\)\.$/);
+    for (const t of rinse) expect(t.text).toMatch(/^Rinse and drain the canned black beans \(\d+ cans?, 15 oz \/ 425 g each\)\.$/);
     expect(tasks.some((t) => t.kind === "cook" && /^Black beans/i.test(t.text))).toBe(false);
     for (const t of tasks.filter((x) => x.kind === "cook" && (x.grams ?? 0) >= 10)) expect(t.grams! % 10, t.text).toBe(0);
   });

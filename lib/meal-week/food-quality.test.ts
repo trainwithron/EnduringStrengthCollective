@@ -115,15 +115,17 @@ const cookTasks = (batch: PrepComponent[], days = ["2026-12-06", "2026-12-07"]) 
 describe("4: prep that reads like a kitchen", () => {
   it("canned beans are rinsed and drained, with the number of 425 g cans (about 255 g drained each); never a cook step", () => {
     const [beans] = cookTasks([comp("Black Beans", 200, "cooked")]);
-    expect(beans.text).toBe("Rinse and drain the canned black beans (2 cans, 425 g each).");
+    expect(beans.text).toBe("Rinse and drain the canned black beans (2 cans, 15 oz / 425 g each).");
     expect(beans.grams).toBe(400);
     expect(beans.covers?.length).toBeGreaterThan(0);
     const [two] = cookTasks([comp("Black Beans (canned)", 130, "as is")]);
-    expect(two.text).toBe("Rinse and drain the canned black beans (2 cans, 425 g each).");
+    expect(two.text).toBe("Rinse and drain the canned black beans (2 cans, 15 oz / 425 g each).");
     const [single] = cookTasks([comp("Canned Chickpeas", 120, "as is")], ["2026-12-06"]);
-    expect(single.text).toBe("Rinse and drain the canned chickpeas (1 can, 425 g each).");
-    expect(rinseTextOf("Pinto Beans", 255)).toBe("Rinse and drain the canned pinto beans (1 can, 425 g each).");
-    expect(rinseTextOf("Pinto Beans", 256)).toBe("Rinse and drain the canned pinto beans (2 cans, 425 g each).");
+    expect(single.text).toBe("Rinse and drain the canned chickpeas (1 can, 15 oz / 425 g each).");
+    expect(rinseTextOf("Pinto Beans", 255)).toBe("Rinse and drain the canned pinto beans (1 can, 15 oz / 425 g each).");
+    expect(rinseTextOf("Pinto Beans", 256)).toBe("Rinse and drain the canned pinto beans (2 cans, 15 oz / 425 g each).");
+    // a client who uses pounds: the line already gives the can in oz, so the pounds pass (which skips any line with lb or oz) leaves it as it is
+    expect(rinseTextOf("Pinto Beans", 400)).toMatch(/\b(?:lb|lbs|oz)\b/);
   });
   it("refried beans, green beans and dry beans are not rinsed from a can", () => {
     for (const c of [comp("Refried Beans", 100, "as is"), comp("Green Beans", 100, "as is"), comp("Black Beans", 60, "dry")]) {

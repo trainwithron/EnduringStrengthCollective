@@ -201,6 +201,8 @@ export const batchGrams = (g: number): number => (g < 10 ? Math.max(1, Math.roun
 // Canned beans (or chickpeas, or canned lentils) are rinsed and drained, not cooked: a 425 g (15 oz) can holds about 255 g of drained beans. Refried beans are heated as
 // they are, so they are left out.
 export const CAN_GRAMS = 425;
+// the US label size of the same can (the client screen adds no pounds to a line that already says oz)
+export const CAN_OZ = 15;
 export const CAN_DRAINED_GRAMS = 255;
 const isCannedLegume = (c: Pick<PrepComponent, "name" | "state">): boolean => {
   const n = c.name.toLowerCase();
@@ -212,7 +214,7 @@ const isCannedLegume = (c: Pick<PrepComponent, "name" | "state">): boolean => {
 export function rinseTextOf(name: string, grams: number): string {
   const cans = Math.max(1, Math.ceil(grams / CAN_DRAINED_GRAMS));
   const food = name.replace(/\s*\([^)]*\)/g, "").replace(/\b(?:canned|tinned)\b/gi, "").replace(/\s+/g, " ").trim().toLowerCase();
-  return `Rinse and drain the canned ${food} (${cans} ${cans === 1 ? "can" : "cans"}, ${CAN_GRAMS} g each).`;
+  return `Rinse and drain the canned ${food} (${cans} ${cans === 1 ? "can" : "cans"}, ${CAN_OZ} oz / ${CAN_GRAMS} g each).`;
 }
 const range = (m?: [number, number]) => (!m ? "" : m[0] === m[1] ? `${m[0]} minutes` : `${m[0]}–${m[1]} minutes`);
 export const WEEKDAY_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
