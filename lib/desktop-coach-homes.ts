@@ -231,6 +231,7 @@ const RULES: Rule[] = [
   // Nutrition
   rule(`${G}/nutrition`, "nutrition", "nutrition"),
   rule(`${G}/nutrition/nutrients/${ID}`, "nutrition", "nutrition"),
+  rule(`${G}/nutrition/prep`, "nutrition", "nutrition"),
   rule(`${G}/recipes`, "nutrition", "nutrition"),
   rule(`${G}/tools/macro-calculator`, "nutrition", "nutrition"),
   rule(`${G}/challenges`, "programs", "challenges"),

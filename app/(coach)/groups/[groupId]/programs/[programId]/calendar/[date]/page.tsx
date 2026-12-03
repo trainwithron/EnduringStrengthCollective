@@ -645,6 +645,7 @@ export default async function DayDetailPage(
             emptiedMeals={dayMealsView.emptiedMeals}
             showNumbers={dayTrackingOn}
             proteinOnly={dayYouthMode}
+            logDate={params.date}
           />
         </section>
       )}

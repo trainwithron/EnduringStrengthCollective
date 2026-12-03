@@ -25,6 +25,7 @@ import {
 } from "@/lib/client-meal-view";
 import { FreeTextFoodLog, type FoodLogEntry } from "./meal-checkoff-list";
 import { PlanMealCard } from "./plan-meal-card";
+import { WEEKDAY_LONG, cookDayOn } from "@/lib/meal-prep/view";
 
 // The day's meal plan, first on the client's Nutrition page (spec C1, Ron's approved mockup, Dec 1): the day's type on a carb-cycling plan, one line for the plan and one for
 // what is eaten so far (carbs and fat on tap), then the meals in slot order (the next one open), then "Ate something else?" and the shopping list. The day's target IS the
@@ -94,6 +95,8 @@ export function ClientMealPlan({
   const proteinShare = plan.proteinG > 0 ? Math.min(1, eaten.proteinG / plan.proteinG) : 0;
   const done = live.filter(({ bucket, meal }) => mealState(entryForMeal(entries, meal.mealId, bucket)) != null).length;
   const openFirst = readOnly ? null : nextOpenMeal(live, entries);
+  // A cook day of a meal-prep week: the way to the day's prep list (Ron, Dec 2: the AI meal planner).
+  const cookDay = cookDayOn(logDate, meals);
 
   // A log is saved under the meal's slot with its menu (planMealSlot), so a training-day check does not show on the rest-day menu.
   async function save(bucket: string, meal: MealEntryPayload, status: "ate_it" | "modified" | "skipped", choice: MealRecipeChoice | null, share = 1) {
@@ -209,6 +212,17 @@ export function ClientMealPlan({
         </div>
       )}
 
+      {cookDay != null && (
+        <a
+          href={`/groups/${groupId}/nutrition/prep?day=${logDate}&cook=${cookDay}`}
+          className="flex items-center justify-between gap-3 min-h-11 px-4 py-3 bg-surface rounded-card border border-moss/50 font-body text-base font-semibold text-chalk"
+          data-prep-list-link
+        >
+          <span>Prep list · {WEEKDAY_LONG[cookDay]}</span>
+          <span aria-hidden="true">›</span>
+        </a>
+      )}
+
       {hiddenCount > 0 && (
         <p role="status" className="font-body text-sm text-chalk border border-steel/30 bg-surface/40 p-3">
           Your coach is updating {emptiedMeals.length > 0 ? (emptiedMeals.length === 1 ? "one meal" : `${emptiedMeals.length} meals`) : "some of your meals"} to match your food preferences. Anything that doesn&apos;t fit is hidden until then.
@@ -230,6 +244,7 @@ export function ClientMealPlan({
             <PlanMealCard
               key={key}
               meal={meal}
+              logDate={logDate}
               state={state}
               loggedChoiceName={loggedChoiceName(entry)}
               showNumbers={showNumbers}
