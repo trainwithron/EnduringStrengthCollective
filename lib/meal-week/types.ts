@@ -78,7 +78,7 @@ export interface WeekBuildInput {
 // Prep (stored on each saved option; tasks worked out by prepTasksFor)
 
 export type PrepRole = "protein" | "carb" | "veg" | "sauce" | "other";
-export type CookMethod = "oven" | "stovetop" | "rice cooker" | "boil" | "no cook";
+export type CookMethod = "oven" | "stovetop" | "rice cooker" | "boil" | "steam" | "saute" | "grill" | "no cook";
 
 // One batch-cooked part of a meal: "Chicken thighs, 170 g raw, lemon-herb". Grams are the amount for ONE portion of this meal, in the state the cook weighs it (raw / dry).
 export interface PrepComponent {

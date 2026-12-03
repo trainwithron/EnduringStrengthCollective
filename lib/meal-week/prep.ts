@@ -19,11 +19,14 @@ const PROTEIN =
   /\b(?:chicken|turkey|duck|beef|steak|sirloin|flank|brisket|pork|tenderloin|ham|bacon|sausages?|meatballs?|burgers?|patt(?:y|ies)|salmon|cod|tilapia|tuna|halibut|trout|mahi|haddock|pollock|catfish|snapper|sea bass|sardines?|shrimp|prawns?|scallops?|crab|lobster|mussels|clams|shellfish|fish|tofu|tempeh|seitan|eggs?|egg whites?|lamb|bison|venison|veal|goat|ground)\b/i;
 const CARB = /\b(?:rice|quinoa|potato(?:es)?|sweet potato(?:es)?|pasta|noodles?|spaghetti|penne|macaroni|couscous|oats?|lentils?|beans?|chickpeas?|farro|barley|bread|tortillas?|wraps?)\b/i;
 const VEG = /\b(?:broccoli|asparagus|green beans|zucchini|peppers?|carrots?|cauliflower|brussels|spinach|kale|cabbage|onions?|mushrooms?|vegetables?|veggies|squash|bok choy)\b/i;
+const POD_BEANS = /\b(?:green|string|snap|wax|french) beans?\b|\bharicots? verts?\b/i;
 const SAUCE = /\b(?:sauce|salsa|dressing|marinade|pesto|hummus|aminos|glaze)\b/i;
 
 export function roleOf(name: string): PrepRole {
   if (SAUCE.test(name)) return "sauce";
   if (PROTEIN.test(name)) return "protein";
+  // green beans are a vegetable, not beans (Dec 2: "Green beans (steamed)" was read as a carb, so no vegetable step reached it)
+  if (POD_BEANS.test(name)) return "veg";
   if (CARB.test(name)) return "carb";
   if (VEG.test(name)) return "veg";
   return "other";
@@ -73,11 +76,49 @@ const READY = /\b(?:canned|tinned|pouch|deli|smoked|jerky|pre-?cooked|rotisserie
 // A protein none of the rules above names still gets a cook step with a safe temperature: the highest minimum (165°F) is safe for every kind.
 const ANY_PROTEIN: Cooking = { method: "stovetop", minutes: [10, 15], safeF: 165 };
 
+// The way a line says the food is cooked ("Green Beans (steamed)", "Grilled chicken breast") decides the method (Dec 2: steamed green beans were told to roast). Roasted,
+// baked or no word keeps the food's own rule above. Grains (rice, quinoa, pasta, lentils) keep theirs whatever the word: "steamed rice" is cooked as the bag says.
+type StyleWord = "steam" | "boil" | "saute" | "grill";
+const STYLE_WORDS: { re: RegExp; method: StyleWord }[] = [
+  { re: /\bsteam(?:ed)?\b/i, method: "steam" },
+  { re: /\bboil(?:ed)?\b/i, method: "boil" },
+  { re: /\bsaut(?:é|e)(?:e?d)?(?![a-z])|\bpan[- ]?(?:fried|seared)\b|\bstir[- ]?fried\b/i, method: "saute" },
+  { re: /\bgrill(?:ed)?\b|\bchargrilled\b/i, method: "grill" },
+];
+type FoodKind = "veg" | "potato" | "poultry" | "fish" | "shellfish" | "ground" | "meat" | "egg" | "soy";
+function foodKindOf(name: string, role: PrepRole): FoodKind | null {
+  if (/sweet potato|potato/i.test(name)) return "potato";
+  if (role === "veg") return "veg";
+  if (role !== "protein") return null;
+  if (/egg whites?|liquid egg|\beggs?\b/i.test(name)) return "egg";
+  if (/shrimp|prawns?|scallops?|shellfish|lobster|crab|mussels|clams/i.test(name)) return "shellfish";
+  if (/salmon|cod|tilapia|halibut|trout|mahi|haddock|pollock|catfish|snapper|sea bass|tuna|white fish|\bfish\b/i.test(name)) return "fish";
+  if (/\bground\b|burgers?|patt(?:y|ies)|meatballs?|sausages?/i.test(name)) return "ground";
+  if (/chicken|turkey|duck/i.test(name)) return "poultry";
+  if (/tofu|tempeh|seitan/i.test(name)) return "soy";
+  return "meat";
+}
+// Minutes for each way of cooking each kind of food; a kind not listed keeps the food's own minutes. The safe inside temperature never changes with the method.
+const STYLE_MINUTES: Record<StyleWord, Partial<Record<FoodKind, [number, number]>>> = {
+  steam: { veg: [5, 7], potato: [15, 20], poultry: [15, 20], fish: [8, 10], shellfish: [4, 6], soy: [10, 12] },
+  boil: { veg: [5, 7], potato: [15, 20], poultry: [15, 20], fish: [8, 10], shellfish: [2, 3] },
+  saute: { veg: [6, 8], potato: [12, 15], poultry: [8, 10], fish: [6, 8], shellfish: [4, 6], ground: [10, 12], meat: [8, 10], egg: [4, 6], soy: [8, 10] },
+  grill: { veg: [8, 10], potato: [15, 20], poultry: [12, 15], fish: [8, 10], shellfish: [4, 6], ground: [10, 12], meat: [8, 10], soy: [8, 10] },
+};
+const GRAIN_RULE = /rice|quinoa|pasta|noodles?|spaghetti|penne|macaroni|lentils?/i;
+
 export function cookingOf(name: string, role: PrepRole): Cooking {
   if (role === "sauce" || role === "other" || READY.test(name)) return { method: "no cook" };
   const c = COOKING.find((x) => x.re.test(name));
-  if (c) return { method: c.method, ovenTempF: c.ovenTempF, minutes: c.minutes, safeF: c.safeF, restMin: c.restMin };
-  return role === "protein" ? { ...ANY_PROTEIN } : { method: "no cook" };
+  const own: Cooking = c ? { method: c.method, ovenTempF: c.ovenTempF, minutes: c.minutes, safeF: c.safeF, restMin: c.restMin } : role === "protein" ? { ...ANY_PROTEIN } : { method: "no cook" };
+  // scrambled eggs are cooked in a pan, never boiled
+  if (/\bscrambled\b/i.test(name) && /\beggs?\b/i.test(name)) return { method: "stovetop", minutes: [4, 6], safeF: 160 };
+  const style = STYLE_WORDS.find((w) => w.re.test(name))?.method;
+  const kind = foodKindOf(name, role);
+  if (!style || !kind || GRAIN_RULE.test(name)) return own;
+  const minutes = STYLE_MINUTES[style][kind] ?? own.minutes;
+  if (!minutes) return own;
+  return { method: style, minutes, ...(own.safeF ? { safeF: own.safeF } : {}), ...(own.restMin ? { restMin: own.restMin } : {}) };
 }
 
 // How much a food weighs cooked for each gram weighed raw or dry. A line given in COOKED grams is turned back into what the cook weighs (dry for grains, raw for the rest);
@@ -245,6 +286,12 @@ export function cookStepOf(c: Pick<PrepComponent, "name" | "role">): string {
       return "Cook as the bag says.";
     case "boil":
       return `Boil for ${range(how.minutes)}${safe}.`;
+    case "steam":
+      return `Steam for ${range(how.minutes)}${safe}.`;
+    case "saute":
+      return `Sauté on the stove for ${range(how.minutes)}${safe}.`;
+    case "grill":
+      return `Grill for ${range(how.minutes)}${safe}.`;
     default:
       return "";
   }
@@ -272,6 +319,16 @@ function amountRange(values: number[], unit: "cup" | "g"): string {
   const b = kitchenGrams(hi);
   return a === b ? a : `${a.replace(/ g$/, "")}–${b}`;
 }
+
+// A breakfast or snack is packed as a box only when its cooked-ahead part is a main one: a protein (with or without a carb). Otherwise its cooked-ahead food waits in the
+// fridge and is added that morning (Dec 2: "3 breakfast boxes: 135 g black beans" for a scrambled-egg breakfast). Lunches, dinners and numbered meals are always boxed.
+export function packsAsBox(kind: string, batch: Pick<PrepComponent, "role">[]): boolean {
+  if (kind !== "breakfast" && kind !== "snack") return true;
+  return batch.some((c) => c.role === "protein");
+}
+// The pack line of a meal that is not boxed: "Breakfast add-on from the fridge: 135 g black beans" (the part after the colon names the food, as a box line does, so the
+// client screen still counts its portions).
+export const ADD_ON_FROM_FRIDGE = "add-on from the fridge";
 
 // The prep tasks of a week, cook day by cook day.
 export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
@@ -335,10 +392,10 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
     }
 
     // pack: one box per portion, by meal, with each box's cooked amounts
-    const meals = new Map<string, { name: string; kind: string; parts: Map<string, { text: string; unit: "cup" | "g"; values: number[] }>; covers: string[] }>();
+    const meals = new Map<string, { name: string; kind: string; box: boolean; parts: Map<string, { text: string; unit: "cup" | "g"; values: number[] }>; covers: string[] }>();
     for (const o of mine) {
       if (o.batch.length === 0) continue;
-      const m = meals.get(o.mealKey) ?? { name: o.mealName, kind: o.kind, parts: new Map<string, { text: string; unit: "cup" | "g"; values: number[] }>(), covers: [] as string[] };
+      const m = meals.get(o.mealKey) ?? { name: o.mealName, kind: o.kind, box: packsAsBox(o.kind, o.batch), parts: new Map<string, { text: string; unit: "cup" | "g"; values: number[] }>(), covers: [] as string[] };
       for (const c of o.batch.filter((x) => x.role !== "other")) {
         const name = `${c.flavour && c.role === "protein" ? `${c.flavour.toLowerCase()} ` : ""}${c.name.toLowerCase()}`;
         const amt = boxAmountOf(c);
@@ -353,7 +410,9 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
       const n = m.covers.length;
       const parts = [...m.parts.values()].map((p) => `${amountRange(p.values, p.unit)} ${p.text}`);
       // "3 lunch boxes: 125 g chipotle chicken breast + 1 cup white rice" (the meal's name when it has no batch parts to list)
-      tasks.push({ cookDay: cook, kind: "pack", text: `${n} ${m.kind} ${n === 1 ? "box" : "boxes"}: ${parts.length > 0 ? parts.join(" + ") : m.name}`, covers: m.covers });
+      if (m.box || parts.length === 0) tasks.push({ cookDay: cook, kind: "pack", text: `${n} ${m.kind} ${n === 1 ? "box" : "boxes"}: ${parts.length > 0 ? parts.join(" + ") : m.name}`, covers: m.covers });
+      // "Breakfast add-on from the fridge: 135 g black beans"
+      else tasks.push({ cookDay: cook, kind: "pack", text: `${cap(m.kind)} ${ADD_ON_FROM_FRIDGE}: ${parts.join(" + ")}`, covers: m.covers });
     }
 
     // store: the fridge keeps cooked food about 3 days; a portion for later than that is frozen
@@ -427,7 +486,8 @@ export function prepMinutesFor(tasks: PrepTask[]): Partial<Record<Weekday, numbe
     }
     const stove = Math.max(...burners);
     const season = mine.filter((t) => t.kind === "season").length * SEASON_MIN;
-    const pack = mine.filter((t) => t.kind === "pack").reduce((n, t) => n + t.covers.length, 0) * PACK_MIN_PER_BOX;
+    // an add-on waits in one container: nothing to pack box by box
+    const pack = mine.filter((t) => t.kind === "pack" && !t.text.includes(ADD_ON_FROM_FRIDGE)).reduce((n, t) => n + t.covers.length, 0) * PACK_MIN_PER_BOX;
     const total = season + Math.max(oven, stove) + pack;
     if (total > 0) out[day] = Math.ceil(total / 5) * 5;
   }
