@@ -4,7 +4,7 @@
 import type { PrepInfo, PrepTask, PrepTaskKind, SavedRecipeChoice, Weekday, WeekPrepSettings } from "@/lib/meal-week/types";
 import { WEEKDAY_SHORT } from "@/lib/meal-week/types";
 import { kitchenNumber } from "@/lib/meal-templates/amounts";
-import { prepMinutesFor } from "@/lib/meal-week/prep";
+import { packsAsBox, prepMinutesFor } from "@/lib/meal-week/prep";
 import { coverOf, weekSundayOf } from "@/lib/meal-week/days";
 import type { WeightUnit } from "@/lib/units";
 
@@ -224,7 +224,14 @@ export function fromPrepLine(prep: PrepInfo | null, mealTitle: string, dateKey: 
   if (!cover) return null;
   // "1 lunch box" for a meal whose title names its kind; "1 portion" otherwise ("Meal 2: Midday Meal 1")
   const kind = mealKindOf(mealTitle);
-  const box = kind ? `1 ${kind} box` : "1 portion";
+  // A breakfast or snack whose cooked-ahead part is only a side (no protein) is not boxed (lib/meal-week/prep.ts packsAsBox): the card names that side from the fridge
+  // instead ("135 g black beans from the fridge"). Grams are shown only when they are what goes on the plate (cooked or as is), never a raw or dry weight.
+  const sideName = (c: PrepInfo["batch"][number]) => {
+    const name = String(c.name).replace(/\s*\([^)]*\)\s*/g, " ").trim().toLowerCase();
+    return c.state === "cooked" || c.state === "as is" ? `${Math.round(c.grams)} g ${name}` : name;
+  };
+  const box =
+    kind && !packsAsBox(kind, prep.batch) ? `${andList(prep.batch.map(sideName))} from the fridge` : kind ? `1 ${kind} box` : "1 portion";
   const fresh = (Array.isArray(prep.fresh) ? prep.fresh : []).map((f) => kitchenFractions(String(f).trim())).filter(Boolean);
   return `From ${WEEKDAY_LONG[cover.cookDay]} prep: ${box}.${fresh.length > 0 ? ` Add ${andList(fresh)}.` : ""}`;
 }

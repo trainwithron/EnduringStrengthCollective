@@ -292,6 +292,11 @@ describe("From <day> prep on the meal card", () => {
     expect(fromPrepLine(prep(), "Meal 2: Lunch")).toBe("From Sunday prep: 1 lunch box. Add ½ cup black beans and ¼ cup salsa.");
     expect(fromPrepLine(prep({ fresh: [] }), "Meal 3: Dinner & Recovery")).toBe("From Sunday prep: 1 dinner box.");
     expect(fromPrepLine(prep({ fresh: [] }), "Meal 1: Breakfast")).toBe("From Sunday prep: 1 breakfast box.");
+    // a breakfast or snack whose cooked-ahead part is only a side is not a box: the card names the side from the fridge (cooked grams only)
+    const beans = [{ name: "Black Beans (cooked)", foodKey: null, grams: 135, state: "cooked" as const, role: "carb" as const }];
+    expect(fromPrepLine(prep({ fresh: [], batch: beans }), "Meal 1: Breakfast")).toBe("From Sunday prep: 135 g black beans from the fridge.");
+    const rice = [{ name: "Brown Rice (dry)", foodKey: null, grams: 50, state: "dry" as const, role: "carb" as const }];
+    expect(fromPrepLine(prep({ fresh: [], batch: rice }), "Snack: Between-Meal Fuel")).toBe("From Sunday prep: brown rice from the fridge.");
     expect(fromPrepLine(prep({ fresh: [] }), "Snack: Between-Meal Fuel")).toBe("From Sunday prep: 1 snack box.");
     expect(fromPrepLine(prep({ cookDay: 3 }), "Meal 2: Midday Meal 1")).toBe("From Wednesday prep: 1 portion. Add ½ cup black beans and ¼ cup salsa.");
     expect(fromPrepLine(prep({ batch: [] }), "Meal 2: Lunch")).toBeNull();
