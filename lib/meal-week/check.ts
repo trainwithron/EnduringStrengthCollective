@@ -9,12 +9,13 @@
 import type { VerifiedMealOption, RawMealOption } from "@/lib/meal-option-verification";
 import { checkLines, describeHit, type FoodRules } from "@/lib/allergen-check";
 import { capAiPortions } from "@/lib/meal-option-portions";
-import type { MealSpec } from "@/lib/meal-engine";
+import type { MealSlot, MealSpec } from "@/lib/meal-engine";
 import type { MealLine } from "@/lib/meal-line";
 import type { MealCheck, PrepInfo, WeekOption, WeekPrepSettings } from "./types";
 import type { RawWeekMeal } from "./prompt";
 import { specKcal } from "./days";
 import { prepPartsOf } from "./prep";
+import { foodNameOf } from "./fresh";
 
 export const SLOT_KCAL_TOLERANCE = 0.4;
 
@@ -67,18 +68,133 @@ export function youthNamed<T extends { recipeName: string }>(o: T): T {
   return name === o.recipeName ? o : { ...o, recipeName: name };
 }
 
-// One verified meal through the checks. `verified` is the verifier's answer for the meal's lines (its `confident` flag says whether every main line matched).
+// ---- real food, not one bowl seven ways (Ron, Dec 2, after the first live week) ----------------------------------------------------------------------------------------
+
+const lineFood = (line: string): string => foodNameOf(line).replace(/\s*\([^)]*\)/g, "").trim().toLowerCase();
+
+// The foods a meal's NAME may promise, each with the words a line may give it by. A name word with no line behind it fails the meal ("Taco Beef Lettuce Bowl" with no lettuce).
+const NAME_FOODS: [RegExp, RegExp][] = [
+  [/\blettuce\b/i, /lettuce|romaine|iceberg|greens|salad/],
+  [/\bspinach\b/i, /spinach/],
+  [/\bkale\b/i, /kale/],
+  [/\bpeppers?\b/i, /pepper/],
+  [/\bonions?\b/i, /onion|shallot|scallion/],
+  [/\bmushrooms?\b/i, /mushroom/],
+  [/\btomato(?:es)?\b/i, /tomato/],
+  [/\bsalsa\b/i, /salsa|pico/],
+  [/\bpico\b/i, /pico|salsa/],
+  [/\bguac(?:amole)?\b/i, /guac|avocado/],
+  [/\bavocado\b/i, /avocado|guac/],
+  [/\bpotato(?:es)?\b/i, /potato/],
+  [/\brice\b/i, /rice/],
+  [/\bquinoa\b/i, /quinoa/],
+  [/\bbeans?\b/i, /\bbeans?\b/],
+  [/\bchickpeas?\b/i, /chickpea|garbanzo/],
+  [/\blentils?\b/i, /lentil/],
+  [/\b(?:pasta|noodles?)\b/i, /pasta|noodle|spaghetti|penne|macaroni|orzo/],
+  [/\bbroccoli\b/i, /broccoli/],
+  [/\bcauliflower\b/i, /cauliflower/],
+  [/\bzucchini\b/i, /zucchini/],
+  [/\basparagus\b/i, /asparagus/],
+  [/\bcorn\b/i, /corn/],
+  [/\b(?:slaw|cabbage)\b/i, /slaw|cabbage/],
+  [/\bcucumbers?\b/i, /cucumber/],
+  [/\beggs?\b/i, /\begg/],
+  [/\bchicken\b/i, /chicken/],
+  [/\bbeef\b/i, /beef|steak|sirloin|flank/],
+  [/\bsteak\b/i, /steak|sirloin|flank|ribeye|strip|beef/],
+  [/\bturkey\b/i, /turkey/],
+  [/\bpork\b/i, /pork|ham|bacon/],
+  [/\bsalmon\b/i, /salmon/],
+  [/\bshrimp\b/i, /shrimp|prawn/],
+  [/\btuna\b/i, /tuna/],
+  [/\btofu\b/i, /tofu/],
+  [/\b(?:oats?|oatmeal)\b/i, /\boat/],
+  [/\byogurt\b/i, /yogurt/],
+  [/\b(?:cheese|cheesy)\b/i, /cheese|cheddar|mozzarella|feta|parmesan|cotija|queso|jack|swiss|provolone|ricotta/],
+  [/\bberr(?:y|ies)\b/i, /berr/],
+  [/\bbanana\b/i, /banana/],
+  [/\bapples?\b/i, /apple/],
+  [/\bmango\b/i, /mango/],
+  [/\bpineapple\b/i, /pineapple/],
+  [/\btortillas?\b/i, /tortilla|wrap/],
+  [/\btoast\b/i, /bread|toast/],
+];
+
+// A food the meal's name promises that none of its lines has, as a reason, or null.
+export function nameProblem(name: string, lines: string[]): string | null {
+  const foods = lines.map(lineFood);
+  for (const [inName, inLine] of NAME_FOODS) {
+    const m = inName.exec(name);
+    if (m && !foods.some((f) => inLine.test(f))) return `Its name says "${m[0].toLowerCase()}" but none of its lines has it.`;
+  }
+  return null;
+}
+
+// A vegetable serving: about a cup (75-150 g). A lunch or dinner with less than 60 g of vegetables in all (a garnish) fails.
+const VEG_FOOD = /\b(?:broccoli|asparagus|green beans|zucchini|peppers?|carrots?|cauliflower|brussels|spinach|kale|cabbage|slaw|onions?|mushrooms?|vegetables?|veggies|squash|bok choy|lettuce|romaine|greens|salad|tomato(?:es)?|cucumbers?|celery|corn|peas|edamame|eggplant|arugula|beets?|pico)\b/;
+// a vegetable's word inside a food that is not a vegetable serving (corn tortillas, pepper jack, onion powder, tomato sauce)
+const NOT_VEG = /potato|tortilla|chips?\b|starch|syrup|flakes?|cheese|jack|sauce|dressing|powder|paste|soup/;
+export const MIN_VEG_GRAMS = 60;
+export function vegProblem(lines: { rawLine: string; grams: number | null }[]): string | null {
+  const grams = lines.filter((l) => VEG_FOOD.test(lineFood(l.rawLine)) && !NOT_VEG.test(lineFood(l.rawLine))).reduce((t, l) => t + (l.grams ?? 0), 0);
+  return grams >= MIN_VEG_GRAMS ? null : "It has no vegetable serving (a lunch or dinner needs about a cup, 75-150g).";
+}
+
+// The week's variety, across its different meals: at most 2 use exactly the same set of foods, and the same cheese, avocado or sour cream is on at most 2. `fixed` meals
+// (locked by the coach) count but never fail; the others keep their place in order, and the third and later fail with the reason (they go to the one rewrite).
+const TOPPING = /\b(?:cheese|cheddar|mozzarella|feta|parmesan|cotija|queso|monterey jack|pepper jack|avocado|guacamole|sour cream)\b/;
+export const MAX_SAME = 2;
+export function varietyProblems(meals: { key: string; ingredients: string[] }[], fixed: { ingredients: string[] }[] = []): Map<string, string> {
+  const out = new Map<string, string>();
+  const sets = new Map<string, number>();
+  const toppings = new Map<string, number>();
+  const foodsOf = (ingredients: string[]) => [...new Set(ingredients.map(lineFood).filter(Boolean))];
+  const count = (ingredients: string[]) => {
+    const foods = foodsOf(ingredients);
+    const set = [...foods].sort().join("|");
+    sets.set(set, (sets.get(set) ?? 0) + 1);
+    for (const f of foods.filter((x) => TOPPING.test(x))) toppings.set(f, (toppings.get(f) ?? 0) + 1);
+  };
+  fixed.forEach((m) => count(m.ingredients));
+  for (const m of meals) {
+    const foods = foodsOf(m.ingredients);
+    const set = [...foods].sort().join("|");
+    if ((sets.get(set) ?? 0) >= MAX_SAME) {
+      out.set(m.key, `It uses exactly the same foods as ${MAX_SAME} other meals this week; change its foods.`);
+      continue;
+    }
+    const top = foods.find((f) => TOPPING.test(f) && (toppings.get(f) ?? 0) >= MAX_SAME);
+    if (top) {
+      out.set(m.key, `${top.charAt(0).toUpperCase()}${top.slice(1)} is already on ${MAX_SAME} other meals this week; use a different topping or none.`);
+      continue;
+    }
+    count(m.ingredients);
+  }
+  return out;
+}
+
+// One verified meal through the checks. `verified` is the verifier's answer for the meal's lines (its `confident` flag says whether every main line matched). `needVeg`: a
+// lunch or dinner the AI designed must have its vegetable serving (an edit the coach asked for is not held to it).
 export function checkVerified(
   v: VerifiedMealOption,
   raw: RawWeekMeal,
-  spec: Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget">,
+  spec: Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget"> & { slot?: MealSlot },
   rules: FoodRules | null,
-  youth = false
+  youth = false,
+  needVeg = false
 ): { ok: true; option: VerifiedMealOption; capped: boolean } | { ok: false; reason: string } {
   if (youth) {
     v = youthNamed(v);
     const words = youthWordingProblem(v.ingredients.map((l) => l.rawLine));
     if (words) return { ok: false, reason: `${words}.` };
+  }
+  const named = nameProblem(v.recipeName, v.ingredients.map((l) => l.rawLine));
+  if (named) return { ok: false, reason: named };
+  const slot = raw.slot === "any" ? spec.slot : raw.slot;
+  if (needVeg && (slot === "lunch" || slot === "dinner")) {
+    const veg = vegProblem(v.ingredients);
+    if (veg) return { ok: false, reason: veg };
   }
   if (!v.confident) {
     const unmatched = v.ingredients.filter((l) => l.matchedFdcId === null && !l.minor).map((l) => `"${l.rawLine}"`);
@@ -123,11 +239,12 @@ export function weekOptionFromVerified(v: VerifiedMealOption, raw: RawWeekMeal, 
 // A whole batch of model meals through the checks (one verification call for all of them). Each comes back as a week option or the reason it failed.
 export async function checkRawMeals(
   raws: RawWeekMeal[],
-  specFor: (m: RawWeekMeal) => Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget">,
+  specFor: (m: RawWeekMeal) => Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget"> & { slot?: MealSlot },
   verify: Verify,
   rules: FoodRules | null,
   week: WeekPrepSettings,
-  youth = false
+  youth = false,
+  needVeg = false
 ): Promise<Map<string, CheckOutcome>> {
   const out = new Map<string, CheckOutcome>();
   if (raws.length === 0) return out;
@@ -144,7 +261,7 @@ export async function checkRawMeals(
       out.set(r.key, { ok: false, reason: "Its foods couldn't be checked against real food data." });
       return;
     }
-    const c = checkVerified(v, r, specFor(r), rules, youth);
+    const c = checkVerified(v, r, specFor(r), rules, youth, needVeg);
     if (!c.ok) {
       out.set(r.key, c);
       return;

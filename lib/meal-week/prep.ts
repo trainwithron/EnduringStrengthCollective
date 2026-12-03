@@ -195,6 +195,25 @@ function fromSaved(days: SavedWeekDay[]): { occ: Occurrence[]; cookDays: Weekday
 }
 
 const gramsText = (g: number) => `${Math.round(g).toLocaleString("en-US")} g`;
+// A batch's total as the cook weighs it: to the nearest 10 g (the client's screen adds the pounds for a client who uses them).
+export const batchGrams = (g: number): number => (g < 10 ? Math.max(1, Math.round(g)) : Math.round(g / 10) * 10);
+
+// Canned beans (or chickpeas, or canned lentils) are rinsed and drained, not cooked: a 425 g (15 oz) can holds about 255 g of drained beans. Refried beans are heated as
+// they are, so they are left out.
+export const CAN_GRAMS = 425;
+export const CAN_DRAINED_GRAMS = 255;
+const isCannedLegume = (c: Pick<PrepComponent, "name" | "state">): boolean => {
+  const n = c.name.toLowerCase();
+  if (/refried|green beans?/.test(n)) return false;
+  if (/\b(?:canned|tinned)\b/.test(n)) return /\b(?:beans?|chickpeas?|lentils?)\b/.test(n);
+  // beans and chickpeas given cooked or with no state are the canned kind (dry beans say "dry"); lentils cook quickly from dry, so only canned ones count
+  return /\b(?:beans?|chickpeas?)\b/.test(n) && (c.state === "cooked" || c.state === "as is");
+};
+export function rinseTextOf(name: string, grams: number): string {
+  const cans = Math.max(1, Math.ceil(grams / CAN_DRAINED_GRAMS));
+  const food = name.replace(/\s*\([^)]*\)/g, "").replace(/\b(?:canned|tinned)\b/gi, "").replace(/\s+/g, " ").trim().toLowerCase();
+  return `Rinse and drain the canned ${food} (${cans} ${cans === 1 ? "can" : "cans"}, ${CAN_GRAMS} g each).`;
+}
 const range = (m?: [number, number]) => (!m ? "" : m[0] === m[1] ? `${m[0]} minutes` : `${m[0]}–${m[1]} minutes`);
 export const WEEKDAY_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
 const listText = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
@@ -260,7 +279,12 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
         foods.set(key, f);
       }
     }
-    for (const { c, grams, state, converted, covers } of foods.values()) {
+    for (const { c, grams: exact, state, converted, covers } of foods.values()) {
+      const grams = batchGrams(exact);
+      if (isCannedLegume({ name: c.name, state })) {
+        tasks.push({ cookDay: cook, kind: "cook", text: rinseTextOf(c.name, exact), grams, covers: [...covers] });
+        continue;
+      }
       const how = cookingOf(c.name, c.role);
       // "Chicken breast, 990 g raw. Bake at 425°F for 20–25 minutes, until 165°F inside." (the screen adds the pounds and "Makes N portions")
       const head = `${capFirst(c.name)}, ${gramsText(grams)}${state === "as is" ? "" : ` ${state}`}.`;
@@ -269,7 +293,7 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
       const y = converted && state === "dry" ? yieldOf(c.name) : undefined;
       if (y && step) step = `${step.replace(/\.$/, "")}, to make about ${gramsText(Math.round((grams * y.cooked) / 10) * 10)} cooked.`;
       const text = step ? `${head} ${step}` : head;
-      tasks.push({ cookDay: cook, kind: "cook", text, ...(c.foodKey ? { foodKey: c.foodKey } : {}), grams: Math.round(grams), ...(how.ovenTempF ? { ovenTempF: how.ovenTempF } : {}), ...(how.minutes ? { minutes: how.minutes[1] } : {}), covers: [...covers] });
+      tasks.push({ cookDay: cook, kind: "cook", text, ...(c.foodKey ? { foodKey: c.foodKey } : {}), grams, ...(how.ovenTempF ? { ovenTempF: how.ovenTempF } : {}), ...(how.minutes ? { minutes: how.minutes[1] } : {}), covers: [...covers] });
     }
 
     // season: each protein split by flavour
@@ -287,7 +311,7 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
     for (const f of flavours.values()) {
       // "Chicken breast, 495 g: lemon-herb (for lunches)"
       const kinds = [...new Set(mine.filter((o) => f.covers.has(o.label)).map((o) => plural(o.kind)))];
-      tasks.push({ cookDay: cook, kind: "season", text: `${capFirst(f.name)}, ${gramsText(f.grams)}: ${f.flavour.toLowerCase()} (for ${listText(kinds)})`, grams: Math.round(f.grams), flavour: f.flavour, covers: [...f.covers] });
+      tasks.push({ cookDay: cook, kind: "season", text: `${capFirst(f.name)}, ${gramsText(batchGrams(f.grams))}: ${f.flavour.toLowerCase()} (for ${listText(kinds)})`, grams: batchGrams(f.grams), flavour: f.flavour, covers: [...f.covers] });
     }
 
     // pack: one box per portion, by meal, with each box's cooked amounts

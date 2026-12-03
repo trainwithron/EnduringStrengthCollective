@@ -190,7 +190,7 @@ describe("no unsafe meal is ever returned", () => {
   });
 
   it("a line the food data cannot match fails the meal (never shown unverified)", async () => {
-    const odd = { ...MEAL.S1, ingredients: ["Mystery Superfood Powder: 30g", "Apple: 100g"] };
+    const odd = { ...MEAL.S1, name: "Superfood Apple Snack", ingredients: ["Mystery Superfood Powder: 30g", "Apple: 100g"] };
     const { d } = deps([weekAnswer([MEAL.B1safe, MEAL.L1, MEAL.D1, MEAL.D2, odd]), JSON.stringify({ meals: [odd] })]);
     const r = await buildWeek(INPUT, d);
     expect(r.draft.meals.S1.check.fallback).toBe(true);
@@ -247,15 +247,17 @@ describe("prep tasks (pure): grams by cook day and what each covers", () => {
         .filter((day) => cookOf(day.date) === cook)
         .flatMap((day) => day.slots.filter((s) => s.mealKey === "L1").map((s) => scaleOption(draft.meals.L1.options[0], s.scale).prep!.batch.find((b) => /chicken/i.test(b.name))!.grams))
         .reduce((a, b) => a + b, 0);
-      expect(chicken.grams).toBe(expected);
+      // the batch total, to the nearest 10 g
+      const exact = expected;
+      expect(chicken.grams).toBe(Math.round(exact / 10) * 10);
       expect(chicken.covers).toEqual(cook === 0 ? ["Sun Lunch", "Mon Lunch", "Tue Lunch"] : ["Wed Lunch", "Thu Lunch", "Fri Lunch", "Sat Lunch"]);
-      expect(chicken.text).toBe(`Chicken breast, ${expected.toLocaleString("en-US")} g raw. Bake at 425°F for 20–25 minutes, until 165°F inside.`);
+      expect(chicken.text).toBe(`Chicken breast, ${(Math.round(exact / 10) * 10).toLocaleString("en-US")} g raw. Bake at 425°F for 20–25 minutes, until 165°F inside.`);
       const season = tasks.find((t) => t.cookDay === cook && t.kind === "season" && t.flavour === "lemon-herb")!;
-      expect(season.grams).toBe(expected);
+      expect(season.grams).toBe(Math.round(exact / 10) * 10);
       const pack = tasks.find((t) => t.cookDay === cook && t.kind === "pack" && /lemon-herb chicken/.test(t.text))!;
       // each box's cooked amounts (a range when the days' portions differ): grams of cooked chicken, cups of cooked rice, grams of broccoli
       expect(pack.text).toMatch(new RegExp(`^${cook === 0 ? 3 : 4} lunch boxes: \\d+(?:–\\d+)? g lemon-herb chicken breast \\+ [\\d¼½¾⅓⅔]+(?:–[\\d¼½¾⅓⅔]+)? cups? jasmine rice \\+ \\d+(?:–\\d+)? g broccoli$`));
-      expect(season.text).toBe(`Chicken breast, ${expected.toLocaleString("en-US")} g: lemon-herb (for lunches)`);
+      expect(season.text).toBe(`Chicken breast, ${(Math.round(exact / 10) * 10).toLocaleString("en-US")} g: lemon-herb (for lunches)`);
       const rice = tasks.find((t) => t.cookDay === cook && t.kind === "cook" && /rice/i.test(t.text))!;
       expect(rice.text).toMatch(/^Jasmine rice, [\d,]+ g dry\. Cook as the bag says\.$/);
     }
@@ -494,6 +496,65 @@ describe("the engine review round (Dec 2)", () => {
     expect(r.draft.meals.L1.options[0].recipeName).toBe("Chicken & Rice");
     expect(asked[1].user).toMatch(/detox"? is diet wording/);
     for (const o of allOptions(r.draft)) expect(recheckOption(o, null, true)).toBeNull();
+  });
+});
+
+describe("real food in the week (Ron, Dec 2, after the first live week)", () => {
+  it("3: a meal whose name promises a food its lines don't have is rewritten once, with the reason", async () => {
+    const misnamed = { ...MEAL.L1, name: "Lemon-Herb Chicken Lettuce Bowl" };
+    const { d, asked } = deps([weekAnswer([MEAL.B1safe, misnamed, MEAL.D1, MEAL.D2, MEAL.S1]), JSON.stringify({ meals: [MEAL.L1] })]);
+    const r = await buildWeek(INPUT, d);
+    expect(r.calls).toBe(2);
+    expect(asked[1].user).toMatch(/name says "?lettuce"? but none of its lines has it/);
+    expect(r.draft.meals.L1.check).toMatchObject({ rewritten: true, fallback: false });
+    expect(r.draft.meals.L1.options[0].recipeName).toBe("Lemon-Herb Chicken & Rice");
+  });
+
+  it("1: a lunch the AI designs with no vegetable is rewritten once; a breakfast or snack without one is fine", async () => {
+    const bare = { ...MEAL.L1, ingredients: ["Chicken Breast (raw): 170g", "Jasmine Rice (dry): 100g", "Olive Oil: 10g"] };
+    const { d, asked } = deps([weekAnswer([MEAL.B1safe, bare, MEAL.D1, MEAL.D2, MEAL.S1]), JSON.stringify({ meals: [MEAL.L1] })]);
+    const r = await buildWeek(INPUT, d);
+    expect(r.calls).toBe(2);
+    expect(asked[1].user).toMatch(/no vegetable serving/);
+    expect(r.draft.meals.L1.check).toMatchObject({ rewritten: true, fallback: false });
+    expect(r.draft.meals.B1.check.rewritten).toBe(false);
+    expect(r.draft.meals.S1.check.rewritten).toBe(false);
+  });
+
+  it("5: a third meal with exactly the same foods goes straight to the one rewrite (not checked first); the first two stay", async () => {
+    const same = (key: string, name: string) => ({ ...MEAL.L1, key, slot: "dinner", name, flavour: "garlic" });
+    const verified: string[] = [];
+    const { d, asked } = deps([weekAnswer([MEAL.B1safe, MEAL.L1, same("D1", "Garlic Chicken & Rice"), same("D2", "Taco Chicken & Rice"), MEAL.S1]), JSON.stringify({ meals: [MEAL.D2] })], null, {
+      verify: async (os) => {
+        verified.push(...os.map((o) => o.recipeName));
+        return fakeVerify(os);
+      },
+    });
+    const r = await buildWeek(INPUT, d);
+    expect(r.calls).toBe(2);
+    expect(asked[1].user).toMatch(/exactly the same foods as 2 other meals/);
+    expect(verified).not.toContain("Taco Chicken & Rice");
+    expect(r.draft.meals.D2.check).toMatchObject({ rewritten: true, fallback: false });
+    expect(r.draft.meals.D2.options[0].recipeName).toBe("Turkey Potato Skillet");
+    expect(r.draft.meals.L1.check.rewritten).toBe(false);
+    expect(r.draft.meals.D1.check.rewritten).toBe(false);
+  });
+
+  it("4: the week's prep list rinses canned beans and gives batch grams to the nearest 10 g", async () => {
+    const beans = { ...MEAL.D2, name: "Turkey, Potato & Bean Skillet", ingredients: ["Ground Turkey (raw): 170g", "Potato (raw): 220g", "Black Beans (canned): 100g", "Green Beans: 100g", "Olive Oil: 8g"], batch: [0, 1, 2] };
+    const { d } = deps([weekAnswer([MEAL.B1safe, MEAL.L1, MEAL.D1, beans, MEAL.S1])], null, {
+      verify: async (os) => os.map((o) => {
+        const v = fakeVerifyOne({ ...o, ingredients: o.ingredients.map((l) => l.replace("Black Beans (canned)", "Green Beans")) });
+        return { ...v, ingredients: v.ingredients.map((l, i) => ({ ...l, rawLine: o.ingredients[i] })) };
+      }),
+    });
+    const r = await buildWeek(INPUT, d);
+    const tasks = prepTasksFor(r.draft);
+    const rinse = tasks.filter((t) => /canned black beans/.test(t.text));
+    expect(rinse.length).toBeGreaterThan(0);
+    for (const t of rinse) expect(t.text).toMatch(/^Rinse and drain the canned black beans \(\d+ cans?, 425 g each\)\.$/);
+    expect(tasks.some((t) => t.kind === "cook" && /^Black beans/i.test(t.text))).toBe(false);
+    for (const t of tasks.filter((x) => x.kind === "cook" && (x.grams ?? 0) >= 10)) expect(t.grams! % 10, t.text).toBe(0);
   });
 });
 

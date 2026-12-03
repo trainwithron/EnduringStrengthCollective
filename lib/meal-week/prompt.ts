@@ -33,6 +33,20 @@ const LINE_RULES = `Each meal's "ingredients" is 3-7 lines, each "Ingredient (st
 - Plain text only: no HTML, no markdown, no asterisks.
 - Use real, common grocery-store foods. Respect the diet, allergies, intolerances and dislikes exactly: never include any of them.`;
 
+// What makes a week of real food, not one bowl seven ways (Ron, Dec 2: the first live week was chicken or beef + rice + beans + cheddar + avocado in every slot, breakfast
+// and snack included, with one vegetable all week and no fruit). The lunch-and-dinner vegetable, the name matching the lines and the variety are also CHECKED afterward
+// (lib/meal-week/check.ts); a meal that misses them is rewritten.
+export const MEAL_RULES = `Food rules for every meal:
+- Every lunch and dinner has at least one vegetable serving (about 1 cup, 75-150g): broccoli, green beans, bell peppers, zucchini, spinach, lettuce, carrots, cauliflower, etc.
+- Across the week, rotate 4-5 different vegetables and 2-3 different fruits: keep the base proteins and carbs repeating, rotate the produce.
+- A fruit is in the breakfast or the snack on most days.
+- Breakfasts are breakfast foods: eggs, oats, Greek yogurt, toast or tortillas, fruit. A batch base may appear in one breakfast at most; never a rice bowl every morning.
+- Snacks are snack foods: Greek yogurt, cottage cheese, fruit, jerky, a protein shake, rice cakes, nuts where allowed, or a small portion of a base if it suits.
+- The base proteins and carbs are for lunches and dinners; do not build every slot from them.
+- A meal's name names only foods that are in its lines (a "Lettuce Bowl" has lettuce in it).
+- Vary the toppings: the same cheese, avocado or sour cream is on at most 2 meals of the week, and at most 2 meals use exactly the same set of foods.
+- The client's likes guide some meals, not every meal.`;
+
 export function weekSystemPrompt(glutenFree: boolean): string {
   return `You are a nutrition coach designing a whole week of meals for one client in ONE answer. Respond with ONLY a JSON object, no other text and no
 markdown code fence, shaped exactly like this:
@@ -52,6 +66,8 @@ markdown code fence, shaped exactly like this:
   (salad leaves, fruit, yogurt, sauces from a jar) are not in it.
 - "flavour" is the seasoning style of the meal's batch protein ("lemon-herb", "taco", "teriyaki-style with coconut aminos").
 - Each meal lands close to its slot's protein, carbs and fat (within about 10%); the coach's software adjusts portions per day afterward.
+
+${MEAL_RULES}
 
 ${LINE_RULES}${glutenFree ? `\n${GLUTEN_FREE_PROMPT_RULE}` : ""}`;
 }
@@ -115,6 +131,8 @@ export function mealsSystemPrompt(glutenFree: boolean): string {
 
 Write exactly one meal for each key asked for, using that key. "batch" and "flavour" mean the same as in a meal-prep week: the 0-based positions of the lines cooked
 ahead in bulk, and the batch protein's seasoning style. Each meal lands close to its given protein, carbs and fat (within about 10%).
+
+${MEAL_RULES}
 
 ${LINE_RULES}${glutenFree ? `\n${GLUTEN_FREE_PROMPT_RULE}` : ""}`;
 }

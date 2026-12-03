@@ -13,7 +13,7 @@ import type { MealCheck, MealWeekProgress, SavedRecipeChoice, SavedWeekDay, Week
 import { WEEKDAY_SHORT } from "./types";
 import { designSpecs, specKcal, targetsProblem, weekDayPlans, weekdayOf, type DayPlan } from "./days";
 import { mealsSystemPrompt, mealsUserText, parseMeals, parseWeekAnswer, weekSystemPrompt, weekUserText, WeekShapeError, type MealAsk, type RawWeekMeal } from "./prompt";
-import { checkRawMeals, recheckOption, youthNamed, type CheckOutcome, type Verify } from "./check";
+import { checkRawMeals, recheckOption, varietyProblems, youthNamed, type CheckOutcome, type Verify } from "./check";
 import { fitDay, type ScalableMeal } from "./portions";
 import { isScalable, maxScaleOf, MIN_SCALE, optionTotals, scaleOption } from "./scale";
 import { foodNameOf, prepPartsOf, prepTasksFor, roleOf } from "./prep";
@@ -127,6 +127,8 @@ async function resolveMeals(
     rewriteAsk?: (raw: RawWeekMeal, reason: string) => string;
     // meals already known to fail, with the reason (a saved meal that breaks a new client's rules, an answer that could not be read): straight to the one rewrite
     knownFailures?: Map<string, string>;
+    // a lunch or dinner the AI designs must have its vegetable serving (not an edit the coach asked for, not a saved meal moved to another client)
+    needVeg?: boolean;
   } = {}
 ): Promise<Map<string, Resolved>> {
   const { deps, week } = ctx;
@@ -135,7 +137,7 @@ async function resolveMeals(
   const known = opts.knownFailures ?? new Map<string, string>();
   const toCheck = raws.filter((r) => !known.has(r.key));
   if (toCheck.length > 0) deps.progress?.({ type: "progress", stage: "checking", message: `Checking ${toCheck.length} ${toCheck.length === 1 ? "meal" : "meals"} against real food data and the client's food rules`, total: toCheck.length });
-  const first = await checkRawMeals(toCheck, specFor, deps.verify, deps.rules, week, deps.youth);
+  const first = await checkRawMeals(toCheck, specFor, deps.verify, deps.rules, week, deps.youth, opts.needVeg ?? false);
   for (const [key, reason] of known) first.set(key, { ok: false, reason });
   const failed = raws.filter((r) => !first.get(r.key)?.ok);
   for (const r of raws) {
@@ -156,7 +158,7 @@ async function resolveMeals(
     const byKey = new Map(parseMeals(JSON.parse(extractJson(text))).map((m) => [m.key, m]));
     // only the keys asked for, each kept on its own slot
     rewrites = failed.map((r) => byKey.get(r.key)).filter((m): m is RawWeekMeal => !!m).map((m) => ({ ...m, slot: failed.find((f) => f.key === m.key)!.slot }));
-    second = await checkRawMeals(rewrites, specFor, deps.verify, deps.rules, week, deps.youth);
+    second = await checkRawMeals(rewrites, specFor, deps.verify, deps.rules, week, deps.youth, opts.needVeg ?? false);
   } catch (err) {
     // the rewrite call itself failed: every failed meal goes to the library (a refused call, the allowance or the model's limits, is passed on)
     if (isGateError(err)) throw err;
@@ -258,7 +260,9 @@ export async function buildWeek(input: WeekBuildInput, deps: WeekEngineDeps, opt
   // the library never offers again a recipe a locked meal already is
   const exclude = new Set<string>(locked.meals.map((m) => m.options[0]?.key ?? "").filter(Boolean));
   const fresh = (answer?.meals ?? []).filter((m) => !lockedKeys.has(m.key));
-  const resolved = fresh.length > 0 ? await resolveMeals(fresh, specFor, { input, deps, week, calls, exclude }) : new Map<string, Resolved>();
+  // the week's variety (no third meal with the same foods or the same cheese or avocado): those go straight to the one rewrite, with the reason, before any food-data check
+  const design = varietyProblems(fresh, locked.meals.map((m) => ({ ingredients: m.options[0]?.ingredients ?? [] })));
+  const resolved = fresh.length > 0 ? await resolveMeals(fresh, specFor, { input, deps, week, calls, exclude }, { knownFailures: design, needVeg: true }) : new Map<string, Resolved>();
   for (const r of resolved.values()) if (r.note) notes.push(r.note);
 
   // The week's meals by key: the ones that passed, the locked ones (still the client's rules: a lock never keeps a meal the rules now refuse), and library ones as needed.
@@ -336,6 +340,7 @@ function replaceMeal(draft: WeekDraft, mealKey: string, option: WeekOption, chec
   return withPrep(next);
 }
 
+// A redo (fallbackToLibrary) is the AI's own design, so a lunch or dinner needs its vegetable; an edit is the coach's instruction and is not held to it.
 async function oneMeal(draft: WeekDraft, mealKey: string, ask: string, deps: WeekEngineDeps, fallbackToLibrary: boolean): Promise<EngineResult> {
   const meal = draft.meals[mealKey];
   if (!meal) return { draft, calls: 0, problem: "That meal isn't in this week." };
@@ -366,7 +371,7 @@ async function oneMeal(draft: WeekDraft, mealKey: string, ask: string, deps: Wee
     [raw],
     () => meal.spec,
     { input: draft.input, deps: { ...deps, library: fallbackToLibrary ? deps.library : () => null }, week, calls, exclude },
-    { rewriteAsk: (_r, reason) => `${ask} It must also pass: ${reason}`, knownFailures: known }
+    { rewriteAsk: (_r, reason) => `${ask} It must also pass: ${reason}`, knownFailures: known, needVeg: fallbackToLibrary }
   );
   const r = resolved.get(mealKey);
   if (!r?.option) return { draft: { ...draft, aiCalls: draft.aiCalls + calls.n }, calls: calls.n, problem: `Couldn't change it safely: ${r?.check.reason ?? "it didn't pass the checks"}. The meal is as it was.` };
@@ -466,7 +471,7 @@ export async function redoDay(draft: WeekDraft, weekday: Weekday, deps: WeekEngi
   });
   const specByKey = new Map(toRedo.map((x) => [keyOf(x.i), x.spec]));
   const exclude = new Set(Object.values(draft.meals).map((m) => m.options[0]?.key ?? "").filter(Boolean));
-  const resolved = await resolveMeals(raws, (m) => specByKey.get(m.key)!, { input: draft.input, deps, week, calls, exclude }, { knownFailures: known });
+  const resolved = await resolveMeals(raws, (m) => specByKey.get(m.key)!, { input: draft.input, deps, week, calls, exclude }, { knownFailures: known, needVeg: true });
   const meals = { ...draft.meals };
   const notes = [...draft.notes];
   const slots = [...day.slots];
