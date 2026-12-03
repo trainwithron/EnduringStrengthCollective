@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { MealPlanGenerator, type PlanTarget } from "@/components/coach/desktop/meal-plan-generator";
+import { AiWeekPlanner, type PlannerPrefs } from "@/components/coach/desktop/ai-week/ai-week-planner";
+import type { Weekday } from "@/lib/meal-week/types";
 import type { FoodRules } from "@/lib/allergen-check";
 
 interface SavedPlanShape {
@@ -28,6 +31,9 @@ export function NutritionTools({
   rulesReadable = true,
   allergiesAsked = true,
   clientName,
+  plannerPrefs = null,
+  metric = false,
+  trainingWeekdays = null,
 }: {
   athleteId: string;
   groupId: string;
@@ -46,9 +52,52 @@ export function NutritionTools({
   allergiesAsked?: boolean;
   // Only so the client's name is kept out of meals saved to the coach's library.
   clientName?: string;
+  // The client's saved food preferences, which prefill the AI week planner (null: the planner is not offered).
+  plannerPrefs?: PlannerPrefs | null;
+  metric?: boolean;
+  // The weekdays the client trains on (their active programs), for a carb-cycling week.
+  trainingWeekdays?: Weekday[] | null;
 }) {
+  // Ron, Dec 2: the AI meal planner builds the whole week first; the per-meal builder stays one tap away ("Build one day").
+  const [mode, setMode] = useState<"week" | "day">(plannerPrefs ? "week" : "day");
+  const weekTargets =
+    target && target.calories != null && target.protein != null && target.carbs != null && target.fats != null
+      ? { daily: { calories: target.calories, protein: target.protein, carbs: target.carbs, fats: target.fats } }
+      : null;
   return (
     <div className="space-y-4">
+      {plannerPrefs && (
+        <div role="group" aria-label="How to build the plan" className="flex flex-wrap gap-2">
+          {([
+            ["week", "Build a week"],
+            ["day", "Build one day"],
+          ] as const).map(([m, label]) => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={mode === m}
+              onClick={() => setMode(m)}
+              className={`min-h-11 px-4 rounded-token-md font-body text-sm ${mode === m ? "bg-rust text-graphite font-semibold" : "border border-steel/40 text-chalk"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      {plannerPrefs && mode === "week" ? (
+        <AiWeekPlanner
+          athleteId={athleteId}
+          groupId={groupId}
+          todayKey={date}
+          clientName={clientName ?? ""}
+          targets={weekTargets}
+          prefs={plannerPrefs}
+          rulesReadable={rulesReadable}
+          allergiesAsked={allergiesAsked}
+          metric={metric}
+          trainingWeekdays={trainingWeekdays}
+        />
+      ) : (
       <MealPlanGenerator
         athleteId={athleteId}
         groupId={groupId}
@@ -63,6 +112,7 @@ export function NutritionTools({
         allergiesAsked={allergiesAsked}
         clientName={clientName}
       />
+      )}
     </div>
   );
 }
