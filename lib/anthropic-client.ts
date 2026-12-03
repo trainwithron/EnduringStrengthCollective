@@ -47,6 +47,9 @@ export interface ClaudeCallOptions {
   // A call cut off at its token limit is asked once more with twice the room (up to the ceiling) before giving up, so a slightly-too-small limit is not a failure. The retry is logged as its own call. A
   // route that already retries in its own way passes false.
   retryOnTruncation?: boolean;
+  // How much the model thinks before it answers (the API's output_config.effort). Thinking tokens count against maxTokens, so a call that must finish a long structured answer
+  // inside a fixed limit (the meal planner's week) asks for "low". Left out, the model's own default applies (every other call is unchanged).
+  effort?: "low" | "medium" | "high";
   // Who/what this call is for — drives usage logging (model + tokens per
   // call, for per-coach cost) and the burst limit (lib/ai-usage.ts).
   // Required so a new call site can't silently skip the cost log.
@@ -98,6 +101,7 @@ export async function callClaude({
   maxTokens = 4096,
   timeoutMs,
   retryOnTruncation = true,
+  effort,
   meta,
 }: ClaudeCallOptions): Promise<string> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -146,6 +150,7 @@ export async function callClaude({
       body: JSON.stringify({
         model,
         max_tokens: maxTokens,
+        ...(effort ? { output_config: { effort } } : {}),
         system,
         messages: [{ role: "user", content }],
       }),
@@ -196,7 +201,7 @@ export async function callClaude({
   if (data.stop_reason === "max_tokens") {
     if (retryOnTruncation && maxTokens < MAX_OUTPUT_TOKENS) {
       try {
-        return await callClaude({ system, userText, image, document, maxTokens: Math.min(maxTokens * 2, MAX_OUTPUT_TOKENS), timeoutMs, retryOnTruncation: false, meta });
+        return await callClaude({ system, userText, image, document, maxTokens: Math.min(maxTokens * 2, MAX_OUTPUT_TOKENS), timeoutMs, retryOnTruncation: false, effort, meta });
       } catch (retryError) {
         // The retry is a second use against the burst limit and the monthly ceiling: when it is refused, the person is told what really happened (the answer was cut off), not that they are out of uses.
         if (retryError instanceof AiRateLimitedError) throw new AiTruncatedError();
