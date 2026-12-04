@@ -22,7 +22,7 @@ import { loadLibraryContext, type LibraryContextData } from "@/lib/library-data"
 import { varietySettings, selectOptions, type SelectionContext } from "@/lib/library-selection";
 import { buildSelectionContext, choiceFromOption, entriesFromMeals, generateLibraryDay, generateLibraryWeek, libraryDietFor, optionFromScaled } from "@/lib/library-meal-plan";
 import { buildAiRecipeRows, clientWordsOf } from "@/lib/ai-recipe-save";
-import { describeTypedRules, mergeRules, newFromTyped, rulesFromTypedText } from "@/lib/typed-restrictions";
+import { describeTypedRules, mergeRules, newFromTyped, RESTRICTIONS_FIELD, rulesFromTypedText } from "@/lib/typed-restrictions";
 import { dayList, LIBRARY_WEEK_RATIONALE, planWeekReplacement } from "@/lib/week-replace";
 import { type DietType, type Slot } from "@/lib/meal-templates/types";
 import { specTarget } from "@/lib/library-meal-plan";
@@ -180,7 +180,7 @@ export function MealPlanGenerator({
 
   // The rules a build applies: the client's saved preferences PLUS what the coach typed in the restrictions note (an allergy named there is never offered, a food named there is
   // avoided). Existing clients often have no saved preferences yet, so the note must count.
-  const typedRules = rulesFromTypedText(dietaryRestrictions);
+  const typedRules = rulesFromTypedText(dietaryRestrictions, RESTRICTIONS_FIELD);
   const effectiveRules: FoodRules = mergeRules(foodRules, typedRules);
   const typedUnderstood = describeTypedRules(typedRules);
   const typedNotSaved = newFromTyped(foodRules, typedRules);
@@ -200,7 +200,7 @@ export function MealPlanGenerator({
 
   // `note`: the restrictions note to build with when it changes in the same moment (a client's "no fish" added to it by "Rebuild with their requests"), so the rules are never a render behind.
   function selectionCtx(recipeArchetype: string, excludeKeys?: Set<string>, favorites: string = favoriteFoods, note?: string): SelectionContext {
-    const typed = note === undefined ? typedRules : rulesFromTypedText(note);
+    const typed = note === undefined ? typedRules : rulesFromTypedText(note, RESTRICTIONS_FIELD);
     return buildSelectionContext({
       libraryData,
       rules: note === undefined ? effectiveRules : mergeRules(foodRules, typed),

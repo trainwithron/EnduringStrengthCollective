@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isBareAllergenWord, isRestrictionFragment, mergeRules, rulesFromTypedText, stricterDiet, describeTypedRules } from "./typed-restrictions";
+import { isBareAllergenWord, isRestrictionFragment, mergeRules, RESTRICTIONS_FIELD, rulesFromTypedText, stricterDiet, describeTypedRules } from "./typed-restrictions";
 import { noteWithRestrictions, requestsFromAnswers, splitRequests } from "./meal-plan-rebuild";
 import { readRetryNote, rulesForRetry } from "./meal-plan-retry";
 import { buildSelectionContext, generateLibraryWeek } from "./library-meal-plan";
@@ -88,7 +88,7 @@ describe("fix 1: the -free forms and condition words are allergies (AI path and 
 
   it("the AI route reads the note itself, with the same reader, and only ever adds", () => {
     const route = src("app/api/ai/generate-meal-plan/route.ts");
-    expect(route).toContain("rulesFromTypedText(dietaryRestrictions)");
+    expect(route).toContain("rulesFromTypedText(dietaryRestrictions, RESTRICTIONS_FIELD)");
     expect(route).toContain("...cleanExtra(typed?.allergies)");
     expect(route).toContain("...cleanExtra(typed?.dislikes)");
     // the structured items it adds survive its own cleaning ("wheat or gluten", "tree nut")
@@ -307,17 +307,16 @@ const PHRASES: Row[] = [
   // LOW: an answer naming which group
   R("just peanuts", { a: ["peanut"] }),
   N("peanuts fine"),
-  // a list after a LIKE lead carries the like; a bare food with no lead makes no rule (note and retry), a favorite in the split
+  // a list after a LIKE lead carries the like; a bare food with no lead is out in the note, a favorite in the split, not understood in the retry
   R("no dairy, more chicken, rice", { a: ["dairy"], l: ["chicken", "rice"], split: { restrictions: "no dairy", favorites: "chicken, rice" } }),
   R("more chicken, rice, no fish", { a: ["fish"], l: ["chicken", "rice"], split: { restrictions: "no fish", favorites: "chicken, rice" } }),
   R("no fish, more chicken", { a: ["fish"], l: ["chicken"], split: { restrictions: "no fish", favorites: "chicken" } }),
   F("likes chicken and rice", { l: ["chicken", "rice"] }),
   F("loves salmon, tuna", { l: ["salmon", "tuna"] }),
-  // (live audit Dec 4, M3: a food named with no avoid wording makes no rule in the coach's note either; the note still reaches the AI as context)
-  F("rice", { retry: { ok: false } }),
-  F("salmon", { retry: { ok: false } }),
-  F("steak and sweet potato", { retry: { ok: false } }),
-  F("more chicken, fine with eggs, rice", { l: ["chicken"] }),
+  F("rice", { d: ["rice"], retry: { ok: false } }),
+  F("salmon", { a: ["fish"], retry: { ok: false } }),
+  F("steak and sweet potato", { d: ["steak", "sweet potato"], retry: { ok: false } }),
+  F("more chicken, fine with eggs, rice", { d: ["rice"], l: ["chicken"], retry: { d: [], l: ["chicken"] } }),
   // an allergen GROUP named on its own is a restriction on every path (the retry included); everyday foods keep their bare meaning
   R("shellfish", { a: ["shellfish"] }),
   { ...R("Peanuts!", { a: ["peanut"] }), splitAs: "Peanuts" },
@@ -327,9 +326,9 @@ const PHRASES: Row[] = [
   R("crustaceans", { a: ["shellfish"] }),
   R("Soy", { a: ["soy"] }),
   R("nuts and dairy", { a: ["dairy", "peanut", "tree nut"] }),
-  F("eggs", { retry: { ok: false } }),
-  F("chicken, rice, eggs", { retry: { ok: false } }),
-  F("peanut butter", { retry: { ok: false } }),
+  F("eggs", { a: ["egg"], retry: { ok: false } }),
+  F("chicken, rice, eggs", { a: ["egg"], d: ["chicken", "rice"], retry: { ok: false } }),
+  F("peanut butter", { a: ["peanut"], retry: { ok: false } }),
   F("loves peanut butter", { l: ["peanut butter"] }),
   // in a list of liked foods it stays a like
   F("more chicken, nuts", { l: ["chicken", "nuts"] }),
@@ -345,7 +344,8 @@ describe("Code Chat review: every phrasing through the note, the client retry an
   for (const row of PHRASES) {
     it(row.t, () => {
       // 1. the note (the coach's restrictions note, and the AI route's own read of it)
-      const note = rulesFromTypedText(row.t);
+      // (the one-day builder's restrictions field: a food named on its own is out there; a free-text note reads it in lib/typed-notes-context.test.ts)
+      const note = rulesFromTypedText(row.t, RESTRICTIONS_FIELD);
       expect([...note.allergies].sort(), "allergies").toEqual([...(row.a ?? [])].sort());
       expect([...note.dislikes].sort(), "dislikes").toEqual([...(row.d ?? [])].sort());
       expect(note.dietType, "diet").toBe(row.diet ?? null);

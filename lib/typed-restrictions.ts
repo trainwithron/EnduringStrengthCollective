@@ -268,8 +268,11 @@ function groupWordsIn(text: string): string[] {
 // Only explicit avoid wording makes a food a dislike (live audit Dec 4, M3: "plays basketball", "Cooks on Sundays" and "eats chicken and rice most days" were read as dislikes): "no",
 // "avoid", "allergic", "hates", "dislikes", "can't eat", "intolerant", "-free", "makes her sick", a list after one of those, an exception. Anything else in a note, a food named on its
 // own included, makes no rule here: the coach's note still reaches the AI as context. An allergen group named on its own ("peanuts", "shellfish"), a condition ("celiac", "kosher")
-// and a diet word stay rules (the safe side). The same reader serves the coach's note in the week planner, the one-day builder, the meal-plan route and the client's retry box.
-export function rulesFromTypedText(text: string | null | undefined): TypedRules {
+// and a diet word stay rules (the safe side). This is how every free-text NOTE is read: the week planner's note and the client's retry box.
+// `bareFoodsOut`: ONLY for a field that asks for what to avoid, the one-day builder's "Dietary restrictions / diet type / disliked foods" (in the browser and in the meal-plan
+// route's own read of the same field). There a food named on its own is out ("mushrooms, olives"), exactly as before Dec 4: the safe side (Spot Commander, Dec 4).
+export const RESTRICTIONS_FIELD = { bareFoodsOut: true } as const;
+export function rulesFromTypedText(text: string | null | undefined, opts: { bareFoodsOut?: boolean } = {}): TypedRules {
   const out: TypedRules = { allergies: [], dislikes: [], dietType: null, likes: [] };
   if (!(text ?? "").trim()) return out;
   const allergies = new Set<string>();
@@ -326,7 +329,7 @@ export function rulesFromTypedText(text: string | null | undefined): TypedRules 
       if (frag !== before) negated = true;
     }
     // An ending that says the food is out ("mushrooms make her sick", "dairy free", "shrimp is out") is avoid wording too.
-    if (AVOID_TRAIL.test(frag)) negated = true;
+    const avoided = negated || AVOID_TRAIL.test(frag);
     for (let i = 0; i < 2; i++) frag = frag.replace(TRAIL, "").trim();
     frag = frag.replace(/^(?:any|all|the|a|an|just|only)\s+/, "").trim();
     // "avoids it", "stays away from them": the food named earlier in the same piece.
@@ -357,7 +360,7 @@ export function rulesFromTypedText(text: string | null | undefined): TypedRules 
     // A fragment that is only a diet word ("vegan", "plant based") was handled above.
     if (DIET_WORDS.some(([re]) => frag.replace(re, "").trim() === "")) continue;
     // a food named with no word around it ("rice", "plays basketball"): context for the AI, not a rule
-    if (piece.bare) continue;
+    if (piece.bare && !opts.bareFoodsOut) continue;
     const keys = groupsNamed(frag);
     // "likes fish but not salmon": salmon is out, the fish they like is not. Only for one food of a group the same sentence likes; a group named itself ("but no fish") stays the group.
     const liked = likedGroups.get(piece.chunk);
@@ -370,8 +373,9 @@ export function rulesFromTypedText(text: string | null | undefined): TypedRules 
       named.forEach((k) => allergies.add(k));
       continue;
     }
-    // A dislike needs avoid wording, and a food: "no time to cook", "no breakfast", "can't do mornings" are about the client's day, not a food.
-    if (negated && !NOT_FOOD.test(frag) && frag.length >= 3 && frag.length <= 40) addDislike(frag);
+    // In a note, a dislike needs avoid wording, and a food: "no time to cook", "no breakfast", "can't do mornings" are about the client's day, not a food. (The restrictions field
+    // reads every food it names as out, as before.)
+    if ((opts.bareFoodsOut || (avoided && !NOT_FOOD.test(frag))) && frag.length >= 3 && frag.length <= 40) addDislike(frag);
   }
   out.allergies = [...allergies];
   out.dislikes = [...dislikes];

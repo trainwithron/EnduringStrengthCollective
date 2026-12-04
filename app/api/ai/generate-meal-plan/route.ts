@@ -7,7 +7,7 @@ import { MEAL_SLOT_DELIVERED_FEATURE } from "@/lib/ai-refund-decision";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { rowToPreferences } from "@/lib/nutrition-preferences";
 import { AiMealShapeError, suggestMealSlotOptions } from "@/lib/ai-meal-slot";
-import { rulesFromTypedText, stricterDiet } from "@/lib/typed-restrictions";
+import { RESTRICTIONS_FIELD, rulesFromTypedText, stricterDiet } from "@/lib/typed-restrictions";
 import { athleteIsMinor } from "@/lib/youth-block";
 
 // "The Nutrition Spot" (nutrition_spot_revamp_scoping_sept19.md,
@@ -116,7 +116,7 @@ export async function POST(request: Request) {
       : [];
   // The note itself is read here too, with the planner's own reader (lib/typed-restrictions.ts), so "celiac, dairy-free" is enforced by the server's checks even if the browser sent
   // no structured items. Like the items above it can only add: allergies and dislikes are unioned in, and a diet only ever tightens.
-  const typed = typeof dietaryRestrictions === "string" ? rulesFromTypedText(dietaryRestrictions) : null;
+  const typed = typeof dietaryRestrictions === "string" ? rulesFromTypedText(dietaryRestrictions, RESTRICTIONS_FIELD) : null;
   const extraA = [...new Set([...cleanExtra(extraAllergies), ...cleanExtra(typed?.allergies)])];
   const extraD = [...new Set([...cleanExtra(extraDislikes), ...cleanExtra(typed?.dislikes)])];
   // The diet the planner built with (its archetype) and the one the note names become a rule even when the client has no saved preferences, so a vegan request is checked as
