@@ -157,8 +157,9 @@ export function coversLine(tasks: PrepTask[], cookDay: Weekday): string | null {
       if (!m) continue;
       const wd = WEEKDAY_SHORT.findIndex((d) => d.toLowerCase() === m[1].slice(0, 3).toLowerCase());
       if (wd >= 0) days.add(wd as Weekday);
-      // "Mon Meal" (a numbered meal whose title names no kind) reads "Covers meals, ..."
-      const meal = m[2].toLowerCase() === "meal" ? "meals" : m[2].toLowerCase();
+      // "Mon Meal" (a numbered meal whose title names no kind) reads "Covers meals, ..."; "Mon Lunch 2" (two lunches a day) reads as lunch
+      const title = m[2].toLowerCase().replace(/\s+\d+$/, "");
+      const meal = title === "meal" ? "meals" : title;
       if (!meals.includes(meal)) meals.push(meal);
     }
   }
