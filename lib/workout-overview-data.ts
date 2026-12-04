@@ -1,9 +1,11 @@
-import { getProgressionGoalsBatch } from "@/lib/progressions";
+import { getProgressionGoalsBatch, progressionKey } from "@/lib/progressions";
 import { findDemo, withPlatformDemos, type DemoRow } from "@/lib/exercise-demo";
 import { maxByLift, setWeightFor } from "@/lib/pct-of-max";
 import { loadPlatformDemos } from "@/lib/platform-demos";
 import { defaultTrackedFieldsFor, mapSetRow, SET_ROW_SELECT, trackedFieldsAfterRename, type TrackedField } from "@/lib/exercise-fields";
-import { PRIOR_SETS_SELECT, suggestedWeightsFromHistory } from "@/lib/suggested-weights";
+import { PRIOR_SETS_SELECT, ownRuleKeys, patternNamesById, setSuggestionsFromHistory } from "@/lib/suggested-weights";
+import type { SetSuggestion } from "@/lib/default-progression";
+import { loadLiftUnit } from "@/lib/lift-unit-server";
 import type { ExerciseSetTarget } from "@/lib/types";
 import { headersAbove, headersOfWorkouts } from "@/lib/section-headers";
 
@@ -40,6 +42,9 @@ export interface WorkoutOverviewData {
   // id — a grayed-out placeholder shown in the logging UI, never
   // auto-committed as a real value (see lib/set-suggestions.ts).
   suggestedWeightBySetId: Map<string, number | null>;
+  // Each set's whole suggestion from the one shared function (lib/suggested-weights.ts): weight, the default progression's goal reps, and last time. Start uses the goal reps
+  // for a fixed rep target (lib/default-progression.ts startingReps), so the workout starts with what the logger then shows.
+  suggestionBySetId: Map<string, SetSuggestion>;
   existingSession: { id: string; status: string } | null;
 }
 
@@ -66,7 +71,7 @@ export async function getWorkoutOverviewData(
           `
       id, title, notes, program_id, athlete_id,
       group_workout_exercises (
-        id, exercise_name, display_name, exercise_order, movement_pattern_id, tracked_fields, notes,
+        id, exercise_name, display_name, exercise_order, movement_pattern_id, progression_slot, tracked_fields, notes,
         group_workout_exercise_sets ( ${SET_ROW_SELECT} )
       ),
       workout_notes ( id, body, position )
@@ -264,15 +269,36 @@ export async function getWorkoutOverviewData(
 
   const goalByExerciseId = goalsBatch;
 
-  // The gray weight suggestion for each set: the SAME function the coach's builder uses (lib/suggested-weights.ts), so the two cannot disagree. It reads the history already fetched above.
-  const suggestedWeightBySetId = (await suggestedWeightsFromHistory(
+  // Each set's suggestion: the SAME function the client's workout screen and the coach's builder use (lib/suggested-weights.ts), with the same inputs (the client's unit, whether the
+  // exercise has its own progression rule, upper or lower body), so none of them can disagree. It reads the history already fetched above.
+  const [liftUnit, ruleKeys, patternNames] = await Promise.all([
+    loadLiftUnit(supabase, athleteId),
+    ownRuleKeys(supabase, workout.program_id as string | null, templateExercises.map((ex: any) => ex.exercise_name as string)),
+    patternNamesById(supabase, templateExercises.map((ex: any) => ex.movement_pattern_id as string | null)),
+  ]);
+  const slotById = new Map<string, string | null>(templateExercises.map((ex: any) => [ex.id as string, (ex.progression_slot as string | null) ?? null]));
+  const suggestionBySetId = await setSuggestionsFromHistory(
     supabase,
     exercises.map((ex) => ({
       exerciseName: ex.exerciseName,
-      sets: ex.sets.map((set) => ({ id: set.id, targetReps: set.targetReps, targetRpe: set.targetRpe, targetRir: set.targetRir, targetWeight: set.targetWeight })),
+      patternName: ex.movementPatternId ? patternNames.get(ex.movementPatternId) ?? null : null,
+      // rules belong to the program's exercise and its slot, never to a client's override name (as in getProgressionGoalsBatch)
+      ownRule: ruleKeys.has(progressionKey(templateNameById.get(ex.id) ?? ex.exerciseName, slotById.get(ex.id))),
+      sets: ex.sets.map((set) => ({
+        id: set.id,
+        targetReps: set.targetReps,
+        targetRpe: set.targetRpe,
+        targetRir: set.targetRir,
+        targetWeight: set.targetWeight,
+        targetPctMax: set.targetPctMax ?? null,
+        setOrder: set.setOrder,
+        setType: set.setType ?? null,
+      })),
     })),
-    (priorSetsResult.data ?? []) as any[]
-  )) as Map<string, number | null>;
+    (priorSetsResult.data ?? []) as any[],
+    { unit: liftUnit, excludeSessionId: existingSessionRow?.id ?? null }
+  );
+  const suggestedWeightBySetId = new Map<string, number | null>(Array.from(suggestionBySetId, ([id, s]) => [id, s.weight]));
 
   const headers = (await headersRead).get(workout.id) ?? [];
   const headerIds = new Set(headers.map((h) => h.id));
@@ -299,6 +325,7 @@ export async function getWorkoutOverviewData(
     videoUrlByExerciseId,
     goalByExerciseId,
     suggestedWeightBySetId,
+    suggestionBySetId,
     // A session left empty by a dropped connection (no exercises copied in)
     // isn't resumable — treat it as "not started" so Start fills it in.
     existingSession:

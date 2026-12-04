@@ -1,6 +1,7 @@
 "use client";
 
 import { loggableReps, loggableWeight } from "@/lib/set-value-limits";
+import { startingReps } from "@/lib/default-progression";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
@@ -20,13 +21,10 @@ interface TemplateExercise {
 }
 
 // target_reps is free text (ranges like "8-10", tags like "AMRAP") since a
-// coach can prescribe those — only coerce it into the numeric `reps` column
-// when it's a plain number; otherwise the athlete fills in what they did.
-function parseRepsTarget(text: string | null): number | null {
-  if (!text) return null;
-  const n = Number(text);
-  return Number.isFinite(n) ? Math.round(n) : null;
-}
+// coach can prescribe those — only a plain number is written into the numeric
+// `reps` column (or, when the default progression has a goal for the set, that
+// goal: lib/default-progression.ts startingReps); otherwise the athlete fills
+// in what they did.
 
 export function StartWorkoutButton({
   workoutId,
@@ -142,7 +140,7 @@ export function StartWorkoutButton({
         ? ex.sets.map((target) => ({
             set_order: target.setOrder,
             weight: loggableWeight(target.targetWeight),
-            reps: loggableReps(parseRepsTarget(target.targetReps)),
+            reps: loggableReps(startingReps(target.targetReps, target.goalReps)),
             // the coach's kind of set (AMRAP, back-off, drop, warm-up): the workout starts each set as it (start_workout_session, step 210)
             set_type: target.setType ?? "working",
           }))

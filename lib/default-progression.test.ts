@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 vi.mock("@/lib/supabase/client", () => ({ createBrowserClient: () => ({}) }));
 
-import { defaultProgressionGoal, isLowerBody, suggestForSet, type PastSet } from "@/lib/default-progression";
+import { defaultProgressionGoal, isLowerBody, startingReps, suggestForSet, type PastSet } from "@/lib/default-progression";
 import { repTargetRange, repTargetValue } from "@/lib/rep-target";
 import { setSuggestionsFromHistory, suggestedWeightsFromHistory } from "@/lib/suggested-weights";
 import { kgToLb } from "@/lib/units";
@@ -175,6 +175,43 @@ describe("one function for the client's logger and the coach's builder", () => {
     const route = read("app/api/coach/day-logged/route.ts");
     expect(route).toContain("ownRule: ruleKeys.has(progressionKey(ex.exercise_name, ex.progression_slot)),");
     expect(route).toContain("{ unit }");
+  });
+});
+
+describe("Start writes the goal reps for a fixed rep target", () => {
+  it("target 8, a set missed with 6 last time: it starts at 7; with no goal the target as before; a range, AMRAP or nothing is left empty", () => {
+    expect(startingReps("8", 7)).toBe(7);
+    expect(startingReps("8", null)).toBe(8);
+    expect(startingReps("8", undefined)).toBe(8);
+    expect(startingReps("8-12", 9)).toBeNull();
+    expect(startingReps("AMRAP", 5)).toBeNull();
+    expect(startingReps(null, 7)).toBeNull();
+  });
+  it("the pre-fill and the logger use the same goal: one function", async () => {
+    const db = { from: () => ({ select: () => ({ in: async () => ({ data: [0, 1].map((o) => ({ group_workout_exercise_id: "t1", set_order: o, target_reps: "8", target_rpe: null, target_rir: null })) }) }) }) };
+    const rows = [
+      [0, 8],
+      [1, 6],
+    ].map(([o, reps]) => ({
+      weight: 135, reps, rpe: null, rir: null, set_order: o, set_type: "working", completed_at: `2026-11-20T10:0${o}:00Z`,
+      session_exercises: { exercise_name: "Bench Press", group_workout_exercise_id: "t1", session_id: "old" },
+    }));
+    const ex = { exerciseName: "Bench Press", sets: [0, 1].map((o) => ({ id: `s${o}`, targetReps: "8", targetRpe: null, targetRir: null, targetWeight: null, setOrder: o })) };
+    const out = await setSuggestionsFromHistory(db, [ex], rows);
+    expect(out.get("s1")).toEqual({ weight: 135, reps: 7, last: { weight: 135, reps: 6 } });
+    expect(startingReps("8", out.get("s1")?.reps)).toBe(7);
+    expect(startingReps("8", out.get("s0")?.reps)).toBe(8);
+  });
+  it("is wired: the overview works the goal out with the client's unit and the rule check, the view hands it to Start, Start writes it", () => {
+    const data = read("lib/workout-overview-data.ts");
+    expect(data).toContain("await setSuggestionsFromHistory(");
+    expect(data).toContain("loadLiftUnit(supabase, athleteId)");
+    expect(data).toContain("ownRule: ruleKeys.has(progressionKey(templateNameById.get(ex.id) ?? ex.exerciseName, slotById.get(ex.id))),");
+    expect(data).not.toContain("suggestedWeightsFromHistory");
+    expect(read("components/logging/workout-overview-view.tsx")).toContain("goalReps: suggestionBySetId.get(s.id)?.reps ?? null");
+    const start = read("components/logging/start-workout-button.tsx");
+    expect(start).toContain("reps: loggableReps(startingReps(target.targetReps, target.goalReps)),");
+    expect(start).not.toContain("parseRepsTarget");
   });
 });
 

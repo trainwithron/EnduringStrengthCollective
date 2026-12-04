@@ -55,8 +55,10 @@ describe("the gray suggestion is the logger's, not a copy", () => {
   it("the client's workout screen and the coach's builder route both call that one function, with the same history read", () => {
     const logger = read("lib/workout-overview-data.ts");
     const route = read("app/api/coach/day-logged/route.ts");
+    // the builder takes the weights alone; the client's screen takes the whole suggestion (goal reps too): both from setSuggestionsFromHistory
+    expect(route).toContain("suggestedWeightsFromHistory(");
+    expect(logger).toContain("setSuggestionsFromHistory(");
     for (const src of [logger, route]) {
-      expect(src).toContain("suggestedWeightsFromHistory(");
       expect(src).toContain("PRIOR_SETS_SELECT");
       expect(src).not.toContain("findCorrelatingWeightSuggestion");
       expect(src).not.toContain("resolveWeightSuggestion");

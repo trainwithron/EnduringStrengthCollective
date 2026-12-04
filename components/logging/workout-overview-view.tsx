@@ -43,7 +43,7 @@ export async function WorkoutOverviewView({
   // Home's "Start workout" (audit C8): the Start below runs by itself as the page opens.
   autoStart?: boolean;
 }) {
-  const { workout, exercises, dayNotes, headersByExerciseId, lastTimeByExercise, videoUrlByExerciseId, goalByExerciseId, existingSession } =
+  const { workout, exercises, dayNotes, headersByExerciseId, lastTimeByExercise, videoUrlByExerciseId, goalByExerciseId, suggestionBySetId, existingSession } =
     data;
 
   // Coach logging a session on a client's behalf sees no tab bar (they
@@ -132,7 +132,8 @@ export async function WorkoutOverviewView({
               exerciseOrder: ex.exerciseOrder,
               movementPatternId: ex.movementPatternId,
               trackedFields: ex.trackedFields,
-              sets: ex.sets,
+              // the default progression's goal reps (the same function the logger uses): a fixed rep target starts at the goal
+              sets: ex.sets.map((s) => ({ ...s, goalReps: suggestionBySetId.get(s.id)?.reps ?? null })),
             }))}
           />
         )}

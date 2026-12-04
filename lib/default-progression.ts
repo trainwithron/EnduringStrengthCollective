@@ -118,6 +118,15 @@ export function defaultProgressionGoal(
   return { weight: base, reps: Math.min(lastReps + 1, range.high), last, status: "hold" };
 }
 
+// The reps a set starts with when the workout starts. Only a fixed rep target ("8") is written in, as before (a range, "10+" or AMRAP is left for the person to fill in, and its reps
+// box shows the goal in grey). When the default progression has a goal for the set, that goal is written in place of the target: target 8, 6 done last time, it starts at 7.
+export function startingReps(targetReps: string | null | undefined, goalReps: number | null | undefined): number | null {
+  if (!targetReps) return null;
+  const n = Number(targetReps);
+  if (!Number.isFinite(n)) return null;
+  return goalReps != null && Number.isFinite(goalReps) ? Math.round(goalReps) : Math.round(n);
+}
+
 export interface SuggestionSet extends GoalSet {
   targetWeight: number | null;
   // a set prescribed as a percent of max: the percent decides its weight, never the default progression
