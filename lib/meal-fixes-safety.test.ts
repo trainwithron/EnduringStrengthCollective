@@ -307,16 +307,17 @@ const PHRASES: Row[] = [
   // LOW: an answer naming which group
   R("just peanuts", { a: ["peanut"] }),
   N("peanuts fine"),
-  // a list after a LIKE lead carries the like; a bare food with no lead is out in the note, a favorite in the split, not understood in the retry
+  // a list after a LIKE lead carries the like; a bare food with no lead makes no rule (note and retry), a favorite in the split
   R("no dairy, more chicken, rice", { a: ["dairy"], l: ["chicken", "rice"], split: { restrictions: "no dairy", favorites: "chicken, rice" } }),
   R("more chicken, rice, no fish", { a: ["fish"], l: ["chicken", "rice"], split: { restrictions: "no fish", favorites: "chicken, rice" } }),
   R("no fish, more chicken", { a: ["fish"], l: ["chicken"], split: { restrictions: "no fish", favorites: "chicken" } }),
   F("likes chicken and rice", { l: ["chicken", "rice"] }),
   F("loves salmon, tuna", { l: ["salmon", "tuna"] }),
-  F("rice", { d: ["rice"], retry: { ok: false } }),
-  F("salmon", { a: ["fish"], retry: { ok: false } }),
-  F("steak and sweet potato", { d: ["steak", "sweet potato"], retry: { ok: false } }),
-  F("more chicken, fine with eggs, rice", { d: ["rice"], l: ["chicken"], retry: { d: [], l: ["chicken"] } }),
+  // (live audit Dec 4, M3: a food named with no avoid wording makes no rule in the coach's note either; the note still reaches the AI as context)
+  F("rice", { retry: { ok: false } }),
+  F("salmon", { retry: { ok: false } }),
+  F("steak and sweet potato", { retry: { ok: false } }),
+  F("more chicken, fine with eggs, rice", { l: ["chicken"] }),
   // an allergen GROUP named on its own is a restriction on every path (the retry included); everyday foods keep their bare meaning
   R("shellfish", { a: ["shellfish"] }),
   { ...R("Peanuts!", { a: ["peanut"] }), splitAs: "Peanuts" },
@@ -326,9 +327,9 @@ const PHRASES: Row[] = [
   R("crustaceans", { a: ["shellfish"] }),
   R("Soy", { a: ["soy"] }),
   R("nuts and dairy", { a: ["dairy", "peanut", "tree nut"] }),
-  F("eggs", { a: ["egg"], retry: { ok: false } }),
-  F("chicken, rice, eggs", { a: ["egg"], d: ["chicken", "rice"], retry: { ok: false } }),
-  F("peanut butter", { a: ["peanut"], retry: { ok: false } }),
+  F("eggs", { retry: { ok: false } }),
+  F("chicken, rice, eggs", { retry: { ok: false } }),
+  F("peanut butter", { retry: { ok: false } }),
   F("loves peanut butter", { l: ["peanut butter"] }),
   // in a list of liked foods it stays a like
   F("more chicken, nuts", { l: ["chicken", "nuts"] }),

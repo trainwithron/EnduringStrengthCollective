@@ -116,7 +116,8 @@ export const SAFE_PHRASES: Partial<Record<AllergenKey, string[]>> = {
     "roll up", "roll ups", "rice paper roll",
     "buckwheat groat porridge", "buckwheat groat", "kasha groat", "kasha", "zucchini noodle", "zoodle", "veggie noodle", "vegetable noodle", "kelp noodle", "shirataki noodle",
     "sweet potato noodle", "squash noodle",
-    "feta crumble", "cheese crumble", "goat cheese crumble", "bacon crumble", "tofu crumble", "tempeh crumble", "sausage crumble", "beef crumble",
+    "feta crumble", "cheese crumble", "goat cheese crumble", "bacon crumble", "tofu crumble", "tempeh crumble",
+    // (beef and other ground-meat crumbles: plainGroundMeatCrumbles, which also reads the whole text; sausage crumbles are no safe phrase, live audit Dec 4 M1)
     // (the verb is read only on a food that is not gluten: rewriteGluten; "Crumble it in" and "Peach crumble the size of a fist" stay crumbles)
     "crumble tofu", "crumble tempeh", "crumble feta", "crumble cheese", "crumble bacon",
     "rice porridge", "quinoa porridge", "millet porridge", "buckwheat porridge", "amaranth porridge", "chia porridge", "corn porridge", "cream of rice",
@@ -606,6 +607,24 @@ function sameOatFood(own: string): boolean {
   return true;
 }
 
+// Live audit Dec 4, M1: the USDA ground-meat records read "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned", and "crumbles" is a gluten word (a crumble
+// topping). It is meat there, so it is taken off ONLY when the same text names ground meat of one plain kind (beef, turkey, pork, chicken, bison), has nothing that makes it
+// another food (sausage, a meatless or veggie product, bread, cookie or cake, breading, a sauce, a seasoning) and no other gluten word. `whole` is the full text the exclusions
+// are read in (the whole line, or the whole matched record), so a word one part or a label left out still counts. Block-first: anything else keeps its crumbles.
+// ground meat: "ground" in the same part, or the meat word right before the crumbles ("beef crumbles", "turkey crumbles")
+const PLAIN_GROUND_MEAT = /\bground\b|\b(?:beef|turkey|pork|chicken|bison) crumbles?\b/;
+const PLAIN_MEAT_KIND = /\b(?:beef|turkey|pork|chicken|bison)\b/;
+const NOT_PLAIN_MEAT =
+  /\b(?:sausages?|chorizo|meatless|meat free|meatfree|veggie|veggies|vegetables?|vegetarian|vegan|plant|plants|soy|soya|tofu|tempeh|seitan|textured|imitation|substitutes?|analog|alternative|beyond|impossible|boca|morningstar|gardein|quorn|lightlife|breaded|breading|batter|battered|coated|crusted|sauces?|gravy|glaze|glazed|teriyaki|bbq|barbecue|bread|breads|cookies?|cakes?|crumbs?|breadcrumbs?|toppings?|streusel|cobblers?|crisps?|desserts?|seasoned|seasonings?|marinated|marinade|stuffing|stuffed|meatballs?|patty|patties|burgers?|loaf|filler|fillers|rusk|apple|berry|berries|fruit|oat|oats)\b/;
+function plainGroundMeatCrumbles(text: string, whole: string): string {
+  if (!/\bcrumbles?\b/.test(text)) return text;
+  const all = normalizeText(whole);
+  if (!PLAIN_GROUND_MEAT.test(text) || !PLAIN_MEAT_KIND.test(text) || NOT_PLAIN_MEAT.test(all)) return text;
+  const withoutAll = all.replace(/\bcrumbles?\b/g, " ");
+  if (partHits(withoutAll, ALLERGEN_TERMS[GLUTEN]).length > 0) return text;
+  return text.replace(/\bcrumbles?\b/g, " ");
+}
+
 // Every gluten word in the text, or only the first.
 function glutenWords(text: string, all: boolean): string[] {
   const found: string[] = [];
@@ -624,7 +643,7 @@ function glutenWords(text: string, all: boolean): string[] {
     const joined = ["and", "with", "plus", "&", "+", "topped", "served", "on", "over"].includes(p.sep);
     if (!p.food && !(p.descriptorOnly && (joined || !parts.slice(0, i).some((q) => q.food)))) continue;
     const terms = GF_FLOUR.test(p.text) ? ALLERGEN_TERMS[GLUTEN].filter((t) => !GLUTEN_DISH_WORDS.has(t)) : ALLERGEN_TERMS[GLUTEN];
-    const stripped = stripPhrases(p.text, safe);
+    const stripped = plainGroundMeatCrumbles(stripPhrases(p.text, safe), own);
     // A gluten food after "no" or "without" ("Burger, no bun") still counts, as on master: reading "no X" as absent kept leaking ("no bun, with lettuce, your call", "no bread,
     // with saltines"), so the whole reading was removed (Nov 30). Those few safe lines are blocked on purpose.
     let hits = partHits(stripped, terms);
@@ -660,7 +679,7 @@ function glutenWords(text: string, all: boolean): string[] {
     }
   }
   if (matched) {
-    const m = stripPhrases(matchedForGluten(matched, covered), safe);
+    const m = plainGroundMeatCrumbles(stripPhrases(matchedForGluten(matched, covered), safe), matched);
     for (const h of partHits(m, ALLERGEN_TERMS[GLUTEN])) {
       found.push(h.word);
       if (!all) return found;
