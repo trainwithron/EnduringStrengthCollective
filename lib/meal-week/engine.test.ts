@@ -59,7 +59,7 @@ const MEAL = {
   B1gf: { key: "B1", slot: "breakfast", name: "Yogurt Bowl", ingredients: ["Greek Yogurt: 300g", "Blueberries: 150g", "Almonds: 25g", "Whey Protein: 15g"], batch: [], flavour: "" },
   L1: { key: "L1", slot: "lunch", name: "Lemon-Herb Chicken & Rice", ingredients: ["Chicken Breast (raw): 170g", "Jasmine Rice (dry): 90g", "Broccoli: 100g", "Olive Oil: 10g"], batch: [0, 1, 2], flavour: "lemon-herb" },
   D1: { key: "D1", slot: "dinner", name: "Salmon & Sweet Potato", ingredients: ["Salmon (raw): 170g", "Sweet Potato (raw): 250g", "Broccoli: 100g"], batch: [0, 1, 2], flavour: "garlic" },
-  D2: { key: "D2", slot: "dinner", name: "Turkey Potato Skillet", ingredients: ["Ground Turkey (raw): 170g", "Potato (raw): 250g", "Green Beans: 100g", "Olive Oil: 8g"], batch: [0, 1, 2], flavour: "taco" },
+  D2: { key: "D2", slot: "dinner", name: "Turkey Potato Skillet", ingredients: ["Ground Turkey (raw): 170g", "Potato (raw): 250g", "Green Beans: 100g", "Olive Oil: 15g"], batch: [0, 1, 2], flavour: "taco" },
   S1: { key: "S1", slot: "snack", name: "Yogurt & Almonds", ingredients: ["Greek Yogurt: 200g", "Almonds: 20g", "Apple: 100g"], batch: [], flavour: "" },
   TOAST: { key: "B1", slot: "breakfast", name: "Eggs on Toast", ingredients: ["Eggs: 150g", "Whole Wheat Bread: 80g", "Apple: 150g"], batch: [], flavour: "" },
 };
@@ -240,7 +240,9 @@ describe("the week call finishes (Dec 2: a live week was cut off at its token li
     const long = await buildWeek(INPUT, deps([weekAnswer(meals)]).d);
     const short = await buildWeek(INPUT, deps([compactWeek(meals)]).d);
     expect(short.draft.days.map((d) => d.slots.map((s) => s.mealKey))).toEqual(long.draft.days.map((d) => d.slots.map((s) => s.mealKey)));
-    expect(short.draft.prep.bases).toEqual({ proteins: ["Chicken breast", "Salmon"], carbs: ["Jasmine rice", "Sweet potato"] });
+    // the bases as the week really has them, most used first (D2 is turkey and potato: Dec 4 audit, L4)
+    expect(short.draft.prep.bases).toEqual(long.draft.prep.bases);
+    expect(short.draft.prep.bases).toEqual({ proteins: ["Chicken breast", "Salmon", "Ground turkey"], carbs: ["Jasmine rice", "Sweet potato", "Potato"] });
     expect(short.draft.prep.flavours).toEqual(["lemon-herb", "garlic"]);
   });
 

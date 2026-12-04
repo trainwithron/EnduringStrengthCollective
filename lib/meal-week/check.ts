@@ -14,7 +14,9 @@ import type { MealLine } from "@/lib/meal-line";
 import type { MealCheck, PrepInfo, WeekOption, WeekPrepSettings } from "./types";
 import { flavourLabel, type RawWeekMeal } from "./prompt";
 import { specKcal } from "./days";
-import { prepPartsOf } from "./prep";
+import { prepPartsOf, withCookedVeg } from "./prep";
+import { weekCapProblem } from "./caps";
+export { WEEK_CAPS, weekCapOf, weekCapProblem } from "./caps";
 import { foodNameOf } from "./fresh";
 
 export const SLOT_KCAL_TOLERANCE = 0.4;
@@ -128,7 +130,75 @@ export function nameProblem(name: string, lines: string[]): string | null {
     const m = inName.exec(name);
     if (m && !foods.some((f) => inLine.test(f))) return `Its name says "${m[0].toLowerCase()}" but none of its lines has it.`;
   }
+  const whole = lines.map((l) => l.replace(/<[^>]+>/g, "").toLowerCase());
+  for (const [inName, inLine] of NAME_DISHES) {
+    const m = inName.exec(name);
+    if (m && !whole.some((l) => inLine.test(l))) return `Its name says "${m[0].toLowerCase()}" but its lines don't make one.`;
+  }
   return null;
+}
+
+// The dishes a meal's NAME may promise, each with what its lines must have to be that dish (Dec 4 audit: "Peanut Tofu Scramble Bowl" was baked tofu cubes). Read on the
+// whole line, its notes included ("Firm Tofu (crumbled)").
+const NAME_DISHES: [RegExp, RegExp][] = [
+  [/\bscramble[ds]?\b/i, /\beggs?\b|egg whites?|liquid egg|scrambled|crumbled/],
+  [/\b(?:omel(?:et|ette)s?|frittatas?)\b/i, /\beggs?\b|egg whites?|liquid egg/],
+  [/\bparfaits?\b/i, /yogh?urt|skyr/],
+  [/\b(?:oatmeal|overnight oats|porridge)\b/i, /\boats?\b|oatmeal|porridge/],
+  [/\bsandwich(?:es)?\b/i, /bread|\brolls?\b|\bbuns?\b|bagel|toast|pita|ciabatta|english muffin|baguette/],
+  [/\bwraps?\b/i, /tortilla|\bwraps?\b|lavash|lettuce|collard|pita/],
+  [/\btacos?\b/i, /tortilla|taco shells?|lettuce|\bwraps?\b/],
+];
+
+// ---- keto (Dec 4 audit: a keto week came to 60 g of carbs a day against 30) ------------------------------------------------------------------------------------------
+// A keto meal keeps to its share of the day's carbs: one more than a quarter (plus 3 g) over its slot's carbs is rewritten. The day itself never goes past its target + 10 g
+// (portions.ts).
+export const isKeto = (diet: string | undefined): boolean => diet === "keto";
+export function ketoProblem(carbsG: number, slotCarbs: number): string | null {
+  return carbsG > slotCarbs * 1.25 + 3 ? `It has ${Math.round(carbsG)} g of carbs; on keto this meal keeps to about ${Math.max(1, Math.round(slotCarbs))} g.` : null;
+}
+
+// ---- the same protein all day (Dec 4 audit: tofu at breakfast, lunch, dinner and snack, about 530 g a day) -------------------------------------------------------------
+const MAIN_PROTEINS = ["tofu", "tempeh", "seitan", "chicken", "turkey", "beef", "steak", "pork", "salmon", "tuna", "shrimp", "cod", "tilapia", "egg", "cottage cheese", "greek yogurt", "lentil"];
+const MAIN_PROTEIN_RES = MAIN_PROTEINS.map((p) => [p, new RegExp(`\\b${p}s?\\b`)] as const);
+const mainProteinOf = (ingredients: string[]): string | null => {
+  for (const l of ingredients) {
+    const f = lineFood(l);
+    const hit = MAIN_PROTEIN_RES.find(([, re]) => re.test(f));
+    if (hit) return hit[0];
+  }
+  return null;
+};
+export const MAX_SAME_PROTEIN_A_DAY = 3;
+const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+// The meals to rewrite so no day has the same main protein in more than 3 of its meals: the snack first, then the breakfast (the lunches and dinners keep the base). By key,
+// with the reason. `fixed` meals (locked) count but are never chosen.
+export function dayProteinProblems(
+  meals: { key: string; slot: MealSlot; ingredients: string[] }[],
+  days: Partial<Record<number, Record<string, string>>>,
+  fixed: Set<string> = new Set()
+): Map<string, string> {
+  const out = new Map<string, string>();
+  const byKey = new Map(meals.map((m) => [m.key, m]));
+  const order: MealSlot[] = ["snack", "breakfast", "any", "lunch", "dinner"];
+  for (const [wd, slots] of Object.entries(days)) {
+    const keys = Object.values(slots ?? {}).filter((k) => byKey.has(k));
+    const uses = new Map<string, string[]>();
+    for (const k of keys) {
+      const p = mainProteinOf(byKey.get(k)!.ingredients);
+      if (p) uses.set(p, [...(uses.get(p) ?? []), k]);
+    }
+    for (const [p, ks] of uses) {
+      let over = ks.filter((k) => !out.has(k)).length - MAX_SAME_PROTEIN_A_DAY;
+      const pick = [...new Set(ks)].filter((k) => !fixed.has(k) && !out.has(k)).sort((a, b) => order.indexOf(byKey.get(a)!.slot) - order.indexOf(byKey.get(b)!.slot));
+      for (const k of pick) {
+        if (over <= 0) break;
+        out.set(k, `${p.charAt(0).toUpperCase()}${p.slice(1)} is in ${MAX_SAME_PROTEIN_A_DAY} other meals on ${DAY_SHORT[Number(wd)]}; use a different protein in this ${byKey.get(k)!.slot}.`);
+        over -= ks.filter((x) => x === k).length;
+      }
+    }
+  }
+  return out;
 }
 
 // A vegetable serving: about a cup (75-150 g). A lunch or dinner with less than 60 g of vegetables in all (a garnish) fails.
@@ -182,7 +252,8 @@ export function checkVerified(
   spec: Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget"> & { slot?: MealSlot },
   rules: FoodRules | null,
   youth = false,
-  needVeg = false
+  needVeg = false,
+  keto = false
 ): { ok: true; option: VerifiedMealOption; capped: boolean } | { ok: false; reason: string } {
   if (youth) {
     v = youthNamed(v);
@@ -206,6 +277,12 @@ export function checkVerified(
   if (capped.unreadable) return { ok: false, reason: "An amount in it couldn't be read safely." };
   const after = ruleProblem(capped.option, rules);
   if (after) return { ok: false, reason: `It broke the client's food rules: ${after}.` };
+  const sitting = weekCapProblem(capped.option.ingredients, slot);
+  if (sitting) return { ok: false, reason: sitting };
+  if (keto) {
+    const k = ketoProblem(capped.option.totalCarbs, spec.carbsTarget);
+    if (k) return { ok: false, reason: k };
+  }
   const target = specKcal(spec);
   const kcal = capped.option.totalKcal;
   if (target > 0 && Math.abs(kcal - target) / target > SLOT_KCAL_TOLERANCE) {
@@ -216,10 +293,13 @@ export function checkVerified(
 }
 
 // A checked AI meal as a week option: its verified lines (plain text), real macros, the lines the checks read, and its prep parts.
-export function weekOptionFromVerified(v: VerifiedMealOption, raw: RawWeekMeal, week: WeekPrepSettings): WeekOption {
+// `slot`: the slot it is designed for (a lunch's or dinner's vegetables are cooked ahead with its batch: prep.ts withCookedVeg).
+export function weekOptionFromVerified(v: VerifiedMealOption, raw: RawWeekMeal, week: WeekPrepSettings, slot: MealSlot = raw.slot): WeekOption {
   const macros = { proteinG: Math.round(v.totalProtein), carbsG: Math.round(v.totalCarbs), fatG: Math.round(v.totalFat), calories: Math.round(v.totalKcal) };
   const lines: MealLine[] = v.ingredients.map((l) => ({ name: l.matchedDescription ?? l.name ?? l.rawLine, label: l.rawLine, grams: l.grams, ...(l.matchedDescription ? { matched: l.matchedDescription } : {}) }));
-  const parts = prepPartsOf(v.ingredients.map((l) => ({ rawLine: l.rawLine, grams: l.grams })), raw.batch, flavourLabel(raw.flavour, week.flavours));
+  // a "More variety" week cooks nothing ahead: every line is eaten fresh (Commander, Dec 4)
+  const batchIdx = week.style === "prep" ? withCookedVeg(v.ingredients, raw.batch, slot) : [];
+  const parts = prepPartsOf(v.ingredients.map((l) => ({ rawLine: l.rawLine, grams: l.grams })), batchIdx, flavourLabel(raw.flavour, week.flavours));
   const prep: PrepInfo = { mealKey: raw.key, cookDay: week.cookDays[0] ?? 0, batch: parts.batch, fresh: parts.fresh, week };
   return {
     recipeId: `ai-week-${week.weekId}-${raw.key}`,
@@ -244,7 +324,8 @@ export async function checkRawMeals(
   rules: FoodRules | null,
   week: WeekPrepSettings,
   youth = false,
-  needVeg = false
+  needVeg = false,
+  keto = false
 ): Promise<Map<string, CheckOutcome>> {
   const out = new Map<string, CheckOutcome>();
   if (raws.length === 0) return out;
@@ -261,12 +342,13 @@ export async function checkRawMeals(
       out.set(r.key, { ok: false, reason: "Its foods couldn't be checked against real food data." });
       return;
     }
-    const c = checkVerified(v, r, specFor(r), rules, youth, needVeg);
+    const spec = specFor(r);
+    const c = checkVerified(v, r, spec, rules, youth, needVeg, keto);
     if (!c.ok) {
       out.set(r.key, c);
       return;
     }
-    out.set(r.key, { ok: true, option: weekOptionFromVerified(c.option, r, week), check: { verified: true, rulesOk: true, portionsCapped: c.capped, rewritten: false, fallback: false } });
+    out.set(r.key, { ok: true, option: weekOptionFromVerified(c.option, r, week, r.slot === "any" ? (spec.slot ?? "any") : r.slot), check: { verified: true, rulesOk: true, portionsCapped: c.capped, rewritten: false, fallback: false } });
   });
   return out;
 }

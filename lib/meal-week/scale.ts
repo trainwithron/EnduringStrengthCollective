@@ -5,6 +5,8 @@ import { aiPortionCapOf, lineWithGrams } from "@/lib/meal-option-portions";
 import { choiceFromOption } from "@/lib/library-meal-plan";
 import { scaleChoice } from "@/lib/plan-scaling";
 import type { MealLine } from "@/lib/meal-line";
+import type { MealSlot } from "@/lib/meal-engine";
+import { weekCapOf } from "./caps";
 import type { PrepInfo, WeekOption } from "./types";
 import { freshItemsOf } from "./fresh";
 
@@ -36,15 +38,23 @@ export function optionTotals(o: WeekOption): OptionTotals {
 // Grams to 5 g, or to 1 g under 20 g.
 export const roundGrams = (g: number): number => (g < 20 ? Math.max(1, Math.round(g)) : Math.round(g / 5) * 5);
 
-// The furthest this meal may be scaled up: no AI line past its one-sitting cap.
-export function maxScaleOf(o: WeekOption): number {
-  let max = MAX_SCALE;
+// A day that cannot land with the usual portions may take an AI meal further, up to this, still within every line's one-sitting cap (Dec 4 audit: a teenager's 2,600-calorie,
+// 330 g-carb week landed no day, and the week collapsed to one menu instead).
+export const STRETCH_SCALE = 1.8;
+
+// The furthest this meal may be scaled up: no AI line past its one-sitting cap (the library's caps, and the planner's own at this slot: caps.ts). `limit`: MAX_SCALE, or
+// STRETCH_SCALE for an AI meal on a day that cannot land otherwise (a library or coach meal keeps MAX_SCALE).
+export function maxScaleOf(o: WeekOption, slot?: MealSlot, limit: number = MAX_SCALE): number {
+  const top = (o.aiLines?.length ?? 0) > 0 ? limit : MAX_SCALE;
+  let max = top;
   for (const l of o.aiLines ?? []) {
     if (l.grams === null || l.grams <= 0 || l.fdcId === null) continue;
     const cap = aiPortionCapOf({ rawLine: l.rawLine, name: l.name });
     if (cap) max = Math.min(max, cap.max / l.grams);
+    const sitting = weekCapOf(l.rawLine, slot);
+    if (sitting) max = Math.min(max, sitting.max / l.grams);
   }
-  return Math.max(MIN_SCALE, Math.min(MAX_SCALE, max));
+  return Math.max(MIN_SCALE, Math.min(top, max));
 }
 
 // Whether the meal can be scaled at all (an AI meal with its lines, or a library or coach meal with structured lines).

@@ -174,7 +174,9 @@ export interface WeekDay {
   // specId: the day's slot this meal fills ("1", "2", ..., "snack": lib/meal-engine.ts buildMealSpecs), so a slot that could not be filled never shifts the others.
   slots: { mealKey: string; scale: number; specId?: string }[];
   totals: DayTotals;
-  withinTolerance: boolean; // calories and protein both within 5%
+  withinTolerance: boolean; // calories and protein both within 5% (and a keto day no more than 10 g over its carbs)
+  // carbs or fat more than 25% from the day's target (the goal is 15%), named in the coach's notes (Dec 4 audit)
+  offMacros?: ("carbs" | "fat")[];
 }
 
 export interface WeekDraft {
