@@ -42,7 +42,7 @@ const SHELLFISH_SAME: Record<string, string[]> = {
   crabs: ["crab"], lobsters: ["lobster"], scallops: ["scallop"], mussels: ["mussel"], clams: ["clam"], oysters: ["oyster"],
 };
 // Who the note is about ("I'm", "she is", "client has"), before what they avoid or like: taken off so "she's allergic to shellfish" reads like "allergic to shellfish".
-const SUBJECT = /^(?:i'?m|i am|i have|i|he'?s|he is|he has|he|she'?s|she is|she has|she|they'?re|they are|they have|they|the client is|the client has|client is|client has|has(?: an?)?|is)\s+/;
+const SUBJECT = /^(?:to be honest|honestly|tbh|fyi|btw|also|note|just so you know|(?:my|our|the|his|her|their) (?:client|athlete|daughter|son|kid|child|boy|girl|wife|husband|partner)(?:'s| is| has)?|i'?m|i am|i have|i|he'?s|he is|he has|he|she'?s|she is|she has|she|they'?re|they are|they have|they|the client is|the client has|client is|client has|has(?: an?)?|is)\s+/;
 // The words that say a food is OUT, at the start of a piece. "to" in front is taken too ("needs to avoid shellfish", "prefers to skip red meat").
 const LEAD = new RegExp(
   "^(?:to\\s+)?(?:" +
@@ -103,8 +103,19 @@ const NOT_FOOD =
   /^(?:time|money|budget|kitchen|stove|oven|microwave|fridge|freezer|cooking|cook|prep|prepping|meal prep|days?|mornings?|evenings?|nights?|weekends?|weekdays?|(?:mon|tues|wednes|thurs|fri|satur|sun)days?|breakfasts?|lunch(?:es)?|dinners?|suppers?|snacks?|snacking|meals?|appetite|energy|sleep|training|practice|games?|school|work|gym|idea|clue|issues?|problems?|preferences?|season|else|smoking|vaping|tobacco|simple|job|dieting|weigh\w*|carbs|carbohydrates|calories|macros)\b/;
 // Any word that says a food is out, ANYWHERE in a piece ("has to avoid peanuts", "dairy makes her sick", "epipen for peanuts", "dairy-free"). A piece with one is never filed as a
 // like. "free range" is not one.
-const NEG_CUE =
+// What a food DOES to the client ("eggs give her hives", "swells up from shrimp", "throws up after eggs"): the food is out (an allergen food is that allergy, any other food a
+// dislike), and the sentence is never eating context (Assistant last check of Part 2).
+const REACTION =
+  /\b(?:hives|rash(?:es)?|swell\w*|swollen|throws? up|threw up|throwing up|vomit\w*|itch\w*|reactions?|reacts?|reacted|breaks? out|broke out|breaking out|sick|ill|bloat\w*|cramp\w*|diarrh\w*|stomach\w*|epi ?pens?|anaphyla\w*)\b/;
+const NEG_CUE_WORDS =
   /\b(?:no|not|never|without|avoid\w*|skip\w*|can'?t|cannot|cant|don'?t|dont|doesn'?t|doesnt|won'?t|allerg\w*|anaphyla\w*|epi ?pens?|intoleran\w*|tolerat\w*|sensitiv\w*|sick|stays? away|steers? clear|except|other than|apart from|besides|cuts? out|limit\w*|hates?|hated|dislikes?|celiac|coeliac|upsets?|problems?|reacts?|reaction|off limits|off the table|gave up|gives? up|giving up|given up|refus\w*|quit\w*|isn'?t|aren'?t|zero|0|none|(?:anything|everything|all|whatever) but)\b|[a-z] free\b(?! range)/;
+const NEG_CUE = new RegExp(`${NEG_CUE_WORDS.source}|${REACTION.source}`);
+// The food in a reaction piece: the reaction, how often, and the words around them taken off ("hives from eggs every time" -> "eggs").
+const REACTION_G = new RegExp(REACTION.source, "g");
+const FREQUENCY_G = new RegExp(FREQUENCY.source, "g");
+const REACTION_GLUE =
+  /\b(?:gives?|gave|giving|makes?|made|making|gets?|got|getting|causes?|caused|from|after|with|when|whenever|eating|eats?|ate|her|him|them|me|us|she|he|they|i|it|up|out|in|on|a|an|the|bad|badly|really|very|always|sometimes|times?|mornings?|nights?|days?|weeks?|throat|skin|face|lips|mouth)\b/g;
+const reactionFood = (frag: string): string => frag.replace(FREQUENCY_G, " ").replace(REACTION_G, " ").replace(REACTION_GLUE, " ").replace(/\s+/g, " ").trim();
 // "except", "other than", "but not", "anything but": what comes after names foods that are out.
 const EXCEPT = /\b(?:except(?: for)?|other than|apart from|besides|but not|(?:anything|everything|all|whatever) but)\b/;
 // The words that NAME an allergen group (not one food in it), found anywhere in a longer piece ("keep it dairy", "dairy is a problem").
@@ -158,7 +169,10 @@ export interface RequestPiece {
 export function requestPieces(text: string | null | undefined): RequestPiece[] {
   const out: RequestPiece[] = [];
   for (const sentence of (text ?? "").replace(KEEP_OUT, "no $1").replace(LABEL_OUT, "no $1").split(/[;.!\n]/)) {
-    const positive = POSITIVE.test(sentence.toLowerCase()) || FREQUENCY.test(sentence.toLowerCase());
+    // Eating context is read per comma piece ("eggs, eats chicken every day": the eggs are named on their own), and never in a sentence that says a food is out or what one does
+    // to the client ("eggs most days give her hives", "eats eggs every morning, no shellfish") (Assistant last check of Part 2).
+    const outInSentence = NEG_CUE.test(sentence.toLowerCase());
+    const positiveOf = (piece: string) => !outInSentence && (POSITIVE.test(piece.toLowerCase()) || FREQUENCY.test(piece.toLowerCase()));
     const start = out.length;
     let carry: "out" | "like" | null = null;
     for (const raw of sentence.split(",")) {
@@ -184,7 +198,7 @@ export function requestPieces(text: string | null | undefined): RequestPiece[] {
       }
       out.push({ text: piece, carried: carry === "out", carriedLike: carry === "like", restricts: carry === "out" });
     }
-    for (let k = start; k < out.length; k++) out[k].positive = positive;
+    for (let k = start; k < out.length; k++) out[k].positive = positiveOf(out[k].text);
   }
   return out;
 }
@@ -419,8 +433,11 @@ export function rulesFromTypedText(text: string | null | undefined, opts: { bare
     // reads every food it names as out, as before.)
     // In every reader, the restrictions field included, a dislike is a food: not the client's day ("off season", "off days she eats less") or what follows "quit" / "gave up" when it
     // is no food ("quit her job", "gave up on dieting").
-    if (NOT_FOOD.test(frag) || JUNK_START.test(frag)) continue;
-    if ((opts.bareFoods === "out" || avoided) && frag.length >= 3 && frag.length <= 40) addDislike(frag);
+    // What a food does to the client ("mushrooms give her a rash", "gets bloated from onions every time"): the food is a dislike (an allergen food was read above).
+    const reaction = REACTION.test(frag);
+    if (reaction) frag = reactionFood(frag);
+    if (!frag || NOT_FOOD.test(frag) || JUNK_START.test(frag)) continue;
+    if ((opts.bareFoods === "out" || avoided || reaction) && frag.length >= 3 && frag.length <= 40) addDislike(frag);
   }
   out.allergies = [...allergies];
   out.dislikes = [...dislikes];

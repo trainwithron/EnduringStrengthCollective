@@ -133,10 +133,72 @@ describe("a coach's note: context is not a rule (M3)", () => {
       expect(rulesFromTypedText(note, RESTRICTIONS_FIELD).allergies).toEqual(a);
     });
   }
-  it("a positive sentence or a like makes no allergy", () => {
+  it("a positive piece or a like makes no allergy; a sentence that also says a food is out is never eating context (the safe side)", () => {
     expect(rulesFromTypedText("loves salmon")).toEqual({ ...EMPTY, likes: ["salmon"] });
-    expect(rulesFromTypedText("eats eggs every morning, no shellfish")).toEqual({ ...EMPTY, allergies: ["shellfish"] });
+    expect(rulesFromTypedText("eats eggs every morning")).toEqual(EMPTY);
+    expect(rulesFromTypedText("eats eggs every morning, no shellfish")).toEqual({ ...EMPTY, allergies: ["egg", "shellfish"] });
+    expect(rulesFromTypedText("eats eggs every morning. No shellfish")).toEqual({ ...EMPTY, allergies: ["shellfish"] });
   });
+
+  // Assistant last check of Part 2, 1: what a food does to the client is a rule, however often they eat it; the sentence is never eating context
+  const REACTIONS: [string, { a?: string[]; d?: string[] }][] = [
+    ["eggs most days give her hives", { a: ["egg"] }],
+    ["hives from eggs every time", { a: ["egg"] }],
+    ["swells up from shrimp every time", { a: ["shellfish"] }],
+    ["throws up after eggs every morning", { a: ["egg"] }],
+    ["my client gets hives from eggs", { a: ["egg"] }],
+    ["itchy throat after peanuts", { a: ["peanut"] }],
+    ["cramps after dairy", { a: ["dairy"] }],
+    ["vomits after shellfish", { a: ["shellfish"] }],
+    ["breaks out from milk", { a: ["dairy"] }],
+    ["mushrooms give her a rash", { d: ["mushrooms"] }],
+    ["gets bloated from onions every time", { d: ["onions"] }],
+    ["breaks out from strawberries", { d: ["strawberries"] }],
+    ["has a reaction to kiwi", { d: ["kiwi"] }],
+  ];
+  for (const [note, want] of REACTIONS) {
+    it(`"${note}" is a rule (a reaction)`, () => {
+      for (const t of [rulesFromTypedText(note), rulesFromTypedText(note, RESTRICTIONS_FIELD)]) {
+        expect([...t.allergies].sort()).toEqual([...(want.a ?? [])].sort());
+        expect([...t.dislikes].sort()).toEqual([...(want.d ?? [])].sort());
+      }
+      // the retry box understands it too (what it saves keeps the food out)
+      const r = readRetryNote(note);
+      expect(r.ok).toBe(true);
+    });
+  }
+  it("a reaction with no food makes nothing", () => {
+    expect(rulesFromTypedText("she is ill")).toEqual(EMPTY);
+    expect(rulesFromTypedText("gets bloated sometimes")).toEqual(EMPTY);
+  });
+
+  // 2: eating context is read per comma piece, so a food named on its own beside it is still that allergy
+  const PER_PIECE: [string, string[]][] = [
+    ["eggs, chicken every day", ["egg"]],
+    ["milk, oatmeal at breakfast", ["dairy"]],
+    ["eggs, eats chicken every day", ["egg"]],
+    ["salmon, peanut butter, has toast every morning", ["fish", "peanut"]],
+  ];
+  for (const [note, a] of PER_PIECE) {
+    it(`"${note}": the food named on its own is an allergy`, () => {
+      expect([...rulesFromTypedText(note).allergies].sort()).toEqual([...a].sort());
+      expect(rulesFromTypedText(note).dislikes).toEqual([]);
+    });
+  }
+
+  // 3: who the note is about, before the avoid wording
+  const SUBJECTS: [string, string][] = [
+    ["my client hates olives", "olives"],
+    ["my daughter hates mushrooms", "mushrooms"],
+    ["to be honest she hates olives", "olives"],
+    ["our athlete can't stand cilantro", "cilantro"],
+  ];
+  for (const [note, d] of SUBJECTS) {
+    it(`"${note}" gives ${d}`, () => {
+      expect(rulesFromTypedText(note)).toEqual({ ...EMPTY, dislikes: [d] });
+      expect(rulesFromTypedText(note, RESTRICTIONS_FIELD).dislikes).toEqual([d]);
+    });
+  }
 
   it("a note mixing context and avoid wording keeps only the avoided food", () => {
     expect(rulesFromTypedText("plays basketball, no mushrooms. Cooks on Sundays")).toEqual({ ...EMPTY, dislikes: ["mushrooms"] });
@@ -169,7 +231,7 @@ describe("the one-day builder's restrictions field: a food named on its own is o
   });
   it("a food named on its own is ONLY the food: with how often it is eaten it is context in a note; the field still reads it as out", () => {
     expect(rulesFromTypedText("chicken, rice, eggs")).toEqual({ ...EMPTY, allergies: ["egg"] });
-    expect(rulesFromTypedText("eggs every morning, no shellfish")).toEqual({ ...EMPTY, allergies: ["shellfish"] });
+    expect(rulesFromTypedText("eggs every morning, no shellfish")).toEqual({ ...EMPTY, allergies: ["egg", "shellfish"] });
     expect(rulesFromTypedText("fish on fridays", RESTRICTIONS_FIELD).allergies).toEqual(["fish"]);
   });
   it("bare foods are rules in the field; in a note only allergen foods are", () => {
