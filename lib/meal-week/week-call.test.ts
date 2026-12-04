@@ -158,13 +158,14 @@ describe("1: every day lands within 5% (a day that can't with its own meals trie
         fixedMeal("S2", "snack", 400, 20),
       ].map((m) => [m.mealKey, m])
     );
-  it("the off day takes the one change that lands it (the closest such); the days that land keep their meals", () => {
+  it("the off day takes the one change that lands it (the closest such that keeps every meal in the week); the days that land keep their meals", () => {
     const m = meals();
     const days = fitDays({ days: [dayOf(0, ["B1", "L1", "D1", "S2"]), dayOf(5, ["B1", "L1", "D1", "S1"])], meals: m });
     expect(days.map((d) => d.withinTolerance)).toEqual([true, false]);
     const fixed = rebalanceDays({ days, meals: m });
     expect(fixed[0]).toBe(days[0]);
-    expect(fixed[1].slots.map((s) => s.mealKey)).toEqual(["B1", "L1", "D1", "S2"]);
+    // S2 for S1 lands closer, but S1 is on this day only: it would leave the week (Dec 4 re-run, N1). B1 is on 2 days, so B2 comes in instead.
+    expect(fixed[1].slots.map((s) => s.mealKey)).toEqual(["B2", "L1", "D1", "S1"]);
     expect(fixed[1].withinTolerance).toBe(true);
   });
   it("a locked meal stays: another slot changes instead", () => {

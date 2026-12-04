@@ -172,12 +172,15 @@ export function offMacrosOf(day: Pick<WeekDay, "totals" | "targets">, diet?: str
   return out;
 }
 
-// The day's fit with the usual portions; a day that misses calories or protein, or a keto day over its carb ceiling, tries the larger AI portions (STRETCH_SCALE) and keeps
-// them when they bring the day closer. `mealsAt`: the day's meals with their limits at that scale.
+// The day's fit with the usual portions; a day that misses calories or protein, a keto day over its carb ceiling, or a day whose carbs or fat are off their goal tries the
+// larger AI portions (STRETCH_SCALE) and keeps them when they bring the day closer without losing calories and protein. A larger portion comes before any swap of meals
+// (Dec 4 re-run, N1). `mealsAt`: the day's meals with their limits at that scale.
 export function fitWithStretch(mealsAt: (limit: number) => ScalableMeal[], target: DayTarget): DayFit {
   const fit = fitDay(mealsAt(MAX_SCALE), target);
-  if (fit.within && dayMisses(fit, target).over <= 1e-9) return fit;
+  const m = dayMisses(fit, target);
+  if (fit.within && m.over <= 1e-9 && m.soft <= MACRO_GOAL + 1e-9) return fit;
   const stretched = fitDay(mealsAt(STRETCH_SCALE), target);
+  if (fit.within && !stretched.within) return fit;
   return dayCost(stretched, target) < dayCost(fit, target) - 1e-9 ? stretched : fit;
 }
 
@@ -224,8 +227,13 @@ export function fitDays(draft: Pick<WeekDraft, "days" | "meals"> & { input?: Pic
 
 // A day that misses (calories or protein past 5%, a keto day past its carb ceiling, or carbs or fat more than 25% off) tries the week's OTHER meals of the same kind in its
 // slots (Dec 2: Fri and Sat missed while the other days, with the same targets, landed). A change is taken ONLY when the day then lands: the fewest changes that land it with
-// its carbs and fat on goal, else the fewest that land it. A day nothing lands keeps its own meals (Dec 4 audit, H2: "the closest" put the same 4 meals on all 7 days and
-// silently dropped 5 designed meals). Locked meals stay. Only a new week does this; an edit never moves meals between days.
+// its carbs and fat on goal, else the fewest that land it. A day nothing lands keeps its own meals (Dec 4 audit, H2). Locked meals stay. Only a new week does this; an edit
+// never moves meals between days.
+// The week's rotation is kept (Dec 4 re-run, N1: a keto week became the same 3 meals on all 7 days, chasing carbs and fat):
+// - every meal stays on at least one day;
+// - carbs and fat are the goal, not the rule: a change made only for them keeps every meal within one day of its planned days (its days as designed);
+// - no meal is put in two slots of one day;
+// - the days are fitted first with larger portions (fitWithStretch), so a change is the last resort.
 const MAX_TRIES = 400;
 export function rebalanceDays(draft: Pick<WeekDraft, "days" | "meals"> & { input?: Pick<WeekBuildInput, "diet"> }): WeekDay[] {
   const diet = draft.input?.diet;
@@ -239,34 +247,68 @@ export function rebalanceDays(draft: Pick<WeekDraft, "days" | "meals"> & { input
     for (let k = 0; k < a.length; k++) if (Math.abs(a[k] - b[k]) > 1e-9) return a[k] < b[k];
     return false;
   };
+  // each meal's days as designed, and as the week stands while the days are worked through
+  const planned = new Map<string, number>();
+  for (const d of draft.days) for (const s of d.slots) planned.set(s.mealKey, (planned.get(s.mealKey) ?? 0) + 1);
+  const count = new Map(planned);
   return draft.days.map((day) => {
     const own = rankOf(day, 0);
-    // a day that lands with its carbs and fat no more than 25% off keeps its own meals (a swap there would cost the week its rotation for little)
+    // a day that lands with its carbs and fat no more than 25% off keeps its own meals
     if (own[0] === 0 && own[1] === 0 && own[2] === 0) return day;
+    // a day that lands (only its carbs or fat are off) may change meals only within the plan
+    const softOnly = own[0] === 0 && own[1] === 0;
+    const original = day.slots.map((s) => s.mealKey);
+    const timesToday = (keys: string[], k: string) => keys.filter((x) => x === k).length;
+    const allowed = (keys: string[]): boolean => {
+      const delta = new Map<string, number>();
+      keys.forEach((k, i) => {
+        if (k === original[i]) return;
+        delta.set(original[i], (delta.get(original[i]) ?? 0) - 1);
+        delta.set(k, (delta.get(k) ?? 0) + 1);
+      });
+      // a day that misses calories or protein may trade a meal's last day only for a meal the week doesn't have yet (the week keeps as many meals)
+      const gone = [...delta].filter(([k, dlt]) => dlt < 0 && (count.get(k) ?? 0) + dlt <= 0).length;
+      const added = [...delta].filter(([k, dlt]) => dlt > 0 && (count.get(k) ?? 0) <= 0).length;
+      if (gone > 0 && (softOnly || added < gone)) return false;
+      for (const [k, dlt] of delta) {
+        const after = (count.get(k) ?? 0) + dlt;
+        const plan = planned.get(k) ?? 0;
+        if (dlt < 0 && softOnly && after < Math.max(1, plan - 1)) return false;
+        if (dlt > 0 && softOnly && after > plan + 1) return false;
+        // never a meal in two slots of the day (unless the design put it there)
+        if (dlt > 0 && timesToday(keys, k) > Math.max(1, timesToday(original, k))) return false;
+      }
+      return true;
+    };
     const choices = day.slots.map((s) => {
       const meal = draft.meals[s.mealKey];
       if (!meal || meal.locked) return [s.mealKey];
       const others = Object.values(draft.meals).filter((m) => m.mealKey !== s.mealKey && m.slot === meal.slot && !m.locked && m.options[0]).map((m) => m.mealKey);
       return [s.mealKey, ...others];
     });
-    let best: { day: WeekDay; rank: number[] } = { day, rank: own };
+    let best: { day: WeekDay; rank: number[]; keys: string[] } = { day, rank: own, keys: original };
     let tries = 0;
     const walk = (i: number, keys: string[], changes: number) => {
       if (tries >= MAX_TRIES) return;
       if (i === choices.length) {
-        if (changes === 0) return;
+        if (changes === 0 || !allowed(keys)) return;
         tries++;
         const trial: WeekDay = { ...day, slots: day.slots.map((s, k) => ({ ...s, mealKey: keys[k], scale: 1 })) };
         const [fitted] = fitDays({ days: [trial], meals: draft.meals, input: draft.input });
         // never a change that leaves the day missing: it would trade the designed rotation for nothing
         if (!fitted.withinTolerance) return;
         const rank = rankOf(fitted, changes);
-        if (less(rank, best.rank)) best = { day: fitted, rank };
+        if (less(rank, best.rank)) best = { day: fitted, rank, keys };
         return;
       }
       for (const key of choices[i]) walk(i + 1, [...keys, key], changes + (key === day.slots[i].mealKey ? 0 : 1));
     };
     walk(0, [], 0);
+    best.keys.forEach((k, i) => {
+      if (k === original[i]) return;
+      count.set(original[i], (count.get(original[i]) ?? 0) - 1);
+      count.set(k, (count.get(k) ?? 0) + 1);
+    });
     return best.day;
   });
 }
@@ -894,7 +936,8 @@ export async function rescaleWeek(
   const plans: DayPlan[] = weekDayPlans(input);
   const weekId = (deps.newId ?? defaultId)();
   const first = saved.flatMap((d) => Object.values(d.meals).flatMap((es) => es ?? [])).flatMap((e) => e.recipes ?? []).find((c) => c.prep)?.prep?.week;
-  const week: WeekPrepSettings = { weekId, style: first?.style ?? input.style, cookDays: first?.cookDays ?? input.cookDays, bases: first?.bases ?? { proteins: [], carbs: [] }, flavours: first?.flavours ?? [] };
+  // a saved week with no prep record cooked nothing ahead (a variety week saves none): it stays a variety week
+  const week: WeekPrepSettings = { weekId, style: first ? first.style : "variety", cookDays: first?.cookDays ?? input.cookDays, bases: first?.bases ?? { proteins: [], carbs: [] }, flavours: first?.flavours ?? [] };
   const designs = designSpecs(plans);
   const meals: Record<string, WeekMeal> = {};
   const byDay = new Map<Weekday, { key: string; specId: string }[]>();

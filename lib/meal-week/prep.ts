@@ -17,7 +17,9 @@ export { foodNameOf };
 
 const PROTEIN =
   /\b(?:chicken|turkey|duck|beef|steak|sirloin|flank|brisket|pork|tenderloin|ham|bacon|sausages?|meatballs?|burgers?|patt(?:y|ies)|salmon|cod|tilapia|tuna|halibut|trout|mahi|haddock|pollock|catfish|snapper|sea bass|sardines?|shrimp|prawns?|scallops?|crab|lobster|mussels|clams|shellfish|fish|tofu|tempeh|seitan|eggs?|egg whites?|lamb|bison|venison|veal|goat|ground)\b/i;
-const CARB = /\b(?:rice|quinoa|potato(?:es)?|sweet potato(?:es)?|pasta|noodles?|spaghetti|penne|macaroni|couscous|oats?|lentils?|beans?|chickpeas?|farro|barley|bread|tortillas?|wraps?)\b/i;
+const CARB = /\b(?:rice|quinoa|potato(?:es)?|sweet potato(?:es)?|pasta|noodles?|spaghetti|penne|macaroni|couscous|oats?|beans?|chickpeas?|farro|barley|bread|tortillas?|wraps?)\b/i;
+// Lentils are a protein (Dec 4 re-run: roleOf("Lentils") was still "carb"); in a batch with another protein they are its carb (prepPartsOf).
+const LENTILS = /\blentils?\b/i;
 const VEG = /\b(?:broccoli|asparagus|green beans|zucchini|peppers?|carrots?|cauliflower|brussels|spinach|kale|cabbage|onions?|mushrooms?|vegetables?|veggies|squash|bok choy)\b/i;
 const POD_BEANS = /\b(?:green|string|snap|wax|french) beans?\b|\bharicots? verts?\b/i;
 const SAUCE = /\b(?:sauce|salsa|dressing|marinade|pesto|hummus|aminos|glaze)\b/i;
@@ -31,7 +33,7 @@ const RAW_SIDE = /\b(?:bell peppers?|peppers?|tomato(?:es)?|cucumbers?|lettuce|r
 export function roleOf(name: string): PrepRole {
   if (SAUCE.test(name)) return "sauce";
   if (VEG_SWAP.test(name)) return "veg";
-  if (PROTEIN.test(name)) return "protein";
+  if (PROTEIN.test(name) || LENTILS.test(name)) return "protein";
   // green beans are a vegetable, not beans (Dec 2: "Green beans (steamed)" was read as a carb, so no vegetable step reached it)
   if (POD_BEANS.test(name)) return "veg";
   if (CARB.test(name)) return "carb";
@@ -219,10 +221,15 @@ export function prepPartsOf(lines: { rawLine: string; grams: number | null }[], 
       batch.push({ name, foodKey: null, grams: Math.round(l.grams), state, role, ...(flavour && role === "protein" ? { flavour } : {}), method });
     } else fresh.push(freshText(l.rawLine, l.grams));
   });
-  // lentils are the protein of a meal with no other protein (Dec 4 audit: a vegan batch had its lentils as the carb)
-  if (!batch.some((c) => c.role === "protein")) {
-    const i = batch.findIndex((c) => /\blentils?\b/i.test(c.name));
-    if (i >= 0) batch[i] = { ...batch[i], role: "protein", ...(flavour ? { flavour } : {}) };
+  // lentils are a protein; in a batch with another protein (chicken and lentils) they are its carb and take no flavour (Dec 4 audit, L7)
+  if (batch.some((c) => c.role === "protein" && !LENTILS.test(c.name))) {
+    const asCarb = (c: PrepComponent): PrepComponent => {
+      if (!LENTILS.test(c.name) || c.role !== "protein") return c;
+      const { flavour: _seasoning, ...rest } = c;
+      void _seasoning;
+      return { ...rest, role: "carb" };
+    };
+    return { batch: batch.map(asCarb), fresh };
   }
   return { batch, fresh };
 }
@@ -234,7 +241,8 @@ export function withCookedVeg(lines: { rawLine: string }[], batchIdx: number[], 
   const out = new Set(batchIdx);
   lines.forEach((l, i) => {
     const name = foodNameOf(l.rawLine);
-    if (!name || out.has(i) || roleOf(name) !== "veg" || stateOf(l.rawLine) === "raw") return;
+    // only a vegetable eaten raw as it is stays raw when its line says so (Dec 4 re-run: "Green Beans (raw)" at dinner was a raw add-on)
+    if (!name || out.has(i) || roleOf(name) !== "veg") return;
     if (RAW_SIDE.test(name) && !COOKED_WORD.test(l.rawLine)) return;
     if (cookingOf(name, "veg").method !== "no cook") out.add(i);
   });

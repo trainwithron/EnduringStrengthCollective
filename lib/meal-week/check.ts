@@ -7,7 +7,7 @@
 // Plus a week-only sanity check: a meal far from its slot (more than 40% off its calories) is not kept, since the day's portions could not fix it sensibly.
 // A failed meal comes back with its reason in plain words (for the one rewrite, and for the coach's note).
 import type { VerifiedMealOption, RawMealOption } from "@/lib/meal-option-verification";
-import { checkLines, describeHit, type FoodRules } from "@/lib/allergen-check";
+import { ALLERGEN_KEYS, checkLines, describeHit, textHasAllergen, type FoodRules } from "@/lib/allergen-check";
 import { capAiPortions } from "@/lib/meal-option-portions";
 import type { MealSlot, MealSpec } from "@/lib/meal-engine";
 import type { MealLine } from "@/lib/meal-line";
@@ -80,20 +80,20 @@ const NAME_FOODS: [RegExp, RegExp][] = [
   [/\bspinach\b/i, /spinach/],
   [/\bkale\b/i, /kale/],
   [/\bpeppers?\b/i, /pepper/],
-  [/\bonions?\b/i, /onion|shallot|scallion/],
+  [/\bonions?\b/i, /onion|shallot|scallion|leek|chive/],
   [/\bmushrooms?\b/i, /mushroom/],
   [/\btomato(?:es)?\b/i, /tomato/],
   [/\bsalsa\b/i, /salsa|pico/],
   [/\bpico\b/i, /pico|salsa/],
   [/\bguac(?:amole)?\b/i, /guac|avocado/],
   [/\bavocado\b/i, /avocado|guac/],
-  [/\bpotato(?:es)?\b/i, /potato/],
+  [/\bpotato(?:es)?\b/i, /potato|hash brown|tater|fries/],
   [/\brice\b/i, /rice/],
   [/\bquinoa\b/i, /quinoa/],
   [/\bbeans?\b/i, /\bbeans?\b/],
-  [/\bchickpeas?\b/i, /chickpea|garbanzo/],
+  [/\bchickpeas?\b/i, /chickpea|garbanzo|hummus/],
   [/\blentils?\b/i, /lentil/],
-  [/\b(?:pasta|noodles?)\b/i, /pasta|noodle|spaghetti|penne|macaroni|orzo/],
+  [/\b(?:pasta|noodles?)\b/i, /pasta|noodle|spaghetti|penne|macaroni|orzo|rotini|fusilli|linguine|fettuccine|rigatoni|ziti|lasagn|ramen|udon|soba/],
   [/\bbroccoli\b/i, /broccoli/],
   [/\bcauliflower\b/i, /cauliflower/],
   [/\bzucchini\b/i, /zucchini/],
@@ -107,20 +107,20 @@ const NAME_FOODS: [RegExp, RegExp][] = [
   [/\bsteak\b/i, /steak|sirloin|flank|ribeye|strip|beef/],
   [/\bturkey\b/i, /turkey/],
   [/\bpork\b/i, /pork|ham|bacon/],
-  [/\bsalmon\b/i, /salmon/],
+  [/\bsalmon\b/i, /salmon|lox/],
   [/\bshrimp\b/i, /shrimp|prawn/],
   [/\btuna\b/i, /tuna/],
   [/\btofu\b/i, /tofu/],
-  [/\b(?:oats?|oatmeal)\b/i, /\boat/],
-  [/\byogurt\b/i, /yogurt/],
-  [/\b(?:cheese|cheesy)\b/i, /cheese|cheddar|mozzarella|feta|parmesan|cotija|queso|jack|swiss|provolone|ricotta/],
+  [/\b(?:oats?|oatmeal)\b/i, /\boat|granola|muesli/],
+  [/\byogh?urt\b/i, /yogh?urt|skyr|kefir/],
+  [/\b(?:cheese|cheesy)\b/i, /cheese|cheddar|mozzarella|feta|parmesan|cotija|queso|jack|swiss|provolone|ricotta|halloumi|gouda|brie|paneer|nutritional yeast/],
   [/\bberr(?:y|ies)\b/i, /berr/],
   [/\bbanana\b/i, /banana/],
   [/\bapples?\b/i, /apple/],
   [/\bmango\b/i, /mango/],
   [/\bpineapple\b/i, /pineapple/],
-  [/\btortillas?\b/i, /tortilla|wrap/],
-  [/\btoast\b/i, /bread|toast/],
+  [/\btortillas?\b/i, /tortilla|wrap|lavash/],
+  [/\btoast\b/i, /bread|toast|bagel|english muffin|sourdough|brioche|\brye\b/],
 ];
 
 // A food the meal's name promises that none of its lines has, as a reason, or null.
@@ -139,15 +139,17 @@ export function nameProblem(name: string, lines: string[]): string | null {
 }
 
 // The dishes a meal's NAME may promise, each with what its lines must have to be that dish (Dec 4 audit: "Peanut Tofu Scramble Bowl" was baked tofu cubes). Read on the
-// whole line, its notes included ("Firm Tofu (crumbled)").
+// whole line, its notes included ("Firm Tofu (crumbled)"). Only a clear contradiction fails (Dec 4 re-run, N3: "Tofu Veggie Scramble" and a youth "Taco Beef" bowl were
+// thrown out): a scramble of eggs OR tofu, and "taco" alone is a flavour ("Taco Beef Rice Bowl"); only "tacos" are a dish that needs something to hold them.
 const NAME_DISHES: [RegExp, RegExp][] = [
-  [/\bscramble[ds]?\b/i, /\beggs?\b|egg whites?|liquid egg|scrambled|crumbled/],
-  [/\b(?:omel(?:et|ette)s?|frittatas?)\b/i, /\beggs?\b|egg whites?|liquid egg/],
-  [/\bparfaits?\b/i, /yogh?urt|skyr/],
-  [/\b(?:oatmeal|overnight oats|porridge)\b/i, /\boats?\b|oatmeal|porridge/],
-  [/\bsandwich(?:es)?\b/i, /bread|\brolls?\b|\bbuns?\b|bagel|toast|pita|ciabatta|english muffin|baguette/],
-  [/\bwraps?\b/i, /tortilla|\bwraps?\b|lavash|lettuce|collard|pita/],
-  [/\btacos?\b/i, /tortilla|taco shells?|lettuce|\bwraps?\b/],
+  // tofu makes a scramble unless its line says it is cut and cooked some other way ("Tofu (baked, cubed)")
+  [/\bscramble[ds]?\b/i, /\beggs?\b|egg whites?|liquid egg|egg substitute|\btofu\b(?!.*\b(?:cubed|cubes|baked|sliced|grilled|seared|strips|fried)\b)|scrambled|crumbled|chickpea flour/],
+  [/\b(?:omel(?:et|ette)s?|frittatas?)\b/i, /\beggs?\b|egg whites?|liquid egg|egg substitute|chickpea flour/],
+  [/\bparfaits?\b/i, /yogh?urt|skyr|kefir|quark|cottage cheese|chia|pudding/],
+  [/\b(?:oatmeal|overnight oats|porridge)\b/i, /\boats?\b|oatmeal|porridge|cream of (?:rice|wheat)|farina|grits|quinoa|chia|buckwheat|millet/],
+  [/\bsandwich(?:es)?\b/i, /bread|\brolls?\b|\bbuns?\b|bagel|toast|pita|ciabatta|english muffin|baguette|sourdough|\brye\b|croissant|naan|flatbread|\bthins\b|\bsubs?\b|hoagie/],
+  [/\bwraps?\b/i, /tortilla|\bwraps?\b|lavash|lettuce|collard|pita|flatbread|naan|rice paper|nori|cabbage/],
+  [/\btacos\b/i, /tortilla|taco shells?|\bshells?\b|tostada|lettuce|\bwraps?\b|cabbage/],
 ];
 
 // ---- keto (Dec 4 audit: a keto week came to 60 g of carbs a day against 30) ------------------------------------------------------------------------------------------
@@ -317,6 +319,39 @@ export function weekOptionFromVerified(v: VerifiedMealOption, raw: RawWeekMeal, 
 }
 
 // A whole batch of model meals through the checks (one verification call for all of them). Each comes back as a week option or the reason it failed.
+// The model's line as the food data can read it (Dec 4 re-run, N4: "Milk 2% (liquid)", "Butter (melted)" and "Extra Firm Tofu (cooked, taco-seasoned)" matched no food, so
+// those meals fell to the library). In the name's brackets, a part that is only a seasoning ("taco-seasoned", "lemon-herb spiced") or a serving form ("liquid", "melted")
+// is dropped; the state stays ("Extra Firm Tofu (cooked): 230g", "Milk 2%: 200g"). A part with any other word, or one that names an allergen ("teriyaki-glazed",
+// "peanut-spiced"), stays as written, so the checks still read it.
+const FLAVOUR_WORDS = new Set(
+  (
+    "taco fajita cajun creole lemon lime orange herb herbs herbed garlic italian mexican southwest southwestern greek mediterranean smoky smoked bbq barbecue chili chile " +
+    "chipotle curry jerk paprika cumin pepper peppered black salt spicy sweet savory savoury cinnamon maple honey ginger adobo sriracha rosemary thyme oregano basil dill " +
+    "cilantro parsley five spice harissa berbere za'atar zaatar lightly well and & with style"
+  ).split(" ")
+);
+const FLAVOUR_END = /^(?:seasoned|spiced|marinated|flavou?red|style|glazed|rubbed|herbed)$/;
+const FORM_PART = /^(?:liquid|melted|softened|warmed|chilled|whisked|beaten|(?:at )?room temperature)$/;
+const onlyFlavour = (part: string): boolean => {
+  const words = part.split(/[\s-]+/).filter(Boolean);
+  return words.length > 0 && FLAVOUR_END.test(words[words.length - 1]) && words.slice(0, -1).every((w) => FLAVOUR_WORDS.has(w));
+};
+export function plainStateLine(line: string): string {
+  const colon = line.indexOf(":");
+  if (colon < 0) return line;
+  const name = line.slice(0, colon).replace(/\s*\(([^()]*)\)/g, (whole, inner: string) => {
+    const parts = inner.split(",").map((x) => x.trim()).filter(Boolean);
+    const keep = parts.filter((x) => {
+      const low = x.toLowerCase();
+      if (!onlyFlavour(low) && !FORM_PART.test(low)) return true;
+      return ALLERGEN_KEYS.some((k) => textHasAllergen(low, k) !== null);
+    });
+    if (keep.length === parts.length) return whole;
+    return keep.length ? ` (${keep.join(", ")})` : "";
+  });
+  return name + line.slice(colon);
+}
+
 export async function checkRawMeals(
   raws: RawWeekMeal[],
   specFor: (m: RawWeekMeal) => Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget"> & { slot?: MealSlot },
@@ -329,6 +364,7 @@ export async function checkRawMeals(
 ): Promise<Map<string, CheckOutcome>> {
   const out = new Map<string, CheckOutcome>();
   if (raws.length === 0) return out;
+  raws = raws.map((r) => ({ ...r, ingredients: r.ingredients.map(plainStateLine) }));
   let verified: VerifiedMealOption[];
   try {
     verified = await verify(raws.map((r) => ({ recipeName: r.name, ingredients: r.ingredients })));

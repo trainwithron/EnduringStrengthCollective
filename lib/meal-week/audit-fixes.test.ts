@@ -1,7 +1,7 @@
 // The Dec 4 live-audit fixes (reports/ai-meal-planner-audit-fixes-ORDER.md, Part 1): one or more tests for each item.
 import { describe, it, expect } from "vitest";
 import type { VerifiedMealOption, RawMealOption } from "@/lib/meal-option-verification";
-import { basesInWeek, buildWeek, dayTargetOf, fitDays, leftOutNote, fitWithStretch, libraryWeekOption, missedDesignLine, offMacrosOf, rebalanceDays, recheckDraft, type WeekEngineDeps } from "./engine";
+import { basesInWeek, buildWeek, dayTargetOf, fitDays, leftOutNote, fitWithStretch, libraryWeekOption, missedDesignLine, offMacrosOf, rebalanceDays, recheckDraft, rescaleWeek, type WeekEngineDeps } from "./engine";
 import { dayMisses, fitDay } from "./portions";
 import { dayProteinProblems, ketoProblem, nameProblem, weekCapOf, weekCapProblem } from "./check";
 import { cookingOf, cookStepOf, prepPartsOf, prepTasksFor, roleOf, stateOf, weighedOf, withCookedVeg } from "./prep";
@@ -187,12 +187,24 @@ describe("H1: carbs and fat are fitted, keto has a ceiling, carb cycling designs
 
   it("the design sees the training and rest days' own targets and is told to make their meals different", () => {
     const text = promptOf(CYCLING);
-    expect(text).toContain("TRAINING days (Mon, Wed, Fri): 2,600 calories, 180g protein, 320g carbs, 65g fat. Their meal slots:");
-    expect(text).toContain("REST days (Sun, Tue, Thu, Sat): 2,100 calories, 180g protein, 160g carbs, 80g fat. Their meal slots:");
-    expect(text).toContain("Carb cycling: training and rest days need DIFFERENT lunches and dinners.");
-    // a one-target week reads as before, with its day line
+    // each group's own slots, its targets stated once (Dec 4 re-run, N2: no day totals restated)
+    expect(text).toContain("TRAINING days (Mon, Wed, Fri), meal slots:");
+    expect(text).toContain("REST days (Sun, Tue, Thu, Sat), meal slots:");
+    expect(text).toContain("Carb cycling: training and rest days need DIFFERENT lunches and dinners");
+    expect(text).not.toMatch(/calories/);
+    // the training days' slots carry more carbs than the rest days'
+    const slotsOf = (head: string) => {
+      const after = text.split(head)[1].split(/\r?\n/).slice(1);
+      const end = after.findIndex((l) => !l.startsWith("- slot id"));
+      return after.slice(0, end < 0 ? after.length : end).map((l) => Number(/(\d+)g carbs/.exec(l)![1]));
+    };
+    const train = slotsOf("TRAINING days (Mon, Wed, Fri), meal slots:");
+    const rest = slotsOf("REST days (Sun, Tue, Thu, Sat), meal slots:");
+    expect(train.reduce((a, b) => a + b, 0)).toBeGreaterThan(rest.reduce((a, b) => a + b, 0));
+    // a carb-cycling week has no high-carb line on top of its own
+    expect(text).not.toContain("High carbs");
     const one = promptOf(INPUT);
-    expect(one).toContain("Each day: 2,370 calories, 186g protein, 249g carbs, 70g fat.");
+    expect(one).toContain("Meal slots, every day:");
     expect(one).not.toContain("Carb cycling");
   });
 
@@ -292,8 +304,11 @@ describe("H2: a week that cannot land keeps its rotation, stretches AI portions,
 
   it("a high-carb target asks for carb-dense meals", () => {
     const text = promptOf({ ...INPUT, targets: { daily: { calories: 2600, protein: 120, carbs: 380, fats: 70 } } });
-    expect(text).toContain("High carbs (380g a day): make every meal carb-dense");
+    expect(text).toContain("High carbs (380g a day): every meal carb-dense");
     expect(promptOf(INPUT)).not.toContain("High carbs");
+    // the 3,600 kcal athlete (450g carbs, half the calories; Dec 4 re-run: carbs 20% short, fat 20% over every day) and any target of 300g or more
+    expect(promptOf({ ...INPUT, targets: { daily: { calories: 3600, protein: 220, carbs: 450, fats: 100 } } })).toContain("High carbs (450g a day)");
+    expect(promptOf({ ...INPUT, targets: { daily: { calories: 3300, protein: 200, carbs: 300, fats: 130 } } })).toContain("protein and fat no more than each slot's");
   });
 });
 
@@ -353,9 +368,25 @@ describe("M5: a variety week has no prep", () => {
     const rows = weekToPlanRows(r.draft);
     expect(prepTasksFor(rows as unknown as SavedWeekDay[])).toEqual([]);
   });
+  it("a saved variety week carries no prep record on any meal, and sent to another client it stays a variety week with the same meals (Dec 4 re-run)", async () => {
+    const { d } = deps([weekAnswer([MEAL.B1, MEAL.L1, MEAL.D1, MEAL.D2, MEAL.S1])]);
+    const r = await buildWeek({ ...INPUT, style: "variety" }, d);
+    const rows = weekToPlanRows(r.draft);
+    const choices = rows.flatMap((row) => Object.values(row.meals).flatMap((es) => es ?? []).flatMap((e) => e.recipes ?? []));
+    expect(choices.length).toBeGreaterThan(0);
+    for (const c of choices) expect(c.prep).toBeUndefined();
+    const saved: SavedWeekDay[] = rows.map((row) => ({ log_date: row.log_date, meals: row.meals }));
+    const again = await rescaleWeek(saved, { ...INPUT, style: "prep" }, deps([]).d);
+    expect(again.draft.prep.style).toBe("variety");
+    expect(again.draft.prep.tasks).toEqual([]);
+    // a meal on several days is still one meal (its saved key)
+    const names = (draft: typeof r.draft) => Object.values(draft.meals).map((m) => m.options[0].recipeName).sort();
+    expect(names(again.draft)).toEqual(names(r.draft));
+    for (const m of Object.values(again.draft.meals)) expect(m.options[0].prep?.batch ?? []).toEqual([]);
+  });
   it("the design is told nothing is cooked ahead", () => {
     const text = promptOf({ ...INPUT, style: "variety" });
-    expect(text).toContain("NOT built around shared base foods; nothing is cooked ahead");
+    expect(text).toContain("not built on shared bases; nothing is cooked ahead");
     expect(text).not.toContain("Cook days:");
     expect(text).not.toContain("Pick the base foods yourself.");
   });
@@ -478,8 +509,8 @@ describe("L5: a meal's name matches its dish", () => {
 describe("L6: breakfasts and snacks rotate between weeks", () => {
   it("each week's ideas are picked by its id: the same week gets the same ones, different weeks get different ones", () => {
     expect(ideasFor("wk1b", BREAKFAST_IDEAS)).toEqual(ideasFor("wk1b", BREAKFAST_IDEAS));
-    expect(ideasFor("wk1b", BREAKFAST_IDEAS)).toHaveLength(4);
-    expect(new Set(ideasFor("wk1s", SNACK_IDEAS)).size).toBe(4);
+    expect(ideasFor("wk1b", BREAKFAST_IDEAS)).toHaveLength(3);
+    expect(new Set(ideasFor("wk1s", SNACK_IDEAS)).size).toBe(3);
     const picks = new Set(["a", "b", "c", "d", "e", "f", "g", "h"].map((s) => ideasFor(`${s}b`, BREAKFAST_IDEAS).join("|")));
     expect(picks.size).toBeGreaterThan(4);
     const text = promptOf(INPUT, "wk1");

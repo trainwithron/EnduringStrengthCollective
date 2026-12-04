@@ -5,7 +5,7 @@ import { rulesForPrompt } from "@/lib/plan-preference-check";
 import type { FoodRules } from "@/lib/allergen-check";
 import type { MealSlot, MealSpec } from "@/lib/meal-engine";
 import { WEEKDAY_SHORT, type WeekBuildInput, type Weekday } from "./types";
-import { specKcal, type DayGroup } from "./days";
+import type { DayGroup } from "./days";
 
 export interface RawWeekMeal {
   key: string;
@@ -27,49 +27,51 @@ export interface RawWeekAnswer {
 export class WeekShapeError extends Error {}
 
 const LINE_RULES = `Each meal's "ingredients" is 3-7 lines, each "Ingredient (state): amount" as plain text, e.g. "Chicken Breast (raw): 170g".
-- Every line MUST give its amount in grams ("170g"): it is checked against real food data afterward.
-- Say raw or cooked for meat and fish, and dry or cooked for every grain, pasta, rice, oat, bean or lentil.
-- Round to amounts a coach would tell a client (nearest 5g; whole eggs as grams of whole egg).
-- Plain text only: no HTML, no markdown, no asterisks.
-- Use real, common grocery-store foods. Respect the diet, allergies, intolerances and dislikes exactly: never include any of them.`;
+- Every line gives its amount in grams ("170g"): it is checked against real food data afterward.
+- Say raw or cooked for meat and fish, and dry or cooked for every grain, pasta, rice, oat, bean or lentil. The brackets hold only the state or form (raw, cooked, dry,
+  canned, frozen, nonfat): never a seasoning, sauce or prep step.
+- Amounts a coach would say (nearest 5g; whole eggs as grams of whole egg). Plain text only: no HTML, markdown or asterisks.
+- Real, common grocery-store foods. Respect the diet, allergies, intolerances and dislikes exactly: never include any of them.`;
 
 // What makes a week of real food, not one bowl seven ways (Ron, Dec 2: the first live week was chicken or beef + rice + beans + cheddar + avocado in every slot, breakfast
 // and snack included, with one vegetable all week and no fruit). The lunch-and-dinner vegetable, the name matching the lines and the variety are also CHECKED afterward
 // (lib/meal-week/check.ts); a meal that misses them is rewritten.
+// How the model sizes portions (Dec 4 re-run, N2: asking for each meal within 10% of its protein, carbs and fat made the model work the sums out, up to 9,555 output
+// tokens and 105 s a week). The day fit scales every portion to the exact targets afterward, so the model only picks foods whose mix suits the slot.
+export const PORTIONS_LINE =
+  "- Portions: estimate, don't calculate. Pick foods whose mix suits each slot's protein, carbs and fat (carb-dense foods for a high-carb slot, lean ones for a low-fat slot) at sensible amounts: every portion is scaled to the exact targets afterward, so never add up or double-check the numbers.";
+
 export const MEAL_RULES = `Food rules for every meal:
-- Every lunch and dinner has at least one vegetable serving (about 1 cup, 75-150g): broccoli, green beans, bell peppers, zucchini, spinach, lettuce, carrots, cauliflower, etc.
-- Across the week, rotate 4-5 different vegetables and 2-3 different fruits: keep the base proteins and carbs repeating, rotate the produce.
+- Every lunch and dinner has at least one vegetable serving (75-150g). Across the week rotate 4-5 vegetables and 2-3 fruits; the base proteins and carbs repeat.
 - A fruit is in the breakfast or the snack on most days.
-- Breakfasts are breakfast foods: eggs, oats, Greek yogurt, toast or tortillas, fruit. A batch base may appear in one breakfast at most; never a rice bowl every morning.
-- Snacks are snack foods: Greek yogurt, cottage cheese, fruit, jerky, a protein shake, rice cakes, nuts where allowed, or a small portion of a base if it suits.
-- The base proteins and carbs are for lunches and dinners; do not build every slot from them.
-- A meal's name names only foods that are in its lines (a "Lettuce Bowl" has lettuce in it).
-- Vary the toppings: the same cheese, avocado or sour cream is on at most 2 meals of the week, and at most 2 meals use exactly the same set of foods.
+- Breakfasts are breakfast foods (eggs, oats, yogurt, toast, tortillas, fruit); a batch base is in one breakfast at most.
+- Snacks are snack foods (yogurt, cottage cheese, fruit, jerky, a shake, rice cakes, nuts where allowed).
+- The base proteins and carbs are for lunches and dinners.
+- A meal's name names only foods that are in its lines, and says what the dish is (a scramble has eggs or tofu, a wrap a tortilla, a parfait yogurt).
+- Vary the toppings: the same cheese, avocado or sour cream is on at most 2 meals, and at most 2 meals use exactly the same foods.
 - The client's likes guide some meals, not every meal.
-- A meal's name says what the dish really is: a "scramble" is scrambled eggs or crumbled tofu, an "omelet" has eggs, a "wrap" or "taco" has a tortilla, a "parfait" has yogurt.
-- Sensible amounts at one sitting: at most 60g cooked bacon, 250g tofu, 80g dry oats and 40g protein powder in a meal; a yogurt snack at most 250g, a cottage cheese snack at most 200g.
+- At one sitting at most 60g cooked bacon, 250g tofu, 80g dry oats and 40g protein powder; a yogurt snack at most 250g, cottage cheese 200g.
 - The same protein (tofu, chicken, eggs, ...) is in at most 3 of a day's meals.`;
 
 export function weekSystemPrompt(glutenFree: boolean): string {
-  return `You are a nutrition coach designing a whole week of meals for one client in ONE answer. Respond with ONLY a JSON object on ONE line (no indentation, no
-line breaks, no other text, no markdown code fence), shaped exactly like this:
+  return `You are a nutrition coach designing a whole week of meals for one client in ONE answer. Respond with ONLY a JSON object on ONE line (no line breaks, no other
+text, no markdown code fence), shaped exactly like this:
 
 {"bases":{"p":[string],"c":[string]},"fl":[string],"m":[{"k":string,"s":"breakfast"|"lunch"|"dinner"|"snack","n":string,"i":[string],"b":[number],"f":string,"on":{"<slot id>":["Sun","Mon",...]}}]}
 
-- "bases": the batch-cooked base proteins ("p") and carbs ("c"); "fl": the week's flavours.
-- "m" lists each DIFFERENT meal ONCE: "k" a short unique key ("B1", "L1", "D2", "S1"), "s" its slot, "n" its name, "i" its ingredient lines, "b" the positions (0-based) of
-  the lines cooked ahead in bulk on a cook day (the base protein, the base carb, roasted vegetables; not salad leaves, fruit, yogurt or sauces from a jar), "f" the seasoning
-  style of its batch protein ("lemon-herb", "taco"), and "on" the slot ids it fills with the days it fills each one.
-- Every slot id listed by the coach is filled on every day by exactly one meal.
-- Each meal lands close to its slot's protein, carbs AND fat (within about 10%): carbs and fat count as much as protein, since portions can only grow or shrink a whole meal.
-- Never write more meals than the coach's limit; repeat meals across days instead.
+- "bases": the batch-cooked base proteins ("p") and carbs ("c"); "fl": the week's flavours, each a short name ("lemon-herb", "taco").
+- "m" lists each DIFFERENT meal ONCE: "k" a short key ("B1", "L1", "D2", "S1"), "s" its slot, "n" its name, "i" its ingredient lines, "b" the 0-based positions of the
+  lines cooked ahead on a cook day (base protein, base carb, roasted vegetables; not leaves, fruit, yogurt or jarred sauces), "f" its batch protein's flavour (from "fl"),
+  "on" the slot ids it fills and on which days.
+- Every slot id is filled on every day by exactly one meal. Never write more meals than the coach's limit; repeat meals across days instead.
+${PORTIONS_LINE}
 
 ${MEAL_RULES}
 
 ${LINE_RULES}${glutenFree ? `\n${GLUTEN_FREE_PROMPT_RULE}` : ""}`;
 }
 
-const slotLine = (s: MealSpec) => `- slot id "${s.id}" (${s.slot}): ${s.proteinTarget}g protein, ${s.carbsTarget}g carbs, ${s.fatTarget}g fat (about ${Math.round(specKcal(s))} calories)`;
+const slotLine = (s: MealSpec) => `- slot id "${s.id}" (${s.slot}): ${s.proteinTarget}g protein, ${s.carbsTarget}g carbs, ${s.fatTarget}g fat`;
 
 // Free text from the coach: letters, digits and simple punctuation only, and kept short, so a typed instruction cannot steer the model off its job.
 export const cleanCoachText = (s: string, max = 400): string => s.replace(/[^A-Za-z0-9 ,.'&()/%-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
@@ -130,7 +132,7 @@ export const SNACK_IDEAS = [
   "pear with cheese",
 ];
 const hashOf = (s: string): number => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
-export function ideasFor(seed: string, list: string[], n = 4): string[] {
+export function ideasFor(seed: string, list: string[], n = 3): string[] {
   const out: string[] = [];
   let h = hashOf(seed);
   const pool = [...list];
@@ -142,7 +144,6 @@ export function ideasFor(seed: string, list: string[], n = 4): string[] {
 }
 
 const n0 = (x: number) => Math.round(x).toLocaleString("en-US");
-const dayLine = (t: { calories: number; protein: number; carbs: number; fats: number }) => `${n0(t.calories)} calories, ${n0(t.protein)}g protein, ${n0(t.carbs)}g carbs, ${n0(t.fats)}g fat`;
 const dayNames = (ws: Weekday[]) => ws.map((d) => WEEKDAY_SHORT[d]).join(", ");
 
 // The days' targets and slots (Dec 4 audit, H1: the design saw only the average slots, so a carb-cycling week had no real carb difference between training and rest days).
@@ -152,17 +153,17 @@ function targetLines(ctx: WeekPromptContext): string[] {
     const lines: string[] = [];
     for (const g of groups) {
       const who = g.bucket === "train" ? "TRAINING days" : g.bucket === "rest" ? "REST days" : "Days";
-      lines.push(`${who} (${dayNames(g.weekdays)}): ${dayLine(g.targets)}. Their meal slots:`, ...g.specs.map(slotLine));
+      lines.push(`${who} (${dayNames(g.weekdays)}), meal slots:`, ...g.specs.map(slotLine));
     }
     lines.push(
-      "Carb cycling: training and rest days need DIFFERENT lunches and dinners. Training-day meals are carb-dense (rice, potatoes, pasta, bread, fruit); rest-day meals have fewer carbs and more fat. Put each training-day meal only on training days and each rest-day meal only on rest days, each designed for its own day's slot."
+      "Carb cycling: training and rest days need DIFFERENT lunches and dinners: carb-dense ones (rice, potatoes, pasta, bread, fruit) only on training days, lower-carb, higher-fat ones only on rest days."
     );
     return lines;
   }
-  const t = groups[0]?.targets;
-  return [...(t ? [`Each day: ${dayLine(t)}.`] : []), "Meal slots for every day (design each meal for its slot):", ...ctx.specs.map(slotLine)];
+  return ["Meal slots, every day:", ...ctx.specs.map(slotLine)];
 }
 
+const HIGH_CARBS_G = 300;
 // The diet's carb lines: keto's ceiling (Dec 4 audit: 60 g a day against 30) and a high-carb target's carb-dense meals (a teenager's 330 g carbs came out 28% short).
 function carbLines(ctx: WeekPromptContext): string[] {
   const targets = (ctx.dayGroups ?? []).map((g) => g.targets);
@@ -173,9 +174,11 @@ function carbLines(ctx: WeekPromptContext): string[] {
       `KETO: each day's carbs stay at or under ${n0(low + 10)}g (the target is ${n0(low)}g). Every meal keeps to its slot's carbs: no grains, oats, bread, tortillas, beans, potatoes, corn or sweet fruit; a few berries at most; no sweetened yogurt.`,
     ];
   }
-  const high = targets.find((t) => t.calories > 0 && (t.carbs * 4 >= t.calories * 0.55 || t.carbs >= t.protein * 2.2));
+  // a carb-cycling week has its own line for its training days
+  if (targets.length > 1) return [];
+  const high = targets.find((t) => t.calories > 0 && (t.carbs >= HIGH_CARBS_G || t.carbs * 4 >= t.calories * 0.5 || t.carbs >= t.protein * 2.2));
   return high
-    ? [`High carbs (${n0(high.carbs)}g a day): make every meal carb-dense (rice, potatoes, pasta, bread, oats, fruit, milk, juice), and keep each meal's protein to its slot, not above it.`]
+    ? [`High carbs (${n0(high.carbs)}g a day): every meal carb-dense (rice, potatoes, pasta, bread, oats, fruit, milk, juice); protein and fat no more than each slot's (lean proteins, little oil, cheese or nuts).`]
     : [];
 }
 
@@ -185,9 +188,8 @@ export function weekUserText(ctx: WeekPromptContext): string {
   const prepLimit = cycling ? WEEK_MEAL_LIMIT.variety : WEEK_MEAL_LIMIT.prep;
   const prep =
     input.style === "prep"
-      ? `Style: a MEAL-PREP week. Use exactly 2 base proteins and 2 base carbs, cooked in bulk on the cook days, with 2-3 flavours. Use 1-2 breakfasts, 2 lunches,
-2-3 dinners and 1-2 snacks, each repeating on several days (at most ${prepLimit} meals in all). Cook days: ${input.cookDays.map((d) => WEEKDAY_SHORT[d]).join(" and ") || "Sun"}.`
-      : `Style: MORE VARIETY. Different meals most days: 3-4 lunches and 3-4 dinners, each on at most 2-3 days, NOT built around shared base foods; nothing is cooked ahead, so leave "b" and "bases" empty. Keep breakfasts and snacks simple (at most ${WEEK_MEAL_LIMIT.variety} meals in all).`;
+      ? `Style: a MEAL-PREP week. 2 base proteins and 2 base carbs cooked in bulk on ${input.cookDays.map((d) => WEEKDAY_SHORT[d]).join(" and ") || "Sun"}, 2-3 flavours. 1-2 breakfasts, 2 lunches, 2-3 dinners and 1-2 snacks, each on several days (at most ${prepLimit} meals in all).`
+      : `Style: MORE VARIETY. 3-4 lunches and 3-4 dinners, each on 2-3 days at most, not built on shared bases; nothing is cooked ahead, so "b" and "bases" stay empty. Simple breakfasts and snacks (at most ${WEEK_MEAL_LIMIT.variety} meals in all).`;
   const bases =
     input.style !== "prep"
       ? ""
@@ -196,7 +198,7 @@ export function weekUserText(ctx: WeekPromptContext): string {
         : "Pick the base foods yourself.";
   const seed = ctx.seed ?? "";
   const ideas = seed
-    ? `Breakfast and snack ideas for this week (use only those that fit the client's diet and rules, and avoid the usual Greek yogurt oat bowl and cottage cheese with pineapple unless the client likes them): breakfasts ${ideasFor(`${seed}b`, BREAKFAST_IDEAS).join("; ")}; snacks ${ideasFor(`${seed}s`, SNACK_IDEAS).join("; ")}.`
+    ? `Breakfast and snack ideas for this week (only those that fit the client; not the usual yogurt oat bowl or cottage cheese with pineapple unless they like them): breakfasts ${ideasFor(`${seed}b`, BREAKFAST_IDEAS).join("; ")}; snacks ${ideasFor(`${seed}s`, SNACK_IDEAS).join("; ")}.`
     : "";
   const lines = [
     `Diet archetype: ${input.diet}`,
@@ -230,7 +232,7 @@ export function mealsSystemPrompt(glutenFree: boolean): string {
 { "meals": [ { "key": string, "slot": "breakfast" | "lunch" | "dinner" | "snack", "name": string, "ingredients": string[], "batch": number[], "flavour": string } ] }
 
 Write exactly one meal for each key asked for, using that key. "batch" and "flavour" mean the same as in a meal-prep week: the 0-based positions of the lines cooked
-ahead in bulk, and the batch protein's seasoning style. Each meal lands close to its given protein, carbs and fat (within about 10%).
+ahead in bulk, and the batch protein's flavour as a short name. Portions: estimate, don't calculate; every portion is scaled to the exact targets afterward.
 
 ${MEAL_RULES}
 
@@ -288,6 +290,23 @@ const uniqueBy = (xs: string[], key: (x: string) => string): string[] => {
 };
 export const baseLabels = (xs: string[]): string[] => uniqueBy(xs.map(baseLabel), (x) => x.toLowerCase());
 
+// A flavour as a short name (Dec 4 re-run, N5: a box line read "215 g southwest spiced (cumin, garlic, smoked  tofu": the flavour was cut at 40 characters inside its
+// bracket). No bracket detail (an unclosed one with everything after it), only the words before a comma, colon, semicolon or "with", cut at a word near 30 characters.
+export function shortFlavour(s: string): string {
+  const plain = s
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\([^)]*\)?/g, " ")
+    .replace(/\[[^\]]*\]?/g, " ")
+    .split(/[,:;]|\s+with\s+/i)[0]
+    .replace(/[^A-Za-z0-9 '&-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (plain.length <= 30) return plain;
+  const cut = plain.slice(0, 31);
+  const space = cut.lastIndexOf(" ");
+  return (space > 0 ? cut.slice(0, space) : plain.slice(0, 30)).replace(/[\s&-]+$/, "");
+}
+
 // A flavour's core words ("taco-seasoned" and "Taco style" are both "taco").
 const flavourCore = (s: string): string =>
   s
@@ -329,7 +348,7 @@ function rawMeal(x: unknown): RawWeekMeal | null {
   if (ingredients.length === 0) return null;
   const slot = SLOTS.includes(r.slot as MealSlot) ? (r.slot as MealSlot) : "any";
   const batch = Array.isArray(r.batch) ? r.batch.filter((i): i is number => Number.isInteger(i)) : [];
-  return { key: r.key.trim().slice(0, 12), slot, name: r.name.trim().slice(0, 120), ingredients, batch, ...(typeof r.flavour === "string" && r.flavour.trim() ? { flavour: r.flavour.trim().slice(0, 40) } : {}) };
+  return { key: r.key.trim().slice(0, 12), slot, name: r.name.trim().slice(0, 120), ingredients, batch, ...(typeof r.flavour === "string" && shortFlavour(r.flavour) ? { flavour: shortFlavour(r.flavour) } : {}) };
 }
 
 export function parseMeals(parsed: unknown): RawWeekMeal[] {
@@ -370,7 +389,7 @@ export function parseWeekAnswer(parsed: unknown): RawWeekAnswer {
       }
     }
   }
-  const flavours = uniqueFlavours(strings(p.flavours ?? p.fl));
+  const flavours = uniqueFlavours(strings(p.flavours ?? p.fl).map(shortFlavour).filter(Boolean));
   return {
     bases: { proteins: baseLabels(strings(b.proteins ?? b.p)), carbs: baseLabels(strings(b.carbs ?? b.c)) },
     flavours,
