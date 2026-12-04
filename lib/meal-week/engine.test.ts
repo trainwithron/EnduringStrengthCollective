@@ -243,7 +243,8 @@ describe("the week call finishes (Dec 2: a live week was cut off at its token li
     // the bases as the week really has them, most used first (D2 is turkey and potato: Dec 4 audit, L4)
     expect(short.draft.prep.bases).toEqual(long.draft.prep.bases);
     expect(short.draft.prep.bases).toEqual({ proteins: ["Chicken breast", "Salmon", "Ground turkey"], carbs: ["Jasmine rice", "Sweet potato", "Potato"] });
-    expect(short.draft.prep.flavours).toEqual(["lemon-herb", "garlic"]);
+    // the list names every flavour the meals have (D2 is a taco turkey meal: Dec 4 third run, the boxes and the list must match)
+    expect(short.draft.prep.flavours).toEqual(["lemon-herb", "garlic", "taco"]);
   });
 
   it("asks for a one-line answer with a meal limit, inside WEEK_MAX_TOKENS", async () => {

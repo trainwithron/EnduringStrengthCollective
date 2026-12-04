@@ -17,10 +17,15 @@ export interface WeekCap {
 }
 const isRawLine = (l: string) => /\braw\b/i.test(l);
 const isCookedLine = (l: string) => /\b(?:cooked|prepared)\b/i.test(l);
+const FISH = /\b(?:salmon|tuna|cod|tilapia|halibut|trout|mahi(?:[- ]mahi)?|haddock|pollock|catfish|snapper|sea bass|swordfish|sardines?|white ?fish|fish|shrimp|prawns?|scallops?|crab|lobster|mussels|clams|seafood)\b/i;
+const notFishFood = (l: string) => !/\bfish (?:sauce|oil)\b/i.test(l);
 export const WEEK_CAPS: WeekCap[] = [
   { re: /\bbacon\b/i, max: 60, food: "cooked bacon", when: (l) => !isRawLine(l) },
   { re: /\bbacon\b/i, max: 150, food: "raw bacon", when: isRawLine },
   { re: /\btofu\b/i, max: 250, food: "tofu" },
+  // fish and seafood: about 250 g cooked (Dec 4 third run: 335 g of salmon in a keto lunch box); raw weighs about a fifth more
+  { re: FISH, max: 250, food: "cooked fish or seafood", when: (l) => !isRawLine(l) && notFishFood(l) },
+  { re: FISH, max: 300, food: "raw fish or seafood", when: (l) => isRawLine(l) && notFishFood(l) },
   { re: /\byogh?urt\b|\bskyr\b/i, max: 250, food: "yogurt", slots: ["snack"] },
   { re: /\bcottage cheese\b/i, max: 200, food: "cottage cheese", slots: ["snack"] },
   { re: /\boats?\b|\boatmeal\b/i, max: 80, food: "dry oats", when: (l) => !isCookedLine(l) && !/\bbars?\b|cookies?|bread|flour|milk/i.test(l) },

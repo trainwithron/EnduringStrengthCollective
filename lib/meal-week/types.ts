@@ -30,6 +30,9 @@ import type { DietType } from "@/lib/meal-templates/types";
 // 0 = Sunday ... 6 = Saturday (the app's convention: lib/meal-plan-assignment.ts getWeekDates).
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 export const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+// A flavour that means no seasoning at all (no seasoning step, no flavour in a box name). Here, not in prompt.ts, so the client-side prep list does not pull in the server-side
+// model code (prompt.ts imports lib/ai-meal-slot).
+export const PLAIN_FLAVOUR = /^(?:plain|none|no seasoning|unseasoned|simple|neutral|n ?a|salt only)$/i;
 
 // "prep": a meal-prep week (2 proteins + 2 carbs as bases, 2-3 flavours, few meals that repeat). "variety": more distinct meals.
 export type WeekStyle = "prep" | "variety";

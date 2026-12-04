@@ -4,7 +4,8 @@ import { GLUTEN_FREE_PROMPT_RULE, YOUTH_MEAL_LINE } from "@/lib/ai-meal-slot";
 import { rulesForPrompt } from "@/lib/plan-preference-check";
 import type { FoodRules } from "@/lib/allergen-check";
 import type { MealSlot, MealSpec } from "@/lib/meal-engine";
-import { WEEKDAY_SHORT, type WeekBuildInput, type Weekday } from "./types";
+import { PLAIN_FLAVOUR, WEEKDAY_SHORT, type WeekBuildInput, type Weekday } from "./types";
+export { PLAIN_FLAVOUR };
 import type { DayGroup } from "./days";
 
 export interface RawWeekMeal {
@@ -50,7 +51,7 @@ export const MEAL_RULES = `Food rules for every meal:
 - A meal's name names only foods that are in its lines, and says what the dish is (a scramble has eggs or tofu, a wrap a tortilla, a parfait yogurt).
 - Vary the toppings: the same cheese, avocado or sour cream is on at most 2 meals, and at most 2 meals use exactly the same foods.
 - The client's likes guide some meals, not every meal.
-- At one sitting at most 60g cooked bacon, 250g tofu, 80g dry oats and 40g protein powder; a yogurt snack at most 250g, cottage cheese 200g.
+- At one sitting at most 60g cooked bacon, 250g tofu, 250g cooked fish or seafood, 80g dry oats and 40g protein powder; a yogurt snack at most 250g, cottage cheese 200g.
 - The same protein (tofu, chicken, eggs, ...) is in at most 3 of a day's meals.`;
 
 export function weekSystemPrompt(glutenFree: boolean): string {
@@ -301,6 +302,8 @@ export function shortFlavour(s: string): string {
     .replace(/[^A-Za-z0-9 '&-]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+  // no seasoning is no flavour (Dec 4 third run: "Egg, 470 g: plain (for breakfasts)" and "155 g plain egg")
+  if (PLAIN_FLAVOUR.test(plain)) return "";
   if (plain.length <= 30) return plain;
   const cut = plain.slice(0, 31);
   const space = cut.lastIndexOf(" ");
@@ -328,7 +331,14 @@ export function flavourLabel(f: string | undefined, list: string[]): string | un
     .map((x) => ({ x, w: flavourCore(x).split(" ").filter(Boolean) }))
     .filter(({ w }) => w.length > 0 && w.every((y) => words.has(y)))
     .sort((a, b) => b.w.length - a.w.length)[0];
-  return within?.x ?? f;
+  if (within) return within.x;
+  // else the list's flavour that shares the most words with it ("peanut lime" is "thai-peanut": Dec 4 third run, the boxes said "peanut lime tofu" against the week's
+  // "thai-peanut"); the first such in the list on a tie. A flavour that shares none stays as written (and the week's list takes it: parseWeekAnswer).
+  const shared = list
+    .map((x) => ({ x, n: flavourCore(x).split(" ").filter((y) => y && words.has(y)).length }))
+    .filter(({ n }) => n > 0)
+    .sort((a, b) => b.n - a.n)[0];
+  return shared?.x ?? f;
 }
 
 // ---- parsing ----------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -389,11 +399,14 @@ export function parseWeekAnswer(parsed: unknown): RawWeekAnswer {
       }
     }
   }
-  const flavours = uniqueFlavours(strings(p.flavours ?? p.fl).map(shortFlavour).filter(Boolean));
+  const listed = uniqueFlavours(strings(p.flavours ?? p.fl).map(shortFlavour).filter(Boolean));
+  const labelled = meals.map((m) => (m.flavour ? { ...m, flavour: flavourLabel(m.flavour, listed) } : m));
+  // the week's list names every flavour its meals have, so the boxes and the list match
+  const flavours = uniqueFlavours([...listed, ...labelled.map((m) => m.flavour ?? "").filter(Boolean)]);
   return {
     bases: { proteins: baseLabels(strings(b.proteins ?? b.p)), carbs: baseLabels(strings(b.carbs ?? b.c)) },
     flavours,
-    meals: meals.map((m) => (m.flavour ? { ...m, flavour: flavourLabel(m.flavour, flavours) } : m)),
+    meals: labelled,
     days,
   };
 }

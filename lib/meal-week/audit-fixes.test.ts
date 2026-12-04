@@ -605,3 +605,22 @@ describe("review fixes: variety library meals, uncapped unmatched lines, recheck
     expect(fit.scales[1]).toBeGreaterThan(MAX_SCALE);
   });
 });
+
+describe("third run, LOW: a slot's label follows the slot, not the meal", () => {
+  it("a lunch meal in the dinner slot is that day's dinner in the covers, and each slot has its own box line", async () => {
+    // L1 is the lunch every day and, on Tue, the dinner too (as a design may share a meal between lunches and dinners)
+    const { d } = deps([weekAnswer([MEAL.B1, MEAL.L1, MEAL.D1, MEAL.D2, MEAL.S1], (i) => ({ "1": "B1", "2": i === 2 ? "D1" : "L1", "3": i === 2 ? "L1" : i % 2 === 0 ? "D1" : "D2", snack: "S1" }))]);
+    const { draft } = await buildWeek(INPUT, d);
+    const tue = draft.days.find((x) => x.weekday === 2)!;
+    expect(tue.slots.find((s) => s.specId === "3")?.mealKey).toBe("L1");
+    const tasks = prepTasksFor(draft);
+    const covers = tasks.flatMap((t) => t.covers ?? []);
+    expect(covers).toContain("Tue Dinner");
+    expect(covers.some((c) => /Lunch 2/.test(c))).toBe(false);
+    // L1's boxes: a lunch line and a separate dinner line, each covering only its own slot
+    const packs = tasks.filter((t) => t.kind === "pack" && (t.covers ?? []).includes("Tue Dinner"));
+    expect(packs).toHaveLength(1);
+    expect(packs[0].text).toMatch(/^1 dinner box/);
+    expect(packs[0].covers).toEqual(["Tue Dinner"]);
+  });
+});

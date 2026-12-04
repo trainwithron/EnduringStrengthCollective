@@ -76,11 +76,30 @@ const roundStep = (x: number) => Math.round(x / STEP) * STEP;
 
 // The scales for one day. Starts from one scale for the whole day that lands the calories, then moves one meal at a time by a 5% step while that lowers the day's cost
 // (so a protein-heavy meal grows and a carb-heavy one shrinks when the protein is short, and a fat-heavy one shrinks when the fat is over). Deterministic.
-export function fitDay(meals: ScalableMeal[], target: DayTarget): DayFit {
+// `wide`: also starts from each meal at its smallest and at its largest portion and keeps the best (Dec 4 third run: the one start stopped 1-5 points of carbs or fat short
+// of what the portions could reach).
+export function fitDay(meals: ScalableMeal[], target: DayTarget, wide = false): DayFit {
   if (meals.length === 0) return { scales: [], calories: 0, proteinG: 0, carbsG: 0, fatG: 0, within: false };
   const sumKcal = meals.reduce((t, m) => t + m.calories, 0);
   const uniform = sumKcal > 0 ? target.calories / sumKcal : 1;
-  let scales = meals.map((m) => clampTo(roundStep(uniform), m));
+  const start = meals.map((m) => clampTo(roundStep(uniform), m));
+  const starts = [start];
+  if (wide) for (let i = 0; i < meals.length; i++) for (const end of [meals[i].min, meals[i].max]) if (end !== start[i]) starts.push(start.map((x, k) => (k === i ? end : x)));
+  let out: DayFit | null = null;
+  let outCost = Infinity;
+  for (const s of starts) {
+    const fit = climb(meals, target, s);
+    const c = dayCost(fit, target);
+    if (c < outCost - 1e-9) {
+      out = fit;
+      outCost = c;
+    }
+  }
+  return out!;
+}
+
+function climb(meals: ScalableMeal[], target: DayTarget, from: number[]): DayFit {
+  let scales = from;
   const costOf = (s: number[]) => dayCost(totals(meals, s), target);
   let best = costOf(scales);
   const moved = (from: number[], i: number, d: number) => {

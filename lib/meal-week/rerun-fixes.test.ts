@@ -1,6 +1,6 @@
 // The Dec 4 re-run fixes (reports/ai-meal-planner-live-audit-dec4-rerun.md: N1-N5 and the LOW items): one or more tests for each item.
 import { describe, it, expect } from "vitest";
-import { fitDays, fitWithStretch, rebalanceDays, WEEK_MAX_TOKENS } from "./engine";
+import { fitDays, fitWithStretch, leftOutNote, rebalanceDays, WEEK_MAX_TOKENS } from "./engine";
 import { dayMisses, fitDay } from "./portions";
 import { MAX_SCALE } from "./scale";
 import { checkRawMeals, nameProblem, plainStateLine } from "./check";
@@ -69,7 +69,7 @@ describe("N1: the rebalance keeps the week's rotation (carbs and fat are the goa
     expect(daysOn(fixed, "B2")).toBe(1);
   });
 
-  it("a day that misses calories or protein never puts one meal in two slots, and never drops a meal's last day for a meal already in the week", () => {
+  it("a day that misses calories or protein never puts one meal in two slots; it may give up a meal's last day while the week has another of its kind (named to the coach)", () => {
     // two lunch slots (Dec 4 re-run, L3 quirk: the rebalance put L1 in both); L1 twice would land the day exactly, L3 lands it too
     const m = byKey([fixedMeal("B1", "breakfast", 600, 40, 0, 0, true), fixedMeal("L1", "lunch", 550, 40), fixedMeal("L2", "lunch", 300, 20), fixedMeal("L3", "lunch", 520, 38), fixedMeal("D1", "dinner", 700, 60, 0, 0, true)]);
     const days = fitDays({ days: [dayOf(0, ["B1", "L1", "L3", "D1"]), dayOf(1, ["B1", "L1", "L2", "D1"]), dayOf(2, ["B1", "L2", "L3", "D1"])], meals: m });
@@ -77,9 +77,11 @@ describe("N1: the rebalance keeps the week's rotation (carbs and fat are the goa
     const fixed = rebalanceDays({ days, meals: m });
     expect(fixed[1].slots.map((s) => s.mealKey)).toEqual(["B1", "L1", "L3", "D1"]);
     expect(fixed[1].withinTolerance).toBe(true);
-    // L2's last day stays: the only changes that land day 3 drop it for meals the week already has
-    expect(fixed[2].slots.map((s) => s.mealKey)).toEqual(["B1", "L2", "L3", "D1"]);
-    for (const k of ["L1", "L2", "L3"]) expect(daysOn(fixed, k)).toBeGreaterThan(0);
+    // calories and protein come first (Dec 4 third run): day 3 gives L2 its last day, the week still has L1 and L3, and the coach's note names it
+    expect(fixed[2].slots.map((s) => s.mealKey)).toEqual(["B1", "L1", "L3", "D1"]);
+    expect(fixed[2].withinTolerance).toBe(true);
+    expect(daysOn(fixed, "L2")).toBe(0);
+    expect(leftOutNote({ days: fixed, meals: m })).toMatch(/"L2"/);
   });
 
   it("a day that misses calories or protein may trade a meal's last day for a meal the week doesn't have yet", () => {

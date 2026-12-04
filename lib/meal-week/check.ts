@@ -331,7 +331,8 @@ const FLAVOUR_WORDS = new Set(
   ).split(" ")
 );
 const FLAVOUR_END = /^(?:seasoned|spiced|marinated|flavou?red|style|glazed|rubbed|herbed)$/;
-const FORM_PART = /^(?:liquid|melted|softened|warmed|chilled|whisked|beaten|(?:at )?room temperature)$/;
+// a serving form or how it was bought (Dec 4 third run: "Salsa (jarred)" matched no food and sent 6 meals to the library); "canned" stays (it decides how beans are made ready)
+const FORM_PART = /^(?:liquid|melted|softened|warmed|chilled|whisked|beaten|(?:at )?room temperature|jarred|bottled|store[- ]bought|packaged|homemade|home[- ]made|prepared|ready[- ]made|from a jar)$/;
 const onlyFlavour = (part: string): boolean => {
   const words = part.split(/[\s-]+/).filter(Boolean);
   return words.length > 0 && FLAVOUR_END.test(words[words.length - 1]) && words.slice(0, -1).every((w) => FLAVOUR_WORDS.has(w));

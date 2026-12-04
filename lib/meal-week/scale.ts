@@ -41,6 +41,11 @@ export const roundGrams = (g: number): number => (g < 20 ? Math.max(1, Math.roun
 // A day that cannot land with the usual portions may take an AI meal further, up to this, still within every line's one-sitting cap (Dec 4 audit: a teenager's 2,600-calorie,
 // 330 g-carb week landed no day, and the week collapsed to one menu instead).
 export const STRETCH_SCALE = 1.8;
+// ... and bring an over-portioned AI meal down to this (Dec 4 third run: a vegetarian Saturday came to 2,467 kcal and 126 g protein against 2,200 and 140, with its
+// carb-heavy breakfast at x1.8 and no way to make it smaller than x0.7).
+export const SHRINK_SCALE = 0.5;
+// The smallest this meal may be scaled: an AI meal down to `low` (MIN_SCALE, or SHRINK_SCALE on a day that cannot land otherwise); a library or coach meal keeps MIN_SCALE.
+export const minScaleOf = (o: WeekOption, low: number = MIN_SCALE): number => ((o.aiLines?.length ?? 0) > 0 ? Math.min(MIN_SCALE, low) : MIN_SCALE);
 
 // The furthest this meal may be scaled up: no AI line past its one-sitting cap (the library's caps, and the planner's own at this slot: caps.ts). `limit`: MAX_SCALE, or
 // STRETCH_SCALE for an AI meal on a day that cannot land otherwise (a library or coach meal keeps MAX_SCALE).
@@ -55,6 +60,14 @@ export function maxScaleOf(o: WeekOption, slot?: MealSlot, limit: number = MAX_S
     if (l.fdcId === null) continue;
     const cap = aiPortionCapOf({ rawLine: l.rawLine, name: l.name });
     if (cap) max = Math.min(max, cap.max / l.grams);
+  }
+  // a library or coach meal's lines are held to the planner's one-sitting caps too (Dec 4 third run: a library salmon salad at x1.4 was 335 g of salmon)
+  if ((o.aiLines?.length ?? 0) === 0) {
+    for (const l of o.lines ?? []) {
+      if (typeof l.grams !== "number" || l.grams <= 0) continue;
+      const sitting = weekCapOf(l.label || l.name, slot);
+      if (sitting) max = Math.min(max, sitting.max / l.grams);
+    }
   }
   return Math.max(MIN_SCALE, Math.min(top, max));
 }
