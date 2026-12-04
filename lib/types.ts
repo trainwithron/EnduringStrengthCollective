@@ -85,6 +85,10 @@ export interface SetLogEntry {
   // grayed-out placeholder in the logging UI, accepted via swipe/tap;
   // never auto-committed the way a coach-set target_weight already is.
   suggestedWeight?: number | null;
+  // The default progression's goal reps (lib/default-progression.ts): the reps box's grey number instead of the coach's target, taken the same way. Never logged until accepted.
+  suggestedReps?: number | null;
+  // What this set was last time, shown under its row ("Last: 135 × 8") when the default progression made the goal.
+  lastLogged?: { weight: number; reps: number } | null;
   // True once the athlete has explicitly committed a weight value this
   // set (typed it, or accepted a suggestion) — false for a program's own
   // pre-fill, which lands in this same `weight` column but was never a
@@ -137,6 +141,9 @@ export interface SessionExerciseEntry {
   // session, oldest first. lib/exercise-volume-history.ts. Optional/
   // undefined on any render path that doesn't compute it.
   volumeHistory?: { sessionId: string; sessionDate: string; totalVolume: number }[];
+  // Its movement pattern's name (upper or lower body for the default progression) and whether its place in the program has its own progression rule. Used when it is swapped or added mid-workout.
+  patternName?: string | null;
+  ownProgressionRule?: boolean;
 }
 
 // ----------------------------------------------------------------------------

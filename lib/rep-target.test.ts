@@ -70,14 +70,16 @@ describe("the logger", () => {
     expect(page).toContain("reps: parseRepTarget(t.target_reps).value,");
     expect(page).toContain("repsHint: parseRepTarget(t.target_reps).hint,");
     expect(page).toContain("targetRepsHint: target?.repsHint ?? null,");
-    // the weight history is matched on the same number, so a range finds the last time it was trained
-    expect(page).toContain("targetReps: repTargetValue(row.target_reps),");
-    expect(read("lib/suggested-weights.ts")).toContain("const currentTargetReps = repTargetValue(set.targetReps);");
+    // the weight history is matched on the same number, so a range finds the last time it was trained (the page reads it through lib/suggested-weights.ts, the builder's one function)
+    expect(page).toContain("await setSuggestionsFromHistory(");
+    expect(read("lib/suggested-weights.ts")).toContain("targetReps: repTargetValue(row.target_reps),");
+    expect(read("lib/default-progression.ts")).toContain("findCorrelatingWeightSuggestion(counted, repTargetValue(set.targetReps),");
   });
   it("the reps box shows the range in grey and the done check fills the low end", () => {
     const grid = read("components/logging/exercise-set-grid.tsx");
-    expect(grid).toContain('field === "reps" && set.targetRepsHint ? set.targetRepsHint : suggestionText ?? "—"');
-    expect(grid).toContain("repTargetValue((set[TARGET_PROP.reps as keyof SetLogEntry] as number | string | null) ?? null)");
+    // (the default progression's goal reps take the box when there is one: lib/default-progression.test.ts)
+    expect(grid).toContain('field === "reps" && set.suggestedReps == null && set.targetRepsHint ? set.targetRepsHint : suggestionText ?? "—"');
+    expect(grid).toContain("set.suggestedReps ?? repTargetValue((set[TARGET_PROP.reps as keyof SetLogEntry] as number | string | null) ?? null)");
     // the weight box keeps "—" with nothing to suggest
     expect(grid).toContain('const placeholder = field === "rest" ? "m:ss" :');
   });

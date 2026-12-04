@@ -26,6 +26,9 @@ import type { DemoRow } from "@/lib/exercise-demo";
 import type { ReadForViewer } from "@/lib/read-content/for-viewer";
 import { ExerciseNameInput } from "@/components/coach/exercise-name-input";
 import { fetchExerciseHistory } from "@/lib/exercise-history-fetch";
+import { PRIOR_SETS_SELECT, setSuggestionsFromHistory } from "@/lib/suggested-weights";
+import type { SetSuggestion } from "@/lib/default-progression";
+import { useLiftUnit } from "./lift-unit-context";
 import { afterSupersetSet, supersetLine, supersetPlaces } from "@/lib/supersets";
 import { barRest, nextExerciseId } from "@/lib/logger-bottom-bar";
 import { askWorkoutChoice } from "@/lib/workout-choice";
@@ -92,6 +95,8 @@ export function SessionLogger({
   read?: ReadForViewer | null;
 }) {
   const [exercises, setExercises] = useState(initialExercises);
+  // the client's lb or kg: a goal is worked out in the unit they load (lib/default-progression.ts)
+  const liftUnit = useLiftUnit();
   // "Last time" for an exercise swapped in or added during this workout (the page only knew the names it started with).
   const [lastTimeAdded, setLastTimeAdded] = useState<Record<string, { weight: number; reps: number }>>({});
   const lastTimes = useMemo(() => ({ ...lastTimeByExercise, ...lastTimeAdded }), [lastTimeByExercise, lastTimeAdded]);
@@ -266,18 +271,56 @@ export function SessionLogger({
     updateExercise(exerciseId, (ex) => ({ ...ex, sets: ex.sets.filter((s) => s.id !== setId) }));
   }
 
-  // History under the exercise's new name: "Last time", the volume sparkline, and last time's weight offered (as a swipeable suggestion, never filled in) in the sets not logged yet.
-  async function loadHistory(exerciseId: string, name: string) {
-    const history = await fetchExerciseHistory(createBrowserClient(), { athleteId, exerciseName: name, excludeSessionId: sessionId });
+  // History under the exercise's new name: "Last time", the volume sparkline, and the sets' grey numbers (never filled in) worked out the same way the page works them out: the default
+  // progression's goal when there is one (lib/suggested-weights.ts), else last time's weight.
+  async function loadHistory(exerciseId: string, name: string, entry?: SessionExerciseEntry) {
+    const supabase = createBrowserClient();
+    const [history, priorRows] = await Promise.all([
+      fetchExerciseHistory(supabase, { athleteId, exerciseName: name, excludeSessionId: sessionId }),
+      supabase
+        .from("set_logs")
+        .select(PRIOR_SETS_SELECT)
+        .eq("session_exercises.exercise_name", name)
+        .eq("session_exercises.athlete_sessions.athlete_id", athleteId)
+        .eq("status", "completed")
+        .order("completed_at", { ascending: false })
+        .limit(1000)
+        .then((r: { data: unknown[] | null }) => (r.data ?? []) as any[]),
+    ]);
     const lastTime = history.lastTime;
     if (lastTime) setLastTimeAdded((prev) => ({ ...prev, [name]: lastTime }));
+    // its sets and targets (an added exercise has no rep target, so it keeps last time's weight)
+    const current = entry ?? exercises.find((ex) => ex.id === exerciseId);
+    const suggestions = current
+      ? await setSuggestionsFromHistory(
+          supabase,
+          [
+            {
+              exerciseName: name,
+              patternName: current.patternName ?? null,
+              ownRule: current.ownProgressionRule ?? false,
+              sets: current.sets.map((s) => ({ id: s.id, targetReps: s.targetRepsHint ?? s.targetReps ?? null, targetRpe: s.targetRpe ?? null, targetRir: s.targetRir ?? null, targetWeight: s.targetWeight ?? null, setOrder: s.setOrder, setType: s.setType ?? null })),
+            },
+          ],
+          priorRows,
+          { unit: liftUnit, excludeSessionId: sessionId }
+        ).catch(() => new Map<string, SetSuggestion>())
+      : new Map<string, SetSuggestion>();
     updateExercise(exerciseId, (ex) =>
       ex.exerciseName !== name
         ? ex
         : {
             ...ex,
             volumeHistory: history.volumeHistory,
-            sets: lastTime ? ex.sets.map((s) => (s.weight == null && s.suggestedWeight == null ? { ...s, suggestedWeight: lastTime.weight } : s)) : ex.sets,
+            sets: ex.sets.map((s) => {
+              const g = suggestions.get(s.id);
+              return {
+                ...s,
+                ...(s.weight == null && s.suggestedWeight == null ? { suggestedWeight: g?.weight ?? lastTime?.weight ?? null } : {}),
+                ...(s.reps == null ? { suggestedReps: g?.reps ?? null } : {}),
+                lastLogged: g?.last ?? null,
+              };
+            }),
           }
     );
   }
@@ -289,14 +332,14 @@ export function SessionLogger({
       exerciseName: name,
       displayName: null, isSwapped: true,
       volumeHistory: [],
-      sets: ex.sets.map((s) => (s.weight == null ? { ...s, suggestedWeight: null } : s)),
+      sets: ex.sets.map((s) => ({ ...(s.weight == null ? { ...s, suggestedWeight: null } : s), suggestedReps: null, lastLogged: null })),
     }));
     loadHistory(exerciseId, name);
   }
 
   function handleExercisesAdded(entries: SessionExerciseEntry[]) {
     setExercises((prev) => [...prev, ...entries]);
-    for (const e of entries) loadHistory(e.id, e.exerciseName);
+    for (const e of entries) loadHistory(e.id, e.exerciseName, e);
   }
 
   function handleTrackedFieldsChange(exerciseId: string, fields: SessionExerciseEntry["trackedFields"]) {

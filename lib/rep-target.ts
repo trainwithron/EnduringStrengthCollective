@@ -35,3 +35,11 @@ export function parseRepTarget(text: string | number | null | undefined): RepTar
 export function repTargetValue(text: string | number | null | undefined): number | null {
   return parseRepTarget(text).value;
 }
+
+/** The bottom and top of a rep target: a range's two ends, or the number itself for both. Null for "10+", AMRAP or nothing (the default progression then has nothing to work toward). */
+export function repTargetRange(text: string | number | null | undefined): { low: number; high: number } | null {
+  const { value, hint } = parseRepTarget(text);
+  if (value == null) return null;
+  const range = hint ? /^(\d+)–(\d+)$/.exec(hint) : null;
+  return range ? { low: Number(range[1]), high: Number(range[2]) } : { low: value, high: value };
+}

@@ -23,6 +23,16 @@ export function findCorrelatingWeightSuggestion(
   currentTargetRpe: number | null = null,
   currentTargetRir: number | null = null
 ): number | null {
+  return findCorrelatingEntry(history, currentTargetReps, currentTargetRpe, currentTargetRir)?.weight ?? null;
+}
+
+// The logged set that match is: the default progression (lib/default-progression.ts) reads that session's sets, so "last time at this rep scheme" is found the one same way.
+export function findCorrelatingEntry<T extends LoggedSetForSuggestion>(
+  history: T[],
+  currentTargetReps: number | null,
+  currentTargetRpe: number | null = null,
+  currentTargetRir: number | null = null
+): T | null {
   if (currentTargetReps == null) return null;
 
   const repMatches = history.filter(
@@ -37,13 +47,13 @@ export function findCorrelatingWeightSuggestion(
         (currentTargetRpe == null || h.targetRpe === currentTargetRpe) &&
         (currentTargetRir == null || h.targetRir === currentTargetRir)
     );
-    if (tightMatches.length > 0) return mostRecent(tightMatches).weight;
+    if (tightMatches.length > 0) return mostRecent(tightMatches);
   }
 
-  return mostRecent(repMatches).weight;
+  return mostRecent(repMatches);
 }
 
-function mostRecent(entries: LoggedSetForSuggestion[]): LoggedSetForSuggestion {
+function mostRecent<T extends LoggedSetForSuggestion>(entries: T[]): T {
   return entries.reduce((latest, e) => (e.loggedAt > latest.loggedAt ? e : latest));
 }
 

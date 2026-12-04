@@ -42,15 +42,15 @@ describe("the gray suggestion is the logger's, not a copy", () => {
   const history = [
     { weight: 100, reps: 5, rpe: null, rir: null, set_order: 0, completed_at: "2026-09-01T10:00:00Z", session_exercises: { exercise_name: "Back Squat", group_workout_exercise_id: "t1" } },
   ];
-  it("gives the same weight the client's screen is given for the same data: history for the same reps, or a higher explicit target", async () => {
-    const out = await suggestedWeightsFromHistory(
-      db,
-      [{ exerciseName: "Back Squat", sets: [{ id: "a", targetReps: "5", targetRpe: null, targetRir: null, targetWeight: null }, { id: "b", targetReps: "5", targetRpe: null, targetRir: null, targetWeight: 105 }, { id: "c", targetReps: "8", targetRpe: null, targetRir: null, targetWeight: null }] }],
-      history
-    );
-    expect(out.get("a")).toBe(100);
+  it("gives the same weight the client's screen is given for the same data: the default progression from the last time at the same reps, or a higher explicit target", async () => {
+    const sets = [{ id: "a", targetReps: "5", targetRpe: null, targetRir: null, targetWeight: null }, { id: "b", targetReps: "5", targetRpe: null, targetRir: null, targetWeight: 105 }, { id: "c", targetReps: "8", targetRpe: null, targetRir: null, targetWeight: null }];
+    const out = await suggestedWeightsFromHistory(db, [{ exerciseName: "Back Squat", sets }], history);
+    // 5 of 5 last time on a lower-body lift: +10 lb (lib/default-progression.ts)
+    expect(out.get("a")).toBe(110);
     expect(out.get("b")).toBe(105);
     expect(out.has("c")).toBe(false);
+    // an exercise with its own progression rule keeps the last weight at the same reps
+    expect((await suggestedWeightsFromHistory(db, [{ exerciseName: "Back Squat", ownRule: true, sets }], history)).get("a")).toBe(100);
   });
   it("the client's workout screen and the coach's builder route both call that one function, with the same history read", () => {
     const logger = read("lib/workout-overview-data.ts");

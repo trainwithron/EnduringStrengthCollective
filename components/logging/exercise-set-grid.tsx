@@ -84,13 +84,14 @@ function useSwipeGesture(onAccept: () => void, enabled: boolean) {
   };
 }
 
-// The grey number a cell offers while it is empty: the weight suggestion for Weight, the coach's prescribed value for everything else.
+// The grey number a cell offers while it is empty: the weight suggestion for Weight, the default progression's goal reps for Reps (lib/default-progression.ts), the coach's prescribed value for
+// everything else.
 function suggestionFor(set: SetLogEntry, field: TrackedField): number | string | null {
   return field === "weight"
     ? set.suggestedWeight ?? null
     : field === "reps"
-      ? // the low end of a range (lib/rep-target.ts): the done check and a tap on the grey target fill it in
-        repTargetValue((set[TARGET_PROP.reps as keyof SetLogEntry] as number | string | null) ?? null)
+      ? // the goal reps, else the low end of a range (lib/rep-target.ts): the done check and a tap on the grey number fill it in
+        set.suggestedReps ?? repTargetValue((set[TARGET_PROP.reps as keyof SetLogEntry] as number | string | null) ?? null)
       : ((set[TARGET_PROP[field] as keyof SetLogEntry] as number | string | null | undefined) ?? null);
 }
 
@@ -170,8 +171,8 @@ function GridCell({
   // Just the number: the row's label already says what it is, and a longer hint does not fit in the cell.
   // The suggestion as text in the person's unit (a stored pound value shows as kilograms for a kilogram client).
   const suggestionText = suggestion === null || suggestion === undefined ? null : field === "weight" && typeof suggestion === "number" ? liftCellText(suggestion, unit) : String(suggestion);
-  // Reps shows the coach's whole range in grey ("12–15"), while what a tap fills in is its low end (Ron, Nov 21: a range showed only "—").
-  const placeholder = field === "rest" ? "m:ss" : field === "reps" && set.targetRepsHint ? set.targetRepsHint : suggestionText ?? "—";
+  // Reps shows the goal reps in grey when the default progression set one ("9"), else the coach's whole range ("12–15") while what a tap fills in is its low end (Ron, Nov 21: a range showed only "—").
+  const placeholder = field === "rest" ? "m:ss" : field === "reps" && set.suggestedReps == null && set.targetRepsHint ? set.targetRepsHint : suggestionText ?? "—";
 
 
   function commit(next: string | number | null) {
@@ -724,6 +725,14 @@ export function ExerciseSetGrid({
                 </div>
               )),
               <DoneCheck key={`d-${set.id}`} set={set} setNumber={i + 1} done={done} readOnly={readOnly} onAccept={() => acceptSuggested(set)} />,
+              // What this set was last time, under its boxes, when the grey numbers are the default progression's goal (lib/default-progression.ts): "Last: 135 × 8".
+              ...(set.lastLogged
+                ? [
+                    <p key={`l-${set.id}`} data-set-last={set.id} className="-mt-1.5 font-body text-xs text-steel tabular-nums" style={{ gridColumn: "2 / -1" }}>
+                      Last: {liftCellText(set.lastLogged.weight, unit)} &times; {set.lastLogged.reps}
+                    </p>,
+                  ]
+                : []),
             ];
           })}
         </div>

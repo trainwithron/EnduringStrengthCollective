@@ -29,7 +29,7 @@ describe("the set grid is phone-sized", () => {
     expect(grid).not.toContain("(target)");
     expect(grid).not.toContain("lbs`");
     // (a rep range shows in full, "12–15", Nov 21: lib/rep-target.test.ts)
-    expect(grid).toContain('const placeholder = field === "rest" ? "m:ss" : field === "reps" && set.targetRepsHint ? set.targetRepsHint : suggestion');
+    expect(grid).toContain('const placeholder = field === "rest" ? "m:ss" : field === "reps" && set.suggestedReps == null && set.targetRepsHint ? set.targetRepsHint : suggestion');
   });
 });
 

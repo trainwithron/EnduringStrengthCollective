@@ -1,32 +1,51 @@
-import { findCorrelatingWeightSuggestion, resolveWeightSuggestion } from "@/lib/set-suggestions";
 import { repTargetValue } from "@/lib/rep-target";
+import { isLowerBody, suggestForSet, type PastSet, type SetSuggestion } from "@/lib/default-progression";
+import { progressionKey } from "@/lib/progressions";
+import type { LoadUnit } from "@/lib/load-rounding";
 
-// The gray weight a set shows before anything is typed: found in the athlete's real logged history (the most recent past set of the same exercise with the same target reps, or the
-// same reps and RPE/RIR), reconciled with an explicit target weight on the set. ONE function, used by the client's workout screen AND by the coach's builder, so the two can never
-// disagree about what is suggested for the same data.
+// The gray weight (and goal reps) a set shows before anything is typed: found in the athlete's real logged history (the most recent past set of the same exercise with the same target reps, or the
+// same reps and RPE/RIR), reconciled with an explicit target weight on the set, and moved on by the default progression when the exercise has no rule of its own (lib/default-progression.ts).
+// ONE function, used by the client's workout screen (and the coach logging a client in person, the same screen) AND by the coach's builder, so they can never disagree about what is suggested for
+// the same data.
 
 export interface SuggestionExercise {
   exerciseName: string;
-  sets: { id: string; targetReps: string | null; targetRpe: number | null; targetRir: number | null; targetWeight: number | null }[];
+  // the exercise's movement pattern name, when it has one (upper or lower body: lib/default-progression.ts isLowerBody)
+  patternName?: string | null;
+  // the exercise has its own progression rule in the program: its rule's goal is shown instead, and the default progression stays out of it
+  ownRule?: boolean;
+  sets: {
+    id: string;
+    targetReps: string | number | null;
+    targetRpe: number | null;
+    targetRir: number | null;
+    targetWeight: number | null;
+    targetPctMax?: number | null;
+    setOrder?: number;
+    setType?: string | null;
+  }[];
 }
 
-// The rows of the athlete's completed sets for these exercises, newest first, in the shape both callers fetch (see PRIOR_SETS_SELECT).
+// The rows of the athlete's completed sets for these exercises, newest first, in the shape every caller fetches (see PRIOR_SETS_SELECT).
 export const PRIOR_SETS_SELECT = `
-        weight, reps, rpe, rir, set_order, completed_at,
+        weight, reps, rpe, rir, set_order, set_type, completed_at,
         session_exercises!inner (
-          exercise_name, group_workout_exercise_id,
+          exercise_name, group_workout_exercise_id, session_id,
           athlete_sessions!inner ( athlete_id )
         )
       `;
 
 // Which template each logged set was logged against is needed to recover that set's OWN target reps/RPE/RIR: one batched read for every distinct template exercise in the history.
-export async function suggestedWeightsFromHistory(
+// excludeSessionId: the workout being logged now is not "last time" (a set done a minute ago must not move the next set's goal).
+export async function setSuggestionsFromHistory(
   supabase: any,
   exercises: SuggestionExercise[],
-  priorRows: any[]
-): Promise<Map<string, number>> {
+  priorRows: any[],
+  opts: { unit?: LoadUnit; excludeSessionId?: string | null } = {}
+): Promise<Map<string, SetSuggestion>> {
+  const rows = opts.excludeSessionId ? priorRows.filter((r) => r.session_exercises?.session_id !== opts.excludeSessionId) : priorRows;
   const templateExerciseIds = Array.from(
-    new Set(priorRows.map((r) => r.session_exercises.group_workout_exercise_id as string | null).filter((id): id is string => !!id))
+    new Set(rows.map((r) => r.session_exercises.group_workout_exercise_id as string | null).filter((id): id is string => !!id))
   );
   const { data: historicalTargetRows } =
     templateExerciseIds.length > 0
@@ -45,11 +64,8 @@ export async function suggestedWeightsFromHistory(
     });
   }
 
-  const historyByExerciseName = new Map<
-    string,
-    { loggedAt: string; weight: number | null; targetReps: number | null; targetRpe: number | null; targetRir: number | null }[]
-  >();
-  for (const row of priorRows) {
+  const historyByExerciseName = new Map<string, PastSet[]>();
+  for (const row of rows) {
     const name = row.session_exercises.exercise_name as string;
     const templateId = row.session_exercises.group_workout_exercise_id as string | null;
     const targets = templateId ? targetByExerciseAndOrder.get(`${templateId}::${row.set_order}`) : undefined;
@@ -57,6 +73,11 @@ export async function suggestedWeightsFromHistory(
     list.push({
       loggedAt: row.completed_at,
       weight: row.weight,
+      reps: row.reps ?? null,
+      setOrder: row.set_order,
+      setType: row.set_type ?? null,
+      // a set without its session id still counts on its own (an older read): it is its own session
+      sessionId: (row.session_exercises.session_id as string | undefined) ?? `${row.completed_at}`,
       targetReps: targets?.targetReps ?? null,
       targetRpe: targets?.targetRpe ?? row.rpe ?? null,
       targetRir: targets?.targetRir ?? row.rir ?? null,
@@ -64,16 +85,44 @@ export async function suggestedWeightsFromHistory(
     historyByExerciseName.set(name, list);
   }
 
-  const suggestedWeightBySetId = new Map<string, number>();
+  const suggestionBySetId = new Map<string, SetSuggestion>();
   for (const ex of exercises) {
     const history = historyByExerciseName.get(ex.exerciseName) ?? [];
-    for (const set of ex.sets) {
-      // a range stands for its low end, the same on both sides of the match (lib/rep-target.ts)
-      const currentTargetReps = repTargetValue(set.targetReps);
-      const correlatingMatch = findCorrelatingWeightSuggestion(history, currentTargetReps, set.targetRpe, set.targetRir);
-      const suggestion = resolveWeightSuggestion(correlatingMatch, set.targetWeight);
-      if (suggestion != null) suggestedWeightBySetId.set(set.id, suggestion);
-    }
+    const lower = isLowerBody(ex.exerciseName, ex.patternName);
+    ex.sets.forEach((set, i) => {
+      const s = suggestForSet(history, { ...set, setOrder: set.setOrder ?? i }, { lower, ownRule: ex.ownRule, unit: opts.unit });
+      if (s.weight != null || s.reps != null) suggestionBySetId.set(set.id, s);
+    });
   }
-  return suggestedWeightBySetId;
+  return suggestionBySetId;
+}
+
+// The weights alone (the coach builder's gray numbers).
+export async function suggestedWeightsFromHistory(
+  supabase: any,
+  exercises: SuggestionExercise[],
+  priorRows: any[],
+  opts: { unit?: LoadUnit; excludeSessionId?: string | null } = {}
+): Promise<Map<string, number>> {
+  const out = new Map<string, number>();
+  for (const [id, s] of await setSuggestionsFromHistory(supabase, exercises, priorRows, opts)) if (s.weight != null) out.set(id, s.weight);
+  return out;
+}
+
+// Which exercises of a program have their own progression rule: the same lookup getProgressionGoalsBatch makes (the rule for the exercise's name AND its slot). Returns their progressionKey()s.
+// A read that fails means none, so the default progression still applies.
+export async function ownRuleKeys(supabase: any, programId: string | null | undefined, names: string[]): Promise<Set<string>> {
+  if (!programId || names.length === 0) return new Set();
+  const { data, error } = await supabase.from("exercise_progressions").select("exercise_name, slot").eq("program_id", programId).in("exercise_name", Array.from(new Set(names)));
+  if (error) return new Set();
+  return new Set(((data ?? []) as { exercise_name: string; slot: string | null }[]).map((r) => progressionKey(r.exercise_name, r.slot)));
+}
+
+// The movement pattern names for these pattern ids (upper or lower body). A read that fails means the exercise name decides.
+export async function patternNamesById(supabase: any, ids: (string | null | undefined)[]): Promise<Map<string, string>> {
+  const wanted = Array.from(new Set(ids.filter((id): id is string => !!id)));
+  if (wanted.length === 0) return new Map();
+  const { data, error } = await supabase.from("movement_patterns").select("id, name").in("id", wanted);
+  if (error) return new Map();
+  return new Map(((data ?? []) as { id: string; name: string }[]).map((r) => [r.id, r.name]));
 }

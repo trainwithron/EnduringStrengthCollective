@@ -1,0 +1,209 @@
+import { describe, it, expect, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+vi.mock("@/lib/supabase/client", () => ({ createBrowserClient: () => ({}) }));
+
+import { defaultProgressionGoal, isLowerBody, suggestForSet, type PastSet } from "@/lib/default-progression";
+import { repTargetRange, repTargetValue } from "@/lib/rep-target";
+import { setSuggestionsFromHistory, suggestedWeightsFromHistory } from "@/lib/suggested-weights";
+import { kgToLb } from "@/lib/units";
+import { liftDisplayValue } from "@/lib/lift-weight";
+import { ExerciseSetGrid } from "@/components/logging/exercise-set-grid";
+import { LiftUnitProvider } from "@/components/logging/lift-unit-context";
+
+const read = (rel: string) => readFileSync(join(__dirname, "..", rel), "utf8").replace(/\r\n/g, "\n");
+
+// One past session of an exercise: its sets as [weight, reps] (or [weight, reps, set type]), all logged against `target`.
+function session(id: string, day: string, target: string, sets: [number, number, string?][]): PastSet[] {
+  return sets.map(([weight, reps, setType], i) => ({
+    sessionId: id,
+    loggedAt: `2026-11-${day}T10:0${i}:00Z`,
+    setOrder: i,
+    setType: setType ?? "working",
+    weight,
+    reps,
+    targetReps: repTargetValue(target),
+    targetRpe: null,
+    targetRir: null,
+  }));
+}
+const set = (target: string, setOrder = 0, setType = "working") => ({ targetReps: target, setOrder, setType });
+const upper = { lower: false };
+const lower = { lower: true };
+
+describe("rep ranges", () => {
+  it("a range has a bottom and a top; a fixed number is both; AMRAP and nothing have none", () => {
+    expect(repTargetRange("8-12")).toEqual({ low: 8, high: 12 });
+    expect(repTargetRange("12–15")).toEqual({ low: 12, high: 15 });
+    expect(repTargetRange("8")).toEqual({ low: 8, high: 8 });
+    expect(repTargetRange(5)).toEqual({ low: 5, high: 5 });
+    expect(repTargetRange("10+")).toBeNull();
+    expect(repTargetRange("AMRAP")).toBeNull();
+    expect(repTargetRange(null)).toBeNull();
+  });
+});
+
+describe("upper or lower body", () => {
+  it("the movement pattern decides: squat, hinge, lunge, single-leg, leg press, calf and hip thrust are lower; everything else is upper", () => {
+    for (const p of ["Squat", "Hinge", "Lunge", "Single-leg", "Leg Press", "Calf", "Hip Thrust"]) expect(isLowerBody("Anything", p)).toBe(true);
+    for (const p of ["Horizontal Press", "Vertical Pull", "Core: Rotation", "Loaded Carry", "Elbow Flexion (Biceps)"]) expect(isLowerBody("Back Squat", p)).toBe(false);
+  });
+  it("without a pattern, the name: squat, deadlift, RDL, lunge, split squat, leg press, hip thrust, calf, step-up, glute", () => {
+    for (const n of ["Back Squat", "Romanian Deadlift", "DB RDL", "Walking Lunge", "Bulgarian Split Squat", "Leg Press", "Barbell Hip Thrust", "Standing Calf Raise", "Step-Up", "Glute Bridge"]) {
+      expect(isLowerBody(n, null)).toBe(true);
+    }
+    for (const n of ["Bench Press", "Lat Pulldown", "Overhead Press", "Bicep Curl", "Seated Cable Row"]) expect(isLowerBody(n, null)).toBe(false);
+  });
+});
+
+describe("the default double progression", () => {
+  it("every working set hit the top of the range: upper body +5 lb, reps back to the bottom", () => {
+    const history = session("s1", "20", "8-12", [[135, 12], [135, 12], [135, 12]]);
+    expect(defaultProgressionGoal(history, set("8-12"), upper)).toEqual({ weight: 140, reps: 8, last: { weight: 135, reps: 12 }, status: "up" });
+  });
+  it("lower body goes up 10 lb", () => {
+    const history = session("s1", "20", "5", [[225, 5], [225, 5], [225, 5]]);
+    expect(defaultProgressionGoal(history, set("5", 1), lower)).toMatchObject({ weight: 235, reps: 5, status: "up" });
+  });
+  it("a fixed number is the target: hitting it on every set moves the weight, the goal stays the number", () => {
+    const history = session("s1", "20", "8", [[100, 8], [100, 8]]);
+    expect(defaultProgressionGoal(history, set("8"), upper)).toMatchObject({ weight: 105, reps: 8 });
+  });
+  it("missed reps: the same weight, and that set's last reps + 1, never past the top", () => {
+    const history = session("s1", "20", "8-12", [[135, 12], [135, 10], [135, 9]]);
+    expect(defaultProgressionGoal(history, set("8-12", 0), upper)).toEqual({ weight: 135, reps: 12, last: { weight: 135, reps: 12 }, status: "hold" });
+    expect(defaultProgressionGoal(history, set("8-12", 1), upper)).toEqual({ weight: 135, reps: 11, last: { weight: 135, reps: 10 }, status: "hold" });
+    expect(defaultProgressionGoal(history, set("8-12", 2), upper)).toMatchObject({ weight: 135, reps: 10 });
+    // a set with no set of its own last time aims one past the weakest set
+    expect(defaultProgressionGoal(history, set("8-12", 3), upper)).toMatchObject({ weight: 135, reps: 10 });
+  });
+  it("a fixed number missed once: the same weight, one more rep, capped at the number", () => {
+    const history = session("s1", "20", "5", [[200, 5], [200, 3]]);
+    expect(defaultProgressionGoal(history, set("5", 1), lower)).toMatchObject({ weight: 200, reps: 4, status: "hold" });
+    expect(defaultProgressionGoal(history, set("5", 0), lower)).toMatchObject({ weight: 200, reps: 5, status: "hold" });
+  });
+  it("two sessions in a row under the bottom of the range at the same weight: about 10 percent lighter, back to the bottom", () => {
+    const history = [...session("s1", "13", "5", [[200, 4], [200, 3]]), ...session("s2", "20", "5", [[200, 4], [200, 4]])];
+    expect(defaultProgressionGoal(history, set("5"), lower)).toMatchObject({ weight: 180, reps: 5, status: "reset" });
+    // one miss is not two: a good session in between breaks the streak
+    const broken = [...session("s0", "06", "5", [[200, 3]]), ...session("s1", "13", "5", [[195, 5]]), ...session("s2", "20", "5", [[200, 4]])];
+    expect(defaultProgressionGoal(broken, set("5"), lower)).toMatchObject({ weight: 200, status: "hold" });
+  });
+  it("in kilograms: +2.5 kg upper and +5 kg lower, rounded to 2.5 kg, stored as pounds", () => {
+    const kg = (v: number) => Math.round(kgToLb(v) * 100) / 100;
+    const bench = session("s1", "20", "6-8", [[kg(80), 8], [kg(80), 8]]);
+    const up = defaultProgressionGoal(bench, set("6-8"), { lower: false, unit: "kg" })!;
+    expect(liftDisplayValue(up.weight, "kg")).toBe(82.5);
+    expect(up.reps).toBe(6);
+    const squat = session("s1", "20", "5", [[kg(100), 5]]);
+    expect(liftDisplayValue(defaultProgressionGoal(squat, set("5"), { lower: true, unit: "kg" })!.weight, "kg")).toBe(105);
+  });
+  it("rounds to a weight that can be loaded: an odd dumbbell goes to the next 5 lb (2.5 kg) step", () => {
+    const db = session("s1", "20", "10", [[52.5, 10], [52.5, 10]]);
+    expect(defaultProgressionGoal(db, set("10"), upper)!.weight).toBe(60);
+    const dbKg = session("s1", "20", "10", [[kgToLb(11), 10]]);
+    expect(liftDisplayValue(defaultProgressionGoal(dbKg, set("10"), { lower: false, unit: "kg" })!.weight, "kg")).toBe(12.5);
+    // a smaller step when one is given
+    expect(defaultProgressionGoal(db, set("10"), { lower: false, step: 2.5 })!.weight).toBe(57.5);
+  });
+  it("warm-up, back-off and drop sets never decide 'every set hit', and get no goal of their own", () => {
+    const history = session("s1", "20", "8", [[95, 5, "warmup"], [135, 8], [135, 8], [95, 6, "drop"], [115, 5, "backoff"]]);
+    expect(defaultProgressionGoal(history, set("8", 1), upper)).toMatchObject({ weight: 140, reps: 8, status: "up" });
+    expect(defaultProgressionGoal(history, set("8", 0, "warmup"), upper)).toBeNull();
+    expect(defaultProgressionGoal(history, set("8", 3, "drop"), upper)).toBeNull();
+    expect(defaultProgressionGoal(history, set("8", 4, "backoff"), upper)).toBeNull();
+  });
+  it("last time is the last time at THIS rep scheme (the correlating week), not the last session", () => {
+    const history = [...session("s1", "06", "5", [[200, 5], [200, 5]]), ...session("s2", "13", "12", [[150, 9]])];
+    expect(defaultProgressionGoal(history, set("5"), lower)).toMatchObject({ weight: 210, last: { weight: 200, reps: 5 } });
+  });
+  it("never logged at this rep scheme, or no rep target: no goal", () => {
+    expect(defaultProgressionGoal([], set("8"), upper)).toBeNull();
+    expect(defaultProgressionGoal(session("s1", "20", "8", [[100, 8]]), set("AMRAP"), upper)).toBeNull();
+  });
+});
+
+describe("what wins", () => {
+  const history = session("s1", "20", "8", [[135, 8], [135, 8]]);
+  it("a weight the coach typed wins (and a higher one beats last time, as before)", () => {
+    expect(suggestForSet(history, { ...set("8"), targetWeight: 150 }, upper)).toEqual({ weight: 150, reps: null, last: null });
+    expect(suggestForSet(history, { ...set("8"), targetWeight: 100 }, upper)).toEqual({ weight: 135, reps: null, last: null });
+  });
+  it("an exercise's own progression rule wins: today's suggestion stays, the default stays out", () => {
+    expect(suggestForSet(history, { ...set("8"), targetWeight: null }, { lower: false, ownRule: true })).toEqual({ weight: 135, reps: null, last: null });
+  });
+  it("a percent of max wins", () => {
+    expect(suggestForSet(history, { ...set("8"), targetWeight: null, targetPctMax: 75 }, upper).reps).toBeNull();
+  });
+  it("otherwise the default progression", () => {
+    expect(suggestForSet(history, { ...set("8"), targetWeight: null }, upper)).toEqual({ weight: 140, reps: 8, last: { weight: 135, reps: 8 } });
+  });
+  it("with nothing to progress from (no rep target), last time's weight at that rep scheme as before", () => {
+    expect(suggestForSet(history, { ...set("10+"), targetWeight: null }, upper)).toEqual({ weight: null, reps: null, last: null });
+  });
+});
+
+describe("one function for the client's logger and the coach's builder", () => {
+  // A fake database answering the one read: the template set each logged set was logged against (8-12 targeted).
+  const db = { from: () => ({ select: () => ({ in: async () => ({ data: [0, 1].map((o) => ({ group_workout_exercise_id: "t1", set_order: o, target_reps: "8-12", target_rpe: null, target_rir: null })) }) }) }) };
+  const row = (o: number, reps: number, sessionId: string, setType = "working") => ({
+    weight: 135, reps, rpe: null, rir: null, set_order: o, set_type: setType, completed_at: `2026-11-20T10:0${o}:00Z`,
+    session_exercises: { exercise_name: "Bench Press", group_workout_exercise_id: "t1", session_id: sessionId },
+  });
+  const exercise = { exerciseName: "Bench Press", sets: [0, 1].map((o) => ({ id: `x${o}`, targetReps: "8-12", targetRpe: null, targetRir: null, targetWeight: null, setOrder: o })) };
+  it("all hit: +5 lb and the bottom of the range, with last time", async () => {
+    const out = await setSuggestionsFromHistory(db, [exercise], [row(0, 12, "old"), row(1, 12, "old")]);
+    expect(out.get("x0")).toEqual({ weight: 140, reps: 8, last: { weight: 135, reps: 12 } });
+    expect((await suggestedWeightsFromHistory(db, [exercise], [row(0, 12, "old"), row(1, 12, "old")])).get("x1")).toBe(140);
+  });
+  it("the workout being logged now is not last time", async () => {
+    const out = await setSuggestionsFromHistory(db, [exercise], [row(0, 12, "now"), row(1, 12, "now"), row(0, 10, "old"), row(1, 9, "old")], { excludeSessionId: "now" });
+    expect(out.get("x0")).toEqual({ weight: 135, reps: 11, last: { weight: 135, reps: 10 } });
+  });
+  it("the page, the swap in the logger and the builder's route all go through it", () => {
+    const page = read("app/sessions/[sessionId]/page.tsx");
+    expect(page).toContain("await setSuggestionsFromHistory(");
+    expect(page).toContain("excludeSessionId: params.sessionId");
+    expect(page).toContain("suggestedReps: sl.reps == null ? suggestionBySetId.get(sl.id)?.reps ?? null : null,");
+    expect(page).not.toContain("findCorrelatingWeightSuggestion");
+    const logger = read("components/logging/session-logger.tsx");
+    expect(logger).toContain("await setSuggestionsFromHistory(");
+    expect(logger).not.toContain("suggestedWeight: lastTime.weight }");
+    const route = read("app/api/coach/day-logged/route.ts");
+    expect(route).toContain("ownRule: ruleKeys.has(progressionKey(ex.exercise_name, ex.progression_slot)),");
+    expect(route).toContain("{ unit }");
+  });
+});
+
+describe("the set rows show the goal in grey and last time under the row", () => {
+  const base = {
+    id: "a", setOrder: 0, setType: "working" as const, weight: null, reps: null, rpe: null, rir: null, tempo: null, timeSeconds: null, height: null, distance: null, restSeconds: null, pace: null,
+    status: "pending" as const, targetReps: 8, targetRepsHint: "8–12",
+  };
+  const render = (sets: object[], unit: "lb" | "kg" = "lb") =>
+    renderToStaticMarkup(
+      createElement(LiftUnitProvider, { unit } as never, createElement(ExerciseSetGrid, { sets: sets as never, trackedFields: ["reps", "weight"], readOnly: false, onSetChange: () => {} }))
+    );
+  it("the weight and reps boxes show the goal; 'Last: 135 × 12' sits under the row", () => {
+    const html = render([{ ...base, suggestedWeight: 140, suggestedReps: 8, lastLogged: { weight: 135, reps: 12 } }]);
+    expect(html).toContain('placeholder="140"');
+    expect(html).toContain('placeholder="8"');
+    expect(html).not.toContain('placeholder="8–12"');
+    expect(html).toContain("Last: 135 × 12");
+    expect(html).toContain('data-set-last="a"');
+    expect(html).toContain("tabular-nums");
+  });
+  it("without a goal, the reps box keeps the coach's range and there is no Last line", () => {
+    const html = render([{ ...base, suggestedWeight: 135 }]);
+    expect(html).toContain('placeholder="8–12"');
+    expect(html).not.toContain("Last:");
+  });
+  it("in kilograms", () => {
+    const html = render([{ ...base, suggestedWeight: kgToLb(82.5), suggestedReps: 6, lastLogged: { weight: kgToLb(80), reps: 8 } }], "kg");
+    expect(html).toContain('placeholder="82.5"');
+    expect(html).toContain("Last: 80 × 8");
+  });
+});

@@ -23,12 +23,12 @@ import { SendToClientButton } from "@/components/session/send-to-client-button";
 import { SessionStopwatch } from "@/components/session/session-stopwatch";
 import { BottomTabBar } from "@/components/athlete/bottom-tab-bar";
 import type { SessionExerciseEntry } from "@/lib/types";
-import { findCorrelatingWeightSuggestion, resolveWeightSuggestion } from "@/lib/set-suggestions";
+import { ownRuleKeys, patternNamesById, setSuggestionsFromHistory } from "@/lib/suggested-weights";
+import { progressionKey } from "@/lib/progressions";
 import { findAthleteVisibleCoachNoteForExercise } from "@/lib/exercise-note-history";
-import { parseRepTarget, repTargetValue } from "@/lib/rep-target";
+import { parseRepTarget } from "@/lib/rep-target";
 import { readLoggedSets } from "@/lib/read-logged-sets";
 import { resumeSession } from "@/lib/resume-session";
-import { countsForProgress } from "@/lib/set-types";
 import { computeVolumeHistory } from "@/lib/exercise-volume-history";
 import { sessionBackHref } from "@/lib/session-back-href";
 import { ExitWorkoutButton } from "@/components/session/exit-workout-button";
@@ -121,7 +121,7 @@ export default async function SessionPage(
       .select(
         `
       id, exercise_name, exercise_order, is_swapped, is_added, movement_pattern_id, tracked_fields, group_workout_exercise_id, athlete_note,
-      group_workout_exercises ( notes, exercise_name, display_name ),
+      group_workout_exercises ( notes, exercise_name, display_name, progression_slot ),
       set_logs ( id, set_order, weight, reps, rpe, rir, tempo, time_seconds, height, distance, rest_seconds, pace, status, weight_confirmed, data_flag, data_flag_reason )
     `
       )
@@ -242,7 +242,10 @@ export default async function SessionPage(
       pace: string | null;
       reps: number | null;
       repsHint: string | null;
+      // the coach's rep target as written ("8-12"): the default progression works within its range
+      repsText: string | null;
       weight: number | null;
+      pctMax: number | null;
     }
   >();
   if (templateExerciseIds.length > 0) {
@@ -273,6 +276,8 @@ export default async function SessionPage(
         // a range ("12-15") stands for its low end; the whole range is the reps box's grey target (lib/rep-target.ts, Nov 21)
         reps: parseRepTarget(t.target_reps).value,
         repsHint: parseRepTarget(t.target_reps).hint,
+        repsText: t.target_reps == null ? null : String(t.target_reps),
+        pctMax: t.target_pct_max == null ? null : Number(t.target_pct_max),
         weight: setWeightFor({ targetWeight: t.target_weight, targetPctMax: t.target_pct_max == null ? null : Number(t.target_pct_max) }, liftOfTemplate.get(t.group_workout_exercise_id) ?? "", athleteMaxes),
       });
     }
@@ -335,54 +340,44 @@ export default async function SessionPage(
     }
   }
 
-  const priorTemplateIds = Array.from(
-    new Set(
-      (priorRows ?? [])
-        .map((r: any) => r.session_exercises.group_workout_exercise_id as string | null)
-        .filter((id: string | null): id is string => !!id)
-    )
+  // Each set's gray weight and goal reps, and what it was last time: the SAME function the coach's builder uses (lib/suggested-weights.ts, lib/default-progression.ts), so the two cannot disagree.
+  // An exercise with its own progression rule keeps today's suggestion; every other one follows the default progression. This workout's own sets are not "last time".
+  const liftUnit = await loadLiftUnit(supabase, session.athlete_id);
+  const [ruleKeys, patternNames] = await Promise.all([
+    ownRuleKeys(
+      supabase,
+      ((programRow as { program_id?: string | null } | null)?.program_id as string | null) ?? null,
+      ((sessionExercises ?? []) as any[]).map((se) => se.group_workout_exercises?.exercise_name).filter(Boolean)
+    ),
+    patternNamesById(supabase, ((sessionExercises ?? []) as any[]).map((se) => se.movement_pattern_id)),
+  ]);
+  const patternNameOf = (se: any): string | null => (se.movement_pattern_id ? patternNames.get(se.movement_pattern_id) ?? null : null);
+  // A swapped exercise keeps its place's rule (rules belong to the program's exercise and its slot, as in lib/progressions.ts).
+  const ownRuleOf = (se: any): boolean =>
+    !!se.group_workout_exercise_id && !!se.group_workout_exercises && ruleKeys.has(progressionKey(se.group_workout_exercises.exercise_name, se.group_workout_exercises.progression_slot));
+  const suggestionBySetId = await setSuggestionsFromHistory(
+    supabase,
+    ((sessionExercises ?? []) as any[]).map((se) => ({
+      exerciseName: se.exercise_name as string,
+      patternName: patternNameOf(se),
+      ownRule: ownRuleOf(se),
+      sets: ((se.set_logs ?? []) as any[]).map((sl) => {
+        const target = se.group_workout_exercise_id ? targetsByExerciseAndOrder.get(`${se.group_workout_exercise_id}:${sl.set_order}`) : undefined;
+        return {
+          id: sl.id as string,
+          targetReps: target?.repsText ?? null,
+          targetRpe: target?.rpe ?? null,
+          targetRir: target?.rir ?? null,
+          targetWeight: target?.weight ?? null,
+          targetPctMax: target?.pctMax ?? null,
+          setOrder: sl.set_order as number,
+          setType: asSetType(setTypeById.get(sl.id)),
+        };
+      }),
+    })),
+    (priorRows ?? []) as any[],
+    { unit: liftUnit, excludeSessionId: params.sessionId }
   );
-  const { data: priorTargetRows } = priorTemplateIds.length > 0
-    ? await supabase
-        .from("group_workout_exercise_sets")
-        .select("group_workout_exercise_id, set_order, target_reps, target_rpe, target_rir")
-        .in("group_workout_exercise_id", priorTemplateIds)
-    : { data: [] as any[] };
-
-  const priorTargetByExerciseAndOrder = new Map<
-    string,
-    { targetReps: number | null; targetRpe: number | null; targetRir: number | null }
-  >();
-  for (const row of priorTargetRows ?? []) {
-    priorTargetByExerciseAndOrder.set(`${row.group_workout_exercise_id}::${row.set_order}`, {
-      targetReps: repTargetValue(row.target_reps),
-      targetRpe: row.target_rpe,
-      targetRir: row.target_rir,
-    });
-  }
-
-  const historyByExerciseName = new Map<
-    string,
-    { loggedAt: string; weight: number | null; targetReps: number | null; targetRpe: number | null; targetRir: number | null }[]
-  >();
-  for (const row of (priorRows ?? []) as any[]) {
-    // Weight suggestions are made from working sets only (a warm-up's weight says nothing about what to load).
-    if (!countsForProgress(row.set_type)) continue;
-    const name = row.session_exercises.exercise_name as string;
-    const templateId = row.session_exercises.group_workout_exercise_id as string | null;
-    const targets = templateId
-      ? priorTargetByExerciseAndOrder.get(`${templateId}::${row.set_order}`)
-      : undefined;
-    const list = historyByExerciseName.get(name) ?? [];
-    list.push({
-      loggedAt: row.completed_at,
-      weight: row.weight,
-      targetReps: targets?.targetReps ?? null,
-      targetRpe: targets?.targetRpe ?? row.rpe ?? null,
-      targetRir: targets?.targetRir ?? row.rir ?? null,
-    });
-    historyByExerciseName.set(name, list);
-  }
 
   const mediaByName = new Map<
     string,
@@ -438,6 +433,9 @@ export default async function SessionPage(
         ...(headersBySessionExercise.has(se.id) ? { sectionHeaders: headersBySessionExercise.get(se.id) } : {}),
         ...(everyWeekSwap && se.group_workout_exercise_id && !se.is_added ? { everyWeekSwap: true } : {}),
         volumeHistory: volumeHistoryByExerciseName.get(se.exercise_name) ?? [],
+        // for a swap or an added exercise mid-workout, the logger works its default progression out the same way (lib/suggested-weights.ts)
+        patternName: patternNameOf(se),
+        ownProgressionRule: ownRuleOf(se),
         sets: (se.set_logs ?? [])
           .slice()
           .sort((a: any, b: any) => a.set_order - b.set_order)
@@ -475,18 +473,9 @@ export default async function SessionPage(
               targetRestSeconds: target?.restSeconds ?? null,
               targetRestMaxSeconds: target?.restMaxSeconds ?? null,
               targetPace: target?.pace ?? null,
-              suggestedWeight:
-                sl.weight == null
-                  ? resolveWeightSuggestion(
-                      findCorrelatingWeightSuggestion(
-                        historyByExerciseName.get(se.exercise_name) ?? [],
-                        target?.reps ?? null,
-                        target?.rpe ?? null,
-                        target?.rir ?? null
-                      ),
-                      target?.weight ?? null
-                    )
-                  : null,
+              suggestedWeight: sl.weight == null ? suggestionBySetId.get(sl.id)?.weight ?? null : null,
+              suggestedReps: sl.reps == null ? suggestionBySetId.get(sl.id)?.reps ?? null : null,
+              lastLogged: suggestionBySetId.get(sl.id)?.last ?? null,
             };
           }),
       };
@@ -692,7 +681,7 @@ export default async function SessionPage(
         )}
       </header>
 
-      <LiftUnitProvider unit={await loadLiftUnit(supabase, session.athlete_id)}>
+      <LiftUnitProvider unit={liftUnit}>
       <SessionLogger
         sessionId={session.id}
         isCompleted={session.status !== "in_progress"}
