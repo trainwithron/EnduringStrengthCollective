@@ -44,7 +44,20 @@ const RULES: [string, { a?: string[]; d?: string[]; diet?: string }][] = [
   ["nothing spicy", { d: ["spicy"] }],
   // F
   ["not big on spicy food", { d: ["spicy food"] }],
+  // Assistant re-check of Part 2, 3: a label before the foods, and a time after the food
+  ["off the table: pork", { d: ["pork"] }],
+  ["off the table: pork, shellfish", { a: ["shellfish"], d: ["pork"] }],
+  ["off limits: mushrooms", { d: ["mushrooms"] }],
+  ["no dairy at night", { a: ["dairy"] }],
+  ["no pork on weekends", { d: ["pork"] }],
+  ["nothing sweet after 8pm", { d: ["sweet"] }],
+  ["gave up on dairy", { a: ["dairy"] }],
 ];
+
+// Assistant re-check of Part 2, 2 and 3: how often a food is eaten is eating context, and what follows "quit" / "gave up" / "nothing" / "keep it" that is no food is no dislike
+// (the retry box SAVES its dislikes). Each makes no rule in a note, the retry box or the restrictions field.
+const FREQUENCY_CONTEXT = ["eggs every morning", "fish on fridays", "Fish on Fridays", "salmon twice a week", "eggs for breakfast", "chicken, rice, eggs most days", "peanut butter daily"];
+const JUNK = ["quit her job", "gave up on dieting", "refuses to weigh food", "keep it simple", "nothing after 8pm", "keep carbs out at night", "off season", "off days she eats less"];
 
 // Meat words read as their group, the same way "no meat" / "no red meat" are.
 const SAME_AS: [string, string][] = [
@@ -75,6 +88,8 @@ describe("a coach's note: context is not a rule (M3)", () => {
     "has no kitchen at college",
     "quit smoking",
     "off season",
+    ...FREQUENCY_CONTEXT,
+    ...JUNK,
   ];
   for (const note of CONTEXT) {
     it(`"${note}" makes no rule`, () => {
@@ -149,6 +164,14 @@ describe("the client's retry box", () => {
 // Spot Commander, Dec 4: the one-day builder's "Dietary restrictions / diet type / disliked foods" field asks for what to avoid, so a food named there on its own stays out
 // ("mushrooms, olives"), as before. ONLY that field (in the browser, and the meal-plan route's own read of the same field) reads with RESTRICTIONS_FIELD.
 describe("the one-day builder's restrictions field: a food named on its own is out", () => {
+  it("no-food text makes nothing in the field either (\"off season\", \"off days she eats less\", \"quit her job\")", () => {
+    for (const note of JUNK) expect(rulesFromTypedText(note, RESTRICTIONS_FIELD), note).toEqual(EMPTY);
+  });
+  it("a food named on its own is ONLY the food: with how often it is eaten it is context in a note; the field still reads it as out", () => {
+    expect(rulesFromTypedText("chicken, rice, eggs")).toEqual({ ...EMPTY, allergies: ["egg"] });
+    expect(rulesFromTypedText("eggs every morning, no shellfish")).toEqual({ ...EMPTY, allergies: ["shellfish"] });
+    expect(rulesFromTypedText("fish on fridays", RESTRICTIONS_FIELD).allergies).toEqual(["fish"]);
+  });
   it("bare foods are rules in the field; in a note only allergen foods are", () => {
     expect(rulesFromTypedText("mushrooms, olives", RESTRICTIONS_FIELD).dislikes.sort()).toEqual(["mushrooms", "olives"]);
     expect(rulesFromTypedText("mushrooms, olives")).toEqual(EMPTY);

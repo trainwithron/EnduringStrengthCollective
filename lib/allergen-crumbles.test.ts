@@ -79,6 +79,16 @@ export const CRUMBLES_BLOCKED = [
   "Ground beef crumbles with breadcrumbs",
   "Ground beef crumbles (matched: Beef, ground, crumbles, with wheat filler)",
   "Ground turkey crumbles, oat crumble topping",
+  // (Assistant re-check of Part 2: the singular is a crumble DISH with a flour topping; only the plural "crumbles" of a plain ground meat is taken off)
+  "Chicken crumble: 300g",
+  "Turkey crumble",
+  "Pork crumble",
+  "Chicken pan crumble",
+  "Beef meat crumble",
+  "Beef crumble",
+  "Ground beef crumble",
+  "Ground beef crumble: 150g",
+  "Ground beef crumbles and chicken crumble",
 ];
 
 describe("ground-meat crumbles are not gluten; every other crumble is (M1)", () => {

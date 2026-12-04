@@ -612,17 +612,18 @@ function sameOatFood(own: string): boolean {
 // plain vocabulary taken off, has nothing left, and it names one plain meat (beef, turkey, pork, chicken, bison). Block-first: a brand, a flavour or style ("taco", "maple",
 // "breakfast", "smoked", "beef-style"), a meat-free product ("TVP", "pea protein", "faux"), a sausage or anything else keeps its crumbles.
 const PLAIN_MEAT_WORDS = new Set([
-  "ground", "beef", "turkey", "pork", "chicken", "bison", "meat", "lean", "extra", "fat", "free", "cooked", "raw", "pan", "browned", "broiled", "crumble", "crumbles", "drained",
+  "ground", "beef", "turkey", "pork", "chicken", "bison", "meat", "lean", "extra", "fat", "free", "cooked", "raw", "pan", "browned", "broiled", "crumbles", "drained",
   "organic", "grass", "fed", "fresh", "frozen", "plain", "unseasoned", "g", "oz", "lb", "lbs",
 ]);
 const PLAIN_MEAT_KIND = /\b(?:beef|turkey|pork|chicken|bison)\b/;
 // a word of the list, or a number (with its unit: "150g", "4oz"); "%", punctuation and brackets are gone after normalizeText
 const isPlainMeatWord = (w: string) => PLAIN_MEAT_WORDS.has(w) || /^\d+(?:g|oz|lbs?)?$/.test(w);
 function plainGroundMeatCrumbles(text: string, whole: string): string {
-  if (!/\bcrumbles?\b/.test(text)) return text;
+  // only the plural: "Chicken crumble" and "Beef crumble" are savoury crumble DISHES with a flour topping (Assistant re-check of Part 2)
+  if (!/\bcrumbles\b/.test(text)) return text;
   const words = normalizeText(whole.replace(/\(\s*matched\s*:/i, " ")).trim().split(" ").filter(Boolean);
   if (!PLAIN_MEAT_KIND.test(words.join(" ")) || !words.every(isPlainMeatWord)) return text;
-  return text.replace(/\bcrumbles?\b/g, " ");
+  return text.replace(/\bcrumbles\b/g, " ");
 }
 
 // Every gluten word in the text, or only the first.

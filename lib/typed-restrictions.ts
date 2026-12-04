@@ -64,6 +64,8 @@ const LEAD = new RegExp(
       "gave up", "gives? up", "giving up", "has given up", "can'?t stand", "cannot stand", "cant stand",
       "would rather not (?:have|eat|do)", "rather not (?:have|eat|do)", "would rather not", "rather not",
       "trying to avoid", "tries to avoid", "try to avoid", "refuses? to eat", "refuses?", "refusing", "off", "quits?", "quitting", "nothing",
+      // ("off the table: pork")
+      "off the table", "off limits",
       "isn'?t into", "is not into", "aren'?t into", "are not into", "not big on", "isn'?t big on", "is not big on",
     ]
       // the longest wording first, so "not a fan of" is taken whole, not as "not"
@@ -86,9 +88,19 @@ const KEEP_OUT = /\bkeeps?\s+([a-z][a-z' ]*?)\s+out\b(?:\s+of\s+[a-z' ]+?(?=\s*(
 // A sentence that says what the client DOES eat ("eats eggs every morning", "has peanut butter on toast", "chicken, rice, eggs most days" with "eats"): a food it names on its own
 // is context, not an allergy.
 const POSITIVE = /\b(?:eats?|eating|ate|has|have|having|had|drinks?|drinking|drank|enjoys?|loves?|likes?|gets?|takes?|lives on|snacks on)\b/;
+// How often or when a food is eaten ("eggs every morning", "fish on Fridays", "salmon twice a week", "oatmeal at breakfast"): eating context, the same as POSITIVE (Assistant
+// re-check of Part 2). A food named on its own is ONLY the food.
+const FREQUENCY =
+  /\b(?:every|each|daily|most days|on (?:the )?(?:weekends?|weekdays|(?:mon|tues|wednes|thurs|fri|satur|sun)days?)|(?:\d+|one|two|three|four|five|six|seven|several|a few) times? (?:a|per|each) (?:week|day)|(?:once|twice) (?:a|per) (?:week|day)|at (?:breakfast|lunch|dinner|supper)|for (?:breakfast|lunch|dinner|supper)|in the mornings?)\b/;
+// Words a dislike never starts with: what follows "quit", "gave up", "nothing" or "refuses" there is no food ("quit her job", "gave up on dieting", "refuses to weigh food",
+// "nothing after 8pm"). (An allergen group named after one is still read: "gave up on dairy" is dairy.)
+const JUNK_START = /^(?:to|on|her|his|their|my|it|after|before|at)\b/;
+// A time at the end of what is out ("dairy at night", "pork on weekends", "sweets after 8pm"): taken off; the food is the rule.
+const TIME_TRAIL =
+  /\s+(?:at night|late at night|at bedtime|before bed(?:time)?|at (?:breakfast|lunch|dinner|supper)|for (?:breakfast|lunch|dinner|supper)|in the (?:morning|afternoon|evening)s?|during the (?:day|week)|on (?:the )?(?:weekends?|weekdays|(?:mon|tues|wednes|thurs|fri|satur|sun)days?)|(?:after|before) (?:\d+\s*(?:am|pm)?|noon|midnight|dinner|lunch|breakfast|practice|training|work|school|games?|workouts?)|(?:every|each) (?:day|night|morning|evening|week))$/;
 // What follows avoid wording but is no food: the client's day, kitchen, schedule or a meal slot ("no time to cook", "no microwave at work", "skips breakfast", "can't do mornings").
 const NOT_FOOD =
-  /^(?:time|money|budget|kitchen|stove|oven|microwave|fridge|freezer|cooking|cook|prep|prepping|meal prep|days?|mornings?|evenings?|nights?|weekends?|weekdays?|(?:mon|tues|wednes|thurs|fri|satur|sun)days?|breakfasts?|lunch(?:es)?|dinners?|suppers?|snacks?|snacking|meals?|appetite|energy|sleep|training|practice|games?|school|work|gym|idea|clue|issues?|problems?|preferences?|season|else|smoking|vaping|tobacco)\b/;
+  /^(?:time|money|budget|kitchen|stove|oven|microwave|fridge|freezer|cooking|cook|prep|prepping|meal prep|days?|mornings?|evenings?|nights?|weekends?|weekdays?|(?:mon|tues|wednes|thurs|fri|satur|sun)days?|breakfasts?|lunch(?:es)?|dinners?|suppers?|snacks?|snacking|meals?|appetite|energy|sleep|training|practice|games?|school|work|gym|idea|clue|issues?|problems?|preferences?|season|else|smoking|vaping|tobacco|simple|job|dieting|weigh\w*|carbs|carbohydrates|calories|macros)\b/;
 // Any word that says a food is out, ANYWHERE in a piece ("has to avoid peanuts", "dairy makes her sick", "epipen for peanuts", "dairy-free"). A piece with one is never filed as a
 // like. "free range" is not one.
 const NEG_CUE =
@@ -146,7 +158,7 @@ export interface RequestPiece {
 export function requestPieces(text: string | null | undefined): RequestPiece[] {
   const out: RequestPiece[] = [];
   for (const sentence of (text ?? "").replace(KEEP_OUT, "no $1").replace(LABEL_OUT, "no $1").split(/[;.!\n]/)) {
-    const positive = POSITIVE.test(sentence.toLowerCase());
+    const positive = POSITIVE.test(sentence.toLowerCase()) || FREQUENCY.test(sentence.toLowerCase());
     const start = out.length;
     let carry: "out" | "like" | null = null;
     for (const raw of sentence.split(",")) {
@@ -350,6 +362,8 @@ export function rulesFromTypedText(text: string | null | undefined, opts: { bare
       frag = frag.replace(SUBJECT, "").replace(LEAD, "");
       if (frag !== before) negated = true;
     }
+    // A time at the end ("no dairy at night", "nothing sweet after 8pm") is taken off: the food is the rule.
+    for (let i = 0; i < 2; i++) frag = frag.replace(TIME_TRAIL, "").trim();
     // An ending that says the food is out ("mushrooms make her sick", "dairy free", "shrimp is out") is avoid wording too.
     const avoided = negated || AVOID_TRAIL.test(frag);
     for (let i = 0; i < 2; i++) frag = frag.replace(TRAIL, "").trim();
@@ -403,7 +417,10 @@ export function rulesFromTypedText(text: string | null | undefined, opts: { bare
     }
     // In a note, a dislike needs avoid wording, and a food: "no time to cook", "no breakfast", "can't do mornings" are about the client's day, not a food. (The restrictions field
     // reads every food it names as out, as before.)
-    if ((opts.bareFoods === "out" || (avoided && !NOT_FOOD.test(frag))) && frag.length >= 3 && frag.length <= 40) addDislike(frag);
+    // In every reader, the restrictions field included, a dislike is a food: not the client's day ("off season", "off days she eats less") or what follows "quit" / "gave up" when it
+    // is no food ("quit her job", "gave up on dieting").
+    if (NOT_FOOD.test(frag) || JUNK_START.test(frag)) continue;
+    if ((opts.bareFoods === "out" || avoided) && frag.length >= 3 && frag.length <= 40) addDislike(frag);
   }
   out.allergies = [...allergies];
   out.dislikes = [...dislikes];
