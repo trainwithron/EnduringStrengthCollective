@@ -13,7 +13,8 @@ import { findCorrelatingEntry, findCorrelatingWeightSuggestion, resolveWeightSug
 //   * reps were missed: the same weight, and the goal is last time's reps + 1 on that set (never past the top of the range);
 //   * two sessions in a row under the bottom of the range at the same weight (lib/progression-guards.ts consecutiveMisses): about 10 percent lighter (never more than 15 percent: a light
 //     weight whose one step is more than that is held instead), and build back up.
-// A weight the coach typed stays the weight, but its reps goal and "Last:" line follow the same rule.
+// A weight the coach typed stays the weight; its reps goal comes from that weight against last time (heavier: the bottom of the range; the same or lighter: last reps + 1, never
+// past the top), and the "Last:" line shows too.
 // Warm-up, back-off and drop sets never decide "every set hit", and get no goal of their own. Pure: the client's logger, the coach's in-person logging and the coach builder all call it
 // through lib/suggested-weights.ts, so they can never disagree.
 
@@ -209,7 +210,18 @@ export function suggestForSet(
   if (set.targetPctMax != null || opts.ownRule) return today;
   const goal = defaultProgressionGoal(history, set, opts);
   if (!goal) return today;
-  // A weight the coach typed stays the weight; its reps goal and last time still follow the rule.
-  if (set.targetWeight != null) return { weight: today.weight, reps: goal.reps, last: goal.last };
+  // A weight the coach typed stays the weight (resolved as before); its reps goal is worked out from the weight actually shown, against last time.
+  if (set.targetWeight != null) {
+    const range = repTargetRange(set.targetReps);
+    const reps = today.weight != null && range ? repsForShownWeight(today.weight, goal.last, range) : goal.reps;
+    return { weight: today.weight, reps, last: goal.last };
+  }
   return { weight: goal.weight, reps: goal.reps, last: goal.last };
+}
+
+// The reps goal for a weight the coach set, compared with this set last time: heavier than last time, the bottom of the range (or the fixed number); the same or lighter, last time's
+// reps + 1, never past the top (the top when last time already reached it).
+export function repsForShownWeight(shown: number, last: { weight: number; reps: number }, range: { low: number; high: number }): number {
+  if (shown > last.weight + EPS) return range.low;
+  return Math.min(last.reps + 1, range.high);
 }

@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 vi.mock("@/lib/supabase/client", () => ({ createBrowserClient: () => ({}) }));
 
-import { defaultProgressionGoal, isLowerBody, mergeSetPatch, nextLoad, resetLoad, startingReps, suggestForSet, withSwapSuggestion, type PastSet } from "@/lib/default-progression";
+import { defaultProgressionGoal, isLowerBody, mergeSetPatch, nextLoad, repsForShownWeight, resetLoad, startingReps, suggestForSet, withSwapSuggestion, type PastSet } from "@/lib/default-progression";
 import { suggestionText } from "@/lib/day-logged";
 import { repTargetRange, repTargetValue } from "@/lib/rep-target";
 import { setSuggestionsFromHistory, suggestedWeightsFromHistory } from "@/lib/suggested-weights";
@@ -133,11 +133,40 @@ describe("what wins", () => {
   it("a weight the coach typed wins (and a higher one beats last time, as before); its reps goal and last time still follow the rule", () => {
     expect(suggestForSet(history, { ...set("8"), targetWeight: 150 }, upper)).toEqual({ weight: 150, reps: 8, last: { weight: 135, reps: 8 } });
     expect(suggestForSet(history, { ...set("8"), targetWeight: 100 }, upper)).toEqual({ weight: 135, reps: 8, last: { weight: 135, reps: 8 } });
-    // missed last time: the coach's weight, last reps + 1
+    // the reps come from the weight shown, against last time: heavier → the bottom of the range
     const missed = session("s1", "20", "8-12", [[135, 9]]);
-    expect(suggestForSet(missed, { ...set("8-12"), targetWeight: 140 }, upper)).toEqual({ weight: 140, reps: 10, last: { weight: 135, reps: 9 } });
+    expect(suggestForSet(missed, { ...set("8-12"), targetWeight: 140 }, upper)).toEqual({ weight: 140, reps: 8, last: { weight: 135, reps: 9 } });
     // no history: the coach's weight alone
     expect(suggestForSet([], { ...set("8"), targetWeight: 150 }, upper)).toEqual({ weight: 150, reps: null, last: null });
+  });
+  it("a coach's weight: the reps goal is worked out from the weight actually shown (8-12)", () => {
+    const hit = session("s1", "20", "8-12", [[135, 12]]);
+    const missed = session("s1", "20", "8-12", [[135, 9]]);
+    // the same weight as last time, which reached the top: the top
+    expect(suggestForSet(hit, { ...set("8-12"), targetWeight: 135 }, upper)).toEqual({ weight: 135, reps: 12, last: { weight: 135, reps: 12 } });
+    // heavier than last time: the bottom of the range
+    expect(suggestForSet(missed, { ...set("8-12"), targetWeight: 155 }, upper)).toEqual({ weight: 155, reps: 8, last: { weight: 135, reps: 9 } });
+    // the same weight, short of the top: last reps + 1
+    expect(suggestForSet(missed, { ...set("8-12"), targetWeight: 135 }, upper)).toEqual({ weight: 135, reps: 10, last: { weight: 135, reps: 9 } });
+    // a lighter coach number: the weight shown stays as before (last time's higher 135), reps from that weight: 135 × 12
+    const lighter = suggestForSet(hit, { ...set("8-12"), targetWeight: 125 }, upper);
+    expect(lighter).toEqual({ weight: 135, reps: 12, last: { weight: 135, reps: 12 } });
+    expect(lighter.reps).toBe(repsForShownWeight(lighter.weight as number, { weight: 135, reps: 12 }, { low: 8, high: 12 }));
+    // the rule itself, lighter than last time: last reps + 1, never past the top
+    expect(repsForShownWeight(125, { weight: 135, reps: 9 }, { low: 8, high: 12 })).toBe(10);
+    expect(repsForShownWeight(125, { weight: 135, reps: 12 }, { low: 8, high: 12 })).toBe(12);
+    // a fixed target: heavier → the number; same → last + 1 capped at the number
+    expect(repsForShownWeight(145, { weight: 135, reps: 6 }, { low: 8, high: 8 })).toBe(8);
+    expect(repsForShownWeight(135, { weight: 135, reps: 6 }, { low: 8, high: 8 })).toBe(7);
+  });
+  it("Start pre-fills the same reps for a coach's weight on a fixed target", async () => {
+    const db = { from: () => ({ select: () => ({ in: async () => ({ data: [{ group_workout_exercise_id: "t1", set_order: 0, target_reps: "8", target_rpe: null, target_rir: null }] }) }) }) };
+    const rows = [{ weight: 135, reps: 6, rpe: null, rir: null, set_order: 0, set_type: "working", completed_at: "2026-11-20T10:00:00Z", session_exercises: { exercise_name: "Bench Press", group_workout_exercise_id: "t1", session_id: "old" } }];
+    const same = await setSuggestionsFromHistory(db, [{ exerciseName: "Bench Press", sets: [{ id: "x", targetReps: "8", targetRpe: null, targetRir: null, targetWeight: 135, setOrder: 0 }] }], rows);
+    expect(startingReps("8", same.get("x")?.reps)).toBe(7);
+    const heavier = await setSuggestionsFromHistory(db, [{ exerciseName: "Bench Press", sets: [{ id: "x", targetReps: "8", targetRpe: null, targetRir: null, targetWeight: 145, setOrder: 0 }] }], rows);
+    expect(heavier.get("x")).toEqual({ weight: 145, reps: 8, last: { weight: 135, reps: 6 } });
+    expect(startingReps("8", heavier.get("x")?.reps)).toBe(8);
   });
   it("an exercise's own progression rule wins: today's suggestion stays, the default stays out", () => {
     expect(suggestForSet(history, { ...set("8"), targetWeight: null }, { lower: false, ownRule: true })).toEqual({ weight: 135, reps: null, last: null });
