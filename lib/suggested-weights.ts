@@ -31,9 +31,15 @@ export const PRIOR_SETS_SELECT = `
         weight, reps, rpe, rir, set_order, set_type, completed_at,
         session_exercises!inner (
           exercise_name, group_workout_exercise_id, session_id,
-          athlete_sessions!inner ( athlete_id )
+          athlete_sessions!inner ( athlete_id, status )
         )
       `;
+
+// Only a finished workout is "last time": a paused or abandoned one is not (its session status is read with the sets; a row without it is kept).
+export function fromFinishedWorkout(row: any): boolean {
+  const status = row?.session_exercises?.athlete_sessions?.status;
+  return status == null || status === "completed";
+}
 
 // Which template each logged set was logged against is needed to recover that set's OWN target reps/RPE/RIR: one batched read for every distinct template exercise in the history.
 // excludeSessionId: the workout being logged now is not "last time" (a set done a minute ago must not move the next set's goal).
@@ -43,7 +49,7 @@ export async function setSuggestionsFromHistory(
   priorRows: any[],
   opts: { unit?: LoadUnit; excludeSessionId?: string | null } = {}
 ): Promise<Map<string, SetSuggestion>> {
-  const rows = opts.excludeSessionId ? priorRows.filter((r) => r.session_exercises?.session_id !== opts.excludeSessionId) : priorRows;
+  const rows = priorRows.filter((r) => fromFinishedWorkout(r) && (!opts.excludeSessionId || r.session_exercises?.session_id !== opts.excludeSessionId));
   const templateExerciseIds = Array.from(
     new Set(rows.map((r) => r.session_exercises.group_workout_exercise_id as string | null).filter((id): id is string => !!id))
   );

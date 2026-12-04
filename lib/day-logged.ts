@@ -1,5 +1,7 @@
 import { ACTUAL_COLUMN, type TrackedField } from "@/lib/exercise-fields";
 import { formatRest } from "@/lib/rest-time";
+import { liftCellText } from "@/lib/lift-weight";
+import type { WeightUnit } from "@/lib/units";
 
 // What the coach's builder shows for a client's own program besides the prescription: the numbers the client actually logged (past days) and the gray weight suggestion (days not
 // done yet). Pure shaping; the route does the reading.
@@ -36,4 +38,10 @@ export function loggedText(values: LoggedValues | undefined, field: TrackedField
   if (v === undefined) return "";
   if ((field === "rest" || field === "time") && typeof v === "number") return v > 0 ? formatRest(v) : "";
   return String(v);
+}
+
+// The builder's grey suggested weight for a set (stored pounds): a pound client's as the number ("140"), a kilogram client's in kilograms to one decimal with its unit ("62.5 kg"),
+// never the raw stored pounds ("137.79"). Taking it still writes the stored pounds.
+export function suggestionText(lbs: number, unit: WeightUnit = "lb"): string {
+  return unit === "kg" ? `${liftCellText(lbs, "kg")} kg` : String(Math.round(lbs * 10) / 10);
 }

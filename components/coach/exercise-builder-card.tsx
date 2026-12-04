@@ -39,7 +39,8 @@ import { lastTimeLine } from "@/lib/superset-links";
 import { useSaveToastChannel } from "./desktop/save-toast-channel";
 import { CARDIO_PRESETS, type CardioPreset } from "@/lib/cardio-presets";
 import type { RestTempoSuggestion } from "@/lib/training-intent";
-import { loggedText, type LoggedValues } from "@/lib/day-logged";
+import { loggedText, suggestionText, type LoggedValues } from "@/lib/day-logged";
+import type { WeightUnit } from "@/lib/units";
 import { restoreExercise, snapshotExerciseOverrides } from "@/lib/program-restore";
 import { firstSetFollowers } from "@/lib/first-set-fanout";
 import { showUndo } from "@/lib/undo-toast";
@@ -170,6 +171,7 @@ export function ExerciseBuilderCard({
   restSuggestions,
   loggedBySet,
   suggestedWeights,
+  suggestedWeightUnit = "lb",
   canMoveUp,
   canMoveDown,
   onMoveUp,
@@ -213,6 +215,8 @@ export function ExerciseBuilderCard({
   loggedBySet?: Record<number, LoggedValues>;
   // On a client's own program, a day not done yet: the gray weight the client will be suggested for each set (set id -> weight). Empty weight boxes show it; one tap accepts.
   suggestedWeights?: Record<string, number>;
+  // The client's lb or kg: a kilogram client's suggestion shows in kilograms (lib/day-logged.ts suggestionText).
+  suggestedWeightUnit?: WeightUnit;
   canMoveUp: boolean;
   canMoveDown: boolean;
   onMoveUp: () => void;
@@ -1165,7 +1169,7 @@ export function ExerciseBuilderCard({
                       <TargetCell
                         key={set.id}
                         logged={isLoggedDay ? loggedText(loggedBySet?.[set.setOrder], field) : undefined}
-                        suggestion={field === "weight" && !isLoggedDay && targetValue(set, field) === "" && suggestedWeights?.[set.id] !== undefined ? String(suggestedWeights[set.id]) : undefined}
+                        suggestion={field === "weight" && !isLoggedDay && targetValue(set, field) === "" && suggestedWeights?.[set.id] !== undefined ? suggestionText(suggestedWeights[set.id], suggestedWeightUnit) : undefined}
                         value={targetValue(set, field)}
                         kind={field === "rest" || field === "time" || field === "weight" ? "text" : def.kind}
                         label={field === "rest" || field === "time" ? `${builderLabel(field, def.label)} (m:ss), set ${i + 1}` : `${def.label}, set ${i + 1}`}

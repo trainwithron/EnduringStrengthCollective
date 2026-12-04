@@ -545,6 +545,7 @@ export function DayCard({
                       restSuggestions={restSuggestions}
                       loggedBySet={dayLogged.logged[item.id]}
                       suggestedWeights={dayLogged.suggestions}
+                      suggestedWeightUnit={dayLogged.unit}
                       canMoveUp={index > 0}
                       canMoveDown={index < sortedItems.length - 1}
                       onMoveUp={() => moveItem(sortedItems, index, -1)}

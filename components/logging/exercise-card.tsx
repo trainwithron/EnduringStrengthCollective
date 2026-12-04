@@ -220,7 +220,7 @@ export function ExerciseCard({
         const suggested = convertWeightAcrossVariants(lastTime.weight, oldName, name, ratioRow);
         if (suggested != null) {
           for (const set of exercise.sets) {
-            if (set.weight == null) onSetChange(set.id, { suggestedWeight: suggested });
+            if (set.weight == null) onSetChange(set.id, { suggestedWeight: suggested, suggestionFrom: "conversion" });
           }
         }
       }

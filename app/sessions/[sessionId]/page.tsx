@@ -298,7 +298,7 @@ export default async function SessionPage(
           weight, reps, rpe, rir, set_order, set_type, completed_at,
           session_exercises!inner (
             exercise_name, group_workout_exercise_id, session_id,
-            athlete_sessions!inner ( athlete_id )
+            athlete_sessions!inner ( athlete_id, status )
           )
         `,
         (q) =>
@@ -306,6 +306,9 @@ export default async function SessionPage(
             .in("session_exercises.exercise_name", exerciseNamesInSession)
             .eq("session_exercises.athlete_sessions.athlete_id", session.athlete_id)
             .eq("status", "completed")
+            // newest first, so the most recent sessions are the ones read
+            .order("completed_at", { ascending: false })
+            .limit(2000)
       )
     : { data: [] as any[] };
 
@@ -342,8 +345,8 @@ export default async function SessionPage(
 
   // Each set's gray weight and goal reps, and what it was last time: the SAME function the coach's builder uses (lib/suggested-weights.ts, lib/default-progression.ts), so the two cannot disagree.
   // An exercise with its own progression rule keeps today's suggestion; every other one follows the default progression. This workout's own sets are not "last time".
-  const liftUnit = await loadLiftUnit(supabase, session.athlete_id);
-  const [ruleKeys, patternNames] = await Promise.all([
+  const [liftUnit, ruleKeys, patternNames] = await Promise.all([
+    loadLiftUnit(supabase, session.athlete_id),
     ownRuleKeys(
       supabase,
       ((programRow as { program_id?: string | null } | null)?.program_id as string | null) ?? null,
@@ -473,7 +476,9 @@ export default async function SessionPage(
               targetRestSeconds: target?.restSeconds ?? null,
               targetRestMaxSeconds: target?.restMaxSeconds ?? null,
               targetPace: target?.pace ?? null,
+              targetPctMax: target?.pctMax ?? null,
               suggestedWeight: sl.weight == null ? suggestionBySetId.get(sl.id)?.weight ?? null : null,
+              ...(sl.weight == null && suggestionBySetId.get(sl.id)?.weight != null ? { suggestionFrom: "history" as const } : {}),
               suggestedReps: sl.reps == null ? suggestionBySetId.get(sl.id)?.reps ?? null : null,
               lastLogged: suggestionBySetId.get(sl.id)?.last ?? null,
             };

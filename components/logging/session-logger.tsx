@@ -25,9 +25,9 @@ import { DemoBrowserSheet } from "./demo-browser-sheet";
 import type { DemoRow } from "@/lib/exercise-demo";
 import type { ReadForViewer } from "@/lib/read-content/for-viewer";
 import { ExerciseNameInput } from "@/components/coach/exercise-name-input";
-import { fetchExerciseHistory } from "@/lib/exercise-history-fetch";
+import { historyFromRows } from "@/lib/exercise-history-fetch";
 import { PRIOR_SETS_SELECT, setSuggestionsFromHistory } from "@/lib/suggested-weights";
-import type { SetSuggestion } from "@/lib/default-progression";
+import { mergeSetPatch, withSwapSuggestion, type SetSuggestion } from "@/lib/default-progression";
 import { useLiftUnit } from "./lift-unit-context";
 import { afterSupersetSet, supersetLine, supersetPlaces } from "@/lib/supersets";
 import { barRest, nextExerciseId } from "@/lib/logger-bottom-bar";
@@ -258,7 +258,8 @@ export function SessionLogger({
   function handleSetChange(exerciseId: string, setId: string, patch: Partial<SetLogEntry>) {
     updateExercise(exerciseId, (ex) => ({
       ...ex,
-      sets: ex.sets.map((s) => (s.id === setId ? { ...s, ...patch } : s)),
+      // a swap's converted weight never replaces the shared suggestion (lib/default-progression.ts mergeSetPatch)
+      sets: ex.sets.map((s) => (s.id === setId ? mergeSetPatch(s, patch) : s)),
     }));
   }
 
@@ -275,18 +276,17 @@ export function SessionLogger({
   // progression's goal when there is one (lib/suggested-weights.ts), else last time's weight.
   async function loadHistory(exerciseId: string, name: string, entry?: SessionExerciseEntry) {
     const supabase = createBrowserClient();
-    const [history, priorRows] = await Promise.all([
-      fetchExerciseHistory(supabase, { athleteId, exerciseName: name, excludeSessionId: sessionId }),
-      supabase
-        .from("set_logs")
-        .select(PRIOR_SETS_SELECT)
-        .eq("session_exercises.exercise_name", name)
-        .eq("session_exercises.athlete_sessions.athlete_id", athleteId)
-        .eq("status", "completed")
-        .order("completed_at", { ascending: false })
-        .limit(1000)
-        .then((r: { data: unknown[] | null }) => (r.data ?? []) as any[]),
-    ]);
+    // One read of the new name's logged sets: "Last time" and the sparkline come from every other session (as before), the suggestions from finished ones (lib/suggested-weights.ts).
+    const { data: rowsRead, error: readError } = await supabase
+      .from("set_logs")
+      .select(PRIOR_SETS_SELECT)
+      .eq("session_exercises.exercise_name", name)
+      .eq("session_exercises.athlete_sessions.athlete_id", athleteId)
+      .eq("status", "completed")
+      .order("completed_at", { ascending: false })
+      .limit(1000);
+    const priorRows = (readError ? [] : rowsRead ?? []) as any[];
+    const history = historyFromRows(priorRows.filter((r) => r.session_exercises?.session_id !== sessionId));
     const lastTime = history.lastTime;
     if (lastTime) setLastTimeAdded((prev) => ({ ...prev, [name]: lastTime }));
     // its sets and targets (an added exercise has no rep target, so it keeps last time's weight)
@@ -299,7 +299,16 @@ export function SessionLogger({
               exerciseName: name,
               patternName: current.patternName ?? null,
               ownRule: current.ownProgressionRule ?? false,
-              sets: current.sets.map((s) => ({ id: s.id, targetReps: s.targetRepsHint ?? s.targetReps ?? null, targetRpe: s.targetRpe ?? null, targetRir: s.targetRir ?? null, targetWeight: s.targetWeight ?? null, setOrder: s.setOrder, setType: s.setType ?? null })),
+              sets: current.sets.map((s) => ({
+                id: s.id,
+                targetReps: s.targetRepsHint ?? s.targetReps ?? null,
+                targetRpe: s.targetRpe ?? null,
+                targetRir: s.targetRir ?? null,
+                targetWeight: s.targetWeight ?? null,
+                targetPctMax: s.targetPctMax ?? null,
+                setOrder: s.setOrder,
+                setType: s.setType ?? null,
+              })),
             },
           ],
           priorRows,
@@ -312,15 +321,7 @@ export function SessionLogger({
         : {
             ...ex,
             volumeHistory: history.volumeHistory,
-            sets: ex.sets.map((s) => {
-              const g = suggestions.get(s.id);
-              return {
-                ...s,
-                ...(s.weight == null && s.suggestedWeight == null ? { suggestedWeight: g?.weight ?? lastTime?.weight ?? null } : {}),
-                ...(s.reps == null ? { suggestedReps: g?.reps ?? null } : {}),
-                lastLogged: g?.last ?? null,
-              };
-            }),
+            sets: ex.sets.map((s) => withSwapSuggestion(s, suggestions.get(s.id), lastTime?.weight ?? null)),
           }
     );
   }
@@ -332,7 +333,7 @@ export function SessionLogger({
       exerciseName: name,
       displayName: null, isSwapped: true,
       volumeHistory: [],
-      sets: ex.sets.map((s) => ({ ...(s.weight == null ? { ...s, suggestedWeight: null } : s), suggestedReps: null, lastLogged: null })),
+      sets: ex.sets.map((s) => ({ ...(s.weight == null ? { ...s, suggestedWeight: null } : s), suggestionFrom: null, suggestedReps: null, lastLogged: null })),
     }));
     loadHistory(exerciseId, name);
   }

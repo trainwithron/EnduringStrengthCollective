@@ -43,7 +43,7 @@ describe("a cell that was only looked at keeps its stored pounds exactly", () =>
 describe("wiring", () => {
   it("the workout screens and the overview read the unit of the person whose workout it is", () => {
     // read once and shared with the default progression (lib/default-progression.ts), which works a goal out in the same unit
-    expect(src("app/sessions/[sessionId]/page.tsx")).toContain("const liftUnit = await loadLiftUnit(supabase, session.athlete_id);");
+    expect(src("app/sessions/[sessionId]/page.tsx")).toContain("const [liftUnit, ruleKeys, patternNames] = await Promise.all([\n    loadLiftUnit(supabase, session.athlete_id),");
     expect(src("app/sessions/[sessionId]/page.tsx")).toContain("<LiftUnitProvider unit={liftUnit}>");
     const ov = src("components/logging/workout-overview-view.tsx");
     expect(ov).toContain("loadLiftUnit(await createServerClient(), athleteId)");

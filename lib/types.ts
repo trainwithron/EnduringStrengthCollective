@@ -89,6 +89,10 @@ export interface SetLogEntry {
   suggestedReps?: number | null;
   // What this set was last time, shown under its row ("Last: 135 × 8") when the default progression made the goal.
   lastLogged?: { weight: number; reps: number } | null;
+  // Where suggestedWeight came from: the shared suggestion (lib/suggested-weights.ts) or a swap's converted weight. The shared one always wins (lib/default-progression.ts mergeSetPatch).
+  suggestionFrom?: "history" | "conversion" | null;
+  // The coach's percent of max for this set, when it has one: a percent decides the weight, never the default progression (kept for a swap mid-workout).
+  targetPctMax?: number | null;
   // True once the athlete has explicitly committed a weight value this
   // set (typed it, or accepted a suggestion) — false for a program's own
   // pre-fill, which lands in this same `weight` column but was never a

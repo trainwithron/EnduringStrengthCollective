@@ -20,12 +20,6 @@ interface TemplateExercise {
   sets: ExerciseSetTarget[];
 }
 
-// target_reps is free text (ranges like "8-10", tags like "AMRAP") since a
-// coach can prescribe those — only a plain number is written into the numeric
-// `reps` column (or, when the default progression has a goal for the set, that
-// goal: lib/default-progression.ts startingReps); otherwise the athlete fills
-// in what they did.
-
 export function StartWorkoutButton({
   workoutId,
   groupId,
@@ -129,12 +123,15 @@ export function StartWorkoutButton({
     const bookingId = (linkChecked ? linked : await findLinkedBooking(supabase))?.id ?? null;
 
     // The sets each template exercise starts with. An explicit per-set
-    // target_weight/target_reps is a real coach decision, so it still
-    // pre-fills for real. A progression-rule "goal" (Exercise Progressions'
-    // live computed suggestion) is never committed here as if the athlete
-    // had already reported it — it's already shown as the pre-start "Goal: ..."
-    // preview (pre-start-exercise-row.tsx); the athlete reports what they
-    // actually did, for both fields.
+    // target_weight is a real coach decision, so it pre-fills for real. Reps
+    // pre-fill only for a fixed rep target ("8"; a range, "10+" or AMRAP is left
+    // for the athlete): the default progression's goal reps for the set when
+    // there is one (target 8, 6 last time: 7), else the target itself
+    // (lib/default-progression.ts startingReps, the same goal the logger shows).
+    // A progression-rule "goal" (Exercise Progressions' live computed
+    // suggestion) is never committed here as if the athlete had already
+    // reported it — it's already shown as the pre-start "Goal: ..." preview
+    // (pre-start-exercise-row.tsx).
     function setsFor(ex: TemplateExercise) {
       return ex.sets.length > 0
         ? ex.sets.map((target) => ({
