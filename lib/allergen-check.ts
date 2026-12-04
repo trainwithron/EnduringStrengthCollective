@@ -608,20 +608,20 @@ function sameOatFood(own: string): boolean {
 }
 
 // Live audit Dec 4, M1: the USDA ground-meat records read "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned", and "crumbles" is a gluten word (a crumble
-// topping). It is meat there, so it is taken off ONLY when the same text names ground meat of one plain kind (beef, turkey, pork, chicken, bison), has nothing that makes it
-// another food (sausage, a meatless or veggie product, bread, cookie or cake, breading, a sauce, a seasoning) and no other gluten word. `whole` is the full text the exclusions
-// are read in (the whole line, or the whole matched record), so a word one part or a label left out still counts. Block-first: anything else keeps its crumbles.
-// ground meat: "ground" in the same part, or the meat word right before the crumbles ("beef crumbles", "turkey crumbles")
-const PLAIN_GROUND_MEAT = /\bground\b|\b(?:beef|turkey|pork|chicken|bison) crumbles?\b/;
+// topping). An ALLOW-LIST (Assistant review of Part 2): "crumbles" is taken off only when the whole text it sits in (the line's own words, or the whole matched record), with this
+// plain vocabulary taken off, has nothing left, and it names one plain meat (beef, turkey, pork, chicken, bison). Block-first: a brand, a flavour or style ("taco", "maple",
+// "breakfast", "smoked", "beef-style"), a meat-free product ("TVP", "pea protein", "faux"), a sausage or anything else keeps its crumbles.
+const PLAIN_MEAT_WORDS = new Set([
+  "ground", "beef", "turkey", "pork", "chicken", "bison", "meat", "lean", "extra", "fat", "free", "cooked", "raw", "pan", "browned", "broiled", "crumble", "crumbles", "drained",
+  "organic", "grass", "fed", "fresh", "frozen", "plain", "unseasoned", "g", "oz", "lb", "lbs",
+]);
 const PLAIN_MEAT_KIND = /\b(?:beef|turkey|pork|chicken|bison)\b/;
-const NOT_PLAIN_MEAT =
-  /\b(?:sausages?|chorizo|meatless|meat free|meatfree|veggie|veggies|vegetables?|vegetarian|vegan|plant|plants|soy|soya|tofu|tempeh|seitan|textured|imitation|substitutes?|analog|alternative|beyond|impossible|boca|morningstar|gardein|quorn|lightlife|breaded|breading|batter|battered|coated|crusted|sauces?|gravy|glaze|glazed|teriyaki|bbq|barbecue|bread|breads|cookies?|cakes?|crumbs?|breadcrumbs?|toppings?|streusel|cobblers?|crisps?|desserts?|seasoned|seasonings?|marinated|marinade|stuffing|stuffed|meatballs?|patty|patties|burgers?|loaf|filler|fillers|rusk|apple|berry|berries|fruit|oat|oats)\b/;
+// a word of the list, or a number (with its unit: "150g", "4oz"); "%", punctuation and brackets are gone after normalizeText
+const isPlainMeatWord = (w: string) => PLAIN_MEAT_WORDS.has(w) || /^\d+(?:g|oz|lbs?)?$/.test(w);
 function plainGroundMeatCrumbles(text: string, whole: string): string {
   if (!/\bcrumbles?\b/.test(text)) return text;
-  const all = normalizeText(whole);
-  if (!PLAIN_GROUND_MEAT.test(text) || !PLAIN_MEAT_KIND.test(text) || NOT_PLAIN_MEAT.test(all)) return text;
-  const withoutAll = all.replace(/\bcrumbles?\b/g, " ");
-  if (partHits(withoutAll, ALLERGEN_TERMS[GLUTEN]).length > 0) return text;
+  const words = normalizeText(whole.replace(/\(\s*matched\s*:/i, " ")).trim().split(" ").filter(Boolean);
+  if (!PLAIN_MEAT_KIND.test(words.join(" ")) || !words.every(isPlainMeatWord)) return text;
   return text.replace(/\bcrumbles?\b/g, " ");
 }
 

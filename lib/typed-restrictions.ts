@@ -60,6 +60,11 @@ const LEAD = new RegExp(
       "stays? away from", "steers? clear of", "keeps? it", "skips?", "skipping", "cuts? out", "cutting out", "remove", "limits?", "limiting",
       "except(?: for)?", "other than", "apart from", "besides",
       "not a fan of", "not into", "sick of", "tired of", "hates?", "hated", "dislikes?",
+      // (Assistant review of Part 2, Dec 4, D-F)
+      "gave up", "gives? up", "giving up", "has given up", "can'?t stand", "cannot stand", "cant stand",
+      "would rather not (?:have|eat|do)", "rather not (?:have|eat|do)", "would rather not", "rather not",
+      "trying to avoid", "tries to avoid", "try to avoid", "refuses? to eat", "refuses?", "refusing", "off", "quits?", "quitting", "nothing",
+      "isn'?t into", "is not into", "aren'?t into", "are not into", "not big on", "isn'?t big on", "is not big on",
     ]
       // the longest wording first, so "not a fan of" is taken whole, not as "not"
       .sort((a, b) => b.length - a.length)
@@ -72,17 +77,22 @@ const LIKE_LEAD =
 // "likes to eat", "wants to have": the verb after the like-word.
 const LIKE_VERB = /^(?:to\s+)?(?:eat|have|try|get|see)?\s*/;
 const TRAIL =
-  /\s+(?:allergy|allergies|intolerant|intolerance|sensitive|sensitivity|free|diet|please|pls|anymore|any more|at all|makes? (?:her|him|them|me|us|my client) (?:sick|ill|bloated|break out)|upsets? (?:her|his|their|my|the) stomach|upsets? (?:her|him|them|me)|is out|are out|is a no|(?:is|are) off limits|off limits|only)$/;
+  /\s+(?:allergy|allergies|intolerant|intolerance|sensitive|sensitivity|free|diet|please|pls|anymore|any more|at all|makes? (?:her|him|them|me|us|my client) (?:sick|ill|bloated|break out)|upsets? (?:her|his|their|my|the) stomach|upsets? (?:her|him|them|me)|is out|are out|is a no|(?:is|are) off limits|off limits|(?:is|are) off the table|off the table|(?:don'?t|doesn'?t|dont|doesnt|do not|does not) agree with (?:her|him|them|me|us|my client)|only)$/;
 // The endings of TRAIL that say the food is out (not "please", "diet", "only").
 const AVOID_TRAIL =
-  /\s+(?:allergy|allergies|intolerant|intolerance|sensitive|sensitivity|free|makes? (?:her|him|them|me|us|my client) (?:sick|ill|bloated|break out)|upsets? (?:her|his|their|my|the) stomach|upsets? (?:her|him|them|me)|is out|are out|is a no|(?:is|are) off limits|off limits)$/;
+  /\s+(?:allergy|allergies|intolerant|intolerance|sensitive|sensitivity|free|makes? (?:her|him|them|me|us|my client) (?:sick|ill|bloated|break out)|upsets? (?:her|his|their|my|the) stomach|upsets? (?:her|him|them|me)|is out|are out|is a no|(?:is|are) off limits|off limits|(?:is|are) off the table|off the table|(?:don'?t|doesn'?t|dont|doesnt|do not|does not) agree with (?:her|him|them|me|us|my client))$/;
+// "keep pork out", "keeps eggs out of her meals": the same as "no pork" (read before the note is split).
+const KEEP_OUT = /\bkeeps?\s+([a-z][a-z' ]*?)\s+out\b(?:\s+of\s+[a-z' ]+?(?=\s*(?:$|[,;.!\n])))?/gi;
+// A sentence that says what the client DOES eat ("eats eggs every morning", "has peanut butter on toast", "chicken, rice, eggs most days" with "eats"): a food it names on its own
+// is context, not an allergy.
+const POSITIVE = /\b(?:eats?|eating|ate|has|have|having|had|drinks?|drinking|drank|enjoys?|loves?|likes?|gets?|takes?|lives on|snacks on)\b/;
 // What follows avoid wording but is no food: the client's day, kitchen, schedule or a meal slot ("no time to cook", "no microwave at work", "skips breakfast", "can't do mornings").
 const NOT_FOOD =
-  /^(?:time|money|budget|kitchen|stove|oven|microwave|fridge|freezer|cooking|cook|prep|prepping|meal prep|days?|mornings?|evenings?|nights?|weekends?|weekdays?|(?:mon|tues|wednes|thurs|fri|satur|sun)days?|breakfasts?|lunch(?:es)?|dinners?|suppers?|snacks?|snacking|meals?|appetite|energy|sleep|training|practice|games?|school|work|gym|idea|clue|issues?|problems?|preferences?)\b/;
+  /^(?:time|money|budget|kitchen|stove|oven|microwave|fridge|freezer|cooking|cook|prep|prepping|meal prep|days?|mornings?|evenings?|nights?|weekends?|weekdays?|(?:mon|tues|wednes|thurs|fri|satur|sun)days?|breakfasts?|lunch(?:es)?|dinners?|suppers?|snacks?|snacking|meals?|appetite|energy|sleep|training|practice|games?|school|work|gym|idea|clue|issues?|problems?|preferences?|season|else|smoking|vaping|tobacco)\b/;
 // Any word that says a food is out, ANYWHERE in a piece ("has to avoid peanuts", "dairy makes her sick", "epipen for peanuts", "dairy-free"). A piece with one is never filed as a
 // like. "free range" is not one.
 const NEG_CUE =
-  /\b(?:no|not|never|without|avoid\w*|skip\w*|can'?t|cannot|cant|don'?t|dont|doesn'?t|doesnt|won'?t|allerg\w*|anaphyla\w*|epi ?pens?|intoleran\w*|tolerat\w*|sensitiv\w*|sick|stays? away|steers? clear|except|other than|apart from|besides|cuts? out|limit\w*|hates?|hated|dislikes?|celiac|coeliac|upsets?|problems?|reacts?|reaction|off limits|zero|0|none|(?:anything|everything|all|whatever) but)\b|[a-z] free\b(?! range)/;
+  /\b(?:no|not|never|without|avoid\w*|skip\w*|can'?t|cannot|cant|don'?t|dont|doesn'?t|doesnt|won'?t|allerg\w*|anaphyla\w*|epi ?pens?|intoleran\w*|tolerat\w*|sensitiv\w*|sick|stays? away|steers? clear|except|other than|apart from|besides|cuts? out|limit\w*|hates?|hated|dislikes?|celiac|coeliac|upsets?|problems?|reacts?|reaction|off limits|off the table|gave up|gives? up|giving up|given up|refus\w*|quit\w*|isn'?t|aren'?t|zero|0|none|(?:anything|everything|all|whatever) but)\b|[a-z] free\b(?! range)/;
 // "except", "other than", "but not", "anything but": what comes after names foods that are out.
 const EXCEPT = /\b(?:except(?: for)?|other than|apart from|besides|but not|(?:anything|everything|all|whatever) but)\b/;
 // The words that NAME an allergen group (not one food in it), found anywhere in a longer piece ("keep it dairy", "dairy is a problem").
@@ -104,6 +114,8 @@ interface Fragment {
   chunk: number;
   // Only names a food, with no word around it and nothing carried to it ("rice", "salmon"): out in the coach's note, not understood in the client's retry.
   bare: boolean;
+  // Its sentence says what the client DOES eat (POSITIVE): a food it names on its own is context there, never an allergy.
+  positive: boolean;
 }
 
 function clean(raw: string): string {
@@ -124,6 +136,8 @@ export interface RequestPiece {
   // a bare food in a list that follows a like lead ("more chicken, rice"): the like carries the same way
   carriedLike: boolean;
   restricts: boolean;
+  // its sentence says what the client DOES eat (POSITIVE)
+  positive?: boolean;
 }
 
 // Sentences (full stops, semicolons, line breaks), then the comma pieces of each. A list after a restricting lead ("avoid: dairy, eggs", "allergic to peanuts, cashews", "no dairy,
@@ -131,7 +145,9 @@ export interface RequestPiece {
 // tolerance) or the end of the sentence.
 export function requestPieces(text: string | null | undefined): RequestPiece[] {
   const out: RequestPiece[] = [];
-  for (const sentence of (text ?? "").replace(LABEL_OUT, "no $1").split(/[;.!\n]/)) {
+  for (const sentence of (text ?? "").replace(KEEP_OUT, "no $1").replace(LABEL_OUT, "no $1").split(/[;.!\n]/)) {
+    const positive = POSITIVE.test(sentence.toLowerCase());
+    const start = out.length;
     let carry: "out" | "like" | null = null;
     for (const raw of sentence.split(",")) {
       const piece = raw.replace(/\s+/g, " ").trim();
@@ -156,6 +172,7 @@ export function requestPieces(text: string | null | undefined): RequestPiece[] {
       }
       out.push({ text: piece, carried: carry === "out", carriedLike: carry === "like", restricts: carry === "out" });
     }
+    for (let k = start; k < out.length; k++) out[k].positive = positive;
   }
   return out;
 }
@@ -183,16 +200,16 @@ function fragmentsOf(text: string | null | undefined): Fragment[] {
     let inherit: "out" | "like" | null = p.carried ? "out" : p.carriedLike ? "like" : null;
     for (const text of parts(head)) {
       if (isBareWords(text)) {
-        if (inherit === "out") out.push({ text, exception: true, chunk: i, bare: false });
-        else if (inherit === "like") out.push({ text: `likes ${text}`, exception: false, chunk: i, bare: false });
+        if (inherit === "out") out.push({ text, exception: true, chunk: i, bare: false, positive: !!p.positive });
+        else if (inherit === "like") out.push({ text: `likes ${text}`, exception: false, chunk: i, bare: false, positive: !!p.positive });
         // an allergen group named on its own is a restriction in every reader, the retry included
-        else out.push({ text, exception: false, chunk: i, bare: !BARE_ALLERGEN.test(text) });
+        else out.push({ text, exception: false, chunk: i, bare: !BARE_ALLERGEN.test(text), positive: !!p.positive });
         continue;
       }
-      out.push({ text, exception: false, chunk: i, bare: false });
+      out.push({ text, exception: false, chunk: i, bare: false, positive: !!p.positive });
       inherit = LIKE_LEAD.test(text) && !restrictionInLike(text.replace(LIKE_LEAD, "")) ? "like" : LEAD.test(text) ? "out" : isTolerance(text) ? null : inherit;
     }
-    for (const r of rest) for (const text of parts(r)) out.push({ text, exception: true, chunk: i, bare: false });
+    for (const r of rest) for (const text of parts(r)) out.push({ text, exception: true, chunk: i, bare: false, positive: !!p.positive });
   });
   return out;
 }
@@ -215,7 +232,7 @@ function foodOf(fragment: string): string | null {
 
 // One comma piece's fragments (no list carry: that is requestPieces' job).
 function pieceFragments(piece: string): string[] {
-  const [head, ...rest] = piece.toLowerCase().replace(LABEL_OUT, "no $1").split(EXCEPT);
+  const [head, ...rest] = piece.toLowerCase().replace(KEEP_OUT, "no $1").replace(LABEL_OUT, "no $1").split(EXCEPT);
   const parts = (s: string) => s.split(/\band\b|&|\/|\bor\b|\bbut\b|\bplus\b/).map(clean).filter(Boolean);
   return [...parts(head), ...rest.flatMap((r) => parts(r).map((t) => `no ${t}`))];
 }
@@ -265,14 +282,19 @@ function groupWordsIn(text: string): string[] {
   return [...found];
 }
 
-// Only explicit avoid wording makes a food a dislike (live audit Dec 4, M3: "plays basketball", "Cooks on Sundays" and "eats chicken and rice most days" were read as dislikes): "no",
-// "avoid", "allergic", "hates", "dislikes", "can't eat", "intolerant", "-free", "makes her sick", a list after one of those, an exception. Anything else in a note, a food named on its
-// own included, makes no rule here: the coach's note still reaches the AI as context. An allergen group named on its own ("peanuts", "shellfish"), a condition ("celiac", "kosher")
-// and a diet word stay rules (the safe side). This is how every free-text NOTE is read: the week planner's note and the client's retry box.
-// `bareFoodsOut`: ONLY for a field that asks for what to avoid, the one-day builder's "Dietary restrictions / diet type / disliked foods" (in the browser and in the meal-plan
-// route's own read of the same field). There a food named on its own is out ("mushrooms, olives"), exactly as before Dec 4: the safe side (Spot Commander, Dec 4).
-export const RESTRICTIONS_FIELD = { bareFoodsOut: true } as const;
-export function rulesFromTypedText(text: string | null | undefined, opts: { bareFoodsOut?: boolean } = {}): TypedRules {
+// How a free-text NOTE is read (the default; the week planner's note). Only explicit avoid wording makes a food a dislike (live audit Dec 4, M3: "plays basketball", "Cooks on
+// Sundays" and "eats chicken and rice most days" were read as dislikes): "no", "avoid", "allergic", "hates", "can't eat", "gave up", "would rather not", "-free", "makes her sick",
+// "is off the table", "keep pork out", a list after one of those, an exception. A food named on its own that is no allergen ("rice") makes no rule: the note still reaches the AI
+// as context. A food named on its own that IS an allergen ("eggs", "salmon", "peanut butter") is that allergy (the safe side), unless its sentence says what the client does eat
+// ("eats eggs every morning"). A condition ("celiac", "kosher") and a diet word stay rules.
+// `bareFoods`:
+// - "out" (RESTRICTIONS_FIELD): ONLY for a field that asks for what to avoid, the one-day builder's "Dietary restrictions / diet type / disliked foods" (in the browser and in the
+//   meal-plan route's own read of the same field). Every food named on its own is out ("mushrooms, olives"), as before Dec 4 (Spot Commander, Dec 4).
+// - "ignore" (RETRY_BOX): the client's retry box, whose rules are SAVED on their preferences. A food named on its own is not understood there (as before Dec 4), never saved as
+//   something they avoid; they are asked to say it again.
+export const RESTRICTIONS_FIELD = { bareFoods: "out" } as const;
+export const RETRY_BOX = { bareFoods: "ignore" } as const;
+export function rulesFromTypedText(text: string | null | undefined, opts: { bareFoods?: "out" | "ignore" } = {}): TypedRules {
   const out: TypedRules = { allergies: [], dislikes: [], dietType: null, likes: [] };
   if (!(text ?? "").trim()) return out;
   const allergies = new Set<string>();
@@ -359,8 +381,14 @@ export function rulesFromTypedText(text: string | null | undefined, opts: { bare
     }
     // A fragment that is only a diet word ("vegan", "plant based") was handled above.
     if (DIET_WORDS.some(([re]) => frag.replace(re, "").trim() === "")) continue;
-    // a food named with no word around it ("rice", "plays basketball"): context for the AI, not a rule
-    if (piece.bare && !opts.bareFoodsOut) continue;
+    // A food named with no word around it, in a note: an allergen food ("eggs", "salmon", "peanut butter") is that allergy, the safe side (Assistant review of Part 2, C), unless its
+    // sentence says what the client does eat ("eats eggs every morning"); anything else ("rice", "plays basketball") is context for the AI, not a rule. The retry box reads none.
+    if (piece.bare && opts.bareFoods !== "out") {
+      if (opts.bareFoods === "ignore" || piece.positive) continue;
+      const groups = groupsNamed(frag);
+      groups.forEach((k) => allergies.add(k));
+      continue;
+    }
     const keys = groupsNamed(frag);
     // "likes fish but not salmon": salmon is out, the fish they like is not. Only for one food of a group the same sentence likes; a group named itself ("but no fish") stays the group.
     const liked = likedGroups.get(piece.chunk);
@@ -375,7 +403,7 @@ export function rulesFromTypedText(text: string | null | undefined, opts: { bare
     }
     // In a note, a dislike needs avoid wording, and a food: "no time to cook", "no breakfast", "can't do mornings" are about the client's day, not a food. (The restrictions field
     // reads every food it names as out, as before.)
-    if ((opts.bareFoodsOut || (avoided && !NOT_FOOD.test(frag))) && frag.length >= 3 && frag.length <= 40) addDislike(frag);
+    if ((opts.bareFoods === "out" || (avoided && !NOT_FOOD.test(frag))) && frag.length >= 3 && frag.length <= 40) addDislike(frag);
   }
   out.allergies = [...allergies];
   out.dislikes = [...dislikes];
