@@ -48,11 +48,13 @@ export function maxScaleOf(o: WeekOption, slot?: MealSlot, limit: number = MAX_S
   const top = (o.aiLines?.length ?? 0) > 0 ? limit : MAX_SCALE;
   let max = top;
   for (const l of o.aiLines ?? []) {
-    if (l.grams === null || l.grams <= 0 || l.fdcId === null) continue;
-    const cap = aiPortionCapOf({ rawLine: l.rawLine, name: l.name });
-    if (cap) max = Math.min(max, cap.max / l.grams);
+    if (l.grams === null || l.grams <= 0) continue;
+    // the planner's one-sitting caps read the printed line, matched to food data or not
     const sitting = weekCapOf(l.rawLine, slot);
     if (sitting) max = Math.min(max, sitting.max / l.grams);
+    if (l.fdcId === null) continue;
+    const cap = aiPortionCapOf({ rawLine: l.rawLine, name: l.name });
+    if (cap) max = Math.min(max, cap.max / l.grams);
   }
   return Math.max(MIN_SCALE, Math.min(top, max));
 }

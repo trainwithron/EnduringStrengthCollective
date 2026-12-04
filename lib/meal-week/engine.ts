@@ -13,8 +13,8 @@ import type { MealCheck, MealWeekProgress, SavedRecipeChoice, SavedWeekDay, Week
 import { WEEKDAY_SHORT } from "./types";
 import { dayGroupsOf, designSpecs, specKcal, targetsProblem, WEEKDAYS, weekDayPlans, weekdayOf, type DayPlan } from "./days";
 import { baseLabel, baseLabels, FEWER_MEALS_LINE, mealsSystemPrompt, mealsUserText, parseMeals, parseWeekAnswer, weekSystemPrompt, weekUserText, WeekShapeError, type MealAsk, type RawWeekAnswer, type RawWeekMeal } from "./prompt";
-import { checkRawMeals, dayProteinProblems, isKeto, recheckOption, varietyProblems, youthNamed, type CheckOutcome, type Verify } from "./check";
-import { DAY_TOLERANCE, dayCost, dayMisses, fitDay, KETO_CARB_MARGIN_G, MACRO_GOAL, type DayTarget, type ScalableMeal } from "./portions";
+import { checkRawMeals, dayProteinProblems, isKeto, recheckOption, varietyProblems, weekCapProblem, youthNamed, type CheckOutcome, type Verify } from "./check";
+import { DAY_TOLERANCE, dayCost, dayMisses, fitDay, KETO_CARB_MARGIN_G, MACRO_GOAL, type DayFit, type DayTarget, type ScalableMeal } from "./portions";
 import { isScalable, MAX_SCALE, maxScaleOf, MIN_SCALE, optionTotals, scaleOption, STRETCH_SCALE } from "./scale";
 import { foodNameOf, prepPartsOf, prepTasksFor, roleOf } from "./prep";
 
@@ -66,7 +66,8 @@ export function libraryWeekOption(o: WeekOption, week: WeekPrepSettings, mealKey
     const state = /_dry$/.test(l.foodKey ?? "") ? " (dry)" : /_raw$/.test(l.foodKey ?? "") ? " (raw)" : "";
     return { rawLine: `${l.label}${state}: ${l.grams != null ? `${l.grams}g` : ""}`, grams: l.grams };
   });
-  const batchIdx = lines.map((l, i) => i).filter((i) => /protein|carb|veg/.test(prepRoleQuick(o.lines![i].label)));
+  // a "More variety" week cooks nothing ahead: a library or coach meal there has no batch either (Code Chat review of the Dec 4 fixes)
+  const batchIdx = week.style !== "prep" ? [] : lines.map((l, i) => i).filter((i) => /protein|carb|veg/.test(prepRoleQuick(o.lines![i].label)));
   const parts = prepPartsOf(lines, batchIdx);
   return { ...o, prep: { mealKey, cookDay: week.cookDays[0] ?? 0, batch: parts.batch, fresh: parts.fresh, week } };
 }
@@ -171,6 +172,15 @@ export function offMacrosOf(day: Pick<WeekDay, "totals" | "targets">, diet?: str
   return out;
 }
 
+// The day's fit with the usual portions; a day that misses calories or protein, or a keto day over its carb ceiling, tries the larger AI portions (STRETCH_SCALE) and keeps
+// them when they bring the day closer. `mealsAt`: the day's meals with their limits at that scale.
+export function fitWithStretch(mealsAt: (limit: number) => ScalableMeal[], target: DayTarget): DayFit {
+  const fit = fitDay(mealsAt(MAX_SCALE), target);
+  if (fit.within && dayMisses(fit, target).over <= 1e-9) return fit;
+  const stretched = fitDay(mealsAt(STRETCH_SCALE), target);
+  return dayCost(stretched, target) < dayCost(fit, target) - 1e-9 ? stretched : fit;
+}
+
 // Each day's portions fitted to that day's target, its totals and whether it is within 5%. A day the usual portions cannot land tries larger AI portions (up to
 // STRETCH_SCALE, every line still within its one-sitting cap: Dec 4 audit, H2) and keeps them when they bring the day closer.
 export function fitDays(draft: Pick<WeekDraft, "days" | "meals"> & { input?: Pick<WeekBuildInput, "diet"> }, onlyWeekday?: Weekday): WeekDay[] {
@@ -188,11 +198,7 @@ export function fitDays(draft: Pick<WeekDraft, "days" | "meals"> & { input?: Pic
         return isScalable(o) ? { ...base, min: MIN_SCALE, max: maxScaleOf(o, meal.slot === "any" ? meal.spec.slot : meal.slot, limit) } : { ...base, min: 1, max: 1 };
       });
     const target = dayTargetOf(day, diet);
-    let fit = fitDay(mealsAt(MAX_SCALE), target);
-    if (!fit.within) {
-      const stretched = fitDay(mealsAt(STRETCH_SCALE), target);
-      if (dayCost(stretched, target) < dayCost(fit, target) - 1e-9) fit = stretched;
-    }
+    const fit = fitWithStretch(mealsAt, target);
     const scaleAt = new Map(present.map((x, k) => [x.i, fit.scales[k] ?? 1]));
     const slots = day.slots.map((s, i) => ({ ...s, scale: scaleAt.get(i) ?? 1 }));
     // the real totals of the scaled portions (each line rounded as it is printed)
@@ -755,23 +761,36 @@ export function recheckDraft(draft: WeekDraft, deps: Pick<WeekEngineDeps, "rules
   for (const [key, meal] of Object.entries(draft.meals)) {
     const options = (meal.options ?? []).map((o) => (deps.youth ? youthNamed(o) : o));
     if (options.some((o, i) => o !== meal.options[i])) changed = true;
-    const problem = options.length === 0 ? "it has no lines" : (options.map((o) => recheckOption(o, deps.rules, deps.youth)).find((p): p is string => !!p) ?? null);
+    // the client's rules, and an AI meal's one-sitting caps (a draft is never taken as checked)
+    const capOf = (o: WeekOption) => ((o.aiLines?.length ?? 0) > 0 ? weekCapProblem(o.aiLines!.map((l) => ({ rawLine: l.rawLine, grams: l.grams })), meal.slot === "any" ? meal.spec.slot : meal.slot) : null);
+    const ruleIssue = options.map((o) => recheckOption(o, deps.rules, deps.youth)).find((p): p is string => !!p) ?? null;
+    const capIssue = ruleIssue ? null : (options.map(capOf).find((p): p is string => !!p) ?? null);
+    const problem = options.length === 0 ? "it has no lines" : (ruleIssue ?? capIssue);
     if (!problem) {
       meals[key] = { ...meal, options };
       continue;
     }
     changed = true;
     const name = options[0]?.recipeName ?? "A meal";
+    const why = capIssue ? "has more of one food than one sitting allows" : "doesn't fit the client's food rules";
     const lib = deps.library(slotOf(meal.slot), targetOf(meal.spec), exclude);
     if (lib) {
       exclude.add(lib.key ?? lib.recipeId);
       meals[key] = { ...meal, options: [libraryWeekOption(deps.youth ? youthNamed(lib) : lib, week, key)], check: okCheck({ fallback: true, reason: problem }), locked: false };
-      notes.push(`"${name}" doesn't fit the client's food rules (${problem}), so a meal from your recipes and the library is in its place.`);
+      notes.push(`"${name}" ${why} (${problem}), so a meal from your recipes and the library is in its place.`);
     } else {
-      notes.push(`"${name}" doesn't fit the client's food rules (${problem}) and no recipe fits this slot, so it was left out.`);
+      notes.push(`"${name}" ${why} (${problem}) and no recipe fits this slot, so it was left out.`);
     }
   }
-  if (!changed) return draft;
+  // a day's portion past a meal's limits (its one-sitting caps included) is fitted again
+  const overScaled = draft.days.some((d) =>
+    d.slots.some((s) => {
+      const m = meals[s.mealKey];
+      const o = m?.options[0];
+      return !!o && (!Number.isFinite(s.scale) || s.scale < MIN_SCALE - 1e-9 || s.scale > maxScaleOf(o, m.slot === "any" ? m.spec.slot : m.slot, STRETCH_SCALE) + 1e-9);
+    })
+  );
+  if (!changed && !overScaled) return draft;
   const next: WeekDraft = { ...draft, meals, notes, days: draft.days.map((d) => ({ ...d, slots: d.slots.filter((s) => !!meals[s.mealKey]) })) };
   next.days = fitDays(next);
   return withPrep(next);
@@ -913,7 +932,8 @@ export async function rescaleWeek(
       continue;
     }
     // a meal first saved on a day no cook day fed has nothing cooked ahead: its batch is read again from its lines
-    const ready = o.prep && o.prep.batch.length > 0 ? o : libraryWeekOption(o, week, m.mealKey);
+    // (a "More variety" week's meal never keeps a batch, even one saved before Dec 4)
+    const ready = week.style === "prep" && o.prep && o.prep.batch.length > 0 ? o : libraryWeekOption(o, week, m.mealKey);
     meals[m.mealKey] = { ...m, options: [ready] };
     const problem = recheckOption(ready, deps.rules, deps.youth);
     if (problem) {

@@ -1,7 +1,7 @@
 // The Dec 4 live-audit fixes (reports/ai-meal-planner-audit-fixes-ORDER.md, Part 1): one or more tests for each item.
 import { describe, it, expect } from "vitest";
 import type { VerifiedMealOption, RawMealOption } from "@/lib/meal-option-verification";
-import { basesInWeek, buildWeek, dayTargetOf, fitDays, leftOutNote, missedDesignLine, offMacrosOf, rebalanceDays, type WeekEngineDeps } from "./engine";
+import { basesInWeek, buildWeek, dayTargetOf, fitDays, leftOutNote, fitWithStretch, libraryWeekOption, missedDesignLine, offMacrosOf, rebalanceDays, recheckDraft, type WeekEngineDeps } from "./engine";
 import { dayMisses, fitDay } from "./portions";
 import { dayProteinProblems, ketoProblem, nameProblem, weekCapOf, weekCapProblem } from "./check";
 import { cookingOf, cookStepOf, prepPartsOf, prepTasksFor, roleOf, stateOf, weighedOf, withCookedVeg } from "./prep";
@@ -498,5 +498,79 @@ describe("L7: lentils are a vegan meal's protein", () => {
   it("with chicken in the batch, lentils stay the carb", () => {
     const parts = prepPartsOf([{ rawLine: "Chicken Breast (raw): 150g", grams: 150 }, { rawLine: "Lentils (dry): 60g", grams: 60 }], [0, 1]);
     expect(parts.batch.find((c) => /lentil/i.test(c.name))?.role).toBe("carb");
+  });
+});
+
+// ---- Code Chat's review of the Dec 4 fixes ----------------------------------------------------------------------------------------------------------------------------
+
+describe("review fixes: variety library meals, uncapped unmatched lines, recheck caps, keto stretch", () => {
+  const settings = (style: "prep" | "variety") => ({ weekId: "wk1", style, cookDays: style === "prep" ? [0, 3] as (0 | 3)[] : [], bases: { proteins: [], carbs: [] }, flavours: [] });
+
+  it("a library or coach meal in a variety week has nothing cooked ahead; in a prep week it does", () => {
+    expect(libraryWeekOption(LIB_OPTION(), settings("variety"), "D1").prep?.batch).toEqual([]);
+    expect(libraryWeekOption(LIB_OPTION(), settings("prep"), "D1").prep?.batch.length).toBeGreaterThan(0);
+  });
+
+  it("a variety week filled from the library (no design) has no batch on any meal", async () => {
+    const { d } = deps(["not json", "still not json"]);
+    const r = await buildWeek({ ...INPUT, style: "variety" }, d);
+    const opts = Object.values(r.draft.meals).map((m) => m.options[0]);
+    expect(opts.length).toBeGreaterThan(0);
+    for (const o of opts) expect(o.prep?.batch ?? []).toEqual([]);
+    expect(r.draft.prep.tasks).toEqual([]);
+  });
+
+  it("a line not matched to food data still keeps to its one-sitting cap", () => {
+    // bacon is not in the fixture's food data: no fdcId
+    const o = aiOption(["Bacon (cooked): 50g", "Apple: 150g"]);
+    expect(o.aiLines![0].fdcId).toBeNull();
+    expect(maxScaleOf(o, "breakfast", STRETCH_SCALE)).toBeCloseTo(60 / 50, 5);
+  });
+
+  it("a draft sent back with a meal over a one-sitting cap gets that meal replaced, with a note that says why", async () => {
+    const { d } = deps([weekAnswer([MEAL.B1, MEAL.L1, MEAL.D1, MEAL.D2, MEAL.S1])]);
+    const { draft } = await buildWeek(INPUT, d);
+    const b = draft.meals.B1;
+    const big = { ...b.options[0], aiLines: b.options[0].aiLines!.map((l) => (/oats/i.test(l.rawLine) ? { ...l, rawLine: "Rolled Oats (dry): 120g", grams: 120 } : l)) };
+    const sent = { ...draft, meals: { ...draft.meals, B1: { ...b, options: [big] } } };
+    const back = recheckDraft(sent, { rules: null, youth: false, library: () => LIB_OPTION() });
+    expect(back.meals.B1.options[0].recipeName).toBe("Turkey, Potatoes & Green Beans");
+    expect(back.notes.some((n) => n.includes("has more of one food than one sitting allows (It has 120 g of dry oats; keep it to 80 g at one meal.)"))).toBe(true);
+  });
+
+  it("a draft sent back with a portion past a meal's limits is fitted again; an untouched draft comes back as it was", async () => {
+    const { d } = deps([weekAnswer([MEAL.B1, MEAL.L1, MEAL.D1, MEAL.D2, MEAL.S1])]);
+    const { draft } = await buildWeek(INPUT, d);
+    const deps2 = { rules: null, youth: false, library: () => LIB_OPTION() };
+    expect(recheckDraft(draft, deps2)).toBe(draft);
+    const sent = { ...draft, days: draft.days.map((x, i) => (i === 0 ? { ...x, slots: x.slots.map((s) => (s.mealKey === "B1" ? { ...s, scale: 3 } : s)) } : x)) };
+    const back = recheckDraft(sent, deps2);
+    const b1 = back.days[0].slots.find((s) => s.mealKey === "B1")!;
+    expect(b1.scale).toBeLessThanOrEqual(maxScaleOf(draft.meals.B1.options[0], "breakfast", STRETCH_SCALE) + 1e-9);
+  });
+
+  it("a keto day that lands calories and protein but is over its carb ceiling with the usual portions tries the larger ones", () => {
+    // a rice bowl, a salmon plate (both AI) and a fixed meal; the day's target is what 0.8 of the bowl and 1.5 of the salmon make, its ceiling 2 g under that day's carbs
+    const A = { calories: 331, proteinG: 34.5, carbsG: 39.5, fatG: 3.9 };
+    const B = { calories: 308, proteinG: 24, carbsG: 0, fatG: 23.6 };
+    const F = { calories: 400, proteinG: 30, carbsG: 20, fatG: 18, min: 1, max: 1 };
+    const carbs = A.carbsG * 0.8 + F.carbsG;
+    const target = {
+      calories: A.calories * 0.8 + B.calories * 1.5 + F.calories,
+      proteinG: A.proteinG * 0.8 + B.proteinG * 1.5 + F.proteinG,
+      carbsG: carbs - 12,
+      fatG: A.fatG * 0.8 + B.fatG * 1.5 + F.fatG,
+      carbCeilingG: carbs - 2,
+    };
+    const at = (max: number) => [{ ...A, min: 0.7, max }, { ...B, min: 0.7, max }, F];
+    // the usual portions land calories and protein but go over the ceiling
+    const usual = fitDay(at(MAX_SCALE), target);
+    expect(usual.within).toBe(true);
+    expect(dayMisses(usual, target).over).toBeGreaterThan(0);
+    // the larger salmon portion lands the day under its ceiling
+    const fit = fitWithStretch(at, target);
+    expect(fit.within).toBe(true);
+    expect(dayMisses(fit, target).over).toBe(0);
+    expect(fit.scales[1]).toBeGreaterThan(MAX_SCALE);
   });
 });
