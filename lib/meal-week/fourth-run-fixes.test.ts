@@ -261,11 +261,23 @@ describe("4: the final run's under-18 and pescatarian weeks land every day on ca
     const { days, meals } = planned(WEEKS.youth);
     const parted = days.flatMap((d) => d.slots).filter((s) => s.lineScales);
     expect(parted.length).toBeGreaterThan(0);
-    for (const s of parted) {
-      const roles = meals[s.mealKey].options[0].aiLines!.map(lineRoleOf);
-      const protein = s.lineScales!.filter((_, i) => roles[i] === "protein");
-      const carb = s.lineScales!.filter((_, i) => roles[i] === "carb");
-      if (protein.length && carb.length) expect(Math.max(...carb)).toBeGreaterThanOrEqual(Math.min(...protein));
+    // Over each DAY (Dec 4 walk-through, W8: the fit now also centres the day on its target, so one meal may take a little more of its own protein line while the day as a
+    // whole still moves protein down and carbs up): the day's largest carb line is scaled at least as far as its smallest protein line, and on average its carb lines
+    // are scaled further than its protein lines.
+    for (const d of days) {
+      const protein: number[] = [];
+      const carb: number[] = [];
+      for (const s of d.slots.filter((x) => x.lineScales)) {
+        const roles = meals[s.mealKey].options[0].aiLines!.map(lineRoleOf);
+        s.lineScales!.forEach((x, i) => {
+          if (roles[i] === "protein") protein.push(x);
+          if (roles[i] === "carb") carb.push(x);
+        });
+      }
+      if (!protein.length || !carb.length) continue;
+      const mean = (xs: number[]) => xs.reduce((t, x) => t + x, 0) / xs.length;
+      expect(Math.max(...carb), d.date).toBeGreaterThanOrEqual(Math.min(...protein));
+      expect(mean(carb), d.date).toBeGreaterThanOrEqual(mean(protein));
     }
     for (const d of days) for (const s of d.slots) expect(s.scale).toBeGreaterThanOrEqual(MIN_SCALE);
   });
