@@ -138,7 +138,8 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
     service.from("group_memberships").select("group_id").eq("group_id", input.groupId).eq("profile_id", user.id).eq("role", "coach").maybeSingle(),
     service.from("group_memberships").select("group_id").eq("group_id", input.groupId).eq("profile_id", input.athleteId).eq("role", "athlete").maybeSingle(),
   ]);
-  if (!coachSeat || !clientSeat) return fail("You don't coach this client in this group.", 403);
+  // A coach planning their OWN food (the "you" row on Nutrition) has only the coach seat in their own space (Dec 4 audit: the build was refused).
+  if (!coachSeat || !(clientSeat || input.athleteId === user.id)) return fail("You don't coach this client in this group.", 403);
 
   // The client's food rules, read through the coach's own session. FAIL CLOSED: rules that could not be read stop the request.
   const { data: prefsRow, error: prefsError } = await supabase.from("client_nutrition_preferences").select("*").eq("athlete_id", input.athleteId).maybeSingle();

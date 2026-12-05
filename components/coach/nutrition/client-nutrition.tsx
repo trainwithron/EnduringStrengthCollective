@@ -816,7 +816,7 @@ export async function ClientNutrition({
           />
         </FoldSection>
 
-        <FoldSection id="meal-plan" title="Meal plan" note="Built from the standing target. Three options for every meal; star one to keep it in Favorite meals." flag={mealPlanNeedsLook ? "Needs a look" : null}>
+        <FoldSection id="meal-plan" title="Meal plan" note="Built from the standing target: a whole week with the AI, or one day with three options for every meal; star one to keep it in Favorite meals." flag={mealPlanNeedsLook ? "Needs a look" : null}>
           <div>
             {flaggedAssigned.length > 0 && (
               <div role="status" className="mb-4 border border-amber-400/40 bg-amber-400/5 p-3 space-y-1.5">
@@ -865,7 +865,7 @@ export async function ClientNutrition({
             </div>
           )}
           <div>
-            <h3 id="grocery-list" className="font-display font-bold text-lg uppercase leading-none mb-2 scroll-mt-24">Grocery list</h3>
+            <h3 id="grocery-list" className="font-display font-bold text-lg uppercase leading-none mb-2 scroll-mt-24">Shopping list</h3>
             <GroceryListSection athleteId={athleteId} todayKey={todayKey} clientName={firstName} metric={bodyProfile.weightUnit === "kg"} />
           </div>
         </FoldSection>

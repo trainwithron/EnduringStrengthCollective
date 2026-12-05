@@ -433,11 +433,6 @@ export function AiWeekPlanner({
 
   return (
     <div className="space-y-3">
-      {buildError && (
-        <p role="alert" className="font-body text-sm text-alert">
-          {buildError}
-        </p>
-      )}
       <WeekForm
         key={formKey}
         firstName={firstName}
@@ -456,6 +451,12 @@ export function AiWeekPlanner({
         busy={usingTemplate !== null}
         onBuild={handleBuild}
       />
+      {/* right under the Build button, where the coach is looking (Dec 4 audit: at the top of the tall form it was off screen) */}
+      {buildError && (
+        <p role="alert" className="font-body text-sm text-alert">
+          {buildError}
+        </p>
+      )}
       <TemplatePicker
         firstName={firstName}
         list={templateList}

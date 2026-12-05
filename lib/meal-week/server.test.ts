@@ -276,7 +276,7 @@ describe("lib/meal-week/server.ts keeps", () => {
   it("only a coach of this client in this group", () => {
     expect(src).toContain('.eq("group_id", input.groupId).eq("profile_id", user.id).eq("role", "coach")');
     expect(src).toContain('.eq("group_id", input.groupId).eq("profile_id", input.athleteId).eq("role", "athlete")');
-    expect(src).toContain('if (!coachSeat || !clientSeat) return fail("You don\'t coach this client in this group.", 403);');
+    expect(src).toContain('if (!coachSeat || !(clientSeat || input.athleteId === user.id)) return fail("You don\'t coach this client in this group.", 403);');
   });
   it("the client's food rules read through the coach's session, failing closed; typed items only add; the diet only tightens", () => {
     expect(src).toContain('await supabase.from("client_nutrition_preferences").select("*").eq("athlete_id", input.athleteId).maybeSingle();');

@@ -220,6 +220,8 @@ export default async function NutritionPage(
             <ClientFoodLogOnly groupId={selected.groupId} athleteId={selected.profileId} clientName={selected.fullName} />
           ) : (
             <ClientNutrition
+              // one client's typed numbers never carry to the next client picked from the list (Dec 4 audit: the target boxes kept the last client's numbers)
+              key={`${selected.groupId}|${selected.profileId}`}
               groupId={selected.groupId}
               athleteId={selected.profileId}
               coachId={user.id}
