@@ -1,9 +1,9 @@
 // The Dec 4 third live run's fixes (reports/ai-meal-planner-live-audit-dec4-rerun2.md): calories and protein first, a harder carb and fat fit, cooked carbs in the batch,
 // packaging words, slot labels, flavours, "plain", and a fish cap. One or more tests for each.
 import { describe, it, expect } from "vitest";
-import { fitDays, fitWithStretch, leftOutNote, rebalanceDays } from "./engine";
-import { dayMisses, fitDay, type ScalableMeal } from "./portions";
-import { MAX_SCALE, MIN_SCALE, SHRINK_SCALE, maxScaleOf, minScaleOf } from "./scale";
+import { fitDays, leftOutNote, rebalanceDays } from "./engine";
+import { dayMisses } from "./portions";
+import { maxScaleOf } from "./scale";
 import { plainStateLine } from "./check";
 import { weekCapOf, weekCapProblem } from "./caps";
 import { prepPartsOf, prepTasksFor, withCookedVeg } from "./prep";
@@ -23,8 +23,6 @@ const dayOf = (weekday: number, keys: string[], targets = { calories: 2400, prot
   ({ weekday, date: `2026-12-0${6 + weekday}`, bucket: "daily", targets, slots: keys.map((mealKey) => ({ mealKey, scale: 1 })), totals: { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 }, withinTolerance: false }) as unknown as WeekDay;
 const byKey = (ms: WeekMeal[]) => Object.fromEntries(ms.map((m) => [m.mealKey, m]));
 const daysOn = (days: WeekDay[], key: string) => days.filter((d) => d.slots.some((s) => s.mealKey === key)).length;
-const kcal = (p: number, c: number, f: number) => p * 4 + c * 4 + f * 9;
-const meal = (p: number, c: number, f: number, min: number, max: number): ScalableMeal => ({ calories: kcal(p, c, f), proteinG: p, carbsG: c, fatG: f, min, max });
 
 // ---- 1: calories and protein come first ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -61,35 +59,13 @@ describe("1: calories and protein within 5% beat the rotation", () => {
     expect(fixed[1].slots.map((s) => s.mealKey)).toEqual(["B1", "L1", "D1", "S1"]);
     expect(fixed[1].withinTolerance).toBe(true);
   });
-  it("an over-portioned AI meal can come down further than x0.7 to land the day", () => {
-    // a carb-heavy breakfast and a lean plate: the day needs the breakfast at about x0.55
-    const big = { calories: kcal(10, 120, 20), proteinG: 10, carbsG: 120, fatG: 20 };
-    const lean = { calories: kcal(60, 10, 10), proteinG: 60, carbsG: 10, fatG: 10 };
-    const target = { calories: big.calories * 0.55 + lean.calories * 1.6, proteinG: big.proteinG * 0.55 + lean.proteinG * 1.6, carbsG: 0, fatG: 0 };
-    const at = (max: number, low: number) => [{ ...big, min: low, max }, { ...lean, min: low, max }];
-    expect(fitDay(at(MAX_SCALE, MIN_SCALE), target).within).toBe(false);
-    const fit = fitWithStretch(at, target);
-    expect(fit.within).toBe(true);
-    expect(fit.scales[0]).toBeLessThan(MIN_SCALE);
-    expect(fit.scales[0]).toBeGreaterThanOrEqual(SHRINK_SCALE);
-  });
-  it("only an AI meal shrinks past x0.7; a library or coach meal keeps its usual smallest portion", () => {
-    expect(minScaleOf({ aiLines: [{ rawLine: "Rice (dry): 80g" }] } as unknown as WeekOption, SHRINK_SCALE)).toBe(SHRINK_SCALE);
-    expect(minScaleOf({ lines: [{ name: "Rice", label: "Rice", grams: 80 }] } as unknown as WeekOption, SHRINK_SCALE)).toBe(MIN_SCALE);
-  });
+  // (Dec 4 final run: the x0.5 shrink of this round was taken out; no portion goes below x0.7: fourth-run-fixes.test.ts)
 });
 
 // ---- 2: carbs and fat pushed harder -------------------------------------------------------------------------------------------------------------------------------------
 
 describe("2: the carb and fat fit is pushed harder before a day is accepted", () => {
-  it("the wider fit starts from each meal at its ends and finds a closer day than the one start (the vegetarian Tuesday of the third run)", () => {
-    const meals = [meal(27, 31, 22, 0.5, 1.8), meal(42, 77, 23, 0.5, 1.8), meal(35, 46, 24, 0.5, 1.8), meal(17, 13, 11, 0.5, 1.8)];
-    const target = { calories: 2200, proteinG: 140, carbsG: 250, fatG: 70 };
-    const one = fitDay(meals, target);
-    const wide = fitDay(meals, target, true);
-    expect(wide.within).toBe(true);
-    expect(dayMisses(wide, target).soft).toBeLessThan(dayMisses(one, target).soft - 0.01);
-  });
+  // (Dec 4 final run: the multi-start fit of this round was taken out for the ordered fit: fourth-run-fixes.test.ts)
   it("a day 16-25% off on carbs or fat tries a change within its plan (it kept its meals before)", () => {
     // every day lands; the B2 days are about 20% off on fat, B1 in their place puts them on goal
     const meals = byKey([

@@ -8,7 +8,7 @@ import { prepTasksFor } from "./prep";
 import { weekToPlanRows, WEEK_PLANNER_RATIONALE } from "./save";
 import { allowanceOutcome } from "./allowance";
 import { cleanCoachText, FEWER_MEALS_LINE, weekUserText } from "./prompt";
-import { scaleOption } from "./scale";
+import { slotOption } from "./scale";
 import { coverOf, designSpecs, weekDayPlans } from "./days";
 import type { SavedWeekDay, WeekBuildInput, WeekDraft, WeekOption, Weekday } from "./types";
 
@@ -413,7 +413,7 @@ describe("prep tasks (pure): grams by cook day and what each covers", () => {
       const chicken = tasks.find((t) => t.cookDay === cook && t.kind === "cook" && /chicken/i.test(t.text))!;
       const expected = draft.days
         .filter((day) => cookOf(day.date) === cook)
-        .flatMap((day) => day.slots.filter((s) => s.mealKey === "L1").map((s) => scaleOption(draft.meals.L1.options[0], s.scale).prep!.batch.find((b) => /chicken/i.test(b.name))!.grams))
+        .flatMap((day) => day.slots.filter((s) => s.mealKey === "L1").map((s) => slotOption(draft.meals.L1.options[0], s).prep!.batch.find((b) => /chicken/i.test(b.name))!.grams))
         .reduce((a, b) => a + b, 0);
       // the batch total, to the nearest 10 g
       const exact = expected;

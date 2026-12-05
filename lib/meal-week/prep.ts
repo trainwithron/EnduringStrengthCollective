@@ -10,7 +10,7 @@ import { kitchenGrams, kitchenNumber } from "@/lib/meal-templates/amounts";
 import { PLAIN_FLAVOUR, WEEKDAY_SHORT, type CookMethod, type PrepComponent, type PrepRole, type PrepTask, type SavedRecipeChoice, type SavedWeekDay, type WeekDraft, type Weekday } from "./types";
 import { coverOf, weekSundayOf } from "./days";
 import { foodNameOf, freshText } from "./fresh";
-import { scaleOption } from "./scale";
+import { slotOption } from "./scale";
 
 export { foodNameOf };
 
@@ -311,7 +311,7 @@ function fromDraft(draft: WeekDraft): { occ: Occurrence[]; cookDays: Weekday[] }
       const meal = draft.meals[slot.mealKey];
       const opt = meal?.options[0];
       if (!meal || !opt?.prep) continue;
-      const scaled = scaleOption(opt, slot.scale);
+      const scaled = slotOption(opt, slot);
       // the kind of the day's slot it fills, not of the meal (Dec 4 third run: a lunch meal at dinner was "Tue Lunch 2")
       const spec = slot.specId ? specs.find((x) => x.id === slot.specId) : undefined;
       const kind = spec ? kindOf(spec.title) : meal.slot === "any" ? kindOf(meal.spec.title) : meal.slot;

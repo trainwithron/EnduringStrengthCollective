@@ -7,7 +7,7 @@ import { buildMealSpecs } from "@/lib/meal-engine";
 import { choiceFromOption } from "@/lib/library-meal-plan";
 import type { SavedMealEntry, SavedRecipeChoice, WeekDraft, WeekOption, WeekPlanRow, Weekday } from "./types";
 import { coverOf, weekSundayOf } from "./days";
-import { scaleOption } from "./scale";
+import { slotOption } from "./scale";
 
 // What the saved days say about where they came from. Not the library's text (lib/week-replace.ts), so "Build the week" treats them as the coach's own and never replaces them
 // without asking.
@@ -44,7 +44,7 @@ export function weekToPlanRows(draft: WeekDraft): WeekPlanRow[] {
         proteinTarget: spec.proteinTarget,
         carbsTarget: spec.carbsTarget,
         fatTarget: spec.fatTarget,
-        recipes: [savedChoiceOf(scaleOption(opt, slot.scale), day.date, weekStart, cookDays)],
+        recipes: [savedChoiceOf(slotOption(opt, slot), day.date, weekStart, cookDays)],
         featuredIndex: 0,
       });
     });

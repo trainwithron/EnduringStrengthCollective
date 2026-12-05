@@ -175,7 +175,9 @@ export interface WeekDay {
   // The meals of this day in slot order, by key into WeekDraft.meals, with this day's portion scale for each (1 = as the meal was built; the day's portions are adjusted to
   // land within 5% of calories and protein).
   // specId: the day's slot this meal fills ("1", "2", ..., "snack": lib/meal-engine.ts buildMealSpecs), so a slot that could not be filled never shifts the others.
-  slots: { mealKey: string; scale: number; specId?: string }[];
+  // lineScales: an AI meal whose parts this day moved apart ("a bit less chicken, more rice": scale.ts partsOf), each aiLine's own scale; `scale` is then the meal's
+  // calories-weighted scale. Absent: every line at `scale`. Always applied through scale.ts slotOption.
+  slots: { mealKey: string; scale: number; specId?: string; lineScales?: number[] }[];
   totals: DayTotals;
   withinTolerance: boolean; // calories and protein both within 5% (and a keto day no more than 10 g over its carbs)
   // carbs or fat more than 25% from the day's target (the goal is 15%), named in the coach's notes (Dec 4 audit)

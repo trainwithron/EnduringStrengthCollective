@@ -90,8 +90,9 @@ describe("N1: the rebalance keeps the week's rotation (carbs and fat are the goa
     expect(rebalanceDays({ days, meals: m })[0].slots.map((s) => s.mealKey)).toEqual(["B2", "L1", "D1", "S1"]);
   });
 
-  it("a larger portion comes before a change of meals: a day whose carbs are off their goal tries the larger portions", () => {
-    // a rice side (AI, can stretch), a protein plate and a fixed meal; the target is what 1.75 of the rice side makes
+  // Dec 4 final run: a whole meal goes past x1.4 only to land calories and protein; carbs are moved by the meal's carb lines instead (fourth-run-fixes.test.ts)
+  it("a day that lands calories and protein with the usual portions keeps every whole meal within x1.4, even with its carbs off their goal", () => {
+    // a rice side (AI), a protein plate and a fixed meal; the target is what 1.75 of the rice side makes
     const R = { calories: 300, proteinG: 6, carbsG: 66, fatG: 1 };
     const P = { calories: 400, proteinG: 60, carbsG: 0, fatG: 16 };
     const F = { calories: 1000, proteinG: 70, carbsG: 15, fatG: 60, min: 1, max: 1 };
@@ -102,8 +103,7 @@ describe("N1: the rebalance keeps the week's rotation (carbs and fat are the goa
     expect(dayMisses(usual, target).soft).toBeGreaterThan(0.15);
     const fit = fitWithStretch(at, target);
     expect(fit.within).toBe(true);
-    expect(fit.scales[0]).toBeGreaterThan(MAX_SCALE);
-    expect(dayMisses(fit, target).soft).toBeLessThan(0.15);
+    expect(fit.scales[0]).toBeLessThanOrEqual(MAX_SCALE);
   });
 });
 

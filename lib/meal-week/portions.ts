@@ -64,68 +64,75 @@ export function dayMisses(t: Totals, target: DayTarget): { hard: number; soft: n
   return { hard, soft, over };
 }
 
-// One number to make smaller: the hard rule first (a miss past 5%, or carbs past a keto ceiling, outweighs everything), then the carbs and fat, then the calories and protein
-// a little closer still.
+// One number for "how close", kept for ranking whole days (engine.ts rebalanceDays): the hard rule first, then the carbs and fat, then the calories and protein closer.
 export function dayCost(t: Totals, target: DayTarget): number {
   const m = dayMisses(t, target);
   return 1000 * Math.max(0, m.hard - DAY_TOLERANCE) + 1000 * m.over + m.soft + 0.5 * m.hard;
 }
 
+// The fit aims inside these, so rounding every line to the gram it is printed in never tips a day past 5% (or its carbs and fat past 15%).
+const FIT_HARD = DAY_TOLERANCE - 0.005;
+const FIT_SOFT = MACRO_GOAL - 0.005;
+
+// How uneven a day's portions are: the gap between its largest and smallest portion, then how far they are from as designed (x1). Portions that cannot move are left out.
+function unevenness(meals: ScalableMeal[], scales: number[]): number {
+  const free = scales.filter((_, i) => meals[i].max - meals[i].min > 1e-9);
+  if (free.length === 0) return 0;
+  return Math.max(...free) - Math.min(...free) + 0.25 * (free.reduce((t, s) => t + Math.abs(s - 1), 0) / free.length);
+}
+
+// A day's fit, compared part by part (Dec 4 final run: a cost that summed everything let carbs and fat buy x0.5 lunches next to x1.8 snacks, and a teenager's days missed
+// calories by 10-13%). Smaller is better, in this order:
+// 1. calories and protein past 5%, and a keto day's carbs past its ceiling (the rule): any miss here is worse than any carbs-and-fat gain;
+// 2. calories and protein past their aim (half a point inside 5%, so printing the lines in whole grams never tips the day over);
+// 3. carbs and fat past their aim, only among fits equal on 1 and 2;
+// 4. even portions: close to each other and to x1 (no x0.7 next to x1.8 when the day lands without it);
+// 5. everything a little closer still.
+export function fitKey(meals: ScalableMeal[], scales: number[], target: DayTarget): number[] {
+  const m = dayMisses(totals(meals, scales), target);
+  const q = (x: number) => Math.round(x * 1e6) / 1e6;
+  return [q(Math.max(0, m.hard - DAY_TOLERANCE) + m.over), q(Math.max(0, m.hard - FIT_HARD)), q(Math.max(0, m.soft - FIT_SOFT)), q(unevenness(meals, scales)), q(m.soft + 0.5 * m.hard)];
+}
+export const keyLess = (a: number[], b: number[]): boolean => {
+  for (let k = 0; k < a.length; k++) if (Math.abs(a[k] - b[k]) > 1e-9) return a[k] < b[k];
+  return false;
+};
+
 const clampTo = (x: number, m: ScalableMeal) => Math.min(m.max, Math.max(m.min, x));
 const roundStep = (x: number) => Math.round(x / STEP) * STEP;
 
-// The scales for one day. Starts from one scale for the whole day that lands the calories, then moves one meal at a time by a 5% step while that lowers the day's cost
-// (so a protein-heavy meal grows and a carb-heavy one shrinks when the protein is short, and a fat-heavy one shrinks when the fat is over). Deterministic.
-// `wide`: also starts from each meal at its smallest and at its largest portion and keeps the best (Dec 4 third run: the one start stopped 1-5 points of carbs or fat short
-// of what the portions could reach).
-export function fitDay(meals: ScalableMeal[], target: DayTarget, wide = false): DayFit {
+// The scales for one day. Starts from `from` (else one scale for the whole day that lands the calories), then moves one portion at a time by a 5% step while that makes the
+// day's fitKey smaller, then one up and another down when single steps are stuck (so a protein-heavy portion grows and a carb-heavy one shrinks when the protein is short).
+// Deterministic.
+export function fitDay(meals: ScalableMeal[], target: DayTarget, from?: number[]): DayFit {
   if (meals.length === 0) return { scales: [], calories: 0, proteinG: 0, carbsG: 0, fatG: 0, within: false };
   const sumKcal = meals.reduce((t, m) => t + m.calories, 0);
   const uniform = sumKcal > 0 ? target.calories / sumKcal : 1;
-  const start = meals.map((m) => clampTo(roundStep(uniform), m));
-  const starts = [start];
-  if (wide) for (let i = 0; i < meals.length; i++) for (const end of [meals[i].min, meals[i].max]) if (end !== start[i]) starts.push(start.map((x, k) => (k === i ? end : x)));
-  let out: DayFit | null = null;
-  let outCost = Infinity;
-  for (const s of starts) {
-    const fit = climb(meals, target, s);
-    const c = dayCost(fit, target);
-    if (c < outCost - 1e-9) {
-      out = fit;
-      outCost = c;
-    }
-  }
-  return out!;
-}
-
-function climb(meals: ScalableMeal[], target: DayTarget, from: number[]): DayFit {
-  let scales = from;
-  const costOf = (s: number[]) => dayCost(totals(meals, s), target);
-  let best = costOf(scales);
-  const moved = (from: number[], i: number, d: number) => {
-    const next = [...from];
+  let scales = from && from.length === meals.length ? meals.map((m, i) => clampTo(from[i], m)) : meals.map((m) => clampTo(roundStep(uniform), m));
+  const keyOf = (s: number[]) => fitKey(meals, s, target);
+  let best = keyOf(scales);
+  const moved = (at: number[], i: number, d: number) => {
+    const next = [...at];
     next[i] = clampTo(Math.round((next[i] + d) * 100) / 100, meals[i]);
     return next;
   };
-  for (let round = 0; round < 300; round++) {
-    const found: { scales: number[] | null; cost: number } = { scales: null, cost: best };
+  for (let round = 0; round < 400; round++) {
+    const found: { scales: number[] | null; key: number[] } = { scales: null, key: best };
     const consider = (next: number[]) => {
       if (next.every((x, k) => x === scales[k])) return;
-      const c = costOf(next);
-      if (c < found.cost - 1e-9) {
+      const k = keyOf(next);
+      if (keyLess(k, found.key)) {
         found.scales = next;
-        found.cost = c;
+        found.key = k;
       }
     };
-    // one meal a step up or down
     for (let i = 0; i < meals.length; i++) for (const d of [STEP, -STEP]) consider(moved(scales, i, d));
-    // or one up and another down (shifts the day between protein, carbs and fat when single steps are stuck)
     if (!found.scales) {
       for (let i = 0; i < meals.length; i++) for (let j = 0; j < meals.length; j++) if (i !== j) consider(moved(moved(scales, i, STEP), j, -STEP));
     }
     if (!found.scales) break;
     scales = found.scales;
-    best = found.cost;
+    best = found.key;
   }
   const t = totals(meals, scales);
   return { scales, ...t, within: dayMisses(t, target).hard <= DAY_TOLERANCE + 1e-9 };

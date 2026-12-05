@@ -5,7 +5,7 @@ import { basesInWeek, buildWeek, dayTargetOf, fitDays, leftOutNote, fitWithStret
 import { dayMisses, fitDay } from "./portions";
 import { dayProteinProblems, ketoProblem, nameProblem, weekCapOf, weekCapProblem } from "./check";
 import { cookingOf, cookStepOf, prepPartsOf, prepTasksFor, roleOf, stateOf, weighedOf, withCookedVeg } from "./prep";
-import { MAX_SCALE, STRETCH_SCALE, maxScaleOf } from "./scale";
+import { MAX_SCALE, STRETCH_SCALE, lineMaxScaleOf, maxScaleOf } from "./scale";
 import { BREAKFAST_IDEAS, SNACK_IDEAS, ideasFor, weekUserText } from "./prompt";
 import { dayGroupsOf, designSpecs, weekDayPlans } from "./days";
 import { weekToPlanRows } from "./save";
@@ -577,7 +577,28 @@ describe("review fixes: variety library meals, uncapped unmatched lines, recheck
     const sent = { ...draft, days: draft.days.map((x, i) => (i === 0 ? { ...x, slots: x.slots.map((s) => (s.mealKey === "B1" ? { ...s, scale: 3 } : s)) } : x)) };
     const back = recheckDraft(sent, deps2);
     const b1 = back.days[0].slots.find((s) => s.mealKey === "B1")!;
-    expect(b1.scale).toBeLessThanOrEqual(maxScaleOf(draft.meals.B1.options[0], "breakfast", STRETCH_SCALE) + 1e-9);
+    expect(b1.scale).toBeLessThan(3);
+    // every line within its own one-sitting cap (a day may move a meal's parts apart: Dec 4 final run), else the whole meal within its limits
+    const o = draft.meals.B1.options[0];
+    if (b1.lineScales) b1.lineScales.forEach((x, i) => expect(x).toBeLessThanOrEqual(lineMaxScaleOf(o.aiLines![i], "breakfast", STRETCH_SCALE) + 1e-9));
+    else expect(b1.scale).toBeLessThanOrEqual(maxScaleOf(o, "breakfast", STRETCH_SCALE) + 1e-9);
+  });
+
+  it("a draft sent back with a line's own scale past its cap or below x0.7 (Dec 4 final run: parts of a meal) is fitted again", async () => {
+    const { d } = deps([weekAnswer([MEAL.B1, MEAL.L1, MEAL.D1, MEAL.D2, MEAL.S1])]);
+    const { draft } = await buildWeek(INPUT, d);
+    const deps2 = { rules: null, youth: false, library: () => LIB_OPTION() };
+    const n = draft.meals.B1.options[0].aiLines!.length;
+    for (const bad of [new Array(n).fill(5), new Array(n).fill(0.4)]) {
+      const sent = { ...draft, days: draft.days.map((x, i) => (i === 0 ? { ...x, slots: x.slots.map((s) => (s.mealKey === "B1" ? { ...s, scale: bad[0], lineScales: bad } : s)) } : x)) };
+      const back = recheckDraft(sent, deps2);
+      expect(back).not.toBe(sent);
+      const b1 = back.days[0].slots.find((s) => s.mealKey === "B1")!;
+      for (const x of b1.lineScales ?? [b1.scale]) {
+        expect(x).toBeGreaterThanOrEqual(0.7 - 1e-9);
+        expect(x).toBeLessThanOrEqual(STRETCH_SCALE + 1e-9);
+      }
+    }
   });
 
   it("a keto day that lands calories and protein but is over its carb ceiling with the usual portions tries the larger ones", () => {

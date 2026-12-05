@@ -14,8 +14,8 @@ import { WEEKDAY_SHORT } from "./types";
 import { dayGroupsOf, designSpecs, specKcal, targetsProblem, WEEKDAYS, weekDayPlans, weekdayOf, type DayPlan } from "./days";
 import { baseLabel, baseLabels, FEWER_MEALS_LINE, mealsSystemPrompt, mealsUserText, parseMeals, parseWeekAnswer, weekSystemPrompt, weekUserText, WeekShapeError, type MealAsk, type RawWeekAnswer, type RawWeekMeal } from "./prompt";
 import { checkRawMeals, dayProteinProblems, isKeto, recheckOption, varietyProblems, weekCapProblem, youthNamed, type CheckOutcome, type Verify } from "./check";
-import { DAY_TOLERANCE, dayCost, dayMisses, fitDay, KETO_CARB_MARGIN_G, MACRO_GOAL, type DayFit, type DayTarget, type ScalableMeal } from "./portions";
-import { isScalable, MAX_SCALE, maxScaleOf, MIN_SCALE, minScaleOf, optionTotals, scaleOption, SHRINK_SCALE, STRETCH_SCALE } from "./scale";
+import { DAY_TOLERANCE, dayCost, dayMisses, fitDay, fitKey, KETO_CARB_MARGIN_G, keyLess, MACRO_GOAL, type DayFit, type DayTarget, type ScalableMeal } from "./portions";
+import { isScalable, lineMaxScaleOf, lineScalesOf, MAX_SCALE, maxScaleOf, MIN_SCALE, optionTotals, partsOf, scaleOption, shownMacros, slotOption, STRETCH_SCALE } from "./scale";
 import { foodNameOf, prepPartsOf, prepTasksFor, roleOf } from "./prep";
 
 // The week answer's token limit (Dec 2: the answer of up to 8-10 meals, listed once each on one line, is about 3,000 tokens, and the model's thinking counts against the limit
@@ -172,21 +172,29 @@ export function offMacrosOf(day: Pick<WeekDay, "totals" | "targets">, diet?: str
   return out;
 }
 
-// The day's fit with the usual portions; a day that misses calories or protein, a keto day over its carb ceiling, or a day whose carbs or fat are off their goal tries the
-// larger AI portions (STRETCH_SCALE) and keeps them when they bring the day closer without losing calories and protein. A larger portion comes before any swap of meals
-// (Dec 4 re-run, N1). The wider portions go both ways: an AI meal may also come down to SHRINK_SCALE (Dec 4 third run). `mealsAt`: the day's meals with their limits at
-// that largest and smallest scale.
-export function fitWithStretch(mealsAt: (limit: number, low: number) => ScalableMeal[], target: DayTarget): DayFit {
-  const fit = fitDay(mealsAt(MAX_SCALE, MIN_SCALE), target);
-  const m = dayMisses(fit, target);
-  if (fit.within && m.over <= 1e-9 && m.soft <= MACRO_GOAL + 1e-9) return fit;
-  const stretched = fitDay(mealsAt(STRETCH_SCALE, SHRINK_SCALE), target, true);
-  if (fit.within && !stretched.within) return fit;
-  return dayCost(stretched, target) < dayCost(fit, target) - 1e-9 ? stretched : fit;
+// The day's fit with the usual portions (x0.7-x1.4); a day that misses calories or protein, or a keto day over its carb ceiling, tries larger AI portions (STRETCH_SCALE)
+// and keeps them only when the day comes closer by fitKey (calories and protein first). A larger portion comes before any swap of meals (Dec 4 re-run, N1). No portion goes
+// below x0.7 (Dec 4 final run). `mealsAt`: the day's portions with their limits at that largest scale; `seed`: where the fit starts.
+export function fitWithStretch(mealsAt: (limit: number) => ScalableMeal[], target: DayTarget, seed?: number[]): DayFit {
+  const usual = mealsAt(MAX_SCALE);
+  const fit = fitDay(usual, target, seed);
+  if (fit.within && dayMisses(fit, target).over <= 1e-9) return fit;
+  const wider = mealsAt(STRETCH_SCALE);
+  let best = fit;
+  let bestKey = fitKey(wider, fit.scales, target);
+  for (const tried of [fitDay(wider, target, fit.scales), fitDay(wider, target)]) {
+    const k = fitKey(wider, tried.scales, target);
+    if (keyLess(k, bestKey)) {
+      best = tried;
+      bestKey = k;
+    }
+  }
+  return best;
 }
 
-// Each day's portions fitted to that day's target, its totals and whether it is within 5%. A day the usual portions cannot land tries larger AI portions (up to
-// STRETCH_SCALE, every line still within its one-sitting cap: Dec 4 audit, H2) and keeps them when they bring the day closer.
+// Each day's portions fitted to that day's target, its totals and whether it is within 5%. First each meal as a whole; then an AI meal's parts (scale.ts partsOf) may move
+// apart from there ("a bit less chicken, more rice") when that brings the day closer by fitKey (Dec 4 final run: a teenager's week of 32-35%-protein lunches and dinners
+// could not land at any whole portion). The day's slot carries the lines' own scales (lineScales) and every total is read from the scaled lines (scale.ts slotOption).
 export function fitDays(draft: Pick<WeekDraft, "days" | "meals"> & { input?: Pick<WeekBuildInput, "diet"> }, onlyWeekday?: Weekday): WeekDay[] {
   const diet = draft.input?.diet;
   return draft.days.map((day) => {
@@ -195,27 +203,70 @@ export function fitDays(draft: Pick<WeekDraft, "days" | "meals"> & { input?: Pic
     const present = day.slots
       .map((s, i) => ({ i, meal: draft.meals[s.mealKey], o: draft.meals[s.mealKey]?.options[0] }))
       .filter((x): x is { i: number; meal: WeekMeal; o: WeekOption } => !!x.o);
-    const mealsAt = (limit: number, low: number): ScalableMeal[] =>
+    const slotOf = (meal: WeekMeal) => (meal.slot === "any" ? meal.spec.slot : meal.slot);
+    const wholeAt = (limit: number): ScalableMeal[] =>
       present.map(({ meal, o }) => {
         const t = optionTotals(o);
         const base = { calories: t.calories, proteinG: t.proteinG, carbsG: t.carbsG, fatG: t.fatG };
-        return isScalable(o) ? { ...base, min: minScaleOf(o, low), max: maxScaleOf(o, meal.slot === "any" ? meal.spec.slot : meal.slot, limit) } : { ...base, min: 1, max: 1 };
+        return isScalable(o) ? { ...base, min: MIN_SCALE, max: maxScaleOf(o, slotOf(meal), limit) } : { ...base, min: 1, max: 1 };
       });
     const target = dayTargetOf(day, diet);
-    const fit = fitWithStretch(mealsAt, target);
-    const scaleAt = new Map(present.map((x, k) => [x.i, fit.scales[k] ?? 1]));
-    const slots = day.slots.map((s, i) => ({ ...s, scale: scaleAt.get(i) ?? 1 }));
-    // the real totals of the scaled portions (each line rounded as it is printed)
+    const whole = fitWithStretch(wholeAt, target);
+    // the parts: each AI meal's (one per meal for a library or coach meal), each starting at its meal's scale
+    const owner: number[] = [];
+    const partsAt = (limit: number): ScalableMeal[] => {
+      owner.length = 0;
+      const out: ScalableMeal[] = [];
+      const wholes = wholeAt(limit);
+      present.forEach(({ meal, o }, k) => {
+        const parts = partsOf(o, slotOf(meal), limit);
+        if (!parts) {
+          out.push(wholes[k]);
+          owner.push(k);
+          return;
+        }
+        for (const p of parts) {
+          out.push({ calories: p.calories, proteinG: p.proteinG, carbsG: p.carbsG, fatG: p.fatG, min: p.min, max: p.max });
+          owner.push(k);
+        }
+      });
+      return out;
+    };
+    partsAt(MAX_SCALE);
+    const seed = owner.map((k) => whole.scales[k] ?? 1);
+    const fit = fitWithStretch(partsAt, target, seed);
+    // the lines' own scales and the meal's calories-weighted scale, per slot
+    const bySlot = new Map<number, { scale: number; lineScales?: number[] }>();
+    present.forEach(({ i, meal, o }, k) => {
+      const parts = partsOf(o, slotOf(meal), STRETCH_SCALE);
+      const scales = fit.scales.filter((_, n) => owner[n] === k);
+      if (!parts) {
+        bySlot.set(i, { scale: scales[0] ?? 1 });
+        return;
+      }
+      const lineScales = lineScalesOf(o, parts, scales);
+      const movable = parts.map((p, n) => ({ p, s: scales[n] ?? 1 })).filter((x) => x.p.role !== "fixed");
+      const kcal = movable.reduce((t, x) => t + x.p.calories, 0);
+      const weighted = kcal > 0 ? movable.reduce((t, x) => t + x.p.calories * x.s, 0) / kcal : (movable[0]?.s ?? 1);
+      bySlot.set(i, lineScales ? { scale: Math.round(weighted * 100) / 100, lineScales } : { scale: movable[0]?.s ?? 1 });
+    });
+    const slots = day.slots.map((s, i) => {
+      const { lineScales: _old, ...plain } = s;
+      void _old;
+      const got = bySlot.get(i);
+      return { ...plain, scale: got?.scale ?? 1, ...(got?.lineScales ? { lineScales: got.lineScales } : {}) };
+    });
+    // the day's totals as the client's card and the coach's grid add them up: each meal's own numbers at its portions, in whole numbers (scale.ts shownMacros)
     const totals = slots.reduce(
       (t, s) => {
         const o = draft.meals[s.mealKey]?.options[0];
         if (!o) return t;
-        const x = optionTotals(scaleOption(o, s.scale));
+        const x = shownMacros(slotOption(o, s));
         return { calories: t.calories + x.calories, proteinG: t.proteinG + x.proteinG, carbsG: t.carbsG + x.carbsG, fatG: t.fatG + x.fatG };
       },
       { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 }
     );
-    const rounded = { calories: Math.round(totals.calories), proteinG: Math.round(totals.proteinG), carbsG: Math.round(totals.carbsG), fatG: Math.round(totals.fatG) };
+    const rounded = totals;
     const m = dayMisses(totals, target);
     // calories and protein within 5% (the rule), and a keto day's carbs no further than its ceiling
     const within = day.targets.calories > 0 && m.hard <= DAY_TOLERANCE + 1e-9 && m.over <= 1e-9;
@@ -847,7 +898,17 @@ export function recheckDraft(draft: WeekDraft, deps: Pick<WeekEngineDeps, "rules
     d.slots.some((s) => {
       const m = meals[s.mealKey];
       const o = m?.options[0];
-      return !!o && (!Number.isFinite(s.scale) || s.scale < minScaleOf(o, SHRINK_SCALE) - 1e-9 || s.scale > maxScaleOf(o, m.slot === "any" ? m.spec.slot : m.slot, STRETCH_SCALE) + 1e-9);
+      if (!o) return false;
+      const slot = m.slot === "any" ? m.spec.slot : m.slot;
+      if (!Number.isFinite(s.scale) || s.scale < MIN_SCALE - 1e-9) return true;
+      // a day that moved an AI meal's parts apart: each line within x0.7 and its own one-sitting caps
+      if (s.lineScales) {
+        const lines = o.aiLines ?? [];
+        // and the meal's own scale among its lines' (it is their calories-weighted scale)
+        if (s.scale > Math.max(...s.lineScales) + 1e-9 || s.scale < Math.min(...s.lineScales) - 1e-9) return true;
+        return s.lineScales.length !== lines.length || s.lineScales.some((x, i) => !Number.isFinite(x) || x < MIN_SCALE - 1e-9 || x > lineMaxScaleOf(lines[i], slot, STRETCH_SCALE) + 1e-9);
+      }
+      return s.scale > maxScaleOf(o, slot, STRETCH_SCALE) + 1e-9;
     })
   );
   if (!changed && !overScaled) return draft;
