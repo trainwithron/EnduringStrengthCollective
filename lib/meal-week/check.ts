@@ -270,6 +270,9 @@ export function checkVerified(
     if (veg) return { ok: false, reason: veg };
   }
   if (!v.confident) {
+    // a main line with no amount in grams can't be priced: the rewrite is told so plainly (Dec 4 final audit: "Tuna (canned)" with no amount sent a tuna salad to the library)
+    const noGrams = v.ingredients.filter((l) => l.grams === null && !l.minor).map((l) => `"${l.rawLine}"`);
+    if (noGrams.length > 0) return { ok: false, reason: `Some lines have no amount in grams: ${noGrams.slice(0, 2).join(", ")}.` };
     const unmatched = v.ingredients.filter((l) => l.matchedFdcId === null && !l.minor).map((l) => `"${l.rawLine}"`);
     return { ok: false, reason: unmatched.length ? `Some foods couldn't be matched to real food data: ${unmatched.slice(0, 2).join(", ")}.` : "Its foods couldn't be checked against real food data." };
   }
@@ -337,7 +340,16 @@ const onlyFlavour = (part: string): boolean => {
   const words = part.split(/[\s-]+/).filter(Boolean);
   return words.length > 0 && FLAVOUR_END.test(words[words.length - 1]) && words.slice(0, -1).every((w) => FLAVOUR_WORDS.has(w));
 };
+// A line the model wrote with no colon before its amount ("Egg (whole, cooked)50g", "Egg whites - 300g") gets the ": " every other line has, so it prints as
+// "Egg (whole, cooked): 50g" (Dec 4 final audit). Only a plain name (letters, no digits) followed by ONE weight, or a count with its grams in brackets, at the line's end.
+const NO_COLON_AMOUNT = /^([A-Za-z][^:\d<>]*?)\s*(?:[-–—]\s*)?(\d+(?:\.\d+)?\s*(?:g|grams?|kg|ml|oz)\b(?:\s*\([^()\d]*\d[^()]*\))?|\d+(?:\.\d+)?\s*[a-z]+\s*\(\s*~?\d+(?:\.\d+)?\s*g\s*\))\s*$/i;
+export function withAmountColon(line: string): string {
+  if (line.includes(":")) return line;
+  const m = NO_COLON_AMOUNT.exec(line.trim());
+  return m && m[1].trim() ? `${m[1].trim()}: ${m[2]}` : line;
+}
 export function plainStateLine(line: string): string {
+  line = withAmountColon(line);
   const colon = line.indexOf(":");
   if (colon < 0) return line;
   const name = line.slice(0, colon).replace(/\s*\(([^()]*)\)/g, (whole, inner: string) => {

@@ -96,7 +96,8 @@ export function readIngredientLine(line: string): IngredientLineReading | null {
       .trim();
   }
   // Eggs are the one food a line often counts instead of weighing ("Eggs: 2 large"): a large egg is 50 g (USDA), a medium 44 g, an extra-large 56 g.
-  if (grams === null && /^(?:whole |large |fresh )?eggs?$/i.test(name.trim())) {
+  // (A bracketed state or form is not part of the food: "Eggs (whole): 2 large" is 2 eggs, but "Eggs (whites)" is not; Dec 4 final audit.)
+  if (grams === null && /^(?:whole |large |fresh )?eggs?$/i.test(name.replace(/\s*\((?![^)]*\b(?:whites?|yolks?)\b)[^)]*\)/gi, "").trim())) {
     const count = (colon >= 0 ? rest : text).match(/(\d+(?:\.\d+)?)\s*(extra[- ]large|jumbo|large|medium|small)?/i);
     if (count) {
       const size = (count[2] ?? "large").toLowerCase();
@@ -375,6 +376,9 @@ export const DEFINED_FOODS: { re: RegExp; searchWords: string[]; record: RegExp;
   // prepared with nigari" (83 kcal, 10 g protein), so the same tofu bowl read 457 kcal here and about 650 in the library (meal audit v3, N7).
   // Silken, soft, fried, dried and fermented tofu, and dishes made with tofu, are searched as before.
   { re: TOFU_FIRM, searchWords: ["tofu", "raw", "firm", "calcium", "sulfate"], record: /^tofu, raw, firm, prepared with calcium sulfate$/i, perGramOfRecord: 1, label: "firm or extra-firm tofu" },
+  // Chocolate chips, dark, semisweet or bittersweet: USDA's FNDDS "Chocolate chips" (baking chips, all varieties: 480 kcal per 100 g). "Dark Chocolate Chips" matched no
+  // food (the record does not say "dark"), so a trail mix fell to the library (Dec 4 final audit). Only the chips themselves, never a cookie or bar made with them.
+  { re: /^\s*(?:(?:dark|semi[- ]?sweet|bittersweet|mini)\s+)*chocolate chips?\s*$/i, searchWords: ["chocolate", "chips"], record: /^chocolate chips$/i, perGramOfRecord: 1, label: "chocolate chips" },
 ];
 export const definedFoodOf = (name: string) => DEFINED_FOODS.find((d) => d.re.test(name)) ?? null;
 

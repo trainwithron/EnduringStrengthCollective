@@ -233,11 +233,23 @@ describe("H2: a week that cannot land keeps its rotation, stretches AI portions,
   it("a day nothing lands keeps its own meals (no swap that leaves it missing)", async () => {
     const { d } = deps([weekAnswer([MEAL.B1, MEAL.L1, MEAL.D1, MEAL.D2, MEAL.S1])]);
     const { draft } = await buildWeek(INPUT, d);
-    const days = draft.days.map((x, i) => (i === 2 ? { ...x, targets: { calories: 6000, protein: 400, carbs: 700, fats: 200 } } : x));
+    // far short on calories, not on protein (a day short on protein may take ONE higher-protein swap: Dec 4 final audit, final-audit-followups.test.ts)
+    const days = draft.days.map((x, i) => (i === 2 ? { ...x, targets: { calories: 6000, protein: 100, carbs: 700, fats: 200 } } : x));
     const fitted = fitDays({ days, meals: draft.meals, input: draft.input });
     expect(fitted[2].withinTolerance).toBe(false);
     const rebalanced = rebalanceDays({ days: fitted, meals: draft.meals, input: draft.input });
     expect(rebalanced[2].slots.map((s) => s.mealKey)).toEqual(draft.days[2].slots.map((s) => s.mealKey));
+  });
+
+  it("a day nothing lands that is short on protein changes at most ONE meal, and only to come closer", async () => {
+    const { d } = deps([weekAnswer([MEAL.B1, MEAL.L1, MEAL.D1, MEAL.D2, MEAL.S1])]);
+    const { draft } = await buildWeek(INPUT, d);
+    const days = draft.days.map((x, i) => (i === 2 ? { ...x, targets: { calories: 6000, protein: 400, carbs: 700, fats: 200 } } : x));
+    const fitted = fitDays({ days, meals: draft.meals, input: draft.input });
+    const rebalanced = rebalanceDays({ days: fitted, meals: draft.meals, input: draft.input });
+    const changed = rebalanced[2].slots.filter((s, k) => s.mealKey !== draft.days[2].slots[k].mealKey);
+    expect(changed.length).toBeLessThanOrEqual(1);
+    expect(rebalanced[2].totals.proteinG).toBeGreaterThanOrEqual(fitted[2].totals.proteinG);
   });
 
   it("an AI meal may stretch past the usual portions on a day that needs it; a library meal never does", () => {

@@ -279,7 +279,8 @@ export function fitDays(draft: Pick<WeekDraft, "days" | "meals"> & { input?: Pic
 
 // A day that misses (calories or protein past 5%, a keto day past its carb ceiling, or carbs or fat more than 15% off) tries the week's OTHER meals of the same kind in its
 // slots (a lunch and a dinner are one kind) (Dec 2: Fri and Sat missed while the other days, with the same targets, landed). A change is taken ONLY when the day then lands:
-// the change that keeps the most meals in the week, then has its carbs and fat on goal, then the fewest changes. A day nothing lands keeps its own meals (Dec 4 audit, H2).
+// the change that keeps the most meals in the week, then has its carbs and fat on goal, then the fewest changes. A day nothing lands keeps its own meals (Dec 4 audit, H2),
+// except one short on protein, which may take ONE higher-protein swap that brings it closer (Dec 4 final audit, vegan Friday).
 // Locked meals stay. Only a new week does this; an edit never moves meals between days.
 // The week's rotation (Dec 4 re-run, N1: a keto week became the same 3 meals on all 7 days, chasing carbs and fat; Dec 4 third run: calories and protein come first):
 // - carbs and fat are the goal, not the rule: a change made only for them keeps every meal within one day of its planned days and on the week;
@@ -373,6 +374,37 @@ export function rebalanceDays(draft: Pick<WeekDraft, "days" | "meals"> & { input
       for (const key of choices[i]) walk(i + 1, [...keys, key], changes + (key === day.slots[i].mealKey ? 0 : 1));
     };
     walk(0, [], 0);
+    // Nothing landed and the day is short on protein (Dec 4 final audit: a vegan Friday had both of the week's lentil meals): ONE swap of a slot to a meal of the same kind
+    // with more protein per calorie, from the week's own checked meals and within the same rotation limits, kept only when the day comes closer (calories and protein).
+    if (best.keys === original && !day.withinTolerance) {
+      const target = dayTargetOf(day, diet);
+      if (day.totals.proteinG < target.proteinG * (1 - DAY_TOLERANCE)) {
+        const density = (k: string): number => {
+          const o = draft.meals[k]?.options[0];
+          const t = o ? optionTotals(o) : null;
+          return t && t.calories > 0 ? t.proteinG / t.calories : 0;
+        };
+        const missOf = (d: WeekDay): number => {
+          const m = dayMisses(d.totals, target);
+          return m.hard + m.over;
+        };
+        let bestMiss = missOf(day);
+        choices.forEach((list, i) => {
+          for (const k of list) {
+            if (k === original[i] || density(k) <= density(original[i])) continue;
+            const keys = original.map((x, n) => (n === i ? k : x));
+            if (!allowed(keys)) continue;
+            const trial: WeekDay = { ...day, slots: day.slots.map((s, n) => ({ ...s, mealKey: keys[n], scale: 1 })) };
+            const [fitted] = fitDays({ days: [trial], meals: draft.meals, input: draft.input });
+            const miss = missOf(fitted);
+            if (miss < bestMiss - 1e-9) {
+              bestMiss = miss;
+              best = { day: fitted, rank: rankOf(fitted, 1, droppedBy(keys)), keys };
+            }
+          }
+        });
+      }
+    }
     best.keys.forEach((k, i) => {
       if (k === original[i]) return;
       count.set(original[i], (count.get(original[i]) ?? 0) - 1);
