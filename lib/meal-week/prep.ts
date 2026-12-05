@@ -7,6 +7,7 @@
 import { choicesFeaturedFirst } from "@/lib/meal-plan-assignment";
 import { buildMealSpecs } from "@/lib/meal-engine";
 import { kitchenGrams, kitchenNumber } from "@/lib/meal-templates/amounts";
+import { isStructuredLine, type MealLine } from "@/lib/meal-line";
 import { PLAIN_FLAVOUR, WEEKDAY_SHORT, type CookMethod, type PrepComponent, type PrepRole, type PrepTask, type SavedRecipeChoice, type SavedWeekDay, type WeekDraft, type Weekday } from "./types";
 import { coverOf, weekSundayOf } from "./days";
 import { foodNameOf, freshText } from "./fresh";
@@ -43,7 +44,7 @@ export function roleOf(name: string): PrepRole {
 }
 
 // A word that says the food is already cooked, so its grams are cooked grams ("Tofu (baked, cubed)", "Grilled Chicken Breast": Dec 4 audit).
-const COOKED_WORD = /\b(?:cooked|baked|roasted|grilled|chargrilled|steamed|boiled|broiled|scrambled|sauteed|pan[- ]?(?:fried|seared)|stir[- ]?fried)\b|\bsautéed?(?![a-z])/i;
+export const COOKED_WORD = /\b(?:cooked|baked|roasted|grilled|chargrilled|steamed|boiled|broiled|scrambled|sauteed|pan[- ]?(?:fried|seared)|stir[- ]?fried)\b|\bsautéed?(?![a-z])/i;
 
 export function stateOf(line: string): PrepComponent["state"] {
   if (/\b(?:dry|uncooked)\b/i.test(line)) return "dry";
@@ -233,6 +234,37 @@ export function prepPartsOf(lines: { rawLine: string; grams: number | null }[], 
     return { batch: batch.map(asCarb), fresh };
   }
   return { batch, fresh };
+}
+
+// A library or coach meal's batch parts and fresh add-ons, read from its lines (the protein, carb and vegetables are cooked ahead in a meal-prep week; a "More variety" week
+// cooks nothing ahead). The ONE reading of such a meal: used when the meal joins a week (engine.ts libraryWeekOption) and again on its scaled lines when a day changes its
+// portion (scale.ts), so a day's card never asks the client to add food that is already in the box (Dec 4 shopping audit, finding 4).
+// Each line is read as it is PRINTED ("Jasmine Rice (Dry): 60g"), so its state (dry, raw, cooked) and its amount are what the client sees; a line with no printed text gets
+// its state from its food-table key ("jasmine_rice_dry"). A library line cooked ahead is named by its FOOD ("Raw Shrimp", "Zucchini"), not by its label's recipe wording
+// ("Raw Shrimp Booster", "Zucchini (Side)": finding 7). A red onion with no cooked word is a raw salsa or salad onion, as on an AI line: never cooked ahead.
+const RAW_ONION = /\bred onions?\b/i;
+export function libraryPrepPartsOf(mealLines: MealLine[], style: string): { batch: PrepComponent[]; fresh: string[] } {
+  const plain = (s: string) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const batchIdx =
+    style !== "prep"
+      ? []
+      : mealLines.map((_, i) => i).filter((i) => /protein|carb|veg/.test(roleOf(plain(mealLines[i].label))) && !(RAW_ONION.test(mealLines[i].label) && !COOKED_WORD.test(mealLines[i].label)));
+  const inBatch = new Set(batchIdx);
+  const lines = mealLines.map((l, i) => {
+    const printed = plain(l.text ?? "");
+    const colon = printed.indexOf(":");
+    const keyState = /_dry$/.test(l.foodKey ?? "") ? " (dry)" : /_raw$/.test(l.foodKey ?? "") ? " (raw)" : "";
+    // the food's own name for a library line cooked ahead (hard-boiled egg whites keep their label: their food-table name says "liquid"). Its state is read from its
+    // label ("Chicken Breast (Raw)"), which a scaled line keeps (its reprinted text is "Chicken Breast: 200g").
+    if (inBatch.has(i) && isStructuredLine(l) && !/boiled/i.test(l.label)) {
+      const said = stateOf(`${plain(l.label)} ${l.name}`);
+      const state = said !== "as is" ? ` (${said})` : colon >= 0 ? "" : keyState;
+      return { rawLine: `${foodNameOf(l.name)}${state}: ${colon >= 0 ? printed.slice(colon + 1).trim() : l.grams != null ? `${l.grams}g` : ""}`, grams: l.grams };
+    }
+    if (colon >= 0) return { rawLine: printed, grams: l.grams };
+    return { rawLine: `${l.label}${keyState}: ${l.grams != null ? `${l.grams}g` : ""}`, grams: l.grams };
+  });
+  return prepPartsOf(lines, batchIdx);
 }
 
 // A lunch's or dinner's vegetables and cooked carbs are cooked ahead with its batch even when the design left them out (Dec 4 audit: "add 100 g green beans" with no cook
@@ -525,15 +557,19 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
     }
 
     // store: the fridge keeps cooked food about 3 days; a portion for later than that is frozen
-    const lastDay = mine[mine.length - 1].weekday;
+    // only the meals that have something cooked ahead: a breakfast or snack eaten fresh is not covered by the prep (Dec 4 shopping audit: "Covers lunch, dinner, breakfast
+    // and snack" with nothing cooked for the last two)
+    const boxed = mine.filter((o) => o.batch.length > 0);
+    if (boxed.length === 0) continue;
+    const lastDay = boxed[boxed.length - 1].weekday;
     const fridgeLimit = ((cook + 3) % 7) as Weekday;
-    const late = mine.filter((o) => o.ahead > 3);
+    const late = boxed.filter((o) => o.ahead > 3);
     const lateDays = [...new Set(late.map((o) => WEEKDAY_LONG[o.weekday]))];
     const text =
       late.length === 0
         ? `Keep everything in the fridge and eat it by ${WEEKDAY_LONG[lastDay]}.`
         : `Keep the fridge boxes up to 3 days and eat them by ${WEEKDAY_LONG[fridgeLimit]}. Freeze the ${listText(lateDays)} boxes, and move each one to the fridge the night before.`;
-    tasks.push({ cookDay: cook, kind: "store", text, eatBy: late.length === 0 ? lastDay : fridgeLimit, covers: mine.map((o) => o.label) });
+    tasks.push({ cookDay: cook, kind: "store", text, eatBy: late.length === 0 ? lastDay : fridgeLimit, covers: boxed.map((o) => o.label) });
   }
   return tasks;
 }

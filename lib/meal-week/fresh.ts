@@ -38,5 +38,6 @@ export function freshText(line: string, grams?: number | null): string {
 // The meal's lines that are not cooked ahead (not in its prep batch), as add-ons with amounts.
 export function freshItemsOf(o: Pick<WeekOption, "ingredients" | "prep">): string[] {
   const batch = new Set((o.prep?.batch ?? []).map((b) => b.name.toLowerCase()));
-  return o.ingredients.filter((l) => foodNameOf(l) && !batch.has(foodNameOf(l).toLowerCase())).map((l) => freshText(l));
+  // the preparation paragraph is not a food to add
+  return o.ingredients.filter((l) => foodNameOf(l) && !/^preparation$/i.test(foodNameOf(l)) && !batch.has(foodNameOf(l).toLowerCase())).map((l) => freshText(l));
 }
