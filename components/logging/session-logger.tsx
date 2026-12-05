@@ -26,7 +26,7 @@ import type { DemoRow } from "@/lib/exercise-demo";
 import type { ReadForViewer } from "@/lib/read-content/for-viewer";
 import { ExerciseNameInput } from "@/components/coach/exercise-name-input";
 import { historyFromRows } from "@/lib/exercise-history-fetch";
-import { PRIOR_SETS_SELECT, setSuggestionsFromHistory } from "@/lib/suggested-weights";
+import { PRIOR_SETS_SELECT, setSuggestionsFromHistory, tracksReps } from "@/lib/suggested-weights";
 import { mergeSetPatch, withSwapSuggestion, type SetSuggestion } from "@/lib/default-progression";
 import { useLiftUnit } from "./lift-unit-context";
 import { afterSupersetSet, supersetLine, supersetPlaces } from "@/lib/supersets";
@@ -299,6 +299,7 @@ export function SessionLogger({
               exerciseName: name,
               patternName: current.patternName ?? null,
               ownRule: current.ownProgressionRule ?? false,
+              tracksReps: tracksReps(current.trackedFields, name),
               sets: current.sets.map((s) => ({
                 id: s.id,
                 targetReps: s.targetRepsHint ?? s.targetReps ?? null,

@@ -23,7 +23,9 @@ export function findCorrelatingWeightSuggestion(
   currentTargetRpe: number | null = null,
   currentTargetRir: number | null = null
 ): number | null {
-  return findCorrelatingEntry(history, currentTargetReps, currentTargetRpe, currentTargetRir)?.weight ?? null;
+  // A set logged with no weight (bodyweight: 0 or blank) suggests no weight: never a grey "0", and never an older weighted session in its place.
+  const weight = findCorrelatingEntry(history, currentTargetReps, currentTargetRpe, currentTargetRir)?.weight ?? null;
+  return weight != null && weight > 0 ? weight : null;
 }
 
 // The logged set that match is: the default progression (lib/default-progression.ts) reads that session's sets, so "last time at this rep scheme" is found the one same way.
@@ -35,9 +37,8 @@ export function findCorrelatingEntry<T extends LoggedSetForSuggestion>(
 ): T | null {
   if (currentTargetReps == null) return null;
 
-  const repMatches = history.filter(
-    (h) => h.weight != null && h.targetReps === currentTargetReps
-  );
+  // every set at this rep scheme, with a weight or not: the most recent one is "last time", even when it was done at bodyweight
+  const repMatches = history.filter((h) => h.targetReps === currentTargetReps);
   if (repMatches.length === 0) return null;
 
   const wantsRpeOrRir = currentTargetRpe != null || currentTargetRir != null;

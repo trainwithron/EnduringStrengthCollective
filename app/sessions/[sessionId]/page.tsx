@@ -23,7 +23,7 @@ import { SendToClientButton } from "@/components/session/send-to-client-button";
 import { SessionStopwatch } from "@/components/session/session-stopwatch";
 import { BottomTabBar } from "@/components/athlete/bottom-tab-bar";
 import type { SessionExerciseEntry } from "@/lib/types";
-import { ownRuleKeys, patternNamesById, setSuggestionsFromHistory } from "@/lib/suggested-weights";
+import { ownRuleKeys, patternNamesById, setSuggestionsFromHistory, tracksReps } from "@/lib/suggested-weights";
 import { progressionKey } from "@/lib/progressions";
 import { findAthleteVisibleCoachNoteForExercise } from "@/lib/exercise-note-history";
 import { parseRepTarget } from "@/lib/rep-target";
@@ -295,7 +295,7 @@ export default async function SessionPage(
     ? await readLoggedSets(
         supabase,
         `
-          weight, reps, rpe, rir, set_order, set_type, completed_at,
+          weight, reps, rpe, rir, set_order, set_type, completed_at, data_flag,
           session_exercises!inner (
             exercise_name, group_workout_exercise_id, session_id,
             athlete_sessions!inner ( athlete_id, status )
@@ -364,6 +364,7 @@ export default async function SessionPage(
       exerciseName: se.exercise_name as string,
       patternName: patternNameOf(se),
       ownRule: ownRuleOf(se),
+      tracksReps: tracksReps(se.tracked_fields as string[] | null, se.exercise_name as string),
       sets: ((se.set_logs ?? []) as any[]).map((sl) => {
         const target = se.group_workout_exercise_id ? targetsByExerciseAndOrder.get(`${se.group_workout_exercise_id}:${sl.set_order}`) : undefined;
         return {
