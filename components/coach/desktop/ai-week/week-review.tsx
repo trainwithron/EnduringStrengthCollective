@@ -74,9 +74,10 @@ export function WeekReview({
   const offTarget = grid.days.filter((d) => !d.onTarget).length;
   const prep = draft.prep;
   const styleLabel = prep.style === "variety" ? "More variety" : "Meal prep";
+  const isPrep = prep.style === "prep";
   const busyAny = weekBusy != null || panelBusy != null;
   const ids = useId();
-  const cookDays = new Set<Weekday>(prep.cookDays);
+  const cookDays = new Set<Weekday>(isPrep ? prep.cookDays : []);
 
   const selectedMeal = selection ? draft.meals[selection.mealKey] ?? null : null;
 
@@ -127,6 +128,7 @@ export function WeekReview({
         </ul>
       )}
 
+      {(isPrep || prep.flavours.length > 0 || shoppingItems != null) && (
       <section aria-label="Base foods" className="bg-surface rounded-card px-[18px] py-3.5 flex flex-wrap items-center gap-x-[22px] gap-y-2.5">
         {prep.style === "prep" && prep.bases.proteins.length + prep.bases.carbs.length > 0 && (
           <>
@@ -144,10 +146,14 @@ export function WeekReview({
             <span className="font-body text-sm text-chalk">{prep.flavours.join(" · ")}</span>
           </>
         )}
-        <span className="font-body text-sm text-steel ml-auto">
-          Cook {prep.cookDays.map((d) => WEEKDAY_SHORT[d]).join(" + ")}
-          {shoppingItems != null ? ` · ${shoppingItems} items to buy` : ""}
-        </span>
+        {(isPrep || shoppingItems != null) && (
+          <span className="font-body text-sm text-steel ml-auto">
+            {[isPrep ? `Cook ${prep.cookDays.map((d) => WEEKDAY_SHORT[d]).join(" + ")}` : "", shoppingItems != null ? `${shoppingItems} items to buy` : ""].filter(Boolean).join(" · ")}
+          </span>
+        )}
+        {/* a variety week cooks nothing ahead: no cook days and no bases to change (Dec 4 audit, M5) */}
+        {isPrep && (
+        <>
         <button type="button" onClick={() => setBasesOpen((o) => !o)} disabled={busyAny} aria-expanded={basesOpen} className="min-h-11 px-3 rounded-token-md border border-steel/30 font-body text-sm font-medium text-chalk disabled:opacity-40">
           Change bases
         </button>
@@ -192,7 +198,10 @@ export function WeekReview({
             Redoing the week with the new bases…
           </span>
         )}
+        </>
+        )}
       </section>
+      )}
 
       <div className="flex flex-wrap gap-[18px] items-start">
         <section aria-labelledby={`${ids}-week`} className="flex-[999_1_760px] min-w-0 bg-surface rounded-card p-3.5 overflow-x-auto">

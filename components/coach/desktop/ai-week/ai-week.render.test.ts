@@ -11,6 +11,7 @@ import { BuildProgress } from "./build-progress";
 import { MealPanel } from "./meal-panel";
 import { WeekForm, DEFAULT_COOK_DAYS, type WeekFormValues } from "./week-form";
 import { WeekReview, foodWord } from "./week-review";
+import type { Weekday } from "@/lib/meal-week/types";
 import { FIXTURE_MEALS, fixtureDraft } from "./week-fixture";
 import { TemplatePicker } from "./template-picker";
 
@@ -139,6 +140,28 @@ describe("screen 2: the review", () => {
     expect(html).not.toContain("Every day lands within 5%");
     draft.days[4].withinTolerance = false;
     expect(review({ draft })).toContain("2 days are off target");
+  });
+
+  // Dec 4 audit, M5: a variety week cooks nothing ahead (its cook days are empty), so there is no "Cook" line and no bases to change; the shopping count stays.
+  it("a variety week shows no cook days and no Change bases; the shopping count stays", () => {
+    const variety = (cookDays: Weekday[], shoppingItems: number | null = 19) => {
+      const draft = fixtureDraft();
+      draft.prep = { ...draft.prep, style: "variety", cookDays, flavours: [] };
+      return review({ draft, shoppingItems });
+    };
+    for (const html of [variety([]), variety([0, 3])]) {
+      expect(html).toContain("Sam&#x27;s week · More variety");
+      expect(html).not.toMatch(/>Cook |Cook in bulk|Cook Sun|Cook day/);
+      expect(html).not.toContain("Change bases");
+      expect(html).not.toContain("Redo the week");
+      expect(html).toContain(">19 items to buy<");
+    }
+    // nothing left to show: no empty bar
+    expect(variety([], null)).not.toContain('aria-label="Base foods"');
+    // a prep week keeps all of it
+    const prep = review();
+    expect(prep).toContain("Cook Sun + Wed · 19 items to buy");
+    expect(prep).toContain("Change bases");
   });
 
   it("a carb-cycling week names each day's type in the header", () => {
