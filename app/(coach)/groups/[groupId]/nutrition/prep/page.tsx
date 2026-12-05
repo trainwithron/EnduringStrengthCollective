@@ -13,13 +13,14 @@ import { rowToPreferences } from "@/lib/nutrition-preferences";
 import { asWeightUnit } from "@/lib/units";
 import { loadPrepWeek } from "@/lib/meal-prep/load";
 import { prepSummariesFor } from "@/lib/meal-week/prep";
-import { openingCookDay, weekdayOfKey } from "@/lib/meal-prep/view";
+import { openingCookDay, prepWeekCandidates, weekdayOfKey } from "@/lib/meal-prep/view";
 import type { Weekday } from "@/lib/meal-week/types";
 
 export const metadata = { title: "Prep list" };
 
 // The client's prep list for the week (Ron, Dec 2: the AI meal planner, mockup screen 3). Reached from the shopping list and from "Prep list · <day>" on a cook day. Only for a
-// week the coach built as a meal-prep week; only the client's own (or a coach acting as them). ?day=<YYYY-MM-DD> picks the week (today's by default); ?cook=<0-6> the cook day.
+// week the coach built as a meal-prep week; only the client's own (or a coach acting as them). ?day=<YYYY-MM-DD> picks the week; with none, this week, or the nearest
+// coming week that has a prep list when this one has none. ?cook=<0-6> the cook day.
 export default async function PrepListPage(props: { params: Promise<{ groupId: string }>; searchParams: Promise<{ day?: string; cook?: string }> }) {
   const params = await props.params;
   const searchParams = await props.searchParams;
@@ -46,19 +47,26 @@ export default async function PrepListPage(props: { params: Promise<{ groupId: s
   // A ?day that is not a real date is a page that does not exist (not a read failure).
   const validDay = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T12:00:00Z`)) && new Date(`${d}T12:00:00Z`).toISOString().slice(0, 10) === d;
   if (searchParams.day !== undefined && (typeof searchParams.day !== "string" || !validDay(searchParams.day))) notFound();
-  const dayKey = typeof searchParams.day === "string" ? searchParams.day : todayKey;
-  const dates = getWeekDates(dayKey);
 
   const { data: prefsRow, error: prefsError } = await supabase.from("client_nutrition_preferences").select("*").eq("athlete_id", athleteId).maybeSingle();
   if (prefsError) console.error("[prep-list] could not read food rules:", prefsError.message);
   const prefs = rowToPreferences(prefsRow as Record<string, unknown> | null);
   const rules = prefsError ? ("unreadable" as const) : { allergies: prefs.allergies, intolerances: prefs.intolerances, dislikes: prefs.dislikes, dietType: prefs.dietType };
 
-  const { data: rows, error: rowsError } = await supabase.from("meal_plans").select("log_date, meals").eq("athlete_id", athleteId).in("log_date", dates).order("log_date", { ascending: true });
+  // the first week, of those the page looks in, that has something to prep (a read failure or unreadable rules stop the search: they are shown, not skipped)
+  let dayKey = todayKey;
+  let rowsError: { message: string } | null = null;
+  let week: ReturnType<typeof loadPrepWeek> = null;
+  for (const candidate of prepWeekCandidates(todayKey, typeof searchParams.day === "string" ? searchParams.day : undefined)) {
+    const { data: rows, error } = await supabase.from("meal_plans").select("log_date, meals").eq("athlete_id", athleteId).in("log_date", getWeekDates(candidate)).order("log_date", { ascending: true });
+    dayKey = candidate;
+    rowsError = error;
+    week = error ? null : loadPrepWeek((rows ?? []) as { log_date: string; meals: unknown }[], rules);
+    if (error || week === "unreadable" || (week && week.tasks.length > 0)) break;
+  }
   const { data: unitRow } = await supabase.from("athlete_profile_details").select("weight_unit").eq("athlete_id", athleteId).maybeSingle();
   const weightUnit = asWeightUnit(unitRow?.weight_unit);
 
-  const week = rowsError ? null : loadPrepWeek((rows ?? []) as { log_date: string; meals: unknown }[], rules);
   const askedCook = searchParams.cook != null && /^[0-6]$/.test(searchParams.cook) ? (Number(searchParams.cook) as Weekday) : null;
   const todayWeekday = dayKey === todayKey ? weekdayOfKey(todayKey) : (0 as Weekday);
 

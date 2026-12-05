@@ -1,4 +1,4 @@
-import { ingredientSegments } from "@/lib/ingredient-segments";
+import { ingredientSegments, spacedAmounts } from "@/lib/ingredient-segments";
 import { withHouseholdMeasure, type PortionUnits } from "@/lib/portions";
 
 // One ingredient line as text, with <strong> amounts shown bold. Never dangerouslySetInnerHTML (see lib/ingredient-segments.ts). A gram amount for a food the measure table knows gets
@@ -7,7 +7,7 @@ export function IngredientLine({ text, portionUnits = "grams" }: { text: string;
   return (
     <>
       {"• "}
-      {ingredientSegments(withHouseholdMeasure(text, portionUnits)).map((seg, i) => (seg.bold ? <strong key={i}>{seg.text}</strong> : <span key={i}>{seg.text}</span>))}
+      {ingredientSegments(spacedAmounts(withHouseholdMeasure(text, portionUnits))).map((seg, i) => (seg.bold ? <strong key={i}>{seg.text}</strong> : <span key={i}>{seg.text}</span>))}
     </>
   );
 }

@@ -23,3 +23,7 @@ export function ingredientSegments(line: string): IngredientSegment[] {
   }
   return out;
 }
+
+// A gram or millilitre amount as it is SHOWN: "160g" reads "160 g", like every other amount on the screen (Dec 4 walk-through, W7). Display only: the saved line, and
+// everything that matches or scales it, keeps its own text.
+export const spacedAmounts = (line: string): string => String(line ?? "").replace(/(\d)(kg|g|ml)\b/g, "$1 $2");

@@ -1,6 +1,7 @@
 // The parts of a meal added fresh when it is eaten ("Add ½ cup black beans and ¼ cup salsa"), with their amounts, read from the meal's printed lines. Pure. Used wherever a
 // meal is made or its portion changes (scale.ts), so the amounts always match the portion of that day.
 import { kitchenGrams, kitchenNumber } from "@/lib/meal-templates/amounts";
+import { UNIT_WEIGHT_G } from "@/lib/meal-templates/food-table";
 import type { WeekOption } from "./types";
 
 // The food a line names, without its amount or state ("Chicken Breast (raw): 170g" -> "Chicken Breast").
@@ -11,6 +12,22 @@ export const foodNameOf = (line: string): string =>
     .replace(/\((?:raw|dry|uncooked|cooked)[^)]*\)/gi, "")
     .replace(/\s+/g, " ")
     .trim();
+
+// Foods the food table counts by the piece, with the weight of one: a gram amount that is a whole number of them reads as the count ("2 tortillas (100 g)", never
+// "100 g tortilla": Dec 4 walk-through, W10). Any other food, or an amount that is not a whole count, stays in grams.
+const COUNTED_FOODS: { re: RegExp; grams: number; one: string; many: string }[] = [
+  { re: /\btortillas?\b/i, grams: UNIT_WEIGHT_G.wraps, one: "tortilla", many: "tortillas" },
+  { re: /\bwraps?\b/i, grams: UNIT_WEIGHT_G.wraps, one: "wrap", many: "wraps" },
+  { re: /\brice cakes?\b/i, grams: UNIT_WEIGHT_G.cakes, one: "rice cake", many: "rice cakes" },
+];
+function countedText(name: string, grams: number): string | null {
+  const food = COUNTED_FOODS.find((f) => f.re.test(name));
+  if (!food || !(grams > 0)) return null;
+  const n = Math.round(grams / food.grams);
+  if (n < 1 || Math.abs(grams - n * food.grams) > food.grams * 0.15) return null;
+  // the food's own words, with its count word in the right number ("corn tortilla" -> "2 corn tortillas")
+  return `${n} ${name.replace(food.re, n === 1 ? food.one : food.many)} (${kitchenGrams(grams)})`;
+}
 
 const KITCHEN_UNIT = /\b(?:cups?|tbsp|tsp|slices?|wraps?|pieces?|large|medium|small|whole|cans?|scoops?)\b/i;
 
@@ -30,6 +47,8 @@ export function freshText(line: string, grams?: number | null): string {
     });
   } else {
     const g = /^(\d+(?:\.\d+)?)\s*g\b/i.exec(amount);
+    const counted = countedText(name, g ? Number(g[1]) : grams ?? 0);
+    if (counted) return counted;
     amount = g ? kitchenGrams(Number(g[1])) : grams != null && grams > 0 ? kitchenGrams(grams) : amount;
   }
   return amount ? `${amount} ${name}` : name;

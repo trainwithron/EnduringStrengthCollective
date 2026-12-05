@@ -178,7 +178,7 @@ describe("the line component", () => {
     const { readFileSync } = await import("node:fs");
     const { resolve } = await import("node:path");
     const src = readFileSync(resolve(__dirname, "../components/shared/ingredient-line.tsx"), "utf8").replace(/\r\n/g, "\n");
-    expect(src).toContain("ingredientSegments(withHouseholdMeasure(text, portionUnits))");
+    expect(src).toContain("ingredientSegments(spacedAmounts(withHouseholdMeasure(text, portionUnits)))");
     expect(src).toContain('portionUnits = "grams"');
   });
 });

@@ -41,7 +41,8 @@ describe("1: the cook method follows the food's state word", () => {
     expect(batch[0]).toMatchObject({ name: "Green Beans (steamed)", role: "veg", method: "steam" });
     const days = ["2026-12-06", "2026-12-07", "2026-12-08"].map((d) => dayOf(d, "Lunch", batch));
     const cook = prepTasksFor(days).find((t) => t.kind === "cook")!;
-    expect(cook.text).toBe("Green beans (steamed), 360 g. Steam for 5–7 minutes.");
+    // Dec 4 walk-through, W10: the way it is cooked no longer shows in the name (the step says it); this used to expect "Green beans (steamed), 360 g."
+    expect(cook.text).toBe("Green beans, 360 g. Steam for 5–7 minutes.");
     expect(cook.ovenTempF).toBeUndefined();
     expect(cook.minutes).toBe(7);
   });
@@ -75,7 +76,9 @@ describe("2: a breakfast or snack is boxed only around a main part", () => {
     // the beans are still rinsed once for the whole week, and the client screen counts every portion (3 lunches + 3 breakfasts)
     const rinse = tasks.find((t) => t.kind === "cook" && /black beans/.test(t.text))!;
     expect(rinse.text).toMatch(/^Rinse and drain the canned black beans \(3 cans/);
-    expect(portionsFor(rinse)).toBe(6);
+    // Dec 4 live check: a rinse-and-drain step no longer says "Makes N portions" (this used to expect 6); its covers still name all 6 meals
+    expect(portionsFor(rinse)).toBeNull();
+    expect(rinse.covers?.length).toBe(6);
     const addOn = tasks.find((t) => t.text.startsWith("Breakfast"))!;
     expect(addOn.covers).toEqual(["Sun Breakfast", "Mon Breakfast", "Tue Breakfast"]);
   });
@@ -86,7 +89,8 @@ describe("2: a breakfast or snack is boxed only around a main part", () => {
   });
   it("a snack of rice alone is an add-on too", () => {
     const pack = prepTasksFor(DATES.map((d) => dayOf(d, "Snack", [comp("White Rice", 50, "dry")]))).filter((t) => t.kind === "pack");
-    expect(pack.map((t) => t.text)).toEqual([`Snack ${ADD_ON_FROM_FRIDGE}: 1 cup white rice`]);
+    // W10: grams first, the cups in brackets (this used to expect "1 cup white rice")
+    expect(pack.map((t) => t.text)).toEqual([`Snack ${ADD_ON_FROM_FRIDGE}: 150 g white rice (1 cup)`]);
   });
   it("an add-on is not packed box by box, so it adds no packing minutes", () => {
     const withAddOn = prepTasksFor(DATES.map((d) => dayOf(d, "Breakfast", beans, [{ title: "Lunch", batch: lunch }])));

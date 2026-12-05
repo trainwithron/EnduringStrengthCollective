@@ -112,9 +112,10 @@ describe("B: amounts on the client's screens", () => {
   it("each pack line says one box's cooked amounts; a range when the days' portions differ", () => {
     const batch = (g: number) => [comp("Chicken Breast", g, "raw", { flavour: "chipotle" }), comp("White Rice", 60, "dry")];
     const same = prepTasksFor([lunchDay("2026-12-07", prep(batch(160))), lunchDay("2026-12-08", prep(batch(160)))]);
-    expect(same.find((t) => t.kind === "pack")!.text).toBe("2 lunch boxes: 120 g chipotle chicken breast + 1¼ cups white rice");
+    // Dec 4 walk-through, W10: grams first, the cups in brackets (these two used to expect "+ 1¼ cups white rice")
+    expect(same.find((t) => t.kind === "pack")!.text).toBe("2 lunch boxes: 120 g chipotle chicken breast + 180 g white rice (1¼ cups)");
     const differ = prepTasksFor([lunchDay("2026-12-07", prep(batch(150))), lunchDay("2026-12-08", prep(batch(165)))]);
-    expect(differ.find((t) => t.kind === "pack")!.text).toBe("2 lunch boxes: 115–125 g chipotle chicken breast + 1¼ cups white rice");
+    expect(differ.find((t) => t.kind === "pack")!.text).toBe("2 lunch boxes: 115–125 g chipotle chicken breast + 180 g white rice (1¼ cups)");
   });
   it("the short Next prep line: what a cook day makes and the days it feeds", () => {
     const p = prep([comp("93% Lean Ground Turkey", 150, "raw"), comp("White Rice", 60, "dry"), comp("Russet Potato", 150, "raw")], { week: { ...WEEK, cookDays: [3] } });

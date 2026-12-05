@@ -4,7 +4,7 @@
 import type { PrepInfo, PrepTask, PrepTaskKind, SavedRecipeChoice, Weekday, WeekPrepSettings } from "@/lib/meal-week/types";
 import { WEEKDAY_SHORT } from "@/lib/meal-week/types";
 import { kitchenNumber } from "@/lib/meal-templates/amounts";
-import { packsAsBox, prepMinutesFor } from "@/lib/meal-week/prep";
+import { packsAsBox, prepMinutesFor, withWeekFlavours } from "@/lib/meal-week/prep";
 import { coverOf, weekSundayOf } from "@/lib/meal-week/days";
 import type { WeightUnit } from "@/lib/units";
 
@@ -100,8 +100,9 @@ export function prepTaskText(task: Pick<PrepTask, "text" | "grams">, unit: Weigh
 
 // How many portions a batch to cook makes: the meals the cook line itself covers (one label per day and meal; two meals of one kind on a day are numbered by the engine).
 // Not read from the pack lines' text: a box of "sweet potato" was counted as a portion of "potato" (Dec 4 shopping audit). Null when the line covers nothing.
-export function portionsFor(cook: Pick<PrepTask, "kind"> & { covers?: string[] }): number | null {
-  if (cook.kind !== "cook") return null;
+// A rinse-and-drain step makes nothing: no "Makes N portions" on it.
+export function portionsFor(cook: Pick<PrepTask, "kind"> & { covers?: string[]; text?: string }): number | null {
+  if (cook.kind !== "cook" || /^Rinse and drain\b/i.test(cook.text ?? "")) return null;
   const n = new Set(cook.covers ?? []).size;
   return n > 0 ? n : null;
 }
@@ -190,6 +191,15 @@ export function prepListByCookDay(tasks: PrepTask[]): CookDayList[] {
   });
 }
 
+// The weeks the prep page looks in, as one day of each, in order (W11: with no ?day the page was a 404 when this week had no plan but next week did). An asked day is
+// that week only; with none, this week first, then the coming weeks.
+export const PREP_WEEKS_AHEAD = 3;
+export function prepWeekCandidates(todayKey: string, askedDay: string | undefined): string[] {
+  if (askedDay !== undefined) return [askedDay];
+  const t = Date.parse(`${todayKey}T12:00:00Z`);
+  return Array.from({ length: PREP_WEEKS_AHEAD + 1 }, (_, i) => new Date(t + i * 7 * 86_400_000).toISOString().slice(0, 10));
+}
+
 // The cook day after this one (the first again after the last: next week's).
 export function nextCookDay(cookDays: Weekday[], current: Weekday): Weekday | null {
   const sorted = [...new Set(cookDays)].filter(isWeekday).sort((a, b) => a - b);
@@ -227,6 +237,16 @@ export function fromPrepLine(prep: PrepInfo | null, mealTitle: string, dateKey: 
   };
   const box =
     kind && !packsAsBox(kind, prep.batch) ? `${andList(prep.batch.map(sideName))} from the fridge` : kind ? `1 ${kind} box` : "1 portion";
-  const fresh = (Array.isArray(prep.fresh) ? prep.fresh : []).map((f) => kitchenFractions(String(f).trim())).filter(Boolean);
+  // Never "add" a food the prep already seasons that batch with (W5: "Add 10 g olive oil" beside a batch the prep list seasons with olive oil). Only the week's own
+  // flavours count, as on the prep list (withWeekFlavours).
+  const words = (x: string) => ` ${x.toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[^a-z]+/g, " ").trim()} `;
+  const seasonings = withWeekFlavours(prep.batch, prep.week?.flavours).map((c) => words(c.flavour ?? "")).filter((f) => f.trim());
+  // the add-on's food without its amount ("10 g olive oil" -> "olive oil")
+  const foodOf = (addOn: string) => words(addOn).replace(/^ (?:(?:g|kg|ml|oz|lb|cups?|tbsp|tsp|large|medium|small|slices?|pieces?) )+/, " ");
+  const inSeasoning = (addOn: string) => {
+    const food = foodOf(addOn);
+    return food.trim().length > 2 && seasonings.some((f) => f.includes(food) || food.includes(f));
+  };
+  const fresh = (Array.isArray(prep.fresh) ? prep.fresh : []).map((f) => kitchenFractions(String(f).trim())).filter(Boolean).filter((f) => !inSeasoning(f));
   return `From ${WEEKDAY_LONG[cover.cookDay]} prep: ${box}.${fresh.length > 0 ? ` Add ${andList(fresh)}.` : ""}`;
 }
