@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkLines } from "./allergen-check";
-import { mergeRules, rulesFromTypedText } from "./typed-restrictions";
+import { mergeRules, RESTRICTIONS_FIELD, rulesFromTypedText } from "./typed-restrictions";
 import { mergeMealIntoPlan, type MealEntryPayload, type MealPlanRow } from "./meal-plan-assignment";
 import { EDITED_BY_HAND_RATIONALE, LIBRARY_WEEK_RATIONALE, planWeekReplacement } from "./week-replace";
 
@@ -49,9 +49,9 @@ describe("a dislike or allergy that names a food GROUP covers the group's foods"
     expect(checkLines(["Chicken"], { dislikes: ["pork"] })).toEqual([]);
   });
   it("a typed 'no pork' / 'no meat' reaches the same checks", () => {
-    const pork = mergeRules({}, rulesFromTypedText("no pork"));
+    const pork = mergeRules({}, rulesFromTypedText("no pork", RESTRICTIONS_FIELD));
     expect(checkLines(["Bacon & eggs"], pork)).not.toEqual([]);
-    const meat = mergeRules({}, rulesFromTypedText("no meat"));
+    const meat = mergeRules({}, rulesFromTypedText("no meat", RESTRICTIONS_FIELD));
     expect(checkLines(["Chicken breast"], meat)).not.toEqual([]);
     expect(checkLines(["Salmon"], meat)).toEqual([]);
   });
@@ -59,23 +59,23 @@ describe("a dislike or allergy that names a food GROUP covers the group's foods"
 
 describe("the typed note: stricter diets win, liking is not restricting", () => {
   it("a typed vegan beats a saved vegetarian; a saved vegan is never relaxed to vegetarian", () => {
-    expect(mergeRules({ dietType: "vegetarian" }, rulesFromTypedText("vegan")).dietType).toBe("vegan");
-    expect(mergeRules({ dietType: "vegan" }, rulesFromTypedText("vegetarian")).dietType).toBe("vegan");
-    expect(mergeRules({ dietType: "pescatarian" }, rulesFromTypedText("vegetarian")).dietType).toBe("vegetarian");
-    expect(mergeRules({ dietType: "keto" }, rulesFromTypedText("vegetarian")).dietType).toBe("vegetarian");
-    expect(mergeRules({ dietType: "keto" }, rulesFromTypedText("")).dietType).toBe("keto");
-    expect(mergeRules({ dietType: "omnivore" }, rulesFromTypedText("")).dietType).toBe("omnivore");
+    expect(mergeRules({ dietType: "vegetarian" }, rulesFromTypedText("vegan", RESTRICTIONS_FIELD)).dietType).toBe("vegan");
+    expect(mergeRules({ dietType: "vegan" }, rulesFromTypedText("vegetarian", RESTRICTIONS_FIELD)).dietType).toBe("vegan");
+    expect(mergeRules({ dietType: "pescatarian" }, rulesFromTypedText("vegetarian", RESTRICTIONS_FIELD)).dietType).toBe("vegetarian");
+    expect(mergeRules({ dietType: "keto" }, rulesFromTypedText("vegetarian", RESTRICTIONS_FIELD)).dietType).toBe("vegetarian");
+    expect(mergeRules({ dietType: "keto" }, rulesFromTypedText("", RESTRICTIONS_FIELD)).dietType).toBe("keto");
+    expect(mergeRules({ dietType: "omnivore" }, rulesFromTypedText("", RESTRICTIONS_FIELD)).dietType).toBe("omnivore");
   });
   it("'likes eggs, loves cheese' is a boost, not an egg and dairy allergy", () => {
-    const t = rulesFromTypedText("likes eggs, loves cheese, no peanuts");
+    const t = rulesFromTypedText("likes eggs, loves cheese, no peanuts", RESTRICTIONS_FIELD);
     expect(t.allergies).toEqual(["peanut"]);
     expect(t.likes.sort()).toEqual(["cheese", "eggs"]);
     expect(t.dislikes).toEqual([]);
-    expect(rulesFromTypedText("likes vegan cheese").dietType).toBeNull();
+    expect(rulesFromTypedText("likes vegan cheese", RESTRICTIONS_FIELD).dietType).toBeNull();
   });
   it("'no animal products' is vegan; 'no meat' is a dislike of the meat group, not a diet", () => {
-    expect(rulesFromTypedText("no animal products").dietType).toBe("vegan");
-    const meat = rulesFromTypedText("no meat");
+    expect(rulesFromTypedText("no animal products", RESTRICTIONS_FIELD).dietType).toBe("vegan");
+    const meat = rulesFromTypedText("no meat", RESTRICTIONS_FIELD);
     expect(meat.dislikes).toEqual(["meat"]);
     expect(meat.dietType).toBeNull();
   });
@@ -115,11 +115,11 @@ describe("follow-ups: the meat group covers every cut; restriction wording is ne
     noneFlagged("animal products", ["Vegan burger", "Oats"]);
   });
   it("'wants no dairy' and 'prefers no eggs' are restrictions, not likes", () => {
-    expect(rulesFromTypedText("wants no dairy").allergies).toEqual(["dairy"]);
-    expect(rulesFromTypedText("wants dairy free").allergies).toEqual(["dairy"]);
-    expect(rulesFromTypedText("prefers no eggs").allergies).toEqual(["egg"]);
-    expect(rulesFromTypedText("wants no dairy").likes).toEqual([]);
-    expect(rulesFromTypedText("loves cheese").allergies).toEqual([]);
-    expect(rulesFromTypedText("prefers vegetarian").dietType).toBeNull();
+    expect(rulesFromTypedText("wants no dairy", RESTRICTIONS_FIELD).allergies).toEqual(["dairy"]);
+    expect(rulesFromTypedText("wants dairy free", RESTRICTIONS_FIELD).allergies).toEqual(["dairy"]);
+    expect(rulesFromTypedText("prefers no eggs", RESTRICTIONS_FIELD).allergies).toEqual(["egg"]);
+    expect(rulesFromTypedText("wants no dairy", RESTRICTIONS_FIELD).likes).toEqual([]);
+    expect(rulesFromTypedText("loves cheese", RESTRICTIONS_FIELD).allergies).toEqual([]);
+    expect(rulesFromTypedText("prefers vegetarian", RESTRICTIONS_FIELD).dietType).toBeNull();
   });
 });

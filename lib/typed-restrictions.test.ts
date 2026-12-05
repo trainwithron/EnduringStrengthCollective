@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTypedRules, mergeRules, newFromTyped, rulesFromTypedText } from "./typed-restrictions";
+import { describeTypedRules, mergeRules, newFromTyped, RESTRICTIONS_FIELD, rulesFromTypedText } from "./typed-restrictions";
 import { allergyKeysOf, checkLines } from "./allergen-check";
 import { selectOptions, type SelectionContext } from "./library-selection";
 import { gridFor } from "@/lib/meal-templates/grid";
@@ -21,21 +21,21 @@ const ctxOf = (over: Partial<SelectionContext> = {}): SelectionContext => ({
 
 describe("the coach's typed note becomes rules", () => {
   it("allergen words become allergies, other foods become dislikes, a diet word sets the diet", () => {
-    const t = rulesFromTypedText("No dairy, peanut allergy, hates mushrooms and olives, vegetarian");
+    const t = rulesFromTypedText("No dairy, peanut allergy, hates mushrooms and olives, vegetarian", RESTRICTIONS_FIELD);
     expect(t.allergies.sort()).toEqual(["dairy", "peanut"]);
     expect(t.dislikes.sort()).toEqual(["mushrooms", "olives"]);
     expect(t.dietType).toBe("vegetarian");
   });
   it("understands the words people type for an allergen group", () => {
-    expect(rulesFromTypedText("lactose intolerant, no gluten").allergies.sort()).toEqual(["dairy", "wheat or gluten"]);
-    expect(rulesFromTypedText("shellfish allergy; no eggs").allergies.sort()).toEqual(["egg", "shellfish"]);
-    expect(rulesFromTypedText("Vegan, Keto, No eggs").dietType).toMatch(/vegan|keto/);
+    expect(rulesFromTypedText("lactose intolerant, no gluten", RESTRICTIONS_FIELD).allergies.sort()).toEqual(["dairy", "wheat or gluten"]);
+    expect(rulesFromTypedText("shellfish allergy; no eggs", RESTRICTIONS_FIELD).allergies.sort()).toEqual(["egg", "shellfish"]);
+    expect(rulesFromTypedText("Vegan, Keto, No eggs", RESTRICTIONS_FIELD).dietType).toMatch(/vegan|keto/);
   });
   it("nothing typed, or 'none', is no rule", () => {
-    for (const x of ["", "  ", "none", "No restrictions", "n/a", null, undefined]) expect(rulesFromTypedText(x)).toEqual({ allergies: [], dislikes: [], dietType: null, likes: [] });
+    for (const x of ["", "  ", "none", "No restrictions", "n/a", null, undefined]) expect(rulesFromTypedText(x, RESTRICTIONS_FIELD)).toEqual({ allergies: [], dislikes: [], dietType: null, likes: [] });
   });
   it("merges with the saved rules: unions for allergies and dislikes, the saved diet wins unless it is the default", () => {
-    const typed = rulesFromTypedText("no dairy, hates kale, vegan");
+    const typed = rulesFromTypedText("no dairy, hates kale, vegan", RESTRICTIONS_FIELD);
     const merged = mergeRules({ allergies: ["peanut"], dislikes: ["beets"], intolerances: ["lactose"], dietType: "omnivore" }, typed);
     expect(merged.allergies?.sort()).toEqual(["dairy", "peanut"]);
     expect(merged.dislikes?.sort()).toEqual(["beets", "kale"]);
@@ -43,17 +43,17 @@ describe("the coach's typed note becomes rules", () => {
     expect(merged.dietType).toBe("vegan");
     // A typed meat-free diet tightens a saved style of eating; a saved meat-free diet is never relaxed.
     expect(mergeRules({ dietType: "keto" }, typed).dietType).toBe("vegan");
-    expect(mergeRules({ dietType: "keto" }, rulesFromTypedText("paleo")).dietType).toBe("keto");
-    expect(mergeRules(undefined, rulesFromTypedText("")).allergies).toEqual([]);
+    expect(mergeRules({ dietType: "keto" }, rulesFromTypedText("paleo", RESTRICTIONS_FIELD)).dietType).toBe("keto");
+    expect(mergeRules(undefined, rulesFromTypedText("", RESTRICTIONS_FIELD)).allergies).toEqual([]);
   });
   it("says what was understood and whether it is new to the saved rules", () => {
-    const typed = rulesFromTypedText("no dairy, hates kale");
+    const typed = rulesFromTypedText("no dairy, hates kale", RESTRICTIONS_FIELD);
     expect(describeTypedRules(typed)).toBe("dairy (never offered) · avoids kale");
     expect(newFromTyped({ allergies: ["dairy"], dislikes: ["kale"] }, typed)).toBe(false);
     expect(newFromTyped({ allergies: [] }, typed)).toBe(true);
   });
   it("a typed 'no dairy' removes the dairy meals from what the library offers (the old engine did this, the library path must too)", () => {
-    const rules = mergeRules({}, rulesFromTypedText("no dairy, peanut allergy"));
+    const rules = mergeRules({}, rulesFromTypedText("no dairy, peanut allergy", RESTRICTIONS_FIELD));
     for (const slot of ["breakfast", "lunch", "dinner", "snack"] as const) {
       for (let i = 0; i < 6; i++) {
         const sel = selectOptions(slot, gridFor("standard", slot)[i], ctxOf({ rules }));

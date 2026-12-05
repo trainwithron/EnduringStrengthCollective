@@ -325,6 +325,8 @@ describe("wired", () => {
   });
   it("a build never runs without the client's food rules", () => {
     expect(planner).toContain("if (blocked) return;");
-    expect(planner).toContain("allergies: [...prefs.allergies, ...prefs.intolerances]");
+    // the saved allergies and intolerances, plus the note's unanswered allergen mentions (note-mentions.ts)
+    expect(planner).toContain("allergies: buildAllergies(savedAllergies, prefs.intolerances, v.notes, v.dismissedMentions ?? {})");
+    expect(planner).toContain("useState<string[]>(prefs.allergies)");
   });
 });

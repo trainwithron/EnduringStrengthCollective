@@ -23,6 +23,7 @@ import { TemplatePicker, type TemplateList } from "./template-picker";
 import { cyclingOn, DEFAULT_COOK_DAYS, WeekForm, type WeekFormValues } from "./week-form";
 import { WeekReview, type MealSelection, type WeekBusy } from "./week-review";
 import { slotRowId, weekStartFor, weekTargetsFor } from "./view";
+import { addAllergyTo, buildAllergies, coveredGroups, type PrefsTable } from "./note-mentions";
 
 // Training days when the client has no program with set days: four, spread through the week.
 export const DEFAULT_TRAINING_DAYS: Weekday[] = [1, 2, 4, 5];
@@ -103,6 +104,8 @@ export function AiWeekPlanner({
   const [phase, setPhase] = useState<"form" | "building" | "review">("form");
   const [formKey, setFormKey] = useState(0);
   const [values, setValues] = useState<WeekFormValues>(initial);
+  // The client's saved allergies, with any the coach adds from the note's questions ([Add egg allergy]).
+  const [savedAllergies, setSavedAllergies] = useState<string[]>(prefs.allergies);
   const [progress, setProgress] = useState<MealWeekProgress | null>(null);
   const [buildError, setBuildError] = useState<string | null>(null);
   const [draft, setDraft] = useState<WeekDraft | null>(null);
@@ -179,6 +182,15 @@ export function AiWeekPlanner({
     setBudgetNote(result.budget?.level === "out" ? "That was the last AI use this month on your plan." : result.budget?.level === "low" ? "You are close to this month's AI uses." : null);
   }
 
+  // [Add egg allergy] under the note: saved on the client's allergies (every plan and every coach then keeps it out).
+  async function addNoteAllergy(group: string): Promise<string | null> {
+    const result = await addAllergyTo(createBrowserClient() as unknown as PrefsTable, athleteId, group);
+    if ("error" in result) return result.error;
+    setSavedAllergies(result.allergies);
+    router.refresh();
+    return null;
+  }
+
   function inputFrom(v: WeekFormValues): WeekBuildInput {
     return {
       athleteId,
@@ -188,8 +200,8 @@ export function AiWeekPlanner({
       mealsPerDay: v.mealsPerDay,
       includeSnack: v.includeSnack,
       diet: v.diet,
-      // An intolerance is kept out as strictly as an allergy.
-      allergies: [...prefs.allergies, ...prefs.intolerances],
+      // An intolerance is kept out as strictly as an allergy, and so is an allergen the note mentions that the coach has not answered yet (note-mentions.ts).
+      allergies: buildAllergies(savedAllergies, prefs.intolerances, v.notes, v.dismissedMentions ?? {}),
       dislikes: [...prefs.dislikes, ...v.extraAvoid],
       likes: v.likes,
       notes: v.notes,
@@ -432,10 +444,12 @@ export function AiWeekPlanner({
         targets={targets ?? {}}
         trainingDaysNote={trainingWeekdays && trainingWeekdays.length > 0 ? `From ${firstName}'s programs` : null}
         savedAvoid={[
-          ...prefs.allergies.map((a) => ({ label: ALLERGY_LABELS[a] ?? a, kind: "allergy" as const })),
+          ...savedAllergies.map((a) => ({ label: ALLERGY_LABELS[a] ?? a, kind: "allergy" as const })),
           ...prefs.intolerances.map((label) => ({ label, kind: "intolerance" as const })),
           ...prefs.dislikes.map((label) => ({ label, kind: "dislike" as const })),
         ]}
+        covered={coveredGroups(savedAllergies, prefs.intolerances)}
+        onAddAllergy={addNoteAllergy}
         initial={values}
         blocked={blocked}
         busy={usingTemplate !== null}
