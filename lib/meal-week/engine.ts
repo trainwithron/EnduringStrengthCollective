@@ -16,7 +16,7 @@ import { baseLabel, baseLabels, FEWER_MEALS_LINE, mealsSystemPrompt, mealsUserTe
 import { checkRawMeals, dayProteinProblems, isKeto, recheckOption, varietyProblems, weekCapProblem, youthNamed, type CheckOutcome, type Verify } from "./check";
 import { DAY_TOLERANCE, dayCost, dayMisses, fitDay, fitKey, KETO_CARB_MARGIN_G, keyLess, MACRO_GOAL, type DayFit, type DayTarget, type ScalableMeal } from "./portions";
 import { isScalable, lineMaxScaleOf, lineScalesOf, MAX_SCALE, maxScaleOf, MIN_SCALE, optionTotals, partsOf, scaleOption, shownMacros, slotOption, STRETCH_SCALE } from "./scale";
-import { foodNameOf, libraryPrepPartsOf, prepTasksFor, roleOf } from "./prep";
+import { foodNameOf, prepPartsOf, prepTasksFor, roleOf } from "./prep";
 
 // The week answer's token limit (Dec 2: the answer of up to 8-10 meals, listed once each on one line, is about 3,000 tokens, and the model's thinking counts against the limit
 // too, so it is asked to think little; at about 110 tokens a second the limit is also a time limit, about 90 s). An answer cut off or unreadable is asked ONCE more for fewer
@@ -56,12 +56,23 @@ const targetOf = (spec: Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTar
 const okCheck = (extra: Partial<MealCheck> = {}): MealCheck => ({ verified: true, rulesOk: true, portionsCapped: false, rewritten: false, fallback: false, ...extra });
 const defaultId = () => `w${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
-// A library or coach meal as a week option: its prep parts read from its lines (the protein, carb and vegetables are cooked ahead; a "More variety" week cooks nothing
-// ahead: prep.ts libraryPrepPartsOf, the same reading a day's scaled portion gets in scale.ts).
+// A library or coach meal as a week option: its prep parts read from its lines (the protein, carb and vegetables are cooked ahead).
+// Each line is read as it is PRINTED ("Jasmine Rice (Dry): 60g"), so its state (dry, raw, cooked) and its amount are what the client sees; a line with no printed text gets
+// its state from its food-table key ("jasmine_rice_dry").
 export function libraryWeekOption(o: WeekOption, week: WeekPrepSettings, mealKey: string): WeekOption {
-  const parts = libraryPrepPartsOf(o.lines ?? [], week.style);
+  const lines = (o.lines ?? []).map((l) => {
+    const printed = (l.text ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    if (printed.includes(":")) return { rawLine: printed, grams: l.grams };
+    const state = /_dry$/.test(l.foodKey ?? "") ? " (dry)" : /_raw$/.test(l.foodKey ?? "") ? " (raw)" : "";
+    return { rawLine: `${l.label}${state}: ${l.grams != null ? `${l.grams}g` : ""}`, grams: l.grams };
+  });
+  // a "More variety" week cooks nothing ahead: a library or coach meal there has no batch either (Code Chat review of the Dec 4 fixes)
+  const batchIdx = week.style !== "prep" ? [] : lines.map((l, i) => i).filter((i) => /protein|carb|veg/.test(prepRoleQuick(o.lines![i].label)));
+  const parts = prepPartsOf(lines, batchIdx);
   return { ...o, prep: { mealKey, cookDay: week.cookDays[0] ?? 0, batch: parts.batch, fresh: parts.fresh, week } };
 }
+// (the batch pick above reads the same roles as the prep list)
+const prepRoleQuick = (label: string) => roleOf(label.replace(/<[^>]+>/g, ""));
 
 // ---- a prep week from the library (Dec 2: when the week's design failed, a prep week was 4 unrelated meals) ------------------------------------------------------------
 
@@ -522,9 +533,9 @@ async function resolveMeals(
     // only the keys asked for, each kept on its own slot
     rewrites = failed.map((r) => byKey.get(r.key)).filter((m): m is RawWeekMeal => !!m).map((m) => ({ ...m, slot: failed.find((f) => f.key === m.key)!.slot }));
     second = await checkRawMeals(rewrites, specFor, deps.verify, deps.rules, week, deps.youth, opts.needVeg ?? false, isKeto(ctx.input.diet));
-  } catch (err) {
-    // the rewrite call itself failed: every failed meal goes to the library (a refused call, the allowance or the model's limits, is passed on)
-    if (isGateError(err)) throw err;
+  } catch {
+    // The rewrite call itself failed: every failed meal goes to the library. A REFUSED call too (the burst limit, the monthly ceiling, the budget, the free-tier window):
+    // the week this rewrite belongs to has usually already cost a use, so it is never thrown away for it (Dec 4 audit, A2 and A11).
   }
   for (const r of failed) {
     const c = second.get(r.key);
@@ -780,7 +791,7 @@ export async function buildWeek(input: WeekBuildInput, deps: WeekEngineDeps, opt
       try {
         answer = await designWeek(true);
       } catch (again) {
-        if (isGateError(again)) throw again;
+        // A refusal here comes AFTER the first design call was sent (the use is spent): the week is built from the library, not thrown away (Dec 4 audit, A2).
         designNotes.push(weekFailureNote(again));
       }
     } else designNotes.push(weekFailureNote(err));
@@ -795,8 +806,8 @@ export async function buildWeek(input: WeekBuildInput, deps: WeekEngineDeps, opt
       const again = await designWeek(false, missedDesignLine(draft.days));
       const second = await assemble(again, []);
       if (landedScore(second) > landedScore(draft)) draft = second;
-    } catch (err) {
-      if (isGateError(err)) throw err;
+    } catch {
+      // any failure, a refused call included (the first design already cost a use): the first week stays (Dec 4 audit, A2)
     }
   }
 

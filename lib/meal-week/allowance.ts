@@ -10,6 +10,12 @@ export const BIG_USE_ACTIONS: ReadonlySet<MealWeekRequest["action"]> = new Set([
 
 export const isBigUse = (action: MealWeekRequest["action"]): boolean => BIG_USE_ACTIONS.has(action);
 
+// The smaller changes that call the model (a day or a meal redone, a meal edited). They take no use and spend no credit, but they run the same READ-ONLY allowance check
+// as a build, so a coach with no plan and no credit left cannot make a whole AI week out of them (Dec 4 audit, A1). Lock, pick a recipe and rescale are not in it.
+export const SMALL_AI_ACTIONS: ReadonlySet<MealWeekRequest["action"]> = new Set(["redoDay", "editMeal", "redoMeal"]);
+
+export const needsAllowanceCheck = (action: MealWeekRequest["action"]): boolean => isBigUse(action) || SMALL_AI_ACTIONS.has(action);
+
 export interface AllowanceOutcome {
   // give the free-tier use back (only when no model call was made)
   giveBackFreeUse: boolean;

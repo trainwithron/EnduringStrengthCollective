@@ -50,6 +50,9 @@ export interface ClaudeCallOptions {
   // How much the model thinks before it answers (the API's output_config.effort). Thinking tokens count against maxTokens, so a call that must finish a long structured answer
   // inside a fixed limit (the meal planner's week) asks for "low". Left out, the model's own default applies (every other call is unchanged).
   effort?: "low" | "medium" | "high";
+  // The caller's own Stop (the meal planner's Stop button, the person leaving the page): aborting it cancels the request in flight. The error it ends with is passed on as it
+  // is (an AbortError), never as a timeout. A call cancelled this way WAS sent: it stays in the usage log and the caller counts it.
+  signal?: AbortSignal;
   // Who/what this call is for — drives usage logging (model + tokens per
   // call, for per-coach cost) and the burst limit (lib/ai-usage.ts).
   // Required so a new call site can't silently skip the cost log.
@@ -81,6 +84,14 @@ export class AiTimeoutError extends Error {
   }
 }
 
+// The request was refused for its size HERE, before anything was reserved or sent: no model call was made (a caller that counts calls leaves this one out; Dec 4 audit, A5).
+export class AiInputTooLargeError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "AiInputTooLargeError";
+  }
+}
+
 export class AiTruncatedError extends Error {
   constructor() {
     super("Claude's response was cut off before finishing — the request was too large for the configured token limit.");
@@ -102,6 +113,7 @@ export async function callClaude({
   timeoutMs,
   retryOnTruncation = true,
   effort,
+  signal,
   meta,
 }: ClaudeCallOptions): Promise<string> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -110,13 +122,13 @@ export async function callClaude({
   // One ceiling on a single call, whichever route made it: a route that forgets its own input check cannot send an
   // enormous prompt, ask for an enormous answer, or attach an enormous image on the platform's bill.
   if (userText.length > MAX_INPUT_CHARS || system.length > MAX_INPUT_CHARS) {
-    throw new Error("That request is too large to send. Try a shorter one.");
+    throw new AiInputTooLargeError("That request is too large to send. Try a shorter one.");
   }
   if (image && image.base64Data.length > MAX_IMAGE_BASE64_CHARS) {
-    throw new Error("That image is too large. Try a smaller one.");
+    throw new AiInputTooLargeError("That image is too large. Try a smaller one.");
   }
   if (document && document.base64Data.length > MAX_DOCUMENT_BASE64_CHARS) {
-    throw new Error("That PDF is too large. Try a smaller one.");
+    throw new AiInputTooLargeError("That PDF is too large. Try a smaller one.");
   }
   maxTokens = Math.min(Math.max(1, maxTokens), MAX_OUTPUT_TOKENS);
 
@@ -139,6 +151,9 @@ export async function callClaude({
   // the monthly ceiling; otherwise reserves the usage-log row up front.
   const usage = await reserveAiCall(meta);
 
+  // The call ends at its time limit or when the caller stops it, whichever comes first.
+  const timeout = timeoutMs ? AbortSignal.timeout(timeoutMs) : null;
+  const fetchSignal = signal && timeout ? AbortSignal.any([signal, timeout]) : (signal ?? timeout);
   const send = (model: string) =>
     fetch(ANTHROPIC_API_URL, {
       method: "POST",
@@ -154,7 +169,7 @@ export async function callClaude({
         system,
         messages: [{ role: "user", content }],
       }),
-      ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
+      ...(fetchSignal ? { signal: fetchSignal } : {}),
     });
 
   // The model id comes from ANTHROPIC_MODEL (default below). If the API says the model is not found (404), ask once more with the fallback id and remember
@@ -174,8 +189,11 @@ export async function callClaude({
     }
   } catch (err) {
     const errorClass = classifyAiThrown(err);
-    noteAiAttempt({ ok: false, errorClass });
+    // the caller's own Stop is not an AI failure (it stays out of the health count), but the call was sent: its log row is closed like any other
+    const stoppedByCaller = signal?.aborted === true && !timeout?.aborted;
+    if (!stoppedByCaller) noteAiAttempt({ ok: false, errorClass });
     await usage.complete({ status: "error", errorClass });
+    if (stoppedByCaller) throw err;
     if (timeoutMs && err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) throw new AiTimeoutError();
     throw err;
   }
@@ -201,7 +219,7 @@ export async function callClaude({
   if (data.stop_reason === "max_tokens") {
     if (retryOnTruncation && maxTokens < MAX_OUTPUT_TOKENS) {
       try {
-        return await callClaude({ system, userText, image, document, maxTokens: Math.min(maxTokens * 2, MAX_OUTPUT_TOKENS), timeoutMs, retryOnTruncation: false, effort, meta });
+        return await callClaude({ system, userText, image, document, maxTokens: Math.min(maxTokens * 2, MAX_OUTPUT_TOKENS), timeoutMs, retryOnTruncation: false, effort, signal, meta });
       } catch (retryError) {
         // The retry is a second use against the burst limit and the monthly ceiling: when it is refused, the person is told what really happened (the answer was cut off), not that they are out of uses.
         if (retryError instanceof AiRateLimitedError) throw new AiTruncatedError();

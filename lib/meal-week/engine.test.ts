@@ -299,7 +299,8 @@ describe("the week call finishes (Dec 2: a live week was cut off at its token li
     warn.mockRestore();
   });
 
-  it("a gate error on the retry is still passed on", async () => {
+  // Dec 4 audit, A2: the first design call was SENT (the use is spent), so a refusal of the retry never throws the week away.
+  it("a gate error on the retry (after a call was sent): the week comes from the library, not thrown away", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     class AiRateLimitedError extends Error {}
     let n = 0;
@@ -310,8 +311,52 @@ describe("the week call finishes (Dec 2: a live week was cut off at its token li
         throw new AiRateLimitedError("limit");
       },
     });
-    await expect(buildWeek(INPUT, d)).rejects.toThrow("limit");
+    const r = await buildWeek(INPUT, d);
+    expect(n).toBe(2);
+    for (const day of r.draft.days) expect(day.slots).toHaveLength(4);
+    expect(r.draft.notes[0]).toMatch(/built from your recipes and the library/);
     vi.restoreAllMocks();
+  });
+
+  it("A2/A11: a gate error on the REWRITE call keeps the designed week; only the meal that failed comes from the library", async () => {
+    class AiRateLimitedError extends Error {}
+    let n = 0;
+    const { d } = deps([], { allergies: ["peanut"] }, {
+      ask: async () => {
+        n++;
+        // the design (with a peanut breakfast the rules refuse), then the rewrite is refused by the gate
+        if (n === 1) return weekAnswer([MEAL.B1, MEAL.L1, MEAL.D1, MEAL.D2, MEAL.S1]);
+        throw new AiRateLimitedError("burst");
+      },
+    });
+    const r = await buildWeek(INPUT, d);
+    expect(n).toBe(2);
+    expect(r.calls).toBe(1);
+    expect(r.draft.meals.L1.options[0].recipeName).toBe("Lemon-Herb Chicken & Rice");
+    expect(r.draft.meals.B1.check.fallback).toBe(true);
+    expect(allOptions(r.draft).some((o) => /peanut/i.test(o.ingredients.join(" ")))).toBe(false);
+  });
+
+  it("A2: a gate error on the \"design again\" call keeps the first week", async () => {
+    class AiRateLimitedError extends Error {}
+    let n = 0;
+    // targets no design of these meals can reach, so every day misses and the week is asked for once more
+    const far = { ...INPUT, targets: { daily: { calories: 5200, protein: 420, carbs: 560, fats: 150 } } };
+    let askedAgain = false;
+    const { d } = deps([], null, {
+      ask: async (_system, user) => {
+        n++;
+        if (n === 1) return weekAnswer([MEAL.B1safe, MEAL.L1, MEAL.D1, MEAL.D2, MEAL.S1]);
+        if (/your last design missed every day's targets/.test(user)) askedAgain = true;
+        throw new AiRateLimitedError("monthly_ceiling");
+      },
+    });
+    const r = await buildWeek(far, d);
+    // the "design again" call was reached and refused; the build still answers with the first week (one call counted: the one that was sent)
+    expect(askedAgain).toBe(true);
+    expect(r.calls).toBe(1);
+    expect(r.draft.days).toHaveLength(7);
+    for (const day of r.draft.days) expect(day.slots.length).toBeGreaterThan(0);
   });
 
   it("the failure names: truncated, timeout, unreadable JSON with where, wrong shape", () => {

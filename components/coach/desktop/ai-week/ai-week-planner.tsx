@@ -378,7 +378,7 @@ export function AiWeekPlanner({
     }
     setWeekBusy("template");
     inFlight.current = true;
-    const result = await saveTemplate(name, savedWeekDays(planRows)).finally(() => {
+    const result = await saveTemplate(name, savedWeekDays(planRows), groupId).finally(() => {
       inFlight.current = false;
     });
     setWeekBusy(null);

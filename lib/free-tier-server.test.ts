@@ -229,6 +229,60 @@ describe("the five free uses", () => {
   });
 });
 
+// Dec 4 audit, A4 and A7 (step 235): the use is counted and written in one locked database call when the function is there; the older path until it is pasted.
+describe("the free use taken in one database call (step 235)", () => {
+  const withRpc = (db: ReturnType<typeof fakeDb>, rpc: (name: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }>) => Object.assign(db, { rpc });
+  it("the function's answer is the answer: a use id is a use taken, none is the allowance used up; nothing else is written", async () => {
+    const calls: { name: string; args: Record<string, unknown> }[] = [];
+    const db = withRpc(fakeDb({ orgs: [{ ...expired, members: ["c1", "c2"] }] }), async (name, args) => {
+      calls.push({ name, args });
+      return { data: [{ use_id: "use-9", used: 3 }], error: null };
+    });
+    expect(await takeFreeTierUse(db, "c1", "meal_plan")).toEqual({ ok: true, free: true, used: 3, useId: "use-9" });
+    expect(calls).toHaveLength(1);
+    expect(calls[0].name).toBe("take_free_tier_use");
+    expect(calls[0].args).toMatchObject({ p_coach_id: "c1", p_feature: "free_use_meal_plan", p_limit: FREE_TIER_AI_USES });
+    expect((calls[0].args.p_pool as string[]).sort()).toEqual(["c1", "c2"]);
+    expect(String(calls[0].args.p_since)).toMatch(/^\d{4}-\d{2}-01T00:00:00Z$/);
+    expect(db.log()).toHaveLength(0);
+    const out = await takeFreeTierUse(withRpc(fakeDb({ orgs: [expired] }), async () => ({ data: [{ use_id: null, used: 5 }], error: null })), "c1", "meal_plan");
+    expect(out.ok).toBe(false);
+    expect((out as { error: string }).error).toContain("5 free AI uses");
+  });
+  it("before the paste (the function is not there) the older path still takes the use", async () => {
+    for (const error of [{ code: "PGRST202", message: "Could not find the function public.take_free_tier_use" }, { code: "42883", message: "function public.take_free_tier_use(...) does not exist" }]) {
+      const db = withRpc(fakeDb({ orgs: [expired], usedUses: 2 }), async () => ({ data: null, error }));
+      expect(await takeFreeTierUse(db, "c1", "meal_plan")).toMatchObject({ ok: true, free: true, used: 3 });
+      expect(db.log()).toHaveLength(3);
+    }
+  });
+  it("a call that failed for any other reason is a plain pause, never a free pass and never a second write", async () => {
+    const db = withRpc(fakeDb({ orgs: [expired] }), async () => ({ data: null, error: { code: "57014", message: "canceling statement" } }));
+    expect(await takeFreeTierUse(db, "c1", "meal_plan")).toEqual({ ok: false, error: "AI is briefly unavailable. Try again in a moment." });
+    expect(db.log()).toHaveLength(0);
+    const thrown = withRpc(fakeDb({ orgs: [expired] }), async () => {
+      throw new Error("network");
+    });
+    expect((await takeFreeTierUse(thrown, "c1", "meal_plan")).ok).toBe(false);
+  });
+  it("A7: with the group's organization given, only THAT organization's pool is counted; who is on the free tier is decided as before", async () => {
+    const a: FakeOrg = { id: "oa", createdDaysAgo: 400, members: ["c1", "a2"] };
+    const b: FakeOrg = { id: "ob", createdDaysAgo: 400, members: ["c1", "b2"] };
+    const pools: string[][] = [];
+    const rpc = async (_n: string, args: Record<string, unknown>) => {
+      pools.push([...(args.p_pool as string[])].sort());
+      return { data: [{ use_id: "u", used: 1 }], error: null };
+    };
+    await takeFreeTierUse(withRpc(fakeDb({ orgs: [a, b] }), rpc), "c1", "meal_plan", { poolOrganizationId: "ob" });
+    await takeFreeTierUse(withRpc(fakeDb({ orgs: [a, b] }), rpc), "c1", "meal_plan");
+    expect(pools).toEqual([["b2", "c1"], ["a2", "b2", "c1"]]);
+    // a coach with one paying organization is still never held to the free tier, whichever group the week is for
+    const paid: FakeOrg = { id: "op", createdDaysAgo: 400, billing: { subscription_status: "active" } };
+    expect(await takeFreeTierUse(withRpc(fakeDb({ orgs: [paid, b] }), rpc), "c1", "meal_plan", { poolOrganizationId: "ob" })).toEqual({ ok: true, free: false });
+    expect(pools).toHaveLength(2);
+  });
+});
+
 describe("wiring of the free tier", () => {
   it("the gate sits in reserveAiCall, refuses everything except the big uses' own calls, and covers the nightly jobs with the organization they serve", () => {
     const gate = src("lib/ai-usage-server.ts");

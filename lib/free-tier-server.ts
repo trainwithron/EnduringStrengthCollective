@@ -13,6 +13,9 @@ import { currentAllowancePeriod, FREE_TIER_AI_USES, FREE_TIER_USE_FEATURE, freeT
 export interface FreeTierContext {
   // The organization the work is for, when the caller knows it (a briefing, a group's session). Without it the coach is on the free tier only if EVERY organization they belong to is.
   organizationId?: string | null;
+  // The organization whose POOL of free uses this use is counted in, when the work is for one of its groups (the meal planner passes the group's organization; Dec 4 audit,
+  // A7). It changes only whose uses are counted together: WHO is on the free tier is still decided as above, so a coach with one paying organization is never held to it.
+  poolOrganizationId?: string | null;
 }
 
 async function orgIsFree(db: any, orgId: string, now: Date): Promise<boolean> {
@@ -89,7 +92,7 @@ const USE_FEATURES = Object.values(FREE_TIER_USE_FEATURE);
 // The people whose free uses are pooled with this coach's: everyone in the organization(s) in scope (a free organization has ONE allowance, not one per trainer).
 async function pool(db: any, coachId: string, ctx?: FreeTierContext): Promise<string[]> {
   const ids = new Set<string>([coachId]);
-  const orgs = await scopeOrgs(db, coachId, ctx);
+  const orgs = ctx?.poolOrganizationId ? [ctx.poolOrganizationId] : await scopeOrgs(db, coachId, ctx);
   for (const orgId of orgs) {
     const { data } = await db.from("organization_memberships").select("profile_id").eq("organization_id", orgId).limit(500);
     for (const r of (data ?? []) as { profile_id: string }[]) ids.add(r.profile_id);
@@ -114,7 +117,27 @@ export async function freeTierUsesThisMonth(db: any, coachId: string, ctx?: Free
   return rows ? rows.length : null;
 }
 
-// Takes one of the free uses for a big action, before the action runs. Not on the free tier (or paying): nothing is taken and it is allowed. The row is written first and then its place in this month's order is
+// The database has no take_free_tier_use yet (step 235 not pasted), or this client cannot call functions: the older path below is used.
+const isFunctionMissing = (error: { code?: string; message?: string } | null | undefined): boolean =>
+  !!error && (error.code === "PGRST202" || error.code === "42883" || /could not find the function|function .* does not exist/i.test(error.message ?? ""));
+
+// The count and the write in ONE database call under one lock (step 235, public.take_free_tier_use; Dec 4 audit, A4), so two requests at once can never both take the last
+// use. Answers undefined when the function is not in the database yet (the caller then takes the older path), null when it could not be asked.
+async function takeAtomically(db: any, coachId: string, ids: string[], kind: FreeTierUseKind): Promise<{ useId: string | null; used: number } | null | undefined> {
+  if (typeof db?.rpc !== "function") return undefined;
+  try {
+    const { data, error } = await db.rpc("take_free_tier_use", { p_coach_id: coachId, p_pool: ids, p_feature: FREE_TIER_USE_FEATURE[kind], p_features: USE_FEATURES, p_since: monthStart(), p_limit: FREE_TIER_AI_USES });
+    if (error) return isFunctionMissing(error) ? undefined : null;
+    const row = (Array.isArray(data) ? data[0] : data) as { use_id?: string | null; used?: number } | null;
+    if (!row || typeof row.used !== "number") return null;
+    return { useId: row.use_id ?? null, used: row.used };
+  } catch {
+    return null;
+  }
+}
+
+// Takes one of the free uses for a big action, before the action runs. Not on the free tier (or paying): nothing is taken and it is allowed. With step 235 in the database the
+// use is counted and written in one locked call (takeAtomically). Before it is pasted, the older path: the row is written first and then its place in this month's order is
 // read: the first FREE_TIER_AI_USES rows win, in the order they were written, so two requests at once are settled by that order (exactly one gets the last use) and a refused one gives its own row back.
 export async function takeFreeTierUse(
   db: any,
@@ -126,6 +149,9 @@ export async function takeFreeTierUse(
   if (await hasPaidAiBalance(db, coachId)) return { ok: true, free: false };
   const unavailable = { ok: false as const, error: "AI is briefly unavailable. Try again in a moment." };
   const ids = await pool(db, coachId, ctx);
+  const atomic = await takeAtomically(db, coachId, ids, kind);
+  if (atomic === null) return unavailable;
+  if (atomic) return atomic.useId ? { ok: true, free: true, used: atomic.used, useId: atomic.useId } : { ok: false, error: freeTierOutMessage() };
   const before = await usesThisMonth(db, ids);
   if (before == null) return unavailable;
   if (before.length >= FREE_TIER_AI_USES) return { ok: false, error: freeTierOutMessage() };

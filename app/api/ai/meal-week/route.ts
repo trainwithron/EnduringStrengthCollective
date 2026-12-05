@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@/lib/supabase/server";
 import { prepareMealWeekAction } from "@/lib/meal-week/server";
+import { rateLimitAllows } from "@/lib/rate-limit";
+import { readLimited } from "@/lib/meal-plan-templates";
 import type { MealWeekResult } from "@/lib/meal-week/types";
 
 // The AI meal planner (Ron, Dec 2: reports/ai-meal-planner-ORDER.md). One route; `action` picks the job (lib/meal-week/types.ts MealWeekRequest). "build" streams its
@@ -10,7 +12,11 @@ import type { MealWeekResult } from "@/lib/meal-week/types";
 // in lib/meal-week/server.ts, shared with the template assign route, so both run exactly the same checks.
 export const maxDuration = 300;
 
-const MAX_BODY_CHARS = 1_500_000;
+// What one request may weigh (a draft sent back is the biggest), in bytes: checked before the body is read whole or parsed.
+const MAX_BODY_BYTES = 1_500_000;
+// Every action of one coach together, a minute. The model calls have their own tighter limits (lib/ai-usage); this one bounds the actions that make none (lock, pick a recipe,
+// rescale), each of which loads the library and runs several reads (Dec 4 audit, B7). Far above what a coach working a week by hand sends.
+const ACTIONS_PER_MINUTE = 120;
 
 const fail = (error: string, status: number) => NextResponse.json({ type: "result", ok: false, error, budget: { level: "ok", charged: false } } satisfies MealWeekResult, { status });
 
@@ -21,8 +27,12 @@ export async function POST(request: Request) {
   } = await supabase.auth.getUser();
   if (!user) return fail("Not authenticated", 401);
 
-  const raw = await request.text();
-  if (raw.length > MAX_BODY_CHARS) return fail("That week is too large to send.", 413);
+  if (!(await rateLimitAllows(`meal-week:${user.id}`, ACTIONS_PER_MINUTE, 60))) return fail("Too many changes just now. Wait a moment and try again.", 429);
+
+  // the stated length first, then what really arrived (read in pieces, stopped at the limit)
+  if (Number(request.headers.get("content-length") ?? "0") > MAX_BODY_BYTES) return fail("That week is too large to send.", 413);
+  const raw = await readLimited(request, MAX_BODY_BYTES);
+  if (raw === null) return fail("That week is too large to send.", 413);
   let body: unknown;
   try {
     body = JSON.parse(raw);

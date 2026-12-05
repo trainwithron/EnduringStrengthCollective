@@ -248,3 +248,4 @@ Not covered by this: the real database's data, real Supabase Auth, real storage,
 | 0476 | yes | applies only | 0 | - |
 | 0477 | yes | applies only | 0 | - |
 | 0478 | yes | applies only | 0 | - |
+| 0479 | yes | applies only | 0 | - |

@@ -24,6 +24,10 @@ const state = vi.hoisted(() => ({
   engineStatus: 200,
   // before step 234 is pasted: the table is not there ("42P01" from Postgres, "PGRST205" from the API layer)
   tableMissing: null as null | string,
+  // the groups the signed-in person can read, with their organization (Dec 4 audit, B2)
+  groups: [] as { id: string; organization_id: string | null }[],
+  // the table's own refusal of an insert (step 235: the cap on how many a coach keeps)
+  insertError: null as null | { code: string; message: string },
 }));
 
 const visible = (r: Row, uid: string) =>
@@ -49,12 +53,14 @@ function fakeDb() {
         }
         if (table === "group_memberships") return state.memberships.filter((r) => match(r));
         if (table === "organization_memberships") return state.orgMembers.filter((r) => r.profile_id === uid).filter((r) => match(r));
+        if (table === "groups") return state.groups.filter((r) => match(r));
         return [];
       };
       const done = () => {
         if (table === "meal_plan_templates" && state.tableMissing) return { data: null, error: { code: state.tableMissing, message: "relation \"public.meal_plan_templates\" does not exist" } };
         if (op === "insert" && table === "meal_plan_templates") {
           const p = payload!;
+          if (state.insertError) return { data: null, error: state.insertError };
           // the add rule: as yourself, into an organization you belong to (and are not leaving) or none
           const okOrg = p.organization_id == null || state.orgMembers.some((m) => m.organization_id === p.organization_id && m.profile_id === uid && m.departing_since == null);
           if (p.coach_id !== uid || !okOrg) return { data: null, error: { code: "42501", message: "row-level security" } };
@@ -134,6 +140,80 @@ beforeEach(() => {
   state.engineResult = { type: "result", ok: true, draft: { id: "d1" } };
   state.engineStatus = 200;
   state.tableMissing = null;
+  state.groups = [];
+  state.insertError = null;
+});
+
+// Dec 4 audit, B2: a template is filed under the organization of the group the week was built for, not the coach's oldest organization.
+describe("POST /api/meal-plan-templates: which organization the template is filed under", () => {
+  const ORG_B = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+  const GROUP_B = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+  const SOLO = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+  const save = async (body: unknown) => {
+    const { POST } = await import("./route");
+    const res = await POST(req("POST", body));
+    return { status: res.status, body: await res.json() };
+  };
+  beforeEach(() => {
+    // the coach is in two organizations (ORG is the older) and coaches a group in each, and one group with no organization
+    state.orgMembers.push({ organization_id: ORG_B, profile_id: COACH, role: "coach", departing_since: null, created_at: "2026-06-01" });
+    state.groups = [
+      { id: GROUP, organization_id: ORG },
+      { id: GROUP_B, organization_id: ORG_B },
+      { id: SOLO, organization_id: null },
+    ];
+    state.memberships.push({ group_id: GROUP_B, profile_id: COACH, role: "coach" }, { group_id: SOLO, profile_id: COACH, role: "coach" });
+  });
+  it("the group's organization, whichever the coach joined first", async () => {
+    expect((await save({ name: "B week", days: DAYS, groupId: GROUP_B })).status).toBe(200);
+    expect(state.inserted[0].organization_id).toBe(ORG_B);
+    await save({ name: "A week", days: DAYS, groupId: GROUP });
+    expect(state.inserted[1].organization_id).toBe(ORG);
+  });
+  it("a group with no organization: the coach's own template, in no organization", async () => {
+    await save({ name: "Solo week", days: DAYS, groupId: SOLO });
+    expect(state.inserted[0].organization_id).toBeNull();
+  });
+  it("a coach leaving the group's organization: their own, never another organization's", async () => {
+    state.orgMembers.find((m) => m.organization_id === ORG_B && m.profile_id === COACH)!.departing_since = "2026-11-01";
+    expect((await save({ name: "B week", days: DAYS, groupId: GROUP_B })).status).toBe(200);
+    expect(state.inserted[0].organization_id).toBeNull();
+  });
+  it("no group sent, one that is not an id, one the coach cannot read or does not coach: the older answer (their first organization)", async () => {
+    await save({ name: "one", days: DAYS });
+    await save({ name: "two", days: DAYS, groupId: "not-an-id" });
+    await save({ name: "three", days: DAYS, groupId: "dddddddd-dddd-4ddd-8ddd-dddddddddddd" });
+    state.memberships = state.memberships.filter((m) => m.group_id !== GROUP_B);
+    await save({ name: "four", days: DAYS, groupId: GROUP_B });
+    expect(state.inserted.map((p) => p.organization_id)).toEqual([ORG, ORG, ORG, ORG]);
+  });
+  it("B4: the table's cap on how many a coach keeps is said in plain words (409), not as a failure", async () => {
+    state.insertError = { code: "P0001", message: "A coach can keep at most 200 meal-plan templates. Delete one to save another." };
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(await save({ name: "one more", days: DAYS })).toEqual({ status: 409, body: { ok: false, error: "You have 200 templates, which is the most you can keep. Delete one to save another." } });
+    spy.mockRestore();
+  });
+});
+
+// Dec 4 audit, B7: the assign request is a few ids; anything bigger is refused before it is read whole or parsed.
+describe("POST /api/meal-plan-templates/[id]/assign: the request's size", () => {
+  it("an oversized body is refused (stated, or as it arrives) and the engine is never reached", async () => {
+    const { POST } = await import("./[id]/assign/route");
+    const url = "https://app.test/api/meal-plan-templates/x/assign";
+    const stated = new Request(url, { method: "POST", headers: { "content-type": "application/json", "content-length": "50000" }, body: "{}" });
+    expect((await POST(stated, params(T1))).status).toBe(413);
+    const big = JSON.stringify({ athleteId: CLIENT, groupId: GROUP, weekStart: "2026-12-06", junk: "x".repeat(100_000) });
+    const stream = new ReadableStream({
+      start(c) {
+        const bytes = new TextEncoder().encode(big);
+        for (let i = 0; i < bytes.length; i += 16_000) c.enqueue(bytes.slice(i, i + 16_000));
+        c.close();
+      },
+    });
+    const res = await POST(new Request(url, { method: "POST", body: stream, duplex: "half" } as RequestInit), params(T1));
+    expect(res.status).toBe(413);
+    expect(state.engineCalls).toEqual([]);
+  });
 });
 
 describe("POST /api/meal-plan-templates (Save as template)", () => {

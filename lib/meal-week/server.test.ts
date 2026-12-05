@@ -10,6 +10,8 @@ import type { MealWeekRequest, WeekDraft } from "./types";
 
 const h = vi.hoisted(() => ({
   seats: { coach: true, client: true },
+  groupOrg: null as string | null,
+  minor: vi.fn(),
   callClaude: vi.fn(),
   take: vi.fn(),
   giveBack: vi.fn(),
@@ -18,8 +20,13 @@ const h = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/supabase/service-role", () => ({
   createServiceRoleClient: () => ({
-    from: () => {
+    from: (table: string) => {
       const filters: Record<string, unknown> = {};
+      // the group's own organization (the free-use pool; Dec 4 audit, A7)
+      if (table === "groups") {
+        const g = { select: () => g, eq: () => g, maybeSingle: async () => ({ data: { organization_id: h.groupOrg }, error: null }) };
+        return g;
+      }
       const q = {
         select: () => q,
         eq: (k: string, v: unknown) => {
@@ -36,12 +43,13 @@ vi.mock("@/lib/supabase/service-role", () => ({
 vi.mock("@/lib/anthropic-client", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/anthropic-client")>()), callClaude: h.callClaude, isAiConfigured: () => true }));
 vi.mock("@/lib/free-tier-server", () => ({ takeFreeTierUse: h.take, giveBackFreeTierUse: h.giveBack }));
 vi.mock("@/lib/coach-credits", () => ({ canRunAiAction: h.canRun, checkAndSpendCoachCredits: h.spend }));
-vi.mock("@/lib/youth-block", () => ({ athleteIsMinor: async () => false }));
+vi.mock("@/lib/youth-block", () => ({ athleteIsMinorOrUnknown: h.minor }));
 vi.mock("@/lib/library-data", () => ({ loadLibraryContext: async () => null }));
 vi.mock("@/lib/meal-option-verification", () => ({ verifyMealOption: async () => ({ recipeName: "", ingredients: [], totals: { protein: 0, carbs: 0, fat: 0, kcal: 0 }, confident: false }) }));
 
 const { prepareMealWeekAction, runMealWeekAction } = await import("./server");
 const { AiRateLimitedError } = await import("@/lib/ai-usage");
+const { AiInputTooLargeError } = await import("@/lib/anthropic-client");
 
 const COACH = { id: "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa" };
 const ATHLETE = "11111111-1111-1111-1111-111111111111";
@@ -78,6 +86,8 @@ const BUILD = { action: "build", input: INPUT } as unknown as MealWeekRequest;
 beforeEach(() => {
   h.seats.coach = true;
   h.seats.client = true;
+  h.groupOrg = null;
+  h.minor.mockReset().mockResolvedValue(false);
   h.callClaude.mockReset();
   h.take.mockReset().mockResolvedValue({ ok: true, useId: "use-1" });
   h.giveBack.mockReset().mockResolvedValue(undefined);
@@ -270,6 +280,133 @@ describe("the end of a request", () => {
   });
 });
 
+// Dec 4 audits (reports/audit-dec4-ai-use-counting.md, audit-dec4-meal-security.md). Ron's rule (Oct 17): a use is given back ONLY when no model call was made.
+describe("Dec 4 audit fixes", () => {
+  const libraryDraft = async () => {
+    h.callClaude.mockRejectedValue(new Error("nothing useful"));
+    const draft = (((await runMealWeekAction(coachDb(), COACH, BUILD)).result) as { draft: WeekDraft }).draft;
+    h.callClaude.mockReset();
+    h.take.mockClear();
+    h.giveBack.mockClear();
+    h.canRun.mockClear();
+    return draft;
+  };
+
+  it("A1: the small AI actions (redo a day, redo or edit a meal) pass the same read-only allowance check; with nothing left they answer 402 and no model call is made", async () => {
+    const draft = await libraryDraft();
+    const key = Object.keys(draft.meals)[0];
+    h.canRun.mockResolvedValue({ ok: false, error: "Out of AI uses." });
+    const small = [
+      { action: "redoDay", draft, weekday: 1 },
+      { action: "redoMeal", draft, mealKey: key },
+      { action: "editMeal", draft, mealKey: key, instruction: "more protein" },
+    ] as unknown as MealWeekRequest[];
+    for (const body of small) {
+      const r = await runMealWeekAction(coachDb(), COACH, body);
+      expect(r, body.action).toMatchObject({ status: 402, result: { ok: false, error: "Out of AI uses.", budget: { charged: false } } });
+    }
+    expect(h.canRun).toHaveBeenCalledTimes(3);
+    expect(h.canRun).toHaveBeenCalledWith(expect.anything(), COACH.id, "nutrition_plan");
+    expect(h.callClaude).not.toHaveBeenCalled();
+    // they still take no free use and spend no credit of their own
+    expect(h.take).not.toHaveBeenCalled();
+    // with allowance left they run as before
+    h.canRun.mockResolvedValue({ ok: true });
+    h.callClaude.mockRejectedValue(new Error("nothing useful"));
+    await runMealWeekAction(coachDb(), COACH, small[0]);
+    expect(h.callClaude).toHaveBeenCalled();
+    expect(h.take).not.toHaveBeenCalled();
+    expect(h.spend).not.toHaveBeenCalled();
+  });
+
+  it("A3: targets the week cannot be built for are refused BEFORE the free use is taken (nothing written, nothing to give back)", async () => {
+    const r = await runMealWeekAction(coachDb(), COACH, { action: "build", input: { ...INPUT, targets: {} } } as unknown as MealWeekRequest);
+    expect(r).toMatchObject({ status: 400, result: { ok: false, error: "This client has no complete macro targets yet. Set their calories and macros first.", budget: { charged: false } } });
+    expect(h.take).not.toHaveBeenCalled();
+    expect(h.giveBack).not.toHaveBeenCalled();
+    expect(h.callClaude).not.toHaveBeenCalled();
+  });
+
+  it("A5: a request too large to send is not a model call: the free use goes back and no credit is spent", async () => {
+    h.callClaude.mockRejectedValue(new AiInputTooLargeError("That request is too large to send. Try a shorter one."));
+    const r = await runMealWeekAction(coachDb(), COACH, BUILD);
+    expect(h.callClaude).toHaveBeenCalled();
+    // the week comes from the library; nothing was sent, so nothing is charged
+    expect(r.status).toBe(200);
+    expect(r.result.budget).toEqual({ level: "ok", charged: false });
+    expect(h.giveBack).toHaveBeenCalledWith(expect.anything(), "use-1");
+    expect(h.spend).not.toHaveBeenCalled();
+  });
+
+  it("A6: a rebuild whose draft holds a broken meal is a plain 400 before the free use is taken", async () => {
+    const draft = await libraryDraft();
+    const key = Object.keys(draft.meals)[0];
+    for (const broken of [null, { mealKey: key }, "x"]) {
+      const r = await runMealWeekAction(coachDb(), COACH, { action: "rebuild", draft: { ...draft, meals: { ...draft.meals, [key]: broken } }, bases: { mode: "ai" } } as unknown as MealWeekRequest);
+      expect(r).toMatchObject({ status: 400, result: { ok: false, error: "That week couldn't be read. Build it again." } });
+    }
+    expect(h.take).not.toHaveBeenCalled();
+    expect(h.canRun).not.toHaveBeenCalled();
+    expect(h.callClaude).not.toHaveBeenCalled();
+  });
+
+  it("A7: the free use is counted in the GROUP's organization's pool; a group with no organization passes none", async () => {
+    h.callClaude.mockRejectedValue(new Error("nothing useful"));
+    h.groupOrg = "99999999-9999-4999-8999-999999999999";
+    await runMealWeekAction(coachDb(), COACH, BUILD);
+    expect(h.take).toHaveBeenLastCalledWith(expect.anything(), COACH.id, "meal_plan", { poolOrganizationId: "99999999-9999-4999-8999-999999999999" });
+    h.groupOrg = null;
+    await runMealWeekAction(coachDb(), COACH, BUILD);
+    expect(h.take).toHaveBeenLastCalledWith(expect.anything(), COACH.id, "meal_plan", undefined);
+  });
+
+  it("A10: Stop reaches the model call in flight; a call that was SENT still counts (the free use is kept, 499, no credit)", async () => {
+    const stop = new AbortController();
+    h.callClaude.mockImplementation(
+      (o: { signal?: AbortSignal }) =>
+        new Promise((_resolve, reject) => {
+          o.signal?.addEventListener("abort", () => reject(Object.assign(new Error("This operation was aborted"), { name: "AbortError" })));
+          setTimeout(() => stop.abort(), 5);
+        })
+    );
+    const r = await runMealWeekAction(coachDb(), COACH, BUILD, stop.signal);
+    expect(h.callClaude).toHaveBeenCalledTimes(1);
+    expect((h.callClaude.mock.calls[0][0] as { signal?: AbortSignal }).signal).toBe(stop.signal);
+    expect(r).toMatchObject({ status: 499, result: { ok: false, error: "Stopped. Nothing was saved.", budget: { charged: true } } });
+    expect(h.giveBack).not.toHaveBeenCalled();
+    expect(h.spend).not.toHaveBeenCalled();
+  });
+
+  it("B1: the under-18 check fails CLOSED: a read that could not answer is a 503 before anything is taken or sent", async () => {
+    h.minor.mockResolvedValue(null);
+    const r = await runMealWeekAction(coachDb(), COACH, BUILD);
+    expect(r).toEqual({ status: 503, result: { type: "result", ok: false, error: "Couldn't check this client's details, so nothing was planned. Try again in a moment.", budget: { level: "ok", charged: false } } });
+    expect(h.take).not.toHaveBeenCalled();
+    expect(h.callClaude).not.toHaveBeenCalled();
+  });
+  it("B1: a client found to be under 18 gets the youth line in the design", async () => {
+    h.minor.mockResolvedValue(true);
+    h.callClaude.mockRejectedValue(new Error("nothing useful"));
+    await runMealWeekAction(coachDb(), COACH, BUILD);
+    expect((h.callClaude.mock.calls[0][0] as { userText: string }).userText).toMatch(/under 18/i);
+  });
+
+  it("B8: ids are real UUIDs (36 dashes is not one)", async () => {
+    const dashes = "-".repeat(36);
+    expect(await runMealWeekAction(coachDb(), COACH, { action: "build", input: { ...INPUT, athleteId: dashes } } as unknown as MealWeekRequest)).toMatchObject({ status: 400, result: { error: "Missing the client." } });
+    expect(await runMealWeekAction(coachDb(), COACH, { action: "build", input: { ...INPUT, groupId: dashes } } as unknown as MealWeekRequest)).toMatchObject({ status: 400, result: { error: "Missing the client." } });
+  });
+
+  it("a coach planning their own food (the coach is also the client) passes every new check", async () => {
+    // the coach has only the coach seat in their own space (no athlete seat)
+    h.seats.client = false;
+    h.callClaude.mockRejectedValue(new Error("nothing useful"));
+    const r = await runMealWeekAction(coachDb(), COACH, { action: "build", input: { ...INPUT, athleteId: COACH.id } } as unknown as MealWeekRequest);
+    expect(r.status).toBe(200);
+    expect(h.minor).toHaveBeenCalledWith(expect.anything(), COACH.id);
+  });
+});
+
 // What the source must keep saying (moved here from the route's own test with the code).
 const src = readFileSync(join(__dirname, "server.ts"), "utf8").replace(/\r\n/g, "\n");
 describe("lib/meal-week/server.ts keeps", () => {
@@ -283,10 +420,12 @@ describe("lib/meal-week/server.ts keeps", () => {
     expect(src).toContain('if (prefsError) return fail("Couldn\'t check this client\'s food rules, so nothing was planned. Try again in a moment.", 503);');
     expect(src).toContain("allergies: [...new Set([...(saved?.allergies ?? []), ...letters(input.allergies), ...letters(typed.allergies ?? []), ...noteAllergens(input.notes, input.noteFine)])]");
     expect(src).toContain("stricterDiet(stricterDiet(saved?.dietType ?? null, input.diet), typed.dietType ?? null)");
-    expect(src).toContain("athleteIsMinor(supabase, input.athleteId)");
+    expect(src).toContain("const youthAnswer = await athleteIsMinorOrUnknown(supabase, input.athleteId);");
+    expect(src).toContain("if (youthAnswer === null) return fail(\"Couldn't check this client's details, so nothing was planned. Try again in a moment.\", 503);");
+    expect(src).not.toContain(".catch(() => false)");
   });
   it("the allowance: free use taken before the AI, given back only when the outcome says so (after an error, after Stop, after delivery); the credit after delivery", () => {
-    expect(src).toContain('takeFreeTierUse(service, user.id, "meal_plan")');
+    expect(src).toContain('takeFreeTierUse(service, user.id, "meal_plan", poolOrganizationId ? { poolOrganizationId } : undefined)');
     expect(src).toContain('canRunAiAction(supabase, user.id, "nutrition_plan")');
     expect(src).toContain('checkAndSpendCoachCredits(service, user.id, "nutrition_plan")');
     // one give-back, guarded so it happens at most once; called on the error, Stop and delivery paths only when the outcome says so
@@ -296,7 +435,7 @@ describe("lib/meal-week/server.ts keeps", () => {
     expect(src).toContain("if (sent === 0) await giveBack().catch(() => undefined);");
     // L2: the credit counts only the AI meals this request made
     expect(src).toContain("!before.has(mealSig(m.options[0]))");
-    expect(src).toContain("if (!(err instanceof AiRateLimitedError) && !(err instanceof AiNotConfiguredError)) sent++;");
+    expect(src).toContain("if (!(err instanceof AiRateLimitedError) && !(err instanceof AiNotConfiguredError) && !(err instanceof AiInputTooLargeError)) sent++;");
     expect(src).toContain('meta: { feature: "meal_plan_slot", userId: user.id }');
   });
   it("every model call fits in the request's time; Stop makes no further call", () => {

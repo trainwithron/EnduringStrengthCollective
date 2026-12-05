@@ -8,11 +8,12 @@
 // are delivered. Stop (the signal aborts): no further model call, and the week counts as not delivered.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
-import { callClaude, isAiConfigured, AiNotConfiguredError, AiTimeoutError, AiTruncatedError } from "@/lib/anthropic-client";
+import { callClaude, isAiConfigured, AiInputTooLargeError, AiNotConfiguredError, AiTimeoutError, AiTruncatedError } from "@/lib/anthropic-client";
 import { AiRateLimitedError } from "@/lib/ai-usage";
 import { rowToPreferences } from "@/lib/nutrition-preferences";
 import { noteAllergens, rulesFromTypedText, stricterDiet } from "@/lib/typed-restrictions";
-import { athleteIsMinor } from "@/lib/youth-block";
+import { athleteIsMinorOrUnknown } from "@/lib/youth-block";
+import { isUuid } from "@/lib/meal-plan-templates";
 import { verifyMealOption } from "@/lib/meal-option-verification";
 import { loadLibraryContext } from "@/lib/library-data";
 import { buildSelectionContext, optionFromScaled } from "@/lib/library-meal-plan";
@@ -23,10 +24,10 @@ import type { FoodRules } from "@/lib/allergen-check";
 import { resolvePick, usableStars } from "./pick";
 import { buildWeek, editMeal, isGateError, lockMeal, pickRecipe, rebuildWeek, recheckDraft, redoDay, redoMeal, rescaleWeek, type EngineResult, type WeekEngineDeps } from "./engine";
 import { youthNamed, youthWordingProblem } from "./check";
-import { allowanceOutcome, isBigUse } from "./allowance";
+import { allowanceOutcome, isBigUse, needsAllowanceCheck } from "./allowance";
+import { targetsProblem } from "./days";
 import type { MealWeekProgress, MealWeekRequest, MealWeekResult, WeekBuildInput, WeekDraft, WeekOption, Weekday } from "./types";
 
-const UUID = /^[0-9a-f-]{36}$/i;
 const DIETS = ["omnivore", "vegetarian", "vegan", "carnivore", "keto", "paleo", "pescatarian"];
 const ARCHETYPES = ["omnivore", "vegetarian", "vegan", "carnivore", "keto", "paleo"];
 // The time within one request (the route's maxDuration is 300 s). Model calls must END by WEEK_REQUEST_BUDGET_MS, which keeps about 60 s after the last one for the food-data
@@ -62,7 +63,7 @@ const weekdays = (v: unknown): Weekday[] => (Array.isArray(v) ? [...new Set(v.fi
 export function cleanInput(v: unknown): WeekBuildInput | string {
   const r = v as Record<string, unknown>;
   if (!r || typeof r !== "object") return "Missing the week's settings.";
-  if (typeof r.athleteId !== "string" || !UUID.test(r.athleteId) || typeof r.groupId !== "string" || !UUID.test(r.groupId)) return "Missing the client.";
+  if (!isUuid(r.athleteId) || !isUuid(r.groupId)) return "Missing the client.";
   if (typeof r.weekStart !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.weekStart)) return "Missing the week.";
   const meals = Number(r.mealsPerDay);
   if (!Number.isInteger(meals) || meals < 2 || meals > 6) return "Meals a day must be 2 to 6.";
@@ -100,7 +101,9 @@ export function cleanInput(v: unknown): WeekBuildInput | string {
 
 const isDraft = (d: unknown): d is WeekDraft => {
   const x = d as WeekDraft;
-  return !!x && typeof x === "object" && Array.isArray(x.days) && x.days.length === 7 && !!x.meals && typeof x.meals === "object" && !!x.prep && typeof x.id === "string";
+  if (!x || typeof x !== "object" || !Array.isArray(x.days) || x.days.length !== 7 || !x.meals || typeof x.meals !== "object" || !x.prep || typeof x.id !== "string") return false;
+  // every meal is a meal with its options (a draft holding a null or a broken meal is refused here with a plain 400, before any allowance is touched; Dec 4 audit, A6)
+  return Object.values(x.meals).every((m) => !!m && typeof m === "object" && Array.isArray(m.options)) && x.days.every((d) => !!d && typeof d === "object" && Array.isArray(d.slots));
 };
 
 /**
@@ -156,7 +159,10 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
     dislikes: [...new Set([...(saved?.dislikes ?? []), ...letters(input.dislikes), ...letters(typed.dislikes ?? [])])],
     dietType,
   };
-  const youth = await athleteIsMinor(supabase, input.athleteId).catch(() => false);
+  // Under 18 or not, read the same way and FAIL CLOSED like the food rules (Dec 4 audit, B1): any row under 18 means under 18; a read that failed stops the request.
+  const youthAnswer = await athleteIsMinorOrUnknown(supabase, input.athleteId);
+  if (youthAnswer === null) return fail("Couldn't check this client's details, so nothing was planned. Try again in a moment.", 503);
+  const youth = youthAnswer;
 
   // The coach's recipes, starred meals and the library (the fallback, and "Pick from my recipes").
   const libraryData = await loadLibraryContext(supabase, { coachId: user.id, athleteId: input.athleteId, todayKey: input.weekStart }).catch(() => null);
@@ -175,11 +181,13 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
       const left = WEEK_REQUEST_BUDGET_MS - (Date.now() - startedAt);
       if (left < MIN_CALL_MS) throw new Error("Not enough time left for another AI call.");
       try {
-        const text = await callClaude({ meta: { feature: "meal_plan_slot", userId: user.id }, system, userText, maxTokens: opts.maxTokens, retryOnTruncation: false, timeoutMs: Math.min(CALL_TIMEOUT_MS, left), effort: MEAL_WEEK_EFFORT });
+        // the coach's Stop cancels the call in flight (a call that was sent still counts below)
+        const text = await callClaude({ meta: { feature: "meal_plan_slot", userId: user.id }, system, userText, maxTokens: opts.maxTokens, retryOnTruncation: false, timeoutMs: Math.min(CALL_TIMEOUT_MS, left), effort: MEAL_WEEK_EFFORT, signal });
         sent++;
         return text;
       } catch (err) {
-        if (!(err instanceof AiRateLimitedError) && !(err instanceof AiNotConfiguredError)) sent++;
+        // refused before anything was sent (the gate, the AI off, a request too large to send): not a model call
+        if (!(err instanceof AiRateLimitedError) && !(err instanceof AiNotConfiguredError) && !(err instanceof AiInputTooLargeError)) sent++;
         throw err;
       }
     },
@@ -217,11 +225,24 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
   if (usesAi && !isAiConfigured()) return fail("AI meal planning isn't available yet.", 503);
 
   // A week (or a rebuild) is ONE big use: the free-tier use is taken right before the AI work, and the credit is checked now and spent once the week is delivered.
+  // The smaller AI changes (a day or a meal redone or edited) take no use of their own, but they pass the same read-only check, so a coach with no plan and no credit left
+  // cannot keep generating a week one day at a time (Dec 4 audit, A1).
   let freeUseId: string | null = null;
-  if (isBigUse(body.action)) {
+  if (needsAllowanceCheck(body.action)) {
     const canRun = await canRunAiAction(supabase, user.id, "nutrition_plan");
     if (!canRun.ok) return fail(canRun.error ?? "Your AI allowance for this month is used up.", 402);
-    const take = await takeFreeTierUse(service, user.id, "meal_plan");
+  }
+  // What the credit counts as already there, read BEFORE the use is taken: a draft that cannot be read never costs one (Dec 4 audit, A6).
+  const mealSig = (o: WeekOption | undefined) => (o ? `${o.recipeName}|${(o.ingredients ?? []).join("|")}` : "");
+  const before = new Set(body.action !== "build" && body.action !== "rescale" && isDraft((body as { draft?: unknown }).draft) ? Object.values(body.draft.meals).map((m) => mealSig(m?.options?.[0])) : []);
+  if (isBigUse(body.action)) {
+    // targets the week cannot be built for are refused before the use is taken, so a request that cannot run never writes one (Dec 4 audit, A3)
+    const problem = targetsProblem(input.targets);
+    if (problem) return fail(problem, 400);
+    // the use is counted in the pool of the GROUP's own organization, not of every organization the coach belongs to (Dec 4 audit, A7)
+    const { data: groupRow } = await service.from("groups").select("organization_id").eq("id", input.groupId).maybeSingle();
+    const poolOrganizationId = (groupRow as { organization_id?: string | null } | null)?.organization_id ?? null;
+    const take = await takeFreeTierUse(service, user.id, "meal_plan", poolOrganizationId ? { poolOrganizationId } : undefined);
     if (!take.ok) return fail(take.error, 402);
     freeUseId = take.useId ?? null;
   }
@@ -234,9 +255,7 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
   };
 
   const out = (status: number, result: MealWeekResult): MealWeekOutcome => ({ status, result });
-  // The AI meals THIS request made (a rebuild keeps the locked ones, which were made and paid for before): the credit is spent only for new ones.
-  const mealSig = (o: WeekOption | undefined) => (o ? `${o.recipeName}|${(o.ingredients ?? []).join("|")}` : "");
-  const before = new Set(body.action !== "build" && body.action !== "rescale" && isDraft((body as { draft?: unknown }).draft) ? Object.values(body.draft.meals).map((m) => mealSig(m.options?.[0])) : []);
+  // The AI meals THIS request made (a rebuild keeps the locked ones, which were made and paid for before, `before` above): the credit is spent only for new ones.
   const runAction = async (progress?: (p: MealWeekProgress) => void): Promise<MealWeekOutcome> => {
     let result: EngineResult;
     try {

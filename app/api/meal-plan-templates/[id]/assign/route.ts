@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@/lib/supabase/server";
 import { rateLimitAllows } from "@/lib/rate-limit";
-import { TEMPLATES_OFF, cleanTargets, isTemplatesTableMissing, cleanWeekStart, isUuid, standingWeekTargets } from "@/lib/meal-plan-templates";
+import { TEMPLATES_OFF, cleanTargets, isTemplatesTableMissing, cleanWeekStart, isUuid, readLimited, standingWeekTargets } from "@/lib/meal-plan-templates";
 import { runMealWeek } from "@/lib/meal-prep/engine";
 import type { SavedWeekDay } from "@/lib/meal-week/types";
 
@@ -12,6 +12,9 @@ export const maxDuration = 300;
 // organization's as its owner or admin); the coach must coach that client in that group. The engine rescales it to the client's targets (the ones sent, else the client's standing
 // target for that week) and runs THAT client's checks again (the engine's shared server helper, the same one the meal-week route runs: its own checks, the client's rules read failing closed, the coach's AI allowance). The answer is the new draft; nothing is saved
 // here: the coach's screen reviews it and saves it through the existing plan save path (weekToPlanRows), exactly like a week it built.
+// The request is a few ids, a date and targets: anything bigger is refused before it is read whole or parsed (Dec 4 audit, B7).
+const ASSIGN_BODY_MAX = 20_000;
+
 const json = <T,>(body: T, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const fail = (error: string, status: number) => json({ ok: false as const, error }, status);
 
@@ -26,8 +29,11 @@ export async function POST(request: Request, props: { params: Promise<{ id: stri
   if (!(await rateLimitAllows(`meal-plan-templates-assign:${user.id}`, 30, 3600))) return fail("Too many assigns just now. Wait a bit and try again.", 429);
 
   let body: { athleteId?: unknown; groupId?: unknown; weekStart?: unknown; targets?: unknown };
+  if (Number(request.headers.get("content-length") ?? "0") > ASSIGN_BODY_MAX) return fail("The request couldn't be read. Try again.", 413);
+  const raw = await readLimited(request, ASSIGN_BODY_MAX);
+  if (raw === null) return fail("The request couldn't be read. Try again.", 413);
   try {
-    body = await request.json();
+    body = JSON.parse(raw);
   } catch {
     return fail("The request couldn't be read. Try again.", 400);
   }

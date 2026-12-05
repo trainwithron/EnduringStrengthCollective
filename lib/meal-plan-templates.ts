@@ -20,7 +20,8 @@ export interface MealPlanTemplateSummary {
 export interface MealPlanTemplate extends MealPlanTemplateSummary {
   days: SavedWeekDay[];
 }
-export type SaveTemplateRequest = { name: string; days: SavedWeekDay[] };
+// groupId: the group the week was built for (the template is filed under that group's organization).
+export type SaveTemplateRequest = { name: string; days: SavedWeekDay[]; groupId?: string };
 export type SaveTemplateResponse = { ok: true; id: string } | { ok: false; error: string };
 export type ListTemplatesResponse = { ok: true; templates: MealPlanTemplateSummary[] } | { ok: false; error: string };
 export type GetTemplateResponse = { ok: true; template: MealPlanTemplate } | { ok: false; error: string };
@@ -145,7 +146,35 @@ export async function templateOrganization(supabase: SupabaseClient, coachId: st
   return ((data ?? [])[0]?.organization_id as string | undefined) ?? null;
 }
 
-export const templateSummaryOf = (row: { id: string; name: string; created_at: string; coach_id: string }, userId: string): MealPlanTemplateSummary => ({
+// The organization a template is filed under: the organization of the GROUP the week was built for (Dec 4 audit, B2: a coach in two organizations had every template
+// filed under their oldest one, so the wrong owners saw it). Only while the coach coaches that group and belongs to its organization (not leaving), which is what the table's
+// add rule asks too; a group with no organization files it as the coach's own. With no group sent, or one that cannot be read, the older answer (templateOrganization).
+export async function templateOrganizationForGroup(supabase: SupabaseClient, coachId: string, groupId: unknown): Promise<string | null> {
+  if (!isUuid(groupId)) return templateOrganization(supabase, coachId);
+  const [{ data: group, error: groupError }, { data: seat, error: seatError }] = await Promise.all([
+    supabase.from("groups").select("organization_id").eq("id", groupId).maybeSingle(),
+    // (this one group's seats only, the role checked below)
+    supabase.from("group_memberships").select("role").eq("group_id", groupId).eq("profile_id", coachId).limit(5),
+  ]);
+  if (groupError || seatError || !group || !((seat ?? []) as { role?: string }[]).some((s) => s.role === "coach")) return templateOrganization(supabase, coachId);
+  const organizationId = (group as { organization_id?: string | null }).organization_id ?? null;
+  if (!organizationId) return null;
+  const { data: member, error: memberError } = await supabase
+    .from("organization_memberships")
+    .select("organization_id")
+    .eq("profile_id", coachId)
+    .eq("organization_id", organizationId)
+    .is("departing_since", null)
+    .limit(1);
+  return !memberError && (member ?? []).length > 0 ? organizationId : null;
+}
+
+// What a coach may keep (the table refuses more with this number in its message, step 235; the route says it in plain words).
+export const TEMPLATES_PER_COACH_MAX = 200;
+export const TEMPLATES_FULL = `You have ${TEMPLATES_PER_COACH_MAX} templates, which is the most you can keep. Delete one to save another.`;
+export const isTemplatesFull = (error: { message?: string } | null | undefined): boolean => /at most [0-9]+ meal-plan templates/i.test(error?.message ?? "");
+
+export const templateSummaryOf =(row: { id: string; name: string; created_at: string; coach_id: string }, userId: string): MealPlanTemplateSummary => ({
   id: row.id,
   name: row.name,
   createdAt: row.created_at,

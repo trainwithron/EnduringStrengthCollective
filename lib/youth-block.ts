@@ -14,7 +14,19 @@ export async function athleteIsMinor(supabase: SupabaseClient, athleteId: string
   return isMinorDob((data as { date_of_birth?: string | null } | null)?.date_of_birth);
 }
 
-export const YOUTH_PROMPT_BLOCK = `This client is under 18. Treat the following as HARD CONSTRAINTS that override anything in the description:
+// The same question, failing CLOSED (the meal planner; Dec 4 audit, B1): every intake row the reader may see is looked at (a client in two of the coach's groups can have
+// two), ANY date under 18 means under 18, and a read that failed answers null ("could not tell"), which the caller must treat as a stop, never as an adult.
+export async function athleteIsMinorOrUnknown(supabase: SupabaseClient, athleteId: string): Promise<boolean | null> {
+  try {
+    const { data, error } = await supabase.from("client_intake").select("date_of_birth").eq("athlete_id", athleteId).limit(5);
+    if (error || !Array.isArray(data)) return null;
+    return (data as { date_of_birth?: string | null }[]).some((r) => isMinorDob(r?.date_of_birth));
+  } catch {
+    return null;
+  }
+}
+
+export const YOUTH_PROMPT_BLOCK =`This client is under 18. Treat the following as HARD CONSTRAINTS that override anything in the description:
 - Technique and movement quality come first. Include skill and movement-prep work in every session.
 - Do NOT program one-rep-max or maximal-effort testing, and do not program maximal loads. Keep effort at RPE 8 or lower.
 - Use moderate rep ranges (about 6 to 15) and progress through technique, then reps, then load in small steps. Do not program sets taken to failure on loaded lifts.

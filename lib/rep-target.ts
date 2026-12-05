@@ -10,9 +10,6 @@ export interface RepTarget {
 const RANGE = /^(\d{1,3})\s*(?:-|–|—|to)\s*(\d{1,3})$/i;
 // a plain number, a decimal too ("8.5" rounds to 9, as the old reading did)
 const PLAIN = /^\d{1,3}(?:\.\d+)?$/;
-// A number or a range with words after it ("10 per leg", "5/side", "12 (tempo 3-1-1-0)", "8-10 each"): the leading number or range is the target. Not "10+" (as many as possible past 10), and
-// not a time, a distance, a load or sets x reps ("30s", "30 sec", "1:00", "20 yards", "50%", "3x10"): those are not reps.
-const WORDED = /^(\d{1,3})(?:\s*(?:-|–|—|to)\s*(\d{1,3}))?(?![\d.+:%])\s*(?!(?:s|secs?|seconds?|mins?|minutes?|m|meters?|metres?|yds?|yards?|ft|feet|mi|miles?|km|lbs?|kgs?)\b|[x×]\s*\d)\S/i;
 
 export function parseRepTarget(text: string | number | null | undefined): RepTarget {
   if (typeof text === "number") return Number.isFinite(text) && text > 0 ? { value: Math.round(text), hint: String(Math.round(text)) } : { value: null, hint: null };
@@ -22,10 +19,10 @@ export function parseRepTarget(text: string | number | null | undefined): RepTar
     const n = Math.round(Number(t));
     return n > 0 ? { value: n, hint: String(n) } : { value: null, hint: null };
   }
-  const range = RANGE.exec(t) ?? WORDED.exec(t);
+  const range = RANGE.exec(t);
   if (range) {
     const a = Number(range[1]);
-    const b = range[2] == null ? a : Number(range[2]);
+    const b = Number(range[2]);
     const low = Math.min(a, b);
     const high = Math.max(a, b);
     if (low <= 0) return { value: null, hint: null };

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@/lib/supabase/server";
 import { ACTUAL_COLUMN } from "@/lib/exercise-fields";
-import { PRIOR_SETS_SELECT, ownRuleKeys, patternNamesById, suggestedWeightsFromHistory, tracksReps } from "@/lib/suggested-weights";
+import { PRIOR_SETS_SELECT, ownRuleKeys, patternNamesById, suggestedWeightsFromHistory } from "@/lib/suggested-weights";
 import { progressionKey } from "@/lib/progressions";
 import { loadLiftUnit } from "@/lib/lift-unit-server";
 import { hasAnyLogged, shapeLogged } from "@/lib/day-logged";
@@ -24,7 +24,7 @@ export async function GET(request: Request) {
     .select(
       `id, group_id, program_id,
        programs!inner ( athlete_id ),
-       group_workout_exercises ( id, exercise_name, movement_pattern_id, progression_slot, tracked_fields, group_workout_exercise_sets ( id, set_order, set_type, target_reps, target_weight, target_pct_max, target_rpe, target_rir ) )`
+       group_workout_exercises ( id, exercise_name, movement_pattern_id, progression_slot, group_workout_exercise_sets ( id, set_order, set_type, target_reps, target_weight, target_pct_max, target_rpe, target_rir ) )`
     )
     .eq("id", workoutId)
     .maybeSingle();
@@ -41,7 +41,6 @@ export async function GET(request: Request) {
     exercise_name: string;
     movement_pattern_id: string | null;
     progression_slot: string | null;
-    tracked_fields: string[] | null;
     group_workout_exercise_sets: { id: string; set_order: number; set_type: string | null; target_reps: string | null; target_weight: number | null; target_pct_max: number | null; target_rpe: number | null; target_rir: number | null }[];
   }[];
   const names = Array.from(new Set(exercises.map((e) => e.exercise_name)));
@@ -81,7 +80,6 @@ export async function GET(request: Request) {
       exerciseName: ex.exercise_name,
       patternName: ex.movement_pattern_id ? patternNames.get(ex.movement_pattern_id) ?? null : null,
       ownRule: ruleKeys.has(progressionKey(ex.exercise_name, ex.progression_slot)),
-      tracksReps: tracksReps(ex.tracked_fields, ex.exercise_name),
       sets: ex.group_workout_exercise_sets
         .slice()
         .sort((a, b) => a.set_order - b.set_order)

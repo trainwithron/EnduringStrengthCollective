@@ -32,3 +32,37 @@ describe("callClaude effort", () => {
     expect(bodies[1]).not.toHaveProperty("output_config");
   });
 });
+
+// Dec 4 audit, A5 and A10.
+describe("callClaude: too large, and the caller's Stop", () => {
+  it("A5: a request refused for its size throws the named error before anything is reserved or sent", async () => {
+    const { AiInputTooLargeError, MAX_INPUT_CHARS } = await import("./anthropic-client");
+    const err = await callClaude({ system: "s", userText: "x".repeat(MAX_INPUT_CHARS + 1), meta }).catch((e) => e);
+    expect(err).toBeInstanceOf(AiInputTooLargeError);
+    expect(err.name).toBe("AiInputTooLargeError");
+    expect(err.message).toBe("That request is too large to send. Try a shorter one.");
+    expect(bodies).toHaveLength(0);
+  });
+  it("A10: the caller's signal reaches the fetch, and its abort cancels the call in flight (passed on as it is, not as a timeout)", async () => {
+    const stop = new AbortController();
+    let seen: AbortSignal | undefined;
+    vi.stubGlobal("fetch", (_url: string, init: { signal?: AbortSignal }) => {
+      seen = init.signal;
+      return new Promise((_resolve, reject) => init.signal?.addEventListener("abort", () => reject(init.signal?.reason)));
+    });
+    const pending = callClaude({ system: "s", userText: "u", timeoutMs: 60_000, signal: stop.signal, meta }).catch((e) => e);
+    await new Promise((r) => setTimeout(r, 5));
+    expect(seen?.aborted).toBe(false);
+    stop.abort();
+    const err = await pending;
+    expect(seen?.aborted).toBe(true);
+    expect(err.name).toBe("AbortError");
+  });
+  it("A10: with no caller signal the time limit still ends the call as a timeout", async () => {
+    const { AiTimeoutError } = await import("./anthropic-client");
+    vi.stubGlobal("fetch", (_url: string, init: { signal?: AbortSignal }) => new Promise((_resolve, reject) => init.signal?.addEventListener("abort", () => reject(init.signal?.reason))));
+    const stop = new AbortController();
+    expect(await callClaude({ system: "s", userText: "u", timeoutMs: 20, signal: stop.signal, meta }).catch((e) => e)).toBeInstanceOf(AiTimeoutError);
+    expect(await callClaude({ system: "s", userText: "u", timeoutMs: 20, meta }).catch((e) => e)).toBeInstanceOf(AiTimeoutError);
+  });
+});

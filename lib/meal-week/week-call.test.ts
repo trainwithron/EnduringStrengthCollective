@@ -124,7 +124,7 @@ describe("the server's calls (source)", () => {
   const src = readFileSync("lib/meal-week/server.ts", "utf8");
   it("every meal-planner call asks for low effort (thinking counts against the token limit)", () => {
     expect(src).toMatch(/export const MEAL_WEEK_EFFORT = "low"/);
-    expect(src).toMatch(/timeoutMs: Math\.min\(CALL_TIMEOUT_MS, left\), effort: MEAL_WEEK_EFFORT \}\)/);
+    expect(src).toMatch(/timeoutMs: Math\.min\(CALL_TIMEOUT_MS, left\), effort: MEAL_WEEK_EFFORT, signal \}\)/);
   });
   it("wires the library pool for a prep week from the library", () => {
     expect(src).toMatch(/libraryPool: \(slot, target, exclude\) =>/);

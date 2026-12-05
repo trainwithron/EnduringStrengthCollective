@@ -2,7 +2,6 @@ import { repTargetValue } from "@/lib/rep-target";
 import { isLowerBody, suggestForSet, type PastSet, type SetSuggestion } from "@/lib/default-progression";
 import { progressionKey } from "@/lib/progressions";
 import type { LoadUnit } from "@/lib/load-rounding";
-import { defaultTrackedFieldsFor } from "@/lib/exercise-fields";
 
 // The gray weight (and goal reps) a set shows before anything is typed: found in the athlete's real logged history (the most recent past set of the same exercise with the same target reps, or the
 // same reps and RPE/RIR), reconciled with an explicit target weight on the set, and moved on by the default progression when the exercise has no rule of its own (lib/default-progression.ts).
@@ -15,8 +14,6 @@ export interface SuggestionExercise {
   patternName?: string | null;
   // the exercise has its own progression rule in the program: its rule's goal is shown instead, and the default progression stays out of it
   ownRule?: boolean;
-  // false when the exercise is logged without reps (a carry, a timed hold, a distance: lib/exercise-fields.ts): it shows its last weight and never a jump. See tracksReps().
-  tracksReps?: boolean;
   sets: {
     id: string;
     targetReps: string | number | null;
@@ -31,22 +28,12 @@ export interface SuggestionExercise {
 
 // The rows of the athlete's completed sets for these exercises, newest first, in the shape every caller fetches (see PRIOR_SETS_SELECT).
 export const PRIOR_SETS_SELECT = `
-        weight, reps, rpe, rir, set_order, set_type, completed_at, data_flag,
+        weight, reps, rpe, rir, set_order, set_type, completed_at,
         session_exercises!inner (
           exercise_name, group_workout_exercise_id, session_id,
           athlete_sessions!inner ( athlete_id, status )
         )
       `;
-
-// Whether an exercise is logged with reps: its own tracked fields, or the default for its name when it has none (a carry has no reps).
-export function tracksReps(trackedFields: readonly string[] | null | undefined, exerciseName: string | null | undefined): boolean {
-  return (trackedFields ?? defaultTrackedFieldsFor(exerciseName)).includes("reps");
-}
-
-// A set marked unclear (set_logs.data_flag, e.g. weight and reps swapped in an import) is left out of the numbers until a coach counts it ("accepted") or fixes it.
-export function isUnclear(row: any): boolean {
-  return row?.data_flag === "unclear";
-}
 
 // Only a finished workout is "last time": a paused or abandoned one is not (its session status is read with the sets; a row without it is kept).
 export function fromFinishedWorkout(row: any): boolean {
@@ -62,7 +49,7 @@ export async function setSuggestionsFromHistory(
   priorRows: any[],
   opts: { unit?: LoadUnit; excludeSessionId?: string | null } = {}
 ): Promise<Map<string, SetSuggestion>> {
-  const rows = priorRows.filter((r) => fromFinishedWorkout(r) && !isUnclear(r) && (!opts.excludeSessionId || r.session_exercises?.session_id !== opts.excludeSessionId));
+  const rows = priorRows.filter((r) => fromFinishedWorkout(r) && (!opts.excludeSessionId || r.session_exercises?.session_id !== opts.excludeSessionId));
   const templateExerciseIds = Array.from(
     new Set(rows.map((r) => r.session_exercises.group_workout_exercise_id as string | null).filter((id): id is string => !!id))
   );
@@ -109,7 +96,7 @@ export async function setSuggestionsFromHistory(
     const history = historyByExerciseName.get(ex.exerciseName) ?? [];
     const lower = isLowerBody(ex.exerciseName, ex.patternName);
     ex.sets.forEach((set, i) => {
-      const s = suggestForSet(history, { ...set, setOrder: set.setOrder ?? i }, { lower, ownRule: ex.ownRule, unit: opts.unit, tracksReps: ex.tracksReps });
+      const s = suggestForSet(history, { ...set, setOrder: set.setOrder ?? i }, { lower, ownRule: ex.ownRule, unit: opts.unit });
       if (s.weight != null || s.reps != null) suggestionBySetId.set(set.id, s);
     });
   }

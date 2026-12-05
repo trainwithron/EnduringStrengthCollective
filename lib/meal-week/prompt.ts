@@ -77,6 +77,24 @@ const slotLine = (s: MealSpec) => `- slot id "${s.id}" (${s.slot}): ${s.proteinT
 // Free text from the coach: letters, digits and simple punctuation only, and kept short, so a typed instruction cannot steer the model off its job.
 export const cleanCoachText = (s: string, max = 400): string => s.replace(/[^A-Za-z0-9 ,.'&()/%-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 
+// A locked meal's name and lines come back from the browser's draft: cleaned and cut like every other text that reaches the prompt (Dec 4 audit, B5), at the sizes the
+// parser already holds the model's own answer to. The meal itself is kept from the draft as it is; only what the model is SHOWN is cleaned.
+export const LOCKED_TEXT_MAX = 120;
+export const LOCKED_LINES_MAX = 10;
+export const lockedLines = (ingredients: unknown): string[] =>
+  (Array.isArray(ingredients) ? ingredients : [])
+    .filter((x): x is string => typeof x === "string")
+    .slice(0, LOCKED_LINES_MAX)
+    .map((x) => {
+      // "Food: amount" keeps its colon (the form every line of the answer has); each side is cleaned
+      const at = x.indexOf(":");
+      const line = at < 0 ? cleanCoachText(x, LOCKED_TEXT_MAX) : `${cleanCoachText(x.slice(0, at), LOCKED_TEXT_MAX)}: ${cleanCoachText(x.slice(at + 1), LOCKED_TEXT_MAX)}`;
+      return line.slice(0, LOCKED_TEXT_MAX).trim();
+    })
+    .filter((x) => x.replace(":", "").trim().length > 0);
+// At most a week's worth of locked meals is shown (7 days of 6 slots).
+export const LOCKED_MEALS_MAX = 42;
+
 export interface WeekPromptContext {
   input: WeekBuildInput;
   specs: MealSpec[];
@@ -217,7 +235,8 @@ export function weekUserText(ctx: WeekPromptContext): string {
     input.notes.trim() ? `Coach's note: ${cleanCoachText(input.notes)}` : "",
     ctx.locked.length
       ? `These meals are LOCKED: include each in "meals" exactly as given (same key, name and lines) and keep it on the days shown:\n${ctx.locked
-          .map((m) => `- ${m.key} (${m.slot}) "${m.name}": ${m.ingredients.join(" | ")}; days: ${Object.entries(m.days).map(([d, s]) => `${WEEKDAY_SHORT[Number(d)]} slot ${s}`).join(", ")}`)
+          .slice(0, LOCKED_MEALS_MAX)
+          .map((m) => `- ${cleanCoachText(String(m.key), 12)} (${cleanCoachText(String(m.slot), 12)}) "${cleanCoachText(String(m.name ?? ""), LOCKED_TEXT_MAX)}": ${lockedLines(m.ingredients).join(" | ")}; days: ${Object.entries(m.days).map(([d, s]) => `${WEEKDAY_SHORT[Number(d)]} slot ${s}`).join(", ")}`)
           .join("\n")}`
       : "",
     ctx.youth ? YOUTH_MEAL_LINE : "",

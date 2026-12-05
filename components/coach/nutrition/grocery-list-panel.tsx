@@ -224,7 +224,7 @@ export function GroceryListPanel({
           Count
           <select value={mode} onChange={(e) => setMode(e.target.value as "featured" | "split")} className="min-h-[44px] w-full sm:w-auto max-w-full min-w-0 bg-surface border border-steel/30 px-2 text-chalk text-sm">
             <option value="featured">The option shown first each day</option>
-            <option value="split">Every option, one a day in turn</option>
+            <option value="split">Every option, an equal share of the days</option>
           </select>
         </label>
         {hasCycling && !weekdaysKnown && (

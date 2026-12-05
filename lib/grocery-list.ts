@@ -1,16 +1,14 @@
-import { EXTRA_NAME_TO_KEY, FOOD_DENSITY, NAME_TO_KEY, UNIT_WEIGHT_G, riceCakes, type FoodKey } from "@/lib/meal-templates";
-import { choicesFeaturedFirst, type MealEntryPayload, type MealPlanBucket } from "@/lib/meal-plan-assignment";
+import { FOOD_DENSITY, riceCakes, type FoodKey } from "@/lib/meal-templates";
+import { choicesFeaturedFirst, mealRecipeChoices, type MealEntryPayload, type MealPlanBucket } from "@/lib/meal-plan-assignment";
 import { isStructuredLine, type MealLine } from "@/lib/meal-line";
 import { displayNameOfKey } from "@/lib/meal-swap";
-import { COOKED_WORD, foodNameOf, stateOf, weighedOf } from "@/lib/meal-week/prep";
 
 // The shopping list, first ported from Ron's Mix & Macros app (generateMasterGroceryList) and reworked for the client meal plan view (Dec 1, spec C9). It reads the SAVED plan: for
-// each day, the option the client's card shows first in each meal (or every option, one a day in turn), and adds up the structured lines across the days (swaps included, because a swap
+// each day, the option the client's card shows first in each meal (or every option, split evenly), and adds up the structured lines across the days (swaps included, because a swap
 // rewrites the line). Each line is bought as the food AND form the recipe printed: "Hard-Boiled Egg Whites" are boiled from whole eggs, so they are bought as eggs, never as a carton
 // of liquid whites (the line's food key alone said "liquid"). Items are grouped by store aisle, each with what to buy ("1.05 kg · about 5", "2 cans") and the meals and days that use
-// it. Staples (salt, pepper, spices, cooking spray, water) are listed apart under "Check you have these" and are not counted as items. A line with no food key (a coach's own recipe,
-// an AI option, an older plan) is read by its printed name ("Chicken Breast (raw): 220g" is chicken breast): matched to the food table where the name is a known food, so it gets
-// the same row, aisle and kitchen amount as a library line, and listed by name otherwise, so nothing is silently missing. Pure: no database, no network.
+// it. Staples (salt, pepper, spices, cooking spray, water) are listed apart under "Check you have these" and are not counted as items. Lines with no food key (a coach's own recipe,
+// an AI option, an older plan) are still listed, by name, so nothing is silently missing. Pure: no database, no network.
 
 export type GroceryAisle = "produce" | "meat" | "dairy" | "bread" | "canned" | "frozen" | "pantry" | "other";
 export const AISLE_ORDER: GroceryAisle[] = ["produce", "meat", "dairy", "bread", "canned", "frozen", "pantry", "other"];
@@ -118,82 +116,6 @@ export function groceryFoodOf(line: Pick<MealLine, "label" | "name" | "text"> & 
   return { key: line.foodKey, qty: line.qty, unit: line.unit };
 }
 
-// ---------- a line with no food key, read by its printed name ----------
-
-// Words that do not change which food a name is ("Chicken Breast (raw)", "Boneless Skinless Chicken Breasts" and "Grilled chicken breast" are all chicken breast).
-const NAME_DROP = new Set([
-  "raw", "dry", "uncooked", "cooked", "fresh", "baby", "floret", "spear", "hass", "atlantic", "extra", "virgin", "firm", "organic", "natural", "grass", "fed", "jasmine", "russet",
-  "large", "boneless", "skinless", "plain", "nonfat", "non", "fat", "free", "canned", "drained", "rinsed", "diced", "sliced", "chopped", "shredded", "cubed", "minced", "hard", "soft",
-  "grilled", "chargrilled", "baked", "roasted", "steamed", "boiled", "broiled", "sauteed", "scrambled", "of", "the",
-]);
-const singular = (w: string) => (w.length <= 3 ? w : /ies$/.test(w) ? `${w.slice(0, -3)}y` : /(?:o|ch|sh|x|ss)es$/.test(w) ? w.slice(0, -2) : /[^su]s$/.test(w) ? w.slice(0, -1) : w);
-const normFood = (name: string) =>
-  name
-    .toLowerCase()
-    .replace(/\([^)]*\)/g, " ")
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean)
-    .map(singular)
-    .filter((w) => !NAME_DROP.has(w))
-    .join(" ");
-// Everyday names the food table's own names do not cover (already in the form normFood gives).
-const NAME_ALIASES: Record<string, FoodKey> = {
-  egg: "egg_whole_large", "egg white": "egg_whites_liquid", rice: "jasmine_rice_dry", "basmati rice": "jasmine_rice_dry", oat: "rolled_oats_dry", oatmeal: "rolled_oats_dry",
-  "greek yogurt": "greek_yogurt_0pct", "cottage cheese": "cottage_cheese_2pct", cod: "white_fish", sirloin: "sirloin_steak", "sirloin steak": "sirloin_steak",
-  "ground turkey": "ground_turkey_93_7", "ground beef": "ground_beef_90_10", "whey protein": "whey_isolate", "whole wheat bread": "whole_wheat_bread", "wheat bread": "whole_wheat_bread",
-  "white bread": "white_bread_slice", sourdough: "sourdough_slice", "whole wheat tortilla": "whole_wheat_wrap", onion: "onions_raw", "yellow onion": "onions_raw",
-  "red bell pepper": "bell_pepper_raw", "green bell pepper": "bell_pepper_raw", "yellow bell pepper": "bell_pepper_raw", cabbage: "cabbage_green", romaine: "romaine_lettuce",
-  berry: "berries_mixed", blueberry: "blueberries_raw", blackberry: "blackberries_raw", cherry: "cherries_raw", peach: "peach_raw", orange: "orange_raw", lemon: "lemon_raw", lime: "lime_raw",
-  "brussel sprout": "brussels_sprouts", "almond milk": "milk_almond_unsweet", "soy milk": "milk_soy_unsweet", "oat milk": "milk_oat", "whole milk": "milk_whole", "2 milk": "milk_2_pct",
-  "orange juice": "juice_orange", walnut: "walnuts_raw", almond: "almonds_raw", "hemp seed": "hemp_seeds",
-};
-let nameIndex: Map<string, FoodKey> | null = null;
-// The food-table key a plainly written food name stands for ("Chicken Breast (raw)", "Eggs", "Broccoli"), or null when the name is not a known food.
-export function groceryKeyOfName(name: string): FoodKey | null {
-  if (!nameIndex) {
-    nameIndex = new Map();
-    for (const [n, k] of [...Object.entries(NAME_TO_KEY), ...Object.entries(EXTRA_NAME_TO_KEY), ...Object.entries(NAME_ALIASES)]) if (!nameIndex.has(normFood(n))) nameIndex.set(normFood(n), k);
-  }
-  return NAME_TO_KEY[name] ?? EXTRA_NAME_TO_KEY[name] ?? nameIndex.get(normFood(name)) ?? null;
-}
-
-// Foods bought by count: the unit they are counted in, and how a printed amount names it ("3 large (150 g)", "2 slices").
-const COUNTED: Partial<Record<FoodKey, { unit: keyof typeof UNIT_WEIGHT_G; re: RegExp }>> = {
-  egg_whole_large: { unit: "large", re: /(\d+(?:\.\d+)?)\s*(?:large|medium|whole|eggs?)\b/i },
-  sourdough_slice: { unit: "slices", re: /(\d+(?:\.\d+)?)\s*slices?\b/i },
-  whole_wheat_bread: { unit: "slices", re: /(\d+(?:\.\d+)?)\s*slices?\b/i },
-  white_bread_slice: { unit: "slices", re: /(\d+(?:\.\d+)?)\s*slices?\b/i },
-  whole_wheat_wrap: { unit: "wraps", re: /(\d+(?:\.\d+)?)\s*(?:wraps?|tortillas?)\b/i },
-  rice_cake: { unit: "cakes", re: /(\d+(?:\.\d+)?)\s*(?:rice\s+)?cakes?\b/i },
-  string_cheese: { unit: "pieces", re: /(\d+(?:\.\d+)?)\s*(?:sticks?|pieces?)\b/i },
-};
-const COOKED_WORDS = new RegExp(`\\b(?:hard|soft)[- ]boiled\\b|${COOKED_WORD.source}`, "gi");
-
-// What a printed line with grams but no food key is bought as (Dec 4 shopping audit, findings 1 and 5). The amount after the colon is one day's portion, never part of the
-// name. Grams of a cooked food are turned into the raw or dry weight to buy, by the prep list's own yields ("Grilled Chicken Breast (cooked): 335 g" is 450 g of raw chicken
-// breast). A name the food table knows gets its key (so it joins the same row as a library line, in its aisle, in counts, cans or spoons); any other is listed by its name.
-export function boughtFoodOf(printed: string, grams: number): { key: FoodKey | null; name: string; qty: number; unit: string } {
-  const food = foodNameOf(printed);
-  const w = weighedOf({ name: food, grams, state: stateOf(printed) });
-  const tidy = (x: string) => x.replace(/\s+/g, " ").replace(/^[\s,]+|[\s,]+$/g, "").trim();
-  const base = tidy(w.converted ? food.replace(COOKED_WORDS, " ") : food) || food;
-  const key = groceryKeyOfName(base);
-  // the key's own state must be the state of the grams: a dry weight is never counted in cans, and cooked grams with no known yield are never a raw weight
-  const fits = key !== null && key in FOOD_DENSITY && (w.state === "dry" ? /_dry$/.test(key) : w.state === "cooked" ? /_cooked$/.test(key) : true);
-  if (key && fits) {
-    const name = tidy(base.replace(/\([^)]*\)/g, " ").replace(COOKED_WORDS, " ")) || base;
-    const counted = COUNTED[key];
-    if (!counted) return { key, name, qty: w.grams, unit: "g" };
-    const said = counted.re.exec(printed.slice(printed.indexOf(":") + 1));
-    return { key, name, qty: said ? Number(said[1]) : w.grams / UNIT_WEIGHT_G[counted.unit], unit: counted.unit };
-  }
-  // by its own name, as printed ("Thyme roasted potatoes"). A dry weight, or a cooked one with no known yield, keeps its state in the name, so it never reads as (or joins)
-  // the raw food.
-  const head = tidy(printed.split(":")[0]);
-  const name = w.converted && w.state === "dry" ? `${food} (dry)` : w.state === "dry" || w.state === "cooked" ? head : food;
-  return { key: null, name: name || head, qty: w.grams, unit: "g" };
-}
-
 export interface PlanDay {
   date: string;
   carbCycling: boolean;
@@ -201,8 +123,7 @@ export interface PlanDay {
 }
 
 export interface GroceryOptions {
-  // "featured": the option the client's card shows first in each meal, each day. "split": every option in each meal, one whole option a day in turn (day 1 the first shown,
-  // day 2 the next, and round again), so the list only ever holds amounts a real meal uses.
+  // "featured": the option the client's card shows first in each meal, each day. "split": every option in each meal, each counted for an equal share of the days.
   mode?: "featured" | "split";
   // For a carb-cycling plan (a training-day menu and a rest-day menu): the client's training weekdays (0 Sunday .. 6 Saturday), from their program. Each day then counts the menu
   // for its own day type. Without them, each day counts a share of both menus.
@@ -416,7 +337,7 @@ const ML_PER_TSP = 4.929;
 const ML_PER_TBSP = 14.787;
 const ML_PER_CUP = 236.6;
 // Foods measured by volume (1 g is about 1 ml).
-const LIQUID_KEYS = new Set(["lime_juice_raw", "lemon_juice_raw", "teriyaki_sauce", "milk_skim", "milk_whole", "milk_2_pct", "milk_almond_unsweet", "milk_oat", "milk_soy_unsweet", "fruit_juice_100", "juice_tart_cherry", "juice_orange", "juice_apple", "juice_cranberry", "coconut_water"]);
+const LIQUID_KEYS = new Set(["milk_skim", "milk_whole", "milk_2_pct", "milk_almond_unsweet", "milk_oat", "milk_soy_unsweet", "fruit_juice_100", "juice_tart_cherry", "juice_orange", "juice_apple", "juice_cranberry", "coconut_water"]);
 
 // "about N" (the usual size of one, rounded) or a pack count (always enough, rounded up). Weights are what the recipe counts (edible part, drained for a can), from USDA household
 // measures where one exists; the pack sizes are common US sizes.
@@ -554,11 +475,7 @@ export function buyAmount(key: string, qty: number, unit: string, metric: boolea
     const size = p.size ? ` (${metric ? p.size[1] : p.size[0]})` : "";
     return `${w} · ${n} ${p.noun ? plural(n, p.noun[0], p.noun[1]) : ""}${size}`.trimEnd();
   }
-  // a food measured by the spoon (butter, peanut butter, honey) in kitchen spoons: 5 g of butter is about 1 tsp, never "about 1 tbsp"
-  if (p.noun?.[0] === "tbsp") return `${w} · about ${kitchenVolume((qty / p.g) * ML_PER_TBSP)}`;
-  // whole ones, and one more when the total is more than a quarter over (281 g of chicken is about 2 breasts of 200 g, not 1)
-  const whole = Math.floor(qty / p.g);
-  const n = Math.max(1, whole + (qty / p.g - whole > 0.25 ? 1 : 0));
+  const n = Math.max(1, Math.round(qty / p.g));
   return `${w} · about ${n}${p.noun ? ` ${plural(n, p.noun[0], p.noun[1])}` : ""}`;
 }
 
@@ -606,11 +523,8 @@ export function compileGroceryList(days: PlanDay[], opts: GroceryOptions = {}): 
       if (weight <= 0) continue;
       for (const entry of day.meals[bucket] ?? []) {
         const meal = (entry.title ?? "").trim() || "A meal";
-        // "split": one whole option a day, in turn through the days counted (Dec 4 shopping audit: an equal share of every option each day put 16 g of salmon and a sixth
-        // of a wrap on a one-day list)
-        const all = choicesFeaturedFirst(entry);
-        const choices = all.length === 0 ? [] : [all[mode === "featured" ? 0 : (dates.length - 1) % all.length]];
-        const share = weight;
+        const choices = mode === "featured" ? choicesFeaturedFirst(entry).slice(0, 1) : mealRecipeChoices(entry);
+        const share = weight / Math.max(1, choices.length);
         for (const choice of choices) {
           for (const s of choice.ingredients ?? []) for (const st of staplesInPrintedLine(s)) staples.add(st);
           for (const line of choice.lines ?? []) {
@@ -618,9 +532,7 @@ export function compileGroceryList(days: PlanDay[], opts: GroceryOptions = {}): 
               // One row per FOOD as it is bought: "Whole Eggs", "Hard-Boiled Eggs" and hard-boiled egg whites are all eggs; a swap names its line with the food's own name.
               const food = groceryFoodOf(line);
               const id = `${food.key}|${food.unit}`;
-              const t = totalFor(id, () => ({ key: food.key, name: "", unit: food.unit, noAmount: false }));
-              // the library's own name for the row, also when a line read by name opened it
-              t.name = food.key in FOOD_DENSITY ? groceryNameOfKey(food.key) : t.name || plainName(line.label || line.name);
+              const t = totalFor(id, () => ({ key: food.key, name: food.key in FOOD_DENSITY ? groceryNameOfKey(food.key) : plainName(line.label || line.name), unit: food.unit, noAmount: false }));
               t.qty += food.qty * share;
               noteUse(t, meal, day.date);
             } else {
@@ -632,19 +544,11 @@ export function compileGroceryList(days: PlanDay[], opts: GroceryOptions = {}): 
                 staples.add(stapleLabel(name));
                 continue;
               }
-              // A line with no food key is read by its printed name: as a food the table knows where it is one, else listed by that name. With no grams saved, the whole
-              // printed line is kept ("Rice: 1 cup"), so its amount still shows.
-              const bought = grams === null ? null : boughtFoodOf(name, grams);
-              if (bought?.key) {
-                const t = totalFor(`${bought.key}|${bought.unit}`, () => ({ key: bought.key, name: bought.name, unit: bought.unit, noAmount: false }));
-                t.qty += bought.qty * share;
-                noteUse(t, meal, day.date);
-                continue;
-              }
-              const rowName = bought ? bought.name : name;
-              const t = totalFor(`name:${rowName.toLowerCase()}`, () => ({ key: null, name: rowName, unit: "g", noAmount: bought === null }));
-              if (bought === null) t.noAmount = true;
-              else t.qty += bought.qty * share;
+              // A line with no food key is listed by its own name; its grams are added up when the plan kept them.
+              const id = `name:${name.toLowerCase()}`;
+              const t = totalFor(id, () => ({ key: null, name, unit: "g", noAmount: grams === null }));
+              if (grams === null) t.noAmount = true;
+              else t.qty += grams * share;
               noteUse(t, meal, day.date);
             }
           }

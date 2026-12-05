@@ -71,7 +71,7 @@ describe("compileGroceryList", () => {
     expect(items(list).map((i) => i.name)).toEqual(["Atlantic Salmon"]);
     expect(items(list)[0].qty).toBe(300);
   });
-  it("split mode counts every option, one whole option a day in turn", () => {
+  it("split mode gives every option an equal share of the days", () => {
     const entry = { mealId: "1", recipes: [choice("A", [chicken(100)]), choice("B", [L("Atlantic Salmon", "salmon_raw", "proteins", 100, "g")])] };
     const list = compileGroceryList(week([entry], 4), { mode: "split" });
     expect(Object.fromEntries(items(list).map((i) => [i.name, i.qty]))).toEqual({ "Atlantic Salmon": 200, "Chicken Breast": 200 });
@@ -106,14 +106,11 @@ describe("aisles", () => {
     // every key a recipe or a swap can print resolves to an aisle too
     for (const key of [...Object.values(NAME_TO_KEY), ...Object.values(EXTRA_NAME_TO_KEY)]) expect(AISLE_ORDER, key).toContain(aisleOfKey(key));
   });
-  // Dec 4 shopping audit, finding 1: this test used to expect "Quinoa" under Other. A line with no food key whose name IS a known food now gets that food's aisle; only a
-  // name the food table does not know stays under Other.
-  it("a line with no food key is listed by its own name: in its food's aisle when the name is a known food, under Other when it is not", () => {
-    const noKey: MealRecipeChoice = { recipeId: "r", recipeName: "Mine", ingredients: [], lines: [{ name: "Quinoa", label: "Quinoa", grams: 90 }, { name: "Halloumi", label: "Halloumi", grams: 40 }, { name: "Feta", label: "Feta", grams: null }] };
+  it("a food with no food key goes under Other, listed by its own name", () => {
+    const noKey: MealRecipeChoice = { recipeId: "r", recipeName: "Mine", ingredients: [], lines: [{ name: "Quinoa", label: "Quinoa", grams: 90 }, { name: "Feta", label: "Feta", grams: null }] };
     const list = compileGroceryList(week([{ mealId: "1", recipes: [noKey] }], 2), { metric: true });
-    expect(list.aisles.map((a) => a.key)).toEqual(["bread", "other"]);
-    expect(item(list, "Quinoa")).toMatchObject({ amount: "180 g", noAmount: false, aisle: "bread" });
-    expect(item(list, "Halloumi")).toMatchObject({ amount: "80 g", noAmount: false, aisle: "other" });
+    expect(list.aisles.map((a) => a.key)).toEqual(["other"]);
+    expect(item(list, "Quinoa")).toMatchObject({ amount: "180 g", noAmount: false });
     expect(item(list, "Feta")).toMatchObject({ amount: "Amount not saved", noAmount: true });
   });
   it("an older plan with no lines is listed by its ingredient text, never its preparation", () => {

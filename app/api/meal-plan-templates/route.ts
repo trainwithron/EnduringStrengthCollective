@@ -9,7 +9,9 @@ import {
   readLimited,
   TEMPLATE_BODY_MAX,
   TEMPLATES_OFF,
-  templateOrganization,
+  templateOrganizationForGroup,
+  isTemplatesFull,
+  TEMPLATES_FULL,
   templateSummaryOf,
   type ListTemplatesResponse,
   type SaveTemplateResponse,
@@ -48,7 +50,7 @@ export async function POST(request: Request) {
   if (stated > TEMPLATE_BODY_MAX) return fail("This week is too big to save as a template.", 413);
   const raw = await readLimited(request, TEMPLATE_BODY_MAX);
   if (raw === null) return fail("This week is too big to save as a template.", 413);
-  let body: { name?: unknown; days?: unknown };
+  let body: { name?: unknown; days?: unknown; groupId?: unknown };
   try {
     body = JSON.parse(raw);
   } catch {
@@ -61,7 +63,8 @@ export async function POST(request: Request) {
 
   if (!(await userIsCoach(supabase, user.id))) return fail("Only a coach can save meal-plan templates.", 403);
 
-  const organizationId = await templateOrganization(supabase, user.id);
+  // filed under the organization of the group the week was built for (Dec 4 audit, B2)
+  const organizationId = await templateOrganizationForGroup(supabase, user.id, body?.groupId);
   const { data, error } = await supabase
     .from("meal_plan_templates")
     .insert({ coach_id: user.id, organization_id: organizationId, name: name.name, days: days.days })
@@ -71,6 +74,8 @@ export async function POST(request: Request) {
     console.error("[meal-plan-templates] could not save:", error?.message);
     // The table is not in the database until step 234 is pasted.
     if (isTemplatesTableMissing(error)) return fail(TEMPLATES_OFF, 503);
+    // the table's own cap on how many a coach keeps (step 235)
+    if (isTemplatesFull(error)) return fail(TEMPLATES_FULL, 409);
     return fail("Couldn't save the template. Try again.", 500);
   }
   return json<SaveTemplateResponse>({ ok: true, id: data.id as string });

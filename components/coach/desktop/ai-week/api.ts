@@ -99,9 +99,10 @@ export const savedWeekDays = (rows: WeekPlanRow[]): SavedWeekDay[] => rows.map((
 export const TEMPLATE_ROUTE = "/api/meal-plan-templates";
 
 // "Save as template" (the coach's own templates; the API is the client-prep branch's).
-export async function saveTemplate(name: string, days: SavedWeekDay[]): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
+// The group the week was built for goes with it, so the template is filed under THAT group's organization (Dec 4 audit, B2).
+export async function saveTemplate(name: string, days: SavedWeekDay[], groupId?: string): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   try {
-    const response = await fetch(TEMPLATE_ROUTE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, days }) });
+    const response = await fetch(TEMPLATE_ROUTE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, days, ...(groupId ? { groupId } : {}) }) });
     const body = await readAiJson(response);
     if (body.ok === true && typeof body.id === "string") return { ok: true, id: body.id };
     return { ok: false, error: typeof body.error === "string" && body.error !== AI_TOO_LONG_MESSAGE ? body.error : "The template couldn't be saved. Try again." };
