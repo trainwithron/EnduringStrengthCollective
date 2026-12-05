@@ -3,7 +3,7 @@ import { findDemo, withPlatformDemos, type DemoRow } from "@/lib/exercise-demo";
 import { maxByLift, setWeightFor } from "@/lib/pct-of-max";
 import { loadPlatformDemos } from "@/lib/platform-demos";
 import { defaultTrackedFieldsFor, mapSetRow, SET_ROW_SELECT, trackedFieldsAfterRename, type TrackedField } from "@/lib/exercise-fields";
-import { PRIOR_SETS_SELECT, ownRuleKeys, patternNamesById, setSuggestionsFromHistory } from "@/lib/suggested-weights";
+import { PRIOR_SETS_SELECT, ownRuleKeys, patternNamesById, setSuggestionsFromHistory, tracksReps } from "@/lib/suggested-weights";
 import type { SetSuggestion } from "@/lib/default-progression";
 import { loadLiftUnit } from "@/lib/lift-unit-server";
 import type { ExerciseSetTarget } from "@/lib/types";
@@ -284,6 +284,7 @@ export async function getWorkoutOverviewData(
       patternName: ex.movementPatternId ? patternNames.get(ex.movementPatternId) ?? null : null,
       // rules belong to the program's exercise and its slot, never to a client's override name (as in getProgressionGoalsBatch)
       ownRule: ruleKeys.has(progressionKey(templateNameById.get(ex.id) ?? ex.exerciseName, slotById.get(ex.id))),
+      tracksReps: tracksReps(ex.trackedFields, ex.exerciseName),
       sets: ex.sets.map((set) => ({
         id: set.id,
         targetReps: set.targetReps,

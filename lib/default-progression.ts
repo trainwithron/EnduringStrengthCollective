@@ -12,7 +12,9 @@ import { findCorrelatingEntry, findCorrelatingWeightSuggestion, resolveWeightSug
 //     weight that can be loaded, and the goal reps go back to the bottom of the range;
 //   * reps were missed: the same weight, and the goal is last time's reps + 1 on that set (never past the top of the range);
 //   * two sessions in a row under the bottom of the range at the same weight (lib/progression-guards.ts consecutiveMisses): about 10 percent lighter (never more than 15 percent: a light
-//     weight whose one step is more than that is held instead), and build back up.
+//     weight whose one step is more than that is held instead), and build back up. Only the sets at the missed weight drop;
+//   * this set was done with no weight last time (bodyweight: 0 or blank): no weight goal, and an older session with a weight never stands in;
+//   * an exercise logged without reps (a carry, a timed hold, a distance): its last weight, no jump.
 // A weight the coach typed stays the weight; its reps goal comes from that weight against last time (heavier: the bottom of the range; the same or lighter: last reps + 1, never
 // past the top), and the "Last:" line shows too.
 // Warm-up, back-off and drop sets never decide "every set hit", and get no goal of their own. Pure: the client's logger, the coach's in-person logging and the coach builder all call it
@@ -34,7 +36,11 @@ const LOWER_PATTERN = /squat|hinge|lunge|single[\s-]?leg|knee[\s-]?dominant|hip[
 const LOWER_NAME =
   /squat|deadlift|\brdls?\b|lunge|leg press|hip thrust|calf|step[\s-]?up|glute|(?:kettlebell|\bkb|russian|american)[\s-]+swing|good[\s-]?morning|pull[\s-]?through|back extension|hyperextension|leg curl|hamstring curl|nordic|leg extension|\bsled\b/i;
 
+// The hip adductor and abductor machines (and any adductor or abductor exercise) are lower body whatever pattern they sit under.
+const HIP_ADDUCTOR = /hip[\s-]?(?:ad|ab)duct|\b(?:ad|ab)ductors?\b|(?:ad|ab)duction\s+machine/i;
+
 export function isLowerBody(exerciseName: string, patternName?: string | null): boolean {
+  if (HIP_ADDUCTOR.test(exerciseName)) return true;
   if (patternName && patternName.trim()) return LOWER_PATTERN.test(patternName);
   return LOWER_NAME.test(exerciseName);
 }
@@ -81,52 +87,91 @@ export function defaultProgressionGoal(
   const unit: LoadUnit = opts.unit ?? "lb";
   const step = opts.step ?? DEFAULT_STEP[unit];
 
-  const counted = history.filter((h) => countsForDefault(h.setType) && h.weight != null && h.weight > 0);
-  const rpe = set.targetRpe ?? null;
-  const rir = set.targetRir ?? null;
-  const match = findCorrelatingEntry(counted, range.low, rpe, rir);
-  if (!match) return null;
-  // When the match was made on RPE/RIR too, the sessions judged (this one and the miss streak) are matched the same way.
-  const tight = (rpe != null || rir != null) && (rpe == null || match.targetRpe === rpe) && (rir == null || match.targetRir === rir);
-
-  // That session's sets at this rep scheme: the ones with reps typed are judged (a set checked off with no reps says nothing).
-  const sameScheme = counted.filter((h) => h.targetReps === range.low && (!tight || ((rpe == null || h.targetRpe === rpe) && (rir == null || h.targetRir === rir))));
-  const judged = sameScheme.filter((h) => h.sessionId === match.sessionId && (h.reps ?? 0) > 0);
-  if (judged.length === 0) return null;
-  const mine = judged.find((h) => h.setOrder === set.setOrder) ?? null;
-  const lastSet = mine ?? judged.reduce((a, b) => (b.loggedAt > a.loggedAt ? b : a));
+  const lastTime = lastTimeAtScheme(history, set, range.low);
+  if (!lastTime) return null;
+  const { lastSet, sameScheme } = lastTime;
+  // This set last time was done with no weight (bodyweight: 0 or blank), or checked off with no reps: there is no goal. An older session with a weight, or another set's weight, never stands in.
+  if (!loaded(lastSet) || !((lastSet.reps ?? 0) > 0)) return null;
   const base = lastSet.weight as number;
+  // The goal and the "Last:" line are both from this one set.
   const last = { weight: base, reps: lastSet.reps as number };
 
   const inUnit = (lbs: number) => (unit === "kg" ? lbToKg(lbs) : lbs);
   const stored = (v: number) => liftStoredFromInput(v, unit);
 
-  // The sessions at this rep scheme, most recent first, from the matched one back.
+  // The sessions at this rep scheme, most recent first, from the matched one back: their sets with a weight and reps typed are the ones judged (a set checked off with no reps says nothing).
   const bySession = new Map<string, { at: string; sets: { weight: number; reps: number }[] }>();
   for (const h of sameScheme) {
-    if (!((h.reps ?? 0) > 0)) continue;
+    if (!loaded(h) || !((h.reps ?? 0) > 0)) continue;
     const s = bySession.get(h.sessionId) ?? { at: h.loggedAt, sets: [] };
     if (h.loggedAt > s.at) s.at = h.loggedAt;
     s.sets.push({ weight: h.weight as number, reps: h.reps as number });
     bySession.set(h.sessionId, s);
   }
-  const matchedAt = bySession.get(match.sessionId)?.at ?? match.loggedAt;
+  const matched = bySession.get(lastSet.sessionId)!;
   const recent: PastSession[] = Array.from(bySession.values())
-    .filter((s) => s.at <= matchedAt)
+    .filter((s) => s.at <= matched.at)
     .sort((a, b) => b.at.localeCompare(a.at))
     .map((s) => ({ sets: s.sets }));
 
-  const lastReps = mine ? (mine.reps as number) : Math.min(...judged.map((h) => h.reps as number));
-  const hold: DefaultGoal = { weight: base, reps: Math.min(lastReps + 1, range.high), last, status: "hold" };
-
-  if (consecutiveMisses(recent, range.low) >= DEFAULT_RESET_AFTER_MISSES) {
+  // THE DECISION, in one place: reset, up or hold. The miss rule is missStreak(), the size of the jump is increasedLoad(), and matched.at is when last time was (a layoff rule would hold here).
+  const hold: DefaultGoal = { weight: base, reps: Math.min(last.reps + 1, range.high), last, status: "hold" };
+  // Reset: only the sets at the missed weight (the session's heaviest) drop; a lighter set follows its own reps below.
+  const missedWeight = Math.max(...matched.sets.map((s) => s.weight));
+  if (base === missedWeight && missStreak(recent, range.low) >= DEFAULT_RESET_AFTER_MISSES) {
     const lighter = resetLoad(inUnit(base), step);
     return lighter == null ? hold : { weight: stored(lighter), reps: range.low, last, status: "reset" };
   }
-  if (judged.every((h) => (h.reps as number) >= range.high)) {
-    return { weight: stored(nextLoad(inUnit(base), DEFAULT_INCREMENT[opts.lower ? "lower" : "upper"][unit], step)), reps: range.low, last, status: "up" };
+  // Up: every judged set of the session reached the top.
+  if (matched.sets.every((s) => s.reps >= range.high)) {
+    return { weight: stored(increasedLoad(inUnit(base), opts.lower, unit, step)), reps: range.low, last, status: "up" };
   }
   return hold;
+}
+
+const loaded = (h: { weight: number | null }) => h.weight != null && h.weight > 0;
+
+// "Last time" for one set: the most recent session at its rep scheme (found the one same way as ever: findCorrelatingEntry), with or without a weight, and the set of that session this
+// set follows: the one in the same place, else the last one logged. Null when the rep scheme was never logged.
+function lastTimeAtScheme(history: PastSet[], set: GoalSet, targetReps: number): { lastSet: PastSet; sameScheme: PastSet[] } | null {
+  const counted = history.filter((h) => countsForDefault(h.setType));
+  const rpe = set.targetRpe ?? null;
+  const rir = set.targetRir ?? null;
+  const match = findCorrelatingEntry(counted, targetReps, rpe, rir);
+  if (!match) return null;
+  // When the match was made on RPE/RIR too, the sessions judged (this one and the miss streak) are matched the same way.
+  const tight = (rpe != null || rir != null) && (rpe == null || match.targetRpe === rpe) && (rir == null || match.targetRir === rir);
+  const sameScheme = counted.filter((h) => h.targetReps === targetReps && (!tight || ((rpe == null || h.targetRpe === rpe) && (rir == null || h.targetRir === rir))));
+  return { lastSet: sameSetOf(sameScheme.filter((h) => h.sessionId === match.sessionId), set.setOrder), sameScheme };
+}
+
+const sameSetOf = (sessionSets: PastSet[], setOrder: number): PastSet =>
+  sessionSets.find((h) => h.setOrder === setOrder) ?? sessionSets.reduce((a, b) => (b.loggedAt > a.loggedAt ? b : a));
+
+// The weight this set was done with last time, when the default progression has no goal for it (no reps typed last time, an exercise logged without reps, a blank rep target):
+// at its rep scheme when the target has a number, in the exercise's most recent session when the target is blank ("10+" and AMRAP suggest nothing, as before). Null when that set had no weight (bodyweight).
+function lastWeightForSet(history: PastSet[], set: GoalSet): number | null {
+  const range = repTargetRange(set.targetReps);
+  let lastSet: PastSet | null = null;
+  if (range) lastSet = lastTimeAtScheme(history, set, range.low)?.lastSet ?? null;
+  else if (set.targetReps == null || String(set.targetReps).trim() === "") {
+    const counted = history.filter((h) => countsForDefault(h.setType));
+    if (counted.length > 0) {
+      const latest = counted.reduce((a, b) => (b.loggedAt > a.loggedAt ? b : a));
+      lastSet = sameSetOf(counted.filter((h) => h.sessionId === latest.sessionId), set.setOrder);
+    }
+  }
+  return lastSet && loaded(lastSet) ? (lastSet.weight as number) : null;
+}
+
+// How many sessions in a row count as missed (most recent first). The one place the miss rule lives.
+function missStreak(recentFirst: PastSession[], repRangeLow: number): number {
+  return consecutiveMisses(recentFirst, repRangeLow);
+}
+
+// The weight after a session where every set hit, in the client's unit. The one place the size of the jump lives.
+function increasedLoad(from: number, lower: boolean, unit: LoadUnit, step: number): number {
+  return nextLoad(from, DEFAULT_INCREMENT[lower ? "lower" : "upper"][unit], step);
 }
 
 const EPS = 1e-9;
@@ -182,7 +227,7 @@ export function withSwapSuggestion<
   const out: T = { ...set, lastLogged: suggestion?.last ?? null };
   if (set.weight == null) {
     if (suggestion?.weight != null) Object.assign(out, { suggestedWeight: suggestion.weight, suggestionFrom: "history" });
-    else if (set.suggestedWeight == null) Object.assign(out, { suggestedWeight: lastWeight, suggestionFrom: null });
+    else if (set.suggestedWeight == null) Object.assign(out, { suggestedWeight: lastWeight != null && lastWeight > 0 ? lastWeight : null, suggestionFrom: null });
   }
   if (set.reps == null) out.suggestedReps = suggestion?.reps ?? null;
   return out;
@@ -202,14 +247,20 @@ export interface SetSuggestion {
 export function suggestForSet(
   history: PastSet[],
   set: SuggestionSet,
-  opts: { lower: boolean; ownRule?: boolean; unit?: LoadUnit; step?: number }
+  opts: { lower: boolean; ownRule?: boolean; unit?: LoadUnit; step?: number; tracksReps?: boolean }
 ): SetSuggestion {
+  // A warm-up, back-off or drop set never shows the working weight as its goal: only a weight the coach typed on it.
+  if (!countsForDefault(set.setType)) return { weight: set.targetWeight ?? null, reps: null, last: null };
   const counted = history.filter((h) => countsForProgress(h.setType));
   const correlating = findCorrelatingWeightSuggestion(counted, repTargetValue(set.targetReps), set.targetRpe ?? null, set.targetRir ?? null);
   const today: SetSuggestion = { weight: resolveWeightSuggestion(correlating, set.targetWeight), reps: null, last: null };
   if (set.targetPctMax != null || opts.ownRule) return today;
+  // No goal: a weight the coach typed as before, else the weight this very set was done with last time (nothing after a bodyweight set).
+  const lastOnly: SetSuggestion = set.targetWeight != null ? today : { weight: lastWeightForSet(history, set), reps: null, last: null };
+  // An exercise logged without reps (a carry, a timed hold, a distance) has no reps to progress on: its last weight, no jump.
+  if (opts.tracksReps === false) return lastOnly;
   const goal = defaultProgressionGoal(history, set, opts);
-  if (!goal) return today;
+  if (!goal) return lastOnly;
   // A weight the coach typed stays the weight (resolved as before); its reps goal is worked out from the weight actually shown, against last time.
   if (set.targetWeight != null) {
     const range = repTargetRange(set.targetReps);
