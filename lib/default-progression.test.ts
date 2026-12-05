@@ -6,11 +6,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 vi.mock("@/lib/supabase/client", () => ({ createBrowserClient: () => ({}) }));
 
-import { defaultProgressionGoal, isLowerBody, mergeSetPatch, nextLoad, repsForShownWeight, resetLoad, startingReps, suggestForSet, withSwapSuggestion, type PastSet } from "@/lib/default-progression";
+import { defaultProgressionGoal, increasedLoad, missStreak, isLowerBody, mergeSetPatch, nextLoad, repsForShownWeight, resetLoad, startingReps, suggestForSet, withSwapSuggestion, type PastSet } from "@/lib/default-progression";
 import { suggestionText } from "@/lib/day-logged";
 import { repTargetRange, repTargetValue } from "@/lib/rep-target";
-import { setSuggestionsFromHistory, suggestedWeightsFromHistory, tracksReps } from "@/lib/suggested-weights";
+import { setSuggestionsFromHistory, suggestedWeightsFromHistory, tracksReps, tracksRepsAfterRename } from "@/lib/suggested-weights";
 import { findCorrelatingWeightSuggestion } from "@/lib/set-suggestions";
+import { historyFromRows } from "@/lib/exercise-history-fetch";
 import { kgToLb } from "@/lib/units";
 import { liftDisplayValue } from "@/lib/lift-weight";
 import { ExerciseSetGrid } from "@/components/logging/exercise-set-grid";
@@ -88,7 +89,7 @@ describe("the default double progression", () => {
     expect(defaultProgressionGoal(history, set("5", 0), lower)).toMatchObject({ weight: 200, reps: 5, status: "hold" });
   });
   it("two sessions in a row under the bottom of the range at the same weight: about 10 percent lighter, back to the bottom", () => {
-    const history = [...session("s1", "13", "5", [[200, 4], [200, 3]]), ...session("s2", "20", "5", [[200, 4], [200, 4]])];
+    const history = [...session("s1", "13", "5", [[200, 4], [200, 3]]), ...session("s2", "20", "5", [[200, 4], [200, 3]])];
     expect(defaultProgressionGoal(history, set("5"), lower)).toMatchObject({ weight: 180, reps: 5, status: "reset" });
     // one miss is not two: a good session in between breaks the streak
     const broken = [...session("s0", "06", "5", [[200, 3]]), ...session("s1", "13", "5", [[195, 5]]), ...session("s2", "20", "5", [[200, 4]])];
@@ -211,7 +212,7 @@ describe("one function for the client's logger and the coach's builder", () => {
     expect(logger).not.toContain("suggestedWeight: lastTime.weight }");
     const route = read("app/api/coach/day-logged/route.ts");
     expect(route).toContain("ownRule: ruleKeys.has(progressionKey(ex.exercise_name, ex.progression_slot)),");
-    expect(route).toContain("{ unit }");
+    expect(route).toContain("{ unit, now: new Date() }");
   });
 });
 
@@ -359,7 +360,7 @@ describe("review follow-ups (Dec 4)", () => {
     expect(withSwapSuggestion({ ...empty, weight: 100 }, goal, 135).suggestedWeight).toBeNull();
     const logger = read("components/logging/session-logger.tsx");
     expect(logger).toContain("mergeSetPatch(s, patch)");
-    expect(logger).toContain("withSwapSuggestion(s, suggestions.get(s.id), lastTime?.weight ?? null)");
+    expect(logger).toContain("withSwapSuggestion(s, suggestions.get(s.id), history.lastWeight)");
     expect(read("components/logging/exercise-card.tsx")).toContain('suggestionFrom: "conversion"');
   });
   it("a swapped percent-of-max set keeps its percent, and the swap reads the history once", () => {
@@ -418,7 +419,7 @@ describe("audit fixes (Dec 4): real logged data", () => {
     expect((await setSuggestionsFromHistory(db, [ex], [row])).get("x")).toEqual({ weight: 44, reps: null, last: null });
     // every caller says whether the exercise tracks reps
     for (const file of ["app/api/coach/day-logged/route.ts", "app/sessions/[sessionId]/page.tsx", "components/logging/session-logger.tsx", "lib/workout-overview-data.ts"]) {
-      expect(read(file)).toContain("tracksReps: tracksReps(");
+      expect(read(file)).toContain("tracksReps: tracksReps");
     }
   });
 
@@ -437,7 +438,7 @@ describe("audit fixes (Dec 4): real logged data", () => {
     expect(repTargetRange("8-10 each side")).toEqual({ low: 8, high: 10 });
     for (const t of ["10+", "AMRAP", "?", "30s", "30 sec", "45 seconds", "1:00", "2 min", "20 yards", "40m", "50%", "3x10", "3 x 10"]) expect(repTargetValue(t)).toBeNull();
     const history = session("s1", "20", "10 per leg", [[30, 10], [30, 10]]);
-    expect(suggestForSet(history, bare("10 per leg"), upper)).toEqual({ weight: 35, reps: 10, last: { weight: 30, reps: 10 } });
+    expect(suggestForSet(history, bare("10 per leg"), upper)).toEqual({ weight: 32.5, reps: 10, last: { weight: 30, reps: 10 } });
   });
   it("M5: a blank rep target still shows the last weight of that set (no goal, and nothing after a bodyweight session)", () => {
     const history = [...session("s1", "13", "", [[20, 12], [20, 12], [20, 12]]), ...session("s2", "20", "", [[25, 8], [25, 10], [30, 12]])];
@@ -496,5 +497,109 @@ describe("audit fixes (Dec 4): real logged data", () => {
       expect(suggestForSet(history, { ...bare("8", 0, type), targetWeight: 95 }, upper)).toEqual({ weight: 95, reps: null, last: null });
     }
     expect(suggestForSet(history, bare("8", 0), upper)).toMatchObject({ weight: 140, reps: 8 });
+  });
+});
+
+describe("owner decisions (Dec 4): jump size, layoff hold, second miss", () => {
+  const hit = (weight: number, lowerBody: boolean, extra: { unit?: "lb" | "kg"; step?: number } = {}) =>
+    defaultProgressionGoal(session("s1", "20", "8", [[weight, 8], [weight, 8]]), set("8"), { lower: lowerBody, ...extra })!;
+
+  it("H1: the jump is never more than about 10 percent of the last weight, at least one small step; heavy lifts keep +5 upper / +10 lower", () => {
+    // [last weight, lower body, goal]: the audit's real cases and the owner's examples
+    const cases: [number, boolean, number][] = [
+      [8, false, 10], // MG Dumbbell Y Flyes (was 15)
+      [10, false, 12.5], // R Dumbbell Curl, BJ delt raises, JK Sit-Up (was 15)
+      [10, true, 12.5], // R Bulgarian Split Squat (was 20)
+      [18, true, 20], // BJ Reverse lunges (was 30)
+      [18, false, 20], // AB Z Press (was 25)
+      [23, false, 25], // JG Cable Tricep Pushdown (was 30)
+      [26, false, 27.5], // a 26 lb kettlebell no longer rounds up to 30
+      [44, false, 50],
+      [45, false, 50],
+      [50, true, 55],
+      [100, true, 110],
+      [135, false, 140],
+      [225, true, 235],
+    ];
+    for (const [from, lowerBody, goal] of cases) expect([from, lowerBody, hit(from, lowerBody).weight]).toEqual([from, lowerBody, goal]);
+    for (const [from, lowerBody, goal] of cases) expect((goal - from) / from).toBeLessThanOrEqual(lowerBody && from >= 100 ? 0.1 : 0.26);
+  });
+  it("H1: the client's equipment step, when given and bigger than the capped jump, is one step; kilograms cap the same way", () => {
+    expect(hit(8, false, { step: 5 }).weight).toBe(10);
+    expect(hit(10, false, { step: 5 }).weight).toBe(15);
+    expect(hit(10, false, { step: 2.5 }).weight).toBe(12.5);
+    expect(increasedLoad(10, false, "lb")).toBe(12.5);
+    expect(increasedLoad(135, false, "lb")).toBe(140);
+    const kg = (n: number, lowerBody: boolean) => liftDisplayValue(hit(kgToLb(n), lowerBody, { unit: "kg" }).weight, "kg");
+    expect(kg(4, false)).toBe(5);
+    expect(kg(20, true)).toBe(22.5);
+    expect(kg(60, false)).toBe(62.5);
+    expect(kg(100, true)).toBe(105);
+  });
+
+  it("M3: last time 21 or more days ago holds the weight at the bottom of the range: no increase, no +1, no reset (20 days is not a layoff)", () => {
+    const at = (day: string) => new Date(`2026-${day}T10:00:00Z`);
+    const allHit = session("s1", "01", "8-12", [[135, 12]]);
+    expect(defaultProgressionGoal(allHit, set("8-12"), { ...upper, now: at("11-21") })).toMatchObject({ weight: 140, reps: 8, status: "up" });
+    expect(defaultProgressionGoal(allHit, set("8-12"), { ...upper, now: at("11-22") })).toEqual({ weight: 135, reps: 8, last: { weight: 135, reps: 12 }, status: "hold" });
+    expect(defaultProgressionGoal(allHit, set("8-12"), { ...upper, now: at("12-31") })).toMatchObject({ weight: 135, reps: 8, status: "hold" });
+    // a miss before the layoff: the bottom of the range, not last reps + 1
+    const missed = session("s1", "01", "8-12", [[135, 9]]);
+    expect(defaultProgressionGoal(missed, set("8-12"), { ...upper, now: at("11-21") })).toMatchObject({ weight: 135, reps: 10, status: "hold" });
+    expect(defaultProgressionGoal(missed, set("8-12"), { ...upper, now: at("11-22") })).toMatchObject({ weight: 135, reps: 8, status: "hold" });
+    // two misses before the layoff: held, not reset
+    const twice = [...session("s0", "01", "8", [[205, 6]]), ...session("s1", "02", "8", [[205, 6]])];
+    expect(defaultProgressionGoal(twice, set("8"), { ...lower, now: at("11-22") })).toMatchObject({ weight: 185, status: "reset" });
+    expect(defaultProgressionGoal(twice, set("8"), { ...lower, now: at("12-31") })).toMatchObject({ weight: 205, reps: 8, status: "hold" });
+    // CR Conventional Deadlift: 255x8 on Aug 29, 97 days before Dec 4 (was 265)
+    const deadlift: PastSet[] = [{ sessionId: "aug", loggedAt: "2026-08-29T15:00:00Z", setOrder: 0, setType: "working", weight: 255, reps: 8, targetReps: 8, targetRpe: null, targetRir: null }];
+    expect(suggestForSet(deadlift, { ...set("8"), targetWeight: null }, { ...lower, now: new Date("2026-12-04T15:00:00Z") })).toEqual({ weight: 255, reps: 8, last: { weight: 255, reps: 8 } });
+  });
+  it("M3: today is handed in by every caller; the rule itself never reads the clock", async () => {
+    const db = { from: () => ({ select: () => ({ in: async () => ({ data: [{ group_workout_exercise_id: "t1", set_order: 0, target_reps: "8", target_rpe: null, target_rir: null }] }) }) }) };
+    const row = { weight: 135, reps: 8, rpe: null, rir: null, set_order: 0, set_type: "working", completed_at: "2026-11-01T10:00:00Z", session_exercises: { exercise_name: "Bench Press", group_workout_exercise_id: "t1", session_id: "s1" } };
+    const ex = { exerciseName: "Bench Press", sets: [{ id: "x", targetReps: "8", targetRpe: null, targetRir: null, targetWeight: null, setOrder: 0 }] };
+    expect((await setSuggestionsFromHistory(db, [ex], [row], { now: new Date("2026-11-21T10:00:00Z") })).get("x")).toMatchObject({ weight: 140 });
+    expect((await setSuggestionsFromHistory(db, [ex], [row], { now: new Date("2026-11-22T10:00:00Z") })).get("x")).toMatchObject({ weight: 135, reps: 8 });
+    expect((await suggestedWeightsFromHistory(db, [ex], [row], { now: new Date("2026-12-31T10:00:00Z") })).get("x")).toBe(135);
+    for (const file of ["app/api/coach/day-logged/route.ts", "app/sessions/[sessionId]/page.tsx", "components/logging/session-logger.tsx", "lib/workout-overview-data.ts"]) {
+      expect(read(file)).toContain("now: new Date() }");
+    }
+    for (const file of ["lib/default-progression.ts", "lib/suggested-weights.ts"]) expect(read(file)).not.toMatch(/Date\.now\(|new Date\(\)/);
+  });
+
+  it("M4: a second miss counts toward the reset only when the reps did not go up", () => {
+    const two = (first: number, second: number) => [...session("s1", "13", "8", [[205, first]]), ...session("s2", "20", "8", [[205, second]])];
+    // met the goal the engine showed (6, then 7): progress, so hold with one more rep (was a reset to 185)
+    expect(defaultProgressionGoal(two(6, 7), set("8"), lower)).toMatchObject({ weight: 205, reps: 8, status: "hold" });
+    expect(defaultProgressionGoal(two(6, 6), set("8"), lower)).toMatchObject({ weight: 185, reps: 8, status: "reset" });
+    expect(defaultProgressionGoal(two(6, 5), set("8"), lower)).toMatchObject({ weight: 185, reps: 8, status: "reset" });
+    // 6, 7, then 7 again: stalled, a second miss
+    expect(defaultProgressionGoal([...two(6, 7), ...session("s3", "27", "8", [[205, 7]])], set("8"), lower)).toMatchObject({ weight: 185, status: "reset" });
+    const s = (...reps: number[]) => ({ sets: reps.map((r) => ({ weight: 205, reps: r })) });
+    expect(missStreak([s(7), s(6)], 8)).toBe(1);
+    expect(missStreak([s(6), s(6)], 8)).toBe(2);
+    expect(missStreak([s(6, 6, 6), s(6, 6, 5)], 8)).toBe(1);
+    expect(missStreak([s(6, 6, 5), s(6, 6, 5)], 8)).toBe(2);
+    expect(missStreak([s(8), s(6)], 8)).toBe(0);
+    expect(missStreak([s(6), { sets: [{ weight: 200, reps: 6 }] }], 8)).toBe(1);
+  });
+
+  it("a swapped or added exercise: the fallback weight is the newest set's, never an older weighted session after a bodyweight one", () => {
+    const row = (weight: number | null, at: string, s: string) => ({ weight, reps: 10, completed_at: at, session_exercises: { session_id: s } });
+    expect(historyFromRows([row(0, "2026-11-20T10:00:00Z", "s2"), row(50, "2026-11-13T10:00:00Z", "s1")]).lastWeight).toBeNull();
+    expect(historyFromRows([row(null, "2026-11-20T10:00:00Z", "s2"), row(50, "2026-11-13T10:00:00Z", "s1")]).lastWeight).toBeNull();
+    expect(historyFromRows([row(55, "2026-11-20T10:00:00Z", "s2"), row(50, "2026-11-13T10:00:00Z", "s1")]).lastWeight).toBe(55);
+    expect(historyFromRows([]).lastWeight).toBeNull();
+    expect(read("components/logging/session-logger.tsx")).toContain("withSwapSuggestion(s, suggestions.get(s.id), history.lastWeight)");
+  });
+  it("a swap mid-workout reads the tracked fields as they will be under the new name", () => {
+    expect(tracksRepsAfterRename("Back Squat", "Suitcase Carry", ["reps", "weight"])).toBe(false);
+    expect(tracksRepsAfterRename("Suitcase Carry", "Back Squat", ["weight", "distance"])).toBe(true);
+    // fields someone chose stay
+    expect(tracksRepsAfterRename("Back Squat", "Suitcase Carry", ["reps", "weight", "rpe"])).toBe(true);
+    expect(tracksRepsAfterRename("Back Squat", "Back Squat", ["reps", "weight"])).toBe(true);
+    expect(tracksRepsAfterRename(null, "Suitcase Carry", null)).toBe(false);
+    expect(read("components/logging/session-logger.tsx")).toContain("tracksReps: tracksRepsAfterRename(current.exerciseName, name, current.trackedFields)");
   });
 });

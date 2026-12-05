@@ -1,6 +1,6 @@
-import { DEFAULT_STEP, type LoadUnit } from "@/lib/load-rounding";
+import { DEFAULT_STEP, MICRO_STEP, type LoadUnit } from "@/lib/load-rounding";
 import { asSetType, countsForProgress } from "@/lib/set-types";
-import { consecutiveMisses, type PastSession } from "@/lib/progression-guards";
+import { daysBetween, sessionMissed, type PastSession } from "@/lib/progression-guards";
 import { repTargetRange, repTargetValue } from "@/lib/rep-target";
 import { lbToKg } from "@/lib/units";
 import { liftStoredFromInput } from "@/lib/lift-weight";
@@ -8,11 +8,14 @@ import { findCorrelatingEntry, findCorrelatingWeightSuggestion, resolveWeightSug
 
 // The default progression (Ron, Dec 4: "It needs to show the goal weight or goal reps instead of what we did last time"). An exercise with no progression rule of its own and no weight the
 // coach typed on the set follows a double progression from its last session at the same rep scheme (found the one same way as before: lib/set-suggestions.ts findCorrelatingEntry):
-//   * every working set hit the target reps (the top of a range, or the number): the weight goes up, +5 lb (2.5 kg) for an upper-body lift or +10 lb (5 kg) for a lower-body lift, rounded to a
-//     weight that can be loaded, and the goal reps go back to the bottom of the range;
+//   * every working set hit the target reps (the top of a range, or the number): the weight goes up, +5 lb (2.5 kg) for an upper-body lift or +10 lb (5 kg) for a lower-body lift, but never
+//     by more than about 10 percent of the last weight (at least one small step, 2.5 lb / 1.25 kg: an 8 lb fly goes to 10, a 10 lb curl to 12.5, a 50 lb lower lift to 55; 135 still goes
+//     to 140 and 225 to 235), rounded to a weight that can be loaded, and the goal reps go back to the bottom of the range (increasedLoad);
 //   * reps were missed: the same weight, and the goal is last time's reps + 1 on that set (never past the top of the range);
-//   * two sessions in a row under the bottom of the range at the same weight (lib/progression-guards.ts consecutiveMisses): about 10 percent lighter (never more than 15 percent: a light
-//     weight whose one step is more than that is held instead), and build back up. Only the sets at the missed weight drop;
+//   * two sessions in a row under the bottom of the range at the same weight, the second with no more reps than the first (missStreak: 205x6 then 205x7 is progress, so it holds with
+//     reps + 1; 205x6 then 205x6 or 205x5 is a second miss): about 10 percent lighter (never more than 15 percent: a light weight whose one step is more than that is held instead), and
+//     build back up. Only the sets at the missed weight drop;
+//   * last time was 21 or more days ago (a layoff): the same weight and the bottom of the range, no increase and no reset;
 //   * this set was done with no weight last time (bodyweight: 0 or blank): no weight goal, and an older session with a weight never stands in;
 //   * an exercise logged without reps (a carry, a timed hold, a distance): its last weight, no jump.
 // A weight the coach typed stays the weight; its reps goal comes from that weight against last time (heavier: the bottom of the range; the same or lighter: last reps + 1, never
@@ -28,6 +31,10 @@ export const DEFAULT_RESET_AFTER_MISSES = 2;
 export const DEFAULT_RESET_FACTOR = 0.9;
 // The most a reset ever takes off.
 export const DEFAULT_RESET_MAX_DROP = 0.15;
+// The most a jump ever adds, as a share of the last weight (about: the capped jump is rounded to a small step, and is never less than one).
+export const DEFAULT_MAX_JUMP = 0.1;
+// Last time this many days ago or more is a layoff: the weight is held.
+export const DEFAULT_LAYOFF_HOLD_DAYS = 21;
 
 // Ron's pattern taxonomy (lib/starter-ladders.ts) and the generic library's names (migration 0017: "Squat (Bilateral Knee-Dominant)", "Unilateral Hip-Dominant"): squat, hinge, lunge or
 // single-leg, knee- or hip-dominant, leg press, calf, hip thrust and a lower-body pattern are lower body; everything else (carries too) is upper body.
@@ -79,7 +86,8 @@ export interface GoalSet {
 export function defaultProgressionGoal(
   history: PastSet[],
   set: GoalSet,
-  opts: { lower: boolean; unit?: LoadUnit; step?: number }
+  // now: today, handed in by the caller (this function never reads the clock); without it there is no layoff rule
+  opts: { lower: boolean; unit?: LoadUnit; step?: number; now?: Date | null }
 ): DefaultGoal | null {
   if (!countsForDefault(set.setType)) return null;
   const range = repTargetRange(set.targetReps);
@@ -114,7 +122,10 @@ export function defaultProgressionGoal(
     .sort((a, b) => b.at.localeCompare(a.at))
     .map((s) => ({ sets: s.sets }));
 
-  // THE DECISION, in one place: reset, up or hold. The miss rule is missStreak(), the size of the jump is increasedLoad(), and matched.at is when last time was (a layoff rule would hold here).
+  // THE DECISION, in one place: layoff, reset, up or hold. The miss rule is missStreak() and the size of the jump is increasedLoad().
+  // A layoff (last time 21 or more days ago): the same weight and the bottom of the range, whatever happened then.
+  const daysSince = opts.now ? daysBetween(matched.at, opts.now) : null;
+  if (daysSince != null && daysSince >= DEFAULT_LAYOFF_HOLD_DAYS) return { weight: base, reps: range.low, last, status: "hold" };
   const hold: DefaultGoal = { weight: base, reps: Math.min(last.reps + 1, range.high), last, status: "hold" };
   // Reset: only the sets at the missed weight (the session's heaviest) drop; a lighter set follows its own reps below.
   const missedWeight = Math.max(...matched.sets.map((s) => s.weight));
@@ -124,7 +135,7 @@ export function defaultProgressionGoal(
   }
   // Up: every judged set of the session reached the top.
   if (matched.sets.every((s) => s.reps >= range.high)) {
-    return { weight: stored(increasedLoad(inUnit(base), opts.lower, unit, step)), reps: range.low, last, status: "up" };
+    return { weight: stored(increasedLoad(inUnit(base), opts.lower, unit, opts.step)), reps: range.low, last, status: "up" };
   }
   return hold;
 }
@@ -164,14 +175,38 @@ function lastWeightForSet(history: PastSet[], set: GoalSet): number | null {
   return lastSet && loaded(lastSet) ? (lastSet.weight as number) : null;
 }
 
-// How many sessions in a row count as missed (most recent first). The one place the miss rule lives.
-function missStreak(recentFirst: PastSession[], repRangeLow: number): number {
-  return consecutiveMisses(recentFirst, repRangeLow);
+// How many sessions in a row count as missed (most recent first). The one place the miss rule lives. The latest session is a miss when a set at its heaviest weight was under the bottom
+// of the range. The one before it makes that a second miss only when it was a miss at the same weight AND the reps at that weight did not go up since (205x6 then 205x7 is progress:
+// one miss; 205x6 then 205x6 or 205x5: two), and so on back.
+export function missStreak(recentFirst: PastSession[], repRangeLow: number): number {
+  const top = (s: PastSession) => {
+    const weight = Math.max(...s.sets.map((x) => x.weight));
+    return { weight, reps: s.sets.filter((x) => x.weight === weight).reduce((sum, x) => sum + x.reps, 0) };
+  };
+  if (!recentFirst[0] || recentFirst[0].sets.length === 0 || !sessionMissed(recentFirst[0], repRangeLow)) return 0;
+  let n = 1;
+  for (let i = 1; i < recentFirst.length; i++) {
+    const older = recentFirst[i];
+    if (older.sets.length === 0 || !sessionMissed(older, repRangeLow)) break;
+    const a = top(recentFirst[i - 1]);
+    const b = top(older);
+    if (b.weight !== a.weight || a.reps > b.reps) break;
+    n++;
+  }
+  return n;
 }
 
-// The weight after a session where every set hit, in the client's unit. The one place the size of the jump lives.
-function increasedLoad(from: number, lower: boolean, unit: LoadUnit, step: number): number {
-  return nextLoad(from, DEFAULT_INCREMENT[lower ? "lower" : "upper"][unit], step);
+// The weight after a session where every set hit, in the client's unit. The one place the size of the jump lives. The usual +5 lb upper / +10 lb lower (2.5 / 5 kg), but never more
+// than about 10 percent of the last weight: a smaller jump is that 10 percent to the nearest small step (2.5 lb / 1.25 kg), at least one. A jump smaller than the usual loadable step
+// (5 lb / 2.5 kg) lands on the small step, so a 10 lb dumbbell goes to 12.5 and not 15; when the client's equipment step is given and is bigger than the jump, it is one equipment step.
+export function increasedLoad(from: number, lower: boolean, unit: LoadUnit, equipmentStep?: number): number {
+  const full = DEFAULT_INCREMENT[lower ? "lower" : "upper"][unit];
+  const small = MICRO_STEP[unit];
+  const capped = Math.max(small, Math.round((from * DEFAULT_MAX_JUMP) / small + EPS) * small);
+  if (capped >= full - EPS) return nextLoad(from, full, equipmentStep ?? DEFAULT_STEP[unit]);
+  const grid = equipmentStep ?? (capped < DEFAULT_STEP[unit] - EPS ? small : DEFAULT_STEP[unit]);
+  if (grid > capped + EPS) return (Math.floor(from / grid + EPS) + 1) * grid;
+  return nextLoad(from, capped, grid);
 }
 
 const EPS = 1e-9;
@@ -247,7 +282,7 @@ export interface SetSuggestion {
 export function suggestForSet(
   history: PastSet[],
   set: SuggestionSet,
-  opts: { lower: boolean; ownRule?: boolean; unit?: LoadUnit; step?: number; tracksReps?: boolean }
+  opts: { lower: boolean; ownRule?: boolean; unit?: LoadUnit; step?: number; tracksReps?: boolean; now?: Date | null }
 ): SetSuggestion {
   // A warm-up, back-off or drop set never shows the working weight as its goal: only a weight the coach typed on it.
   if (!countsForDefault(set.setType)) return { weight: set.targetWeight ?? null, reps: null, last: null };

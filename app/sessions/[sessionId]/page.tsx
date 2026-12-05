@@ -380,7 +380,7 @@ export default async function SessionPage(
       }),
     })),
     (priorRows ?? []) as any[],
-    { unit: liftUnit, excludeSessionId: params.sessionId }
+    { unit: liftUnit, excludeSessionId: params.sessionId, now: new Date() }
   );
 
   const mediaByName = new Map<

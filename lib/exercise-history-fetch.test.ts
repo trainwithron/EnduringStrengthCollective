@@ -20,6 +20,6 @@ describe("historyFromRows (an exercise swapped in or added mid-workout)", () => 
   });
 
   it("no history: nothing to show", () => {
-    expect(historyFromRows([])).toEqual({ lastTime: null, volumeHistory: [] });
+    expect(historyFromRows([])).toEqual({ lastTime: null, lastWeight: null, volumeHistory: [] });
   });
 });

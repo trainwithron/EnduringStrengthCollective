@@ -2,7 +2,7 @@ import { repTargetValue } from "@/lib/rep-target";
 import { isLowerBody, suggestForSet, type PastSet, type SetSuggestion } from "@/lib/default-progression";
 import { progressionKey } from "@/lib/progressions";
 import type { LoadUnit } from "@/lib/load-rounding";
-import { defaultTrackedFieldsFor } from "@/lib/exercise-fields";
+import { defaultTrackedFieldsFor, trackedFieldsAfterRename } from "@/lib/exercise-fields";
 
 // The gray weight (and goal reps) a set shows before anything is typed: found in the athlete's real logged history (the most recent past set of the same exercise with the same target reps, or the
 // same reps and RPE/RIR), reconciled with an explicit target weight on the set, and moved on by the default progression when the exercise has no rule of its own (lib/default-progression.ts).
@@ -43,6 +43,13 @@ export function tracksReps(trackedFields: readonly string[] | null | undefined, 
   return (trackedFields ?? defaultTrackedFieldsFor(exerciseName)).includes("reps");
 }
 
+// The same for an exercise being swapped mid-workout, before its fields are saved under the new name: fields still the old name's default follow the new name (a squat swapped to a carry
+// stops tracking reps), fields someone chose stay.
+export function tracksRepsAfterRename(oldName: string | null | undefined, newName: string, trackedFields: readonly string[] | null | undefined): boolean {
+  const renamed = oldName != null && oldName !== newName && trackedFields ? trackedFieldsAfterRename(oldName, newName, trackedFields) : null;
+  return tracksReps(renamed ?? trackedFields, newName);
+}
+
 // A set marked unclear (set_logs.data_flag, e.g. weight and reps swapped in an import) is left out of the numbers until a coach counts it ("accepted") or fixes it.
 export function isUnclear(row: any): boolean {
   return row?.data_flag === "unclear";
@@ -55,12 +62,13 @@ export function fromFinishedWorkout(row: any): boolean {
 }
 
 // Which template each logged set was logged against is needed to recover that set's OWN target reps/RPE/RIR: one batched read for every distinct template exercise in the history.
+// now: today, handed in by every caller (nothing here reads the clock): last time 21 or more days ago is a layoff and the weight is held (lib/default-progression.ts).
 // excludeSessionId: the workout being logged now is not "last time" (a set done a minute ago must not move the next set's goal).
 export async function setSuggestionsFromHistory(
   supabase: any,
   exercises: SuggestionExercise[],
   priorRows: any[],
-  opts: { unit?: LoadUnit; excludeSessionId?: string | null } = {}
+  opts: { unit?: LoadUnit; excludeSessionId?: string | null; now?: Date | null } = {}
 ): Promise<Map<string, SetSuggestion>> {
   const rows = priorRows.filter((r) => fromFinishedWorkout(r) && !isUnclear(r) && (!opts.excludeSessionId || r.session_exercises?.session_id !== opts.excludeSessionId));
   const templateExerciseIds = Array.from(
@@ -109,7 +117,7 @@ export async function setSuggestionsFromHistory(
     const history = historyByExerciseName.get(ex.exerciseName) ?? [];
     const lower = isLowerBody(ex.exerciseName, ex.patternName);
     ex.sets.forEach((set, i) => {
-      const s = suggestForSet(history, { ...set, setOrder: set.setOrder ?? i }, { lower, ownRule: ex.ownRule, unit: opts.unit, tracksReps: ex.tracksReps });
+      const s = suggestForSet(history, { ...set, setOrder: set.setOrder ?? i }, { lower, ownRule: ex.ownRule, unit: opts.unit, tracksReps: ex.tracksReps, now: opts.now });
       if (s.weight != null || s.reps != null) suggestionBySetId.set(set.id, s);
     });
   }
@@ -121,7 +129,7 @@ export async function suggestedWeightsFromHistory(
   supabase: any,
   exercises: SuggestionExercise[],
   priorRows: any[],
-  opts: { unit?: LoadUnit; excludeSessionId?: string | null } = {}
+  opts: { unit?: LoadUnit; excludeSessionId?: string | null; now?: Date | null } = {}
 ): Promise<Map<string, number>> {
   const out = new Map<string, number>();
   for (const [id, s] of await setSuggestionsFromHistory(supabase, exercises, priorRows, opts)) if (s.weight != null) out.set(id, s.weight);

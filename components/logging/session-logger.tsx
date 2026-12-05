@@ -26,7 +26,7 @@ import type { DemoRow } from "@/lib/exercise-demo";
 import type { ReadForViewer } from "@/lib/read-content/for-viewer";
 import { ExerciseNameInput } from "@/components/coach/exercise-name-input";
 import { historyFromRows } from "@/lib/exercise-history-fetch";
-import { PRIOR_SETS_SELECT, setSuggestionsFromHistory, tracksReps } from "@/lib/suggested-weights";
+import { PRIOR_SETS_SELECT, setSuggestionsFromHistory, tracksRepsAfterRename } from "@/lib/suggested-weights";
 import { mergeSetPatch, withSwapSuggestion, type SetSuggestion } from "@/lib/default-progression";
 import { useLiftUnit } from "./lift-unit-context";
 import { afterSupersetSet, supersetLine, supersetPlaces } from "@/lib/supersets";
@@ -299,7 +299,8 @@ export function SessionLogger({
               exerciseName: name,
               patternName: current.patternName ?? null,
               ownRule: current.ownProgressionRule ?? false,
-              tracksReps: tracksReps(current.trackedFields, name),
+              // a swap: `current` is still the old exercise here, so its fields are read as they will be under the new name
+              tracksReps: tracksRepsAfterRename(current.exerciseName, name, current.trackedFields),
               sets: current.sets.map((s) => ({
                 id: s.id,
                 targetReps: s.targetRepsHint ?? s.targetReps ?? null,
@@ -313,7 +314,7 @@ export function SessionLogger({
             },
           ],
           priorRows,
-          { unit: liftUnit, excludeSessionId: sessionId }
+          { unit: liftUnit, excludeSessionId: sessionId, now: new Date() }
         ).catch(() => new Map<string, SetSuggestion>())
       : new Map<string, SetSuggestion>();
     updateExercise(exerciseId, (ex) =>
@@ -322,7 +323,7 @@ export function SessionLogger({
         : {
             ...ex,
             volumeHistory: history.volumeHistory,
-            sets: ex.sets.map((s) => withSwapSuggestion(s, suggestions.get(s.id), lastTime?.weight ?? null)),
+            sets: ex.sets.map((s) => withSwapSuggestion(s, suggestions.get(s.id), history.lastWeight)),
           }
     );
   }

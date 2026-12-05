@@ -297,7 +297,7 @@ export async function getWorkoutOverviewData(
       })),
     })),
     (priorSetsResult.data ?? []) as any[],
-    { unit: liftUnit, excludeSessionId: existingSessionRow?.id ?? null }
+    { unit: liftUnit, excludeSessionId: existingSessionRow?.id ?? null, now: new Date() }
   );
   const suggestedWeightBySetId = new Map<string, number | null>(Array.from(suggestionBySetId, ([id, s]) => [id, s.weight]));
 

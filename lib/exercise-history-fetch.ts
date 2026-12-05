@@ -5,10 +5,12 @@ import { computeVolumeHistory, type VolumeHistoryPoint } from "@/lib/exercise-vo
 // "Last time" and the volume sparkline under its new name, from this person's other completed sessions. The same rows the workout page reads on load (app/sessions/[sessionId]/page.tsx).
 export interface ExerciseHistory {
   lastTime: { weight: number; reps: number } | null;
+  // the weight of the newest logged set, for a grey suggestion when nothing better exists: null when that set had no weight (bodyweight), so an older weighted session never stands in
+  lastWeight: number | null;
   volumeHistory: VolumeHistoryPoint[];
 }
 
-export const EMPTY_HISTORY: ExerciseHistory = { lastTime: null, volumeHistory: [] };
+export const EMPTY_HISTORY: ExerciseHistory = { lastTime: null, lastWeight: null, volumeHistory: [] };
 
 export async function fetchExerciseHistory(
   supabase: SupabaseClient,
@@ -42,6 +44,7 @@ export function historyFromRows(
   const last = rows.find((r) => r.weight != null && r.reps != null);
   return {
     lastTime: last ? { weight: last.weight as number, reps: last.reps as number } : null,
+    lastWeight: rows[0]?.weight != null && rows[0].weight > 0 ? rows[0].weight : null,
     volumeHistory: computeVolumeHistory(
       rows.map((r) => ({ sessionId: r.session_exercises.session_id, completedAt: r.completed_at, weight: r.weight, reps: r.reps }))
     ),

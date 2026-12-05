@@ -88,7 +88,7 @@ export async function GET(request: Request) {
         .map((s) => ({ id: s.id, targetReps: s.target_reps, targetRpe: s.target_rpe, targetRir: s.target_rir, targetWeight: s.target_weight, targetPctMax: s.target_pct_max, setOrder: s.set_order, setType: s.set_type })),
     })),
     (historyResult.data ?? []) as any[],
-    { unit }
+    { unit, now: new Date() }
   );
   // the client's unit too: the builder shows a kilogram client's suggestion in kilograms (lib/day-logged.ts suggestionText)
   return NextResponse.json({ logged: {}, suggestions: Object.fromEntries(suggestionMap), unit });
