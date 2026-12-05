@@ -426,15 +426,29 @@ const MENTION_WORDS: [RegExp, string[]][] = [
   [/\b(?:celiacs?|coeliacs?|gf)\b/, ["wheat or gluten"]],
   // "nut free", "no nuts": both nut groups (the safe side)
   [/\bnuts?\b/, ["peanut", "tree nut"]],
+  // shorthand (Assistant review of c1ce14b9, L1): "DF" next to "free", "diet", "only" or "GF" ("GF/DF", "DF diet"); "PB", "PB&J", "pbj"
+  [/\bdf(?=\s+(?:free|diet|only|gf)\b)|(?<=\b(?:gf|free|diet)\s+(?:(?:and|or)\s+)?)df\b/, ["dairy"]],
+  [/\bpbj?\b|\bpb\s+j\b/, ["peanut"]],
   [/\bsea ?foods?\b/, ["fish", "shellfish"]],
 ];
 export function allergenMentions(text: string | null | undefined): string[] {
-  const t = (text ?? "").toLowerCase().replace(/[‘’`]/g, "'").replace(/-/g, " ").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+  // dotted initials join up first ("G.F." -> "gf", "D.F." -> "df")
+  const t = (text ?? "")
+    .toLowerCase()
+    .replace(/\b([a-z])\.\s?([a-z])\b\.?/g, "$1$2")
+    .replace(/[‘’`]/g, "'")
+    .replace(/-/g, " ")
+    .replace(/[^a-z0-9' ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   if (!t) return [];
   const keys = new Set<string>(groupsNamed(t));
   for (const [re, ks] of MENTION_WORDS) if (re.test(t)) ks.forEach((k) => keys.add(k));
   return ALLERGEN_KEYS.filter((k) => keys.has(k));
 }
+// The note's allergen groups to keep out of a build: every one it mentions, except those the coach answered "No, it's fine" for this note (`fine`). The week planner's form
+// and its server both use it, so a request that carries the note keeps its allergens out even if the form's own list never reached it (fail closed).
+export const noteAllergens = (notes: string | null | undefined, fine: readonly string[] = []): string[] => allergenMentions(notes).filter((k) => !fine.includes(k));
 
 const uniq = (xs: string[]) => [...new Set(xs.map((x) => x.trim()).filter(Boolean))];
 

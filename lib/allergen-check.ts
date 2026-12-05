@@ -782,6 +782,17 @@ function looseTerms(item: string): { label: string; key: AllergenKey | null; ter
   return key ? { label: raw, key, terms: ALLERGEN_TERMS[key] } : groupEntry(raw) ?? { label: raw, key: null, terms: [raw] };
 }
 
+// The allergen GROUPS checkLines really keeps out for these rules: an allergy that is a group or its alias ("egg", "lactose", "other: gluten"), and an intolerance that is
+// one ("lactose", "gluten"). A single food ("other: salmon", an intolerance "almond milk") keeps out only that food, never its group.
+export function enforcedGroupsOf(rules: Pick<FoodRules, "allergies" | "intolerances">): Set<AllergenKey> {
+  const keys = allergyKeysOf(rules.allergies);
+  for (const i of rules.intolerances ?? []) {
+    const k = looseTerms(i)?.key;
+    if (k) keys.add(k);
+  }
+  return keys;
+}
+
 export type DietType = "omnivore" | "vegetarian" | "vegan" | "pescatarian" | "carnivore" | "keto" | "paleo";
 
 export interface FoodRules {

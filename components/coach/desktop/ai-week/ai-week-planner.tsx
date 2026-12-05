@@ -23,7 +23,7 @@ import { TemplatePicker, type TemplateList } from "./template-picker";
 import { cyclingOn, DEFAULT_COOK_DAYS, WeekForm, type WeekFormValues } from "./week-form";
 import { WeekReview, type MealSelection, type WeekBusy } from "./week-review";
 import { slotRowId, weekStartFor, weekTargetsFor } from "./view";
-import { addAllergyTo, buildAllergies, coveredGroups, type PrefsTable } from "./note-mentions";
+import { addAllergyTo, buildAllergies, coveredGroups, fineFor, type PrefsTable } from "./note-mentions";
 
 // Training days when the client has no program with set days: four, spread through the week.
 export const DEFAULT_TRAINING_DAYS: Weekday[] = [1, 2, 4, 5];
@@ -205,6 +205,7 @@ export function AiWeekPlanner({
       dislikes: [...prefs.dislikes, ...v.extraAvoid],
       likes: v.likes,
       notes: v.notes,
+      noteFine: fineFor(v.notes, v.dismissedMentions),
       style: v.style,
       simpleAndCheap: v.simpleAndCheap,
       useMyRecipesFirst: v.useMyRecipesFirst,
