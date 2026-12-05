@@ -145,6 +145,19 @@ describe("a build", () => {
     const r2 = await egg(["egg", "fish"]);
     expect((r2.result as { draft: WeekDraft }).draft.input.noteFine).toEqual(["egg", "fish"]);
   });
+  // Commander, Dec 4: the server-added note allergens are NAMED to the model too (the checks enforce them either way), so it designs around them from the start
+  it("the note's allergens are named in the design prompt as allergies; one answered No for this note is not", async () => {
+    h.callClaude.mockRejectedValue(new Error("the model answered nothing useful"));
+    await runMealWeekAction(coachDb({ data: { allergies: [], dislikes: [], intolerances: [], diet_type: null } }), COACH, {
+      action: "build",
+      input: { ...INPUT, notes: "Eggs give her hives. Loves tuna.", noteFine: ["fish"] },
+    } as unknown as MealWeekRequest);
+    const sent = h.callClaude.mock.calls[0][0] as { userText: string };
+    const line = sent.userText.split("\n").find((l) => l.startsWith("Allergies (a hard rule"));
+    expect(line).toBeDefined();
+    expect(line).toMatch(/\begg\b/);
+    expect(line).not.toMatch(/\bfish\b/);
+  });
 
   it("the coach's limit reached at the model: the gate's own message, and the free use given back (no call made)", async () => {
     h.callClaude.mockRejectedValue(new AiRateLimitedError("budget_out", undefined, "You've used this month's AI."));
