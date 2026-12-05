@@ -73,6 +73,9 @@ export function dayCost(t: Totals, target: DayTarget): number {
 // The fit aims inside these, so rounding every line to the gram it is printed in never tips a day past 5% (or its carbs and fat past 15%).
 const FIT_HARD = DAY_TOLERANCE - 0.005;
 const FIT_SOFT = MACRO_GOAL - 0.005;
+// Inside the rule the fit keeps going toward the target itself (Dec 4 walk-through, W8: every day of a live week stopped 4-5% UNDER its calories, at the edge of the
+// rule, never over): calories and protein within about 2% where the portions allow, before the portions are evened out.
+export const FIT_CENTRE = 0.02;
 
 // How uneven a day's portions are: the gap between its largest and smallest portion, then how far they are from as designed (x1). Portions that cannot move are left out.
 function unevenness(meals: ScalableMeal[], scales: number[]): number {
@@ -86,12 +89,14 @@ function unevenness(meals: ScalableMeal[], scales: number[]): number {
 // 1. calories and protein past 5%, and a keto day's carbs past its ceiling (the rule): any miss here is worse than any carbs-and-fat gain;
 // 2. calories and protein past their aim (half a point inside 5%, so printing the lines in whole grams never tips the day over);
 // 3. carbs and fat past their aim, only among fits equal on 1 and 2;
-// 4. even portions: close to each other and to x1 (no x0.7 next to x1.8 when the day lands without it);
-// 5. everything a little closer still.
+// 4. calories and protein past their centre (2%): a day inside the rule keeps moving toward the target itself, so days centre on it instead of stopping at the edge
+//    (Dec 4 walk-through, W8);
+// 5. even portions: close to each other and to x1 (no x0.7 next to x1.8 when the day lands without it);
+// 6. everything a little closer still.
 export function fitKey(meals: ScalableMeal[], scales: number[], target: DayTarget): number[] {
   const m = dayMisses(totals(meals, scales), target);
   const q = (x: number) => Math.round(x * 1e6) / 1e6;
-  return [q(Math.max(0, m.hard - DAY_TOLERANCE) + m.over), q(Math.max(0, m.hard - FIT_HARD)), q(Math.max(0, m.soft - FIT_SOFT)), q(unevenness(meals, scales)), q(m.soft + 0.5 * m.hard)];
+  return [q(Math.max(0, m.hard - DAY_TOLERANCE) + m.over), q(Math.max(0, m.hard - FIT_HARD)), q(Math.max(0, m.soft - FIT_SOFT)), q(Math.max(0, m.hard - FIT_CENTRE)), q(unevenness(meals, scales)), q(m.soft + 0.5 * m.hard)];
 }
 export const keyLess = (a: number[], b: number[]): boolean => {
   for (let k = 0; k < a.length; k++) if (Math.abs(a[k] - b[k]) > 1e-9) return a[k] < b[k];

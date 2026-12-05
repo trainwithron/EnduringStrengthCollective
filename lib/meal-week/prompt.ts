@@ -72,7 +72,13 @@ ${MEAL_RULES}
 ${LINE_RULES}${glutenFree ? `\n${GLUTEN_FREE_PROMPT_RULE}` : ""}`;
 }
 
-const slotLine = (s: MealSpec) => `- slot id "${s.id}" (${s.slot}): ${s.proteinTarget}g protein, ${s.carbsTarget}g carbs, ${s.fatTarget}g fat`;
+// Each slot's SIZE is said in calories as well as grams (Dec 4 walk-through, W6: the model wrote a 289-calorie "Apple with Peanut Butter" for a lunch slot of about 800,
+// which was thrown away and replaced from the library).
+export const slotCalories = (s: Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget">): number => Math.round((s.proteinTarget * 4 + s.carbsTarget * 4 + s.fatTarget * 9) / 10) * 10;
+const slotLine = (s: MealSpec) => `- slot id "${s.id}" (${s.slot}): about ${slotCalories(s)} calories, ${s.proteinTarget}g protein, ${s.carbsTarget}g carbs, ${s.fatTarget}g fat`;
+// What the sizes mean (W6), and a day's main meals kept about even (W9: a 1,056-calorie dinner next to a 545-calorie lunch).
+export const SLOT_SIZE_LINE =
+  "Size: design every meal AT its slot's calories and protein. That is the plate's rough size (estimate it, never add anything up). A breakfast, lunch or dinner is a FULL PLATE of its slot's size, never a snack-size meal (an apple with peanut butter or turkey roll-ups is a snack, not a lunch or dinner). The main meals of a day are about the same size: none more than about 1.5 times another, unless the coach's note asks for a different split. Only a snack slot gets a snack.";
 
 // Free text from the coach: letters, digits and simple punctuation only, and kept short, so a typed instruction cannot steer the model off its job.
 export const cleanCoachText = (s: string, max = 400): string => s.replace(/[^A-Za-z0-9 ,.'&()/%-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
@@ -177,9 +183,10 @@ function targetLines(ctx: WeekPromptContext): string[] {
     lines.push(
       "Carb cycling: training and rest days need DIFFERENT lunches and dinners: carb-dense ones (rice, potatoes, pasta, bread, fruit) only on training days, lower-carb, higher-fat ones only on rest days."
     );
+    lines.push(SLOT_SIZE_LINE);
     return lines;
   }
-  return ["Meal slots, every day:", ...ctx.specs.map(slotLine)];
+  return ["Meal slots, every day:", ...ctx.specs.map(slotLine), SLOT_SIZE_LINE];
 }
 
 const HIGH_CARBS_G = 300;
@@ -277,7 +284,7 @@ export function mealsUserText(asks: MealAsk[], ctx: Pick<WeekPromptContext, "inp
     "Meals to write:",
     ...asks.map(
       (a) =>
-        `- key "${a.key}" (${a.spec.slot}): ${a.spec.proteinTarget}g protein, ${a.spec.carbsTarget}g carbs, ${a.spec.fatTarget}g fat. ${cleanCoachText(a.ask, 300)}${
+        `- key "${a.key}" (${a.spec.slot}): about ${slotCalories(a.spec)} calories (${a.spec.slot === "snack" ? "a snack" : "a full plate, not a snack"}), ${a.spec.proteinTarget}g protein, ${a.spec.carbsTarget}g carbs, ${a.spec.fatTarget}g fat. ${cleanCoachText(a.ask, 300)}${
           a.current ? ` Current meal "${cleanCoachText(a.current.name, 80)}": ${a.current.ingredients.map((x) => cleanCoachText(x, 80)).join(" | ")}` : ""
         }`
     ),

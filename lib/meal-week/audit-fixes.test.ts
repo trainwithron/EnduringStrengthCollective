@@ -191,7 +191,8 @@ describe("H1: carbs and fat are fitted, keto has a ceiling, carb cycling designs
     expect(text).toContain("TRAINING days (Mon, Wed, Fri), meal slots:");
     expect(text).toContain("REST days (Sun, Tue, Thu, Sat), meal slots:");
     expect(text).toContain("Carb cycling: training and rest days need DIFFERENT lunches and dinners");
-    expect(text).not.toMatch(/calories/);
+    // (W6: each slot line now says its size in calories, once; still no day totals)
+    expect(text).not.toMatch(/Each day:|a day in all|calories a day/);
     // the training days' slots carry more carbs than the rest days'
     const slotsOf = (head: string) => {
       const after = text.split(head)[1].split(/\r?\n/).slice(1);

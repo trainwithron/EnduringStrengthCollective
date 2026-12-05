@@ -5,7 +5,7 @@ import { dayMisses, fitDay } from "./portions";
 import { MAX_SCALE } from "./scale";
 import { checkRawMeals, nameProblem, plainStateLine } from "./check";
 import { cookStepOf, prepPartsOf, roleOf, withCookedVeg } from "./prep";
-import { BREAKFAST_IDEAS, PORTIONS_LINE, ideasFor, mealsSystemPrompt, parseWeekAnswer, shortFlavour, weekSystemPrompt, weekUserText } from "./prompt";
+import { BREAKFAST_IDEAS, PORTIONS_LINE, SLOT_SIZE_LINE, ideasFor, mealsSystemPrompt, parseWeekAnswer, shortFlavour, weekSystemPrompt, weekUserText } from "./prompt";
 import { dayGroupsOf, designSpecs, weekDayPlans } from "./days";
 import type { WeekBuildInput, WeekDay, WeekMeal } from "./types";
 
@@ -117,9 +117,14 @@ describe("N2: the model estimates portions and never works the sums out", () => 
     }
     expect(weekSystemPrompt(false)).toContain(PORTIONS_LINE);
   });
-  it("each slot's protein, carbs and fat are stated once: no calories and no day totals", () => {
+  // (Dec 4 walk-through, W6: each slot's SIZE in calories is now stated, once, on its own slot line, with a line saying it is a rough size; still no day totals.)
+  it("each slot's size, protein, carbs and fat are stated once: no day totals, nothing to add up", () => {
     const text = weekUserText({ input: INPUT, specs: designSpecs(weekDayPlans(INPUT)), dayGroups: dayGroupsOf(weekDayPlans(INPUT)), seed: "wk1", rules: null, youth: false, coachMeals: [], locked: [] });
-    expect(text).not.toMatch(/calories/);
+    const slotLines = text.split(/\n/).filter((l) => l.startsWith("- slot id"));
+    for (const l of slotLines) expect(l.match(/calories/g)).toHaveLength(1);
+    // nowhere else but the one size line; no day total
+    expect(text.split(/\n/).filter((l) => /calories/.test(l) && !l.startsWith("- slot id"))).toEqual([SLOT_SIZE_LINE]);
+    expect(SLOT_SIZE_LINE).toMatch(/estimate it, never add anything up/);
     expect(text).not.toMatch(/Each day:/);
     expect(text.match(/- slot id "/g)?.length).toBe(designSpecs(weekDayPlans(INPUT)).length);
     // three breakfast ideas and three snack ideas
