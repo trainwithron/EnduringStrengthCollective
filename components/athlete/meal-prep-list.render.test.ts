@@ -92,16 +92,23 @@ describe("the prep list", () => {
     expect(src).not.toContain("fetch(");
   });
 
-  it("portions are counted box by box, even when two numbered meals share a day label", () => {
+  // Dec 4 shopping audit, finding 3: this test used to count the pack lines whose text ends with the food's name (and gave two numbered meals one shared "Mon Meal" label,
+  // which the engine no longer does: it numbers them). Counting by text made a "sweet potato" box a portion of "potato"; the cook line's own covers are the portions.
+  it("portions are the meals the cook line covers, never read from the pack lines' text", () => {
     const day: PrepTask[] = [
-      { cookDay: 0, kind: "cook", text: "Chicken breast, 330 g raw.", grams: 330, covers: ["Mon Meal"] },
-      { cookDay: 0, kind: "pack", text: "1 meal box: chicken breast + white rice", covers: ["Mon Meal"] },
-      { cookDay: 0, kind: "pack", text: "1 meal box: taco chicken breast", covers: ["Mon Meal"] },
-      { cookDay: 0, kind: "pack", text: "1 meal box: salmon", covers: ["Mon Meal"] },
+      { cookDay: 0, kind: "cook", text: "Chicken breast, 330 g raw.", grams: 330, covers: ["Mon Meal 1", "Mon Meal 2"] },
+      { cookDay: 0, kind: "cook", text: "Potato, 280 g raw.", grams: 280, covers: ["Mon Dinner"] },
+      { cookDay: 0, kind: "pack", text: "1 meal box: chicken breast + white rice", covers: ["Mon Meal 1"] },
+      { cookDay: 0, kind: "pack", text: "1 meal box: taco chicken breast", covers: ["Mon Meal 2"] },
+      { cookDay: 0, kind: "pack", text: "1 dinner box: salmon + 150 g potato", covers: ["Mon Dinner"] },
+      { cookDay: 0, kind: "pack", text: "2 dinner boxes: turkey + 200 g sweet potato", covers: ["Tue Dinner", "Wed Dinner"] },
     ];
-    expect(portionsFor(day[0], day)).toBe(2);
-    expect(prepTaskText(day[0], "kg", portionsFor(day[0], day))).toBe("Chicken breast, 330 g raw. Makes 2 portions.");
-    expect(portionsFor({ cookDay: 0, kind: "cook", text: "Quinoa, 200 g dry." }, day)).toBeNull();
+    expect(portionsFor(day[0])).toBe(2);
+    expect(prepTaskText(day[0], "kg", portionsFor(day[0]))).toBe("Chicken breast, 330 g raw. Makes 2 portions.");
+    // one potato dinner: the two sweet potato boxes are not portions of it
+    expect(portionsFor(day[1])).toBe(1);
+    expect(portionsFor({ kind: "cook" })).toBeNull();
+    expect(portionsFor(day[2])).toBeNull();
   });
 
   it("a batch to cook says how many portions it makes, unless its line already does", () => {
