@@ -9,6 +9,8 @@ import type { MealSlot } from "@/lib/meal-engine";
 import { weekCapOf } from "./caps";
 import type { PrepInfo, WeekOption } from "./types";
 import { foodNameOf, freshItemsOf } from "./fresh";
+// (prep.ts also imports this file, for slotOption; each side only calls the other inside functions)
+import { libraryPrepPartsOf } from "./prep";
 
 // How far a day may move one meal's portions (a meal is designed for the week's average day).
 export const MIN_SCALE = 0.7;
@@ -161,8 +163,8 @@ export function isScalable(o: WeekOption): boolean {
   return ok;
 }
 
-// The prep parts at the new portion: the batch grams by the ratio of their own line, and the fresh add-ons read again from the scaled lines (so "½ cup black beans" follows the
-// portion of the day).
+// An AI meal's prep parts at the new portion: the batch grams by the ratio of their own line (every line has one: 1 when the day left it as designed), and the fresh add-ons
+// read again from the scaled lines (so "½ cup black beans" follows the portion of the day).
 function scaledPrep(prep: PrepInfo | undefined, ingredients: string[], ratioByLabel: Map<string, number>, factor: number): PrepInfo | undefined {
   if (!prep) return prep;
   const batch = prep.batch.map((b) => ({ ...b, grams: roundGrams(b.grams * (ratioByLabel.get(b.name.toLowerCase()) ?? factor)) }));
@@ -181,17 +183,14 @@ export function scaleOption(o: WeekOption, factor: number, lineScales?: number[]
   if (o.lines && o.lines.length > 0) {
     const scaled = scaleChoice(choiceFromOption(o), factor);
     if (!scaled) return o;
-    const ratioByLabel = new Map<string, number>();
-    o.lines.forEach((l, i) => {
-      const after = scaled.choice.lines?.[i];
-      if (after && l.qty && after.qty) ratioByLabel.set((l.label ?? l.name).toLowerCase(), after.qty / l.qty);
-    });
     return {
       ...o,
       ingredients: scaled.choice.ingredients,
       lines: scaled.choice.lines,
       macros: scaled.choice.macros,
-      prep: scaledPrep(o.prep, scaled.choice.ingredients, ratioByLabel, factor),
+      // the prep parts are read again from the scaled lines, exactly as when the meal joined the week (Dec 4 shopping audit: matching the printed ingredients to the batch by
+      // name told the client to add rice that was already in the box, and printed the preparation paragraph as an add-on)
+      prep: o.prep ? { ...o.prep, ...libraryPrepPartsOf(scaled.choice.lines ?? [], o.prep.week?.style ?? "prep") } : o.prep,
     };
   }
   return o;
@@ -205,6 +204,13 @@ function scaleAiOption(o: WeekOption, factor: number, lineScales?: number[]): We
   const ratioByLabel = new Map<string, number>();
   const aiLines = o.aiLines!.map((l, i) => {
     const f = lineScales?.[i] ?? factor;
+    // by the printed label and by the food name the batch uses ("Potato (raw): 150g" is the batch's "Potato"), so each batch part follows its own line's scale. A line
+    // that stays as designed has ratio 1 (Dec 4 shopping audit: it had none, so its batch part took the whole meal's factor: 340 g of rice for 320 g of meals)
+    const note = (ratio: number) => {
+      ratioByLabel.set(labelOf(l.rawLine), ratio);
+      ratioByLabel.set(foodNameOf(l.rawLine).toLowerCase(), ratio);
+    };
+    note(1);
     // a line at its designed size stays exactly as designed
     if (l.grams === null || l.grams <= 0 || Math.abs(f - 1) < 1e-9) return l;
     const grams = roundGrams(l.grams * f);
@@ -212,9 +218,7 @@ function scaleAiOption(o: WeekOption, factor: number, lineScales?: number[]): We
     // an amount that cannot be rewritten safely stays as it is (and its macros with it)
     if (rawLine === null) return l;
     const r = grams / l.grams;
-    // by the printed label and by the food name the batch uses ("Potato (raw): 150g" is the batch's "Potato"), so each batch part follows its own line's scale
-    ratioByLabel.set(labelOf(l.rawLine), r);
-    ratioByLabel.set(foodNameOf(l.rawLine).toLowerCase(), r);
+    note(r);
     const s = (n: number | null) => (n === null ? null : n * r);
     return { ...l, rawLine, grams, proteinG: s(l.proteinG), carbsG: s(l.carbsG), fatG: s(l.fatG) };
   });
