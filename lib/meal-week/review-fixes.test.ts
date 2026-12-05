@@ -121,6 +121,11 @@ describe("B: amounts on the client's screens", () => {
     const p = prep([comp("93% Lean Ground Turkey", 150, "raw"), comp("White Rice", 60, "dry"), comp("Russet Potato", 150, "raw")], { week: { ...WEEK, cookDays: [3] } });
     expect(prepSummariesFor(["2026-12-10", "2026-12-11", "2026-12-12"].map((d) => lunchDay(d, p)))).toEqual({ 3: "Ground turkey, rice and potatoes for Thu–Sat" });
   });
+  // Dec 4, live: "Chicken, flank steak, brown rice, quinoa and sweet potato (roasted) for Wed–Sat"
+  it("the Next prep line names a food without its state label, like the other prep lines", () => {
+    const p = prep([comp("Chicken Breast (grilled)", 150, "cooked"), comp("Flank Steak (cooked)", 150, "cooked"), comp("Brown Rice", 60, "dry"), comp("Sweet Potato (roasted)", 200, "cooked")], { week: { ...WEEK, cookDays: [3] } });
+    expect(prepSummariesFor(["2026-12-10", "2026-12-11", "2026-12-12"].map((d) => lunchDay(d, p)))).toEqual({ 3: "Chicken, flank steak, brown rice and sweet potatoes for Thu–Sat" });
+  });
 });
 
 describe("C: recheckOption reads the printed text as well as the lines", () => {

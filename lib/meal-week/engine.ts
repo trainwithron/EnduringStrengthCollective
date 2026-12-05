@@ -13,7 +13,7 @@ import type { MealCheck, MealWeekProgress, SavedRecipeChoice, SavedWeekDay, Week
 import { WEEKDAY_SHORT } from "./types";
 import { dayGroupsOf, designSpecs, specKcal, targetsProblem, WEEKDAYS, weekDayPlans, weekdayOf, type DayPlan } from "./days";
 import { baseLabel, baseLabels, FEWER_MEALS_LINE, mealsSystemPrompt, mealsUserText, parseMeals, parseWeekAnswer, weekSystemPrompt, weekUserText, WeekShapeError, type MealAsk, type RawWeekAnswer, type RawWeekMeal } from "./prompt";
-import { checkRawMeals, dayProteinProblems, isKeto, recheckOption, varietyProblems, weekCapProblem, youthNamed, type CheckOutcome, type Verify } from "./check";
+import { checkRawMeals, dayProteinProblems, isKeto, proteinNamedOption, recheckOption, varietyProblems, weekCapProblem, youthNamed, type CheckOutcome, type Verify } from "./check";
 import { DAY_TOLERANCE, dayCost, dayMisses, fitDay, fitKey, KETO_CARB_MARGIN_G, keyLess, MACRO_GOAL, type DayFit, type DayTarget, type ScalableMeal } from "./portions";
 import { isScalable, lineMaxScaleOf, lineScalesOf, MAX_SCALE, maxScaleOf, MIN_SCALE, optionTotals, partsOf, scaleOption, shownMacros, slotOption, STRETCH_SCALE } from "./scale";
 import { foodNameOf, libraryPrepPartsOf, prepTasksFor, roleOf } from "./prep";
@@ -60,6 +60,9 @@ const defaultId = () => `w${Date.now().toString(36)}${Math.random().toString(36)
 // ahead: prep.ts libraryPrepPartsOf, the same reading a day's scaled portion gets in scale.ts).
 export function libraryWeekOption(o: WeekOption, week: WeekPrepSettings, mealKey: string): WeekOption {
   const parts = libraryPrepPartsOf(o.lines ?? [], week.style);
+  // its name names the protein its lines have (a recipe whose protein was changed and its title left: check.ts proteinNamed)
+  // (a coach's own recipe keeps the title the coach gave it)
+  if (o.source !== "coach") o = proteinNamedOption(o);
   return { ...o, prep: { mealKey, cookDay: week.cookDays[0] ?? 0, batch: parts.batch, fresh: parts.fresh, week } };
 }
 

@@ -209,3 +209,30 @@ describe("W6 + W9: the prompt says the size of each slot, a main meal is a full 
     expect(slotCalories({ proteinTarget: 60, carbsTarget: 83, fatTarget: 25 })).toBe(800);
   });
 });
+
+// Dec 4, live (lib/meal-week/name-check.test.ts has the rule): through the whole build, the mis-named meal is renamed with NO extra model call, and a rewrite is renamed too.
+describe("a model meal whose name names another protein is renamed, not sent back to the model", () => {
+  const named = (name: string) =>
+    JSON.stringify({
+      bases: { proteins: ["chicken breast", "ground turkey"], carbs: ["sweet potato", "jasmine rice"] },
+      flavours: ["lemon-herb", "taco", "herb"],
+      meals: [M.B1, M.L1, { ...M.D1, name }, M.D2],
+      days: Object.fromEntries(DAYS.map((d, i) => [d, { "1": "B1", "2": "L1", "3": i % 2 === 0 ? "D1" : "D2" }])),
+    });
+  it("the build: one model call, the meal kept with a name from its lines", async () => {
+    const { d, asked } = deps([named("80/20 Beef & Rice Bowl")]);
+    const r = await buildWeek(INPUT, d);
+    expect(asked).toHaveLength(1);
+    expect(r.draft.meals.D1.options[0].recipeName).toBe("Ground Turkey & Jasmine Rice Bowl");
+    expect(r.draft.meals.D1.check).toMatchObject({ rewritten: false, fallback: false });
+    expect(r.draft.meals.D1.options[0].ingredients.join(" ")).toMatch(/Ground Turkey/);
+    // a right name is untouched
+    expect(r.draft.meals.L1.options[0].recipeName).toBe("Lemon-Herb Chicken & Sweet Potato");
+  });
+  it("a name of salmon on a turkey meal is renamed the same way", async () => {
+    const { d, asked } = deps([named("Salmon Rice Bowl")]);
+    const r = await buildWeek(INPUT, d);
+    expect(asked).toHaveLength(1);
+    expect(r.draft.meals.D1.options[0].recipeName).toBe("Ground Turkey & Jasmine Rice Bowl");
+  });
+});

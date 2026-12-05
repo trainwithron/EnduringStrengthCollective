@@ -14,7 +14,7 @@ import type { MealLine } from "@/lib/meal-line";
 import type { MealCheck, PrepInfo, WeekOption, WeekPrepSettings } from "./types";
 import { flavourLabel, type RawWeekMeal } from "./prompt";
 import { specKcal } from "./days";
-import { prepPartsOf, withCookedVeg } from "./prep";
+import { prepPartsOf, roleOf, withCookedVeg } from "./prep";
 import { weekCapProblem } from "./caps";
 export { WEEK_CAPS, weekCapOf, weekCapProblem } from "./caps";
 import { foodNameOf } from "./fresh";
@@ -122,6 +122,67 @@ const NAME_FOODS: [RegExp, RegExp][] = [
   [/\btortillas?\b/i, /tortilla|wrap|lavash/],
   [/\btoast\b/i, /bread|toast|bagel|english muffin|sourdough|brioche|\brye\b/],
 ];
+
+// ---- the name's protein is the meal's protein (Dec 4, live: a dinner saved as "80/20 Beef & Cabbage Bowl" was flank steak, rice and cabbage) ------------------------------
+// The model wrote the name for one protein and the lines for the week's base protein, and the name check above let it through ("beef" was satisfied by any steak, and
+// nothing read "80/20"). A name whose protein no line has is not worth a model call: the meal is RENAMED from what it is made of (proteinNamed). Stricter than NAME_FOODS:
+// a ground-meat word in the name ("80/20", "ground", "90/10") needs a ground-meat line; a cut of beef is not ground beef.
+const GROUND_IN_NAME = /\b(?:\d{2}\/\d{1,2}|ground|minced?)\b/i;
+const GROUND_IN_LINE = /\bground\b|\bminced?\b|\b\d{2}\/\d{1,2}\b|\d{2}% lean|burgers?|patt(?:y|ies)|meatballs?|sausage|crumbles/i;
+// [the protein in the name, what a line may give it by, what before the word makes it something else ("tuna steak", "green beans")]
+const NAME_PROTEINS: [RegExp, RegExp, RegExp?][] = [
+  [/\bbeef\b/i, /beef|steak|sirloin|flank|brisket|chuck|ribeye|rib eye|short rib|roast/],
+  [/\bsteaks?\b/i, /steak|sirloin|flank|ribeye|rib eye|strip|filet|tri[- ]tip|beef/, /\b(?:tuna|salmon|swordfish|halibut|cauliflower|tofu|portobello|mushroom|cabbage|ham|pork|turkey|chicken)\s+$/i],
+  [/\bchicken\b/i, /chicken/],
+  [/\bturkey\b/i, /turkey/],
+  [/\bpork\b/i, /pork|ham|bacon|carnitas|chorizo/],
+  [/\blamb\b/i, /lamb/],
+  [/\bsalmon\b/i, /salmon|lox/],
+  [/\btuna\b/i, /tuna/],
+  [/\b(?:shrimp|prawns?)\b/i, /shrimp|prawn/],
+  [/\bcod\b/i, /\bcod\b/],
+  [/\bwhite ?fish\b/i, /\bcod\b|tilapia|halibut|haddock|pollock|whiting|sole|flounder|bass|snapper|mahi|fish/],
+  [/\btofu\b/i, /tofu/],
+  [/\btempeh\b/i, /tempeh/],
+  [/\beggs?\b/i, /\begg/],
+  [/\blentils?\b/i, /lentil/],
+  [/\bbeans?\b/i, /\bbeans?\b|edamame/, /\b(?:green|string|snap|wax|french)\s+$/i],
+];
+// The protein word in the name that no line backs (or the ground-meat word with no ground-meat line), or null. A name that names no protein is null.
+export function nameProteinMismatch(name: string, lines: string[]): string | null {
+  const whole = lines.map((l) => l.replace(/<[^>]+>/g, "").toLowerCase());
+  const foods = lines.map(lineFood);
+  const ground = GROUND_IN_NAME.exec(name);
+  if (ground && !whole.some((l) => GROUND_IN_LINE.test(l))) return ground[0].toLowerCase();
+  for (const [inName, inLine, notAfter] of NAME_PROTEINS) {
+    const m = inName.exec(name);
+    if (!m || (notAfter && notAfter.test(name.slice(0, m.index)))) continue;
+    if (!foods.some((f) => inLine.test(f))) return m[0].toLowerCase();
+  }
+  return null;
+}
+const DISH_WORD = /\b(?:bowl|plate|skillet|salad|stir[- ]fry|hash|bake|soup|chili|curry|scramble|tacos|wrap|sandwich|burrito|pasta|platter|box)\b/gi;
+const PLAIN_FOOD_DROP = /\d+%|\b\d{2}\/\d{1,2}\b|\b(?:raw|cooked|uncooked|dry|boneless|skinless|extra|lean|fresh|frozen|canned|grilled|baked|roasted|steamed|boiled)\b/gi;
+const titled = (s: string): string => s.replace(/(^|[\s-])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
+const plainFood = (line: string): string => lineFood(line).replace(PLAIN_FOOD_DROP, " ").replace(/\s+/g, " ").trim();
+// The meal's name, made true: the same name when its protein is in its lines (or it names none); otherwise a name from what the meal IS, "<protein> & <main side>
+// <the old name's dish word>" ("80/20 Beef & Cabbage Bowl" of flank steak and brown rice -> "Flank Steak & Brown Rice Bowl"). No model call. A meal with no protein line
+// keeps its name (the name check then decides).
+export function proteinNamed(name: string, lines: string[]): string {
+  if (!nameProteinMismatch(name, lines)) return name;
+  const foods = lines.map(plainFood).filter(Boolean);
+  const protein = foods.find((f) => roleOf(f) === "protein");
+  if (!protein) return name;
+  const side = foods.find((f) => f !== protein && roleOf(f) === "carb") ?? foods.find((f) => f !== protein && roleOf(f) === "veg");
+  const dishes = name.match(DISH_WORD);
+  const dish = dishes ? dishes[dishes.length - 1] : "Plate";
+  return `${titled(protein)}${side ? ` & ${titled(side)}` : ""} ${titled(dish.toLowerCase())}`;
+}
+// The option with its name made true (the same object when nothing changes).
+export function proteinNamedOption<T extends { recipeName: string; ingredients: string[] }>(o: T): T {
+  const name = proteinNamed(o.recipeName, o.ingredients);
+  return name === o.recipeName ? o : { ...o, recipeName: name };
+}
 
 // A food the meal's name promises that none of its lines has, as a reason, or null.
 export function nameProblem(name: string, lines: string[]): string | null {
@@ -262,6 +323,9 @@ export function checkVerified(
     const words = youthWordingProblem(v.ingredients.map((l) => l.rawLine));
     if (words) return { ok: false, reason: `${words}.` };
   }
+  // a name whose protein the lines don't have is renamed from the lines, not sent back to the model
+  const trueName = proteinNamed(v.recipeName, v.ingredients.map((l) => l.rawLine));
+  if (trueName !== v.recipeName) v = { ...v, recipeName: trueName };
   const named = nameProblem(v.recipeName, v.ingredients.map((l) => l.rawLine));
   if (named) return { ok: false, reason: named };
   const slot = raw.slot === "any" ? spec.slot : raw.slot;

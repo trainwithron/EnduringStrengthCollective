@@ -601,8 +601,10 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
 // The short "Next prep" line for each cook day: what it cooks and the days it feeds ("Ground turkey, rice and potatoes for Thu–Sat"). The proteins and carbs, named simply.
 const SIMPLE_DROP = /\d+%|\b(?:lean|extra|boneless|skinless|white|jasmine|basmati|long[- ]grain|russet|fillets?|breasts?|thighs?|tenderloin|dry|raw|cooked|uncooked|organic|fresh)\b/gi;
 function simpleFood(name: string): string {
-  const s = name.toLowerCase().replace(SIMPLE_DROP, " ").replace(/\s+/g, " ").trim();
-  if (!s) return name.toLowerCase();
+  // the same name the other prep lines print: a state label is not part of the food ("Sweet potato (roasted)" -> "sweet potato"; Dec 4, live)
+  const shown = shownName(name);
+  const s = shown.toLowerCase().replace(SIMPLE_DROP, " ").replace(/\(\s*\)/g, " ").replace(/\s+/g, " ").trim();
+  if (!s) return shown.toLowerCase();
   return s.replace(/\bpotato$/, "potatoes");
 }
 function dayRun(days: Weekday[], cook: Weekday): string {
