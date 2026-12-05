@@ -163,7 +163,7 @@ describe("second review: typed items reach the AI route, edits relabel a library
   });
   it("what the note says the client likes boosts meals", () => {
     // `typed` is the note's rules (typedRules, or the note a rebuild just added to)
-    expect(generator).toContain("const typed = note === undefined ? typedRules : rulesFromTypedText(note);");
+    expect(generator).toContain("const typed = note === undefined ? typedRules : rulesFromTypedText(note, RESTRICTIONS_FIELD);");
     expect(generator).toContain("...typed.likes");
   });
 });

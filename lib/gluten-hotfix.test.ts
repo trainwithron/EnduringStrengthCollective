@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { checkLines, type FoodRules } from "./allergen-check";
 import { checkMealOptions } from "./meal-option-pipeline";
-import { mergeRules, rulesFromTypedText } from "./typed-restrictions";
+import { mergeRules, RESTRICTIONS_FIELD, rulesFromTypedText } from "./typed-restrictions";
 import probe1 from "./fixtures/gluten-probe-1.json";
 import probe2 from "./fixtures/gluten-probe-2.json";
 import probe3 from "./fixtures/gluten-probe-3.json";
@@ -18,7 +18,7 @@ import probe7Safe from "./fixtures/gluten-probe-7-safe.json";
 import probe8Unsafe from "./fixtures/gluten-probe-8-unsafe.json";
 
 const GLUTEN: FoodRules = { allergies: ["wheat or gluten"] };
-const CELIAC = mergeRules({}, rulesFromTypedText("celiac"));
+const CELIAC = mergeRules({}, rulesFromTypedText("celiac", RESTRICTIONS_FIELD));
 const blocked = (line: string, rules: FoodRules = GLUTEN) => checkLines([line], rules).some((h) => h.kind === "allergy");
 const expectBlocked = (lines: string[]) => {
   for (const l of lines) {

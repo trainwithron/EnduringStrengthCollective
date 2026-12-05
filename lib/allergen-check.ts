@@ -116,7 +116,8 @@ export const SAFE_PHRASES: Partial<Record<AllergenKey, string[]>> = {
     "roll up", "roll ups", "rice paper roll",
     "buckwheat groat porridge", "buckwheat groat", "kasha groat", "kasha", "zucchini noodle", "zoodle", "veggie noodle", "vegetable noodle", "kelp noodle", "shirataki noodle",
     "sweet potato noodle", "squash noodle",
-    "feta crumble", "cheese crumble", "goat cheese crumble", "bacon crumble", "tofu crumble", "tempeh crumble", "sausage crumble", "beef crumble",
+    "feta crumble", "cheese crumble", "goat cheese crumble", "bacon crumble", "tofu crumble", "tempeh crumble",
+    // (beef and other ground-meat crumbles: plainGroundMeatCrumbles, which also reads the whole text; sausage crumbles are no safe phrase, live audit Dec 4 M1)
     // (the verb is read only on a food that is not gluten: rewriteGluten; "Crumble it in" and "Peach crumble the size of a fist" stay crumbles)
     "crumble tofu", "crumble tempeh", "crumble feta", "crumble cheese", "crumble bacon",
     "rice porridge", "quinoa porridge", "millet porridge", "buckwheat porridge", "amaranth porridge", "chia porridge", "corn porridge", "cream of rice",
@@ -606,6 +607,25 @@ function sameOatFood(own: string): boolean {
   return true;
 }
 
+// Live audit Dec 4, M1: the USDA ground-meat records read "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned", and "crumbles" is a gluten word (a crumble
+// topping). An ALLOW-LIST (Assistant review of Part 2): "crumbles" is taken off only when the whole text it sits in (the line's own words, or the whole matched record), with this
+// plain vocabulary taken off, has nothing left, and it names one plain meat (beef, turkey, pork, chicken, bison). Block-first: a brand, a flavour or style ("taco", "maple",
+// "breakfast", "smoked", "beef-style"), a meat-free product ("TVP", "pea protein", "faux"), a sausage or anything else keeps its crumbles.
+const PLAIN_MEAT_WORDS = new Set([
+  "ground", "beef", "turkey", "pork", "chicken", "bison", "meat", "lean", "extra", "fat", "free", "cooked", "raw", "pan", "browned", "broiled", "crumbles", "drained",
+  "organic", "grass", "fed", "fresh", "frozen", "plain", "unseasoned", "g", "oz", "lb", "lbs",
+]);
+const PLAIN_MEAT_KIND = /\b(?:beef|turkey|pork|chicken|bison)\b/;
+// a word of the list, or a number (with its unit: "150g", "4oz"); "%", punctuation and brackets are gone after normalizeText
+const isPlainMeatWord = (w: string) => PLAIN_MEAT_WORDS.has(w) || /^\d+(?:g|oz|lbs?)?$/.test(w);
+function plainGroundMeatCrumbles(text: string, whole: string): string {
+  // only the plural: "Chicken crumble" and "Beef crumble" are savoury crumble DISHES with a flour topping (Assistant re-check of Part 2)
+  if (!/\bcrumbles\b/.test(text)) return text;
+  const words = normalizeText(whole.replace(/\(\s*matched\s*:/i, " ")).trim().split(" ").filter(Boolean);
+  if (!PLAIN_MEAT_KIND.test(words.join(" ")) || !words.every(isPlainMeatWord)) return text;
+  return text.replace(/\bcrumbles\b/g, " ");
+}
+
 // Every gluten word in the text, or only the first.
 function glutenWords(text: string, all: boolean): string[] {
   const found: string[] = [];
@@ -624,7 +644,7 @@ function glutenWords(text: string, all: boolean): string[] {
     const joined = ["and", "with", "plus", "&", "+", "topped", "served", "on", "over"].includes(p.sep);
     if (!p.food && !(p.descriptorOnly && (joined || !parts.slice(0, i).some((q) => q.food)))) continue;
     const terms = GF_FLOUR.test(p.text) ? ALLERGEN_TERMS[GLUTEN].filter((t) => !GLUTEN_DISH_WORDS.has(t)) : ALLERGEN_TERMS[GLUTEN];
-    const stripped = stripPhrases(p.text, safe);
+    const stripped = plainGroundMeatCrumbles(stripPhrases(p.text, safe), own);
     // A gluten food after "no" or "without" ("Burger, no bun") still counts, as on master: reading "no X" as absent kept leaking ("no bun, with lettuce, your call", "no bread,
     // with saltines"), so the whole reading was removed (Nov 30). Those few safe lines are blocked on purpose.
     let hits = partHits(stripped, terms);
@@ -660,7 +680,7 @@ function glutenWords(text: string, all: boolean): string[] {
     }
   }
   if (matched) {
-    const m = stripPhrases(matchedForGluten(matched, covered), safe);
+    const m = plainGroundMeatCrumbles(stripPhrases(matchedForGluten(matched, covered), safe), matched);
     for (const h of partHits(m, ALLERGEN_TERMS[GLUTEN])) {
       found.push(h.word);
       if (!all) return found;
@@ -760,6 +780,17 @@ function looseTerms(item: string): { label: string; key: AllergenKey | null; ter
   if (!raw) return null;
   const key = ALIASES[raw] ?? null;
   return key ? { label: raw, key, terms: ALLERGEN_TERMS[key] } : groupEntry(raw) ?? { label: raw, key: null, terms: [raw] };
+}
+
+// The allergen GROUPS checkLines really keeps out for these rules: an allergy that is a group or its alias ("egg", "lactose", "other: gluten"), and an intolerance that is
+// one ("lactose", "gluten"). A single food ("other: salmon", an intolerance "almond milk") keeps out only that food, never its group.
+export function enforcedGroupsOf(rules: Pick<FoodRules, "allergies" | "intolerances">): Set<AllergenKey> {
+  const keys = allergyKeysOf(rules.allergies);
+  for (const i of rules.intolerances ?? []) {
+    const k = looseTerms(i)?.key;
+    if (k) keys.add(k);
+  }
+  return keys;
 }
 
 export type DietType = "omnivore" | "vegetarian" | "vegan" | "pescatarian" | "carnivore" | "keto" | "paleo";

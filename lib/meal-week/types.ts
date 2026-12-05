@@ -69,6 +69,9 @@ export interface WeekBuildInput {
   likes: string[];
   // Free text from the coach ("quick breakfasts, she hates fish on weekdays").
   notes: string;
+  // The allergen groups the note mentions that the coach answered "No, it's fine" for, for THIS note text. Every other group the note mentions is kept out as an allergy
+  // (lib/typed-restrictions.ts noteAllergens; Ron, Dec 4).
+  noteFine?: string[];
   style: WeekStyle; // default "prep"
   simpleAndCheap: boolean; // default true
   useMyRecipesFirst: boolean; // default true: the coach's own recipes and favourites where they fit; the library only as a fallback

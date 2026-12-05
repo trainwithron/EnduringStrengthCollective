@@ -4,14 +4,14 @@ import { describe, expect, it } from "vitest";
 import { allergenWordsIn, checkLines, textHasAllergen, type FoodRules } from "./allergen-check";
 import { checkMealOptions } from "./meal-option-pipeline";
 import { checkPlanAgainstPreferences, filterOptionsByRules } from "./plan-preference-check";
-import { mergeRules, rulesFromTypedText } from "./typed-restrictions";
+import { mergeRules, RESTRICTIONS_FIELD, rulesFromTypedText } from "./typed-restrictions";
 import { readRetryNote, rulesForRetry } from "./meal-plan-retry";
 import { buildSelectionContext, generateLibraryWeek } from "./library-meal-plan";
 import { safeSwapChoices, swapChoices } from "./meal-swap";
 import { checkOption } from "./fixtures/meal-audit-hidden-allergens";
 
 const GLUTEN: FoodRules = { allergies: ["wheat or gluten"] };
-const CELIAC = mergeRules({}, rulesFromTypedText("celiac"));
+const CELIAC = mergeRules({}, rulesFromTypedText("celiac", RESTRICTIONS_FIELD));
 const SOY: FoodRules = { allergies: ["soy"] };
 const blocked = (line: string, rules: FoodRules = GLUTEN) => checkLines([line], rules).some((h) => h.kind === "allergy");
 
@@ -72,9 +72,9 @@ describe("N1: oats are gluten for a celiac or gluten rule, unless the line says 
     expect(checkLines(["Rolled Oats (dry): 50g"], {})).toEqual([]);
   });
   it("a note that only names oats is about oats, not the whole gluten group", () => {
-    expect(rulesFromTypedText("no oats")).toMatchObject({ allergies: [], dislikes: ["oats"] });
-    expect(rulesFromTypedText("loves oatmeal").likes).toEqual(["oatmeal"]);
-    expect(rulesFromTypedText("celiac, loves oatmeal").allergies).toEqual(["wheat or gluten"]);
+    expect(rulesFromTypedText("no oats", RESTRICTIONS_FIELD)).toMatchObject({ allergies: [], dislikes: ["oats"] });
+    expect(rulesFromTypedText("loves oatmeal", RESTRICTIONS_FIELD).likes).toEqual(["oatmeal"]);
+    expect(rulesFromTypedText("celiac, loves oatmeal", RESTRICTIONS_FIELD).allergies).toEqual(["wheat or gluten"]);
   });
 });
 
@@ -168,13 +168,13 @@ describe("Code Chat review of 456f58c7", () => {
     expect(checkMealOptions([opt], GLUTEN, target).options).toHaveLength(1);
   });
   it("4. the coach note 'gluten free oats only' gives the gluten rule, and gluten-free oats pass it", () => {
-    const t = rulesFromTypedText("gluten free oats only");
+    const t = rulesFromTypedText("gluten free oats only", RESTRICTIONS_FIELD);
     expect(t.allergies).toEqual(["wheat or gluten"]);
     expect(t.dislikes).toEqual([]);
     const rules = mergeRules({}, t);
     expect(blocked("Rolled Oats (dry): 50g", rules)).toBe(true);
     expect(blocked("Certified gluten-free oats: 40g", rules)).toBe(false);
-    expect(rulesFromTypedText("GF bread").allergies).toEqual(["wheat or gluten"]);
+    expect(rulesFromTypedText("GF bread", RESTRICTIONS_FIELD).allergies).toEqual(["wheat or gluten"]);
   });
   it("5. for a soy allergy, tuna dishes and bare tuna count as canned; fresh tuna does not", () => {
     const SOY_ALLERGY: FoodRules = { allergies: ["soy"] };
@@ -195,7 +195,7 @@ describe("canned tuna hides soy (Code Chat review of the snack branch)", () => {
   it("for a soy ALLERGY a canned, chunk or pouch tuna line is soy", () => {
     for (const l of ["Canned Tuna (in Water): 120g", "Chunk light tuna: 100g", "Tinned tuna: 1 can (140g)", "Tuna pouch: 1 (74g)", "Albacore tuna, canned in water: 120g", "Tuna (matched: Fish, tuna, light, canned in water, drained solids)"]) {
       expect(blocked(l, SOY_ALLERGY), l).toBe(true);
-      expect(blocked(l, mergeRules({}, rulesFromTypedText("soy allergy"))), `${l} (typed)`).toBe(true);
+      expect(blocked(l, mergeRules({}, rulesFromTypedText("soy allergy", RESTRICTIONS_FIELD))), `${l} (typed)`).toBe(true);
     }
   });
   it("tuna packed without the broth, and fresh tuna, pass", () => {

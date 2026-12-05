@@ -1,9 +1,10 @@
 "use client";
 
 import { useId, useState } from "react";
-import { DIET_LABELS } from "@/lib/nutrition-preferences";
+import { ALLERGY_LABELS, DIET_LABELS } from "@/lib/nutrition-preferences";
 import { DIET_TYPES, type DietType } from "@/lib/meal-templates/types";
 import { WEEKDAY_SHORT, type WeekBases, type WeekStyle, type WeekTargets, type Weekday } from "@/lib/meal-week/types";
+import { ALLERGY_WORD, MENTION_NAME, pendingMentions, withDismissed } from "./note-mentions";
 import { dayLabel, MAX_TRAINING_DAYS, MIN_TRAINING_DAYS, targetLines, weekTargetsFor } from "./view";
 
 // Screen 1 of the AI meal planner (Ron's approved mockup, Dec 2): the client's targets (never changed by the plan), what they want, and how to build the week. Prefilled from
@@ -16,7 +17,10 @@ export interface WeekFormValues {
   // Foods to avoid added for this week only (the saved allergies, intolerances and dislikes always apply).
   extraAvoid: string[];
   likes: string[];
+  // Context for the AI only: never a rule by itself. The allergen groups it mentions are asked about under it (note-mentions.ts).
   notes: string;
+  // The groups the coach answered "No, it's fine" for, each with the note text it was answered for.
+  dismissedMentions?: Record<string, string>;
   style: WeekStyle;
   simpleAndCheap: boolean;
   useMyRecipesFirst: boolean;
@@ -38,6 +42,8 @@ export function WeekForm({
   targets,
   trainingDaysNote = null,
   savedAvoid,
+  covered = [],
+  onAddAllergy,
   initial,
   busy = false,
   blocked = null,
@@ -50,6 +56,10 @@ export function WeekForm({
   trainingDaysNote?: string | null;
   // The client's saved allergies, intolerances and dislikes, labelled ("Mushrooms (dislikes)").
   savedAvoid: { label: string; kind: "allergy" | "intolerance" | "dislike" }[];
+  // The allergen groups the saved allergies and intolerances already keep out (note-mentions.ts coveredGroups): the note is not asked about them.
+  covered?: string[];
+  // [Add egg allergy]: saves the group on the client's allergies; resolves to null, or the reason it could not be saved.
+  onAddAllergy?: (group: string) => Promise<string | null>;
   initial: WeekFormValues;
   busy?: boolean;
   // Why nothing can be built (food rules unreadable, allergies never asked); the button is off and this says why.
@@ -63,6 +73,19 @@ export function WeekForm({
   const [carbsText, setCarbsText] = useState(initial.bases.mode === "coach" ? initial.bases.carbs.join(", ") : "");
   const set = <K extends keyof WeekFormValues>(k: K, val: WeekFormValues[K]) => setV((p) => ({ ...p, [k]: val }));
   const ids = useId();
+  // The allergens the note mentions that the coach has not answered yet: kept out of this build as allergies until they do.
+  const pending = pendingMentions(v.notes, covered, v.dismissedMentions ?? {});
+  const [adding, setAdding] = useState<string | null>(null);
+  const [addError, setAddError] = useState<string | null>(null);
+  async function addAllergy(group: string) {
+    if (!onAddAllergy || adding) return;
+    setAdding(group);
+    setAddError(null);
+    const problem = await onAddAllergy(group);
+    setAdding(null);
+    setAddError(problem);
+  }
+  const dismiss = (group: string) => set("dismissedMentions", withDismissed(v.dismissedMentions, group, v.notes));
 
   const list = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 4);
   const basesValid = !basesMine || (list(proteinsText).length > 0 && list(carbsText).length > 0);
@@ -134,6 +157,7 @@ export function WeekForm({
           <ChipList
             label="Allergies and foods to avoid"
             fixed={savedAvoid.map((a) => (a.kind === "allergy" ? a.label : `${a.label} (${a.kind === "intolerance" ? "intolerance" : "dislikes"})`))}
+            fromNote={pending.map((k) => ({ label: `${ALLERGY_LABELS[k] ?? k} (from your note: tap to confirm)`, onTap: () => void addAllergy(k), busy: adding !== null }))}
             items={v.extraAvoid}
             onChange={(items) => set("extraAvoid", items)}
             addLabel="Add a food to avoid"
@@ -151,6 +175,32 @@ export function WeekForm({
               className="rounded-token-md border border-steel/60 bg-surface-2 text-chalk font-body text-[15px] leading-normal px-3 py-2.5 resize-y"
             />
           </label>
+          {pending.length > 0 && (
+            <ul className="flex flex-col gap-2 -mt-2" aria-label="Allergens your note mentions" data-note-mentions>
+              {pending.map((k) => (
+                <li key={k} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-body text-sm text-chalk">
+                  <span>Your note mentions {MENTION_NAME[k] ?? k}. Is that an allergy?</span>
+                  <button
+                    type="button"
+                    onClick={() => void addAllergy(k)}
+                    disabled={adding !== null || !onAddAllergy}
+                    className="min-h-11 px-3 rounded-token-md bg-rust text-graphite font-body text-sm font-semibold disabled:opacity-40"
+                  >
+                    {adding === k ? "Saving…" : `Add ${ALLERGY_WORD[k] ?? k} allergy`}
+                  </button>
+                  <button type="button" onClick={() => dismiss(k)} disabled={adding === k} className="min-h-11 px-3 rounded-token-md border border-steel/30 font-body text-sm font-medium text-chalk disabled:opacity-40">
+                    No, it&apos;s fine
+                  </button>
+                </li>
+              ))}
+              <li className="font-body text-[13px] text-steel">Until you answer, it is kept out of this plan.</li>
+            </ul>
+          )}
+          {addError && (
+            <p role="alert" className="font-body text-sm text-alert -mt-2">
+              {addError}
+            </p>
+          )}
         </section>
 
         <section aria-labelledby={`${ids}-how`} className="flex-[1_1_340px] min-w-0 bg-surface rounded-card p-5 flex flex-col gap-4">
@@ -281,8 +331,23 @@ export function WeekForm({
   );
 }
 
-// A list of foods as chips, with an add box. `fixed` chips (the saved allergies) cannot be removed here.
-function ChipList({ label, fixed = [], items, onChange, addLabel }: { label: string; fixed?: string[]; items: string[]; onChange: (items: string[]) => void; addLabel: string }) {
+// A list of foods as chips, with an add box. `fixed` chips (the saved allergies) cannot be removed here. `fromNote` chips are the allergens the note mentions that are kept out
+// until the coach answers: tapping one saves it as an allergy.
+function ChipList({
+  label,
+  fixed = [],
+  fromNote = [],
+  items,
+  onChange,
+  addLabel,
+}: {
+  label: string;
+  fixed?: string[];
+  fromNote?: { label: string; onTap: () => void; busy: boolean }[];
+  items: string[];
+  onChange: (items: string[]) => void;
+  addLabel: string;
+}) {
   const [adding, setAdding] = useState(false);
   const [text, setText] = useState("");
   const labelId = useId();
@@ -298,6 +363,13 @@ function ChipList({ label, fixed = [], items, onChange, addLabel }: { label: str
       <ul aria-labelledby={labelId} className="flex flex-wrap gap-2">
         {fixed.map((f) => (
           <li key={`f-${f}`} className="min-h-11 inline-flex items-center px-3 rounded-token-pill bg-surface-2 font-body text-sm text-chalk">{f}</li>
+        ))}
+        {fromNote.map((n) => (
+          <li key={`n-${n.label}`}>
+            <button type="button" onClick={n.onTap} disabled={n.busy} className="min-h-11 inline-flex items-center px-3 rounded-token-pill border border-dashed border-rust/70 bg-surface-2 font-body text-sm text-chalk disabled:opacity-40">
+              {n.label}
+            </button>
+          </li>
         ))}
         {items.map((i) => (
           <li key={`i-${i}`} className="min-h-11 inline-flex items-center gap-1 pl-3 rounded-token-pill bg-surface-2 font-body text-sm text-chalk">
