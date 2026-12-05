@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { assignTemplate, listTemplates, readWeekStream, savedWeekDays } from "./api";
 import { quickChips } from "./meal-panel";
-import { checkNote, checkedLine, mealDayLabels, mealNumbersOnFirstDay, optionNumbers, shortLine, shortTitle, targetLines, weekGrid, weekStartFor, weekTargetsFor } from "./view";
+import { checkNote, checkedLine, mealDayLabels, mealNumbersOnFirstDay, mealOnDay, optionNumbers, shortLine, shortTitle, targetLines, weekGrid, weekStartFor, weekTargetsFor } from "./view";
+import { shownMacros, slotOption } from "@/lib/meal-week/scale";
+import { weekToPlanRows } from "@/lib/meal-week/save";
 import { cyclingOn } from "./week-form";
 import { pickableRecipes } from "./ai-week-planner";
 import { FIXTURE_MEALS, fixtureDraft } from "./week-fixture";
@@ -23,10 +25,13 @@ describe("the week grid", () => {
       "Turkey taco rice bowl",
       "Chipotle chicken rice bowl",
     ]);
-    // a portion scale on a day changes that day's numbers only
+    // a cell shows exactly what the saved plan gets on that day: these fixture lines are free text the scaler cannot rewrite, so a x1.1 on Tuesday saves (and shows)
+    // the meal as written, never numbers the client's card would not have (a scalable meal's own day numbers: "a day that moves an AI meal's parts apart" below)
     draft.days[2].slots[1].scale = 1.1;
     const scaled = weekGrid(draft).rows[1].cells;
-    expect(scaled[2]!.numbers.proteinG).toBe(61);
+    const savedTue = Object.values(weekToPlanRows(draft)[2].meals)[0][1].recipes![0];
+    expect(scaled[2]!.numbers).toEqual(savedTue.macros);
+    expect(scaled[2]!.numbers.proteinG).toBe(55);
     expect(scaled[1]!.numbers.proteinG).toBe(55);
   });
 
@@ -84,6 +89,49 @@ describe("the engine's slots", () => {
       { key: "fav:starter-oats", name: "Starter oats", slot: null, favourite: true },
       { key: "r:def", name: "Turkey chili", slot: "lunch", favourite: false },
     ]);
+  });
+});
+
+// Round 4: a day can move an AI meal's parts apart (lineScales). The grid cell, the meal panel and the saved plan all show that day's own lines and numbers.
+describe("a day that moves an AI meal's parts apart", () => {
+  const line = (rawLine: string, grams: number, p: number, c: number, f: number) => ({ rawLine, name: rawLine.split(":")[0], grams, fdcId: 1, proteinG: p, carbsG: c, fatG: f });
+  const aiDraft = () => {
+    const draft = fixtureDraft();
+    const aiLines = [line("Chicken breast (raw): 150g", 150, 35, 0, 4), line("White rice (cooked): 200g", 200, 5, 56, 1), line("Salsa: 60g", 60, 1, 4, 0)];
+    const macros = { proteinG: 41, carbsG: 60, fatG: 5, calories: 449 };
+    draft.meals.l1.options[0] = { ...draft.meals.l1.options[0], isAi: true, aiLines, ingredients: aiLines.map((l) => l.rawLine), macros };
+    return draft;
+  };
+
+  it("the grid cell, the panel and the saved row show the part-scaled lines and numbers", () => {
+    const draft = aiDraft();
+    // Tuesday: the meal's scale is unchanged, but less chicken and more rice
+    draft.days[2].slots[1] = { ...draft.days[2].slots[1], scale: 1, lineScales: [0.8, 1.5, 1] };
+    const there = slotOption(draft.meals.l1.options[0], draft.days[2].slots[1]);
+    expect(there.ingredients).toEqual(["Chicken breast (raw): 120g", "White rice (cooked): 300g", "Salsa: 60g"]);
+    const panel = mealOnDay(draft, "l1", draft.days[2].date);
+    expect(panel.option?.ingredients).toEqual(there.ingredients);
+    expect(panel.numbers).toEqual(shownMacros(there));
+    expect(weekGrid(draft).rows[1].cells[2]!.numbers).toEqual(panel.numbers);
+    const saved = Object.values(weekToPlanRows(draft)[2].meals)[0][1].recipes![0];
+    expect(saved.ingredients).toEqual(there.ingredients);
+    expect(saved.macros).toEqual(panel.numbers);
+    // Sunday keeps the meal as designed
+    expect(mealOnDay(draft, "l1", draft.days[0].date).numbers).toEqual({ calories: 449, proteinG: 41, carbsG: 60, fatG: 5 });
+  });
+
+  it("the panel says other days differ when only the parts' scales differ (same meal scale)", () => {
+    const draft = aiDraft();
+    expect(mealOnDay(draft, "l1", draft.days[0].date).varies).toBe(false);
+    draft.days[2].slots[1] = { ...draft.days[2].slots[1], scale: 1, lineScales: [0.8, 1.5, 1] };
+    expect(mealOnDay(draft, "l1", draft.days[0].date).varies).toBe(true);
+    expect(mealOnDay(draft, "l1", draft.days[2].date).varies).toBe(true);
+    // every day the meal is on moved the same way: nothing differs
+    for (const d of draft.days) for (const s of d.slots) if (s.mealKey === "l1") Object.assign(s, { scale: 1, lineScales: [0.8, 1.5, 1] });
+    expect(mealOnDay(draft, "l1", draft.days[0].date).varies).toBe(false);
+    // the same parts on another day but a different meal scale still differ
+    draft.days[6].slots[1].scale = 1.05;
+    expect(mealOnDay(draft, "l1", draft.days[0].date).varies).toBe(true);
   });
 });
 
