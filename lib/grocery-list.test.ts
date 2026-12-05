@@ -109,11 +109,11 @@ describe("aisles", () => {
   // Dec 4 shopping audit, finding 1: this test used to expect "Quinoa" under Other. A line with no food key whose name IS a known food now gets that food's aisle; only a
   // name the food table does not know stays under Other.
   it("a line with no food key is listed by its own name: in its food's aisle when the name is a known food, under Other when it is not", () => {
-    const noKey: MealRecipeChoice = { recipeId: "r", recipeName: "Mine", ingredients: [], lines: [{ name: "Quinoa", label: "Quinoa", grams: 90 }, { name: "Halloumi", label: "Halloumi", grams: 40 }, { name: "Feta", label: "Feta", grams: null }] };
+    const noKey: MealRecipeChoice = { recipeId: "r", recipeName: "Mine", ingredients: [], lines: [{ name: "Quinoa", label: "Quinoa", grams: 90 }, { name: "Nutritional Yeast", label: "Nutritional Yeast", grams: 40 }, { name: "Feta", label: "Feta", grams: null }] };
     const list = compileGroceryList(week([{ mealId: "1", recipes: [noKey] }], 2), { metric: true });
-    expect(list.aisles.map((a) => a.key)).toEqual(["bread", "other"]);
+    expect(list.aisles.map((a) => a.key)).toEqual(["dairy", "bread", "other"]); // feta: a cheese is in Dairy by its name (Dec 4 live leftovers)
     expect(item(list, "Quinoa")).toMatchObject({ amount: "180 g", noAmount: false, aisle: "bread" });
-    expect(item(list, "Halloumi")).toMatchObject({ amount: "80 g", noAmount: false, aisle: "other" });
+    expect(item(list, "Nutritional Yeast")).toMatchObject({ amount: "80 g", noAmount: false, aisle: "other" });
     expect(item(list, "Feta")).toMatchObject({ amount: "Amount not saved", noAmount: true });
   });
   it("an older plan with no lines is listed by its ingredient text, never its preparation", () => {
@@ -435,8 +435,9 @@ describe("what to buy", () => {
     expect(buyAmount("olive_oil_g", 60, "g", true)).toBe("65 ml · about ¼ cup");
   });
   it("no bags for produce; rice gets a bag only above about 3 lb; cream of rice is a box", () => {
-    expect(buyAmount("sweet_potato_raw", 500, "g", false)).toBe("1.1 lb (500 g) · about 4");
-    expect(buyAmount("sweet_potato_raw", 500, "g", true)).toBe("500 g · about 4");
+    // Dec 4 live list: a sweet potato is counted at the size a shopper buys (about 225 g), not USDA's 130 g "medium" (these used to expect "about 4")
+    expect(buyAmount("sweet_potato_raw", 500, "g", false)).toBe("1.1 lb (500 g) · about 2");
+    expect(buyAmount("sweet_potato_raw", 500, "g", true)).toBe("500 g · about 2");
     expect(buyAmount("potato_russet_raw", 13000, "g", false)).not.toContain("bag");
     expect(buyAmount("jasmine_rice_dry", 460, "g", false)).toBe("1 lb (460 g)");
     expect(buyAmount("jasmine_rice_dry", 1300, "g", false)).toBe("2.9 lb (1.3 kg)");

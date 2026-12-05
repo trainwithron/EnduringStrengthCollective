@@ -254,7 +254,8 @@ describe("the engine's amounts and food summaries, on screen", () => {
     const summaries = prepSummariesFor(got.days);
     expect(summaries[3]).toBe("Chicken and rice for Thu–Fri");
     const html = render({ tasks: got.tasks, openOn: 0, summaries });
-    expect(html).toContain("2 lunch boxes: 90 g chipotle chicken breast + 1½ cups white rice");
+    // Dec 4 walk-through, W10: a pack line is in grams, with the cups in brackets (this used to expect "+ 1½ cups white rice")
+    expect(html).toContain("2 lunch boxes: 90 g chipotle chicken breast + 225 g white rice (1½ cups)");
     expect(html).toContain("Next prep · Wednesday");
     expect(html).toContain("Chicken and rice for Thu–Fri");
     const card = renderToStaticMarkup(createElement(PlanMealCard, { meal: rows[0].meals.daily[0] as never, logDate: "2026-12-07" }));

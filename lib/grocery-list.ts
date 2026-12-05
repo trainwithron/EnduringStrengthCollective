@@ -146,6 +146,9 @@ const NAME_ALIASES: Record<string, FoodKey> = {
   berry: "berries_mixed", blueberry: "blueberries_raw", blackberry: "blackberries_raw", cherry: "cherries_raw", peach: "peach_raw", orange: "orange_raw", lemon: "lemon_raw", lime: "lime_raw",
   "brussel sprout": "brussels_sprouts", "almond milk": "milk_almond_unsweet", "soy milk": "milk_soy_unsweet", "oat milk": "milk_oat", "whole milk": "milk_whole", "2 milk": "milk_2_pct",
   "orange juice": "juice_orange", walnut: "walnuts_raw", almond: "almonds_raw", "hemp seed": "hemp_seeds",
+  // seen on a live AI week (Dec 4): still under Other
+  tortilla: "whole_wheat_wrap", "flour tortilla": "whole_wheat_wrap", milk: "milk_2_pct", yogurt: "greek_yogurt_0pct",
+  "protein powder": "whey_isolate", "vanilla protein powder": "whey_isolate", "chocolate protein powder": "whey_isolate", "whey protein powder": "whey_isolate", whey: "whey_isolate",
 };
 let nameIndex: Map<string, FoodKey> | null = null;
 // The food-table key a plainly written food name stands for ("Chicken Breast (raw)", "Eggs", "Broccoli"), or null when the name is not a known food.
@@ -154,8 +157,23 @@ export function groceryKeyOfName(name: string): FoodKey | null {
     nameIndex = new Map();
     for (const [n, k] of [...Object.entries(NAME_TO_KEY), ...Object.entries(EXTRA_NAME_TO_KEY), ...Object.entries(NAME_ALIASES)]) if (!nameIndex.has(normFood(n))) nameIndex.set(normFood(n), k);
   }
-  return NAME_TO_KEY[name] ?? EXTRA_NAME_TO_KEY[name] ?? nameIndex.get(normFood(name)) ?? null;
+  const exact = NAME_TO_KEY[name] ?? EXTRA_NAME_TO_KEY[name];
+  if (exact) return exact;
+  // a kind given in brackets after the food is tried first as the word before it: "Milk (whole)" is whole milk, "Rice (brown)" brown rice, "Yogurt (greek)" Greek yogurt
+  const kind = /^([^(]+)\(([^)]+)\)\s*$/.exec(name);
+  const kindKey = kind ? nameIndex.get(normFood(`${kind[2]} ${kind[1]}`)) : undefined;
+  return kindKey ?? nameIndex.get(normFood(name)) ?? null;
 }
+
+// The aisle of a food the table does not know, from the few words that say it plainly ("Cheddar Cheese (shredded)" is dairy, "Salsa" a jar). Anything else is Other.
+const AISLE_WORDS: [RegExp, GroceryAisle][] = [
+  [/\b(?:salsa|marinara|pasta sauce|tomato sauce|pickles?|olives|canned|coconut milk)\b/i, "canned"],
+  [/\b(?:sauce|vinegar|mustard|ketchup|mayo(?:nnaise)?|dressing|syrup)\b/i, "pantry"],
+  [/\b(?:cheese|cheddar|mozzarella|feta|parmesan|halloumi|yogurt|milk|cream|kefir)\b/i, "dairy"],
+  [/\b(?:tortillas?|wraps?|pitas?)\b/i, "bread"],
+  [/\b(?:tomato(?:es)?|cucumbers?|mushrooms?|lettuce|cilantro|parsley|basil)\b/i, "produce"],
+];
+export const aisleOfName = (name: string): GroceryAisle => AISLE_WORDS.find(([re]) => re.test(name))?.[1] ?? "other";
 
 // Foods bought by count: the unit they are counted in, and how a printed amount names it ("3 large (150 g)", "2 slices").
 const COUNTED: Partial<Record<FoodKey, { unit: keyof typeof UNIT_WEIGHT_G; re: RegExp }>> = {
@@ -167,6 +185,7 @@ const COUNTED: Partial<Record<FoodKey, { unit: keyof typeof UNIT_WEIGHT_G; re: R
   rice_cake: { unit: "cakes", re: /(\d+(?:\.\d+)?)\s*(?:rice\s+)?cakes?\b/i },
   string_cheese: { unit: "pieces", re: /(\d+(?:\.\d+)?)\s*(?:sticks?|pieces?)\b/i },
 };
+const PREP_NOTE = /\b(?:raw|dry|uncooked|fresh|canned|tinned|drained|rinsed|diced|sliced|chopped|shredded|cubed|minced|large|medium|small)\b/i;
 const COOKED_WORDS = new RegExp(`\\b(?:hard|soft)[- ]boiled\\b|${COOKED_WORD.source}`, "gi");
 
 // What a printed line with grams but no food key is bought as (Dec 4 shopping audit, findings 1 and 5). The amount after the colon is one day's portion, never part of the
@@ -179,9 +198,10 @@ export function boughtFoodOf(printed: string, grams: number): { key: FoodKey | n
   const base = tidy(w.converted ? food.replace(COOKED_WORDS, " ") : food) || food;
   const key = groceryKeyOfName(base);
   // the key's own state must be the state of the grams: a dry weight is never counted in cans, and cooked grams with no known yield are never a raw weight
-  const fits = key !== null && key in FOOD_DENSITY && (w.state === "dry" ? /_dry$/.test(key) : w.state === "cooked" ? /_cooked$/.test(key) : true);
+  const fits = key !== null && key in FOOD_DENSITY && (w.state === "dry" ? !/_cooked$|_canned$/.test(key) : w.state === "cooked" ? /_cooked$/.test(key) : true);
   if (key && fits) {
-    const name = tidy(base.replace(/\([^)]*\)/g, " ").replace(COOKED_WORDS, " ")) || base;
+    // the row's name: without how it is prepared ("Black Beans (canned)" is "Black Beans"); a kind in brackets stays ("Milk (whole)")
+    const name = tidy(base.replace(/\(([^)]*)\)/g, (all, inner: string) => (!inner.trim() || PREP_NOTE.test(inner) || COOKED_WORD.test(inner) ? " " : all)).replace(COOKED_WORDS, " ")) || base;
     const counted = COUNTED[key];
     if (!counted) return { key, name, qty: w.grams, unit: "g" };
     const said = counted.re.exec(printed.slice(printed.indexOf(":") + 1));
@@ -422,7 +442,8 @@ const LIQUID_KEYS = new Set(["lime_juice_raw", "lemon_juice_raw", "teriyaki_sauc
 // measures where one exists; the pack sizes are common US sizes.
 // size: the pack's size as a US shopper reads it, then as a metric shopper does. strict: always enough (a carton short is a carton more), with no allowance for a little under.
 const PACKS: Partial<Record<FoodKey, { g: number; noun?: [string, string]; size?: [string, string]; pack?: boolean; strict?: boolean }>> = {
-  chicken_breast: { g: 200 },
+  // the size a shopper buys, not the USDA "medium" (Dec 4 live list: "Sweet Potato 2.42 kg · about 19" at 130 g each; a store chicken breast is about 8 oz)
+  chicken_breast: { g: 225 },
   chicken_thigh: { g: 110 },
   pork_chop: { g: 170 },
   salmon_raw: { g: 170, noun: ["fillet", "fillets"] },
@@ -439,7 +460,7 @@ const PACKS: Partial<Record<FoodKey, { g: number; noun?: [string, string]; size?
   mango_raw: { g: 207 },
   cantaloupe_raw: { g: 552, noun: ["melon", "melons"] },
   honeydew_raw: { g: 1000, noun: ["melon", "melons"] },
-  sweet_potato_raw: { g: 130 },
+  sweet_potato_raw: { g: 225 },
   potato_russet_raw: { g: 213 },
   bell_pepper_raw: { g: 119 },
   zucchini_raw: { g: 196 },
@@ -672,12 +693,13 @@ export function compileGroceryList(days: PlanDay[], opts: GroceryOptions = {}): 
     .filter((t) => t.noAmount || t.qty > 0)
     .map((t) => ({
       id: t.id,
-      aisle: t.key ? aisleOfKey(t.key) : "other",
+      aisle: t.key ? aisleOfKey(t.key) : aisleOfName(t.name),
       key: t.key,
       name: t.name,
       qty: t.qty,
       unit: t.unit,
-      amount: t.noAmount ? "Amount not saved" : t.key ? buyAmount(t.key, t.qty, t.unit, metric) : weightText(t.qty, metric),
+      // a row named for tortillas counts tortillas (the food table's key for them is the wrap)
+      amount: t.noAmount ? "Amount not saved" : t.key ? (/tortilla/i.test(t.name) ? buyAmount(t.key, t.qty, t.unit, metric).replace(/\bwrap(s?)\b/, "tortilla$1") : buyAmount(t.key, t.qty, t.unit, metric)) : weightText(t.qty, metric),
       noAmount: t.noAmount,
       usedIn: usedInText(t.uses),
     }));

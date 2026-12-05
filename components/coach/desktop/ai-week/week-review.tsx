@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { WEEKDAY_SHORT, type WeekBases, type WeekDraft, type Weekday } from "@/lib/meal-week/types";
 import { MealPanel, quickChips, type PanelBusy, type PickableRecipe } from "./meal-panel";
 import { mealDayLabels, mealOnDay, shortLine, weekGrid } from "./view";
@@ -81,6 +81,23 @@ export function WeekReview({
 
   const selectedMeal = selection ? draft.meals[selection.mealKey] ?? null : null;
 
+  // A clicked meal's panel is brought into view (on a laptop it opens below the week, off screen: Dec 4 walk-through, W3). Not on first show, and with no animation for
+  // someone who asked for reduced motion.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const selectedKey = selection ? `${selection.mealKey}|${selection.date}` : null;
+  const firstShow = useRef(true);
+  useEffect(() => {
+    if (firstShow.current) {
+      firstShow.current = false;
+      return;
+    }
+    if (!selectedKey) return;
+    const panel = rootRef.current?.querySelector("[data-meal-panel]");
+    if (!panel || typeof panel.scrollIntoView !== "function") return;
+    const reduce = typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  }, [selectedKey]);
+
   const [basesOpen, setBasesOpen] = useState(false);
   const [proteinsText, setProteinsText] = useState(prep.bases.proteins.join(", "));
   const [carbsText, setCarbsText] = useState(prep.bases.carbs.join(", "));
@@ -91,7 +108,7 @@ export function WeekReview({
   const [templateName, setTemplateName] = useState(defaultTemplateName);
 
   return (
-    <div className="space-y-[18px]" data-ai-week-review>
+    <div ref={rootRef} className="space-y-[18px]" data-ai-week-review>
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <button type="button" onClick={onBack} disabled={busyAny} className="self-start min-h-11 font-body text-[13px] text-steel disabled:opacity-40">
@@ -204,13 +221,14 @@ export function WeekReview({
       )}
 
       <div className="flex flex-wrap gap-[18px] items-start">
-        <section aria-labelledby={`${ids}-week`} className="flex-[999_1_760px] min-w-0 bg-surface rounded-card p-3.5 overflow-x-auto">
+        <section aria-labelledby={`${ids}-week`} className="flex-[999_1_600px] min-w-0 bg-surface rounded-card p-2.5 overflow-x-auto">
           <h4 id={`${ids}-week`} className="sr-only">
             The week
           </h4>
-          <table className="min-w-[880px] w-full border-separate [border-spacing:6px] font-body text-[13px] table-fixed">
+          {/* All 7 days fit beside the client list on a 1366 px laptop (W1: at min 880 px Saturday was cut off): narrow fixed columns, small gaps, names wrap. */}
+          <table className="min-w-[560px] w-full border-separate [border-spacing:3px] font-body text-xs table-fixed" data-week-grid>
             <colgroup>
-              <col className="w-24" />
+              <col className="w-[68px]" />
               {grid.days.map((d) => (
                 <col key={d.date} />
               ))}
@@ -244,13 +262,13 @@ export function WeekReview({
                           onClick={() => onSelect({ mealKey: cell.mealKey, date: cell.date })}
                           aria-pressed={clicked}
                           aria-label={`${row.title}, ${grid.days[i].label}: ${cell.name}, ${cell.numbers.calories} calories, ${cell.numbers.proteinG} grams protein${cell.locked ? ", locked" : ""}`}
-                          className={`w-full min-h-11 text-left rounded-row p-2 leading-tight text-chalk ${
+                          className={`w-full min-h-11 text-left rounded-row p-1.5 leading-tight text-chalk ${
                             clicked ? "bg-rust/20 outline outline-2 outline-rust" : selected ? "bg-rust/10" : cell.shade === 0 ? "bg-surface-2" : "bg-surface-2 ring-1 ring-inset ring-steel/50"
                           }`}
                           data-meal-key={cell.mealKey}
                         >
                           <span className="flex items-start gap-1">
-                            <span className="flex-1 break-words">{cell.name}</span>
+                            <span className="flex-1 min-w-0 [overflow-wrap:anywhere]">{cell.name}</span>
                             {cell.locked && (
                               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="shrink-0 mt-0.5 text-steel">
                                 <rect x="5" y="11" width="14" height="10" rx="2" />
@@ -275,6 +293,10 @@ export function WeekReview({
                     <span className={`block ${d.onTarget ? "text-positive" : "text-alert"}`}>
                       {d.totals.proteinG} g {d.onTarget ? "✓" : "· off target"}
                     </span>
+                    {/* the day's carbs and fat, from the same totals (W2) */}
+                    <span className="block text-steel" data-day-carbs-fat aria-label={`${d.totals.carbsG} grams carbs, ${d.totals.fatG} grams fat`}>
+                      {d.totals.carbsG} C · {d.totals.fatG} F
+                    </span>
                   </td>
                 ))}
               </tr>
@@ -287,7 +309,7 @@ export function WeekReview({
                       onClick={() => onRedoDay(d.weekday)}
                       disabled={busyAny}
                       aria-label={`Redo ${d.label}`}
-                      className="min-h-11 px-1 text-left font-body text-[13px] font-medium text-rust-ink disabled:opacity-40"
+                      className="min-h-11 px-1 text-left font-body text-xs font-medium text-rust-ink disabled:opacity-40"
                     >
                       {weekBusy === `day:${d.weekday}` ? "Redoing…" : "Redo day"}
                     </button>
@@ -298,8 +320,8 @@ export function WeekReview({
           </table>
           <p className="mt-3 mx-1 font-body text-[13px] text-steel">
             {offTarget === 0
-              ? `Calories · protein. Every day lands within 5% of ${firstName}'s targets. Click a meal to change it.`
-              : `Calories · protein. ${offTarget === 1 ? "1 day is" : `${offTarget} days are`} off target: redo the day or change a meal.`}
+              ? `Calories · protein; carbs (C) and fat (F) under each day's total. Every day lands within 5% of ${firstName}'s targets. Click a meal to change it.`
+              : `Calories · protein; carbs (C) and fat (F) under each day's total. ${offTarget === 1 ? "1 day is" : `${offTarget} days are`} off target: redo the day or change a meal.`}
           </p>
         </section>
 

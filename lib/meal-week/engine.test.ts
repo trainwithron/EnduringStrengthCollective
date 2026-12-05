@@ -423,8 +423,9 @@ describe("prep tasks (pure): grams by cook day and what each covers", () => {
       const season = tasks.find((t) => t.cookDay === cook && t.kind === "season" && t.flavour === "lemon-herb")!;
       expect(season.grams).toBe(Math.round(exact / 10) * 10);
       const pack = tasks.find((t) => t.cookDay === cook && t.kind === "pack" && /lemon-herb chicken/.test(t.text))!;
-      // each box's cooked amounts (a range when the days' portions differ): grams of cooked chicken, cups of cooked rice, grams of broccoli
-      expect(pack.text).toMatch(new RegExp(`^${cook === 0 ? 3 : 4} lunch boxes: \\d+(?:–\\d+)? g lemon-herb chicken breast \\+ [\\d¼½¾⅓⅔]+(?:–[\\d¼½¾⅓⅔]+)? cups? jasmine rice \\+ \\d+(?:–\\d+)? g broccoli$`));
+      // each box's cooked amounts (a range when the days' portions differ): every part in grams, the cooked rice's cups in brackets
+      // (Dec 4 walk-through, W10: one unit style; this used to expect "N cups jasmine rice")
+      expect(pack.text).toMatch(new RegExp(`^${cook === 0 ? 3 : 4} lunch boxes: \\d+(?:–\\d+)? g lemon-herb chicken breast \\+ \\d+(?:–\\d+)? g jasmine rice \\([\\d¼½¾⅓⅔]+(?:–[\\d¼½¾⅓⅔]+)? cups?\\) \\+ \\d+(?:–\\d+)? g broccoli$`));
       expect(season.text).toBe(`Chicken breast, ${(Math.round(exact / 10) * 10).toLocaleString("en-US")} g: lemon-herb (for lunches)`);
       const rice = tasks.find((t) => t.cookDay === cook && t.kind === "cook" && /rice/i.test(t.text))!;
       expect(rice.text).toMatch(/^Jasmine rice, [\d,]+ g dry\. Cook as the bag says\.$/);

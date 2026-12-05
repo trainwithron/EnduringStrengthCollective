@@ -38,7 +38,7 @@ describe("1: an AI meal's lines make one shopping row per food, in its aisle, in
   const breakfast = aiChoice("Eggs on toast", [
     ["Eggs: 3 large (150 g)", 150],
     ["Whole Wheat Bread: 2 slices (80 g)", 80],
-    ["Halloumi: 40g", 40],
+    ["Nutritional Yeast: 40g", 40],
     ["Rice: 1 cup", null],
   ]);
   const days = [
@@ -49,7 +49,7 @@ describe("1: an AI meal's lines make one shopping row per food, in its aisle, in
   const list = compileGroceryList(days);
 
   it("one row per food, named without a day's amount, with the days' portions added up", () => {
-    expect(items(list).map((i) => i.name).sort()).toEqual(["Black Beans", "Chicken Breast", "Eggs", "Halloumi", "Olive Oil", "Rice: 1 cup", "Whole Wheat Bread"]);
+    expect(items(list).map((i) => i.name).sort()).toEqual(["Black Beans", "Chicken Breast", "Eggs", "Nutritional Yeast", "Olive Oil", "Rice: 1 cup", "Whole Wheat Bread"]);
     expect(list.itemCount).toBe(7);
     expect(item(list, "Chicken Breast").qty).toBe(680);
     expect(item(list, "Olive Oil").qty).toBe(33);
@@ -62,14 +62,14 @@ describe("1: an AI meal's lines make one shopping row per food, in its aisle, in
     expect(item(list, "Eggs").aisle).toBe("dairy");
     expect(item(list, "Whole Wheat Bread").aisle).toBe("bread");
     // a food the table does not know is still listed, by name, under Other
-    expect(item(list, "Halloumi")).toMatchObject({ aisle: "other", amount: "4.2 oz (120 g)" });
+    expect(item(list, "Nutritional Yeast")).toMatchObject({ aisle: "other", amount: "4.2 oz (120 g)" });
   });
   it("eggs by count, bread by the slice, oil by the spoon, beans by the can", () => {
     expect(item(list, "Eggs").amount).toBe("9 large · 1 dozen");
     expect(item(list, "Whole Wheat Bread").amount).toBe("6 slices · 1 loaf");
     expect(item(list, "Olive Oil").amount).toBe("2½ tbsp (36 ml)");
     expect(item(list, "Black Beans").amount).toBe("12.7 oz (360 g) · 2 cans (15 oz)");
-    expect(item(list, "Chicken Breast").amount).toBe("1.5 lb (680 g) · about 4");
+    expect(item(list, "Chicken Breast").amount).toBe("1.5 lb (680 g) · about 3");
   });
   it("a line with no grams keeps its printed amount in its name", () => {
     expect(item(list, "Rice: 1 cup")).toMatchObject({ noAmount: true, amount: "Amount not saved" });
@@ -263,7 +263,8 @@ describe("9: kitchen amounts read the way a kitchen measures", () => {
     expect(buyAmount("peanut_butter_nat", 32, "g", true)).toBe("32 g · about 2 tbsp");
   });
   it("a count goes up to the next whole one when the total is more than a quarter over", () => {
-    expect(buyAmount("chicken_breast", 281, "g", false)).toBe("9.9 oz (281 g) · about 2");
+    // a store chicken breast is about 225 g (Dec 4 live list): 300 g is more than a quarter over one
+    expect(buyAmount("chicken_breast", 300, "g", false)).toBe("10.6 oz (300 g) · about 2");
     expect(buyAmount("chicken_breast", 240, "g", true)).toBe("240 g · about 1");
     expect(buyAmount("chicken_breast", 1050, "g", true)).toBe("1.05 kg · about 5");
     expect(buyAmount("chicken_breast", 60, "g", true)).toBe("60 g · about 1");

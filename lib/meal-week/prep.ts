@@ -186,11 +186,12 @@ export function weighedOf(c: Pick<PrepComponent, "name" | "grams" | "state">): {
 }
 
 // One box's amount of a batch part as the client packs it, cooked: cups for a cooked grain ("1¼ cups"), grams for the rest (raw and dry grams turned into cooked ones).
-export function boxAmountOf(c: Pick<PrepComponent, "name" | "grams" | "state">): { value: number; unit: "cup" | "g" } {
+// `grams`: the same amount in cooked grams (the pack line is written in grams, with the cups in brackets).
+export function boxAmountOf(c: Pick<PrepComponent, "name" | "grams" | "state">): { value: number; unit: "cup" | "g"; grams: number } {
   const y = yieldOf(c.name);
   const cooked = y && (c.state === "raw" || c.state === "dry") ? c.grams * y.cooked : c.grams;
-  if (y?.gPerCup && c.state !== "as is") return { value: Math.max(0.25, Math.round((cooked / y.gPerCup) * 4) / 4), unit: "cup" };
-  return { value: Math.round(cooked), unit: "g" };
+  if (y?.gPerCup && c.state !== "as is") return { value: Math.max(0.25, Math.round((cooked / y.gPerCup) * 4) / 4), unit: "cup", grams: Math.round(cooked) };
+  return { value: Math.round(cooked), unit: "g", grams: Math.round(cooked) };
 }
 
 // Bread and its kind, whatever state word a line gives them ("Corn Tortilla (cooked)"): warmed at the meal, never batch-cooked.
@@ -304,6 +305,24 @@ interface Occurrence {
   batch: PrepComponent[];
 }
 
+// A batch part with only a flavour the WEEK chose (the ones the coach's screen lists: "lemon-herb", "teriyaki"). A meal's own flavour word that is not one of them is an
+// ingredient, not a seasoning ("salsa egg whites", "olive oil flank steak": Dec 4 walk-through, W4), so the part is named plainly. A week that lists no flavours keeps
+// what its meals say (there is nothing to check against).
+const flavourKey = (f: string) => f.toLowerCase().replace(/[-_/]/g, " ").replace(/\s+/g, " ").trim();
+export function withWeekFlavours(batch: PrepComponent[], weekFlavours: string[] | undefined): PrepComponent[] {
+  const known = new Set((weekFlavours ?? []).map(flavourKey).filter(Boolean));
+  if (known.size === 0) return batch;
+  return batch.map((c) => {
+    if (!c.flavour || known.has(flavourKey(c.flavour))) return c;
+    const { flavour: _notAWeekFlavour, ...rest } = c;
+    void _notAWeekFlavour;
+    return rest;
+  });
+}
+
+// A batch part's name as the client reads it: without the way it is cooked in brackets ("Asparagus (roasted)" is "Asparagus": the cook step says how; W10).
+export const shownName = (name: string): string => name.replace(/\s*\(([^)]*)\)/g, (all, inner: string) => (COOKED_WORD.test(inner) ? "" : all)).replace(/\s+/g, " ").trim() || name;
+
 // a batch protein with a real flavour (not none, and not "plain": PLAIN_FLAVOUR)
 const seasoned = (c: PrepComponent): boolean => c.role === "protein" && !!c.flavour && !PLAIN_FLAVOUR.test(c.flavour.trim());
 
@@ -347,7 +366,7 @@ function fromDraft(draft: WeekDraft): { occ: Occurrence[]; cookDays: Weekday[] }
       // the kind of the day's slot it fills, not of the meal (Dec 4 third run: a lunch meal at dinner was "Tue Lunch 2")
       const spec = slot.specId ? specs.find((x) => x.id === slot.specId) : undefined;
       const kind = spec ? kindOf(spec.title) : meal.slot === "any" ? kindOf(meal.spec.title) : meal.slot;
-      occ.push({ weekday: day.weekday, ...cover, label: `${WEEKDAY_SHORT[day.weekday]} ${cap(kind)}`, kind, mealKey: meal.mealKey, mealName: opt.recipeName, batch: scaled.prep?.batch ?? [] });
+      occ.push({ weekday: day.weekday, ...cover, label: `${WEEKDAY_SHORT[day.weekday]} ${cap(kind)}`, kind, mealKey: meal.mealKey, mealName: opt.recipeName, batch: withWeekFlavours(scaled.prep?.batch ?? [], draft.prep.flavours) });
     }
   }
   return { occ: numbered(occ), cookDays };
@@ -375,7 +394,7 @@ function fromSaved(days: SavedWeekDay[]): { occ: Occurrence[]; cookDays: Weekday
     if (!cover || !choice.prep) continue;
     const weekday = new Date(`${row.log_date}T12:00:00Z`).getUTCDay() as Weekday;
     const kind = kindOf(title);
-    occ.push({ weekday, ...cover, label: `${WEEKDAY_SHORT[weekday]} ${cap(kind)}`, kind, mealKey: choice.prep.mealKey, mealName: choice.recipeName ?? "Meal", batch: choice.prep.batch ?? [] });
+    occ.push({ weekday, ...cover, label: `${WEEKDAY_SHORT[weekday]} ${cap(kind)}`, kind, mealKey: choice.prep.mealKey, mealName: choice.recipeName ?? "Meal", batch: withWeekFlavours(choice.prep.batch ?? [], choice.prep.week?.flavours) });
   }
   return { occ: numbered(occ), cookDays };
 }
@@ -470,20 +489,22 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
   const tasks: PrepTask[] = [];
   for (const { cook, mine } of byCookDay(week)) {
     // cook: each food in bulk, raw or dry grams summed over every portion this cook day feeds (cooked grams turned back into raw or dry ones)
-    const foods = new Map<string, { c: PrepComponent; grams: number; state: PrepComponent["state"]; converted: boolean; covers: Set<string> }>();
+    const foods = new Map<string, { c: PrepComponent; grams: number; state: PrepComponent["state"]; converted: boolean; covers: Set<string>; overnight: boolean }>();
     for (const o of mine) {
       for (const c of o.batch) {
         if (c.role === "sauce" || c.role === "other") continue;
         const w = weighedOf(c);
         const key = `${c.name.toLowerCase()}|${w.state}`;
-        const f = foods.get(key) ?? { c, grams: 0, state: w.state, converted: false, covers: new Set<string>() };
+        const f = foods.get(key) ?? { c, grams: 0, state: w.state, converted: false, covers: new Set<string>(), overnight: false };
+        // overnight oats are mixed and chilled, never cooked (W10: "Oats, 80 g dry. Cook as the package says.")
+        if (/\bovernight\b/i.test(o.mealName) && /\boats?\b|\boatmeal\b/i.test(c.name)) f.overnight = true;
         f.grams += w.grams;
         f.converted = f.converted || w.converted;
         f.covers.add(o.label);
         foods.set(key, f);
       }
     }
-    for (const { c, grams: exact, state, converted, covers } of foods.values()) {
+    for (const { c, grams: exact, state, converted, covers, overnight } of foods.values()) {
       const grams = batchGrams(exact);
       if (isCannedLegume({ name: c.name, state })) {
         tasks.push({ cookDay: cook, kind: "cook", text: rinseTextOf(c.name, exact), grams, covers: [...covers] });
@@ -491,15 +512,16 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
       }
       const how = cookingOf(c.name, c.role);
       // "Chicken breast, 990 g raw. Bake at 425°F for 20–25 minutes, until 165°F inside." (the screen adds the pounds and "Makes N portions")
-      const head = `${capFirst(c.name)}, ${gramsText(grams)}${state === "as is" ? "" : ` ${state}`}.`;
+      const head = `${capFirst(shownName(c.name))}, ${gramsText(grams)}${state === "as is" ? "" : ` ${state}`}.`;
       let step = cookStepOf(c);
       // a grain given in cooked grams: what the dry amount makes, so the client can check it ("Cook as the bag says, to make about 600 g cooked.")
       const y = converted && state === "dry" ? yieldOf(c.name) : undefined;
       if (y && step) step = `${step.replace(/\.$/, "")}, to make about ${gramsText(Math.round((grams * y.cooked) / 10) * 10)} cooked.`;
       // a batch food with no cook step (a week saved before Dec 2): what to do with it, never a bare amount
+      if (!step && overnight) step = "No cooking: mix it with the rest of the meal and chill overnight.";
       if (!step) {
         if (c.role === "veg") {
-          tasks.push({ cookDay: cook, kind: "cook", text: `Wash and pack fresh ${c.name.replace(/^fresh\s+/i, "").toLowerCase()}, ${gramsText(grams)}.`, grams, covers: [...covers] });
+          tasks.push({ cookDay: cook, kind: "cook", text: `Wash and pack fresh ${shownName(c.name).replace(/^fresh\s+/i, "").toLowerCase()}, ${gramsText(grams)}.`, grams, covers: [...covers] });
           continue;
         }
         step = c.role === "protein" || BREADS.test(c.name) ? "Ready to eat: portion it into the boxes." : "Cook as the package says.";
@@ -525,21 +547,22 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
     for (const f of flavours.values()) {
       // "Chicken breast, 495 g: lemon-herb (for lunches)"
       const kinds = [...new Set(mine.filter((o) => f.covers.has(o.label)).map((o) => plural(o.kind)))];
-      tasks.push({ cookDay: cook, kind: "season", text: `${capFirst(f.name)}, ${gramsText(batchGrams(f.grams))}: ${f.flavour.toLowerCase()} (for ${listText(kinds)})`, grams: batchGrams(f.grams), flavour: f.flavour, covers: [...f.covers] });
+      tasks.push({ cookDay: cook, kind: "season", text: `${capFirst(shownName(f.name))}, ${gramsText(batchGrams(f.grams))}: ${f.flavour.toLowerCase()} (for ${listText(kinds)})`, grams: batchGrams(f.grams), flavour: f.flavour, covers: [...f.covers] });
     }
 
     // pack: one box per portion, by meal, with each box's cooked amounts
     // one line per meal and slot (Dec 4 third run: "3 lunch boxes (Lunch 1)" covered "Thu Lunch 2" and "Fri Lunch 2")
-    const meals = new Map<string, { name: string; kind: string; nth?: number; box: boolean; parts: Map<string, { text: string; unit: "cup" | "g"; values: number[] }>; covers: string[] }>();
+    const meals = new Map<string, { name: string; kind: string; nth?: number; box: boolean; parts: Map<string, { text: string; grams: number[]; cups: number[] }>; covers: string[] }>();
     for (const o of mine) {
       if (o.batch.length === 0) continue;
       const lineKey = `${o.mealKey}|${o.kind}|${o.nth ?? 0}`;
-      const m = meals.get(lineKey) ?? { name: o.mealName, kind: o.kind, nth: o.nth, box: packsAsBox(o.kind, o.batch), parts: new Map<string, { text: string; unit: "cup" | "g"; values: number[] }>(), covers: [] as string[] };
+      const m = meals.get(lineKey) ?? { name: o.mealName, kind: o.kind, nth: o.nth, box: packsAsBox(o.kind, o.batch), parts: new Map<string, { text: string; grams: number[]; cups: number[] }>(), covers: [] as string[] };
       for (const c of o.batch.filter((x) => x.role !== "other")) {
-        const name = `${seasoned(c) && c.flavour ? `${c.flavour.toLowerCase()} ` : ""}${c.name.toLowerCase()}`;
+        const name = `${seasoned(c) && c.flavour ? `${c.flavour.toLowerCase()} ` : ""}${shownName(c.name).toLowerCase()}`;
         const amt = boxAmountOf(c);
-        const p = m.parts.get(name) ?? { text: name, unit: amt.unit, values: [] as number[] };
-        p.values.push(amt.value);
+        const p = m.parts.get(name) ?? { text: name, grams: [] as number[], cups: [] as number[] };
+        p.grams.push(amt.grams);
+        if (amt.unit === "cup") p.cups.push(amt.value);
         m.parts.set(name, p);
       }
       m.covers.push(o.label);
@@ -547,10 +570,11 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
     }
     for (const m of meals.values()) {
       const n = m.covers.length;
-      const parts = [...m.parts.values()].map((p) => `${amountRange(p.values, p.unit)} ${p.text}`);
+      // every part in grams; a cooked grain's cups after it in brackets (W10: "265 g flank steak + 2 cups rice" mixed the two)
+      const parts = [...m.parts.values()].map((p) => `${amountRange(p.grams, "g")} ${p.text}${p.cups.length > 0 ? ` (${amountRange(p.cups, "cup")})` : ""}`);
       // which of the day's lunches it is, on a 4-meal day ("3 lunch boxes (Lunch 2): ...")
       const which = m.nth ? ` (${cap(m.kind)} ${m.nth})` : "";
-      // "3 lunch boxes: 125 g chipotle chicken breast + 1 cup white rice" (the meal's name when it has no batch parts to list)
+      // "3 lunch boxes: 125 g chipotle chicken breast + 160 g white rice (1 cup)" (the meal's name when it has no batch parts to list)
       if (m.box || parts.length === 0) tasks.push({ cookDay: cook, kind: "pack", text: `${n} ${m.kind} ${n === 1 ? "box" : "boxes"}${which}: ${parts.length > 0 ? parts.join(" + ") : m.name}`, covers: m.covers });
       // "Breakfast add-on from the fridge: 135 g black beans"
       else tasks.push({ cookDay: cook, kind: "pack", text: `${cap(m.kind)}${m.nth ? ` ${m.nth}` : ""} ${ADD_ON_FROM_FRIDGE}: ${parts.join(" + ")}`, covers: m.covers });
