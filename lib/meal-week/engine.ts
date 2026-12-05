@@ -901,6 +901,8 @@ export function recheckDraft(draft: WeekDraft, deps: Pick<WeekEngineDeps, "rules
       if (!o) return false;
       const slot = m.slot === "any" ? m.spec.slot : m.slot;
       if (!Number.isFinite(s.scale) || s.scale < MIN_SCALE - 1e-9) return true;
+      // a meal whose portion cannot change is only ever at x1 (scale.ts isScalable)
+      if (!isScalable(o)) return Math.abs(s.scale - 1) > 1e-9 || !!s.lineScales;
       // a day that moved an AI meal's parts apart: each line within x0.7 and its own one-sitting caps
       if (s.lineScales) {
         const lines = o.aiLines ?? [];

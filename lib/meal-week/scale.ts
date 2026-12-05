@@ -146,8 +146,20 @@ export function lineScalesOf(o: WeekOption, parts: MealPart[], scales: number[])
   return out;
 }
 
-// Whether the meal can be scaled at all (an AI meal with its lines, or a library or coach meal with structured lines).
-export const isScalable = (o: WeekOption): boolean => (o.aiLines?.length ?? 0) > 0 || (o.lines?.length ?? 0) > 0;
+// Whether the meal's portion can really change, exactly as scaleOption scales it (Code Chat review, Dec 4: a library meal with one unstructured line was fitted at x1.1 while
+// scaleOption left it as it was, so the day's fit counted food that was never there). An AI meal: at least one line whose amount can be rewritten (the rest stay as
+// designed: partsOf "fixed"). A library or coach meal: the plan scaler rewrites all of its lines (lib/plan-scaling.ts scaleChoice), else it stays at x1.
+const scalableMemo = new WeakMap<WeekOption, boolean>();
+export function isScalable(o: WeekOption): boolean {
+  if ((o.aiLines?.length ?? 0) > 0) return o.aiLines!.some((l) => lineRoleOf(l) !== "fixed");
+  if ((o.lines?.length ?? 0) === 0) return false;
+  let ok = scalableMemo.get(o);
+  if (ok === undefined) {
+    ok = scaleChoice(choiceFromOption(o), 1.1) !== null;
+    scalableMemo.set(o, ok);
+  }
+  return ok;
+}
 
 // The prep parts at the new portion: the batch grams by the ratio of their own line, and the fresh add-ons read again from the scaled lines (so "½ cup black beans" follows the
 // portion of the day).

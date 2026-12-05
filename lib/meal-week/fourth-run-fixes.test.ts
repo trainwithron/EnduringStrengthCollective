@@ -2,18 +2,25 @@
 // (calories and protein, then carbs and fat, then even portions), no portion goes below x0.7, a whole meal goes past x1.4 only to land calories and protein, and an AI
 // meal's parts may move apart ("a bit less chicken, more rice"), with every number read from the scaled lines.
 import { describe, it, expect } from "vitest";
-import { fitDays, rebalanceDays, dayTargetOf } from "./engine";
+import { fitDays, rebalanceDays, dayTargetOf, recheckDraft } from "./engine";
 import { dayMisses, fitDay, fitKey, keyLess, type ScalableMeal } from "./portions";
-import { lineMaxScaleOf, lineRoleOf, MAX_SCALE, maxScaleOf, MIN_SCALE, partsOf, scaleOption, shownMacros, slotOption, STRETCH_SCALE } from "./scale";
+import { isScalable, lineMaxScaleOf, lineRoleOf, MAX_SCALE, maxScaleOf, MIN_SCALE, partsOf, scaleOption, shownMacros, slotOption, STRETCH_SCALE } from "./scale";
 import { foodNameOf } from "./fresh";
 import { weekToPlanRows } from "./save";
 import { weekGrid } from "@/components/coach/desktop/ai-week/view";
 import { mealsForDay, planTotals } from "@/lib/client-meal-view";
+import { ENABLED_TEMPLATES, scaleTemplate } from "@/lib/meal-templates";
+import { fromTemplateMeal } from "@/lib/scaled-meal";
+import { optionFromScaled } from "@/lib/library-meal-plan";
 import type { MealSlot } from "@/lib/meal-engine";
 import type { WeekBuildInput, WeekDay, WeekDraft, WeekMeal, WeekOption, Weekday } from "./types";
 
 type Line = [raw: string, p: number, c: number, f: number];
-const gramsOf = (raw: string) => Number(/(\d+(?:\.\d+)?)\s*g\b/.exec(raw.split(":")[1] ?? "")?.[1] ?? NaN);
+// grams as the verifier reads them: null when the line gives none ("Rice: 1 cup")
+const gramsOf = (raw: string): number | null => {
+  const g = Number(/(\d+(?:\.\d+)?)\s*g\b/.exec(raw.split(":")[1] ?? "")?.[1] ?? NaN);
+  return Number.isFinite(g) ? g : null;
+};
 const kcal = (p: number, c: number, f: number) => p * 4 + c * 4 + f * 9;
 const aiOption = (key: string, name: string, lines: Line[], extra: Partial<WeekOption> = {}): WeekOption => {
   const aiLines = lines.map(([rawLine, p, c, f]) => ({ rawLine, name: foodNameOf(rawLine), grams: gramsOf(rawLine), fdcId: 1, proteinG: p, carbsG: c, fatG: f }));
@@ -292,5 +299,51 @@ describe("5: a part-scaled day adds up to the same numbers on every screen", () 
     const lib = { recipeId: "x", recipeName: "Lib", ingredients: [], macros: { calories: 500, proteinG: 40, carbsG: 50, fatG: 15 }, lines: [{ name: "Salmon", label: "Salmon (raw): 240g", grams: 240 }] } as unknown as WeekOption;
     expect(partsOf(lib, "lunch")).toBeNull();
     expect(maxScaleOf(lib, "lunch")).toBeCloseTo(300 / 240, 9);
+  });
+});
+
+// ---- 6: a meal is fitted only by what really changes (Code Chat review, Dec 4) --------------------------------------------------------------------------------------------
+
+describe("6: isScalable agrees with scaleOption", () => {
+  const libraryOption = (): WeekOption => {
+    for (const t of ENABLED_TEMPLATES.filter((x) => x.slot === "lunch" && x.archetypes.includes("omnivore"))) {
+      const s = scaleTemplate(t, { proteinG: 40, carbsG: 60, fatG: 20 });
+      if (s) return optionFromScaled(fromTemplateMeal(s, t)) as unknown as WeekOption;
+    }
+    throw new Error("no template fits");
+  };
+  // a coach's own recipe: lines with no stored amounts the plan scaler can rewrite
+  const coachRecipe = { recipeId: "c1", recipeName: "Coach Bowl", ingredients: ["200g chicken", "1 cup rice"], macros: { calories: 600, proteinG: 50, carbsG: 60, fatG: 15 }, lines: [{ name: "Chicken", label: "Chicken", grams: 200 }, { name: "Rice", label: "Rice", grams: 180 }] } as unknown as WeekOption;
+  it("true exactly when scaleOption really changes the meal", () => {
+    const lib = libraryOption();
+    const oneLoose = { ...lib, lines: lib.lines!.map((l, i) => (i === 0 ? { name: l.name, label: l.label, grams: l.grams } : l)) } as WeekOption;
+    const aiFixed = aiOption("A", "Fixed", [["Rice: 1 cup", 5, 45, 0.5]]);
+    const aiSome = aiOption("B", "Some", [["Rice: 1 cup", 5, 45, 0.5], ["Chicken Breast (cooked): 150g", 46.5, 0, 5.4]]);
+    for (const o of [lib, oneLoose, coachRecipe, aiFixed, aiSome]) {
+      const changes = scaleOption(o, 1.1) !== o && JSON.stringify(scaleOption(o, 1.1).ingredients) !== JSON.stringify(o.ingredients);
+      expect(isScalable(o), o.recipeName).toBe(changes);
+    }
+    expect(isScalable(lib)).toBe(true);
+    expect(isScalable(oneLoose)).toBe(false);
+    expect(isScalable(coachRecipe)).toBe(false);
+    expect(isScalable(aiFixed)).toBe(false);
+    expect(isScalable(aiSome)).toBe(true);
+  });
+  it("a meal that cannot change stays at x1 in the day's fit, and the day's totals count it as it is", () => {
+    const meals = { C: { ...weekMeal("C", "lunch", "Coach Bowl", []), options: [coachRecipe] } as WeekMeal, L: weekMeal("L", "dinner", "Chicken Rice Bowl", [["Chicken Breast (cooked): 150g", 46.5, 0, 5.4], ["White Rice (cooked): 220g", 5.9, 61.6, 0.7]]) };
+    const both = shownMacros(coachRecipe).calories + shownMacros(meals.L.options[0]).calories;
+    const day = { weekday: 0, date: "2026-12-06", bucket: "daily", targets: { calories: both * 1.2, protein: 125, carbs: 150, fats: 30 }, slots: [{ mealKey: "C", scale: 1, specId: "2" }, { mealKey: "L", scale: 1, specId: "3" }], totals: shownMacros(coachRecipe), withinTolerance: false } as unknown as WeekDay;
+    const [fitted] = fitDays({ days: [day], meals, input: { diet: "omnivore" } });
+    expect(fitted.slots[0].scale).toBe(1);
+    expect(fitted.slots[0].lineScales).toBeUndefined();
+    expect(fitted.totals.calories).toBe(shownMacros(coachRecipe).calories + shownMacros(slotOption(meals.L.options[0], fitted.slots[1])).calories);
+  });
+  it("a draft sent back with such a meal at another scale is fitted again to x1", () => {
+    const draft = draftOf(WEEKS.youth);
+    draft.meals.C = { ...weekMeal("C", "lunch", "Coach Bowl", []), options: [coachRecipe] } as WeekMeal;
+    draft.days = draft.days.map((d, i) => (i === 0 ? { ...d, slots: d.slots.map((s) => (s.specId === "2" ? { mealKey: "C", scale: 1.15, specId: "2" } : s)) } : d));
+    const back = recheckDraft(draft, { rules: null, youth: false, library: () => null });
+    expect(back).not.toBe(draft);
+    expect(back.days[0].slots.find((s) => s.mealKey === "C")!.scale).toBe(1);
   });
 });
