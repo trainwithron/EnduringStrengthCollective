@@ -3,7 +3,7 @@
 // looks alike everywhere it repeats and every change to it goes to all of those days.
 import { computeCarbCyclingTargets, type MacroTargets } from "@/lib/meal-engine";
 import { DAY_TYPE_LABEL } from "@/lib/client-meal-view";
-import { scaleOption } from "@/lib/meal-week/scale";
+import { shownMacros, slotOption } from "@/lib/meal-week/scale";
 import { WEEKDAY_SHORT, type MealCheck, type WeekDraft, type WeekMeal, type WeekOption, type WeekTargets, type Weekday } from "@/lib/meal-week/types";
 
 export interface Numbers {
@@ -27,12 +27,12 @@ export function optionNumbers(opt: WeekOption | null, scale = 1): Numbers {
   return { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 };
 }
 
-// An option at one day's portions, scaled exactly as the engine scales it (so a day's cells add up to its total), and its numbers there.
-export function optionOnDay(opt: WeekOption | null, scale: number): { option: WeekOption | null; numbers: Numbers } {
-  if (!opt || Math.abs(scale - 1) < 1e-9) return { option: opt, numbers: optionNumbers(opt) };
-  const scaled = scaleOption(opt, scale);
-  // an option with no lines to scale keeps its lines; its numbers move with the portion
-  return scaled === opt ? { option: opt, numbers: optionNumbers(opt, scale) } : { option: scaled, numbers: optionNumbers(scaled) };
+// An option at one day's portions and its numbers there, by the same two functions the engine's day totals and the saved plan use (scale.ts slotOption + shownMacros), so a
+// day's cells add up to its total and show exactly what the client gets.
+export function optionOnDay(opt: WeekOption | null, scale: number, lineScales?: number[]): { option: WeekOption | null; numbers: Numbers } {
+  if (!opt) return { option: null, numbers: optionNumbers(null) };
+  const shown = slotOption(opt, { scale, lineScales });
+  return { option: shown, numbers: shownMacros(shown) };
 }
 
 export interface GridCell {
@@ -112,7 +112,7 @@ export function weekGrid(draft: WeekDraft): WeekGrid {
         mealKey: slot.mealKey,
         meal,
         name: opt?.recipeName ?? meal.spec.title,
-        numbers: optionOnDay(opt, slot.scale).numbers,
+        numbers: optionOnDay(opt, slot.scale, slot.lineScales).numbers,
         shade: shades.get(slot.mealKey)!,
         locked: !!meal.locked,
       };
@@ -129,16 +129,25 @@ export const mealDayLabels = (draft: WeekDraft, mealKey: string): string[] => dr
 export function mealNumbersOnFirstDay(draft: WeekDraft, mealKey: string): Numbers {
   const meal = draft.meals[mealKey];
   const slot = draft.days.flatMap((d) => d.slots).find((s) => s.mealKey === mealKey);
-  return optionOnDay(meal ? shownOption(meal) : null, slot?.scale ?? 1).numbers;
+  return optionOnDay(meal ? shownOption(meal) : null, slot?.scale ?? 1, slot?.lineScales).numbers;
+}
+
+const close = (a: number, b: number) => Math.abs(a - b) <= 1e-9;
+// Two days' portions of a meal are the same: the same scale and the same per-line scales (none on both, or equal line by line).
+function sameScales(a: { scale: number; lineScales?: number[] }, b: { scale: number; lineScales?: number[] }): boolean {
+  if (!close(a.scale, b.scale)) return false;
+  if (!a.lineScales || !b.lineScales) return !a.lineScales && !b.lineScales;
+  return a.lineScales.length === b.lineScales.length && a.lineScales.every((x, i) => close(x, b.lineScales![i]));
 }
 
 // The meal as the side panel shows it: its lines and numbers at the portions of the day the coach clicked (else its first day), and whether other days differ.
 export function mealOnDay(draft: WeekDraft, mealKey: string, date: string): { option: WeekOption | null; numbers: Numbers; dayLabel: string; varies: boolean } {
   const meal = draft.meals[mealKey];
-  const placed = draft.days.flatMap((d) => d.slots.filter((s) => s.mealKey === mealKey).map((s) => ({ day: d, scale: s.scale })));
+  const placed = draft.days.flatMap((d) => d.slots.filter((s) => s.mealKey === mealKey).map((s) => ({ day: d, scale: s.scale, lineScales: s.lineScales })));
   const here = placed.find((p) => p.day.date === date) ?? placed[0];
-  const { option, numbers } = optionOnDay(meal ? shownOption(meal) : null, here?.scale ?? 1);
-  const varies = placed.some((p) => Math.abs(p.scale - (here?.scale ?? 1)) > 1e-9);
+  const { option, numbers } = optionOnDay(meal ? shownOption(meal) : null, here?.scale ?? 1, here?.lineScales);
+  // other days differ when their portion OR their parts' own scales do (a day can keep the meal's scale and move its parts apart)
+  const varies = !!here && placed.some((p) => !sameScales(p, here));
   return { option, numbers, dayLabel: here ? WEEKDAY_SHORT[here.day.weekday] : "", varies };
 }
 

@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isBareAllergenWord, isRestrictionFragment, mergeRules, rulesFromTypedText, stricterDiet, describeTypedRules } from "./typed-restrictions";
+import { isBareAllergenWord, isRestrictionFragment, mergeRules, RESTRICTIONS_FIELD, rulesFromTypedText, stricterDiet, describeTypedRules } from "./typed-restrictions";
 import { noteWithRestrictions, requestsFromAnswers, splitRequests } from "./meal-plan-rebuild";
 import { readRetryNote, rulesForRetry } from "./meal-plan-retry";
 import { buildSelectionContext, generateLibraryWeek } from "./library-meal-plan";
@@ -62,18 +62,18 @@ describe("fix 1: the -free forms and condition words are allergies (AI path and 
       ["I'm allergic to shellfish", ["shellfish"]],
     ];
     for (const [text, groups] of cases) {
-      const t = rulesFromTypedText(text);
+      const t = rulesFromTypedText(text, RESTRICTIONS_FIELD);
       expect(t.allergies.sort(), text).toEqual(groups.sort());
       // never a dislike of the literal words (the old reading)
       expect(t.dislikes, text).toEqual([]);
     }
-    expect(rulesFromTypedText("celiac, dairy-free, egg-free").allergies.sort()).toEqual(["dairy", "egg", "wheat or gluten"]);
-    expect(rulesFromTypedText("plant-based").dietType).toBe("vegan");
-    expect(rulesFromTypedText("vegan, gluten-free")).toMatchObject({ dietType: "vegan", allergies: ["wheat or gluten"] });
+    expect(rulesFromTypedText("celiac, dairy-free, egg-free", RESTRICTIONS_FIELD).allergies.sort()).toEqual(["dairy", "egg", "wheat or gluten"]);
+    expect(rulesFromTypedText("plant-based", RESTRICTIONS_FIELD).dietType).toBe("vegan");
+    expect(rulesFromTypedText("vegan, gluten-free", RESTRICTIONS_FIELD)).toMatchObject({ dietType: "vegan", allergies: ["wheat or gluten"] });
   });
 
   it("B12: a coach types 'celiac, dairy-free, egg-free' with nothing saved: the library week has 0 gluten, dairy or egg (audit's checker)", () => {
-    const rules = mergeRules({}, rulesFromTypedText("celiac, dairy-free, egg-free"));
+    const rules = mergeRules({}, rulesFromTypedText("celiac, dairy-free, egg-free", RESTRICTIONS_FIELD));
     const audit: RuleSet = { allergies: ["gluten", "dairy", "egg"], diet: "omnivore", dislikes: [] };
     const open = breaches(week({}), audit);
     // the library does offer those foods to a client without the rules (the week was not safe by luck)
@@ -88,11 +88,11 @@ describe("fix 1: the -free forms and condition words are allergies (AI path and 
 
   it("the AI route reads the note itself, with the same reader, and only ever adds", () => {
     const route = src("app/api/ai/generate-meal-plan/route.ts");
-    expect(route).toContain("rulesFromTypedText(dietaryRestrictions)");
+    expect(route).toContain("rulesFromTypedText(dietaryRestrictions, RESTRICTIONS_FIELD)");
     expect(route).toContain("...cleanExtra(typed?.allergies)");
     expect(route).toContain("...cleanExtra(typed?.dislikes)");
     // the structured items it adds survive its own cleaning ("wheat or gluten", "tree nut")
-    for (const a of rulesFromTypedText("celiac, nut-free, dairy-free").allergies) expect(/^[a-z][a-z -]{1,39}$/.test(a), a).toBe(true);
+    for (const a of rulesFromTypedText("celiac, nut-free, dairy-free", RESTRICTIONS_FIELD).allergies) expect(/^[a-z][a-z -]{1,39}$/.test(a), a).toBe(true);
   });
 });
 
@@ -116,12 +116,12 @@ describe("fix 2: 'Rebuild with their requests' sends restrictions as rules, neve
     for (const r of ["salmon", "Mexican", "more chicken please", "extra rice", "quick breakfasts", "lots of veggies"]) expect(isRestrictionFragment(r), r).toBe(false);
     // "no nuts and eggs" stays one piece: its eggs are never filed as a food they want
     expect(splitRequests("no nuts and eggs")).toEqual({ restrictions: "no nuts and eggs", favorites: "" });
-    expect(rulesFromTypedText("no nuts and eggs").allergies.sort()).toEqual(["egg", "peanut", "tree nut"]);
+    expect(rulesFromTypedText("no nuts and eggs", RESTRICTIONS_FIELD).allergies.sort()).toEqual(["egg", "peanut", "tree nut"]);
   });
   it("B08: the rebuilt week has 0 fish (audit's checker), and chicken still offered", () => {
     const split = splitRequests(requestsFromAnswers(answers));
     const note = noteWithRestrictions("", split.restrictions);
-    const rules = mergeRules({ allergies: [] }, rulesFromTypedText(note));
+    const rules = mergeRules({ allergies: [] }, rulesFromTypedText(note, RESTRICTIONS_FIELD));
     const audit: RuleSet = { allergies: [], diet: "omnivore", dislikes: ["fish"] };
     const target = { calories: 2000, protein: 150, carbs: 200, fats: 67 };
     // before: the requests as a like of "more chicken please, no fish" (the old wiring) left fish in the week
@@ -141,14 +141,14 @@ describe("fix 2: 'Rebuild with their requests' sends restrictions as rules, neve
 
 describe("fix 10: 'more X', 'extra X', 'add X' are likes", () => {
   it("reads them as likes, never as something avoided", () => {
-    expect(rulesFromTypedText("more chicken")).toEqual({ allergies: [], dislikes: [], dietType: null, likes: ["chicken"] });
-    expect(rulesFromTypedText("extra rice").likes).toEqual(["rice"]);
-    expect(rulesFromTypedText("add salmon").likes).toEqual(["salmon"]);
-    expect(rulesFromTypedText("lots of veggies").likes).toEqual(["veggies"]);
-    expect(rulesFromTypedText("plenty of fruit").likes).toEqual(["fruit"]);
+    expect(rulesFromTypedText("more chicken", RESTRICTIONS_FIELD)).toEqual({ allergies: [], dislikes: [], dietType: null, likes: ["chicken"] });
+    expect(rulesFromTypedText("extra rice", RESTRICTIONS_FIELD).likes).toEqual(["rice"]);
+    expect(rulesFromTypedText("add salmon", RESTRICTIONS_FIELD).likes).toEqual(["salmon"]);
+    expect(rulesFromTypedText("lots of veggies", RESTRICTIONS_FIELD).likes).toEqual(["veggies"]);
+    expect(rulesFromTypedText("plenty of fruit", RESTRICTIONS_FIELD).likes).toEqual(["fruit"]);
     // a restriction wearing like-wording is still the restriction (the safe direction)
-    expect(rulesFromTypedText("more food without dairy").likes).toEqual([]);
-    expect(rulesFromTypedText("prefers no dairy").allergies).toEqual(["dairy"]);
+    expect(rulesFromTypedText("more food without dairy", RESTRICTIONS_FIELD).likes).toEqual([]);
+    expect(rulesFromTypedText("prefers no dairy", RESTRICTIONS_FIELD).allergies).toEqual(["dairy"]);
   });
   it("B08 retry 'no fish, more chicken': fish is left out, chicken is liked, and the wording says so", () => {
     const r = readRetryNote("no fish, more chicken");
@@ -344,7 +344,8 @@ describe("Code Chat review: every phrasing through the note, the client retry an
   for (const row of PHRASES) {
     it(row.t, () => {
       // 1. the note (the coach's restrictions note, and the AI route's own read of it)
-      const note = rulesFromTypedText(row.t);
+      // (the one-day builder's restrictions field: a food named on its own is out there; a free-text note reads it in lib/typed-notes-context.test.ts)
+      const note = rulesFromTypedText(row.t, RESTRICTIONS_FIELD);
       expect([...note.allergies].sort(), "allergies").toEqual([...(row.a ?? [])].sort());
       expect([...note.dislikes].sort(), "dislikes").toEqual([...(row.d ?? [])].sort());
       expect(note.dietType, "diet").toBe(row.diet ?? null);
@@ -373,7 +374,7 @@ describe("Code Chat review: every phrasing through the note, the client retry an
   it("mixed pieces: each part goes where it belongs", () => {
     // LOW: tree nuts are out, the peanuts said to be fine make no rule (and stay as request text)
     expect(splitRequests("tree nuts only, peanuts fine")).toEqual({ restrictions: "tree nuts only", favorites: "peanuts fine" });
-    expect(rulesFromTypedText("tree nuts only, peanuts fine").allergies).toEqual(["tree nut"]);
+    expect(rulesFromTypedText("tree nuts only, peanuts fine", RESTRICTIONS_FIELD).allergies).toEqual(["tree nut"]);
     const retry = readRetryNote("tree nuts only, peanuts fine");
     expect(retry.ok && retry.dislikes).toEqual(["tree nut"]);
     // a restricting list ends at the sentence, and a like piece ends it too
@@ -390,14 +391,14 @@ describe("Code Chat review: every phrasing through the note, the client retry an
     for (const t of ["salmon", "Mexican", "quick breakfasts", "free range eggs", "steak and sweet potato"]) expect(splitRequests(t).restrictions, t).toBe("");
   });
   it("one shellfish named as out covers its other name and plurals: 'except shrimp' drops a prawn recipe", () => {
-    const rules = mergeRules({}, rulesFromTypedText("loves seafood except shrimp"));
+    const rules = mergeRules({}, rulesFromTypedText("loves seafood except shrimp", RESTRICTIONS_FIELD));
     expect(checkLines(["Garlic Prawns: 150 g"], rules).length).toBeGreaterThan(0);
     expect(checkLines(["Shrimp Tacos"], rules).length).toBeGreaterThan(0);
     expect(checkLines(["Seared Scallops: 150 g", "Salmon: 150 g"], rules)).toEqual([]);
     const saved = readRetryNote("loves seafood except shrimp");
     if (!saved.ok) throw new Error("not understood");
     expect(checkLines(["Prawn stir fry"], rulesForRetry({ allergies: [], intolerances: [], dislikes: saved.dislikes, dietType: "omnivore" }, saved)).length).toBeGreaterThan(0);
-    const mussels = mergeRules({}, rulesFromTypedText("loves seafood except mussels"));
+    const mussels = mergeRules({}, rulesFromTypedText("loves seafood except mussels", RESTRICTIONS_FIELD));
     expect(checkLines(["Steamed mussels: 200 g"], mussels).length).toBeGreaterThan(0);
     expect(checkLines(["Steamed mussel: 200 g"], mussels).length).toBeGreaterThan(0);
   });
@@ -405,10 +406,10 @@ describe("Code Chat review: every phrasing through the note, the client retry an
 
 describe("fix 14: kosher and halal", () => {
   it("kosher is no pork and no shellfish; halal is no pork and no alcohol", () => {
-    const k = rulesFromTypedText("kosher");
+    const k = rulesFromTypedText("kosher", RESTRICTIONS_FIELD);
     expect(k.dislikes.sort()).toEqual(["pork", "shellfish"]);
     expect(describeTypedRules(k)).toBe("avoids pork, shellfish");
-    const h = rulesFromTypedText("halal");
+    const h = rulesFromTypedText("halal", RESTRICTIONS_FIELD);
     expect(h.dislikes).toEqual(expect.arrayContaining(["pork", "alcohol", "wine", "beer"]));
     const rules = mergeRules({}, k);
     expect(checkLines(["Bacon: 30 g"], rules).length).toBeGreaterThan(0);
@@ -473,7 +474,7 @@ describe("the save guard: a plan is never saved with a meal that has nothing in 
     expect(emptyMealMessage(["Meal 3"])).toBe("A meal has nothing that fits yet: change the target or pick a meal for Meal 3.");
   });
   it("B04 shape: a vegan week whose library leaves a meal empty is stopped before anything is written", () => {
-    const vegan = mergeRules({}, rulesFromTypedText("vegan"));
+    const vegan = mergeRules({}, rulesFromTypedText("vegan", RESTRICTIONS_FIELD));
     const ctx = buildSelectionContext({ libraryData: null, rules: vegan, archetype: "vegan" });
     const w = generateLibraryWeek({ dates: DATES, dayMacros: () => ({ calories: 2230, protein: 120, carbs: 280, fats: 70 }), mealCount: 4, includeSnack: true, ctx, rotateFeatured: true });
     const empty = weekMealsWithNothing([w], DATES);

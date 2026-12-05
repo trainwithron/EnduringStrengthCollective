@@ -60,7 +60,25 @@ export function designSpecs(days: DayPlan[]): MealSpec[] {
   });
 }
 
-export const specKcal = (s: Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget">): number => s.proteinTarget * 4 + s.carbsTarget * 4 + s.fatTarget * 9;
+// The week's days by target: one group on a one-target week; the training days and the rest days on a carb-cycling week (Dec 4 audit: the design must see both, so it
+// designs real carb differences between them).
+export interface DayGroup {
+  bucket: MealPlanBucket;
+  weekdays: Weekday[];
+  targets: MacroTargets;
+  specs: MealSpec[];
+}
+export function dayGroupsOf(days: DayPlan[]): DayGroup[] {
+  const out: DayGroup[] = [];
+  for (const d of days) {
+    const g = out.find((x) => x.bucket === d.bucket);
+    if (g) g.weekdays.push(d.weekday);
+    else out.push({ bucket: d.bucket, weekdays: [d.weekday], targets: d.targets, specs: d.specs });
+  }
+  return out;
+}
+
+export const specKcal =(s: Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget">): number => s.proteinTarget * 4 + s.carbsTarget * 4 + s.fatTarget * 9;
 
 // The Sunday a date's week starts on (the planner's weeks start on Sunday).
 export function weekSundayOf(dateKey: string): string {

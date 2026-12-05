@@ -30,6 +30,9 @@ import type { DietType } from "@/lib/meal-templates/types";
 // 0 = Sunday ... 6 = Saturday (the app's convention: lib/meal-plan-assignment.ts getWeekDates).
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 export const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+// A flavour that means no seasoning at all (no seasoning step, no flavour in a box name). Here, not in prompt.ts, so the client-side prep list does not pull in the server-side
+// model code (prompt.ts imports lib/ai-meal-slot).
+export const PLAIN_FLAVOUR = /^(?:plain|none|no seasoning|unseasoned|simple|neutral|n ?a|salt only)$/i;
 
 // "prep": a meal-prep week (2 proteins + 2 carbs as bases, 2-3 flavours, few meals that repeat). "variety": more distinct meals.
 export type WeekStyle = "prep" | "variety";
@@ -66,6 +69,9 @@ export interface WeekBuildInput {
   likes: string[];
   // Free text from the coach ("quick breakfasts, she hates fish on weekdays").
   notes: string;
+  // The allergen groups the note mentions that the coach answered "No, it's fine" for, for THIS note text. Every other group the note mentions is kept out as an allergy
+  // (lib/typed-restrictions.ts noteAllergens; Ron, Dec 4).
+  noteFine?: string[];
   style: WeekStyle; // default "prep"
   simpleAndCheap: boolean; // default true
   useMyRecipesFirst: boolean; // default true: the coach's own recipes and favourites where they fit; the library only as a fallback
@@ -172,9 +178,13 @@ export interface WeekDay {
   // The meals of this day in slot order, by key into WeekDraft.meals, with this day's portion scale for each (1 = as the meal was built; the day's portions are adjusted to
   // land within 5% of calories and protein).
   // specId: the day's slot this meal fills ("1", "2", ..., "snack": lib/meal-engine.ts buildMealSpecs), so a slot that could not be filled never shifts the others.
-  slots: { mealKey: string; scale: number; specId?: string }[];
+  // lineScales: an AI meal whose parts this day moved apart ("a bit less chicken, more rice": scale.ts partsOf), each aiLine's own scale; `scale` is then the meal's
+  // calories-weighted scale. Absent: every line at `scale`. Always applied through scale.ts slotOption.
+  slots: { mealKey: string; scale: number; specId?: string; lineScales?: number[] }[];
   totals: DayTotals;
-  withinTolerance: boolean; // calories and protein both within 5%
+  withinTolerance: boolean; // calories and protein both within 5% (and a keto day no more than 10 g over its carbs)
+  // carbs or fat more than 25% from the day's target (the goal is 15%), named in the coach's notes (Dec 4 audit)
+  offMacros?: ("carbs" | "fat")[];
 }
 
 export interface WeekDraft {

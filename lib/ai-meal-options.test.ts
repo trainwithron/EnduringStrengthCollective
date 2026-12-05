@@ -43,7 +43,7 @@ vi.mock("@/lib/meal-option-verification", () => ({
 import { AiTruncatedError } from "@/lib/anthropic-client";
 import { AiRateLimitedError } from "@/lib/ai-usage";
 import { checkLines } from "@/lib/allergen-check";
-import { mergeRules, rulesFromTypedText } from "@/lib/typed-restrictions";
+import { mergeRules, RESTRICTIONS_FIELD, rulesFromTypedText } from "@/lib/typed-restrictions";
 import {
   bestOptions,
   GLUTEN_FREE_PROMPT_RULE,
@@ -258,8 +258,8 @@ describe("gluten-free clients: the prompt says how to write grain lines", () => 
       expect(needsGlutenFreeLabels(rules(r)), JSON.stringify(r)).toBe(true);
     }
     // a "celiac" note typed in the planner reaches the rules as a gluten allergy (the route merges it)
-    expect(needsGlutenFreeLabels(mergeRules(rules({}), rulesFromTypedText("celiac")))).toBe(true);
-    expect(needsGlutenFreeLabels(mergeRules(rules({}), rulesFromTypedText("gluten free please")))).toBe(true);
+    expect(needsGlutenFreeLabels(mergeRules(rules({}), rulesFromTypedText("celiac", RESTRICTIONS_FIELD)))).toBe(true);
+    expect(needsGlutenFreeLabels(mergeRules(rules({}), rulesFromTypedText("gluten free please", RESTRICTIONS_FIELD)))).toBe(true);
   });
 
   it("no gluten restriction: no rule", () => {

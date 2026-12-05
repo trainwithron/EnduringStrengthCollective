@@ -7,14 +7,16 @@
 // Plus a week-only sanity check: a meal far from its slot (more than 40% off its calories) is not kept, since the day's portions could not fix it sensibly.
 // A failed meal comes back with its reason in plain words (for the one rewrite, and for the coach's note).
 import type { VerifiedMealOption, RawMealOption } from "@/lib/meal-option-verification";
-import { checkLines, describeHit, type FoodRules } from "@/lib/allergen-check";
+import { ALLERGEN_KEYS, checkLines, describeHit, textHasAllergen, type FoodRules } from "@/lib/allergen-check";
 import { capAiPortions } from "@/lib/meal-option-portions";
 import type { MealSlot, MealSpec } from "@/lib/meal-engine";
 import type { MealLine } from "@/lib/meal-line";
 import type { MealCheck, PrepInfo, WeekOption, WeekPrepSettings } from "./types";
 import { flavourLabel, type RawWeekMeal } from "./prompt";
 import { specKcal } from "./days";
-import { prepPartsOf } from "./prep";
+import { prepPartsOf, withCookedVeg } from "./prep";
+import { weekCapProblem } from "./caps";
+export { WEEK_CAPS, weekCapOf, weekCapProblem } from "./caps";
 import { foodNameOf } from "./fresh";
 
 export const SLOT_KCAL_TOLERANCE = 0.4;
@@ -78,20 +80,20 @@ const NAME_FOODS: [RegExp, RegExp][] = [
   [/\bspinach\b/i, /spinach/],
   [/\bkale\b/i, /kale/],
   [/\bpeppers?\b/i, /pepper/],
-  [/\bonions?\b/i, /onion|shallot|scallion/],
+  [/\bonions?\b/i, /onion|shallot|scallion|leek|chive/],
   [/\bmushrooms?\b/i, /mushroom/],
   [/\btomato(?:es)?\b/i, /tomato/],
   [/\bsalsa\b/i, /salsa|pico/],
   [/\bpico\b/i, /pico|salsa/],
   [/\bguac(?:amole)?\b/i, /guac|avocado/],
   [/\bavocado\b/i, /avocado|guac/],
-  [/\bpotato(?:es)?\b/i, /potato/],
+  [/\bpotato(?:es)?\b/i, /potato|hash brown|tater|fries/],
   [/\brice\b/i, /rice/],
   [/\bquinoa\b/i, /quinoa/],
   [/\bbeans?\b/i, /\bbeans?\b/],
-  [/\bchickpeas?\b/i, /chickpea|garbanzo/],
+  [/\bchickpeas?\b/i, /chickpea|garbanzo|hummus/],
   [/\blentils?\b/i, /lentil/],
-  [/\b(?:pasta|noodles?)\b/i, /pasta|noodle|spaghetti|penne|macaroni|orzo/],
+  [/\b(?:pasta|noodles?)\b/i, /pasta|noodle|spaghetti|penne|macaroni|orzo|rotini|fusilli|linguine|fettuccine|rigatoni|ziti|lasagn|ramen|udon|soba/],
   [/\bbroccoli\b/i, /broccoli/],
   [/\bcauliflower\b/i, /cauliflower/],
   [/\bzucchini\b/i, /zucchini/],
@@ -105,20 +107,20 @@ const NAME_FOODS: [RegExp, RegExp][] = [
   [/\bsteak\b/i, /steak|sirloin|flank|ribeye|strip|beef/],
   [/\bturkey\b/i, /turkey/],
   [/\bpork\b/i, /pork|ham|bacon/],
-  [/\bsalmon\b/i, /salmon/],
+  [/\bsalmon\b/i, /salmon|lox/],
   [/\bshrimp\b/i, /shrimp|prawn/],
   [/\btuna\b/i, /tuna/],
   [/\btofu\b/i, /tofu/],
-  [/\b(?:oats?|oatmeal)\b/i, /\boat/],
-  [/\byogurt\b/i, /yogurt/],
-  [/\b(?:cheese|cheesy)\b/i, /cheese|cheddar|mozzarella|feta|parmesan|cotija|queso|jack|swiss|provolone|ricotta/],
+  [/\b(?:oats?|oatmeal)\b/i, /\boat|granola|muesli/],
+  [/\byogh?urt\b/i, /yogh?urt|skyr|kefir/],
+  [/\b(?:cheese|cheesy)\b/i, /cheese|cheddar|mozzarella|feta|parmesan|cotija|queso|jack|swiss|provolone|ricotta|halloumi|gouda|brie|paneer|nutritional yeast/],
   [/\bberr(?:y|ies)\b/i, /berr/],
   [/\bbanana\b/i, /banana/],
   [/\bapples?\b/i, /apple/],
   [/\bmango\b/i, /mango/],
   [/\bpineapple\b/i, /pineapple/],
-  [/\btortillas?\b/i, /tortilla|wrap/],
-  [/\btoast\b/i, /bread|toast/],
+  [/\btortillas?\b/i, /tortilla|wrap|lavash/],
+  [/\btoast\b/i, /bread|toast|bagel|english muffin|sourdough|brioche|\brye\b/],
 ];
 
 // A food the meal's name promises that none of its lines has, as a reason, or null.
@@ -128,7 +130,77 @@ export function nameProblem(name: string, lines: string[]): string | null {
     const m = inName.exec(name);
     if (m && !foods.some((f) => inLine.test(f))) return `Its name says "${m[0].toLowerCase()}" but none of its lines has it.`;
   }
+  const whole = lines.map((l) => l.replace(/<[^>]+>/g, "").toLowerCase());
+  for (const [inName, inLine] of NAME_DISHES) {
+    const m = inName.exec(name);
+    if (m && !whole.some((l) => inLine.test(l))) return `Its name says "${m[0].toLowerCase()}" but its lines don't make one.`;
+  }
   return null;
+}
+
+// The dishes a meal's NAME may promise, each with what its lines must have to be that dish (Dec 4 audit: "Peanut Tofu Scramble Bowl" was baked tofu cubes). Read on the
+// whole line, its notes included ("Firm Tofu (crumbled)"). Only a clear contradiction fails (Dec 4 re-run, N3: "Tofu Veggie Scramble" and a youth "Taco Beef" bowl were
+// thrown out): a scramble of eggs OR tofu, and "taco" alone is a flavour ("Taco Beef Rice Bowl"); only "tacos" are a dish that needs something to hold them.
+const NAME_DISHES: [RegExp, RegExp][] = [
+  // tofu makes a scramble unless its line says it is cut and cooked some other way ("Tofu (baked, cubed)")
+  [/\bscramble[ds]?\b/i, /\beggs?\b|egg whites?|liquid egg|egg substitute|\btofu\b(?!.*\b(?:cubed|cubes|baked|sliced|grilled|seared|strips|fried)\b)|scrambled|crumbled|chickpea flour/],
+  [/\b(?:omel(?:et|ette)s?|frittatas?)\b/i, /\beggs?\b|egg whites?|liquid egg|egg substitute|chickpea flour/],
+  [/\bparfaits?\b/i, /yogh?urt|skyr|kefir|quark|cottage cheese|chia|pudding/],
+  [/\b(?:oatmeal|overnight oats|porridge)\b/i, /\boats?\b|oatmeal|porridge|cream of (?:rice|wheat)|farina|grits|quinoa|chia|buckwheat|millet/],
+  [/\bsandwich(?:es)?\b/i, /bread|\brolls?\b|\bbuns?\b|bagel|toast|pita|ciabatta|english muffin|baguette|sourdough|\brye\b|croissant|naan|flatbread|\bthins\b|\bsubs?\b|hoagie/],
+  [/\bwraps?\b/i, /tortilla|\bwraps?\b|lavash|lettuce|collard|pita|flatbread|naan|rice paper|nori|cabbage/],
+  [/\btacos\b/i, /tortilla|taco shells?|\bshells?\b|tostada|lettuce|\bwraps?\b|cabbage/],
+];
+
+// ---- keto (Dec 4 audit: a keto week came to 60 g of carbs a day against 30) ------------------------------------------------------------------------------------------
+// A keto meal keeps to its share of the day's carbs: one more than a quarter (plus 3 g) over its slot's carbs is rewritten. The day itself never goes past its target + 10 g
+// (portions.ts).
+export const isKeto = (diet: string | undefined): boolean => diet === "keto";
+export function ketoProblem(carbsG: number, slotCarbs: number): string | null {
+  return carbsG > slotCarbs * 1.25 + 3 ? `It has ${Math.round(carbsG)} g of carbs; on keto this meal keeps to about ${Math.max(1, Math.round(slotCarbs))} g.` : null;
+}
+
+// ---- the same protein all day (Dec 4 audit: tofu at breakfast, lunch, dinner and snack, about 530 g a day) -------------------------------------------------------------
+const MAIN_PROTEINS = ["tofu", "tempeh", "seitan", "chicken", "turkey", "beef", "steak", "pork", "salmon", "tuna", "shrimp", "cod", "tilapia", "egg", "cottage cheese", "greek yogurt", "lentil"];
+const MAIN_PROTEIN_RES = MAIN_PROTEINS.map((p) => [p, new RegExp(`\\b${p}s?\\b`)] as const);
+const mainProteinOf = (ingredients: string[]): string | null => {
+  for (const l of ingredients) {
+    const f = lineFood(l);
+    const hit = MAIN_PROTEIN_RES.find(([, re]) => re.test(f));
+    if (hit) return hit[0];
+  }
+  return null;
+};
+export const MAX_SAME_PROTEIN_A_DAY = 3;
+const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+// The meals to rewrite so no day has the same main protein in more than 3 of its meals: the snack first, then the breakfast (the lunches and dinners keep the base). By key,
+// with the reason. `fixed` meals (locked) count but are never chosen.
+export function dayProteinProblems(
+  meals: { key: string; slot: MealSlot; ingredients: string[] }[],
+  days: Partial<Record<number, Record<string, string>>>,
+  fixed: Set<string> = new Set()
+): Map<string, string> {
+  const out = new Map<string, string>();
+  const byKey = new Map(meals.map((m) => [m.key, m]));
+  const order: MealSlot[] = ["snack", "breakfast", "any", "lunch", "dinner"];
+  for (const [wd, slots] of Object.entries(days)) {
+    const keys = Object.values(slots ?? {}).filter((k) => byKey.has(k));
+    const uses = new Map<string, string[]>();
+    for (const k of keys) {
+      const p = mainProteinOf(byKey.get(k)!.ingredients);
+      if (p) uses.set(p, [...(uses.get(p) ?? []), k]);
+    }
+    for (const [p, ks] of uses) {
+      let over = ks.filter((k) => !out.has(k)).length - MAX_SAME_PROTEIN_A_DAY;
+      const pick = [...new Set(ks)].filter((k) => !fixed.has(k) && !out.has(k)).sort((a, b) => order.indexOf(byKey.get(a)!.slot) - order.indexOf(byKey.get(b)!.slot));
+      for (const k of pick) {
+        if (over <= 0) break;
+        out.set(k, `${p.charAt(0).toUpperCase()}${p.slice(1)} is in ${MAX_SAME_PROTEIN_A_DAY} other meals on ${DAY_SHORT[Number(wd)]}; use a different protein in this ${byKey.get(k)!.slot}.`);
+        over -= ks.filter((x) => x === k).length;
+      }
+    }
+  }
+  return out;
 }
 
 // A vegetable serving: about a cup (75-150 g). A lunch or dinner with less than 60 g of vegetables in all (a garnish) fails.
@@ -182,7 +254,8 @@ export function checkVerified(
   spec: Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget"> & { slot?: MealSlot },
   rules: FoodRules | null,
   youth = false,
-  needVeg = false
+  needVeg = false,
+  keto = false
 ): { ok: true; option: VerifiedMealOption; capped: boolean } | { ok: false; reason: string } {
   if (youth) {
     v = youthNamed(v);
@@ -206,6 +279,12 @@ export function checkVerified(
   if (capped.unreadable) return { ok: false, reason: "An amount in it couldn't be read safely." };
   const after = ruleProblem(capped.option, rules);
   if (after) return { ok: false, reason: `It broke the client's food rules: ${after}.` };
+  const sitting = weekCapProblem(capped.option.ingredients, slot);
+  if (sitting) return { ok: false, reason: sitting };
+  if (keto) {
+    const k = ketoProblem(capped.option.totalCarbs, spec.carbsTarget);
+    if (k) return { ok: false, reason: k };
+  }
   const target = specKcal(spec);
   const kcal = capped.option.totalKcal;
   if (target > 0 && Math.abs(kcal - target) / target > SLOT_KCAL_TOLERANCE) {
@@ -216,10 +295,13 @@ export function checkVerified(
 }
 
 // A checked AI meal as a week option: its verified lines (plain text), real macros, the lines the checks read, and its prep parts.
-export function weekOptionFromVerified(v: VerifiedMealOption, raw: RawWeekMeal, week: WeekPrepSettings): WeekOption {
+// `slot`: the slot it is designed for (a lunch's or dinner's vegetables are cooked ahead with its batch: prep.ts withCookedVeg).
+export function weekOptionFromVerified(v: VerifiedMealOption, raw: RawWeekMeal, week: WeekPrepSettings, slot: MealSlot = raw.slot): WeekOption {
   const macros = { proteinG: Math.round(v.totalProtein), carbsG: Math.round(v.totalCarbs), fatG: Math.round(v.totalFat), calories: Math.round(v.totalKcal) };
   const lines: MealLine[] = v.ingredients.map((l) => ({ name: l.matchedDescription ?? l.name ?? l.rawLine, label: l.rawLine, grams: l.grams, ...(l.matchedDescription ? { matched: l.matchedDescription } : {}) }));
-  const parts = prepPartsOf(v.ingredients.map((l) => ({ rawLine: l.rawLine, grams: l.grams })), raw.batch, flavourLabel(raw.flavour, week.flavours));
+  // a "More variety" week cooks nothing ahead: every line is eaten fresh (Commander, Dec 4)
+  const batchIdx = week.style === "prep" ? withCookedVeg(v.ingredients, raw.batch, slot) : [];
+  const parts = prepPartsOf(v.ingredients.map((l) => ({ rawLine: l.rawLine, grams: l.grams })), batchIdx, flavourLabel(raw.flavour, week.flavours));
   const prep: PrepInfo = { mealKey: raw.key, cookDay: week.cookDays[0] ?? 0, batch: parts.batch, fresh: parts.fresh, week };
   return {
     recipeId: `ai-week-${week.weekId}-${raw.key}`,
@@ -237,6 +319,40 @@ export function weekOptionFromVerified(v: VerifiedMealOption, raw: RawWeekMeal, 
 }
 
 // A whole batch of model meals through the checks (one verification call for all of them). Each comes back as a week option or the reason it failed.
+// The model's line as the food data can read it (Dec 4 re-run, N4: "Milk 2% (liquid)", "Butter (melted)" and "Extra Firm Tofu (cooked, taco-seasoned)" matched no food, so
+// those meals fell to the library). In the name's brackets, a part that is only a seasoning ("taco-seasoned", "lemon-herb spiced") or a serving form ("liquid", "melted")
+// is dropped; the state stays ("Extra Firm Tofu (cooked): 230g", "Milk 2%: 200g"). A part with any other word, or one that names an allergen ("teriyaki-glazed",
+// "peanut-spiced"), stays as written, so the checks still read it.
+const FLAVOUR_WORDS = new Set(
+  (
+    "taco fajita cajun creole lemon lime orange herb herbs herbed garlic italian mexican southwest southwestern greek mediterranean smoky smoked bbq barbecue chili chile " +
+    "chipotle curry jerk paprika cumin pepper peppered black salt spicy sweet savory savoury cinnamon maple honey ginger adobo sriracha rosemary thyme oregano basil dill " +
+    "cilantro parsley five spice harissa berbere za'atar zaatar lightly well and & with style"
+  ).split(" ")
+);
+const FLAVOUR_END = /^(?:seasoned|spiced|marinated|flavou?red|style|glazed|rubbed|herbed)$/;
+// a serving form or how it was bought (Dec 4 third run: "Salsa (jarred)" matched no food and sent 6 meals to the library); "canned" stays (it decides how beans are made ready)
+const FORM_PART = /^(?:liquid|melted|softened|warmed|chilled|whisked|beaten|(?:at )?room temperature|jarred|bottled|store[- ]bought|packaged|homemade|home[- ]made|prepared|ready[- ]made|from a jar)$/;
+const onlyFlavour = (part: string): boolean => {
+  const words = part.split(/[\s-]+/).filter(Boolean);
+  return words.length > 0 && FLAVOUR_END.test(words[words.length - 1]) && words.slice(0, -1).every((w) => FLAVOUR_WORDS.has(w));
+};
+export function plainStateLine(line: string): string {
+  const colon = line.indexOf(":");
+  if (colon < 0) return line;
+  const name = line.slice(0, colon).replace(/\s*\(([^()]*)\)/g, (whole, inner: string) => {
+    const parts = inner.split(",").map((x) => x.trim()).filter(Boolean);
+    const keep = parts.filter((x) => {
+      const low = x.toLowerCase();
+      if (!onlyFlavour(low) && !FORM_PART.test(low)) return true;
+      return ALLERGEN_KEYS.some((k) => textHasAllergen(low, k) !== null);
+    });
+    if (keep.length === parts.length) return whole;
+    return keep.length ? ` (${keep.join(", ")})` : "";
+  });
+  return name + line.slice(colon);
+}
+
 export async function checkRawMeals(
   raws: RawWeekMeal[],
   specFor: (m: RawWeekMeal) => Pick<MealSpec, "proteinTarget" | "carbsTarget" | "fatTarget"> & { slot?: MealSlot },
@@ -244,10 +360,12 @@ export async function checkRawMeals(
   rules: FoodRules | null,
   week: WeekPrepSettings,
   youth = false,
-  needVeg = false
+  needVeg = false,
+  keto = false
 ): Promise<Map<string, CheckOutcome>> {
   const out = new Map<string, CheckOutcome>();
   if (raws.length === 0) return out;
+  raws = raws.map((r) => ({ ...r, ingredients: r.ingredients.map(plainStateLine) }));
   let verified: VerifiedMealOption[];
   try {
     verified = await verify(raws.map((r) => ({ recipeName: r.name, ingredients: r.ingredients })));
@@ -261,12 +379,13 @@ export async function checkRawMeals(
       out.set(r.key, { ok: false, reason: "Its foods couldn't be checked against real food data." });
       return;
     }
-    const c = checkVerified(v, r, specFor(r), rules, youth, needVeg);
+    const spec = specFor(r);
+    const c = checkVerified(v, r, spec, rules, youth, needVeg, keto);
     if (!c.ok) {
       out.set(r.key, c);
       return;
     }
-    out.set(r.key, { ok: true, option: weekOptionFromVerified(c.option, r, week), check: { verified: true, rulesOk: true, portionsCapped: c.capped, rewritten: false, fallback: false } });
+    out.set(r.key, { ok: true, option: weekOptionFromVerified(c.option, r, week, r.slot === "any" ? (spec.slot ?? "any") : r.slot), check: { verified: true, rulesOk: true, portionsCapped: c.capped, rewritten: false, fallback: false } });
   });
   return out;
 }

@@ -5,11 +5,12 @@
 // Which cook day feeds a day goes by the real dates (days.ts coverOf): a day before the week's first cook day is NOT prepped by this plan (cook days [Wed] on a Sun–Thu plan
 // prep Wed and Thu only), so it gets no tasks and no "freeze it" line.
 import { choicesFeaturedFirst } from "@/lib/meal-plan-assignment";
+import { buildMealSpecs } from "@/lib/meal-engine";
 import { kitchenGrams, kitchenNumber } from "@/lib/meal-templates/amounts";
-import { WEEKDAY_SHORT, type CookMethod, type PrepComponent, type PrepRole, type PrepTask, type SavedRecipeChoice, type SavedWeekDay, type WeekDraft, type Weekday } from "./types";
+import { PLAIN_FLAVOUR, WEEKDAY_SHORT, type CookMethod, type PrepComponent, type PrepRole, type PrepTask, type SavedRecipeChoice, type SavedWeekDay, type WeekDraft, type Weekday } from "./types";
 import { coverOf, weekSundayOf } from "./days";
 import { foodNameOf, freshText } from "./fresh";
-import { scaleOption } from "./scale";
+import { slotOption } from "./scale";
 
 export { foodNameOf };
 
@@ -17,14 +18,23 @@ export { foodNameOf };
 
 const PROTEIN =
   /\b(?:chicken|turkey|duck|beef|steak|sirloin|flank|brisket|pork|tenderloin|ham|bacon|sausages?|meatballs?|burgers?|patt(?:y|ies)|salmon|cod|tilapia|tuna|halibut|trout|mahi|haddock|pollock|catfish|snapper|sea bass|sardines?|shrimp|prawns?|scallops?|crab|lobster|mussels|clams|shellfish|fish|tofu|tempeh|seitan|eggs?|egg whites?|lamb|bison|venison|veal|goat|ground)\b/i;
-const CARB = /\b(?:rice|quinoa|potato(?:es)?|sweet potato(?:es)?|pasta|noodles?|spaghetti|penne|macaroni|couscous|oats?|lentils?|beans?|chickpeas?|farro|barley|bread|tortillas?|wraps?)\b/i;
+const CARB = /\b(?:rice|quinoa|potato(?:es)?|sweet potato(?:es)?|pasta|noodles?|spaghetti|penne|macaroni|couscous|oats?|beans?|chickpeas?|farro|barley|bread|tortillas?|wraps?)\b/i;
+// Lentils are a protein (Dec 4 re-run: roleOf("Lentils") was still "carb"); in a batch with another protein they are its carb (prepPartsOf).
+const LENTILS = /\blentils?\b/i;
 const VEG = /\b(?:broccoli|asparagus|green beans|zucchini|peppers?|carrots?|cauliflower|brussels|spinach|kale|cabbage|onions?|mushrooms?|vegetables?|veggies|squash|bok choy)\b/i;
 const POD_BEANS = /\b(?:green|string|snap|wax|french) beans?\b|\bharicots? verts?\b/i;
 const SAUCE = /\b(?:sauce|salsa|dressing|marinade|pesto|hummus|aminos|glaze)\b/i;
+// Vegetables made to stand in for a grain or pasta (Dec 4 audit: "Cauliflower rice, 290 g dry. Cook as the bag says" and "Zucchini noodles, 110 g dry. Boil for 9–11
+// minutes"): vegetables, never weighed dry and never boiled like pasta.
+export const VEG_SWAP =
+  /\b(?:cauliflower rice|riced (?:cauliflower|broccoli)|broccoli rice|zucchini noodles|zucchini spaghetti|zoodles|courgetti|spiralized \w+|spaghetti squash|squash noodles|veggie noodles|vegetable noodles|cauliflower mash|mashed cauliflower|palmini|hearts of palm noodles)\b/i;
+// Vegetables that are eaten raw as they are (Dec 4 audit: salad greens, cucumber, tomato and peppers stay raw add-ons); a line that says one is raw is never cooked.
+const RAW_SIDE = /\b(?:bell peppers?|peppers?|tomato(?:es)?|cucumbers?|lettuce|romaine|iceberg|greens|salad|spinach|arugula|kale|cabbage|slaw|celery|radish(?:es)?|sprouts|red onion|scallions?|green onions?)\b/i;
 
 export function roleOf(name: string): PrepRole {
   if (SAUCE.test(name)) return "sauce";
-  if (PROTEIN.test(name)) return "protein";
+  if (VEG_SWAP.test(name)) return "veg";
+  if (PROTEIN.test(name) || LENTILS.test(name)) return "protein";
   // green beans are a vegetable, not beans (Dec 2: "Green beans (steamed)" was read as a carb, so no vegetable step reached it)
   if (POD_BEANS.test(name)) return "veg";
   if (CARB.test(name)) return "carb";
@@ -32,10 +42,13 @@ export function roleOf(name: string): PrepRole {
   return "other";
 }
 
+// A word that says the food is already cooked, so its grams are cooked grams ("Tofu (baked, cubed)", "Grilled Chicken Breast": Dec 4 audit).
+const COOKED_WORD = /\b(?:cooked|baked|roasted|grilled|chargrilled|steamed|boiled|broiled|scrambled|sauteed|pan[- ]?(?:fried|seared)|stir[- ]?fried)\b|\bsautéed?(?![a-z])/i;
+
 export function stateOf(line: string): PrepComponent["state"] {
   if (/\b(?:dry|uncooked)\b/i.test(line)) return "dry";
   if (/\braw\b/i.test(line)) return "raw";
-  if (/\bcooked\b/i.test(line)) return "cooked";
+  if (COOKED_WORD.test(line)) return "cooked";
   return "as is";
 }
 
@@ -50,6 +63,8 @@ export interface Cooking {
   restMin?: number;
 }
 const COOKING: (Cooking & { re: RegExp })[] = [
+  { re: /spaghetti squash/i, method: "oven", ovenTempF: 400, minutes: [40, 45] },
+  { re: VEG_SWAP, method: "saute", minutes: [5, 7] },
   { re: /chicken thighs?/i, method: "oven", ovenTempF: 425, minutes: [25, 30], safeF: 165 },
   { re: /ground (?:turkey|chicken)/i, method: "stovetop", minutes: [10, 12], safeF: 165 },
   { re: /chicken|turkey|duck/i, method: "oven", ovenTempF: 425, minutes: [20, 25], safeF: 165 },
@@ -115,15 +130,25 @@ export function cookingOf(name: string, role: PrepRole): Cooking {
   if (/\bscrambled\b/i.test(name) && /\beggs?\b/i.test(name)) return { method: "stovetop", minutes: [4, 6], safeF: 160 };
   const style = STYLE_WORDS.find((w) => w.re.test(name))?.method;
   const kind = foodKindOf(name, role);
-  if (!style || !kind || GRAIN_RULE.test(name)) return own;
+  if (!style || !kind || (GRAIN_RULE.test(name) && !VEG_SWAP.test(name))) return own;
   const minutes = STYLE_MINUTES[style][kind] ?? own.minutes;
   if (!minutes) return own;
   return { method: style, minutes, ...(own.safeF ? { safeF: own.safeF } : {}), ...(own.restMin ? { restMin: own.restMin } : {}) };
 }
 
 // How much a food weighs cooked for each gram weighed raw or dry. A line given in COOKED grams is turned back into what the cook weighs (dry for grains, raw for the rest);
-// a food with no known yield stays in cooked grams and says so.
-const YIELD: { re: RegExp; cooked: number; grain: boolean; gPerCup?: number }[] = [
+// a food with no known yield stays in cooked grams and says so. `bought`: the amount is simply the weight you buy, with no state word (tofu, vegetables and eggs: Dec 4 audit,
+// "Firm tofu, 1,080 g cooked" left the amount to buy unclear).
+interface Yield {
+  re: RegExp;
+  cooked: number;
+  grain: boolean;
+  gPerCup?: number;
+  bought?: boolean;
+}
+// roasted, grilled or sautéed vegetables lose some water; steamed and boiled ones keep their weight
+const VEG_COOKED = 0.85;
+const YIELD: Yield[] = [
   { re: /pasta|noodles?|spaghetti|penne|macaroni/i, cooked: 2.2, grain: true, gPerCup: 140 },
   { re: /rice/i, cooked: 3, grain: true, gPerCup: 158 },
   { re: /quinoa/i, cooked: 2.7, grain: true, gPerCup: 185 },
@@ -136,14 +161,27 @@ const YIELD: { re: RegExp; cooked: number; grain: boolean; gPerCup?: number }[] 
   { re: /salmon|cod|tilapia|halibut|trout|mahi|haddock|pollock|catfish|snapper|sea bass|white fish|\bfish\b/i, cooked: 0.8, grain: false },
   { re: /chicken|turkey|duck/i, cooked: 0.75, grain: false },
   { re: /beef|steak|sirloin|flank|brisket|pork|lamb|bison|venison|veal|goat|\bground\b/i, cooked: 0.75, grain: false },
+  { re: /tofu|tempeh/i, cooked: 0.85, grain: false, bought: true },
+  { re: /\beggs?\b|egg whites?/i, cooked: 1, grain: false, bought: true },
 ];
-const yieldOf = (name: string) => (READY.test(name) || /rice cakes?|cream of rice/i.test(name) ? undefined : YIELD.find((y) => y.re.test(name)));
+function yieldOf(name: string): Yield | undefined {
+  if (READY.test(name) || /rice cakes?|cream of rice/i.test(name)) return undefined;
+  // a vegetable (a vegetable rice or noodle included), by the way it is cooked
+  if (roleOf(name) === "veg") {
+    const { method } = cookingOf(name, "veg");
+    if (method === "no cook") return undefined;
+    return { re: VEG, cooked: method === "steam" || method === "boil" ? 1 : VEG_COOKED, grain: false, bought: true };
+  }
+  return YIELD.find((y) => y.re.test(name));
+}
 
-// A batch part as the cook weighs it: cooked grams become dry or raw grams when the food's yield is known.
+// A batch part as the cook weighs it: cooked grams become dry or raw grams when the food's yield is known. Tofu, vegetables and eggs are given in the weight you buy, with no
+// state word (a "raw" vegetable's grams are already that weight).
 export function weighedOf(c: Pick<PrepComponent, "name" | "grams" | "state">): { grams: number; state: PrepComponent["state"]; converted: boolean } {
-  const y = c.state === "cooked" ? yieldOf(c.name) : undefined;
+  const y = c.state === "cooked" || c.state === "raw" ? yieldOf(c.name) : undefined;
   if (!y) return { grams: c.grams, state: c.state, converted: false };
-  return { grams: c.grams / y.cooked, state: y.grain ? "dry" : "raw", converted: true };
+  if (c.state === "raw") return y.bought ? { grams: c.grams, state: "as is", converted: false } : { grams: c.grams, state: c.state, converted: false };
+  return { grams: c.grams / y.cooked, state: y.grain ? "dry" : y.bought ? "as is" : "raw", converted: true };
 }
 
 // One box's amount of a batch part as the client packs it, cooked: cups for a cooked grain ("1¼ cups"), grams for the rest (raw and dry grams turned into cooked ones).
@@ -168,16 +206,56 @@ export function prepPartsOf(lines: { rawLine: string; grams: number | null }[], 
     if (inBatch.has(i) && l.grams !== null && l.grams > 0) {
       const role = roleOf(name);
       const { method } = cookingOf(name, role);
-      const state = stateOf(l.rawLine);
+      // a vegetable rice or noodle is never weighed dry, whatever its line says ("Cauliflower Rice (dry): 290g": Dec 4 audit)
+      const said = stateOf(l.rawLine);
+      const state = said === "dry" && VEG_SWAP.test(name) ? "as is" : said;
       // nothing to cook (fresh greens, a ready-to-eat protein, bread or tortillas): a fresh add-on, never a batch with no step (Dec 2: "Fresh spinach, 90 g.")
       if (method === "no cook" && !isCannedLegume({ name, state }) && (role === "veg" || role === "protein" || (role === "carb" && (state === "as is" || BREADS.test(name))))) {
         fresh.push(freshText(l.rawLine, l.grams));
         return;
       }
-      batch.push({ name, foodKey: null, grams: Math.round(l.grams), state: stateOf(l.rawLine), role, ...(flavour && role === "protein" ? { flavour } : {}), method });
+      // a vegetable the line says is eaten raw (peppers, tomato, greens) is never roasted (Dec 4 audit: "Bell Peppers (raw): 100g" was roasted)
+      if (role === "veg" && state === "raw" && RAW_SIDE.test(name)) {
+        fresh.push(freshText(l.rawLine, l.grams));
+        return;
+      }
+      batch.push({ name, foodKey: null, grams: Math.round(l.grams), state, role, ...(flavour && role === "protein" ? { flavour } : {}), method });
     } else fresh.push(freshText(l.rawLine, l.grams));
   });
+  // lentils are a protein; in a batch with another protein (chicken and lentils) they are its carb and take no flavour (Dec 4 audit, L7)
+  if (batch.some((c) => c.role === "protein" && !LENTILS.test(c.name))) {
+    const asCarb = (c: PrepComponent): PrepComponent => {
+      if (!LENTILS.test(c.name) || c.role !== "protein") return c;
+      const { flavour: _seasoning, ...rest } = c;
+      void _seasoning;
+      return { ...rest, role: "carb" };
+    };
+    return { batch: batch.map(asCarb), fresh };
+  }
   return { batch, fresh };
+}
+
+// A lunch's or dinner's vegetables and cooked carbs are cooked ahead with its batch even when the design left them out (Dec 4 audit: "add 100 g green beans" with no cook
+// step anywhere, so the client would eat them raw; Dec 4 third run: "add 180 g rice" and "add 200 g potatoes" with no cook step): every vegetable line that has a cook step
+// and is not one eaten raw (salad greens, cucumber, tomato, peppers), and every rice, potato, pasta, quinoa or other grain that has one (not rice cakes or crackers).
+const COOKED_CARB = /\b(?:rice|quinoa|potato(?:es)?|pasta|noodles?|spaghetti|penne|macaroni|couscous|farro|barley|bulgur|orzo|polenta|millet|buckwheat)\b/i;
+const NOT_COOKED_CARB = /\b(?:rice (?:cakes?|crackers?|paper|milk|cereal)|puffed|crisps?|chips)\b/i;
+export function withCookedVeg(lines: { rawLine: string }[], batchIdx: number[], slot: string): number[] {
+  if (slot !== "lunch" && slot !== "dinner") return batchIdx;
+  const out = new Set(batchIdx);
+  lines.forEach((l, i) => {
+    const name = foodNameOf(l.rawLine);
+    if (!name || out.has(i)) return;
+    if (roleOf(name) === "carb" && COOKED_CARB.test(name) && !NOT_COOKED_CARB.test(name)) {
+      if (cookingOf(name, "carb").method !== "no cook") out.add(i);
+      return;
+    }
+    // only a vegetable eaten raw as it is stays raw when its line says so (Dec 4 re-run: "Green Beans (raw)" at dinner was a raw add-on)
+    if (roleOf(name) !== "veg") return;
+    if (RAW_SIDE.test(name) && !COOKED_WORD.test(l.rawLine)) return;
+    if (cookingOf(name, "veg").method !== "no cook") out.add(i);
+  });
+  return [...out].sort((a, b) => a - b);
 }
 
 // ---- the prep list ----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -186,36 +264,61 @@ interface Occurrence {
   weekday: Weekday;
   cookDay: Weekday; // the cook day that feeds it (by date)
   ahead: number; // days after that cook day it is eaten
-  label: string; // "Mon Lunch"
+  label: string; // "Mon Lunch" ("Mon Lunch 1" and "Mon Lunch 2" on a day with two lunches)
   kind: string; // "lunch"
+  nth?: number; // which of the day's meals of this kind it is, on a day with more than one
   mealKey: string;
   mealName: string;
   batch: PrepComponent[];
 }
 
+// a batch protein with a real flavour (not none, and not "plain": PLAIN_FLAVOUR)
+const seasoned = (c: PrepComponent): boolean => c.role === "protein" && !!c.flavour && !PLAIN_FLAVOUR.test(c.flavour.trim());
+
 const KINDS = ["breakfast", "lunch", "dinner", "snack"];
-const kindOf = (text: string): string => KINDS.find((k) => new RegExp(`\\b${k}\\b`, "i").test(text)) ?? "meal";
+// a slot's kind by its title ("Meal 3: Dinner & Recovery" is a dinner; a 4-meal day's "Midday Meal 2" is a lunch)
+const kindOf = (text: string): string => KINDS.find((k) => new RegExp(`\\b${k}\\b`, "i").test(text)) ?? (/\bmidday\b/i.test(text) ? "lunch" : "meal");
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+// A day with two meals of one kind (the two midday meals of a 4-meal day) numbers them, so the covers and the pack lines tell them apart (Dec 4 audit: "Sun Lunch, Sun Lunch"
+// and two "3 lunch boxes" lines on one cook day). In slot order.
+function numbered(occ: Occurrence[]): Occurrence[] {
+  const count = new Map<string, number>();
+  for (const o of occ) count.set(`${o.weekday}|${o.kind}`, (count.get(`${o.weekday}|${o.kind}`) ?? 0) + 1);
+  const seen = new Map<string, number>();
+  return occ.map((o) => {
+    const k = `${o.weekday}|${o.kind}`;
+    if ((count.get(k) ?? 0) < 2) return o;
+    const nth = (seen.get(k) ?? 0) + 1;
+    seen.set(k, nth);
+    return { ...o, nth, label: `${o.label} ${nth}` };
+  });
+}
+
+// A "More variety" week has no prep list (Commander, Dec 4: different meals most days, nothing cooked ahead); only a meal-prep week has one.
 function fromDraft(draft: WeekDraft): { occ: Occurrence[]; cookDays: Weekday[] } {
   const occ: Occurrence[] = [];
   const cookDays = draft.prep.cookDays;
+  if (draft.prep.style !== "prep") return { occ, cookDays };
   const dates = draft.days.map((d) => d.date).filter(Boolean).sort();
   if (dates.length === 0) return { occ, cookDays };
   const start = weekSundayOf(dates[0]);
   for (const day of draft.days) {
     const cover = coverOf(day.date, start, cookDays);
     if (!cover) continue;
+    const specs = buildMealSpecs(day.targets, draft.input.mealsPerDay, draft.input.includeSnack);
     for (const slot of day.slots) {
       const meal = draft.meals[slot.mealKey];
       const opt = meal?.options[0];
       if (!meal || !opt?.prep) continue;
-      const scaled = scaleOption(opt, slot.scale);
-      const kind = meal.slot === "any" ? kindOf(meal.spec.title) : meal.slot;
+      const scaled = slotOption(opt, slot);
+      // the kind of the day's slot it fills, not of the meal (Dec 4 third run: a lunch meal at dinner was "Tue Lunch 2")
+      const spec = slot.specId ? specs.find((x) => x.id === slot.specId) : undefined;
+      const kind = spec ? kindOf(spec.title) : meal.slot === "any" ? kindOf(meal.spec.title) : meal.slot;
       occ.push({ weekday: day.weekday, ...cover, label: `${WEEKDAY_SHORT[day.weekday]} ${cap(kind)}`, kind, mealKey: meal.mealKey, mealName: opt.recipeName, batch: scaled.prep?.batch ?? [] });
     }
   }
-  return { occ, cookDays };
+  return { occ: numbered(occ), cookDays };
 }
 
 function fromSaved(days: SavedWeekDay[]): { occ: Occurrence[]; cookDays: Weekday[] } {
@@ -226,7 +329,7 @@ function fromSaved(days: SavedWeekDay[]): { occ: Occurrence[]; cookDays: Weekday
     for (const entries of Object.values(row.meals)) {
       for (const entry of entries ?? []) {
         const choice = choicesFeaturedFirst(entry as never)[0] as SavedRecipeChoice | undefined;
-        if (!choice?.prep) continue;
+        if (!choice?.prep || choice.prep.week?.style !== "prep") continue;
         if (cookDays === null) cookDays = choice.prep.week.cookDays;
         found.push({ row, title: entry.title, choice });
       }
@@ -242,7 +345,7 @@ function fromSaved(days: SavedWeekDay[]): { occ: Occurrence[]; cookDays: Weekday
     const kind = kindOf(title);
     occ.push({ weekday, ...cover, label: `${WEEKDAY_SHORT[weekday]} ${cap(kind)}`, kind, mealKey: choice.prep.mealKey, mealName: choice.recipeName ?? "Meal", batch: choice.prep.batch ?? [] });
   }
-  return { occ, cookDays };
+  return { occ: numbered(occ), cookDays };
 }
 
 const gramsText = (g: number) => `${Math.round(g).toLocaleString("en-US")} g`;
@@ -377,7 +480,9 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
     const flavours = new Map<string, { name: string; flavour: string; grams: number; covers: Set<string> }>();
     for (const o of mine) {
       for (const c of o.batch) {
-        if (!c.flavour || c.role !== "protein") continue;
+        // no step for a protein with no flavour or a "plain" one (Dec 4 third run: "Egg, 470 g: plain (for breakfasts)")
+        if (!seasoned(c)) continue;
+        if (!c.flavour) continue;
         const key = `${c.name.toLowerCase()}|${c.flavour.toLowerCase()}`;
         const f = flavours.get(key) ?? { name: c.name, flavour: c.flavour, grams: 0, covers: new Set<string>() };
         f.grams += weighedOf(c).grams;
@@ -392,27 +497,31 @@ export function prepTasksFor(week: WeekDraft | SavedWeekDay[]): PrepTask[] {
     }
 
     // pack: one box per portion, by meal, with each box's cooked amounts
-    const meals = new Map<string, { name: string; kind: string; box: boolean; parts: Map<string, { text: string; unit: "cup" | "g"; values: number[] }>; covers: string[] }>();
+    // one line per meal and slot (Dec 4 third run: "3 lunch boxes (Lunch 1)" covered "Thu Lunch 2" and "Fri Lunch 2")
+    const meals = new Map<string, { name: string; kind: string; nth?: number; box: boolean; parts: Map<string, { text: string; unit: "cup" | "g"; values: number[] }>; covers: string[] }>();
     for (const o of mine) {
       if (o.batch.length === 0) continue;
-      const m = meals.get(o.mealKey) ?? { name: o.mealName, kind: o.kind, box: packsAsBox(o.kind, o.batch), parts: new Map<string, { text: string; unit: "cup" | "g"; values: number[] }>(), covers: [] as string[] };
+      const lineKey = `${o.mealKey}|${o.kind}|${o.nth ?? 0}`;
+      const m = meals.get(lineKey) ?? { name: o.mealName, kind: o.kind, nth: o.nth, box: packsAsBox(o.kind, o.batch), parts: new Map<string, { text: string; unit: "cup" | "g"; values: number[] }>(), covers: [] as string[] };
       for (const c of o.batch.filter((x) => x.role !== "other")) {
-        const name = `${c.flavour && c.role === "protein" ? `${c.flavour.toLowerCase()} ` : ""}${c.name.toLowerCase()}`;
+        const name = `${seasoned(c) && c.flavour ? `${c.flavour.toLowerCase()} ` : ""}${c.name.toLowerCase()}`;
         const amt = boxAmountOf(c);
         const p = m.parts.get(name) ?? { text: name, unit: amt.unit, values: [] as number[] };
         p.values.push(amt.value);
         m.parts.set(name, p);
       }
       m.covers.push(o.label);
-      meals.set(o.mealKey, m);
+      meals.set(lineKey, m);
     }
     for (const m of meals.values()) {
       const n = m.covers.length;
       const parts = [...m.parts.values()].map((p) => `${amountRange(p.values, p.unit)} ${p.text}`);
+      // which of the day's lunches it is, on a 4-meal day ("3 lunch boxes (Lunch 2): ...")
+      const which = m.nth ? ` (${cap(m.kind)} ${m.nth})` : "";
       // "3 lunch boxes: 125 g chipotle chicken breast + 1 cup white rice" (the meal's name when it has no batch parts to list)
-      if (m.box || parts.length === 0) tasks.push({ cookDay: cook, kind: "pack", text: `${n} ${m.kind} ${n === 1 ? "box" : "boxes"}: ${parts.length > 0 ? parts.join(" + ") : m.name}`, covers: m.covers });
+      if (m.box || parts.length === 0) tasks.push({ cookDay: cook, kind: "pack", text: `${n} ${m.kind} ${n === 1 ? "box" : "boxes"}${which}: ${parts.length > 0 ? parts.join(" + ") : m.name}`, covers: m.covers });
       // "Breakfast add-on from the fridge: 135 g black beans"
-      else tasks.push({ cookDay: cook, kind: "pack", text: `${cap(m.kind)} ${ADD_ON_FROM_FRIDGE}: ${parts.join(" + ")}`, covers: m.covers });
+      else tasks.push({ cookDay: cook, kind: "pack", text: `${cap(m.kind)}${m.nth ? ` ${m.nth}` : ""} ${ADD_ON_FROM_FRIDGE}: ${parts.join(" + ")}`, covers: m.covers });
     }
 
     // store: the fridge keeps cooked food about 3 days; a portion for later than that is frozen

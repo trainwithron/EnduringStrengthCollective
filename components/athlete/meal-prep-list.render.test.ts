@@ -132,6 +132,9 @@ describe("the prep list's words", () => {
     expect(coversLine([{ cookDay: 3, kind: "cook", text: "x", covers: ["Thu Lunch", "Fri Lunch", "Sat Lunch", "Sun Lunch"] }], 3)).toBe("Covers lunch, Thu–Sun");
     expect(coversLine([{ cookDay: 0, kind: "cook", text: "x", covers: ["Mon Lunch", "Wed Lunch"] }], 0)).toBe("Covers lunch, Mon, Wed");
     expect(coversLine([{ cookDay: 0, kind: "store", text: "x", covers: [] }], 0)).toBeNull();
+    // two lunches a day ("Lunch 1", "Lunch 2") read as lunch once; "Meal 2" as meals
+    expect(coversLine([{ cookDay: 0, kind: "cook", text: "x", covers: ["Mon Lunch 1", "Mon Lunch 2", "Tue Dinner", "Wed Lunch 1"] }], 0)).toBe("Covers lunch and dinner, Mon–Wed");
+    expect(coversLine([{ cookDay: 0, kind: "cook", text: "x", covers: ["Mon Meal 2", "Tue Meal 3"] }], 0)).toBe("Covers meals, Mon, Tue");
   });
   it("cook days, the next one and the one the list opens on", () => {
     expect(prepListByCookDay(tasks).map((l) => l.cookDay)).toEqual([0, 3]);

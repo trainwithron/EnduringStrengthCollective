@@ -11,7 +11,7 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { callClaude, isAiConfigured, AiNotConfiguredError, AiTimeoutError, AiTruncatedError } from "@/lib/anthropic-client";
 import { AiRateLimitedError } from "@/lib/ai-usage";
 import { rowToPreferences } from "@/lib/nutrition-preferences";
-import { rulesFromTypedText, stricterDiet } from "@/lib/typed-restrictions";
+import { noteAllergens, rulesFromTypedText, stricterDiet } from "@/lib/typed-restrictions";
 import { athleteIsMinor } from "@/lib/youth-block";
 import { verifyMealOption } from "@/lib/meal-option-verification";
 import { loadLibraryContext } from "@/lib/library-data";
@@ -88,6 +88,7 @@ export function cleanInput(v: unknown): WeekBuildInput | string {
     dislikes: strings(r.dislikes),
     likes: strings(r.likes),
     notes: typeof r.notes === "string" ? r.notes.slice(0, 500) : "",
+    ...(Array.isArray(r.noteFine) ? { noteFine: strings(r.noteFine, 9) } : {}),
     style: r.style === "variety" ? "variety" : "prep",
     simpleAndCheap: r.simpleAndCheap !== false,
     useMyRecipesFirst: r.useMyRecipesFirst !== false,
@@ -148,7 +149,8 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
   // The stricter diet wins: the saved one, the one the coach picked, the one the note names. A saved meat-free diet is never relaxed.
   const dietType = stricterDiet(stricterDiet(saved?.dietType ?? null, input.diet), typed.dietType ?? null) ?? "omnivore";
   const rules: FoodRules = {
-    allergies: [...new Set([...(saved?.allergies ?? []), ...letters(input.allergies), ...letters(typed.allergies ?? [])])],
+    // (+ every allergen group the coach's note mentions, unless the coach answered "No, it's fine" for this note: fail closed for any caller; Ron, Dec 4)
+    allergies: [...new Set([...(saved?.allergies ?? []), ...letters(input.allergies), ...letters(typed.allergies ?? []), ...noteAllergens(input.notes, input.noteFine)])],
     intolerances: saved?.intolerances ?? [],
     dislikes: [...new Set([...(saved?.dislikes ?? []), ...letters(input.dislikes), ...letters(typed.dislikes ?? [])])],
     dietType,

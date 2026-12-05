@@ -8,7 +8,7 @@ import { prepTasksFor } from "./prep";
 import { weekToPlanRows, WEEK_PLANNER_RATIONALE } from "./save";
 import { allowanceOutcome } from "./allowance";
 import { cleanCoachText, FEWER_MEALS_LINE, weekUserText } from "./prompt";
-import { scaleOption } from "./scale";
+import { slotOption } from "./scale";
 import { coverOf, designSpecs, weekDayPlans } from "./days";
 import type { SavedWeekDay, WeekBuildInput, WeekDraft, WeekOption, Weekday } from "./types";
 
@@ -59,7 +59,7 @@ const MEAL = {
   B1gf: { key: "B1", slot: "breakfast", name: "Yogurt Bowl", ingredients: ["Greek Yogurt: 300g", "Blueberries: 150g", "Almonds: 25g", "Whey Protein: 15g"], batch: [], flavour: "" },
   L1: { key: "L1", slot: "lunch", name: "Lemon-Herb Chicken & Rice", ingredients: ["Chicken Breast (raw): 170g", "Jasmine Rice (dry): 90g", "Broccoli: 100g", "Olive Oil: 10g"], batch: [0, 1, 2], flavour: "lemon-herb" },
   D1: { key: "D1", slot: "dinner", name: "Salmon & Sweet Potato", ingredients: ["Salmon (raw): 170g", "Sweet Potato (raw): 250g", "Broccoli: 100g"], batch: [0, 1, 2], flavour: "garlic" },
-  D2: { key: "D2", slot: "dinner", name: "Turkey Potato Skillet", ingredients: ["Ground Turkey (raw): 170g", "Potato (raw): 250g", "Green Beans: 100g", "Olive Oil: 8g"], batch: [0, 1, 2], flavour: "taco" },
+  D2: { key: "D2", slot: "dinner", name: "Turkey Potato Skillet", ingredients: ["Ground Turkey (raw): 170g", "Potato (raw): 250g", "Green Beans: 100g", "Olive Oil: 15g"], batch: [0, 1, 2], flavour: "taco" },
   S1: { key: "S1", slot: "snack", name: "Yogurt & Almonds", ingredients: ["Greek Yogurt: 200g", "Almonds: 20g", "Apple: 100g"], batch: [], flavour: "" },
   TOAST: { key: "B1", slot: "breakfast", name: "Eggs on Toast", ingredients: ["Eggs: 150g", "Whole Wheat Bread: 80g", "Apple: 150g"], batch: [], flavour: "" },
 };
@@ -240,8 +240,11 @@ describe("the week call finishes (Dec 2: a live week was cut off at its token li
     const long = await buildWeek(INPUT, deps([weekAnswer(meals)]).d);
     const short = await buildWeek(INPUT, deps([compactWeek(meals)]).d);
     expect(short.draft.days.map((d) => d.slots.map((s) => s.mealKey))).toEqual(long.draft.days.map((d) => d.slots.map((s) => s.mealKey)));
-    expect(short.draft.prep.bases).toEqual({ proteins: ["Chicken breast", "Salmon"], carbs: ["Jasmine rice", "Sweet potato"] });
-    expect(short.draft.prep.flavours).toEqual(["lemon-herb", "garlic"]);
+    // the bases as the week really has them, most used first (D2 is turkey and potato: Dec 4 audit, L4)
+    expect(short.draft.prep.bases).toEqual(long.draft.prep.bases);
+    expect(short.draft.prep.bases).toEqual({ proteins: ["Chicken breast", "Salmon", "Ground turkey"], carbs: ["Jasmine rice", "Sweet potato", "Potato"] });
+    // the list names every flavour the meals have (D2 is a taco turkey meal: Dec 4 third run, the boxes and the list must match)
+    expect(short.draft.prep.flavours).toEqual(["lemon-herb", "garlic", "taco"]);
   });
 
   it("asks for a one-line answer with a meal limit, inside WEEK_MAX_TOKENS", async () => {
@@ -410,7 +413,7 @@ describe("prep tasks (pure): grams by cook day and what each covers", () => {
       const chicken = tasks.find((t) => t.cookDay === cook && t.kind === "cook" && /chicken/i.test(t.text))!;
       const expected = draft.days
         .filter((day) => cookOf(day.date) === cook)
-        .flatMap((day) => day.slots.filter((s) => s.mealKey === "L1").map((s) => scaleOption(draft.meals.L1.options[0], s.scale).prep!.batch.find((b) => /chicken/i.test(b.name))!.grams))
+        .flatMap((day) => day.slots.filter((s) => s.mealKey === "L1").map((s) => slotOption(draft.meals.L1.options[0], s).prep!.batch.find((b) => /chicken/i.test(b.name))!.grams))
         .reduce((a, b) => a + b, 0);
       // the batch total, to the nearest 10 g
       const exact = expected;

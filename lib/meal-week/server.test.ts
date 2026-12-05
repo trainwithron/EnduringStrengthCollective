@@ -128,6 +128,37 @@ describe("a build", () => {
     expect(h.giveBack).not.toHaveBeenCalled();
     expect(h.spend).not.toHaveBeenCalled();
   });
+  // Ron, Dec 4 (Assistant review of c1ce14b9, M1): fail closed. A request whose note mentions an allergen keeps it out even when the browser's allergy list left it out;
+  // only "No, it's fine" for this note (input.noteFine) lets it go.
+  it("the note's allergens are kept out on the server unless answered No for this note", async () => {
+    h.callClaude.mockRejectedValue(new Error("the model answered nothing useful"));
+    const egg = (noteFine?: string[]) =>
+      runMealWeekAction(coachDb({ data: { allergies: [], dislikes: [], intolerances: [], diet_type: null } }), COACH, {
+        action: "build",
+        input: { ...INPUT, notes: "Eats eggs every morning. Loves tuna.", ...(noteFine ? { noteFine } : {}) },
+      } as unknown as MealWeekRequest);
+    const r = await egg();
+    expect(r.status).toBe(200);
+    const meals = Object.values((r.result as { draft: WeekDraft }).draft.meals);
+    for (const m of meals) expect(checkLines([m.options[0].recipeName, ...m.options[0].ingredients], { allergies: ["egg", "fish"] }), m.options[0].recipeName).toEqual([]);
+    // the draft's input carries what was answered, so every later change keeps the same rules
+    const r2 = await egg(["egg", "fish"]);
+    expect((r2.result as { draft: WeekDraft }).draft.input.noteFine).toEqual(["egg", "fish"]);
+  });
+  // Commander, Dec 4: the server-added note allergens are NAMED to the model too (the checks enforce them either way), so it designs around them from the start
+  it("the note's allergens are named in the design prompt as allergies; one answered No for this note is not", async () => {
+    h.callClaude.mockRejectedValue(new Error("the model answered nothing useful"));
+    await runMealWeekAction(coachDb({ data: { allergies: [], dislikes: [], intolerances: [], diet_type: null } }), COACH, {
+      action: "build",
+      input: { ...INPUT, notes: "Eggs give her hives. Loves tuna.", noteFine: ["fish"] },
+    } as unknown as MealWeekRequest);
+    const sent = h.callClaude.mock.calls[0][0] as { userText: string };
+    const line = sent.userText.split("\n").find((l) => l.startsWith("Allergies (a hard rule"));
+    expect(line).toBeDefined();
+    expect(line).toMatch(/\begg\b/);
+    expect(line).not.toMatch(/\bfish\b/);
+  });
+
   it("the coach's limit reached at the model: the gate's own message, and the free use given back (no call made)", async () => {
     h.callClaude.mockRejectedValue(new AiRateLimitedError("budget_out", undefined, "You've used this month's AI."));
     const r = await runMealWeekAction(coachDb(), COACH, BUILD);
@@ -250,7 +281,7 @@ describe("lib/meal-week/server.ts keeps", () => {
   it("the client's food rules read through the coach's session, failing closed; typed items only add; the diet only tightens", () => {
     expect(src).toContain('await supabase.from("client_nutrition_preferences").select("*").eq("athlete_id", input.athleteId).maybeSingle();');
     expect(src).toContain('if (prefsError) return fail("Couldn\'t check this client\'s food rules, so nothing was planned. Try again in a moment.", 503);');
-    expect(src).toContain("allergies: [...new Set([...(saved?.allergies ?? []), ...letters(input.allergies), ...letters(typed.allergies ?? [])])]");
+    expect(src).toContain("allergies: [...new Set([...(saved?.allergies ?? []), ...letters(input.allergies), ...letters(typed.allergies ?? []), ...noteAllergens(input.notes, input.noteFine)])]");
     expect(src).toContain("stricterDiet(stricterDiet(saved?.dietType ?? null, input.diet), typed.dietType ?? null)");
     expect(src).toContain("athleteIsMinor(supabase, input.athleteId)");
   });
