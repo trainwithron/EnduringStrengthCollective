@@ -94,7 +94,7 @@ export function MealPrepList({
                       className="mt-0.5 h-6 w-6 shrink-0 accent-moss"
                       data-prep-task
                     />
-                    <span className={`font-body text-base leading-snug break-words ${checked ? "text-steel line-through" : "text-chalk"}`}>{prepTaskText(t, weightUnit, portionsFor(t, tasks))}</span>
+                    <span className={`font-body text-base leading-snug break-words ${checked ? "text-steel line-through" : "text-chalk"}`}>{prepTaskText(t, weightUnit, portionsFor(t))}</span>
                   </label>
                 </li>
               );

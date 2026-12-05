@@ -75,7 +75,7 @@ describe("2: a breakfast or snack is boxed only around a main part", () => {
     // the beans are still rinsed once for the whole week, and the client screen counts every portion (3 lunches + 3 breakfasts)
     const rinse = tasks.find((t) => t.kind === "cook" && /black beans/.test(t.text))!;
     expect(rinse.text).toMatch(/^Rinse and drain the canned black beans \(3 cans/);
-    expect(portionsFor({ ...rinse, text: "Black beans, 650 g." }, tasks)).toBe(6);
+    expect(portionsFor(rinse)).toBe(6);
     const addOn = tasks.find((t) => t.text.startsWith("Breakfast"))!;
     expect(addOn.covers).toEqual(["Sun Breakfast", "Mon Breakfast", "Tue Breakfast"]);
   });

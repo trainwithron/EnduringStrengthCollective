@@ -81,7 +81,9 @@ const G_PER_OZ = 28.3495;
 const round1 = (n: number) => Math.round(n * 10) / 10;
 // Pounds for a client who uses them: "2.2 lb", or ounces under a pound ("12 oz").
 export function poundsText(grams: number): string {
-  if (grams < G_PER_LB) return `${Math.max(1, Math.round(grams / G_PER_OZ))} oz`;
+  // by the rounded ounces, so 450 g reads "1 lb", never "16 oz"
+  const oz = Math.max(1, Math.round(grams / G_PER_OZ));
+  if (oz < 16) return `${oz} oz`;
   return `${round1(grams / G_PER_LB)} lb`;
 }
 
@@ -96,19 +98,11 @@ export function prepTaskText(task: Pick<PrepTask, "text" | "grams">, unit: Weigh
   return text;
 }
 
-// How many portions a batch to cook makes: every box packed that day with that food in it. Counted from the pack lines (one per meal, one label per box), not from the
-// cook line's own labels, which name each day and meal kind once (two numbered meals on a Monday are both "Mon Meal"). Null when no box names the food.
-export function portionsFor(cook: Pick<PrepTask, "kind" | "text" | "cookDay">, dayTasks: PrepTask[]): number | null {
+// How many portions a batch to cook makes: the meals the cook line itself covers (one label per day and meal; two meals of one kind on a day are numbered by the engine).
+// Not read from the pack lines' text: a box of "sweet potato" was counted as a portion of "potato" (Dec 4 shopping audit). Null when the line covers nothing.
+export function portionsFor(cook: Pick<PrepTask, "kind"> & { covers?: string[] }): number | null {
   if (cook.kind !== "cook") return null;
-  const food = cook.text.split(",")[0].trim().toLowerCase();
-  if (!food) return null;
-  let n = 0;
-  for (const t of dayTasks) {
-    if (t.kind !== "pack" || t.cookDay !== cook.cookDay) continue;
-    const colon = t.text.indexOf(":");
-    const parts = (colon >= 0 ? t.text.slice(colon + 1) : "").split("+").map((x) => x.trim().toLowerCase());
-    if (parts.some((x) => x === food || x.endsWith(` ${food}`))) n += (t.covers ?? []).length;
-  }
+  const n = new Set(cook.covers ?? []).size;
   return n > 0 ? n : null;
 }
 
