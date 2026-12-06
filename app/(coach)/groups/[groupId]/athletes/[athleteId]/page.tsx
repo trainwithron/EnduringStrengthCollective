@@ -205,7 +205,7 @@ export default async function AthleteProfilePage(
     supabase
       .from("group_memberships")
       .select(
-        "joined_at, client_tier, private_from_org, profiles ( id, full_name, avatar_url, claimed_at, timezone )"
+        "role, joined_at, client_tier, private_from_org, profiles ( id, full_name, avatar_url, claimed_at, timezone )"
       )
       .eq("group_id", params.groupId)
       .eq("profile_id", params.athleteId)
@@ -524,7 +524,8 @@ export default async function AthleteProfilePage(
   const coachFirstName = (viewerProfile?.full_name ?? "").split(" ")[0] || null;
   // The client's address on the account: shown to the coach for a client who has signed in too (so they can see what is on file before correcting it), and used to email a not-yet-signed-in client their link.
   let signInEmailOnFile: string | null = null;
-  if (signInStatus !== "active" || !selfView) {
+  // Only a CLIENT's address: a co-coach opened on this page is not shown theirs (a coach's email is for an organization owner or admin, on the Coaches page; Dec 5 audit).
+  if ((signInStatus !== "active" || !selfView) && (selfView || athleteMembership.role === "athlete")) {
     const { data: signInTarget } = await (signInUserPromise ?? createServiceRoleClient().auth.admin.getUserById(params.athleteId));
     const signInEmail = signInTarget?.user?.email ?? null;
     signInEmailOnFile = signInEmail && !isPlaceholderEmail(signInEmail) ? signInEmail : null;

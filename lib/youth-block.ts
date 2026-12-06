@@ -16,11 +16,20 @@ export async function athleteIsMinor(supabase: SupabaseClient, athleteId: string
 
 // The same question, failing CLOSED (the meal planner; Dec 4 audit, B1): every intake row the reader may see is looked at (a client in two of the coach's groups can have
 // two), ANY date under 18 means under 18, and a read that failed answers null ("could not tell"), which the caller must treat as a stop, never as an adult.
+// The profile's own birthday counts too (the one date-of-birth reader, lib/client-body-profile.ts, is the intake's date, else the profile's: Dec 5 audit), so a client who gave a birthday only
+// on their profile is not planned for as an adult.
 export async function athleteIsMinorOrUnknown(supabase: SupabaseClient, athleteId: string): Promise<boolean | null> {
   try {
-    const { data, error } = await supabase.from("client_intake").select("date_of_birth").eq("athlete_id", athleteId).limit(5);
-    if (error || !Array.isArray(data)) return null;
-    return (data as { date_of_birth?: string | null }[]).some((r) => isMinorDob(r?.date_of_birth));
+    const [intake, profile] = await Promise.all([
+      supabase.from("client_intake").select("date_of_birth").eq("athlete_id", athleteId).limit(5),
+      supabase.from("athlete_profile_details").select("birthday").eq("athlete_id", athleteId).limit(5),
+    ]);
+    if (intake.error || !Array.isArray(intake.data) || profile.error || !Array.isArray(profile.data)) return null;
+    const dates = [
+      ...(intake.data as { date_of_birth?: string | null }[]).map((r) => r?.date_of_birth),
+      ...(profile.data as { birthday?: string | null }[]).map((r) => r?.birthday),
+    ];
+    return dates.some((d) => isMinorDob(d));
   } catch {
     return null;
   }

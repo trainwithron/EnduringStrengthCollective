@@ -159,6 +159,21 @@ describe("the webhook", () => {
     await call();
     expect(rpcs).toContain("grant_coach_credit_pack_once");
   });
+  it("a package id from another group (metadata the connected account's owner wrote) gives no group access and no program (Dec 5 audit)", async () => {
+    const { grantLinkedGroupAccess } = await import("@/lib/package-group-access");
+    tables = { ...ready, coach_packages: { data: { ...pkg, group_id: "g-other-org" } } };
+    stripeMock.webhooks.constructEvent.mockReturnValue(event({ account: "acct_1", data: paidSession(purchase) }));
+    expect((await call()).status).toBe(200);
+    // the sessions bought in the event's own group are still recorded, but with no package
+    expect(rpcs).toContain("grant_purchase_once");
+    expect(grantLinkedGroupAccess).toHaveBeenCalledWith(expect.anything(), { coachPackageId: null, athleteId: "a1" });
+    // the package's own group: the package is kept
+    vi.clearAllMocks();
+    tables = ready;
+    stripeMock.webhooks.constructEvent.mockReturnValue(event({ account: "acct_1", data: paidSession(purchase) }));
+    await call();
+    expect(grantLinkedGroupAccess).toHaveBeenCalledWith(expect.anything(), { coachPackageId: "p1", athleteId: "a1" });
+  });
   it("account.updated marks the organization ready", async () => {
     tables = ready;
     stripeMock.webhooks.constructEvent.mockReturnValue(event({ type: "account.updated", account: "acct_1", data: { object: { id: "acct_1", details_submitted: true, charges_enabled: true } } }));

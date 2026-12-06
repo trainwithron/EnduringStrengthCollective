@@ -57,6 +57,17 @@ async function assignLinkedProgramIfFirstEnrollment(
   });
 }
 
+// The package named in an event's metadata, only when it is a package OF the event's group (checkout always writes the package's own group_id). On a connected account the
+// account's owner writes the metadata themselves, so a package id from another organization must not reach the program copy, the group access or its removal (Dec 5 audit).
+async function packageOfGroup(supabase: SupabaseClient, coachPackageId: string | null, groupId: string): Promise<string | null> {
+  if (!coachPackageId) return null;
+  const { data, error } = await supabase.from("coach_packages").select("group_id").eq("id", coachPackageId).maybeSingle();
+  if (error) throw error;
+  if ((data as { group_id?: string | null } | null)?.group_id === groupId) return coachPackageId;
+  console.error("stripe webhook: ignored a package that is not one of the event's group", coachPackageId, groupId);
+  return null;
+}
+
 // Access to the group a package includes. A buyer who could not be added (the group is full for a one-on-one space, a database hiccup) must not fail the payment, but it must leave a trace.
 async function grantGroupAccessLogged(supabase: SupabaseClient, coachPackageId: string | null, athleteId: string) {
   const result = await grantLinkedGroupAccess(supabase, { coachPackageId, athleteId });
@@ -292,9 +303,9 @@ export async function POST(request: Request) {
 
         const athleteId = session.metadata?.athlete_id;
         const groupId = session.metadata?.group_id;
-        const coachPackageId = session.metadata?.coach_package_id ?? null;
         if (!athleteId || !groupId) break;
         if (!(await eventAccountMatchesGroup(supabase, connectedAccount, groupId))) break;
+        const coachPackageId = await packageOfGroup(supabase, session.metadata?.coach_package_id ?? null, groupId);
 
         if (session.mode === "payment") {
           // Only a settled payment puts sessions on the account (a bank debit is unpaid at checkout and arrives with its own later event).
@@ -461,9 +472,10 @@ export async function POST(request: Request) {
 
         const athleteId = subscription.metadata?.athlete_id;
         const groupId = subscription.metadata?.group_id;
-        const coachPackageId = subscription.metadata?.coach_package_id ?? null;
-        if (!athleteId || !groupId || !coachPackageId) break;
+        if (!athleteId || !groupId) break;
         if (!(await eventAccountMatchesGroup(supabase, connectedAccount, groupId))) break;
+        const coachPackageId = await packageOfGroup(supabase, subscription.metadata?.coach_package_id ?? null, groupId);
+        if (!coachPackageId) break;
 
         const { data: pkg } = await supabase
           .from("coach_packages")
@@ -653,7 +665,7 @@ export async function POST(request: Request) {
         if (subscriptionUpsertError) throw subscriptionUpsertError;
         // A subscription that has ended ends the group access it gave. The program copy stays; the sessions follow their own expiry rule.
         if (endsGroupAccess(status)) {
-          await revokeLinkedGroupAccess(supabase, { coachPackageId: subscription.metadata?.coach_package_id ?? null, athleteId });
+          await revokeLinkedGroupAccess(supabase, { coachPackageId: await packageOfGroup(supabase, subscription.metadata?.coach_package_id ?? null, groupId), athleteId });
         }
         break;
       }

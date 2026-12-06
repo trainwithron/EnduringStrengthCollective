@@ -9,7 +9,9 @@ describe("a client who has signed in shows the email on file", () => {
   const page = read("app/(coach)/groups/[groupId]/athletes/[athleteId]/page.tsx");
   const form = read("components/coach/correct-client-email.tsx");
   it("the page reads the address on the account for a signed-in client too (never for the coach's own page), with placeholder addresses left out", () => {
-    expect(page).toContain('if (signInStatus !== "active" || !selfView) {');
+    // only a client's address: a co-coach opened on the page is not shown theirs (Dec 5 audit)
+    expect(page).toContain('if ((signInStatus !== "active" || !selfView) && (selfView || athleteMembership.role === "athlete")) {');
+    expect(page).toContain('"role, joined_at, client_tier, private_from_org, profiles (');
     expect(page).toContain("signInEmail && !isPlaceholderEmail(signInEmail) ? signInEmail : null");
     expect(page).toContain("currentEmail={signInEmailOnFile}");
   });

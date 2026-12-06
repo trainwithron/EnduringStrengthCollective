@@ -420,7 +420,9 @@ describe("lib/meal-week/server.ts keeps", () => {
     expect(src).toContain('if (prefsError) return fail("Couldn\'t check this client\'s food rules, so nothing was planned. Try again in a moment.", 503);');
     expect(src).toContain("allergies: [...new Set([...(saved?.allergies ?? []), ...letters(input.allergies), ...letters(typed.allergies ?? []), ...noteAllergens(input.notes, input.noteFine)])]");
     expect(src).toContain("stricterDiet(stricterDiet(saved?.dietType ?? null, input.diet), typed.dietType ?? null)");
-    expect(src).toContain("const youthAnswer = await athleteIsMinorOrUnknown(supabase, input.athleteId);");
+    // the age is read with the server's access AFTER the seat check (the coach's session cannot see an intake filed in another group: Dec 5 audit)
+    expect(src).toContain("const youthAnswer = await athleteIsMinorOrUnknown(service, input.athleteId);");
+    expect(src.indexOf("athleteIsMinorOrUnknown(service")).toBeGreaterThan(src.indexOf("if (!coachSeat ||"));
     expect(src).toContain("if (youthAnswer === null) return fail(\"Couldn't check this client's details, so nothing was planned. Try again in a moment.\", 503);");
     expect(src).not.toContain(".catch(() => false)");
   });
