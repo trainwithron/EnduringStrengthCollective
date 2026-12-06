@@ -30,12 +30,28 @@ export interface Demo {
 }
 
 // Movements that go by two names. Written as ordinary names; compared by canonical key, so plurals and word order do not matter.
+// Dec 5 audit (reports/audit-dec5-library-food.md): the coach library held the same movement under two names, the video on one and the program rows on the other (Bulgarian
+// Split Squat was in 85 program rows with no demo, its video sat on Dumbbell Rear Foot Elevated Split Squat), so clients saw no demo. Each group added here is one movement
+// (the dumbbell is the default implement of a split squat, lateral raise and rear-delt fly, Ron, Oct 12); a rope pushdown, a cable rear-delt fly, a hollow body PLANK and a
+// bent-leg calf raise are different exercises and are not listed.
 const SAME_MOVEMENT: string[][] = [
-  ["Bulgarian Split Squat", "Rear Foot Elevated Split Squat"],
+  ["Bulgarian Split Squat", "Rear Foot Elevated Split Squat", "Dumbbell Rear Foot Elevated Split Squat", "Dumbbell Bulgarian Split Squat"],
   ["Romanian Deadlift", "RDL"],
   ["Stiff Leg Deadlift", "Straight Leg Deadlift"],
   ["Lat Pulldown", "Lat Pull Down"],
   ["Skull Crusher", "Lying Triceps Extension"],
+  ["Barbell Overhead Press", "Overhead Press", "Barbell Strict Press", "Strict Press"],
+  ["Pull-Up", "Strict Pull-Up"],
+  ["Copenhagen Plank", "Adductor Side Plank", "Adductor Side Planks (Copenhagen Plank)"],
+  ["Hollow Body Hold", "Hollow Hold", "Hollow Hold (Dish)"],
+  ["Jump Rope", "Jump Rope (Single Unders)"],
+  ["Cat Cow", "Cat Camel"],
+  ["Dumbbell Lateral Raise", "Lateral Raise"],
+  ["Dumbbell Rear Delt Raise", "Rear Delt Fly", "Dumbbell Rear Delt Fly"],
+  ["Dumbbell Curl", "Dumbbell Bicep Curl", "Dumbbell Bicep Curls (Supinated Grip)"],
+  ["Barbell Curl", "Barbell Bicep Curl"],
+  ["Cable Triceps Pushdown", "Triceps Pushdown", "Tricep Pushdown"],
+  ["Hip Aeroplane", "Hip Airplane"],
 ];
 
 const aliasGroupByKey = new Map<string, string>();

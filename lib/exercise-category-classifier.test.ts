@@ -54,6 +54,23 @@ describe("classifyExerciseCategory", () => {
     expect(classifyExerciseCategory("")).toBeNull();
   });
 
+  it("files upper-back raises and flies, pullovers, Supermans and a thoracic stretch where they belong (Dec 5 audit)", () => {
+    for (const n of ["Rear Delt Fly", "Dumbbell Rear Delt Raise", "Cable Rear Delt Flyes", "TRX Y Raise", "Dumbbell Y Flyes", "Trap 3 Raise W Bands", "TRX IYT", "Dumbbell Pullover", "Hammer Strength Pullover"]) {
+      expect(classifyExerciseCategory(n), n).toBe("Pull");
+    }
+    expect(classifyExerciseCategory("Superman Back Extensions")).toBe("Core");
+    expect(classifyExerciseCategory("Back Extension")).toBe("Legs");
+    expect(classifyExerciseCategory("Back Extensions (Hamstring Focus)")).toBe("Legs");
+    expect(classifyExerciseCategory("Thoracic Rotation Stretch (Lunge)")).toBe("Cardio/Mobility");
+    expect(classifyExerciseCategory("Thoracic Extension (Quadruped)")).toBe("Cardio/Mobility");
+    // unchanged neighbours
+    expect(classifyExerciseCategory("Dumbbell Lateral Raise")).toBe("Push");
+    expect(classifyExerciseCategory("Cable Chest Flyes (Low to High)")).toBe("Push");
+    expect(classifyExerciseCategory("Leg Extension")).toBe("Legs");
+    expect(classifyExerciseCategory("Cable Overhead Tricep Extension (Vertical)")).toBe("Push");
+    expect(classifyExerciseCategory("Reverse Alternating Lunges")).toBe("Legs");
+  });
+
   it("is case-insensitive", () => {
     expect(classifyExerciseCategory("BARBELL BACK SQUAT")).toBe("Legs");
     expect(classifyExerciseCategory("bench press")).toBe("Push");

@@ -62,6 +62,14 @@ const KEYWORD_RULES: KeywordRule[] = [
   { keyword: "band pull-apart", category: "Pull" },
   { keyword: "pull-apart", category: "Pull" },
   { keyword: "bicep curl", category: "Pull" },
+  // Dec 5 audit (reports/audit-dec5-library-food.md): rear-delt flies and raises, Y raises and lower-trap raises train the upper back (pull day; the library's own
+  // TRX IYT is Pull). Before these, "fly"/"raise" below filed every one of them under Push. A pullover trains the lats (no keyword matched it before).
+  { keyword: "rear delt", category: "Pull" },
+  { keyword: " y raise", category: "Pull" },
+  { keyword: " y fly", category: "Pull" },
+  { keyword: "trap 3", category: "Pull" },
+  { keyword: "iyt", category: "Pull" },
+  { keyword: "pullover", category: "Pull" },
 
   { keyword: "bench press", category: "Push" },
   { keyword: "chest press", category: "Push" },
@@ -89,6 +97,10 @@ const KEYWORD_RULES: KeywordRule[] = [
   { keyword: "mountain climber", category: "Core" },
   { keyword: "wood chop", category: "Core" },
   { keyword: "woodchop", category: "Core" },
+  // Dec 5 audit: a Superman is a floor back extension (core extension); before, "extension" below filed it under Push. The machine or bench back extension stays
+  // Legs, as the seed set files it, but needed its own phrase for the same reason.
+  { keyword: "superman", category: "Core" },
+  { keyword: "back extension", category: "Legs" },
 
   { keyword: "box jump", category: "Plyometric/Sprint" },
   { keyword: "depth jump", category: "Plyometric/Sprint" },
@@ -133,6 +145,9 @@ const KEYWORD_RULES: KeywordRule[] = [
   { keyword: "hip stretch", category: "Cardio/Mobility" },
   { keyword: "shoulder stretch", category: "Cardio/Mobility" },
   { keyword: "chest stretch", category: "Cardio/Mobility" },
+  // Dec 5 audit: "Thoracic Rotation Stretch (Lunge)" is a stretch done in a lunge, not a lunge; "lunge" (Legs) below used to win.
+  { keyword: "thoracic", category: "Cardio/Mobility" },
+  { keyword: "rotation stretch", category: "Cardio/Mobility" },
   // Carries default to Cardio/Mobility, matching the seed set's own
   // choice (Farmers Carry, Suitcase Carry, Sandbag Bear Hug Carry are
   // all tagged Cardio/Mobility there) — there's no dedicated "Carry"

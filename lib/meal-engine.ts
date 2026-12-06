@@ -45,17 +45,17 @@ function toOz(grams: number): string {
 // propagates to every recipe that uses it.
 // =============================================================================
 export const FOOD_DENSITY = {
-  chicken_breast: { protein: 0.23, fat: 0.025 },
-  ground_turkey_93_7: { protein: 0.2, fat: 0.07 },
-  ground_beef_93_7: { protein: 0.21, fat: 0.075 },
-  ground_beef_85_15: { protein: 0.21, fat: 0.15 },
-  ground_beef_80_20: { protein: 0.2, fat: 0.2 },
-  beef_chuck_roast: { protein: 0.21, fat: 0.18 },
+  chicken_breast: { protein: 0.225, fat: 0.026 }, // USDA fdc 171077 (Dec 5 audit: was 0.23 / 0.025; now the same numbers as lib/meal-templates/food-table.ts)
+  ground_turkey_93_7: { protein: 0.173, fat: 0.096 }, // USDA fdc 2514747 (Dec 5 audit: was 0.2 / 0.07)
+  ground_beef_93_7: { protein: 0.209, fat: 0.07 }, // USDA fdc 173110 (Dec 5 audit: was 0.21 / 0.075)
+  ground_beef_85_15: { protein: 0.186, fat: 0.15 }, // USDA fdc 171796 (Dec 5 audit: was 0.21 / 0.15)
+  ground_beef_80_20: { protein: 0.175, fat: 0.194 }, // USDA fdc 2514744 (Dec 5 audit: was 0.2 / 0.2)
+  beef_chuck_roast: { protein: 0.191, fat: 0.186 }, // USDA fdc 168668 (Dec 5 audit: was 0.21 / 0.18)
   sirloin_steak: { protein: 0.22, fat: 0.055 },
-  white_fish: { protein: 0.18, fat: 0.02 },
+  white_fish: { protein: 0.178, fat: 0.007 }, // USDA fdc 171955 (Dec 5 audit: was 0.18 / 0.02)
   salmon: { protein: 0.2, fat: 0.13 },
   shrimp_or_cod: { protein: 0.23 },
-  beef_jerky: { protein: 0.55 },
+  beef_jerky: { protein: 0.332 }, // USDA fdc 167536 (Dec 5 audit: was 0.55, which sized the jerky about 40% short of its protein)
   seitan: { protein: 0.25 },
   edamame: { protein: 0.12 },
   egg_white_liquid: { protein: 0.11 },
@@ -81,10 +81,10 @@ export const FOOD_DENSITY = {
 
   whole_egg: { protein: 6, fat: 5 },
   sourdough_slice: { carbs: 15, protein: 3 },
-  rice_cake: { carbs: 13 },
+  rice_cake: { carbs: 7.33 }, // per 9 g cake, USDA fdc 170250 (Dec 5 audit: was 13, which printed nearly twice the carbs the cakes have)
   maple_syrup_tbsp: { carbs: 13 },
-  tofu_extra_firm: { protein: 20, fat: 10, servingGrams: 225 },
-  tempeh: { protein: 28, fat: 16, servingGrams: 150 },
+  tofu_extra_firm: { protein: 39, fat: 20, servingGrams: 225 }, // 225 g at USDA fdc 172475, 17.3 / 8.7 per 100 g (Dec 5 audit: was 20 / 10, about half)
+  tempeh: { protein: 30, fat: 16, servingGrams: 150 }, // 150 g at USDA fdc 174272, 20.3 / 10.8 per 100 g (Dec 5 audit: was 28 / 16)
 } as const;
 
 // =============================================================================
@@ -767,7 +767,7 @@ const BUILT_IN_RECIPES: Recipe[] = [
     build: (p, c, f) => {
       const wheyGrams = Math.max(20, Math.round(p / FOOD_DENSITY.whey_isolate.protein));
       const cakeCount = Math.max(1, Math.min(4, Math.round(c / FOOD_DENSITY.rice_cake.carbs)));
-      const carbsFromCakes = cakeCount * FOOD_DENSITY.rice_cake.carbs;
+      const carbsFromCakes = Math.round(cakeCount * FOOD_DENSITY.rice_cake.carbs);
       const carbsRem = Math.max(0, c - carbsFromCakes);
       const pbGrams = Math.round(f / FOOD_DENSITY.nut_butter.fat);
 

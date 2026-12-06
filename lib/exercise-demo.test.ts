@@ -52,6 +52,43 @@ describe("finding an exercise's demo by what the exercise is", () => {
     expect(findDemo([{ name: "Press", videoPath: null, youtubeUrl: "https://example.com/video" }], "Press")).toBeNull();
   });
 
+  it("Dec 5 audit: a heavily used name finds the video its same-movement duplicate holds, and never a different exercise's", () => {
+    const v = (name: string): DemoRow => ({ name, videoPath: `uploads/${name}.mp4`, youtubeUrl: null });
+    const ron: DemoRow[] = [
+      v("Dumbbell Rear Foot Elevated Split Squat"),
+      v("Barbell Rear Foot Elevated Split Squat"),
+      v("Barbell Strict Press"),
+      v("Strict Pull-Up"),
+      v("Copenhagen Plank"),
+      v("Hollow Body Hold"),
+      v("Jump Rope (Single Unders)"),
+      v("Cat Cow"),
+      v("Dumbbell Lateral Raise"),
+      v("Dumbbell Rear Delt Raise"),
+      v("Dumbbell Curl"),
+      v("Cable Triceps Pushdown"),
+    ];
+    const found = (name: string) => findDemo(ron, name)?.foundAs ?? null;
+    expect(found("Bulgarian Split Squat")).toBe("Dumbbell Rear Foot Elevated Split Squat");
+    expect(found("Barbell Overhead Press")).toBe("Barbell Strict Press");
+    expect(found("Pull-Up")).toBe("Strict Pull-Up");
+    expect(found("Adductor Side Planks (Copenhagen Plank)")).toBe("Copenhagen Plank");
+    expect(found("Hollow Hold (Dish)")).toBe("Hollow Body Hold");
+    expect(found("Jump Rope")).toBe("Jump Rope (Single Unders)");
+    expect(found("Cat Camel")).toBe("Cat Cow");
+    expect(found("Lateral Raises")).toBe("Dumbbell Lateral Raise");
+    expect(found("Rear Delt Fly")).toBe("Dumbbell Rear Delt Raise");
+    expect(found("Dumbbell Bicep Curls (Supinated Grip)")).toBe("Dumbbell Curl");
+    expect(found("Tricep Pushdown")).toBe("Cable Triceps Pushdown");
+    // different exercises stay apart
+    expect(found("Cable Tricep Pushdown (Rope)")).toBeNull();
+    expect(found("Cable Rear Delt Flyes")).toBeNull();
+    expect(found("Hollow Body Plank")).toBeNull();
+    expect(found("Push Press")).toBeNull();
+    expect(found("Weighted Pull Ups")).toBeNull();
+    expect(found("Cable Shoulder Lateral Raises")).toBeNull();
+  });
+
   it("chooses the same row every time when several qualify", () => {
     const rows: DemoRow[] = [
       { name: "Chin-Up", videoPath: null, youtubeUrl: "https://youtu.be/aaaaaaaaaaa" },
