@@ -21,7 +21,7 @@ import { learnedBlock, linesFor, loadApplicableRules, toApplied } from "@/lib/le
 import { loadNotesBlock } from "@/lib/client-notes-server";
 import { loadReferenceBlock } from "@/lib/reference-context";
 import { resolveAiExerciseName, exercisesWanted, allowsRepeats, applyTimedConsistency, dedupeDay, isMobilityTitle, longDayFlag, mobilityDayPlan, mobilityDaysWanted, mobilityInstruction, mobilityRole, namedMobilityDays, planRole, plainLibraryName, ruleKey } from "@/lib/ai-day-rules";
-import { clientProfileLine, DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NOTE, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, fillCarryTimes, buildDayUserText, checkRunToken, issueRunToken, parseDayAnswer, runTokenIsStale, truncatedRetryTimeoutMs, type BuiltDay } from "@/lib/ai-day-run";
+import { clientProfileLine, DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NOTE, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, fillCarryTimes, buildDayUserText, checkRunToken, issueRunToken, parseDayAnswer, runFromLog, truncatedRetryTimeoutMs, type BuiltDay } from "@/lib/ai-day-run";
 import { FOLLOWED_PROGRAM_MESSAGE, readProgramIsFollowed } from "@/lib/ai-live-program";
 import { dayNotes, keptLine, repairNote, takeRetry, type DayLookups } from "@/lib/builder-spotter";
 import type { SpotterCategory, SpotterTier } from "@/lib/programming-spotter";
@@ -35,6 +35,8 @@ import { fillSameMovementTags, tagLookupNames } from "@/lib/exercise-demo";
 export const maxDuration = 60;
 
 const MAX_TEXT_CHARS = 2000;
+// The answer (a 409) for a day that has exercises: before the AI work, and again right before the day is written. The builder chat reads these words and goes on to the next day.
+const DAY_ALREADY_BUILT = "That day already has exercises, so it was left as it is.";
 
 // The AI Program Builder, one day at a time. Writes the day straight into the program (the builder saves as it goes, nothing reaches the client until the program is assigned) and returns
 // where it went. In "build" mode it only fills a day that has no exercises (it never wipes a day); in "fix" mode it replaces the one day the coach pointed at.
@@ -70,8 +72,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: FOLLOWED_PROGRAM_MESSAGE, code: "program_followed" }, { status: 409 });
   }
 
-  // A run is charged once, on its first day. Later days carry the signed token instead. A token is also checked against the log: if more days were built under it than it counts (it was used again
-  // after a newer one was issued) it is stale, and the run is charged as a new one.
+  // A run is charged once, on its first day. Later days carry the signed token instead. A token is also checked against the log: calls logged since the run began that the token does not count (a
+  // day whose answer never reached the browser after a reload, or the token used again after a newer one was issued) are taken off the run's days, one day each, and the run goes on without a
+  // second charge; once that reaches the day cap the token is refused and the run is charged as a new one (lib/ai-day-run.ts runFromLog).
   const startedAt = Date.now();
   let run = checkRunToken(typeof body.runToken === "string" ? body.runToken : null, user.id, programId);
   if (run.ok) {
@@ -84,7 +87,7 @@ export async function POST(request: Request) {
       // A day that came back cut off was never built, so it is not a day under this token.
       .neq("status", "truncated")
       .gte("created_at", new Date(run.issuedAt).toISOString());
-    if (runTokenIsStale(count ?? 0, run.calls)) run = { ok: false };
+    run = runFromLog(run, count ?? 0);
   }
   if (!run.ok) {
     const canRun = await canRunAiAction(supabase, user.id, "program_generation");
@@ -146,7 +149,7 @@ export async function POST(request: Request) {
         .join("; ")}`
     : null;
   if (mode === "build" && target?.hasExercises) {
-    return NextResponse.json({ error: "That day already has exercises, so it was left as it is." }, { status: 409 });
+    return NextResponse.json({ error: DAY_ALREADY_BUILT }, { status: 409 });
   }
   if (mode === "fix" && !targetBuilt?.exercises.length) {
     return NextResponse.json({ error: "There is nothing in that day to change yet." }, { status: 409 });
@@ -376,6 +379,17 @@ export async function POST(request: Request) {
     const rows = first.rows;
     const dayTitle = role === "must" && !isMobilityTitle(result.title) ? "Mobility" : result.title;
 
+    // The day is read again right before it is written (Dec 6): the AI work took 10 to 20 seconds, and a Resume pressed while the request a reload cut off was still building this same day
+    // would write its exercises a second time. A day that has exercises by now is left as it is, with the same answer as the check before the AI work, so the run goes on to the next day.
+    // Nothing is written or charged here; the calls already made stay logged and the token handed back counts them (failDay), so the log and the token agree.
+    if (mode === "build") {
+      const { data: nowRows, error: nowError } = await supabase.from("workouts").select("id, group_workout_exercises ( id )").eq("program_id", programId).eq("week_number", week).eq("day_index", day);
+      // a read that failed is not "still empty": nothing is written
+      if (nowError) return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 500);
+      const builtMeanwhile = ((nowRows ?? []) as { group_workout_exercises: { id: string }[] | null }[]).some((w) => (w.group_workout_exercises ?? []).length > 0);
+      if (builtMeanwhile) return failDay(DAY_ALREADY_BUILT, 409);
+    }
+
     // Write the day: an empty day is filled, a missing day is made, a day being fixed has its exercises replaced.
     let workoutId = target?.id ?? null;
     let madeWorkout = false;
@@ -443,13 +457,25 @@ export async function POST(request: Request) {
       if (setError) failed++;
     }
     // Put the day back the way it was: what this try wrote is removed, and a day this try made is removed too. The old exercises of a day being fixed are never touched until everything new is in.
-    const undoWrite = async () => {
+    // `keepDay`: only this try's own exercises are removed (by their ids); the day itself stays, because another request's exercises are in it.
+    const undoWrite = async (keepDay = false) => {
       if (newIds.length > 0) await supabase.from("group_workout_exercises").delete().in("id", newIds);
-      if (madeWorkout && workoutId) await supabase.from("workouts").delete().eq("id", workoutId);
+      if (madeWorkout && workoutId && !keepDay) await supabase.from("workouts").delete().eq("id", workoutId);
     };
     if (failed > 0) {
       await undoWrite();
       return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 500);
+    }
+    // Two requests building the same empty day can both pass the read above in the moment before either has saved a row. So the day is read once more now that this try's rows are in:
+    // the request whose exercise was saved first (by time saved, then id: the same order for both, whichever reads) keeps the day. The other removes its own rows, never the first one's,
+    // and answers as above: the same 409, the token counting its calls, nothing charged (this is before the credit is spent). A read that fails leaves the day as written.
+    if (mode === "build" && newIds.length > 0) {
+      const { data: firstSaved } = await supabase.from("group_workout_exercises").select("id").eq("workout_id", workoutId).order("created_at", { ascending: true }).order("id", { ascending: true }).limit(1);
+      const firstId = ((firstSaved ?? []) as { id: string }[])[0]?.id;
+      if (firstId && !newIds.includes(firstId)) {
+        await undoWrite(true);
+        return failDay(DAY_ALREADY_BUILT, 409);
+      }
     }
     // The credit is spent once per run, only now that the whole day is really written.
     if (!run.ok) {

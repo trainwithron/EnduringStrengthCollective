@@ -30,7 +30,7 @@ import type { DemoRow } from "@/lib/exercise-demo";
 import {
   decodeMsg,
   encodeMsg,
-  builtDayAction,
+  settledDayAction,
   encodeRunMemory,
   isReplyToPlan,
   KEPT_KINDS,
@@ -48,6 +48,7 @@ import {
   replacesLine,
   withAnswers,
   type ChatMsg,
+  type DayLook,
   type ProgressItem,
   type RebuildTarget,
 } from "@/lib/builder-chat";
@@ -450,19 +451,29 @@ export function ProgramBuilderChat({
     if (top < 24) push({ kind: "offer_week", week: top + 1 });
   }
 
-  // The run reached a day that already has exercises (lib/builder-chat.ts builtDayAction): the run's own day that a reload cut off and the server finished is ticked with its title;
+  // The run reached a day that already has exercises (lib/builder-chat.ts builtDayAction, settledDayAction): the run's own day that a reload cut off and the server finished is ticked with its title;
   // the run's own day only partly saved is cleared to be built again (once); a day the run did not build is left as it is, said once. True: the run goes on.
   async function takeExistingDay(slot: DaySlot): Promise<boolean> {
     const own = interrupted.current;
     interrupted.current = null;
     const supabase = createBrowserClient();
-    const { data } = await supabase.from("workouts").select("id, week_number, day_index, group_workout_exercises ( id, group_workout_exercise_sets ( id ) )").eq("program_id", programId);
-    const rows = (data ?? []) as { id: string; week_number: number; day_index: number; group_workout_exercises: { id: string; group_workout_exercise_sets: { id: string }[] | null }[] | null }[];
-    const at = (s: DaySlot) => rows.find((w) => w.week_number === s.week && w.day_index === s.day);
-    const day = at(slot);
-    const setsPerExercise = (day?.group_workout_exercises ?? []).map((e) => (e.group_workout_exercise_sets ?? []).length);
-    const finishedCounts = builtByRun.current.map((s) => (at(s)?.group_workout_exercises ?? []).length).filter((n) => n > 0);
-    const action = builtDayAction({ slot, interrupted: own, setsPerExercise, finishedCounts });
+    // The day as it is saved right now (null: the read failed, or the day is gone).
+    const read = async (): Promise<DayLook | null> => {
+      const { data, error } = await supabase.from("workouts").select("id, week_number, day_index, group_workout_exercises ( id, group_workout_exercise_sets ( id ) )").eq("program_id", programId);
+      if (error) return null;
+      const rows = (data ?? []) as { id: string; week_number: number; day_index: number; group_workout_exercises: { id: string; group_workout_exercise_sets: { id: string }[] | null }[] | null }[];
+      const at = (s: DaySlot) => rows.find((w) => w.week_number === s.week && w.day_index === s.day);
+      const saved = at(slot);
+      if (!saved) return null;
+      return {
+        dayId: saved.id,
+        setsPerExercise: (saved.group_workout_exercises ?? []).map((e) => (e.group_workout_exercise_sets ?? []).length),
+        finishedCounts: builtByRun.current.map((s) => (at(s)?.group_workout_exercises ?? []).length).filter((n) => n > 0),
+      };
+    };
+    // a day that reads as partly saved may still be being written by the request the reload cut off: it is read again until it stops changing before anything is cleared (settledDayAction)
+    const { action, look } = await settledDayAction({ slot, interrupted: own, read, sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)) });
+    const day = look ? { id: look.dayId } : null;
     const done = progressItems.current.filter((i) => i.state === "done");
     if (action === "take" && day) {
       const title = await show(day.id);

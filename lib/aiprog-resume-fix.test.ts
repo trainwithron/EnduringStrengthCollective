@@ -43,7 +43,8 @@ describe("Resume after a reload goes on past a day that already has exercises", 
     expect(chat).toContain('exists: res.status === 409 && /already has exercises/.test(String(data.error ?? ""))');
     const take = between("async function takeExistingDay(", "// A run from the coach's words");
     // used once: a second "already has exercises" on the same day is left, never cleared again (no loop)
-    expect(take.indexOf("interrupted.current = null;")).toBeLessThan(take.indexOf("builtDayAction("));
+    expect(take.indexOf("interrupted.current = null;")).toBeLessThan(take.indexOf("settledDayAction("));
+    expect(take.indexOf("settledDayAction(")).toBeGreaterThan(0);
     expect(take).toContain('setProgress([...done, { week: slot.week, day: slot.day, title, state: "done" }], null);');
     expect(take).toContain("builtByRun.current.push(slot);");
     expect(take).toContain('.from("group_workout_exercises").delete().eq("workout_id", day.id)');
