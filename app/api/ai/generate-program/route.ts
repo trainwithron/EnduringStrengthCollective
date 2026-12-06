@@ -15,7 +15,7 @@ import { matchExercise, nearestPlainSubstitute, type LibraryExercise } from "@/l
 import { scanConstraints } from "@/lib/constraint-scan";
 import { clampAiRow } from "@/lib/ai-row-clamps";
 import { athleteAgeStatus, clampYouthRows, effectiveAgeStatus, requestNamesMinors } from "@/lib/youth-block";
-import { buildProgramSystemPrompt, readProgramRowExtras } from "@/lib/ai-program-prompt";
+import { buildProgramSystemPrompt, plainProgramRow, plainProgramText, readProgramRowExtras } from "@/lib/ai-program-prompt";
 import { methodGuidance, usesTrainingMax } from "@/lib/program-methods";
 import { loadLearnedLines } from "@/lib/learned-for-prompt";
 import { loadClientNotes } from "@/lib/client-notes-server";
@@ -326,8 +326,9 @@ export async function POST(request: Request) {
       );
     }
 
+    // Each row's week and day labels in plain words (never a method's brand name), and a wave's percent and AMRAP sets with no RPE (Ron, Dec 6: lib/ai-program-prompt.ts plainProgramRow).
     const rows: ParsedImportRow[] = parsed.rows.filter(isValidRow).map((r: any) =>
-      clampAiRow(normalizeTimedRow({
+      plainProgramRow(clampAiRow(normalizeTimedRow({
       week: r.week,
       day: r.day,
       exerciseName: r.exerciseName,
@@ -340,7 +341,7 @@ export async function POST(request: Request) {
       // a percent of max, each set's own reps and percent, and the client's cue (a set plan decides the sets and the reps)
       // a training-max method's percents are converted to the one-rep max in code, never trusted to the model (Commander, Dec 5)
       ...readProgramRowExtras(r, { trainingMaxMethod }),
-      }))
+      })), { trainingMaxMethod })
     );
 
     if (rows.length === 0) {
@@ -350,17 +351,20 @@ export async function POST(request: Request) {
       );
     }
 
-    const programName = typeof parsed.programName === "string" && parsed.programName.trim()
-      ? parsed.programName.trim()
-      : "AI-Generated Program";
-    const sequencingNotes =
-      typeof parsed.sequencingNotes === "string" && parsed.sequencingNotes.trim()
-        ? parsed.sequencingNotes.trim()
-        : null;
-    const injuryConsiderations =
-      typeof parsed.injuryConsiderations === "string" && parsed.injuryConsiderations.trim()
-        ? parsed.injuryConsiderations.trim()
-        : null;
+    // The name and notes the program is saved with, in plain words: a method's brand name the model wrote ("5/3/1 Boring But Big") never reaches what is saved (Ron, Dec 6).
+    const { programName, sequencingNotes, injuryConsiderations } = plainProgramText({
+      programName: typeof parsed.programName === "string" && parsed.programName.trim()
+        ? parsed.programName.trim()
+        : "AI-Generated Program",
+      sequencingNotes:
+        typeof parsed.sequencingNotes === "string" && parsed.sequencingNotes.trim()
+          ? parsed.sequencingNotes.trim()
+          : null,
+      injuryConsiderations:
+        typeof parsed.injuryConsiderations === "string" && parsed.injuryConsiderations.trim()
+          ? parsed.injuryConsiderations.trim()
+          : null,
+    });
 
     // Real, self-reported-and-then-cross-checked prompt-adherence —
     // ai_output_validation_audit_findings_sept30.md found zero post-

@@ -9,24 +9,39 @@ export interface BuildRequest {
   finishWeek: boolean;
 }
 
-const WORDS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12 };
+const WORDS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fourteen: 14, sixteen: 16, eighteen: 18, twenty: 20, twentyfour: 24 };
 
 function numberFrom(token: string): number | null {
-  const t = token.toLowerCase();
+  const t = token.toLowerCase().replace(/[\s-]+/g, "");
   if (/^\d+$/.test(t)) return Number(t);
   return WORDS[t] ?? null;
 }
 
-export function parseBuildRequest(text: string): BuildRequest {
-  const t = text.toLowerCase();
+export function parseBuildRequest(textIn: string): BuildRequest {
+  // a hyphen or dash typed on a phone or pasted from a document ("8‑week", "8–week") reads as a plain hyphen
+  const t = textIn.toLowerCase().replace(/[‐-―−]/g, "-");
   const word = "(\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|twelve)";
+  // The program's length (Ron, Dec 6: it asked "How many weeks?" when the request already said). "4 weeks", "a 4-week cycle", "12 wk"; longer number words ("sixteen weeks",
+  // "twenty-four weeks"); months ("a month", "1-month", "two months", "3 month block": 4 weeks a month); a length in days ("a 28-day program", "30 day challenge"). Never "3 days a week".
+  const lengthWord = "(\\d{1,2}|twenty[\\s-]?four|eleven|fourteen|sixteen|eighteen|twenty|one|two|three|four|five|six|seven|eight|nine|ten|twelve)";
   let weeks: number | null = null;
-  const w = new RegExp(`${word}\\s*[- ]?\\s*(?:weeks?|wks?)\\b(?!\\s*(?:a|per|/)\\s*week)`).exec(t);
+  const w = new RegExp(`${lengthWord}\\s*[- ]?\\s*(?:weeks?|wks?)\\b(?!\\s*(?:a|per|/)\\s*week)`).exec(t);
   if (w) {
     const n = numberFrom(w[1]);
     if (n != null && n >= 1 && n <= 24) weeks = n;
   }
-  if (weeks == null && /\b(?:a|one|1)\s+month\b/.test(t)) weeks = 4;
+  if (weeks == null && /\b(?:a|one|1)[\s-]+month\b/.test(t)) weeks = 4;
+  if (weeks == null) {
+    const m = new RegExp(`(?<![a-z\\d])${lengthWord}[\\s-]+months?\\b`).exec(t);
+    const n = m ? numberFrom(m[1]) : null;
+    if (n != null && n >= 1 && n <= 6) weeks = n * 4;
+  }
+  if (weeks == null) {
+    // a length in days is at least two weeks (a "4 day program" is the week's days, read below)
+    const d = /(?<![a-z\d])(\d{2,3})[\s-]*days?\s+(?:[a-z]+\s+){0,2}(?:program|programme|plan|block|cycle|challenge|phase)\b/.exec(t);
+    const n = d ? Number(d[1]) : null;
+    if (n != null && n >= 14 && n <= 168) weeks = Math.round(n / 7);
+  }
   let daysPerWeek: number | null = null;
   // A named "N-day split / program / week" is the week's shape and wins over an "N days a week" said about part of it (Ron, Nov 23: "5-day split ... 3 days a week full body ...
   // on the days in between ... core, cardio and mobility" is 5 days, not 3).

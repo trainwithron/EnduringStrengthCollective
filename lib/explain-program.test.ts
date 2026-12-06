@@ -92,7 +92,11 @@ describe("Tell me more (follow-up)", () => {
     const panel = readFileSync(join(__dirname, "..", "components/coach/desktop/program-builder-chat.tsx"), "utf8");
     expect(panel).toContain("thread: whyThread.current");
     expect(panel).toContain(".slice(-EXPLAIN_MAX_EXCHANGES)");
-    expect(panel).not.toContain("localStorage");
+    // the browser keeps only a paused build's run (Ron, Dec 6: lib/builder-chat.ts RunMemory), never the why-thread
+    const kept = panel.slice(panel.indexOf("function rememberRun("), panel.indexOf("function rememberForClient("));
+    expect(kept).toContain("encodeRunMemory({");
+    expect(kept).not.toContain("whyThread");
+    expect(panel.match(/localStorage\.setItem/g)?.length).toBe(1);
     const route = readFileSync(join(__dirname, "..", "app/api/ai/explain-program/route.ts"), "utf8");
     expect(route).toContain("cleanThread(body.thread)");
     expect(route).toContain("Earlier in this conversation:");

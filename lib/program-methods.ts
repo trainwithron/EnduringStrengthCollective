@@ -15,7 +15,9 @@ export const PROGRAM_QUALITY_RULES = `Program quality (the standard a strength c
 - When the sets of one exercise differ (65% x5, 75% x5, 85% x5+; or a ramp to a top set), keep it ONE row and list every set in order in "setPlan" ([{"reps":"5","pctMax":65},{"reps":"5","pctMax":75},{"reps":"5+","pctMax":85}], with "pctOf": "training_max" on the row); "sets" is then the number of entries. Leave setPlan null when every set is the same.
 - One exercise is one row in a day: extra sets of the same lift (back-off or supplemental sets) are more entries in its setPlan, never a second row with the same name.
 - An AMRAP set (as many reps as possible) is written as the minimum with a plus: "5+".
-- "note" is a short cue the client reads on that exercise (e.g. "Last set: as many good reps as possible" or "Percent of training max: 65/75/85"); null when there is nothing to add.`;
+- "note" is a short cue the client reads on that exercise (e.g. "Last set: as many good reps as possible" or "Percent of training max: 65/75/85"); null when there is nothing to add.
+- In a training-max wave or rep-standard wave, the main lift's percent sets, its AMRAP set and its supplemental percent sets have "rpe" null: the percent and the "+" set the effort. Other exercises keep their RPE.
+- Names: the coach may name a method by its brand name (5/3/1, Wendler, Boring But Big, First Set Last, Juggernaut, GZCLP, Texas Method, Westside, Starting Strength, StrongLifts). Understand it and build it, but never write a brand name in anything you write (a program name, day title, note or sequencingNotes): use plain words, e.g. "4-Week Training-Max Wave + 5x10" for 5/3/1 Boring But Big, "Rep-Standard Waves (10s)" for a Juggernaut 10s wave.`;
 
 interface Method {
   key: string;
@@ -154,6 +156,47 @@ export function toOneRepMaxPercents<T extends { pctMax?: number | null; setPlan?
     ...(row.pctMax != null ? { pctMax: conv(row.pctMax) } : {}),
     ...(row.setPlan ? { setPlan: row.setPlan.map((st) => ({ ...st, pctMax: conv(st.pctMax) })) } : {}),
   };
+}
+
+// ---- no RPE on a wave's percent and AMRAP sets (Ron, Dec 6) ---------------------------------------------------------------------------
+// The builder labelled 5/3/1 main sets "RPE 8-9" next to the "5+": in a training-max wave or a rep-standard wave the percent and the plus set the effort, so a row of such a method that
+// carries a percent or an AMRAP set is saved with no RPE. Every other row (accessories, and every program of another method) keeps its RPE. Never left to the model.
+export function dropWaveRpe<T extends { rpe: number | null; reps: string | null; pctMax?: number | null; setPlan?: SetPlanEntry[] | null }>(row: T, trainingMaxMethod: boolean): T {
+  if (!trainingMaxMethod || row.rpe == null) return row;
+  const pct = row.pctMax != null || (row.setPlan ?? []).some((s) => s.pctMax != null);
+  const amrap = [row.reps, ...(row.setPlan ?? []).map((s) => s.reps)].some((r) => r != null && (/\d\s*\+/.test(r) || /\bamrap\b/i.test(r)));
+  return pct || amrap ? { ...row, rpe: null } : row;
+}
+
+// ---- plain names, not brand names (Ron, Dec 6) ------------------------------------------------------------------------------------------
+// 5/3/1 is a registered trademark covering fitness software, and Ron's standing call is "don't name-drop branded systems". The builder still understands the names when a coach types them
+// (METHODS above); what it SAVES (program name, day titles, notes, sequencing notes) uses plain words. The prompt says so; this makes sure a slip by the model never saves a brand name.
+// Method brand names only: generic words ("conjugate", "linear progression", "AMRAP", "training max") stay. Longest wordings first.
+const FIVE_THREE_ONE = String.raw`(?:wendler(?:['’]s)?\s+)?(?:(?<![\d/.])5\s*\/\s*3\s*\/\s*1(?![\d/])|\b531\b(?!\s*(?:lbs?|kg|%)))`;
+const BRAND_NAMES: [RegExp, string | ((match: string, group?: string) => string)][] = [
+  [new RegExp(String.raw`${FIVE_THREE_ONE}(?:\s+(?:method|program))?\s*(?:[-:–]\s*)?(?:boring\s+but\s+big|\bbbb\b)`, "gi"), "4-Week Training-Max Wave + 5x10"],
+  [new RegExp(String.raw`${FIVE_THREE_ONE}(?:\s+(?:method|program))?\s*(?:[-:–]\s*)?(?:first\s+set\s+last|\bfsl\b)`, "gi"), "4-Week Training-Max Wave + Back-Off Sets"],
+  [/(\d+\s*[x×]\s*\d+\s+)(?:boring\s+but\s+big|\bbbb\b)/gi, (_m, sets) => `${sets}supplemental`],
+  [/\bboring\s+but\s+big\b|\bbbb\b/gi, "5x10 supplemental"],
+  [/\bfirst\s+set\s+last\b|\bfsl\b/gi, "first-set back-off"],
+  [new RegExp(String.raw`${FIVE_THREE_ONE}(?:\s+(?:method|program))?`, "gi"), "Training-Max Wave"],
+  [/\bwendler(?:['’]s)?(?:\s+(?:method|program))?\b/gi, "Training-Max Wave"],
+  [/\bjuggernaut(?:\s+method)?(?:\s*(?:[-:–]\s*)?(10|8|5|3)s\s+wave\b)?/gi, (_m, wave) => (wave ? `Rep-Standard Waves (${wave}s)` : "Rep-Standard Waves")],
+  [/\bgzclp\b/gi, "Tiered Linear Progression"],
+  [/\bgzcl(?:\s+method)?\b/gi, "Tiered Training"],
+  [/\btexas\s+method\b/gi, "Volume-Recovery-Intensity"],
+  [/\bwestside(?:\s+barbell)?(?:\s+(?:conjugate|method))*\b/gi, "Conjugate"],
+  [/\bstarting\s+strength\b/gi, "Novice Linear Progression"],
+  [/\bstronglifts(?:\s*5\s*[x×]\s*5)?\b/gi, "Novice 5x5"],
+];
+
+export function plainMethodNames(text: string): string;
+export function plainMethodNames(text: string | null): string | null;
+export function plainMethodNames(text: string | null): string | null {
+  if (text == null) return null;
+  let out = text;
+  for (const [re, to] of BRAND_NAMES) out = typeof to === "string" ? out.replace(re, to) : out.replace(re, (m: string, g?: string) => to(m, g));
+  return out === text ? text : out.replace(/[ \t]{2,}/g, " ");
 }
 
 // The guides for the methods the coach's words name, in the order above; null when none is named.

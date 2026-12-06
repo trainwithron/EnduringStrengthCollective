@@ -96,6 +96,17 @@ export function missingQuestions(text: string): PlanQuestion[] {
   return out.slice(0, 3);
 }
 
+// A reply typed while a plan is still open goes with it, so what the request already said is never asked again (Ron, Dec 6: a reply that gave the days, "4 days a week, 60 minutes",
+// was taken as a new request, which dropped the request's "4-week cycle" and its method and asked "How many weeks?" again). It replaces the plan only when it asks to build
+// something ("build me ...") or says again what the plan's request already says (other days or another length: "make it a 3 day full body" after "4 days a week").
+export function isReplyToPlan(planRequest: string, said: string): boolean {
+  if (!isNewRequest(said)) return true;
+  if (/\b(?:build|create|write|make me)\b/i.test(said)) return false;
+  const was = parseBuildRequest(planRequest);
+  const now = parseBuildRequest(said);
+  return !((now.daysPerWeek != null && was.daysPerWeek != null) || (now.weeks != null && was.weeks != null));
+}
+
 // The request with the tapped answers added, so the parsers and the builder read them like typed words.
 export function withAnswers(request: string, answers: string[]): string {
   const extra = answers.map((a) => a.trim()).filter(Boolean);
@@ -201,6 +212,93 @@ export function rebuildRequest(base: string | null | undefined, said: string): {
 // The words the plan line and the build read: the request with a rebuild's words added.
 export function withKeep(request: string, keep: string | null | undefined): string {
   return keep ? withAnswers(request, [keep]) : request;
+}
+
+// ---- a paused build comes back after a reload (Ron, Dec 6) ----
+// Before, a reload lost the run: the builder came back idle, so the next words were a new request and it asked again what had been answered ("3 days a week"). Now the run's
+// state is kept in this browser (localStorage, per coach and program) every time the run moves, and read back when the builder opens: the run comes back PAUSED (a run cut off by
+// the reload too), with its request, corrections, planned weeks, the days it built and its run token, so Resume or a change carries on with the days still to build and is not
+// charged again while the token is good. Cleared when the run finishes. A plan still waiting on its questions (the newest message in the thread) comes back open, with its buttons.
+export const RUN_MEMORY_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+export interface RunMemory {
+  at: number;
+  request: string;
+  corrections: string[];
+  plan: { weeks: number[]; daysPerWeek: number } | null;
+  built: { week: number; day: number }[];
+  lastBuilt: { week: number; day: number } | null;
+  daysPerWeek: number | null;
+  keptKeys: string[];
+  saidKeys: string[];
+  referenceId: string | null;
+  token: string | null;
+  items: ProgressItem[];
+}
+
+export function runMemoryKey(coachId: string, programId: string): string {
+  return `builder-run:${coachId}:${programId}`;
+}
+
+export function encodeRunMemory(m: RunMemory): string {
+  return JSON.stringify({ v: 1, ...m });
+}
+
+const isSlot = (s: unknown): s is { week: number; day: number } => !!s && typeof s === "object" && Number.isInteger((s as { week?: unknown }).week) && Number.isInteger((s as { day?: unknown }).day);
+const strings = (a: unknown, max: number): string[] => (Array.isArray(a) ? a.filter((x): x is string => typeof x === "string").slice(0, max) : []);
+
+// What was kept, checked piece by piece; null when there is nothing usable (none kept, another version, older than a week, or no request).
+export function readRunMemory(raw: string | null | undefined, now: number): RunMemory | null {
+  if (!raw) return null;
+  let o: Record<string, unknown>;
+  try {
+    o = JSON.parse(raw) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+  if (!o || o.v !== 1 || typeof o.at !== "number" || now - o.at > RUN_MEMORY_MAX_AGE_MS || typeof o.request !== "string" || !o.request.trim()) return null;
+  const p = o.plan as { weeks?: unknown; daysPerWeek?: unknown } | null;
+  const plan = p && Array.isArray(p.weeks) && p.weeks.every((w) => Number.isInteger(w)) && Number.isInteger(p.daysPerWeek) ? { weeks: p.weeks as number[], daysPerWeek: p.daysPerWeek as number } : null;
+  const items = (Array.isArray(o.items) ? o.items : []).filter((i): i is ProgressItem => isSlot(i) && (typeof (i as ProgressItem).title === "string" || (i as ProgressItem).title === null) && (i as ProgressItem).state === "done");
+  return {
+    at: o.at,
+    request: o.request,
+    corrections: strings(o.corrections, 20),
+    plan,
+    built: (Array.isArray(o.built) ? o.built : []).filter(isSlot).map((s) => ({ week: s.week, day: s.day })),
+    lastBuilt: isSlot(o.lastBuilt) ? { week: o.lastBuilt.week, day: o.lastBuilt.day } : null,
+    daysPerWeek: Number.isInteger(o.daysPerWeek) ? (o.daysPerWeek as number) : null,
+    keptKeys: strings(o.keptKeys, 20),
+    saidKeys: strings(o.saidKeys, 50),
+    referenceId: typeof o.referenceId === "string" ? o.referenceId : null,
+    token: typeof o.token === "string" ? o.token : null,
+    items,
+  };
+}
+
+// The thread as it opens, with what comes back live: a plan that is the newest message (its questions not answered yet) is open again; otherwise a kept run comes back paused,
+// in its own progress message (the paused one already in the thread for that run when there is one, else a new one at the end). Pure; the chat does the rest.
+export function reopenOnLoad(back: ChatMsg[], memory: RunMemory | null, newId: () => string): { msgs: ChatMsg[]; planId: string | null; planRequest: string | null; progressId: string | null; run: RunMemory | null } {
+  const last = back[back.length - 1];
+  if (last && last.kind === "plan") {
+    const msgs = back.map((m) => (m === last ? ({ ...m, historic: false, done: false } as ChatMsg) : m));
+    return { msgs, planId: last.id, planRequest: last.request, progressId: null, run: null };
+  }
+  if (!memory) return { msgs: back, planId: null, planRequest: null, progressId: null, run: null };
+  let at = -1;
+  for (let i = back.length - 1; i >= 0; i--) {
+    if (back[i].kind === "progress") {
+      at = i;
+      break;
+    }
+  }
+  const lastProgress = at >= 0 ? (back[at] as Extract<ChatMsg, { kind: "progress" }>) : null;
+  const live = { kind: "progress", items: memory.items, ended: "paused", request: memory.request } as const;
+  if (lastProgress && lastProgress.ended === "paused" && lastProgress.request === memory.request) {
+    const msgs = back.map((m, i) => (i === at ? ({ ...lastProgress, ...live, historic: false, done: false } as ChatMsg) : m));
+    return { msgs, planId: null, planRequest: null, progressId: lastProgress.id, run: memory };
+  }
+  const id = newId();
+  return { msgs: [...back, { ...live, id } as ChatMsg], planId: null, planRequest: null, progressId: id, run: memory };
 }
 
 // The request a rebuild keeps when nothing is running in this sitting (after a reload): the newest run's request, else the newest plan's.

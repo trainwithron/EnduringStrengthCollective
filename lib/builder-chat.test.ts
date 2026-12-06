@@ -47,7 +47,7 @@ describe("the plan comes first, in one line, from the builder's own parsers", ()
   });
   it("the plan turn is what a new request gets; Build it is what starts building", () => {
     const send = chat.slice(chat.indexOf("async function send("));
-    expect(send).toContain("planTurn(pendingPlan.current && !isNewRequest(said) ? withAnswers(pendingPlan.current.request, [said]) : said);");
+    expect(send).toContain("planTurn(pendingPlan.current && isReplyToPlan(pendingPlan.current.request, said) ? withAnswers(pendingPlan.current.request, [said]) : said);");
     const go = chat.slice(chat.indexOf("async function goFromPlan("), chat.indexOf("// ---- answers ----"));
     expect(go).toContain("startRun(said);");
     expect(chat.slice(chat.indexOf("function planTurn("), chat.indexOf("async function goFromPlan("))).not.toContain("startRun(");

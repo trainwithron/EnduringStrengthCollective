@@ -7,7 +7,7 @@ import { MAX_DAYS_PER_RUN, daysPerWeekOf, type DaySlot } from "@/lib/ai-day-slot
 import { clampAiRow } from "@/lib/ai-row-clamps";
 import { PAIN_MONITORING_GUIDANCE } from "@/lib/pain-guidance";
 import { readKept } from "@/lib/builder-spotter";
-import { PROGRAM_QUALITY_RULES, planRepsSummary, readPctBasis, readPctMax, readSetPlan, toOneRepMaxPercents, type SetPlanEntry } from "@/lib/program-methods";
+import { PROGRAM_QUALITY_RULES, dropWaveRpe, planRepsSummary, plainMethodNames, readPctBasis, readPctMax, readSetPlan, toOneRepMaxPercents, type SetPlanEntry } from "@/lib/program-methods";
 import { clampReps } from "@/lib/ai-row-clamps";
 
 // What counts as equipment, and what "bodyweight only", "at home" and "dumbbells only" leave out. Shared with the whole-program builder (lib/ai-program-prompt.ts).
@@ -138,7 +138,7 @@ export function buildDaySystemPrompt(input: { youthBlock: string | null; hasInju
       "pctOf": "training_max" | "one_rep_max" | null, // which max pctMax and the setPlan percents are of; the app converts a training max
       "setPlan": [ { "reps": string | null, "pctMax": number | null } ] | null, // only when this exercise's sets differ (see Program quality); else null
       "note": string | null,  // a short cue the client reads on this exercise (e.g. "Last set: as many good reps as possible"), or null
-      "rpe": number | null,   // REQUIRED on every lifting row: the effort, 6 to 9 (never above 8 for a client under 18); null only for timed work, warm-up and mobility items
+      "rpe": number | null,   // REQUIRED on every lifting row: the effort, 6 to 9 (never above 8 for a client under 18); null only for timed work, warm-up and mobility items, and a wave's percent and AMRAP sets (see Program quality)
       "rest": string | null,   // REQUIRED on every lifting row: seconds such as "90", or "1:30"; for a range the coach gave write the range as given, "60-90"; null only for warm-up and mobility items
       "timeSeconds": number | null
     }
@@ -248,10 +248,12 @@ export function readDayResult(parsed: unknown, fallbackTitle: string, opts: { tr
     const sets = num(r?.sets);
     if (!name || name.length > 120 || sets == null || sets < 1) return null;
     const setPlan = readSetPlan(r.setPlan, clampReps);
-    const note = typeof r.note === "string" && r.note.trim() ? r.note.trim().slice(0, 200) : null;
+    // the client's cue in plain words, never a method's brand name (lib/program-methods.ts plainMethodNames)
+    const note = typeof r.note === "string" && r.note.trim() ? plainMethodNames(r.note.trim()).slice(0, 200) : null;
     // percents as percents of the one-rep max (a training-max percent converted: lib/program-methods.ts toOneRepMaxPercents)
     const pcts = toOneRepMaxPercents({ pctMax: readPctMax(r.pctMax), setPlan }, readPctBasis(r.pctOf), opts.trainingMaxMethod === true);
-    exercises.push(clampAiRow({
+    // a wave's percent and AMRAP sets carry no RPE (lib/program-methods.ts dropWaveRpe; Ron, Dec 6)
+    exercises.push(dropWaveRpe(clampAiRow({
       exerciseName: name,
       // a set plan decides the number of sets and the row's reps
       sets: setPlan ? setPlan.length : Math.round(sets),
@@ -265,9 +267,9 @@ export function readDayResult(parsed: unknown, fallbackTitle: string, opts: { tr
       rest: typeof r.rest === "string" && r.rest.trim() ? r.rest.trim().slice(0, 40) : typeof r.rest === "number" && Number.isFinite(r.rest) && r.rest >= 0 ? String(r.rest) : null,
       timeSeconds: num(r.timeSeconds),
       coachNamed: r.coachNamed === true,
-    }));
+    }), opts.trainingMaxMethod === true));
   }
-  const title = typeof p.title === "string" && p.title.trim() ? p.title.trim().slice(0, 60) : fallbackTitle;
+  const title = typeof p.title === "string" && p.title.trim() ? plainMethodNames(p.title.trim()).slice(0, 60) : fallbackTitle;
   // after the Spotter's repair note (lib/builder-spotter.ts): why the day keeps stacked work on purpose, in a few words
   const kept = readKept((parsed as { kept?: unknown }).kept);
   return kept ? { title, exercises, kept } : { title, exercises };

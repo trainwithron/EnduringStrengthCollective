@@ -1,7 +1,7 @@
 import { PAIN_MONITORING_GUIDANCE } from "@/lib/pain-guidance";
 import { YOUTH_PROMPT_BLOCK } from "@/lib/youth-block";
 import { EQUIPMENT_RULE } from "@/lib/ai-day-run";
-import { PROGRAM_QUALITY_RULES, planRepsSummary, readPctBasis, readPctMax, readSetPlan, toOneRepMaxPercents, type SetPlanEntry } from "@/lib/program-methods";
+import { PROGRAM_QUALITY_RULES, dropWaveRpe, planRepsSummary, plainMethodNames, readPctBasis, readPctMax, readSetPlan, toOneRepMaxPercents, type SetPlanEntry } from "@/lib/program-methods";
 import { clampReps } from "@/lib/ai-row-clamps";
 
 // The whole-program AI builder's instructions (app/api/ai/generate-program/route.ts), kept here so they can be tested and run outside the route.
@@ -138,8 +138,20 @@ ${PROGRAM_QUALITY_RULES}
 // toOneRepMaxPercents; `trainingMaxMethod`: the request names a method written in training-max percents).
 export function readProgramRowExtras(r: { pctMax?: unknown; pctOf?: unknown; setPlan?: unknown; note?: unknown }, opts: { trainingMaxMethod?: boolean } = {}): { pctMax?: number; setPlan?: SetPlanEntry[]; sets?: number; reps?: string | null; note?: string } {
   const out = toOneRepMaxPercents(readRowPercents(r), readPctBasis(r.pctOf), opts.trainingMaxMethod === true);
-  if (typeof r.note === "string" && r.note.trim()) out.note = r.note.trim().slice(0, 200);
+  // the client's cue in plain words, never a method's brand name (lib/program-methods.ts plainMethodNames)
+  if (typeof r.note === "string" && r.note.trim()) out.note = plainMethodNames(r.note.trim()).slice(0, 200);
   return out;
+}
+
+// What the whole-program builder saves beyond its rows, in plain words: the program name, the sequencing notes and the injury notes never carry a method's brand name (Ron, Dec 6).
+export function plainProgramText<T extends { programName: string; sequencingNotes: string | null; injuryConsiderations: string | null }>(p: T): T {
+  return { ...p, programName: plainMethodNames(p.programName), sequencingNotes: plainMethodNames(p.sequencingNotes), injuryConsiderations: plainMethodNames(p.injuryConsiderations) };
+}
+
+// One row as the whole-program builder keeps it: its week and day labels (the day label becomes the day's title) in plain words, and a wave's percent and AMRAP sets with no RPE
+// (lib/program-methods.ts dropWaveRpe).
+export function plainProgramRow<T extends { week: string; day: string; rpe: number | null; reps: string | null; pctMax?: number | null; setPlan?: SetPlanEntry[] | null }>(row: T, opts: { trainingMaxMethod?: boolean } = {}): T {
+  return dropWaveRpe({ ...row, week: plainMethodNames(row.week), day: plainMethodNames(row.day) }, opts.trainingMaxMethod === true);
 }
 
 function readRowPercents(r: { pctMax?: unknown; setPlan?: unknown }): { pctMax?: number; setPlan?: SetPlanEntry[]; sets?: number; reps?: string | null; note?: string } {

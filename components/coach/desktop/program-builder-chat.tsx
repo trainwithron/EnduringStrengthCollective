@@ -30,8 +30,13 @@ import type { DemoRow } from "@/lib/exercise-demo";
 import {
   decodeMsg,
   encodeMsg,
+  encodeRunMemory,
+  isReplyToPlan,
   KEPT_KINDS,
   lastRequestIn,
+  readRunMemory,
+  reopenOnLoad,
+  runMemoryKey,
   rebuildRequest,
   withKeep,
   messageIntent,
@@ -176,10 +181,33 @@ export function ProgramBuilderChat({
     void (async () => {
       const supabase = createBrowserClient();
       const id = await findThread();
+      let back: ChatMsg[] = [];
       if (id) {
         const { data } = await supabase.from("coach_chat_messages").select("id, role, body").eq("thread_id", id).order("created_at", { ascending: true }).limit(200);
-        const back = ((data ?? []) as { id: string; role: string; body: string }[]).map((r) => decodeMsg(r.id, r.role, r.body)).filter((m): m is ChatMsg => m !== null);
-        if (back.length > 0) setMsgs((prev) => [...back, ...prev]);
+        back = ((data ?? []) as { id: string; role: string; body: string }[]).map((r) => decodeMsg(r.id, r.role, r.body)).filter((m): m is ChatMsg => m !== null);
+      }
+      // A paused run (or one the reload cut off) comes back paused, and a plan still waiting on its questions comes back open (lib/builder-chat.ts reopenOnLoad; Ron, Dec 6).
+      // Only when nothing has started in this sitting meanwhile.
+      const reopened = phaseRef.current === "idle" && !pendingPlan.current ? reopenOnLoad(back, readMemory(), newId) : { msgs: back, planId: null, planRequest: null, progressId: null, run: null };
+      if (reopened.msgs.length > 0) setMsgs((prev) => [...reopened.msgs, ...prev]);
+      if (reopened.planId && reopened.planRequest != null) pendingPlan.current = { id: reopened.planId, request: reopened.planRequest };
+      if (reopened.run && reopened.progressId) {
+        const m = reopened.run;
+        request.current = m.request;
+        corrections.current = m.corrections;
+        runPlan.current = m.plan;
+        builtByRun.current = m.built;
+        lastBuilt.current = m.lastBuilt;
+        lastRequest.current = { daysPerWeek: m.daysPerWeek };
+        keptKeys.current = m.keptKeys;
+        saidKeys.current = m.saidKeys;
+        referenceId.current = m.referenceId;
+        token.current = m.token;
+        finishedWeeks.current = new Set(m.built.map((s) => s.week));
+        progressItems.current = m.items;
+        progressId.current = reopened.progressId;
+        pauseRequested.current = false;
+        setPhase("paused");
       }
       // The client's goal sheet, read first (it says how many days they can realistically train, and what got in the way before).
       if (athleteId) {
@@ -243,6 +271,53 @@ export function ProgramBuilderChat({
   const whyThread = useRef<Exchange[]>([]);
   const pendingPlan = useRef<{ id: string; request: string } | null>(null);
   const edit = useRef<{ instruction: string; corrections: string[]; range: WeekRange | null } | null>(null);
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+
+  // The run kept in this browser, so a reload brings a paused build back (lib/builder-chat.ts RunMemory; Ron, Dec 6). Kept each time the run moves, cleared when it finishes.
+  // Storage that cannot be used (a private window that refuses it) just means nothing comes back.
+  function memoryKey(): string | null {
+    return coachId.current ? runMemoryKey(coachId.current, programId) : null;
+  }
+  function readMemory() {
+    const key = memoryKey();
+    if (!key) return null;
+    try {
+      return readRunMemory(window.localStorage.getItem(key), Date.now());
+    } catch {
+      return null;
+    }
+  }
+  function rememberRun(ended: "done" | "paused" | null) {
+    const key = memoryKey();
+    if (!key) return;
+    try {
+      if (ended === "done") {
+        window.localStorage.removeItem(key);
+        return;
+      }
+      window.localStorage.setItem(
+        key,
+        encodeRunMemory({
+          at: Date.now(),
+          request: request.current,
+          corrections: corrections.current,
+          plan: runPlan.current,
+          built: builtByRun.current,
+          lastBuilt: lastBuilt.current,
+          daysPerWeek: lastRequest.current.daysPerWeek,
+          keptKeys: keptKeys.current,
+          saidKeys: saidKeys.current,
+          referenceId: referenceId.current,
+          token: token.current,
+          // the days built so far (the one being built when the page goes is built again on Resume, unless it was finished)
+          items: progressItems.current.filter((i) => i.state === "done"),
+        }),
+      );
+    } catch {
+      // nothing kept: a reload starts fresh, as before
+    }
+  }
 
   function rememberForClient() {
     if (!athleteId) return;
@@ -303,6 +378,7 @@ export function ProgramBuilderChat({
     const said = request.current;
     if (!progressId.current) progressId.current = push({ kind: "progress", items, ended, request: said });
     else patch(progressId.current, { items, ended, request: said } as Partial<ChatMsg>);
+    rememberRun(ended);
     if (ended) {
       const id = progressId.current;
       keep({ id, kind: "progress", items, ended, request: said });
@@ -432,6 +508,7 @@ export function ProgramBuilderChat({
     setPhase("building");
     if (said) {
       corrections.current = [...corrections.current, said];
+      rememberRun(null);
       push({ kind: "learn", correction: said });
       const named = fixTargetFrom(said);
       const target: DaySlot | null = named ? { week: named.week ?? lastBuilt.current?.week ?? 1, day: named.day } : lastBuilt.current;
@@ -450,7 +527,10 @@ export function ProgramBuilderChat({
       }
     }
     if (queue.current.length > 0) void runQueue();
-    else setPhase("done");
+    else {
+      setPhase("done");
+      rememberRun("done");
+    }
   }
 
   async function resumeButton() {
@@ -692,7 +772,8 @@ export function ProgramBuilderChat({
         return;
       }
       // A reply to a plan still open ("60 minutes, 4 weeks, bands only") goes with it; a request in its own right ("actually make it a 4 day upper lower") replaces it.
-      planTurn(pendingPlan.current && !isNewRequest(said) ? withAnswers(pendingPlan.current.request, [said]) : said);
+      // A reply that only adds what the plan's request left out ("4 days a week, 60 minutes") goes with it too, so the request's own length is not asked again (lib/builder-chat.ts isReplyToPlan).
+      planTurn(pendingPlan.current && isReplyToPlan(pendingPlan.current.request, said) ? withAnswers(pendingPlan.current.request, [said]) : said);
     } finally {
       inFlight.current = false;
     }
