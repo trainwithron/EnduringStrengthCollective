@@ -51,10 +51,14 @@ export function CompleteWorkoutButton({
   completedSetCount,
   disabled,
   raised,
+  askAfter,
   coachMode,
   pauseHref,
   postWorkoutCards = true,
 }: {
+  // Ask the person's own effort score (and today's weight) after Complete. Its own prop since Oct 20: the bar is no longer raised while a workout is live (the bottom tabs are hidden then),
+  // and the questions were tied to "raised", so they had stopped being asked at all. Without it, "raised" decides, as before.
+  askAfter?: boolean;
   sessionId: string;
   // Where "Pause for now" goes (the person's Home, or the coach's Home when logging for a client).
   pauseHref: string;
@@ -447,7 +451,7 @@ export function CompleteWorkoutButton({
     // that just ended). Once it's submitted/skipped,
     // checkWeightThenNavigate below carries on to the existing
     // weight-nudge-or-navigate logic.
-    if (raised) {
+    if (askAfter ?? raised) {
       setRpeNudge({ athleteId: result.athlete_id, groupId: result.group_id, navHref });
       setSubmitting(false);
       return;

@@ -211,8 +211,9 @@ export function FoodLogSection({
   // Look Refresh (Ron, Nov 20): the day's totals first, then one big Search foods bar, the three other ways to log as tiles (Scan, Photo, My foods), the two small extras as pills
   // (Copy yesterday, a snack or a meal out), then the plan, one-tap Favorites and Recent, what was logged, and the vitamins and minerals. Every control is the same one as before;
   // only where it sits and how it looks changed. An open panel (a scan, a photo estimate, My foods, the snack box) takes the full width under its row.
+  // id="log-food": the no-plan card's "Log a meal" / "Log what you eat" jumps here (with a plan, the section under the plan carries it; only one of the two ever renders).
   return (
-    <div className="space-y-4">
+    <div id="log-food" className="space-y-4 scroll-mt-4">
       <NutritionTotalsCard
         title={totalsTitle}
         totals={loggedTotals}

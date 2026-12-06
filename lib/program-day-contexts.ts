@@ -189,6 +189,8 @@ export function nextWorkoutLabel(next: Date | null, today: Date): string | null 
 // playlist-style programs on a past or future date, or simply a rest day.
 export function emptyDayInfo(contexts: ProgramDayContext[], isToday: boolean): DayWorkoutInfo {
   if (contexts.length === 0) return { status: "no-program", workoutId: null, title: null };
+  // Programs with no workouts in them yet (a coach who has only just started building one): nothing to do yet, never "You finished every workout in this program".
+  if (contexts.every((c) => c.unscheduled && c.all.length === 0)) return { status: "no-program", workoutId: null, title: null };
   if (contexts.every((c) => c.unscheduled)) {
     return isToday
       ? { status: "done", workoutId: null, title: null }

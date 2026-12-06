@@ -643,7 +643,8 @@ export default async function CoachHomePage() {
         }}
       />
 
-      {!moneyHidden && clientCards.length === 0 && teamCards.length === 0 && socialCards.length === 0 && allGroups[0] && (
+      {/* Until there is a first client. The starter group made at signup ("Main Group", a team-kind group holding only the coach) does not count as one: with it counted, a brand-new coach never saw this card. */}
+      {!moneyHidden && clientCards.length === 0 && [...teamCards, ...socialCards].every((c) => c.memberCount <= 1) && allGroups[0] && (
         <GettingStartedCard groupId={(allGroups.find((g) => g.group_kind !== "one_on_one") ?? allGroups[0]).id} />
       )}
 

@@ -108,6 +108,13 @@ export function IntakeForm({
       router.push(`/birthday?next=${encodeURIComponent("/intake")}`);
       return;
     }
+    // Under 13: the app is for people 13 and older and no consent lets a child in (lib/dob-gate.ts). The Birthday screen says so in the app's one set of words, and the coach is told (the
+    // "blocked" step below promised a parent's consent that nothing in the app can give, and never told the coach).
+    if (isUnder13(dateOfBirth, new Date())) {
+      void fetch("/api/intake/minor-consent-notice", { method: "POST" }).catch(() => {});
+      router.push(`/birthday?next=${encodeURIComponent("/intake")}`);
+      return;
+    }
     setStep(isUnder13(dateOfBirth, new Date()) && !parentalConsentVerified ? "blocked" : "form");
   }
 

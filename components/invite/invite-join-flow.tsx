@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
+import { establishSessionFromLink } from "@/lib/auth-link-client";
 import { saved } from "@/lib/saved";
 import { LegalAcceptance } from "@/components/legal/legal-acceptance";
 import { LegalLinks } from "@/components/legal/legal-links";
@@ -87,11 +88,19 @@ export function InviteJoinFlow({
     const supabase = createBrowserClient();
 
     async function checkSession() {
+      // The confirmation email's link comes back to this page. The browser library only reads the link shape it was built for, and a link opened in another browser
+      // (a mail app opens the phone's default browser) cannot sign in at all, so the link is read here, the same way /confirm-email and /set-password read it.
+      const linkResult = await establishSessionFromLink(supabase);
       const {
         data: { user },
       } = await supabase.auth.getUser();
 
       if (!user) {
+        // A link that did not sign them in: the sign-up form again, with no word, looked like nothing had happened. Their email is usually confirmed by now, so offer sign-in.
+        if (linkResult === "expired" || linkResult === "failed") {
+          setMode("login");
+          setError("That link didn't sign you in on this browser. Sign in below with the email and password you just chose to finish joining.");
+        }
         setPhase("guest");
         return;
       }

@@ -90,6 +90,13 @@ describe("summarizeSessions and emptyDayInfo", () => {
     expect(emptyDayInfo([ctx({ id: "x" })], true).status).toBe("rest");
     expect(emptyDayInfo([ctx({ id: "x", unscheduled: true })], false).status).toBe("unscheduled");
   });
+
+  it("a program with no workouts in it yet is not 'finished every workout' (audit Dec 5)", () => {
+    const empty = { ...ctx({ id: "x", unscheduled: true }), all: [] };
+    expect(emptyDayInfo([empty], true).status).toBe("no-program");
+    // with one real playlist program beside it, today is still that program's "done"
+    expect(emptyDayInfo([empty, ctx({ id: "y", unscheduled: true })], true).status).toBe("done");
+  });
 });
 
 import { findNextWorkoutDate, nextWorkoutLabel } from "./program-day-contexts";
