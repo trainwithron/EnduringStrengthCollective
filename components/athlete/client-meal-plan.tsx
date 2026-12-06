@@ -7,6 +7,7 @@ import {
   DAY_TYPE_LABEL,
   bucketsForDay,
   caloriesProteinLine,
+  clientDayTarget,
   entryForMeal,
   exactOptionMacros,
   liveMeals,
@@ -20,6 +21,7 @@ import {
   planTotals,
   progressAgainstPlan,
   scaledMacros,
+  type DayTargetSources,
   type DayType,
   type PlanMeals,
 } from "@/lib/client-meal-view";
@@ -28,8 +30,9 @@ import { PlanMealCard } from "./plan-meal-card";
 import { WEEKDAY_LONG, cookDayOn } from "@/lib/meal-prep/view";
 
 // The day's meal plan, first on the client's Nutrition page (spec C1, Ron's approved mockup, Dec 1): the day's type on a carb-cycling plan, one line for the plan and one for
-// what is eaten so far (carbs and fat on tap), then the meals in slot order (the next one open), then "Ate something else?" and the shopping list. The day's target IS the
-// plan's total (C11). With food tracking off the cards and checks stay and only the numbers go: the line says "3 of 5 meals done".
+// what is eaten so far (carbs and fat on tap), then the meals in slot order (the next one open), then "Ate something else?" and the shopping list. With a whole day's plan the
+// day's target IS the plan's total (C11); a plan for only part of the day shows the day's own target, with no "over the plan" line (lib/client-meal-view.ts clientDayTarget, the
+// same answer Home shows). With food tracking off the cards and checks stay and only the numbers go: the line says "3 of 5 meals done".
 export function ClientMealPlan({
   athleteId,
   groupId,
@@ -37,6 +40,7 @@ export function ClientMealPlan({
   meals,
   hiddenCount = 0,
   emptiedMeals = [],
+  targetSources = null,
   entries,
   onEntryLogged,
   onEntryRemoved,
@@ -54,6 +58,8 @@ export function ClientMealPlan({
   meals: PlanMeals;
   hiddenCount?: number;
   emptiedMeals?: { bucket: string; mealId: string }[];
+  // What the day's target is worked out from (the coach's own target for the day, the plan's saved target and meal count, the standing target). Not given: the plan's total.
+  targetSources?: DayTargetSources | null;
   entries: FoodLogEntry[];
   onEntryLogged: (entry: FoodLogEntry) => void;
   onEntryRemoved: (id: string) => void;
@@ -94,12 +100,17 @@ export function ClientMealPlan({
   // Meals with a save in flight: a second tap before the first returns would add a second row.
   const inFlight = useRef<Set<string>>(new Set());
 
-  const plan = planTotals(live);
+  // The day's numbers: the same answer Home shows (clientDayTarget). A number it does not have comes from the meals.
+  const mealsTotal = planTotals(live);
+  const dayTarget = clientDayTarget(targetSources, meals, dayType, emptiedMeals);
+  const plan = { calories: dayTarget.target?.calories ?? mealsTotal.calories, proteinG: dayTarget.target?.proteinG ?? mealsTotal.proteinG, carbsG: dayTarget.target?.carbsG ?? mealsTotal.carbsG, fatG: dayTarget.target?.fatG ?? mealsTotal.fatG };
   const eaten = entries.reduce(
     (acc, e) => (e.status === "skipped" ? acc : { calories: acc.calories + (e.calories ?? 0), proteinG: acc.proteinG + (e.proteinG ?? 0), carbsG: acc.carbsG + (e.carbsG ?? 0), fatG: acc.fatG + (e.fatG ?? 0) }),
     { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 }
   );
   const progress = progressAgainstPlan(eaten.calories, plan.calories);
+  // "Over today's plan" is never said of a plan for only part of the day, nor of eating a whole plan as it is written (its meals can add up to a little more than the target).
+  const overLine = !dayTarget.partial && eaten.calories > mealsTotal.calories ? progress.overLine : null;
   const proteinShare = plan.proteinG > 0 ? Math.min(1, eaten.proteinG / plan.proteinG) : 0;
   const done = live.filter(({ bucket, meal }) => mealState(entryForMeal(entries, meal.mealId, bucket)) != null).length;
   const openFirst = readOnly ? null : nextOpenMeal(live, entries);
@@ -204,7 +215,7 @@ export function ClientMealPlan({
               <span className="mt-2 block h-1.5 rounded-full bg-steel/25 overflow-hidden" aria-hidden="true">
                 <span className="block h-full bg-moss" style={{ width: `${Math.round((proteinOnly ? proteinShare : progress.share) * 100)}%` }} />
               </span>
-              {!proteinOnly && progress.overLine && <span className="block font-body text-sm text-chalk mt-1.5">{progress.overLine}</span>}
+              {!proteinOnly && overLine && <span className="block font-body text-sm text-chalk mt-1.5">{overLine}</span>}
               {showDetail && (
                 <span className="block font-body text-sm text-chalk mt-2 [font-variant-numeric:tabular-nums]">
                   Plan: {plainMacroLine(plan)}

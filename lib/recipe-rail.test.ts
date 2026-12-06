@@ -17,7 +17,8 @@ import { filterPlanForClient } from "@/lib/plan-preference-check";
 import { computeTodaysMicronutrients } from "@/lib/todays-micronutrients";
 import { NO_INGREDIENTS, railDayMenus, railDropChoice, railDropRow, railMatches, railMeals, STARTER_RAIL_MEALS, unsizedStarterIds, type RailMeal } from "@/lib/recipe-rail";
 import { aDiet } from "@/lib/library-meal-plan";
-import { loadCoachRecipe, loadRailDiet, readCoachRecipe } from "@/lib/library-data";
+import { loadCoachRecipe, loadLibraryContext, loadRailDiet, readCoachRecipe } from "@/lib/library-data";
+import { addStarredToPlan } from "@/lib/starred-meals";
 import { dropBucketsFor, type MealPlanRow } from "@/lib/meal-plan-assignment";
 import { bucketsForDay, mealsForDay } from "@/lib/client-meal-view";
 
@@ -428,5 +429,105 @@ describe("a dropped meal goes into the menu the day's plan really uses", () => {
     expect(zones).toContain("const result = railDropRow({");
     expect(zones).not.toContain('"daily"');
     expect(zones).not.toContain("mergeMealIntoPlan(existing");
+  });
+});
+
+// Audit, Dec 6: a failed read of the day's existing plan was taken as "no plan", and the save then wrote a one-meal day over the whole day.
+describe("a save never overwrites a day whose plan could not be read", () => {
+  it("the rail drop stops with a plain message when the day's plan (or its own target) can't be read, before anything is written", () => {
+    const zones = read("components/coach/desktop/meal-slot-drop-zones.tsx").replace(/\r\n/g, "\n");
+    expect(zones).toContain("const [{ data: existingRow, error: existingError }, { data: dailyMacrosRow, error: dailyMacrosError }, standingTarget, prefsRes, coachRecipe] = await Promise.all([");
+    expect(zones).toContain('if (existingError || dailyMacrosError) return fail("Couldn\'t read this day\'s plan, so nothing was added. Try again.");');
+    const stop = zones.indexOf("if (existingError || dailyMacrosError) return fail(");
+    expect(stop).toBeGreaterThan(-1);
+    expect(stop).toBeLessThan(zones.indexOf("railDropRow({"));
+    expect(stop).toBeLessThan(zones.indexOf('.from("meal_plans").upsert('));
+    // signed out says so (it used to stop without a word)
+    expect(zones).toContain('if (!user) return fail("You\'re signed out. Sign in again, then try.");');
+  });
+  it("the day planner's Assign to days does the same, and its signed-out stops say so", () => {
+    const gen = read("components/coach/desktop/meal-plan-generator.tsx").replace(/\r\n/g, "\n");
+    const assign = gen.slice(gen.indexOf("async function handleAssignDays("), gen.indexOf("async function handleBuildWeek("));
+    expect(assign).toContain("const { data: existingRows, error: existingError } = await supabase");
+    expect(assign).toContain("setAssignedMsg((prev) => ({ ...prev, [meal.spec.id]: PLAN_UNREADABLE }));");
+    expect(assign.indexOf("if (existingError) {")).toBeGreaterThan(-1);
+    expect(assign.indexOf("if (existingError) {")).toBeLessThan(assign.indexOf("mergeMealIntoPlan("));
+    expect(assign.indexOf("if (existingError) {")).toBeLessThan(assign.indexOf(".upsert(rows"));
+    expect(assign).toContain("setAssignedMsg((prev) => ({ ...prev, [meal.spec.id]: SIGNED_OUT }));");
+    expect(gen).toContain('const PLAN_UNREADABLE = "Couldn\'t read what is already planned on those days, so nothing was changed. Try again.";');
+    // every signed-out stop in the planner now says something
+    const silent = [...gen.matchAll(/if \(!user\) (?:return;|\{\n(?:(?!\}).*\n)*?\s*return;\n\s*\})/g)].filter((m) => !m[0].includes("SIGNED_OUT"));
+    expect(silent.map((m) => m[0])).toEqual([]);
+    expect(gen.match(/SIGNED_OUT/g)!.length).toBeGreaterThanOrEqual(4);
+  });
+});
+
+// Audit, Dec 6: a saved recipe's allergen tags were never read (the select left the column out), so the "tagged with the client's allergy" checks could not fire.
+describe("a saved recipe's allergen tags are read and enforced", () => {
+  // The recipe as the database holds it: tagged peanut when it was saved, though no line says so.
+  const saved = {
+    id: "rec1",
+    name: "Crunch Bowl",
+    slot: "lunch",
+    archetypes: ["omnivore"],
+    keywords: [],
+    source: "coach",
+    main_protein: "chicken",
+    allergens: ["peanut"],
+    recipe_ingredients: [
+      { id: "a", sort_order: 1, label: "Chicken Breast", role: "protein_source", protein_per_100g: 31, carbs_per_100g: 0, fat_per_100g: 3.6, fixed_display_text: null, usda_fdc_id: null, grams_ref: 150 },
+      { id: "b", sort_order: 2, label: "Cooked White Rice", role: "carb_source", protein_per_100g: 2.7, carbs_per_100g: 28, fat_per_100g: 0.3, fixed_display_text: null, usda_fdc_id: null, grams_ref: 200 },
+      { id: "c", sort_order: 3, label: "Crunch Topping", role: "fat_source", protein_per_100g: 0, carbs_per_100g: 0, fat_per_100g: 100, fixed_display_text: null, usda_fdc_id: null, grams_ref: 10 },
+    ],
+  };
+  // A database that answers only the columns a select names (so a column left out of the select is really missing).
+  const selects: string[] = [];
+  const dbWith = () => ({
+    from: (table: string) => {
+      let cols = "";
+      const project = () => Object.fromEntries(Object.entries(saved).filter(([k]) => new RegExp(`(^|[\\s,])${k}([\\s,(]|$)`).test(cols)));
+      const q: Record<string, unknown> = {
+        select: (c: string) => ((cols = c), table === "recipes" && selects.push(c), q),
+        eq: () => q, in: () => q, gte: () => q, lte: () => q, order: () => q, limit: () => q,
+        maybeSingle: async () => ({ data: table === "recipes" ? project() : null, error: null }),
+        then: (ok: (v: unknown) => unknown) => Promise.resolve({ data: table === "recipes" ? [project()] : [], error: null }).then(ok),
+      };
+      return q;
+    },
+  }) as never;
+  const target = { proteinG: 52, carbsG: 56, fatG: 16 };
+  const peanut = { ...noRules, allergies: ["peanut"] };
+  const ctx = (coachRecipes: unknown[], rules: { allergies: string[]; intolerances: string[]; dislikes: string[]; dietType: null }) => ({ rules, diet: "omnivore" as DietType, likes: [], favorites: { ids: new Set<string>(["rec1"]), names: new Set<string>() }, recentlyOffered: new Map(), mixItUp: false, recentDays: 7, coachRecipes: coachRecipes as never });
+
+  it("the column is in the select, and the tag reaches the recipe", async () => {
+    const one = await readCoachRecipe(dbWith(), "rec1", "coach-1");
+    expect(one && typeof one === "object" ? one.allergens : null).toEqual(["peanut"]);
+    const all = await loadLibraryContext(dbWith(), { coachId: "coach-1", athleteId: "a", todayKey: "2026-12-06" });
+    expect(all.coachRecipes.map((r) => r.allergens)).toEqual([["peanut"]]);
+    expect(selects.length).toBeGreaterThan(0);
+    for (const s of selects) expect(s).toContain("allergens");
+    expect(read("lib/library-data.ts")).toContain('const NEW_COLUMNS = "source, main_protein, allergens";');
+  });
+
+  it("a recipe tagged with the client's allergy is refused everywhere: the planner's options, the rail drop and Favorite meals' Add to plan", async () => {
+    const recipe = (await readCoachRecipe(dbWith(), "rec1", "coach-1")) as Exclude<Awaited<ReturnType<typeof readCoachRecipe>>, null | string>;
+    // the planner
+    expect(selectOptions("lunch", target, ctx([recipe], noRules), 200).options.map((m) => m.key)).toContain("r:rec1");
+    const allergic = selectOptions("lunch", target, ctx([recipe], peanut), 200);
+    expect(allergic.options.map((m) => m.key)).not.toContain("r:rec1");
+    expect(allergic.leftOutForRules).toBeGreaterThan(0);
+    // the rail drop
+    const meal: RailMeal = { kind: "coach", recipeId: "rec1", recipeName: "Crunch Bowl", slot: "lunch", keywords: [] };
+    expect(railDropChoice({ meal, slot: "lunch", target, diet: "omnivore", rules: noRules, youth: false, coachRecipe: recipe }).ok).toBe(true);
+    expect(railDropChoice({ meal, slot: "lunch", target, diet: "omnivore", rules: peanut, youth: false, coachRecipe: recipe })).toEqual({
+      ok: false,
+      reason: "Not added: Crunch Bowl is marked as containing peanut, against this client's food preferences.",
+    });
+    // Favorite meals' Add to plan
+    const star = { key: "meal:crunch bowl", name: "Crunch Bowl", calories: 576, proteinG: 52, carbsG: 56, fatG: 16, meal: { recipeId: "rec1", recipeName: "Crunch Bowl", ingredients: ["Chicken Breast", "Cooked White Rice", "Crunch Topping"], key: "r:rec1", macros: { proteinG: 52, carbsG: 56, fatG: 16, calories: 576 } } };
+    const plan = { meals: { daily: [{ mealId: "m1", title: "Lunch", proteinTarget: 52, carbsTarget: 56, fatTarget: 16, recipes: [] }] }, archetype: "omnivore", meal_count: 3, include_snack: false, carb_cycling: false, rationale: null, macros: {} } as MealPlanRow;
+    const refused = addStarredToPlan({ plan, bucket: "daily", mealId: "m1", star, rules: { allergies: ["peanut"] }, clientFirst: "Sawyer", coachRecipe: recipe });
+    expect(refused).toEqual({ ok: false, reason: "Not added: Crunch Bowl is marked as containing peanut, against Sawyer's food preferences." });
+    expect(addStarredToPlan({ plan, bucket: "daily", mealId: "m1", star, rules: {}, clientFirst: "Sawyer", coachRecipe: recipe }).ok).toBe(true);
   });
 });

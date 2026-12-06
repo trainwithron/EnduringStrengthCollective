@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { GeneratedMeal } from "@/lib/meal-engine";
 import { MealCheckoffList, type FoodLogEntry } from "./meal-checkoff-list";
 import { ClientMealPlan } from "./client-meal-plan";
-import type { DayType } from "@/lib/client-meal-view";
+import type { DayTargetSources, DayType } from "@/lib/client-meal-view";
 import { MealPlanRetryBox } from "./meal-plan-retry-box";
 import type { RetryState } from "@/lib/meal-plan-retry";
 import type { MealEntryPayload } from "@/lib/meal-plan-assignment";
@@ -39,6 +39,7 @@ export function FoodLogSection({
   initialEntries,
   recents,
   plan,
+  planTargetSources = null,
   target,
   coachProgramming = true,
   nutrients,
@@ -62,6 +63,8 @@ export function FoodLogSection({
   recents: RecentFoodLogOption[];
   // The saved plan for the day (already filtered against this client's food preferences). When it has meals they are shown as option cards; otherwise the plain checklist.
   plan?: { meals: Record<string, MealEntryPayload[]> | null; hiddenCount: number; emptiedMeals: { bucket: string; mealId: string }[] } | null;
+  // What the plan's day target is worked out from (lib/client-meal-view.ts clientDayTarget: the same answer Home shows).
+  planTargetSources?: DayTargetSources | null;
   // The day's target when a coach has set one. Without it the totals still show, with a friendly line instead of a comparison.
   target?: DayTargetLike | null;
   // False for a client on a tier with no targets or meal plans (the group tier): the no-target line then does not promise a target.
@@ -137,6 +140,7 @@ export function FoodLogSection({
           meals={plan!.meals!}
           hiddenCount={plan!.hiddenCount}
           emptiedMeals={plan!.emptiedMeals}
+          targetSources={planTargetSources}
           entries={allEntries}
           onEntryLogged={handleMealEntryLogged}
           onEntryRemoved={handleDeleted}

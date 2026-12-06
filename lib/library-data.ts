@@ -24,7 +24,9 @@ export interface LibraryContextData {
   notes: string[];
 }
 
-const NEW_COLUMNS = "source, main_protein";
+// allergens: the allergen groups the recipe was tagged with when it was saved (the builder's second net: a recipe tagged with one of the client's allergies is never offered).
+// It was not read at all before Dec 6, so the tag checks could never fire (audit).
+const NEW_COLUMNS = "source, main_protein, allergens";
 const RECIPE_SELECT = (withNew: boolean) =>
   `id, name, slot, archetypes, keywords${withNew ? `, ${NEW_COLUMNS}` : ""}, recipe_ingredients ( id, sort_order, label, role, protein_per_100g, carbs_per_100g, fat_per_100g, fixed_display_text, usda_fdc_id${withNew ? ", grams_ref" : ""} )`;
 

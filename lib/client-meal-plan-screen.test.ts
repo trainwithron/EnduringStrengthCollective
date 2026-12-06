@@ -49,7 +49,10 @@ describe("3. one set of numbers, plain words, the day's type", () => {
   it("the day's plan line is the plan's total; eaten is what is logged; past the plan a neutral 'over' line, never a percentage", () => {
     // a meal the coach is updating (every option hidden by the food rules) is not counted
     expect(plan).toContain("const live = liveMeals(dayMeals, emptiedMeals);");
-    expect(plan).toContain("const plan = planTotals(live);");
+    // (the day's numbers are the one answer Home shows too: a whole plan's total, the day's target for a plan that covers part of the day; audit, Dec 6)
+    expect(plan).toContain("const mealsTotal = planTotals(live);");
+    expect(plan).toContain("const dayTarget = clientDayTarget(targetSources, meals, dayType, emptiedMeals);");
+    expect(plan).toContain("const overLine = !dayTarget.partial && eaten.calories > mealsTotal.calories ? progress.overLine : null;");
     expect(plan).toContain("${done} of ${live.length} meals done");
     expect(plan).toContain("progress.overLine");
     expect(plan).not.toMatch(/%\s*</);
@@ -155,7 +158,8 @@ describe("review fixes, wired", () => {
     expect(switcher).toContain("query = \"\"");
   });
   it("the calendar day page: the plan is the target, youth mode and tracking off are honoured (10)", () => {
-    expect(calendar).toContain("if (live.length > 0) dayMacros = planTotals(live);");
+    expect(calendar).toContain("dayMacros = clientDayTarget(");
+    expect(calendar).not.toContain("planTotals(");
     expect(calendar).toContain("macros={dayTrackingOn ? dayMacros : null}");
     expect(calendar).toContain("proteinOnly={dayYouthMode}");
     expect(calendar).toContain("showNumbers={dayTrackingOn}");

@@ -60,14 +60,11 @@ export function MealSlotDropZones({
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) {
-      setSavingSlot(null);
-      return;
-    }
+    if (!user) return fail("You're signed out. Sign in again, then try.");
 
     // The client's food rules, read now, the same way the planner and Favorite meals' Add to plan read them: a read that failed, or no answer to the allergy
     // question yet, adds nothing. A coach recipe is read exactly as the planner reads it (with the real food each line was matched to, so the rules are checked on it too).
-    const [{ data: existingRow }, { data: dailyMacrosRow }, standingTarget, prefsRes, coachRecipe] = await Promise.all([
+    const [{ data: existingRow, error: existingError }, { data: dailyMacrosRow, error: dailyMacrosError }, standingTarget, prefsRes, coachRecipe] = await Promise.all([
       supabase
         .from("meal_plans")
         .select("archetype, meal_count, include_snack, carb_cycling, rationale, macros, meals")
@@ -84,6 +81,8 @@ export function MealSlotDropZones({
       supabase.from("client_nutrition_preferences").select("*").eq("athlete_id", athleteId).maybeSingle(),
       dragged.kind === "coach" ? readCoachRecipe(supabase as never, dragged.recipeId, coachId) : Promise.resolve(null),
     ]);
+    // The day's plan (or its own target) could not be read: saving now would write a one-meal day over whatever is there, so nothing is saved (audit, Dec 6).
+    if (existingError || dailyMacrosError) return fail("Couldn't read this day's plan, so nothing was added. Try again.");
     if (prefsRes.error) return fail("Couldn't read this client's food preferences, so nothing was added. Try again.");
     if (!prefsRes.data) return fail("This client hasn't answered the allergy question yet, so nothing can be added. Enter it under About on their Nutrition page.");
     if (coachRecipe === "unreadable") return fail("Couldn't check that recipe against this client's food preferences just now, so nothing was added. Try again.");

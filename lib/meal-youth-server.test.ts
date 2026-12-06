@@ -20,11 +20,9 @@ interface World {
 }
 let world: World;
 let reads: string[];
-let made: number;
 
 vi.mock("@/lib/supabase/service-role", () => ({
   createServiceRoleClient: () => {
-    made++;
     if (world.fail === "client") throw new Error("no key");
     return {
       from: (table: string) => {
@@ -60,7 +58,6 @@ import { coachMealYouthWording } from "@/lib/meal-youth-server";
 beforeEach(() => {
   world = { clientGroups: ["g1", "g2"], coachGroups: ["g2"], intake: [], profile: [], vouched: false };
   reads = [];
-  made = 0;
 });
 
 describe("coachMealYouthWording: the week planner's reader for the other meal paths", () => {

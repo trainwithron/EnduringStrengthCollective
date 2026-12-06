@@ -1,6 +1,8 @@
 // The client's meal-plan screen (Ron approved the mockup, Dec 1; spec: research_notes/Meal planning app layouts/client_meal_plan_delivery_best_in_class_dec1.md C1-C11).
 // Pure helpers only (no database, no React), so the page, the cards and the week view read the plan the same way, and the rules are tested on their own.
 import { choicesFeaturedFirst, type MealEntryPayload, type MealPlanBucket, type MealRecipeChoice } from "@/lib/meal-plan-assignment";
+import { resolveDayMacros, type MacroRowLike } from "@/lib/macro-resolution";
+import type { DayMacroTarget } from "@/lib/todays-macros";
 
 export type DayType = "train" | "rest";
 export type PlanMeals = Record<string, MealEntryPayload[]>;
@@ -69,6 +71,46 @@ export function planTotals(meals: { meal: MealEntryPayload }[]): PlainMacros {
     },
     { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 }
   );
+}
+
+// ---- the day's target the client is shown ----------------------------------------------------------------------------------------------------------------------------------
+// ONE answer for Home's Nutrition card, Nutrition's plan and the calendar's day (audit, Dec 6: one dinner dragged onto an empty Friday became "Friday's plan: 620 calories"
+// on Nutrition, with a line saying the client was over it, while Home showed the day's 2,645; and on a whole plan Home showed the plan's saved target where Nutrition showed
+// what its meals add up to). In order:
+//   1. the coach's own target for that very day (daily_macros), when there is one (resolveDayMacros: an explicit day edit beats everything, and the coach is told so);
+//   2. else, with a WHOLE day's plan (every meal of its own meal count, and its snack), what the plan's meals add up to (C11: planTotals of the meals there is something to eat
+//      in, for the day's kind), so the cards add up to the number above them and eating the plan as written is never "over";
+//   3. else (a plan for only part of the day, or none) the day's target: the plan's saved target for the menu shown, else the standing target.
+// A number the day's target does not carry (a day set with calories only) comes from the plan's meals. partial: the plan covers only part of the day, so nothing is "over the plan".
+export interface DayTargetSources {
+  dailyRow: MacroRowLike | null;
+  planMacros: Record<string, unknown> | null;
+  standing: MacroRowLike | null;
+  // The plan row's own meal count and snack (not known: the plan is taken as whole).
+  mealCount?: number | null;
+  includeSnack?: boolean | null;
+}
+export interface ClientDayTarget {
+  target: DayMacroTarget | null;
+  partial: boolean;
+}
+
+// meals: the plan as the client is shown it (their food rules applied); emptied: its meals with nothing to eat in; dayType: the kind of day, when it is known.
+export function clientDayTarget(sources: DayTargetSources | null | undefined, meals: PlanMeals | null, dayType: DayType | null, emptied: EmptiedMeal[] = []): ClientDayTarget {
+  const { buckets } = bucketsForDay(meals, dayType);
+  // The menu the day shows decides which of a carb-cycling plan's two saved targets applies.
+  const menu = buckets.find((b) => b === "train" || b === "rest");
+  const resolved = resolveDayMacros(sources?.dailyRow ?? null, (sources?.planMacros ?? null) as never, (menu && meals ? { [menu]: meals[menu] } : meals) as never, sources?.standing ?? null);
+  const shown = mealsForDay(meals, buckets);
+  if (shown.length === 0) return { target: resolved.target, partial: false };
+  const whole = typeof sources?.mealCount === "number" && sources.mealCount > 0 ? sources.mealCount + (sources.includeSnack ? 1 : 0) : 0;
+  const partial = shown.length < whole;
+  const live = liveMeals(shown, emptied);
+  const sum = live.length > 0 ? planTotals(live) : null;
+  if (resolved.source !== "override" && !partial) return { target: sum ?? resolved.target, partial };
+  const t = resolved.target;
+  if (!t || !sum) return { target: t ?? sum, partial };
+  return { target: { calories: t.calories ?? sum.calories, proteinG: t.proteinG ?? sum.proteinG, carbsG: t.carbsG ?? sum.carbsG, fatG: t.fatG ?? sum.fatG }, partial };
 }
 
 const n = (x: number) => Math.round(x).toLocaleString("en-US");

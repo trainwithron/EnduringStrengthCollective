@@ -9,6 +9,7 @@ import { BottomTabBar } from "@/components/athlete/bottom-tab-bar";
 import { MealPrepList } from "@/components/athlete/meal-prep-list";
 import { dateKeyInZone, getGroupCoachTimezone } from "@/lib/timezone";
 import { getWeekDates } from "@/lib/meal-plan-assignment";
+import { weekPlanRemoved } from "@/lib/meal-week/remove";
 import { rowToPreferences } from "@/lib/nutrition-preferences";
 import { asWeightUnit } from "@/lib/units";
 import { loadPrepWeek } from "@/lib/meal-prep/load";
@@ -57,13 +58,18 @@ export default async function PrepListPage(props: { params: Promise<{ groupId: s
   let dayKey = todayKey;
   let rowsError: { message: string } | null = null;
   let week: ReturnType<typeof loadPrepWeek> = null;
+  // The asked week's plan was removed (a link to its prep list, still open from before): the page says so, never a 404. With no ?day a removed week is passed over.
+  let removed = false;
   for (const candidate of prepWeekCandidates(todayKey, typeof searchParams.day === "string" ? searchParams.day : undefined)) {
-    const { data: rows, error } = await supabase.from("meal_plans").select("log_date, meals").eq("athlete_id", athleteId).in("log_date", getWeekDates(candidate)).order("log_date", { ascending: true });
+    const weekDays = getWeekDates(candidate);
+    const { data: rows, error } = await supabase.from("meal_plans").select("log_date, meals").eq("athlete_id", athleteId).in("log_date", weekDays).order("log_date", { ascending: true });
     dayKey = candidate;
     rowsError = error;
-    week = error ? null : loadPrepWeek((rows ?? []) as { log_date: string; meals: unknown }[], rules);
+    removed = !error && weekPlanRemoved(weekDays, ((rows ?? []) as { log_date: string }[]).map((r) => r.log_date), todayKey);
+    week = error || removed ? null : loadPrepWeek((rows ?? []) as { log_date: string; meals: unknown }[], rules);
     if (error || week === "unreadable" || (week && week.tasks.length > 0)) break;
   }
+  removed = removed && typeof searchParams.day === "string";
   const { data: unitRow } = await supabase.from("athlete_profile_details").select("weight_unit").eq("athlete_id", athleteId).maybeSingle();
   const weightUnit = asWeightUnit(unitRow?.weight_unit);
 
@@ -76,6 +82,12 @@ export default async function PrepListPage(props: { params: Promise<{ groupId: s
     body = <p className="font-body text-sm text-chalk bg-surface rounded-card p-4">Your prep list could not be read just now. Reload the page to try again.</p>;
   } else if (week === "unreadable") {
     body = <p className="font-body text-sm text-chalk bg-surface rounded-card p-4">Your prep list isn&apos;t available right now. Your coach is updating your meals.</p>;
+  } else if (removed) {
+    body = (
+      <p className="font-body text-sm text-chalk bg-surface rounded-card p-4" data-prep-week-removed>
+        This week&apos;s plan was removed.
+      </p>
+    );
   } else if (!week || week.tasks.length === 0) {
     // Not a meal-prep week (or no plan), or nothing in it to prep ahead: no list.
     notFound();

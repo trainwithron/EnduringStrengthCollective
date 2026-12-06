@@ -8,7 +8,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 vi.mock("@/lib/supabase/client", () => ({ createBrowserClient: () => ({}) }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {}, push: () => {} }), usePathname: () => "/" }));
 
-import { removableDates, removeSavedWeek, savedWeeks, weekDates } from "./remove";
+import { removableDates, removeSavedWeek, savedWeeks, stillAssigned, weekDates, weekPlanRemoved } from "./remove";
+import { PUT_BACK_ALL_REMOVED, putBackDaysLeft, putBackMessage } from "@/lib/meal-plan-retry";
 import { getWeekDates } from "@/lib/meal-plan-assignment";
 import { weekStartFor } from "@/components/coach/desktop/ai-week/view";
 import { RemoveWeek, RemoveWeeks, removeWeekMessage } from "@/components/coach/desktop/ai-week/remove-week";
@@ -158,5 +159,70 @@ describe("removing a saved meal week", () => {
     expect(read("lib/meal-week/remove.ts")).not.toContain("service-role");
     // no client screen offers it
     for (const p of ["components/athlete/client-meal-plan.tsx", "components/athlete/client-grocery-list.tsx"]) expect(read(p)).not.toContain("RemoveWeek");
+  });
+});
+
+// Audit, Dec 6: after "Remove this week" the planner still said "Assigned to X", an open prep-list link was a 404, and "Put back" on an old try said every day "was already
+// changed by hand".
+describe("after a week is removed, what the screens say is true", () => {
+  const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8").replace(/\r\n/g, "\n");
+
+  it("the planner's \"Assigned to\" line goes once none of the days it assigned is saved", () => {
+    const assigned = ["2026-12-13", "2026-12-14", "2026-12-15"];
+    expect(stillAssigned(assigned, ["2026-12-09", "2026-12-14"])).toBe(true);
+    // the coming week was removed; this week's days are still saved
+    expect(stillAssigned(assigned, ["2026-12-09", "2026-12-10"])).toBe(false);
+    expect(stillAssigned(assigned, [])).toBe(false);
+    const planner = read("components/coach/desktop/ai-week/ai-week-planner.tsx");
+    expect(planner).toContain("assignedDates.current = replacement.write;");
+    expect(planner).toContain('if (stillAssigned(assignedDates.current, savedKey.split(","))) return;');
+    expect(planner).toMatch(/assignedDates\.current = \[\];\n\s+setAssignStatus\(null\);\n\s+\}, \[savedKey\]\);/);
+    // the saved days come from the server's read, so the page refresh after a removal updates them
+    expect(read("components/coach/desktop/nutrition-tools.tsx")).toContain("savedDates={savedWeeks.flatMap((w) => w.dates)}");
+  });
+
+  it("the client's prep list for a removed week says so (a link back is on the page), never a 404", () => {
+    const week = weekDates("2026-12-06");
+    // nothing saved for the week at all
+    expect(weekPlanRemoved(week, [], "2026-12-09")).toBe(true);
+    // removed midweek: the days already passed are kept, nothing from today on
+    expect(weekPlanRemoved(week, ["2026-12-06", "2026-12-07", "2026-12-08"], "2026-12-09")).toBe(true);
+    // still planned from today on
+    expect(weekPlanRemoved(week, ["2026-12-06", "2026-12-09", "2026-12-12"], "2026-12-09")).toBe(false);
+    expect(weekPlanRemoved(week, ["2026-12-12"], "2026-12-12")).toBe(false);
+    // a week that is over keeps its prep list
+    expect(weekPlanRemoved(week, ["2026-12-06", "2026-12-07"], "2026-12-14")).toBe(false);
+    // other weeks' days do not count for this one
+    expect(weekPlanRemoved(week, ["2026-12-13"], "2026-12-09")).toBe(true);
+    const page = read("app/(coach)/groups/[groupId]/nutrition/prep/page.tsx");
+    expect(page).toContain("removed = !error && weekPlanRemoved(weekDays, ((rows ?? []) as { log_date: string }[]).map((r) => r.log_date), todayKey);");
+    expect(page).toContain('removed = removed && typeof searchParams.day === "string";');
+    expect(page).toContain("This week&apos;s plan was removed.");
+    // the message is decided before the 404 for "nothing to prep", and the page's own way back is above it
+    expect(page.indexOf("} else if (removed) {")).toBeGreaterThan(-1);
+    expect(page.indexOf("} else if (removed) {")).toBeLessThan(page.indexOf("} else if (!week || week.tasks.length === 0) {"));
+    expect(page).toContain("← Back to Nutrition");
+  });
+
+  it("\"Put back\" on a try whose days were removed says why not, and leaves the try as it is; a part-removed try says what stayed removed", () => {
+    const tryDates = ["2026-12-09", "2026-12-10", "2026-12-11"];
+    expect(putBackDaysLeft(tryDates, [])).toBeNull();
+    expect(putBackDaysLeft(tryDates, ["2026-12-20"])).toBeNull();
+    expect(putBackDaysLeft(tryDates, tryDates)).toEqual({ left: 3, removed: 0 });
+    expect(putBackDaysLeft(tryDates, ["2026-12-09"])).toEqual({ left: 1, removed: 2 });
+    expect(PUT_BACK_ALL_REMOVED).toBe("Nothing to put back: the days this try rebuilt were removed from the plan.");
+    expect(putBackMessage(3, 0)).toBe("Put back 3 days from before that try.");
+    expect(putBackMessage(1, 2)).toBe("Put back 1 day from before that try. 2 days were removed from the plan since and stay removed.");
+    expect(putBackMessage(2, 1)).toBe("Put back 2 days from before that try. 1 day was removed from the plan since and stays removed.");
+    expect(putBackMessage(0, 0)).toBe("Nothing needed to change: every day was already changed by hand.");
+    expect(putBackMessage(0, 1)).toBe("Nothing was put back: the days still on the plan were changed by hand since. 1 day was removed from the plan since and stays removed.");
+    const panel = read("components/coach/nutrition/plan-tries-panel.tsx");
+    // the days are checked before the database is asked, so a try with nothing left is not marked "put back"
+    expect(panel.indexOf("putBackDaysLeft(dates,")).toBeGreaterThan(-1);
+    expect(panel.indexOf("putBackDaysLeft(dates,")).toBeLessThan(panel.indexOf('rpc("restore_meal_plan_try"'));
+    expect(panel).toContain("setMessage(PUT_BACK_ALL_REMOVED);");
+    expect(panel).toContain("{t.id === latestId && t.id !== nothingLeft && (");
+    expect(panel).toContain("setMessage(putBackMessage(n, removed));");
+    expect(read("components/coach/nutrition/client-nutrition.tsx")).toContain("<PlanTriesPanel clientName={firstName} tries={planTries} athleteId={athleteId} />");
   });
 });

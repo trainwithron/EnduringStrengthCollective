@@ -39,6 +39,18 @@ export async function savedWeeks(supabase: SupabaseClient, athleteId: string, gr
   });
 }
 
+// "Assigned to <client>" on the week planner is true only while a day it assigned is still saved: after the week is removed it is not, and the line goes (audit, Dec 6).
+export const stillAssigned = (assigned: string[], saved: string[]): boolean => assigned.some((d) => saved.includes(d));
+
+// A week whose plan was removed, for the client's prep list: nothing is saved for it at all, or (the week is not over, and "Remove this week" keeps the days already passed)
+// nothing is saved for it from today on. Its prep list went with it.
+export function weekPlanRemoved(weekDays: string[], savedDates: string[], todayKey: string): boolean {
+  const mine = savedDates.filter((d) => weekDays.includes(d));
+  if (mine.length === 0) return true;
+  const last = [...weekDays].sort().at(-1) ?? "";
+  return last >= todayKey && !mine.some((d) => d >= todayKey);
+}
+
 export type RemoveWeekResult = { ok: true; removed: number } | { ok: false; error: string };
 
 // Deletes the client's plan rows in this group for the week's dates from today on. A coach who may not (row security) removes nothing: that answers "nothing was removed".

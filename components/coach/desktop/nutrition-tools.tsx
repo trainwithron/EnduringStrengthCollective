@@ -27,6 +27,8 @@ export function NutritionTools({
   latestBodyWeight,
   existingPlan,
   target,
+  weekTarget,
+  weekTargetChangeOn = null,
   defaultDietaryRestrictions,
   proteinGPerLb,
   foodRules,
@@ -46,6 +48,9 @@ export function NutritionTools({
   existingPlan: SavedPlanShape | null;
   // The standing target in force today; the plan is built from it.
   target: PlanTarget | null;
+  // The standing target in force on the first day of the week the AI planner plans (the coming week); not given: today's. And the date the target changes inside that week.
+  weekTarget?: PlanTarget | null;
+  weekTargetChangeOn?: string | null;
   defaultDietaryRestrictions?: string | null;
   // This client's own protein target in g per pound (their preferences).
   proteinGPerLb?: number;
@@ -68,9 +73,10 @@ export function NutritionTools({
 }) {
   // Ron, Dec 2: the AI meal planner builds the whole week first; the per-meal builder stays one tap away ("Build one day").
   const [mode, setMode] = useState<"week" | "day">(plannerPrefs ? "week" : "day");
+  const planned = weekTarget !== undefined ? weekTarget : target;
   const weekTargets =
-    target && target.calories != null && target.protein != null && target.carbs != null && target.fats != null
-      ? { daily: { calories: target.calories, protein: target.protein, carbs: target.carbs, fats: target.fats } }
+    planned && planned.calories != null && planned.protein != null && planned.carbs != null && planned.fats != null
+      ? { daily: { calories: planned.calories, protein: planned.protein, carbs: planned.carbs, fats: planned.fats } }
       : null;
   const fullName = (clientName ?? "").trim();
   return (
@@ -106,6 +112,8 @@ export function NutritionTools({
           allergiesAsked={allergiesAsked}
           metric={metric}
           trainingWeekdays={trainingWeekdays}
+          targetChangeOn={weekTargetChangeOn}
+          savedDates={savedWeeks.flatMap((w) => w.dates)}
         />
       ) : (
       <MealPlanGenerator

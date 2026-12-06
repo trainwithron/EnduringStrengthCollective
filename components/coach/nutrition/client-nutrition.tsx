@@ -37,7 +37,7 @@ import {
   milestoneTagToNutritionPhase,
   type MilestonePhaseTag,
 } from "@/lib/nutrition-trend-classifier";
-import { calorieSeriesWithStanding, resolveDayMacros, standingForDate } from "@/lib/macro-resolution";
+import { calorieSeriesWithStanding, resolveDayMacros, standingForDate, weekTargetFor } from "@/lib/macro-resolution";
 import { fetchStandingHistory } from "@/lib/standing-macros";
 import { dateKeyInZone, getGroupCoachTimezone } from "@/lib/timezone";
 import { addDaysToKey, daysBetweenKeys } from "@/lib/date-key";
@@ -112,6 +112,8 @@ export async function ClientNutrition({
   // The target in force TODAY (what the editor shows and edits); a target scheduled for a later date is listed separately and is not mistaken for the current one.
   const standingTarget = standingForDate(standingHistory, todayKey);
   const scheduledTargets = standingHistory.filter((r) => r.effective_from > todayKey).map((r) => ({ date: r.effective_from, calories: r.calories }));
+  // The AI week planner plans the COMING week, so it is given the target in force on that week's first day (not today's), and told when the target changes inside that week.
+  const plannerWeek = weekTargetFor(standingHistory, weekStartFor(todayKey));
   // The goal sheet's 3-day eating recall: shown under This week only when nothing is logged this week (Nov 23). Read alongside everything below; a failed read shows nothing.
   const recallRead = Promise.resolve(
     supabase.from("client_goal_sheets").select("food_day_1, food_day_2, food_day_3, filled_at").eq("athlete_id", athleteId).eq("group_id", groupId).maybeSingle()
@@ -857,6 +859,8 @@ export async function ClientNutrition({
               latestBodyWeight={weightLogs?.[0]?.weight ?? null}
               existingPlan={existingPlan ?? null}
               target={standingTarget ? { calories: standingTarget.calories, protein: standingTarget.protein_g, carbs: standingTarget.carbs_g, fats: standingTarget.fat_g } : null}
+              weekTarget={plannerWeek.target ? { calories: plannerWeek.target.calories, protein: plannerWeek.target.protein_g, carbs: plannerWeek.target.carbs_g, fats: plannerWeek.target.fat_g } : null}
+              weekTargetChangeOn={plannerWeek.changeOn}
               defaultDietaryRestrictions={rulesText || (lastCheckin?.dietaryRestrictions ?? null)}
               proteinGPerLb={prefs.proteinGPerLb}
               foodRules={foodRules}
@@ -873,7 +877,7 @@ export async function ClientNutrition({
           {planTries.length > 0 && (
             <div>
               <h3 className="font-display font-bold text-lg uppercase leading-none mb-2">Past tries</h3>
-              <PlanTriesPanel clientName={firstName} tries={planTries} />
+              <PlanTriesPanel clientName={firstName} tries={planTries} athleteId={athleteId} />
             </div>
           )}
           <div>

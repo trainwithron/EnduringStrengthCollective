@@ -19,6 +19,20 @@ import { clientTryNumber, isLibraryRationale } from "@/lib/week-replace";
 export const MAX_PLAN_TRIES = 3;
 export const MAX_RETRY_NOTE = 300;
 
+// "Put back the plan from before", said truly after a week was removed (audit, Dec 6: with every rebuilt day gone it said "every day was already changed by hand", and
+// marked the try as put back). tryDates: the days the try rebuilt; savedDates: those of them that still have a saved plan.
+// Null: none of the days is on the plan any more, so there is nothing to put back (and the try is left as it is).
+export function putBackDaysLeft(tryDates: string[], savedDates: string[]): { left: number; removed: number } | null {
+  const left = tryDates.filter((d) => savedDates.includes(d)).length;
+  return left === 0 ? null : { left, removed: tryDates.length - left };
+}
+export const PUT_BACK_ALL_REMOVED = "Nothing to put back: the days this try rebuilt were removed from the plan.";
+export function putBackMessage(restored: number, removed: number): string {
+  const gone = removed > 0 ? ` ${removed} ${removed === 1 ? "day was" : "days were"} removed from the plan since and ${removed === 1 ? "stays" : "stay"} removed.` : "";
+  if (restored === 0) return removed > 0 ? `Nothing was put back: the days still on the plan were changed by hand since.${gone}` : "Nothing needed to change: every day was already changed by hand.";
+  return `Put back ${restored} ${restored === 1 ? "day" : "days"} from before that try.${gone}`;
+}
+
 export interface PlanRowLite {
   log_date: string;
   rationale: string | null;
