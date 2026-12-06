@@ -4,7 +4,7 @@ import { FavoriteMealsList, type FavoriteClient } from "@/components/coach/nutri
 
 // The "Favorite meals" tab of Nutrition (Ron, Nov 19: "the fav meals tab is not very usefull at all"): the meals the coach starred anywhere in Nutrition, newest first, each with
 // its calories and protein and "Add to plan". The ingredient-by-ingredient recipe builder is gone from here (its one recipe was carried over as a starred meal, step 207).
-// The built-in recipes' ingredient mapping is a platform admin's tool on /admin/nutrition-ingredients, never here (Ron, Nov 21). The tab itself shows only once a meal is starred
+// The tab itself shows only once a meal is starred
 // (app/(coach)/groups/[groupId]/nutrition/page.tsx).
 export async function FavoriteMealsTab({ userId, clients, todayKey }: { userId: string; clients: FavoriteClient[]; todayKey: string }) {
   const supabase = await createServerClient();

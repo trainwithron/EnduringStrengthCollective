@@ -144,12 +144,10 @@ export function homeTabs(f: HomeFacts): Record<HomeKey, HomeTab[]> {
       { key: "support", label: "Support", href: `${g}/business/support`, group: HELP },
       { key: "quick-tips", label: "Quick tips", href: `${g}/quick-tips`, group: HELP },
       f.teamSport && { key: "business-tools", label: TEAM_SPORT_BUSINESS_LABEL, href: teamSportBusinessHref(f.groupId) },
-      // One Admin group for every platform chore (DK3): the support inbox, organizations, ranking, the shared machine list and the recipes' ingredients.
+      // One Admin group for every platform chore (DK3): the support inbox, organizations, ranking, and the shared machine list.
       f.isPlatformAdmin && { key: "admin-support", label: "Support inbox", href: "/admin/support", badge: "support", group: ADMIN },
       f.isPlatformAdmin && { key: "admin-organizations", label: "Organizations", href: "/admin/organizations", group: ADMIN },
       f.isPlatformAdmin && { key: "admin-ranking", label: "Marketplace ranking", href: "/admin/marketplace-ranking", group: ADMIN },
-      // the built-in recipes' ingredient mapping, moved off the coach's Nutrition page (Ron, Nov 21)
-      f.isPlatformAdmin && { key: "admin-ingredients", label: "Recipe ingredients", href: "/admin/nutrition-ingredients", group: ADMIN },
       f.isPlatformAdmin && { key: "admin-machines", label: "Machine requests", href: "/admin/machine-catalog", group: ADMIN },
       // Plan & Billing before it is switched on for coaches: previewed here, never on the organization's own page (DK2)
       f.isPlatformAdmin && { key: "admin-billing", label: "Billing preview", href: `${g}/branding?tab=billing&preview=1`, group: ADMIN },
@@ -265,7 +263,6 @@ const RULES: Rule[] = [
   rule(`${G}/business/zapier`, "settings", "zapier"),
   rule("/admin/organizations", "settings", "admin-organizations"),
   rule("/admin/marketplace-ranking", "settings", "admin-ranking"),
-  rule("/admin/nutrition-ingredients", "settings", "admin-ingredients"),
   rule("/admin/support", "settings", "admin-support"),
   rule("/admin/machine-catalog", "settings", "admin-machines"),
   rule(`/admin/${ID}`, "settings", null),

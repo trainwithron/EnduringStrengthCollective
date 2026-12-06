@@ -61,6 +61,7 @@ export function ClientCalendarGrid({
   workoutOptions,
   latestBodyWeight,
   coachId,
+  youthWording,
 }: {
   groupId: string;
   athleteId: string;
@@ -71,6 +72,8 @@ export function ClientCalendarGrid({
   macrosEnabled: boolean;
   workoutOptions: WorkoutOption[];
   latestBodyWeight: number | null;
+  // The client gets the meal planners' youth wording (lib/youth-block.ts mealYouthWording).
+  youthWording: boolean;
 }) {
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
   const [dragOverKey, setDragOverKey] = useState<string | null>(null);
@@ -329,6 +332,7 @@ export function ClientCalendarGrid({
                         coachId={coachId}
                         date={expandedData.dateKey}
                         assignedBySlot={expandedData.assignedMealsBySlot}
+                        youthWording={youthWording}
                       />
                     </section>
                   )}

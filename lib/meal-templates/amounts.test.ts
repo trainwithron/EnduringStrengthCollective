@@ -6,7 +6,6 @@ import { BASE_TARGETS, familiesOf } from "./grid";
 import { isIngredient } from "./types";
 import { visibleIngredients } from "./render";
 import { COOKING_FOODS, DENSE_SCALES, names, namesOf } from "./prep-names";
-import { RECIPE_DATABASE } from "@/lib/meal-engine";
 import { printLine, swappableRole, swapChoices } from "@/lib/meal-swap";
 import { templateAllergens } from "./tags";
 
@@ -40,7 +39,7 @@ describe("kitchen measures", () => {
   it("weighed lines, raw/cooked/dry words and notes stay as they are", () => {
     for (const t of ["<strong>NY Strip (Raw):</strong> 150g (~5.3 oz)", "<strong>Jasmine Rice (Dry):</strong> 60g", "<strong>Whole Eggs:</strong> 2 large", "<strong>Preparation:</strong> Whisk eggs.", "<strong>Plain Rice Cakes:</strong> 2 rice cakes", ""])
       expect(kitchenText(t, { grams: 150, unit: "g" })).toBe(t);
-    // the old engine's lines (no grams known): a fat line's grams come from its spoons; "0 tsp" notes are left alone
+    // a line with no grams known: a fat line's grams come from its spoons; "0 tsp" notes are left alone
     expect(kitchenText("<strong>Extra Virgin Olive Oil:</strong> 2.7 tsp drizzle")).toBe("<strong>Extra Virgin Olive Oil:</strong> 2½ tsp (12 g) drizzle");
     expect(kitchenText("<strong>Extra Virgin Olive Oil:</strong> 3.3 tsp drizzle")).toBe("<strong>Extra Virgin Olive Oil:</strong> 1 tbsp (15 g) drizzle");
     expect(kitchenText("<strong>Added Fat:</strong> 0 tsp (Covered by egg yolks)")).toBe("<strong>Added Fat:</strong> 0 tsp (Covered by egg yolks)");
@@ -55,11 +54,6 @@ describe("kitchen measures", () => {
     // a number never starts after a slash, a digit or a point
     expect(kitchenText("<strong>Note:</strong> 30g (or 2/3 tsp per 10g)")).toBe("<strong>Note:</strong> 30g (or ¾ tsp per 10g)");
     expect(kitchenText("<strong>Note:</strong> ratio 3/14 tsp")).not.toMatch(/1\/|\/\d*½/);
-    // the two old-engine recipes that print them, end to end
-    const opt = { enableLiquid: false, produce: "<strong>Produce:</strong> 1-2 cups" };
-    const linesOf = (id: string) => RECIPE_DATABASE.find((r) => r.id === id)!.build(40, 30, 20, opt);
-    expect(linesOf("s_carnivore_jerky_eggs")).toContain("<strong>Electrolytes:</strong> ¼ tsp Sea Salt");
-    expect(linesOf("b_carnivore_scramble")).toContain("<strong>Electrolytes:</strong> ½ tsp Redmond Real Salt / Sea Salt");
   });
 });
 
@@ -85,17 +79,6 @@ describe("every library recipe prints kitchen amounts, at 0.4 to 2.2 times every
     }
     expect([...problems]).toEqual([]);
   }, 300_000);
-  it("the coach's drag-in recipes (the old engine) print the same way", () => {
-    const opt = { enableLiquid: false, produce: "<strong>Produce:</strong> 1-2 cups" };
-    const problems: string[] = [];
-    for (const r of RECIPE_DATABASE) for (const [p, c, f] of [[30, 30, 10], [40, 60, 15], [55, 90, 25]]) {
-      for (const line of r.build(p, c, f, opt)) {
-        if (/\(s\)/.test(line)) problems.push(`${r.id}: ${line}`);
-        if (/\d\.\d+\s*tsp\b/.test(line)) problems.push(`${r.id}: ${line}`);
-      }
-    }
-    expect(problems).toEqual([]);
-  });
 });
 
 describe("a re-printed line (a scaled plan, a swap) uses the same amounts", () => {

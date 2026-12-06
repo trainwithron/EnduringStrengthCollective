@@ -3,7 +3,6 @@ import {
   computeCarbCyclingTargets,
   matchFlexTreat,
   buildMealSpecs,
-  generateMealOptions,
   detectDietArchetype,
 } from "./meal-engine";
 
@@ -67,66 +66,3 @@ describe("buildMealSpecs", () => {
   });
 });
 
-describe("generateMealOptions", () => {
-  const context = {
-    archetype: "omnivore" as const,
-    bioScores: { strength: 4, recovery: 4, digestion: 5, satiety: 4 },
-    phase: "fat_loss" as const,
-    dietaryRestrictions: "",
-    favoriteFoods: "",
-  };
-
-  it("returns up to 3 recipe options matching the slot and archetype", () => {
-    const specs = buildMealSpecs({ calories: 2200, protein: 180, carbs: 200, fats: 60 }, 4, false);
-    const breakfast = generateMealOptions(specs[0], { calories: 2200, protein: 180, carbs: 200, fats: 60 }, context);
-    expect(breakfast.options.length).toBeGreaterThan(0);
-    expect(breakfast.options.length).toBeLessThanOrEqual(3);
-    expect(breakfast.options[0].ingredients.length).toBeGreaterThan(0);
-  });
-
-  it("excludes recipes matching a banned keyword", () => {
-    const specs = buildMealSpecs({ calories: 2200, protein: 180, carbs: 200, fats: 60 }, 4, false);
-    const restrictedContext = { ...context, dietaryRestrictions: "no eggs" };
-    const breakfast = generateMealOptions(specs[0], { calories: 2200, protein: 180, carbs: 200, fats: 60 }, restrictedContext);
-    const hasEggRecipe = breakfast.options.some((o) => o.recipeId.includes("egg"));
-    expect(hasEggRecipe).toBe(false);
-  });
-
-  it("respects a vegan archetype — no animal-product recipes returned", () => {
-    const veganContext = { ...context, archetype: "vegan" as const };
-    const specs = buildMealSpecs({ calories: 2000, protein: 150, carbs: 200, fats: 60 }, 3, false);
-    for (const spec of specs) {
-      const meal = generateMealOptions(spec, { calories: 2000, protein: 150, carbs: 200, fats: 60 }, veganContext);
-      for (const opt of meal.options) {
-        const recipe = opt.recipeId;
-        expect(recipe.startsWith("b_carnivore") || recipe.startsWith("l_carnivore") || recipe.startsWith("d_carnivore")).toBe(false);
-      }
-    }
-  });
-
-  it("flags restrictionDropped false when a real restriction is honored normally", () => {
-    const specs = buildMealSpecs({ calories: 2200, protein: 180, carbs: 200, fats: 60 }, 4, false);
-    const restrictedContext = { ...context, dietaryRestrictions: "no eggs" };
-    const breakfast = generateMealOptions(specs[0], { calories: 2200, protein: 180, carbs: 200, fats: 60 }, restrictedContext);
-    expect(breakfast.restrictionDropped).toBe(false);
-  });
-
-  it("flags restrictionDropped false when no restriction was stated at all", () => {
-    const specs = buildMealSpecs({ calories: 2200, protein: 180, carbs: 200, fats: 60 }, 4, false);
-    const breakfast = generateMealOptions(specs[0], { calories: 2200, protein: 180, carbs: 200, fats: 60 }, context);
-    expect(breakfast.restrictionDropped).toBe(false);
-  });
-
-  it("flags restrictionDropped true when a stated restriction bans every matching recipe for the slot+archetype", () => {
-    const specs = buildMealSpecs({ calories: 2200, protein: 180, carbs: 200, fats: 60 }, 4, false);
-    // A restriction specific enough to plausibly ban everything the
-    // built-in recipe pool offers for this slot/archetype combination —
-    // real behavior (not every input produces this), so this directly
-    // exercises the "had to drop the ban filter" branch rather than
-    // asserting on a contrived always-true case.
-    const impossibleContext = { ...context, dietaryRestrictions: "chicken,beef,pork,fish,turkey,egg,dairy,yogurt,cheese,milk,oat,rice,bread,potato,bean" };
-    const breakfast = generateMealOptions(specs[0], { calories: 2200, protein: 180, carbs: 200, fats: 60 }, impossibleContext);
-    expect(breakfast.restrictionDropped).toBe(true);
-    expect(breakfast.options.length).toBeGreaterThan(0); // still returns something, just flagged
-  });
-});

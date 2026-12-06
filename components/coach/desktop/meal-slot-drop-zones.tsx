@@ -1,17 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
-import {
-  RECIPE_DATABASE,
-  FUNCTIONAL_CATEGORIES,
-  buildMealSpecs,
-  type Recipe,
-  type MealSlot,
-  type RecipeHelperOptions,
-} from "@/lib/meal-engine";
-import { fetchCustomRecipes } from "@/lib/custom-recipes";
+import { buildMealSpecs, type MealSlot } from "@/lib/meal-engine";
+import { libraryDietFor, specTarget } from "@/lib/library-meal-plan";
+import { loadCoachRecipe } from "@/lib/library-data";
+import { rowToPreferences } from "@/lib/nutrition-preferences";
+import { railDropChoice } from "@/lib/recipe-rail";
 import { mergeMealIntoPlan, type MealEntryPayload, type MealPlanRow } from "@/lib/meal-plan-assignment";
 import { resolveDayMacros, standingForDate } from "@/lib/macro-resolution";
 import { fetchStandingHistory } from "@/lib/standing-macros";
@@ -38,32 +34,28 @@ export function MealSlotDropZones({
   coachId,
   date,
   assignedBySlot,
+  youthWording,
 }: {
   athleteId: string;
   groupId: string;
   coachId: string;
   date: string; // "YYYY-MM-DD"
   assignedBySlot: Partial<Record<Exclude<MealSlot, "any">, string[]>>;
+  // The client gets the meal planners' youth wording (worked out on the server: lib/youth-block.ts mealYouthWording).
+  youthWording: boolean;
 }) {
   const router = useRouter();
-  const [recipes, setRecipes] = useState<Recipe[]>(RECIPE_DATABASE);
   const [dragOverSlot, setDragOverSlot] = useState<string | null>(null);
   const [savingSlot, setSavingSlot] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
-    fetchCustomRecipes(coachId).then((custom) => {
-      if (!cancelled) setRecipes([...custom, ...RECIPE_DATABASE]);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [coachId]);
-
   async function handleDrop(slot: Exclude<MealSlot, "any">, dragged: DraggedRecipe) {
     setSavingSlot(slot);
     setError(null);
+    const fail = (message: string) => {
+      setError(message);
+      setSavingSlot(null);
+    };
     const supabase = createBrowserClient();
     const {
       data: { user },
@@ -73,14 +65,9 @@ export function MealSlotDropZones({
       return;
     }
 
-    const recipe = recipes.find((r) => r.id === dragged.recipeId);
-    if (!recipe) {
-      setError("Couldn't find that recipe — try dragging it again.");
-      setSavingSlot(null);
-      return;
-    }
-
-    const [{ data: existingRow }, { data: dailyMacrosRow }, standingTarget] = await Promise.all([
+    // The client's food rules, read now, the same way the planner and Favorite meals' Add to plan read them: a read that failed, or no answer to the allergy
+    // question yet, adds nothing. A coach recipe is read exactly as the planner reads it (with the real food each line was matched to, so the rules are checked on it too).
+    const [{ data: existingRow }, { data: dailyMacrosRow }, standingTarget, prefsRes, coachRecipe] = await Promise.all([
       supabase
         .from("meal_plans")
         .select("archetype, meal_count, include_snack, carb_cycling, rationale, macros, meals")
@@ -94,7 +81,13 @@ export function MealSlotDropZones({
         .eq("log_date", date)
         .maybeSingle(),
       fetchStandingHistory(supabase as never, athleteId),
+      supabase.from("client_nutrition_preferences").select("*").eq("athlete_id", athleteId).maybeSingle(),
+      dragged.kind === "coach" ? loadCoachRecipe(supabase as never, dragged.recipeId, coachId) : Promise.resolve(null),
     ]);
+    if (prefsRes.error) return fail("Couldn't read this client's food preferences, so nothing was added. Try again.");
+    if (!prefsRes.data) return fail("This client hasn't answered the allergy question yet, so nothing can be added. Enter it under About on their Nutrition page.");
+    if (coachRecipe === "unreadable") return fail("Couldn't check that recipe against this client's food preferences just now, so nothing was added. Try again.");
+    const prefs = rowToPreferences(prefsRes.data as Record<string, unknown>);
     const existing = (existingRow as unknown as MealPlanRow | null) ?? null;
 
     // A bare drop on a day with no full plan inherits whatever the day's
@@ -121,30 +114,26 @@ export function MealSlotDropZones({
     const includeSnack = existing?.include_snack ?? true;
     const specs = buildMealSpecs(dayMacros, mealCount, includeSnack);
     const spec = specs.find((s) => s.slot === slot);
-    if (!spec) {
-      setError(`This day's plan has no ${slot} slot — open the meal planner to add one.`);
-      setSavingSlot(null);
-      return;
-    }
+    if (!spec) return fail(`This day's plan has no ${slot} slot — open the meal planner to add one.`);
 
-    // Same helperOptions shape generateMealOptions builds for the
-    // generator's own recipe rendering — the produce line keyed to the
-    // slot's functional category, liquid-calorie shortcuts off (that's a
-    // choice the full generator flow makes from the client's check-in;
-    // a single dropped meal has no check-in context to justify it).
-    const activeCat = FUNCTIONAL_CATEGORIES[spec.categoryIndex % FUNCTIONAL_CATEGORIES.length];
-    const helperOptions: RecipeHelperOptions = {
-      enableLiquid: false,
-      produce: `<strong>Produce Profile (${activeCat.group}):</strong> 1-2 cups (${activeCat.produceOptions})`,
-    };
-    const ingredients = recipe.build(spec.proteinTarget, spec.carbsTarget, spec.fatTarget, helperOptions);
+    // Sized to this meal's target and checked the way the planner does it (lib/recipe-rail.ts).
+    const result = railDropChoice({
+      meal: dragged,
+      slot,
+      target: specTarget(spec),
+      diet: libraryDietFor(prefs.dietType, existing?.archetype ?? "omnivore"),
+      rules: { allergies: prefs.allergies, intolerances: prefs.intolerances, dislikes: prefs.dislikes, dietType: prefs.dietType },
+      youth: youthWording,
+      coachRecipe,
+    });
+    if (!result.ok) return fail(result.reason);
     const entry: MealEntryPayload = {
       mealId: spec.id,
       title: spec.title,
       proteinTarget: spec.proteinTarget,
       carbsTarget: spec.carbsTarget,
       fatTarget: spec.fatTarget,
-      recipes: [{ recipeId: recipe.id, recipeName: recipe.name, ingredients }],
+      recipes: [result.choice],
     };
 
     const merged = mergeMealIntoPlan(existing, "daily", entry, {

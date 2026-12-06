@@ -1,12 +1,9 @@
 "use client";
 
-import type { MealSlot } from "@/lib/meal-engine";
+import type { RailMeal } from "@/lib/recipe-rail";
 
-export interface DraggedRecipe {
-  recipeId: string;
-  recipeName: string;
-  slot: MealSlot;
-}
+// A starter-library meal or one of the coach's own recipes (lib/recipe-rail.ts).
+export type DraggedRecipe = RailMeal;
 
 export const RECIPE_DRAG_MIME = "application/x-esc-recipe";
 

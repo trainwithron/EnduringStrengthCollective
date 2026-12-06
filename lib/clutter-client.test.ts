@@ -102,9 +102,10 @@ describe("Settings", () => {
     expect(s).toContain("data-group-switches");
     expect(s).toContain('For {(group as { name?: string } | null)?.name ?? "this group"} only');
   });
-  it("PH16: an Admin fold for the platform admin only, with Support inbox, Organizations and Recipe ingredients", () => {
+  it("PH16: an Admin fold for the platform admin only, with Support inbox and Organizations (Recipe ingredients left with the 24 built-in recipes, Dec 6)", () => {
     expect(s).toContain("{isPlatformAdmin && !effective.isActingAsOther && (");
-    for (const href of ["/admin/support", "/admin/organizations", "/admin/nutrition-ingredients"]) expect(s).toContain(`"${href}"`);
+    for (const href of ["/admin/support", "/admin/organizations"]) expect(s).toContain(`"${href}"`);
+    expect(s).not.toContain("/admin/nutrition-ingredients");
   });
   it("PH23: the get-the-app button is not shown on a phone or in the installed app", () => {
     const mm = (hits: string[]) => ({ matchMedia: (q: string) => ({ matches: hits.includes(q) }) }) as unknown as Window;

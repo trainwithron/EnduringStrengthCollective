@@ -22,6 +22,7 @@ import { DayHabitsPanel } from "@/components/coach/desktop/day-habits-panel";
 import type { DueHabit } from "@/components/coach/desktop/habit-day-checklist";
 import { MealSlotDropZones } from "@/components/coach/desktop/meal-slot-drop-zones";
 import { RecipeLibraryRail } from "@/components/coach/desktop/recipe-library-rail";
+import { mealYouthWording } from "@/lib/youth-block";
 import { ProShopDayPin } from "@/components/coach/desktop/pro-shop-day-pin";
 import { computeScheduledDates } from "@/lib/program-schedule";
 import { isHabitDueOn } from "@/lib/habits";
@@ -76,6 +77,8 @@ export default async function ClientCalendarDayPage(
   // for — the feature is hidden entirely for that tier rather than shown
   // and blocked.
   const macrosEnabled = athleteMembership.client_tier !== "group";
+  // The meal planners' youth wording rule for a meal dragged onto this day from the recipe rail (a read that failed counts as youth).
+  const youthWording = macrosEnabled ? ((await mealYouthWording(supabase, params.athleteId, params.athleteId === user.id)) ?? true) : false;
 
   const { data: group } = await supabase
     .from("groups")
@@ -385,6 +388,7 @@ export default async function ClientCalendarDayPage(
               coachId={user.id}
               date={params.date}
               assignedBySlot={assignedBySlot}
+              youthWording={youthWording}
             />
             <RecipeLibraryRail coachId={user.id} />
           </div>
