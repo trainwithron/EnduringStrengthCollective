@@ -54,6 +54,12 @@ export function buildCalendarDays(input: CalendarInputs, dates: Date[], today: D
   return out;
 }
 
+// Pure: the workouts the calendar asks "is it done?" about. The dated programs' workouts, and every workout the coach put on a day: that one can come from a program with no dates,
+// and Home already shows it done once it is logged (lib/program-day-contexts.ts), so the calendar must not call it missed.
+export function calendarDoneLookupIds(dated: ProgramDayContext[], assigned: ReadonlyMap<string, AssignedWorkout>): string[] {
+  return [...new Set([...contextWorkoutIds(dated), ...[...assigned.values()].map((a) => a.workoutId)])];
+}
+
 export interface UndatedProgramCard {
   id: string;
   name: string;
@@ -105,9 +111,10 @@ export async function loadClientCalendar(
   const dated = contexts.filter((c) => !c.unscheduled);
   const undated = contexts.filter((c) => c.unscheduled);
 
+  const assignedRead = loadAssignedWorkouts(supabase, athleteId, groupId, fromKey, toKey);
   const [{ doneAt }, assigned, { data: logRows }, { data: bookingRows }] = await Promise.all([
-    loadDoneAt(supabase, athleteId, contextWorkoutIds(dated)),
-    loadAssignedWorkouts(supabase, athleteId, groupId, fromKey, toKey),
+    assignedRead.then((a) => loadDoneAt(supabase, athleteId, calendarDoneLookupIds(dated, a))),
+    assignedRead,
     supabase.from("workout_logs").select("workout_id, created_at, workouts ( title )").eq("athlete_id", athleteId).eq("group_id", groupId).gte("created_at", fromIso).lt("created_at", toIso),
     supabase.from("bookings").select("id, start_at").eq("athlete_id", athleteId).eq("group_id", groupId).eq("status", "confirmed").gte("start_at", fromIso).lt("start_at", toIso).order("start_at", { ascending: true }),
   ]);

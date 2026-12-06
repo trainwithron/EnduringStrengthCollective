@@ -6,6 +6,10 @@ import { createBrowserClient } from "@/lib/supabase/client";
 import { confirmDialog } from "@/components/shared/confirm-dialog";
 import { signOffProgram } from "@/components/coach/ai-draft-banner";
 import { SLOT_ACTIVE_BLOCKED } from "@/lib/slot-templates";
+import { checked } from "@/lib/checked-write";
+
+const ACTIVATE_FAILED = "Couldn't make this program active. It is still not active. Try again.";
+const DEACTIVATE_FAILED = "Couldn't turn this program off. It is still active. Try again.";
 
 // Activation is per program. A coach can run several programs for the same
 // client at once (their main programming, a mobility program for off days,
@@ -49,11 +53,12 @@ export function ProgramActiveToggle({
         return;
       }
     }
-    // Flip the label instantly; revert if the write fails.
+    // Flip the label instantly. If the save fails (an error, or a save the database quietly refused: no row came back), the label goes back and the coach is told.
     setOptimisticActive(nextActive);
-    const { error } = await supabase.from("programs").update({ is_active: nextActive }).eq("id", programId);
-    if (error) {
+    const saved = await checked(supabase.from("programs").update({ is_active: nextActive }).eq("id", programId).select("id"), { expectRows: true });
+    if (!saved.ok) {
       setOptimisticActive(!nextActive);
+      await confirmDialog({ message: nextActive ? ACTIVATE_FAILED : DEACTIVATE_FAILED, confirmLabel: "OK" });
       return;
     }
     router.refresh();

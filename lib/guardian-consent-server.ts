@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendEmail, isEmailConfigured } from "@/lib/email";
-import { ageBand, checkGuardianEmail, GUARDIAN_LINK_DAYS } from "@/lib/guardian-consent";
+import { ageBand, checkGuardianEmail, guardianWithdrawalStands, GUARDIAN_LINK_DAYS } from "@/lib/guardian-consent";
 
 // Server side of the guardian's consent. Everything here uses the server's own (service role) client: the table is not readable from a browser. The link sent to the guardian carries a random token; only its
 // SHA-256 is stored, so the stored value cannot be used as a link.
@@ -9,6 +9,13 @@ export const hashToken = (token: string): string => createHash("sha256").update(
 export const newToken = (): string => randomBytes(32).toString("base64url");
 
 export type RequestResult = { ok: true } | { ok: false; status: number; error: string };
+
+/** Whether a parent or guardian's own withdrawal stands for this child (lib/guardian-consent.ts guardianWithdrawalStands). null when it could not be read: the caller must not treat that as "no". */
+export async function guardianWithdrew(db: SupabaseClient, athleteId: string): Promise<boolean | null> {
+  const { data, error } = await db.from("guardian_consents").select("status, withdrawn_at, voided_by").eq("athlete_id", athleteId).in("status", ["signed", "withdrawn"]);
+  if (error) return null;
+  return guardianWithdrawalStands((data ?? []) as { status: string; withdrawn_at: string | null; voided_by: string | null }[]);
+}
 
 // Who the child's coach is (the first coach of the first group they train in), for the words the guardian reads. Best effort: "their coach" when unknown.
 export async function coachNameFor(db: SupabaseClient, athleteId: string): Promise<string | null> {

@@ -16,6 +16,16 @@ export function ageBand(dateOfBirth: string | null | undefined, now: Date = new 
 
 export type GuardianConsentState = "none" | "pending" | "expired" | "signed" | "withdrawn";
 
+// A parent or guardian took their consent back and nobody has consented since: no signature stands, and the latest permission taken back was taken back by the guardian
+// (a coach cancelling one, voided_by, is not this). While it stands a coach's tick cannot stand in for the parent. Pass the child's signed and withdrawn rows.
+// The database's own copy of this rule is guardian_withdrawal_stands (step 239, migration 0483).
+export function guardianWithdrawalStands(rows: { status: string; withdrawn_at: string | null; voided_by: string | null }[]): boolean {
+  if (rows.some((r) => r.status === "signed")) return false;
+  const at = (r: { withdrawn_at: string | null }) => (r.withdrawn_at ? new Date(r.withdrawn_at).getTime() : 0);
+  const latest = rows.filter((r) => r.status === "withdrawn").sort((a, b) => at(b) - at(a))[0];
+  return !!latest && latest.voided_by === null;
+}
+
 export const US_STATES: { code: string; name: string }[] = [
   ["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"], ["CA", "California"], ["CO", "Colorado"], ["CT", "Connecticut"], ["DE", "Delaware"], ["DC", "District of Columbia"],
   ["FL", "Florida"], ["GA", "Georgia"], ["HI", "Hawaii"], ["ID", "Idaho"], ["IL", "Illinois"], ["IN", "Indiana"], ["IA", "Iowa"], ["KS", "Kansas"], ["KY", "Kentucky"], ["LA", "Louisiana"],
