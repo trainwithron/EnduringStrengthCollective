@@ -13,6 +13,9 @@ import { DaySchedulePanel } from "./day-schedule-panel";
 import { WORKOUT_DAY_DRAG_MIME, type DraggedWorkoutDay } from "./draggable-workout-day";
 import { MealSlotDropZones } from "./meal-slot-drop-zones";
 import type { MealSlot } from "@/lib/meal-engine";
+import { confirmDialog } from "@/components/shared/confirm-dialog";
+import { loadDoneAt } from "@/lib/program-pickup";
+import { ALREADY_LOGGED_CONFIRM, droppedWorkoutRow } from "@/lib/workout-day-drop";
 
 const WEEKDAY_LABELS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
@@ -93,22 +96,19 @@ export function ClientCalendarGrid({
       data: { user },
     } = await supabase.auth.getUser();
     if (user) {
+      // A workout the client already logged would show on that day as done at once: ask first.
+      const { doneAt } = await loadDoneAt(supabase, athleteId, [workout.workoutId]);
+      if (doneAt.has(workout.workoutId) && !(await confirmDialog({ message: ALREADY_LOGGED_CONFIRM, confirmLabel: "Put it on this day" }))) {
+        setAssigning(null);
+        return;
+      }
       // Same upsert AssignWorkoutForm's own "Save" button already does —
       // one drop is equivalent to picking this workout from that
-      // dropdown and saving, just faster.
+      // dropdown and saving, just faster. The note is cleared (lib/workout-day-drop.ts).
       const result = await checked(
         supabase
           .from("workout_assignments")
-          .upsert(
-            {
-              athlete_id: athleteId,
-              group_id: groupId,
-              scheduled_date: dateKey,
-              workout_id: workout.workoutId,
-              created_by: user.id,
-            },
-            { onConflict: "athlete_id,scheduled_date" }
-          )
+          .upsert(droppedWorkoutRow({ athleteId, groupId, dateKey, workoutId: workout.workoutId, createdBy: user.id }), { onConflict: "athlete_id,scheduled_date" })
           .select("athlete_id"),
         { expectRows: true, message: "Couldn't put that workout on that day. Nothing was changed. Try again." }
       );
@@ -277,7 +277,8 @@ export function ClientCalendarGrid({
                       </p>
                     )}
                     <AssignWorkoutForm
-                      key={expandedData.dateKey}
+                      // a new form when what is saved for the day changes (a workout dropped on the open day must not leave the old note in the box)
+                      key={`${expandedData.dateKey}:${expandedData.assignmentWorkoutId ?? ""}:${expandedData.assignmentNote}`}
                       athleteId={athleteId}
                       groupId={groupId}
                       date={expandedData.dateKey}

@@ -22,6 +22,7 @@ import {
   type BiomechTaggedEntry,
 } from "./programming-spotter";
 import { shouldPromptStopSuggesting } from "./spotter-feedback";
+import { fillSameMovementTags, tagLookupNames } from "./exercise-demo";
 
 export interface SpotterFlag {
   // lifting_days (Nov 24): more main lifting days in a week than the client's goal sheet says they can train. Shown only in this panel: it has no cornerstone in
@@ -96,7 +97,8 @@ export async function gatherProgrammingSpotterFlags(
       .from("exercise_biomech_tags")
       .select("exercise_name, biomech_tags!inner ( key, joint )")
       .eq("role", "prime_mover")
-      .in("exercise_name", exerciseNames),
+      // asked under every name the movement goes by: after a merge the tags sit under the final name only (lib/exercise-demo.ts)
+      .in("exercise_name", tagLookupNames(exerciseNames)),
   ]);
 
   const primeMoverTagsByName = new Map<string, { keys: string[]; joints: (string | null)[] }>();
@@ -108,6 +110,7 @@ export async function gatherProgrammingSpotterFlags(
     tags.joints.push(row.biomech_tags?.joint ?? null);
     primeMoverTagsByName.set(row.exercise_name, tags);
   }
+  fillSameMovementTags(exerciseNames, primeMoverTagsByName);
 
   const categoryByName = new Map((libraryRows ?? []).map((r) => [r.name as string, r.category as SpotterCategory | null]));
   const tierByName = new Map<string, { movementPatternId: string; tier: SpotterTier | null }>();

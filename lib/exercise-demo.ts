@@ -51,11 +51,39 @@ const SAME_MOVEMENT: string[][] = [
   ["Dumbbell Curl", "Dumbbell Bicep Curl", "Dumbbell Bicep Curls (Supinated Grip)"],
   ["Barbell Curl", "Barbell Bicep Curl"],
   ["Cable Triceps Pushdown", "Triceps Pushdown", "Tricep Pushdown"],
-  ["Hip Aeroplane", "Hip Airplane"],
+  ["Hip Aeroplanes", "Hip Airplanes"],
+  // The other names step 238 merged in the platform library (the final name first, spelled as the library spells it).
+  ["Dumbbell Reverse Lunge", "Reverse Alternating Lunges"],
+  ["Cable Tricep Pushdown (Rope)", "Rope Pushdowns"],
+  ["Cable Fly (low to high)", "Cable Chest Flyes (Low to High)"],
+  ["Calf Raise", "Standing Calf Raises", "Calf Raises (Straight Leg)"],
 ];
 
 const aliasGroupByKey = new Map<string, string>();
 SAME_MOVEMENT.forEach((names, i) => names.forEach((n) => aliasGroupByKey.set(canonicalKey(n), `g${i}`)));
+
+// The name as given, then every other name the same movement goes by (the groups above). For anything stored under one spelling only: the muscle tags are keyed by exercise
+// name, and after a merge they sit under the final name, so a coach whose library or ladder still says "Bulgarian Split Squat" reads them through this.
+export function sameMovementNames(name: string): string[] {
+  const group = aliasGroupByKey.get(canonicalKey(name));
+  if (!group) return [name];
+  return [name, ...SAME_MOVEMENT[Number(group.slice(1))].filter((n) => n !== name)];
+}
+
+// The names to ask the tag table for: each exercise and the other names of the same movement.
+export function tagLookupNames(names: string[]): string[] {
+  return [...new Set(names.flatMap(sameMovementNames))];
+}
+
+// A name with no tags of its own takes the tags found under another name of the same movement (the first that has any, in the order of its group).
+export function fillSameMovementTags<T>(names: string[], tagsByName: Map<string, T>): Map<string, T> {
+  for (const name of names) {
+    if (tagsByName.has(name)) continue;
+    const other = sameMovementNames(name).find((n) => tagsByName.has(n));
+    if (other) tagsByName.set(name, tagsByName.get(other) as T);
+  }
+  return tagsByName;
+}
 
 function hasDemo(r: DemoRow): boolean {
   return !!(r.videoPath || (r.youtubeUrl && extractYoutubeId(r.youtubeUrl)));

@@ -13,3 +13,13 @@ export function guardianWaitNoticeBody(childName: string | null | undefined): st
   const who = childName?.trim() || "A client";
   return `${who} is under 18 and needs a parent or guardian's OK before starting. If you've talked with their parent, tick that on their profile and they can start right away.`;
 }
+
+/** The note each coach of the child gets when a parent or guardian takes their consent back (Dec 6 audit). */
+export function guardianWithdrewNoticeBody(guardianName: string | null | undefined, childName: string | null | undefined): string {
+  const guardian = guardianName?.trim() || "A parent or guardian";
+  const child = childName?.trim();
+  return `${guardian} withdrew consent for ${child || "a client"}. ${child || "They"} can't use the app until a parent or guardian consents again.`;
+}
+
+/** What the coach reads when they tick "I've talked with their parent or guardian" after the parent or guardian withdrew: the tick cannot stand in for them. */
+export const GUARDIAN_WITHDREW_NO_TICK = "A parent or guardian withdrew consent, so this can't be ticked. Use Resend so they can consent again.";
