@@ -25,7 +25,8 @@ import {
   type DayType,
   type PlanMeals,
 } from "@/lib/client-meal-view";
-import { FreeTextFoodLog, type FoodLogEntry } from "./meal-checkoff-list";
+import { FreeTextFoodLog } from "./free-text-food-log";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { PlanMealCard } from "./plan-meal-card";
 import { WEEKDAY_LONG, cookDayOn } from "@/lib/meal-prep/view";
 

@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 
 const read = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 
-// Oct 19 audit: Confirm & log (typed, barcode, photo) and "I ate this / Skip" did nothing, silently, on a dropped connection, and the estimate was lost from sight.
+// Oct 19 audit: Confirm & log (typed, barcode, photo) did nothing, silently, on a dropped connection, and the estimate was lost from sight.
 describe("food logging that does not save", () => {
-  for (const f of ["components/athlete/photo-log-food-button.tsx", "components/athlete/barcode-scan-button.tsx", "components/athlete/meal-checkoff-list.tsx"]) {
+  for (const f of ["components/athlete/photo-log-food-button.tsx", "components/athlete/barcode-scan-button.tsx", "components/athlete/free-text-food-log.tsx"]) {
     it(`${f}: Confirm & log keeps the estimate on screen and says so`, () => {
       const src = read(f);
       const at = src.indexOf("async function handleConfirm()");
@@ -18,11 +18,6 @@ describe("food logging that does not save", () => {
   }
   it("the photo and typed estimate cards show the message", () => {
     expect(read("components/athlete/photo-log-food-button.tsx")).toContain("{error && (");
-    expect(read("components/athlete/meal-checkoff-list.tsx")).toContain("Rough estimate — not lab-precise.");
-  });
-  it("'I ate this' and 'Skip' say so when they did not save", () => {
-    const src = read("components/athlete/meal-checkoff-list.tsx");
-    expect(src).toContain("if (logSaveError || !data) setLogError(");
-    expect(src).toContain("{logError && (");
+    expect(read("components/athlete/free-text-food-log.tsx")).toContain("Rough estimate — not lab-precise.");
   });
 });

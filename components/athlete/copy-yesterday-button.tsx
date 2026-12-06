@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
-import type { FoodLogEntry } from "./meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { copyRows, fetchFoodLogDay, insertCopies } from "@/lib/food-entry";
 import { addDaysToKey } from "@/lib/date-key";
 

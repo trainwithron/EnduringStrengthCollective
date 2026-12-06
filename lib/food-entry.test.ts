@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { copyRows, defaultMealSlot, entryFromRow, fetchFoodLogDay, rescaleEntryPatch, trimDescription, usdaEntryRow } from "@/lib/food-entry";
 
 describe("defaultMealSlot", () => {

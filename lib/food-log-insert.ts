@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 
 // The one place a food log entry is written from a tap (a recent, a favorite). The AI estimate, barcode and photo flows write the same table in their own
 // components; this keeps the repeat-a-food paths identical so they cannot drift.

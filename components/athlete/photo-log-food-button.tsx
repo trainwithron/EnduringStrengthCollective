@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { FOOD_ESTIMATE_SOURCE } from "@/lib/food-estimate-source";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { defaultMealSlot } from "@/lib/food-entry";
-import type { FoodLogEntry } from "./meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { Camera } from "lucide-react";
 import { LOG_TILE_CLASS } from "./log-tile";
 

@@ -3,7 +3,7 @@
 import { confirmDialog } from "@/components/shared/confirm-dialog";
 import { useEffect, useMemo, useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
-import type { FoodLogEntry } from "./meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { CustomFoodFormPanel } from "./custom-food-form";
 import { Bookmark } from "lucide-react";
 import { LOG_TILE_CLASS } from "./log-tile";

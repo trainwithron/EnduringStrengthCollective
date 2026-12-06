@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { dedupeRecentFoodLogs, withJustLogged } from "./recent-food-logs";
 import { partDescription } from "./client-meal-view";
-import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 
 function entry(description: string, more: Partial<FoodLogEntry> = {}): FoodLogEntry {
   return { id: description || "x", mealSlot: "lunch", status: "quick_log", description, calories: 400, proteinG: 30, carbsG: 40, fatG: 10, ...more };

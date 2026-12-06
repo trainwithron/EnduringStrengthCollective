@@ -6,7 +6,7 @@ import { loggedDateKeys, summarizeAdherence } from "./food-log-adherence";
 import { dedupeRecentFoodLogs } from "./recent-food-logs";
 import { copyRows } from "./food-entry";
 import { itemsFromEntries } from "./saved-meal";
-import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 
 const ROOT = join(__dirname, "..");
 const read = (rel: string) => readFileSync(join(ROOT, rel), "utf8").replace(/\r\n/g, "\n");

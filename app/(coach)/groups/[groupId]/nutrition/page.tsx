@@ -30,16 +30,15 @@ import { ageOnDate } from "@/lib/nutrition-profile";
 import { calorieFloor } from "@/lib/calorie-floor";
 import { dateKeyInZone, getGroupCoachTimezone } from "@/lib/timezone";
 import { FoodLogSection } from "@/components/athlete/food-log-section";
-import type { GeneratedMeal } from "@/lib/meal-engine";
 import type { MealEntryPayload } from "@/lib/meal-plan-assignment";
 import { NutritionPreferencesCard } from "@/components/athlete/nutrition-preferences-card";
 import { NutritionFirstVisitPrompt } from "@/components/athlete/nutrition-first-visit-prompt";
 import { RecalcPromptCard } from "@/components/athlete/recalc-prompt-card";
 import { recalcPromptFor } from "@/lib/recalc-prompt";
 import { rowToPreferences } from "@/lib/nutrition-preferences";
-import { filterGeneratedMealsForClient, filterPlanForClient, hidePlanRecipes } from "@/lib/plan-preference-check";
+import { filterPlanForClient, hidePlanRecipes } from "@/lib/plan-preference-check";
 import { asWeightUnit, displayWeightValue } from "@/lib/units";
-import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { fetchAgeAndSex, fetchNutrientLog } from "@/lib/nutrient-data";
 import { pastDaysFor } from "@/lib/nutrient-view";
 import { NutritionYouthModeToggle } from "@/components/coach/desktop/nutrition-youth-mode-toggle";
@@ -450,9 +449,7 @@ export default async function NutritionPage(
       : [{ data: null }, { data: null }];
   const planMealsObject = (plan: { meals?: unknown } | null | undefined) =>
     plan?.meals && typeof plan.meals === "object" && !Array.isArray(plan.meals) ? (plan.meals as unknown as Record<string, MealEntryPayload[]>) : null;
-  // A saved plan's meals are an OBJECT keyed by day type ({ daily | train | rest: [...] }), not a list; the checklist below wants a list, and handing it the
-  // object throws on the client's page the day a coach saves a plan. So the checklist only gets a real list, and the saved plan is shown by ClientMealPlan (inside FoodLogSection).
-  const todayMealsRaw: GeneratedMeal[] = Array.isArray(shownMealPlan?.meals) ? (shownMealPlan?.meals as unknown as GeneratedMeal[]) : [];
+  // A saved plan's meals are an OBJECT keyed by day type ({ daily | train | rest: [...] }); the saved plan is shown by ClientMealPlan (inside FoodLogSection).
   const savedPlanMeals = planMealsObject(todayMealPlan);
   const shownPlanMeals = planMealsObject(shownMealPlan);
 
@@ -464,7 +461,6 @@ export default async function NutritionPage(
   const clientRules = prefsError
     ? ("unreadable" as const)
     : { allergies: clientPrefs.allergies, intolerances: clientPrefs.intolerances, dislikes: clientPrefs.dislikes, dietType: clientPrefs.dietType };
-  const todayMeals = filterGeneratedMealsForClient(todayMealsRaw, clientRules);
   const clientPlan = clientRules === "unreadable" ? hidePlanRecipes(shownPlanMeals) : filterPlanForClient(shownPlanMeals, clientRules);
 
   const recentFoodOptions = dedupeRecentFoodLogs(recentFoodLogRows ?? [], 8);
@@ -766,7 +762,6 @@ export default async function NutritionPage(
                   athleteId={athleteId}
                   groupId={params.groupId}
                   logDate={shownDay}
-                  meals={todayMeals}
                   initialEntries={todayFoodLog}
                   recents={recentFoodOptions}
                   selfCoached={selfCoached}

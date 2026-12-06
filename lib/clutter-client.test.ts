@@ -119,12 +119,11 @@ describe("Settings", () => {
 
 describe("Nutrition", () => {
   const n = read(NUTRITION);
-  it("CL3: the reasoning card, the charts and the meal-plan placeholder show only with something in them", () => {
+  it("CL3: the reasoning card and the charts show only with something in them", () => {
     expect(n).toContain("{macrosEnabled && latestCheckin && (");
     expect(canDrawTrend([])).toBe(false);
     expect(canDrawTrend([{}, {}])).toBe(true);
     expect(n.match(/canDrawTrend\(/g)?.length).toBe(3);
-    expect(read("components/athlete/meal-checkoff-list.tsx")).toContain("if (meals.length === 0) return null;");
   });
   it("CL4: no second grid of the same targets (youth mode keeps its protein-first view)", () => {
     expect(n).not.toContain('<p className="font-body text-xs text-steel mt-1">Kcal</p>');

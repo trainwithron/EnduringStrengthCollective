@@ -128,7 +128,7 @@ describe("10. the week", () => {
 // The independent review of cd5ec41e (Dec 1): the wiring of each fix.
 describe("review fixes, wired", () => {
   const calendar = read("app/(coach)/groups/[groupId]/programs/[programId]/calendar/[date]/page.tsx");
-  const freeText = read("components/athlete/meal-checkoff-list.tsx");
+  const freeText = read("components/athlete/free-text-food-log.tsx");
   const recents = read("lib/recent-food-logs.ts");
   const switcher = read("components/athlete/food-day-switcher.tsx");
   it("the free-day aim: protein only for a young athlete, nothing with tracking off (1, 2)", () => {

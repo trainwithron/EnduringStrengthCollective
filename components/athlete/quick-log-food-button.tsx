@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { FreeTextFoodLog, type FoodLogEntry } from "./meal-checkoff-list";
+import { FreeTextFoodLog } from "./free-text-food-log";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { insertFoodLogEntry } from "@/lib/food-log-insert";
 import { defaultMealSlot } from "@/lib/food-entry";
 import { QUICK_ADD_DEFAULT_NAME, quickAddEntry } from "@/lib/quick-add-numbers";
 
 // Standalone entry point for anything not tied to a planned meal — a
-// snack, eating out, or just skipping the checkoff list entirely and
-// describing the whole day free-form. Same AI-estimate-then-confirm
+// snack, eating out, or just describing the whole day free-form.
+// Same AI-estimate-then-confirm
 // flow as "Modified" on a planned meal (calorie_tracking_ux_research_
 // and_plan.md, V1) — deliberately not a separate "Ate Out" system with
 // its own presets; one text box covers both, since the AI estimate path

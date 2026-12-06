@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { barcodeBasisLabel, scaleBarcodeResult, type BarcodeLookupResult } from "./open-food-facts";
 import { copyRows } from "./food-entry";
 import { noTargetLine, NO_TARGET_LINE, SELF_NO_TARGET_LINE } from "./nutrition-tracking";
-import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 
 // FIX_NUTRITION_PHONE (Oct 20): the food log on a phone. Source-level guards plus the pure pieces.
 const read = (p: string) => readFileSync(join(__dirname, "..", p), "utf8").replace(/\r\n/g, "\n");
@@ -41,9 +41,9 @@ describe("inside Today's food (items 2 and 3)", () => {
   // Look Refresh (Ron, Nov 20): the totals card, Search foods, the three tiles (Scan, Photo, My foods), the pills (Copy yesterday, a snack or a meal out), then the plan, the one-tap
   // chips, what was logged and the nutrients.
   it("totals, search first, the three tiles, the pills, the plan, the one-tap chips, what was logged, then the nutrients", () => {
-    // A day WITHOUT a plan: as before (the totals, search first, the tiles, the pills, the checklist, the chips, what was logged, the nutrients).
+    // A day WITHOUT a plan: as before (the totals, search first, the tiles, the pills, the chips, what was logged, the nutrients).
     const noPlan = section.slice(section.indexOf("  // Look Refresh (Ron, Nov 20)"));
-    const order = ["<NutritionTotalsCard", "<FoodSearchLog", "<BarcodeScanButton", "<PhotoLogFoodButton", "<MyFoodsPanel", "<CopyYesterdayButton", "<QuickLogFoodButton", "<MealCheckoffList", "<FavoriteFoodChips", "<RecentFoodChips", "<FoodLogEntries", "<LogNutrients"];
+    const order = ["<NutritionTotalsCard", "<FoodSearchLog", "<BarcodeScanButton", "<PhotoLogFoodButton", "<MyFoodsPanel", "<CopyYesterdayButton", "<QuickLogFoodButton", "<FavoriteFoodChips", "<RecentFoodChips", "<FoodLogEntries", "<LogNutrients"];
     let last = -1;
     for (const m of order) {
       const i = noPlan.indexOf(m);
@@ -143,7 +143,7 @@ describe("tap sizes (item 8)", () => {
     for (const f of ["components/athlete/quick-log-food-button.tsx", "components/athlete/barcode-scan-button.tsx"]) expect(read(f), f).not.toMatch(/\bh-10\b/);
     const scan = read("components/athlete/barcode-scan-button.tsx");
     expect(scan.match(/min-h-\[44px\] px-2 font-body text-xs text-steel/g)?.length).toBeGreaterThanOrEqual(3);
-    const free = read("components/athlete/meal-checkoff-list.tsx");
+    const free = read("components/athlete/free-text-food-log.tsx");
     expect(free).toContain('className="min-h-[44px] px-2 font-body text-xs text-steel"');
     expect(free).toContain('className="min-h-[44px] px-2 font-body text-xs text-steel disabled:opacity-40"');
   });
@@ -157,8 +157,6 @@ describe("a coach in their own personal space", () => {
     expect(page).toContain("const selfCoachedSpace = isActingAsOther && athleteId === user.id;");
     expect(page).toContain("const selfCoached = selfCoachedSpace;");
     expect(page).toContain("selfCoached={selfCoached}");
-    // with no plan and no target change there is nothing to say at all now (CL3, Nov 21), so no "your coach" line either
-    expect(read("components/athlete/meal-checkoff-list.tsx")).not.toContain("still setting up");
     expect(page).not.toContain("Your coach hasn&apos;t changed your target yet");
   });
   it("on another day than today the copy button says Copy the day before", () => {

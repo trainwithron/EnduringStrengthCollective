@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
-import type { FoodLogEntry } from "./meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { CustomFoodFormPanel } from "./custom-food-form";
 import { CUSTOM_FOOD_SELECT, customFoodEntryProblem, customFoodEntryRow, customFoodFromRow, customFoodTitle, servingsProblem, type CustomFood, type CustomFoodRow } from "@/lib/custom-food";
 import { FOOD_LOG_DETAIL_SELECT, defaultMealSlot, entryFromRow, type FoodLogRow } from "@/lib/food-entry";

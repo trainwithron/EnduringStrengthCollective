@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import type { RecentFoodLogOption } from "@/lib/recent-food-logs";
-import type { FoodLogEntry } from "./meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { copyRows, defaultMealSlot, insertCopies } from "@/lib/food-entry";
 
 // One-tap re-log of a real past entry — no retyping, no AI call, no

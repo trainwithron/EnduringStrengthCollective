@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { GeneratedMeal } from "@/lib/meal-engine";
-import { MealCheckoffList, type FoodLogEntry } from "./meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { ClientMealPlan } from "./client-meal-plan";
 import type { DayTargetSources, DayType } from "@/lib/client-meal-view";
 import { MealPlanRetryBox } from "./meal-plan-retry-box";
@@ -24,7 +23,7 @@ import { COACH_CAN_SEE_LINE, hasTarget, noTargetLine, sumLoggedFood, type DayTar
 import { NutritionTotalsCard } from "./nutrition-totals-card";
 import { CopyYesterdayButton } from "./copy-yesterday-button";
 
-// Wires the checkoff list + quick-log entry point + a running "logged so
+// Wires the day's plan + every way to log food + a running "logged so
 // far today" total into one section for the athlete's Nutrition page
 // (calorie_tracking_ux_research_and_plan.md, V1 — the app's first real
 // food-logging UI).
@@ -34,7 +33,6 @@ export function FoodLogSection({
   athleteId,
   groupId,
   logDate,
-  meals,
   initialEntries,
   recents,
   plan,
@@ -57,10 +55,9 @@ export function FoodLogSection({
   athleteId: string;
   groupId: string;
   logDate: string;
-  meals: GeneratedMeal[];
   initialEntries: FoodLogEntry[];
   recents: RecentFoodLogOption[];
-  // The saved plan for the day (already filtered against this client's food preferences). When it has meals they are shown as option cards; otherwise the plain checklist.
+  // The saved plan for the day (already filtered against this client's food preferences). When it has meals they are shown as option cards.
   plan?: { meals: Record<string, MealEntryPayload[]> | null; hiddenCount: number; emptiedMeals: { bucket: string; mealId: string }[] } | null;
   // What the plan's day target is worked out from (lib/client-meal-view.ts clientDayTarget: the same answer Home shows).
   planTargetSources?: DayTargetSources | null;
@@ -211,7 +208,7 @@ export function FoodLogSection({
   if (!trackingOn || readOnly) return null;
 
   // Look Refresh (Ron, Nov 20): the day's totals first, then one big Search foods bar, the three other ways to log as tiles (Scan, Photo, My foods), the two small extras as pills
-  // (Copy yesterday, a snack or a meal out), then the plan, one-tap Favorites and Recent, what was logged, and the vitamins and minerals. Every control is the same one as before;
+  // (Copy yesterday, a snack or a meal out), then one-tap Favorites and Recent, what was logged, and the vitamins and minerals. Every control is the same one as before;
   // only where it sits and how it looks changed. An open panel (a scan, a photo estimate, My foods, the snack box) takes the full width under its row.
   // id="log-food": the no-plan card's "Log a meal" / "Log what you eat" jumps here (with a plan, the section under the plan carries it; only one of the two ever renders).
   return (
@@ -245,18 +242,6 @@ export function FoodLogSection({
         />
         <QuickLogFoodButton athleteId={athleteId} groupId={groupId} logDate={logDate} onLogged={handleQuickLogged} />
       </div>
-
-      {coachProgramming ? (
-        // Nothing is promised to a client whose coach does not set macros or a meal plan for them ("Your coach is still setting up your meal plan" would wait forever).
-        <MealCheckoffList
-          athleteId={athleteId}
-          groupId={groupId}
-          logDate={logDate}
-          meals={meals}
-          initialEntries={initialEntries}
-          onEntryLogged={handleMealEntryLogged}
-        />
-      ) : null}
 
       {/* One tap logs a starred or a recent food again (each hides when it has nothing). */}
       <div className="space-y-2">

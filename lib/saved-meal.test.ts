@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { itemFromRow, itemInsertRow, itemsFromEntries, mealEntryRows, mealServingsProblem, mealTotals, type SavedMeal } from "@/lib/saved-meal";
 
 const oats: FoodLogEntry = { id: "e1", mealSlot: "breakfast", status: "quick_log", description: "Oats, dry", calories: 307, proteinG: 10.7, carbsG: 54.8, fatG: 5.3, foodSource: "usda", fdcId: 5, amountG: 81, servingLabel: "1 cup", servingQty: 1, nutrients: { kcal: 307, protein_g: 10.7, fiber_g: 8.2 } };

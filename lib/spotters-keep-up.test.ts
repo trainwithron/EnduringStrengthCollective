@@ -122,7 +122,7 @@ describe("the typed quick-log uses the real food database", () => {
     expect(route).toContain("combineItems(matched)");
     expect(route).not.toContain("deferred project");
     expect(read("components/athlete/photo-log-food-button.tsx")).toContain("food_source: FOOD_ESTIMATE_SOURCE");
-    const form = read("components/athlete/meal-checkoff-list.tsx");
+    const form = read("components/athlete/free-text-food-log.tsx");
     expect(form).toContain("food_source: fromDatabase ? FOOD_DATABASE_SOURCE : FOOD_ESTIMATE_SOURCE");
     expect(FOOD_ESTIMATE_SOURCE).toBe("ai");
     // Clark Kent: the client's card never says AI

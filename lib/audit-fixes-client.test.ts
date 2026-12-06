@@ -217,7 +217,7 @@ describe("C17 calculators", () => {
 
 describe("C18 / C19 / C20 small things", () => {
   it("the first box is focused when these open", () => {
-    expect(read("components/athlete/meal-checkoff-list.tsx")).toContain("<textarea aria-label={placeholder}\n            autoFocus");
+    expect(read("components/athlete/free-text-food-log.tsx")).toContain("<textarea aria-label={placeholder}\n            autoFocus");
     expect(read("components/athlete/progress/measurements-view.tsx")).toContain("autoFocus={i === 0}");
   });
   it("the photo journal's Share and Delete are 44px", () => {

@@ -91,7 +91,6 @@ describe("clutter part A review fixes", () => {
 
   it("9: the leftovers are gone", () => {
     expect(read("app/(coach)/groups/[groupId]/feed/page.tsx")).not.toContain('import Link from "next/link";');
-    expect(read("components/athlete/meal-checkoff-list.tsx")).not.toContain("selfCoached");
     expect("SELF_NO_MEAL_PLAN_LINE" in tracking).toBe(false);
     expect("SELF_NO_CHECKIN_LINE" in tracking).toBe(false);
     const r = read("components/athlete/recurring-booking-button.tsx");

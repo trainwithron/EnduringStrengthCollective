@@ -121,7 +121,6 @@ describe("Assistant review: fail closed, notices, banner", () => {
   it("the client's pages hide every recipe when the rules cannot be read", () => {
     expect(clientPage).toContain("prefsError");
     expect(clientPage).toContain("hidePlanRecipes(shownPlanMeals)");
-    expect(clientPage).toContain("filterGeneratedMealsForClient(todayMealsRaw, clientRules)");
     expect(dayPage).toContain("dayPrefsError");
     expect(dayPage).toContain("hidePlanRecipes(dayMeals)");
   });

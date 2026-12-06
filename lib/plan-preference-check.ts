@@ -104,15 +104,6 @@ export function hidePlanRecipes(meals: PlanMeals): ClientPlanView {
   return { meals: result, hiddenCount, emptiedMeals };
 }
 
-// The older list-shaped plan (meal slots with up to three options each): the same rules, applied to each option.
-export function filterGeneratedMealsForClient<T extends { options: { recipeName: string | null; ingredients: string[] }[] }>(meals: T[], rules: FoodRules | "unreadable"): T[] {
-  if (rules === "unreadable") return meals.map((m) => ({ ...m, options: [] }));
-  return meals.map((m) => {
-    const { kept } = filterOptionsByRules(m.options, rules);
-    return kept.length === m.options.length ? m : { ...m, options: kept };
-  });
-}
-
 export interface FlaggedDay {
   date: string;
   flagged: FlaggedChoice[];

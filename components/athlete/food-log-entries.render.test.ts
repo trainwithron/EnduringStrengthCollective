@@ -7,7 +7,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh() {}, push() {} 
 
 import { FoodLogEntries } from "@/components/athlete/food-log-entries";
 import { FoodSearchLog } from "@/components/athlete/food-search-log";
-import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 
 const rice: FoodLogEntry = {
   id: "e1", mealSlot: "lunch", status: "quick_log", description: "Rice, white, long-grain, cooked", calories: 308, proteinG: 6.4, carbsG: 66.8, fatG: 0.7,

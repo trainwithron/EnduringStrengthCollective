@@ -9,7 +9,7 @@ import { combineItems, matchFoodItem, parseItems, MAX_ITEMS } from "@/lib/food-l
 // Natural-language quick-log (calorie_tracking_ux_research_and_plan.md, V1). Since Nov 23 (Spotters keep up) the model only SPLITS what the client typed into foods and amounts;
 // each food is then looked up in the real food database (the USDA foods, everyday and packaged, with the spelling help: lib/food-log-match.ts) and its numbers come from the USDA
 // row scaled to the amount. The model's own estimate for a food is kept only as the fallback when nothing matches, and then the entry is tagged as an estimate. Always confirmed
-// by the client before it is saved (see meal-checkoff-list.tsx).
+// by the client before it is saved (see free-text-food-log.tsx).
 const SYSTEM_PROMPT = `A client describes, in their own words, food they ate (or are about to eat).
 Split it into the separate foods and respond with ONLY this JSON object, no markdown fences, no explanation:
 {

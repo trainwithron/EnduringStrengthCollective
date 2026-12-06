@@ -1,10 +1,28 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
 import { macrosOf, scaleNutrients, per100gFromSnapshot, MAX_AMOUNT_G, MAX_SERVING_QTY, type NutrientMap } from "@/lib/food-serving";
 import { liveFoodSource } from "@/lib/imported-food";
 
 // Writing, changing, copying and removing food log entries for the food search (and, from phase 2, custom foods and saved meals). Every write is the signed-in client's own
 // (row security: a client writes only their own log); the pure builders are tested without a database.
+
+export interface FoodLogEntry {
+  id: string;
+  mealSlot: string | null;
+  status: "ate_it" | "modified" | "skipped" | "quick_log";
+  description: string | null;
+  calories: number | null;
+  proteinG: number | null;
+  carbsG: number | null;
+  fatG: number | null;
+  // The detail of a searched, custom or saved food (migration 0300); absent on entries logged any other way.
+  foodSource?: string | null;
+  fdcId?: number | null;
+  amountG?: number | null;
+  servingLabel?: string | null;
+  servingQty?: number | null;
+  nutrients?: Record<string, number> | null;
+  barcode?: string | null;
+}
 
 export const MEAL_SLOTS = ["breakfast", "lunch", "dinner", "snack"] as const;
 export type MealSlot = (typeof MEAL_SLOTS)[number];

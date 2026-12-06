@@ -9,7 +9,7 @@ import { FOOD_DATABASE_SOURCE, FOOD_ESTIMATE_SOURCE, type QuickLogFoodSource } f
 // The typed quick-log (Nov 23, Spotters keep up): the model only splits what the client typed into foods and amounts (with its own estimate for each, kept as the fallback).
 // Each food is then looked up with the same search the client uses (lib/food-search-run.ts: the everyday USDA foods, the packaged ones, and the spelling help), and its numbers
 // come from the USDA row, scaled to the amount. A food nothing matches keeps the estimate, and then the whole entry is tagged as an estimate. The client still sees the result
-// and confirms it before anything is saved (meal-checkoff-list.tsx).
+// and confirms it before anything is saved (free-text-food-log.tsx).
 
 export interface ParsedFoodItem {
   food: string;

@@ -1,4 +1,4 @@
-import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import type { MealSlot } from "@/lib/food-entry";
 import { trimDescription } from "@/lib/food-entry";
 import { entryTooBigProblem } from "@/lib/food-validation";

@@ -5,7 +5,7 @@
 //
 // A recent keeps the WHOLE logged food (its serving, its amount and every nutrient), so one tap logs exactly that food again (FIX_NUTRITION_PHONE item 4).
 
-import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { servingText } from "@/lib/food-serving";
 import { isImportedFood } from "@/lib/imported-food";
 import { isPartDescription } from "@/lib/client-meal-view";

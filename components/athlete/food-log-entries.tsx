@@ -5,7 +5,7 @@ import { foodMacroLine } from "@/lib/client-meal-view";
 import { useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { bestEffort } from "@/lib/saved";
-import type { FoodLogEntry } from "./meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 import { FavoriteStar } from "./favorite-star";
 import {
   MEAL_SLOTS,

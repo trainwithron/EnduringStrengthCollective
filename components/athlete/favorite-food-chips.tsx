@@ -5,7 +5,7 @@ import { createBrowserClient } from "@/lib/supabase/client";
 import { FOOD_FAVORITES_CHANGED, mapFavoriteRow, type FoodFavorite } from "@/lib/food-favorites";
 import { insertFoodLogEntry } from "@/lib/food-log-insert";
 import { defaultMealSlot } from "@/lib/food-entry";
-import type { FoodLogEntry } from "./meal-checkoff-list";
+import type { FoodLogEntry } from "@/lib/food-entry";
 
 // One-tap re-log of a food the client starred. The macros are the ones saved when it was starred. Private to the client; logging from here is an ordinary
 // entry and tells the coach nothing extra. Until the favorites update (0286) is applied the lookup fails quietly and nothing shows.
