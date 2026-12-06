@@ -8,8 +8,8 @@ import { PROTEIN_G_PER_LB, estimateProteinFromBodyWeight, fillCarbsAndFat as com
 import { notifyPush } from "@/lib/push-notify";
 import { computeBmr, computeTdee, activityCategoryFromSteps, type BiologicalSex } from "@/lib/bmr-tdee";
 import type { MacroSuggestion } from "@/lib/nutrition-block-adjustment";
-import { macroAutofill, withAutofill } from "@/lib/macro-autofill";
-import { autoFieldProps, MacroMismatchLine, WorkedOutTag } from "@/components/coach/nutrition/macro-autofill-bits";
+import { useMacroDraft } from "@/lib/use-macro-draft";
+import { MacroMismatchLine, WorkedOutTag } from "@/components/coach/nutrition/macro-autofill-bits";
 
 // Goal-date-aware nutrition — feeds Smart Macro Fill its starting
 // calorie number from a real computed TDEE instead of a coach's manual
@@ -44,10 +44,10 @@ export function DailyMacrosForm({
   // suggestCaloriesFromTdee already does: fills, never auto-saves.
   suggestion?: MacroSuggestion | null;
 }) {
-  const [calories, setCalories] = useState(initial.calories?.toString() ?? "");
-  const [protein, setProtein] = useState(initial.proteinG?.toString() ?? "");
-  const [carbs, setCarbs] = useState(initial.carbsG?.toString() ?? "");
-  const [fat, setFat] = useState(initial.fatG?.toString() ?? "");
+  // The four numbers: a blank one, or the remaining macro once the coach types, is worked out from the others (lib/macro-autofill.ts); what is shown is what is saved.
+  const macros = useMacroDraft({ calories: initial.calories?.toString() ?? "", protein: initial.proteinG?.toString() ?? "", carbs: initial.carbsG?.toString() ?? "", fat: initial.fatG?.toString() ?? "" });
+  const { fill, filled } = macros;
+  const auto = { calories: macros.field("calories"), protein: macros.field("protein"), carbs: macros.field("carbs"), fat: macros.field("fat") };
   const [bodyWeight, setBodyWeight] = useState(latestBodyWeight?.toString() ?? "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -57,21 +57,18 @@ export function DailyMacrosForm({
   const [hasSavedEntry, setHasSavedEntry] = useState(initial.calories != null);
   const [suggestionDismissed, setSuggestionDismissed] = useState(false);
   const router = useRouter();
-  // The one blank of the four, worked out from the other three (lib/macro-autofill.ts); what is shown is what is saved.
-  const fill = macroAutofill({ calories, protein, carbs, fat });
-  const auto = { calories: autoFieldProps("calories", calories, fill), protein: autoFieldProps("protein", protein, fill), carbs: autoFieldProps("carbs", carbs, fill), fat: autoFieldProps("fat", fat, fill) };
 
   function applySuggestion() {
     if (!suggestion) return;
-    if (suggestion.suggestedCalories != null) setCalories(suggestion.suggestedCalories.toString());
-    if (suggestion.suggestedCarbsG != null) setCarbs(suggestion.suggestedCarbsG.toString());
+    if (suggestion.suggestedCalories != null) macros.type("calories", suggestion.suggestedCalories.toString());
+    if (suggestion.suggestedCarbsG != null) macros.type("carbs", suggestion.suggestedCarbsG.toString());
     setSuggestionDismissed(true);
   }
 
   function handleBodyWeightChange(value: string) {
     setBodyWeight(value);
     const w = Number(value);
-    if (w > 0) setProtein(estimateProteinFromBodyWeight(w).toString());
+    if (w > 0) macros.type("protein", estimateProteinFromBodyWeight(w).toString());
   }
 
   function suggestCaloriesFromTdee() {
@@ -90,18 +87,16 @@ export function DailyMacrosForm({
     // clearly a starting point, not a final number either way.
     const activity =
       bmrInputs.avgDailySteps != null ? activityCategoryFromSteps(bmrInputs.avgDailySteps) : "moderate";
-    setCalories(computeTdee(bmr, activity).toString());
+    macros.type("calories", computeTdee(bmr, activity).toString());
   }
 
   function fillCarbsAndFat(kind: "high" | "low") {
-    const result = computeCarbsAndFat(Number(calories), Number(protein), kind);
+    const result = computeCarbsAndFat(Number(filled.calories), Number(filled.protein), kind);
     if (!result) return;
-    setCarbs(result.carbsG.toString());
-    setFat(result.fatG.toString());
+    macros.fillIn({ carbs: result.carbsG.toString(), fat: result.fatG.toString() });
   }
 
   async function handleSave() {
-    const filled = withAutofill({ calories, protein, carbs, fat }, fill);
     setSaving(true);
     setError(null);
     const supabase = createBrowserClient();
@@ -162,10 +157,7 @@ export function DailyMacrosForm({
       setError("Couldn't clear this day — try again.");
       return;
     }
-    setCalories("");
-    setProtein("");
-    setCarbs("");
-    setFat("");
+    macros.fillIn({ calories: "", protein: "", carbs: "", fat: "" });
     setHasSavedEntry(false);
     router.refresh();
   }
@@ -205,7 +197,8 @@ export function DailyMacrosForm({
           min="0"
           value={auto.calories.value}
           onFocus={auto.calories.onFocus}
-          onChange={(e) => setCalories(e.target.value)}
+          onChange={auto.calories.onChange}
+          onBlur={auto.calories.onBlur}
           className={`w-full h-9 bg-graphite border border-steel/30 px-3 font-body text-sm mt-1 focus:outline-none focus:border-rust ${auto.calories.auto ? "text-steel italic" : "text-chalk"}`}
         />
       </div>
@@ -246,7 +239,8 @@ export function DailyMacrosForm({
             min="0"
             value={auto.protein.value}
             onFocus={auto.protein.onFocus}
-            onChange={(e) => setProtein(e.target.value)}
+            onChange={auto.protein.onChange}
+            onBlur={auto.protein.onBlur}
             className={`w-full h-9 bg-graphite border border-steel/30 px-3 font-body text-sm mt-1 focus:outline-none focus:border-rust ${auto.protein.auto ? "text-steel italic" : "text-chalk"}`}
           />
         </div>
@@ -260,7 +254,8 @@ export function DailyMacrosForm({
             min="0"
             value={auto.carbs.value}
             onFocus={auto.carbs.onFocus}
-            onChange={(e) => setCarbs(e.target.value)}
+            onChange={auto.carbs.onChange}
+            onBlur={auto.carbs.onBlur}
             className={`w-full h-9 bg-graphite border border-steel/30 px-3 font-body text-sm mt-1 focus:outline-none focus:border-rust ${auto.carbs.auto ? "text-steel italic" : "text-chalk"}`}
           />
         </div>
@@ -274,7 +269,8 @@ export function DailyMacrosForm({
             min="0"
             value={auto.fat.value}
             onFocus={auto.fat.onFocus}
-            onChange={(e) => setFat(e.target.value)}
+            onChange={auto.fat.onChange}
+            onBlur={auto.fat.onBlur}
             className={`w-full h-9 bg-graphite border border-steel/30 px-3 font-body text-sm mt-1 focus:outline-none focus:border-rust ${auto.fat.auto ? "text-steel italic" : "text-chalk"}`}
           />
         </div>
@@ -286,7 +282,7 @@ export function DailyMacrosForm({
         <button
           type="button"
           onClick={() => fillCarbsAndFat("high")}
-          disabled={!calories || !protein}
+          disabled={!filled.calories || !filled.protein}
           className="flex-1 h-8 border border-steel/30 text-steel font-body text-xs active:border-rust active:text-rust-ink disabled:opacity-40"
         >
           High carb fill
@@ -294,7 +290,7 @@ export function DailyMacrosForm({
         <button
           type="button"
           onClick={() => fillCarbsAndFat("low")}
-          disabled={!calories || !protein}
+          disabled={!filled.calories || !filled.protein}
           className="flex-1 h-8 border border-steel/30 text-steel font-body text-xs active:border-rust active:text-rust-ink disabled:opacity-40"
         >
           Low carb fill

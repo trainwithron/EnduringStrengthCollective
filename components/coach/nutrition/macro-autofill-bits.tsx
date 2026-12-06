@@ -1,12 +1,6 @@
-import type { FocusEvent } from "react";
-import { mismatchLine, WORKED_OUT_NOTE, type MacroAutofill, type MacroKey } from "@/lib/macro-autofill";
+import { mismatchLine, WORKED_OUT_NOTE, type MacroAutofill } from "@/lib/macro-autofill";
 
-// The shared look of the worked-out field (lib/macro-autofill.ts) in the coach's target forms: its number in a muted style, a small "worked out" next to its label, and selected on focus so typing replaces it.
-export function autoFieldProps(key: MacroKey, raw: string, fill: MacroAutofill): { value: string; auto: boolean; onFocus?: (e: FocusEvent<HTMLInputElement>) => void } {
-  const auto = fill.key === key && fill.value != null && raw.trim() === "";
-  return auto ? { value: String(fill.value), auto, onFocus: (e) => e.currentTarget.select() } : { value: raw, auto };
-}
-
+// The shared look of the worked-out field (lib/macro-autofill.ts, wired by lib/use-macro-draft.ts) in the target forms: its number in a muted style and a small "worked out" next to its label.
 export function WorkedOutTag({ show }: { show: boolean }) {
   if (!show) return null;
   return (

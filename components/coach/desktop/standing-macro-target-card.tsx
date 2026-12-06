@@ -12,8 +12,9 @@ import { CalorieFloorWarning } from "@/components/coach/nutrition/calorie-floor-
 import { ApplyOutcomeNotice } from "@/components/coach/nutrition/apply-outcome-notice";
 
 export const CALCULATE_TARGETS_ANCHOR = "calculate-targets";
-import { macroAutofill, type MacroKey } from "@/lib/macro-autofill";
-import { autoFieldProps, MacroMismatchLine, WorkedOutTag } from "@/components/coach/nutrition/macro-autofill-bits";
+import type { MacroDraft, MacroKey } from "@/lib/macro-autofill";
+import { useMacroDraft } from "@/lib/use-macro-draft";
+import { MacroMismatchLine, WorkedOutTag } from "@/components/coach/nutrition/macro-autofill-bits";
 import { MacroCalculator, type CalculatedMacros } from "@/components/tools/macro-calculator";
 import type { MacroGoal, ActivityLevel } from "@/lib/macros";
 import type { WeightUnit } from "@/lib/units";
@@ -33,12 +34,12 @@ const FIELDS: { key: keyof Target; macro: MacroKey; label: string; unit: string;
   { key: "fatG", macro: "fat", label: "Fat", unit: "g", max: 1500, optional: true },
 ];
 
-function toDraft(t: Target | null): Record<keyof Target, string> {
+function toDraft(t: Target | null): MacroDraft {
   return {
     calories: t?.calories != null ? String(t.calories) : "",
-    proteinG: t?.proteinG != null ? String(t.proteinG) : "",
-    carbsG: t?.carbsG != null ? String(t.carbsG) : "",
-    fatG: t?.fatG != null ? String(t.fatG) : "",
+    protein: t?.proteinG != null ? String(t.proteinG) : "",
+    carbs: t?.carbsG != null ? String(t.carbsG) : "",
+    fat: t?.fatG != null ? String(t.fatG) : "",
   };
 }
 
@@ -87,7 +88,9 @@ export function StandingMacroTargetCard({
 }) {
   const router = useRouter();
   const [saved, setSaved] = useState<Target | null>(initial);
-  const [draft, setDraft] = useState(toDraft(initial));
+  // The four numbers: a blank one, or the remaining macro once the coach types, is worked out from the others (lib/macro-autofill.ts); what is shown is what is saved.
+  const macros = useMacroDraft(toDraft(initial));
+  const { fill, filled } = macros;
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -110,21 +113,18 @@ export function StandingMacroTargetCard({
   }, []);
 
   function applyCalculated(m: CalculatedMacros) {
-    setDraft({ calories: String(m.calories), proteinG: String(m.protein), carbsG: String(m.carbs), fatG: String(m.fats) });
+    macros.fillIn({ calories: String(m.calories), protein: String(m.protein), carbs: String(m.carbs), fat: String(m.fats) });
     setCalcOpen(false);
     setError(null);
     setMessage("Filled in from the calculator. Look it over, then save.");
   }
 
-  // The one blank of the four, worked out from the other three (lib/macro-autofill.ts); what is shown is what is saved.
-  const fill = macroAutofill({ calories: draft.calories, protein: draft.proteinG, carbs: draft.carbsG, fat: draft.fatG });
-  const filled = Object.fromEntries(FIELDS.map((f) => [f.key, autoFieldProps(f.macro, draft[f.key], fill).value])) as Record<keyof Target, string>;
   const dirty = JSON.stringify(filled) !== JSON.stringify(toDraft(saved));
 
   function parse(): Target | string {
     const out: Target = { calories: null, proteinG: null, carbsG: null, fatG: null };
     for (const f of FIELDS) {
-      const raw = filled[f.key].trim();
+      const raw = filled[f.macro].trim();
       if (raw === "") continue;
       const n = Number(raw);
       if (!Number.isFinite(n) || !Number.isInteger(n) || n < 0 || n > f.max) {
@@ -159,7 +159,7 @@ export function StandingMacroTargetCard({
       return;
     }
     setSaved(parsed);
-    setDraft(toDraft(parsed));
+    macros.fillIn(toDraft(parsed));
     setOutcome({ plan: result, target: parsed });
     router.refresh();
   }
@@ -202,7 +202,7 @@ export function StandingMacroTargetCard({
       return;
     }
     setSaved(null);
-    setDraft(toDraft(null));
+    macros.fillIn(toDraft(null));
     setOutcome(null);
     setMessage("Standing target removed.");
     router.refresh();
@@ -242,7 +242,7 @@ export function StandingMacroTargetCard({
 
       <div className="grid grid-cols-2 gap-3 mt-3" data-target-fields>
         {FIELDS.map((f) => {
-          const field = autoFieldProps(f.macro, draft[f.key], fill);
+          const field = macros.field(f.macro);
           return (
             <label key={f.key} className="block">
               <span className={`font-body text-xs ${f.optional ? "text-steel" : "text-chalk"}`}>
@@ -256,8 +256,9 @@ export function StandingMacroTargetCard({
                 max={f.max}
                 value={field.value}
                 onFocus={field.onFocus}
+                onBlur={field.onBlur}
                 onChange={(e) => {
-                  setDraft((prev) => ({ ...prev, [f.key]: e.target.value }));
+                  field.onChange(e);
                   setError(null);
                   setMessage(null);
                 }}
@@ -334,7 +335,7 @@ export function StandingMacroTargetCard({
           <button
             type="button"
             onClick={() => {
-              setDraft((prev) => ({ ...prev, calories: String(latestExplicit.calories) }));
+              macros.type("calories", String(latestExplicit.calories));
               setMessage(null);
             }}
             className="h-11 mt-1 font-body text-sm text-rust-ink"

@@ -3,8 +3,8 @@
 import { confirmDialog } from "@/components/shared/confirm-dialog";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { macroAutofill, withAutofill } from "@/lib/macro-autofill";
-import { autoFieldProps, MacroMismatchLine, WorkedOutTag } from "@/components/coach/nutrition/macro-autofill-bits";
+import { useMacroDraft } from "@/lib/use-macro-draft";
+import { MacroMismatchLine, WorkedOutTag } from "@/components/coach/nutrition/macro-autofill-bits";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { PROTEIN_G_PER_LB, estimateProteinFromBodyWeight, fillCarbsAndFat } from "@/lib/macros";
 import { enumerateDateKeys } from "@/lib/date-range";
@@ -30,20 +30,16 @@ export function BulkMacroRangeForm({
 }) {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
-  const [calories, setCalories] = useState("");
   const [bodyWeight, setBodyWeight] = useState(latestBodyWeight?.toString() ?? "");
-  const [protein, setProtein] = useState("");
-  const [carbs, setCarbs] = useState("");
-  const [fat, setFat] = useState("");
   const [applying, setApplying] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [appliedCount, setAppliedCount] = useState<number | null>(null);
   const router = useRouter();
 
-  // The one blank of the four, worked out from the other three (lib/macro-autofill.ts); what is shown is what is saved.
-  const fill = macroAutofill({ calories, protein, carbs, fat });
-  const filled = withAutofill({ calories, protein, carbs, fat }, fill);
-  const auto = { calories: autoFieldProps("calories", calories, fill), protein: autoFieldProps("protein", protein, fill), carbs: autoFieldProps("carbs", carbs, fill), fat: autoFieldProps("fat", fat, fill) };
+  // The four numbers: a blank one, or the remaining macro once the coach types, is worked out from the others (lib/macro-autofill.ts); what is shown is what is saved.
+  const macros = useMacroDraft({ calories: "", protein: "", carbs: "", fat: "" });
+  const { fill, filled } = macros;
+  const auto = { calories: macros.field("calories"), protein: macros.field("protein"), carbs: macros.field("carbs"), fat: macros.field("fat") };
 
   const dateKeys = startDate && endDate ? enumerateDateKeys(startDate, endDate, MAX_RANGE_DAYS) : [];
   const canApply = dateKeys.length > 0 && filled.calories.trim() !== "" && !applying;
@@ -51,14 +47,13 @@ export function BulkMacroRangeForm({
   function handleBodyWeightChange(value: string) {
     setBodyWeight(value);
     const w = Number(value);
-    if (w > 0) setProtein(estimateProteinFromBodyWeight(w).toString());
+    if (w > 0) macros.type("protein", estimateProteinFromBodyWeight(w).toString());
   }
 
   function fillSplit(kind: "high" | "low") {
-    const result = fillCarbsAndFat(Number(calories), Number(protein), kind);
+    const result = fillCarbsAndFat(Number(filled.calories), Number(filled.protein), kind);
     if (!result) return;
-    setCarbs(result.carbsG.toString());
-    setFat(result.fatG.toString());
+    macros.fillIn({ carbs: result.carbsG.toString(), fat: result.fatG.toString() });
   }
 
   async function handleApply() {
@@ -161,7 +156,8 @@ export function BulkMacroRangeForm({
             min="0"
             value={auto.calories.value}
             onFocus={auto.calories.onFocus}
-            onChange={(e) => setCalories(e.target.value)}
+            onChange={auto.calories.onChange}
+            onBlur={auto.calories.onBlur}
             className={`h-9 bg-graphite border border-steel/30 px-2 font-body text-sm focus:outline-none focus:border-rust ${auto.calories.auto ? "text-steel italic" : "text-chalk"}`}
           />
         </label>
@@ -188,7 +184,8 @@ export function BulkMacroRangeForm({
               min="0"
               value={auto.protein.value}
               onFocus={auto.protein.onFocus}
-              onChange={(e) => setProtein(e.target.value)}
+              onChange={auto.protein.onChange}
+              onBlur={auto.protein.onBlur}
               className={`h-9 bg-graphite border border-steel/30 px-2 font-body text-sm focus:outline-none focus:border-rust ${auto.protein.auto ? "text-steel italic" : "text-chalk"}`}
             />
           </label>
@@ -202,7 +199,8 @@ export function BulkMacroRangeForm({
               min="0"
               value={auto.carbs.value}
               onFocus={auto.carbs.onFocus}
-              onChange={(e) => setCarbs(e.target.value)}
+              onChange={auto.carbs.onChange}
+              onBlur={auto.carbs.onBlur}
               className={`h-9 bg-graphite border border-steel/30 px-2 font-body text-sm focus:outline-none focus:border-rust ${auto.carbs.auto ? "text-steel italic" : "text-chalk"}`}
             />
           </label>
@@ -216,7 +214,8 @@ export function BulkMacroRangeForm({
               min="0"
               value={auto.fat.value}
               onFocus={auto.fat.onFocus}
-              onChange={(e) => setFat(e.target.value)}
+              onChange={auto.fat.onChange}
+              onBlur={auto.fat.onBlur}
               className={`h-9 bg-graphite border border-steel/30 px-2 font-body text-sm focus:outline-none focus:border-rust ${auto.fat.auto ? "text-steel italic" : "text-chalk"}`}
             />
           </label>
@@ -227,7 +226,7 @@ export function BulkMacroRangeForm({
           <button
             type="button"
             onClick={() => fillSplit("high")}
-            disabled={!calories || !protein}
+            disabled={!filled.calories || !filled.protein}
             className="flex-1 h-8 border border-steel/30 text-steel font-body text-xs disabled:opacity-40"
           >
             High carb fill
@@ -235,7 +234,7 @@ export function BulkMacroRangeForm({
           <button
             type="button"
             onClick={() => fillSplit("low")}
-            disabled={!calories || !protein}
+            disabled={!filled.calories || !filled.protein}
             className="flex-1 h-8 border border-steel/30 text-steel font-body text-xs disabled:opacity-40"
           >
             Low carb fill
