@@ -120,15 +120,19 @@ describe("Fixing a day never leaves it empty", () => {
 });
 
 describe("A run token cannot be used again to skip the charge", () => {
-  it("a token is stale when the log shows more days built under it than it counts", async () => {
-    const { runTokenIsStale } = await import("@/lib/ai-day-run");
-    expect(runTokenIsStale(2, 2)).toBe(false);
-    expect(runTokenIsStale(0, 2)).toBe(false);
-    expect(runTokenIsStale(3, 2)).toBe(true);
+  it("calls the log shows that the token does not count are taken off the run's days, and at the day cap the token is refused (lib/resume-run-count.test.ts)", async () => {
+    const { runFromLog, MAX_DAYS_PER_RUN } = await import("@/lib/ai-day-run");
+    const run = { ok: true as const, days: 2, calls: 2, issuedAt: 1 };
+    expect(runFromLog(run, 2)).toEqual(run);
+    expect(runFromLog(run, 0)).toEqual(run);
+    // one call more than the token counts: the same run, one day further on
+    expect(runFromLog(run, 3)).toEqual({ ok: true, days: 3, calls: 3, issuedAt: 1 });
+    // used again and again: the days run out and the next day is a new run, charged
+    expect(runFromLog(run, 2 + MAX_DAYS_PER_RUN - 2)).toEqual({ ok: false });
   });
   it("the route checks the log before trusting a token, and a new run's token starts counting before its first day is logged", () => {
     const route = read("app/api/ai/build-day/route.ts");
-    expect(route).toContain("if (runTokenIsStale(count ?? 0, run.calls)) run = { ok: false };");
+    expect(route).toContain("run = runFromLog(run, count ?? 0);");
     expect(route).toContain('.eq("feature", "program_day")');
     expect(route).toContain('.neq("status", "error")');
     expect(route).toContain("run.ok ? run.issuedAt : startedAt");

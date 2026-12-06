@@ -21,7 +21,7 @@ import { learnedBlock, linesFor, loadApplicableRules, toApplied } from "@/lib/le
 import { loadNotesBlock } from "@/lib/client-notes-server";
 import { loadReferenceBlock } from "@/lib/reference-context";
 import { resolveAiExerciseName, exercisesWanted, allowsRepeats, applyTimedConsistency, dedupeDay, isMobilityTitle, longDayFlag, mobilityDayPlan, mobilityDaysWanted, mobilityInstruction, mobilityRole, namedMobilityDays, planRole, plainLibraryName, ruleKey } from "@/lib/ai-day-rules";
-import { clientProfileLine, DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NOTE, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, fillCarryTimes, buildDayUserText, checkRunToken, issueRunToken, parseDayAnswer, runTokenIsStale, truncatedRetryTimeoutMs, type BuiltDay } from "@/lib/ai-day-run";
+import { clientProfileLine, DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NOTE, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, fillCarryTimes, buildDayUserText, checkRunToken, issueRunToken, parseDayAnswer, runFromLog, truncatedRetryTimeoutMs, type BuiltDay } from "@/lib/ai-day-run";
 import { FOLLOWED_PROGRAM_MESSAGE, readProgramIsFollowed } from "@/lib/ai-live-program";
 import { dayNotes, keptLine, repairNote, takeRetry, type DayLookups } from "@/lib/builder-spotter";
 import type { SpotterCategory, SpotterTier } from "@/lib/programming-spotter";
@@ -70,8 +70,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: FOLLOWED_PROGRAM_MESSAGE, code: "program_followed" }, { status: 409 });
   }
 
-  // A run is charged once, on its first day. Later days carry the signed token instead. A token is also checked against the log: if more days were built under it than it counts (it was used again
-  // after a newer one was issued) it is stale, and the run is charged as a new one.
+  // A run is charged once, on its first day. Later days carry the signed token instead. A token is also checked against the log: calls logged since the run began that the token does not count (a
+  // day whose answer never reached the browser after a reload, or the token used again after a newer one was issued) are taken off the run's days, one day each, and the run goes on without a
+  // second charge; once that reaches the day cap the token is refused and the run is charged as a new one (lib/ai-day-run.ts runFromLog).
   const startedAt = Date.now();
   let run = checkRunToken(typeof body.runToken === "string" ? body.runToken : null, user.id, programId);
   if (run.ok) {
@@ -84,7 +85,7 @@ export async function POST(request: Request) {
       // A day that came back cut off was never built, so it is not a day under this token.
       .neq("status", "truncated")
       .gte("created_at", new Date(run.issuedAt).toISOString());
-    if (runTokenIsStale(count ?? 0, run.calls)) run = { ok: false };
+    run = runFromLog(run, count ?? 0);
   }
   if (!run.ok) {
     const canRun = await canRunAiAction(supabase, user.id, "program_generation");

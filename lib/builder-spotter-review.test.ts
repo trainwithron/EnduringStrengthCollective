@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { checkRunToken, issueRunToken, runTokenIsStale } from "@/lib/ai-day-run";
+import { checkRunToken, issueRunToken, runFromLog, MAX_DAYS_PER_RUN } from "@/lib/ai-day-run";
 import { detectBiomechRedundancy, isSingleJoint } from "@/lib/programming-spotter";
 
 // The Assistant's review of 6fcc3819 (spotter-builder cross-check).
@@ -15,17 +15,17 @@ describe("MEDIUM: a day written twice (the one retry) is still one run", () => {
     const day1 = issueRunToken("coach", "prog", 1, now, now, 0 + 2);
     const run = checkRunToken(day1, "coach", "prog", now + 20_000);
     expect(run).toEqual({ ok: true, days: 1, calls: 2, issuedAt: now });
-    // day 2: the log shows 2 calls since the run began -> not stale, so no new charge and no second free-tier use
-    expect(runTokenIsStale(2, run.ok ? run.calls : 0)).toBe(false);
-    // the old count (days) would have called it stale
-    expect(runTokenIsStale(2, 1)).toBe(true);
+    // day 2: the log shows 2 calls since the run began -> the token counts them all, so the run is as the token has it: no new charge, no second free-tier use, no day taken off
+    expect(runFromLog(run, 2)).toEqual(run);
     // day 2 makes one call: its token carries 3
     const day2 = issueRunToken("coach", "prog", 2, now + 40_000, now, (run.ok ? run.calls : 0) + 1);
     expect(checkRunToken(day2, "coach", "prog", now + 41_000)).toEqual({ ok: true, days: 2, calls: 3, issuedAt: now });
   });
-  it("an old token reused after a newer one is still stale (more calls logged than it carries)", () => {
+  it("an old token reused after a newer one gains nothing: the calls logged since (more than it carries) come off its days (lib/resume-run-count.test.ts)", () => {
     const old = checkRunToken(issueRunToken("coach", "prog", 1, now, now, 1), "coach", "prog", now + 1000);
-    expect(runTokenIsStale(3, old.ok ? old.calls : 0)).toBe(true);
+    expect(runFromLog(old, 3)).toEqual({ ok: true, days: 3, calls: 3, issuedAt: now });
+    // and at the day cap it is refused, so the next day is a new run, charged
+    expect(runFromLog(old, 1 + MAX_DAYS_PER_RUN - 1)).toEqual({ ok: false });
   });
   it("a token from before this change (no call count) reads its days as its calls; days stay the run's cap", () => {
     // signed the way an older deploy signed it: the same secret, a body with no c
@@ -36,7 +36,7 @@ describe("MEDIUM: a day written twice (the one retry) is still one run", () => {
   });
   it("the route counts the calls that came back, checks them, and carries them on the next token; a new run still pays once", () => {
     const route = read("app/api/ai/build-day/route.ts");
-    expect(route).toContain("if (runTokenIsStale(count ?? 0, run.calls)) run = { ok: false };");
+    expect(route).toContain("run = runFromLog(run, count ?? 0);");
     expect(route).toMatch(/ {4}calls\+\+;\n(?: {4}\/\/.*\n)? {4}const parsed = parseDayAnswer\(/);
     expect(route).toContain("run.ok ? run.issuedAt : startedAt, (run.ok ? run.calls : 0) + calls),");
     // the allowance check is only for a new run; so is the free-tier use, taken right before the AI work and given back when the day is not written (review of bf338e1a)

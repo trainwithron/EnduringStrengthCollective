@@ -42,12 +42,19 @@ export function issueRunToken(userId: string, programId: string, days: number, n
   return `${body}.${sign(body)}`;
 }
 
-// A token is good for the AI calls it says were made under it. If the log shows MORE calls than that (the same token used again after a newer one was issued), it is stale and the run is charged again.
-export function runTokenIsStale(callsLoggedSinceIssued: number, callsOnToken: number): boolean {
-  return callsLoggedSinceIssued > callsOnToken;
-}
-
 export type RunCheck = { ok: true; days: number; calls: number; issuedAt: number } | { ok: false };
+
+// The run as the usage log has it. A token counts the AI calls made under it, and the log can show MORE: a day whose answer never reached the browser (the page was reloaded while the day was being
+// built: the server finished it and logged its calls, and Resume sends the token from the day before), or the same token used again after a newer one was issued. Before, either one made the token
+// stale and the next day was charged as a new run, so one interrupted build cost the coach two (Dec 6). Now the run goes on, and every logged call the token does not count is taken off the run's
+// days as one whole day (a day that is written logs at least one call, so the days are never under-counted). An old token used again, a second tab or a reload on purpose therefore still builds
+// at most MAX_DAYS_PER_RUN days on one charge: at the cap the token is refused and the next day is a new run, charged. The token's start time is kept, so the two hours are not made longer.
+export function runFromLog(run: RunCheck, callsLoggedSinceIssued: number): RunCheck {
+  if (!run.ok) return run;
+  const missed = Math.max(0, callsLoggedSinceIssued - run.calls);
+  if (run.days + missed >= MAX_DAYS_PER_RUN) return { ok: false };
+  return { ok: true, days: run.days + missed, calls: run.calls + missed, issuedAt: run.issuedAt };
+}
 
 export function checkRunToken(token: string | null | undefined, userId: string, programId: string, now = Date.now()): RunCheck {
   if (!token || typeof token !== "string") return { ok: false };
