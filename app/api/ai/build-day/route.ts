@@ -25,7 +25,10 @@ import { clientProfileLine, DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NO
 import { FOLLOWED_PROGRAM_MESSAGE, readProgramIsFollowed } from "@/lib/ai-live-program";
 import { dayNotes, keptLine, repairNote, takeRetry, type DayLookups } from "@/lib/builder-spotter";
 import type { SpotterCategory, SpotterTier } from "@/lib/programming-spotter";
-import { describeSets, methodGuidance, usesTrainingMax } from "@/lib/program-methods";
+import { describeSets, methodGuidance, methodKeys, usesTrainingMax } from "@/lib/program-methods";
+import { loadProgramMethodRequest, methodWordsFor } from "@/lib/program-method-memory";
+import { setTypeForTargetReps } from "@/lib/set-types";
+import { CLIENT_READ_FAILED_MESSAGE, resolveProgramClient } from "@/lib/program-client";
 
 // ONE workout per call (about 10 to 20 seconds), so a long program is many short calls and none of them can hit a time limit.
 export const maxDuration = 60;
@@ -55,7 +58,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Missing or invalid program, week or day." }, { status: 400 });
   }
 
-  const { data: program } = await supabase.from("programs").select("id, group_id, athlete_id, name, training_days").eq("id", programId).maybeSingle();
+  const { data: program } = await supabase.from("programs").select("id, group_id, athlete_id, for_client_id, name, training_days").eq("id", programId).maybeSingle();
   if (!program) return NextResponse.json({ error: "Program not found." }, { status: 404 });
   const groupId = program.group_id as string;
   const { data: membership } = await supabase.from("group_memberships").select("role").eq("group_id", groupId).eq("profile_id", user.id).maybeSingle();
@@ -105,7 +108,13 @@ export async function POST(request: Request) {
       week: w.week_number,
       day: w.day_index,
       title: w.title,
-      exercises: exs.map((e) => `${e.exercise_name} ${(e.group_workout_exercise_sets ?? []).length || ""}${(e.group_workout_exercise_sets ?? [])[0]?.target_reps ? "x" + (e.group_workout_exercise_sets ?? [])[0].target_reps : ""}`.trim()),
+      // each set's reps and percent when they differ (a wave: "5 @58.5%, 5 @67.5%, 5+ @76.5%"), never "sets x the first set's reps" (workflow audit, Dec 6)
+      exercises: exs.map((e) => {
+        const sets = ((e.group_workout_exercise_sets ?? []) as any[]).slice().sort((a, b) => (a.set_order ?? 0) - (b.set_order ?? 0));
+        const differ = sets.some((s) => s.target_reps !== sets[0].target_reps || s.target_pct_max !== sets[0].target_pct_max);
+        if (differ) return `${e.exercise_name} ${describeSets(sets.map((s) => ({ reps: (s.target_reps as string | null) ?? null, pctMax: s.target_pct_max == null ? null : Number(s.target_pct_max) })))}`;
+        return `${e.exercise_name} ${sets.length || ""}${sets[0]?.target_reps ? "x" + sets[0].target_reps : ""}`.trim();
+      }),
     };
     if (!(w.week_number === week && w.day_index === day)) {
       for (const e of exs) {
@@ -179,11 +188,15 @@ export async function POST(request: Request) {
   let youthBlock: string | null = null;
   let youthUnknownAge = false;
   let clientLine: string | null = null;
-  const athleteId = program.athlete_id as string | null;
+  // The client: the program's own (athlete_id), or the client it was started for from their page (for_client_id) while this coach coaches them, read in the group where they are coached (workflow audit, Dec 6).
+  const client = await resolveProgramClient(supabase, program as { group_id: string; athlete_id: string | null; for_client_id: string | null }, user.id);
+  if (client === "error") return NextResponse.json({ error: CLIENT_READ_FAILED_MESSAGE }, { status: 503 });
+  const athleteId = client?.clientId ?? null;
+  const clientGroupId = client?.groupId ?? groupId;
   if (athleteId) {
     const [parQ, { data: noteRow }] = await Promise.all([
       readHealthAnswers(supabase, athleteId),
-      supabase.from("athlete_notes").select("body").eq("athlete_id", athleteId).eq("group_id", groupId).maybeSingle(),
+      supabase.from("athlete_notes").select("body").eq("athlete_id", athleteId).eq("group_id", clientGroupId).maybeSingle(),
     ]);
     // A screening that could not be read is not "no concern": nothing is generated.
     if (parQ.kind === "error") return NextResponse.json({ error: HEALTH_READ_FAILED_MESSAGE }, { status: 503 });
@@ -197,7 +210,7 @@ export async function POST(request: Request) {
     if (ageStatus !== "adult") youthBlock = YOUTH_PROMPT_BLOCK;
     if (ageStatus === "unknown") youthUnknownAge = true;
     // The client's training level for the day (a beginner gets stable, low-skill lifts). Never their age or date of birth (the privacy notice). A failed read just leaves the line out.
-    const { data: seatRow } = await supabase.from("group_memberships").select("training_level").eq("profile_id", athleteId).eq("group_id", groupId).maybeSingle();
+    const { data: seatRow } = await supabase.from("group_memberships").select("training_level").eq("profile_id", athleteId).eq("group_id", clientGroupId).maybeSingle();
     clientLine = clientProfileLine((seatRow as { training_level?: string | null } | null)?.training_level);
   }
 
@@ -208,7 +221,7 @@ export async function POST(request: Request) {
   const taughtRules = await loadApplicableRules(supabase, user.id, athleteId);
   const taught = learnedBlock(linesFor(taughtRules));
   // The client's own notes for the AI, then what they said about the plan on their goal sheet (lib/client-plan-context.ts).
-  const notes = [await loadNotesBlock(supabase, user.id, athleteId), await loadClientPlanBlock(supabase, athleteId, groupId)].filter(Boolean).join("\n\n") || null;
+  const notes = [await loadNotesBlock(supabase, user.id, athleteId), await loadClientPlanBlock(supabase, athleteId, clientGroupId)].filter(Boolean).join("\n\n") || null;
   const referenceId = typeof body.referenceClientId === "string" && /^[0-9a-f-]{36}$/i.test(body.referenceClientId) ? body.referenceClientId : null;
   const reference = await loadReferenceBlock(supabase, user.id, referenceId, groupId);
   const [{ data: libraryRows }, { data: aliasRows }, { data: dismissalRows }] = await Promise.all([
@@ -246,9 +259,11 @@ export async function POST(request: Request) {
   const libraryNames = libraryItems.map((i) => i.name);
   const aliases = (aliasRows ?? []).map((a: any) => ({ rawName: a.raw_name as string, exerciseName: a.exercise_name as string }));
   const allowRepeat = allowsRepeats(sayings);
-  // The real structure of a training method the coach named (lib/program-methods.ts), so each week is that week of the method (AI audit, Dec 5: a 5/3/1 week 2 came back as 3x6).
-  const methodBlock = methodGuidance(sayings);
-  const trainingMaxMethod = usesTrainingMax(sayings);
+  // The real structure of a training method the coach named (lib/program-methods.ts), so each week is that week of the method (AI audit, Dec 5: a 5/3/1 week 2 came back as 3x6). A request
+  // that names none ("make it 8 weeks") goes on with the method of this program's own earlier build request: its guidance, training-max percents and wave RPE rule (workflow audit, Dec 6).
+  const methodWords = methodWordsFor(sayings, methodKeys(sayings).length > 0 ? null : await loadProgramMethodRequest(supabase, user.id, programId));
+  const methodBlock = methodGuidance(methodWords);
+  const trainingMaxMethod = usesTrainingMax(methodWords);
 
   // The AI calls this request made that the usage log counts (it leaves out errors and cut-off answers): carried on the run token, so a retried day is not "another run".
   let calls = 0;
@@ -272,7 +287,8 @@ export async function POST(request: Request) {
     sent++;
     // the call came back (logged "ok"), whatever is done with its answer
     calls++;
-    const parsed = parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod }); // a training-max method's percents become one-rep-max percents in code (Commander, Dec 5)
+    // a training-max method's percents become one-rep-max percents in code (Commander, Dec 5); a youth build keeps the wave's RPE, for the youth clamp (review, Dec 6)
+    const parsed = parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod, youth: youthBlock !== null });
     if (!parsed) return null;
     // An exercise the coach named stays exactly as named (the library never renames it); only the ones the AI chose are snapped to the library, and only on a confident match.
     const snapped = parsed.exercises
@@ -412,6 +428,8 @@ export async function POST(request: Request) {
         set_order: setOrder,
         // each set's own reps and percent when the AI wrote a set plan, else the row's; a percent only when no fixed weight was given
         target_reps: r.setPlan?.[setOrder]?.reps ?? r.reps,
+        // a "5+" set is saved as an AMRAP set (lib/set-types.ts setTypeForTargetReps)
+        set_type: setTypeForTargetReps(r.setPlan?.[setOrder]?.reps ?? r.reps),
         target_weight: r.weight,
         target_pct_max: r.weight == null ? (r.setPlan?.[setOrder]?.pctMax ?? r.pctMax ?? null) : null,
         target_rpe: r.rpe,

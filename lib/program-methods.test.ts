@@ -93,7 +93,7 @@ describe("the prompts", () => {
     expect(buildProgramSystemPrompt(false)).toContain(PROGRAM_QUALITY_RULES);
     expect(buildDaySystemPrompt({ youthBlock: null, hasInjury: false })).toContain(PROGRAM_QUALITY_RULES);
     expect(read("app/api/ai/generate-program/route.ts")).toContain("const methodText = methodGuidance(prompt);");
-    expect(read("app/api/ai/build-day/route.ts")).toContain("const methodBlock = methodGuidance(sayings);");
+    expect(read("app/api/ai/build-day/route.ts")).toContain("const methodBlock = methodGuidance(methodWords);");
     const text = buildDayUserText({ slot: { week: 2, day: 1 }, instruction: "5/3/1", corrections: [], built: [], fixing: null, youthBlock: null, injuryContext: null, libraryText: "", methodBlock: "METHOD", progressFrom: "Week 1, Day 1" });
     expect(text.indexOf("METHOD")).toBeLessThan(text.indexOf("Progress this day"));
   });
@@ -188,8 +188,8 @@ describe("training-max percents are converted to the one-rep max in code", () =>
     const noBasis = parseDayAnswer(JSON.stringify({ title: "Squat", exercises: [{ exerciseName: "Barbell Back Squat", sets: 3, reps: "5", setPlan: wave.slice(0, 3), rpe: 8, rest: "180" }] }), "Day 1", (t) => t, { trainingMaxMethod: true });
     expect(noBasis?.exercises[0].setPlan?.map((x) => x.pctMax)).toEqual([58.5, 67.5, 76.5]);
     const route = read("app/api/ai/build-day/route.ts");
-    expect(route).toContain("const trainingMaxMethod = usesTrainingMax(sayings);");
-    expect(route).toContain("parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod });");
+    expect(route).toContain("const trainingMaxMethod = usesTrainingMax(methodWords);");
+    expect(route).toContain("parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod, youth: youthBlock !== null });");
     expect(route).toContain("target_pct_max: r.weight == null ? (r.setPlan?.[setOrder]?.pctMax ?? r.pctMax ?? null) : null,");
   });
   it("both prompts ask for the method's own percents and their basis, never a converted number", () => {

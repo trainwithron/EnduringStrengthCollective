@@ -410,6 +410,7 @@ async function CoachProgramBuilder({
           />
         }
         athleteId={data.athleteId}
+        forClient={assignTo ? { id: assignTo.id, groupId: assignTo.groupId } : null}
         canAddSlot={data.canAddSlot}
         openSlotOnFirstDay={data.canAddSlot && addSlot}
         startedAsTemplate={(templateMark as { is_template?: boolean | null } | null)?.is_template === true}

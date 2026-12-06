@@ -15,6 +15,13 @@ export function asSetType(value: unknown): SetType {
   return (SET_TYPES as readonly string[]).includes(value as string) ? (value as SetType) : "working";
 }
 
+// The kind of set a programmed target is, from its reps: "5+" or "AMRAP" (one value, not a list of sets) is an as-many-as-possible set, anything else a working set. The AI builders save
+// their plus sets this way (Commander, Dec 6: a 5/3/1 "5+" was saved as a working set), so the client's workout labels it AMRAP and the progressions judge that set.
+export function setTypeForTargetReps(reps: string | null | undefined): "amrap" | "working" {
+  const t = (reps ?? "").trim();
+  return /^\d+(?:\s*-\s*\d+)?\s*\+$/.test(t) || /^amrap$/i.test(t) ? "amrap" : "working";
+}
+
 // The sets that count toward progression, records and training maxes.
 export const COUNTED_SET_TYPES: readonly SetType[] = ["working", "amrap", "backoff"];
 

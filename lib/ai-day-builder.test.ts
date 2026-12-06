@@ -26,11 +26,16 @@ describe("The builder chat (the AI Program Builder since Nov 24)", () => {
     expect(box).toContain("await show(result.workoutId);");
     expect(box).toContain("if (pauseRequested.current)");
     expect(box).toContain("queue.current.shift();");
-    // pausing never removes anything: the only delete is "rebuild", after its Do it, and never on a program clients are training on
-    expect(box.split(".delete(")).toHaveLength(2);
-    const del = box.indexOf(".delete(");
+    // pausing never removes anything: the only deletes are "rebuild", after its Do it, and the run's own day a reload left partly saved (Commander, Dec 6: takeExistingDay), each
+    // never on a program clients are training on
+    expect(box.split(".delete(")).toHaveLength(3);
+    const del = box.indexOf(".delete(", box.indexOf("async function goFromPlan("));
     expect(del).toBeGreaterThan(box.indexOf("if (!msg.rebuild) {"));
     expect(del).toBeGreaterThan(box.indexOf("if (await readProgramIsFollowed(createBrowserClient(), programId)) {"));
+    const own = box.indexOf(".delete(", box.indexOf("async function takeExistingDay("));
+    expect(own).toBeLessThan(box.indexOf("async function goFromPlan("));
+    expect(own).toBeGreaterThan(box.indexOf('if (action === "rebuild" && day) {'));
+    expect(own).toBeGreaterThan(box.indexOf("if (await readProgramIsFollowed(supabase, programId)) return false;"));
     expect(box.indexOf("if (!msg.rebuild) {")).toBeGreaterThan(box.indexOf("async function goFromPlan("));
   });
   it("a correction is sent with every later day and fixes only the day it points at", () => {

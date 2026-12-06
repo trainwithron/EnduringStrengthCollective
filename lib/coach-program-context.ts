@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { buildProgrammingProfile } from "@/lib/builder-context";
+import { planRepsSummary } from "@/lib/program-methods";
 
 // What the app knows about how a coach programs, for the conversation: the shape of their sessions (the same profile the builder gets: exercise names, sets and reps only), the names of
 // their latest SHARED programs (never one made for a client), and the standing preferences they already have. Only the coach's own rows, through the coach's own session.
@@ -15,7 +16,7 @@ export async function loadProgrammingContext(supabase: SupabaseClient, coachId: 
   const { data: workouts } = ids.length
     ? await supabase
         .from("workouts")
-        .select("group_workout_exercises ( exercise_name, exercise_order, group_workout_exercise_sets ( target_reps ) )")
+        .select("group_workout_exercises ( exercise_name, exercise_order, group_workout_exercise_sets ( set_order, target_reps ) )")
         .in("program_id", ids)
         .eq("week_number", 1)
     : { data: [] as any[] };
@@ -25,7 +26,11 @@ export async function loadProgrammingContext(supabase: SupabaseClient, coachId: 
     exercises: ((w.group_workout_exercises ?? []) as any[])
       .slice()
       .sort((a, b) => a.exercise_order - b.exercise_order)
-      .map((e) => ({ name: e.exercise_name as string, sets: (e.group_workout_exercise_sets ?? []).length, reps: (e.group_workout_exercise_sets ?? [])[0]?.target_reps ?? null })),
+      // each set's reps in order when they differ ("5, 5, 5+"), not only the first set's (workflow audit, Dec 6)
+      .map((e) => {
+        const sets = ((e.group_workout_exercise_sets ?? []) as { set_order: number | null; target_reps: string | null }[]).slice().sort((a, b) => (a.set_order ?? 0) - (b.set_order ?? 0));
+        return { name: e.exercise_name as string, sets: sets.length, reps: planRepsSummary(sets.map((s) => ({ reps: s.target_reps, pctMax: null }))) };
+      }),
   }));
   return {
     profile: buildProgrammingProfile(sessions, (name) => patternByName.get(name) ?? null),

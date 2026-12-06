@@ -5,6 +5,7 @@ import type { GzclpProgressionRule } from "@/lib/gzclp-generator";
 import { normalizeName } from "@/lib/exercise-matching";
 import { detectTrainingIntent } from "@/lib/training-intent";
 import { bestEffort } from "@/lib/saved";
+import { setTypeForTargetReps } from "@/lib/set-types";
 
 // Writing an import to the database (components/coach/desktop/import-wizard.tsx, after the review). It makes a new program, or, when the import was started inside a program's builder and that
 // program has no days yet, fills THAT program (Ron, Oct 27: "whenever you import a program, it should only import one, so there's not an empty one left behind"; "Build program" makes the empty
@@ -198,6 +199,8 @@ export async function writeImportedProgram(supabase: SupabaseClient, input: Writ
           set_order: setOrder,
           // an AI row's own reps and percent for this set when its sets differ, else the exercise's (lib/program-methods.ts)
           target_reps: ex.setPlan?.[setOrder]?.reps ?? ex.reps,
+          // a "5+" set the AI wrote is saved as an AMRAP set (lib/set-types.ts setTypeForTargetReps); other imports keep the default
+          ...(input.isAiSourced ? { set_type: setTypeForTargetReps(ex.setPlan?.[setOrder]?.reps ?? ex.reps) } : {}),
           target_weight: ex.weight,
           target_pct_max: ex.weight == null ? (ex.setPlan?.[setOrder]?.pctMax ?? ex.pctMax ?? null) : null,
           target_rpe: ex.rpe,

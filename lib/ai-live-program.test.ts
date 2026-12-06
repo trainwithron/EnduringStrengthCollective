@@ -87,7 +87,11 @@ describe("the AI does not change a program clients are following", () => {
     expect(chat).toContain("(data.error as string | undefined) ?? COULDNT");
     const check = chat.indexOf("if (await readProgramIsFollowed(createBrowserClient(), programId)) {");
     expect(check).toBeGreaterThan(-1);
-    expect(check).toBeLessThan(chat.indexOf(".delete("));
+    expect(check).toBeLessThan(chat.indexOf(".delete(", chat.indexOf("async function goFromPlan(")));
+    // the run's own partly saved day (cleared to build again after a reload, Commander Dec 6) checks the same rule first
+    const own = chat.slice(chat.indexOf("async function takeExistingDay("), chat.indexOf("// A run from the coach's words"));
+    expect(own.indexOf("if (await readProgramIsFollowed(supabase, programId)) return false;")).toBeGreaterThan(-1);
+    expect(own.indexOf("if (await readProgramIsFollowed(supabase, programId)) return false;")).toBeLessThan(own.indexOf(".delete("));
     expect(chat.slice(check, check + 160)).toContain("say(FOLLOWED_PROGRAM_MESSAGE, \"error\");\n          return;");
   });
 });

@@ -1,6 +1,7 @@
 import { clampYouthRows } from "@/lib/youth-block";
 import { cleanExerciseName, exerciseNameProblem } from "@/lib/exercise-name-guard";
 import { trackedFieldsAfterRename } from "@/lib/exercise-fields";
+import { describeSets as describeSetPlan } from "@/lib/program-methods";
 
 // The AI Program Builder changing days that are already built (Ron, Oct 26: "the workout was a little short, so I want to add XYZ and then the reps were too high on these two exercises, so drop
 // them down to 8. Going forwards, from week 2 on out"). The coach's words name the weeks; the AI names the changes (add, remove, change sets/reps/weight/RPE, swap); the app works out exactly which
@@ -134,6 +135,8 @@ export interface PlanSet {
   reps: string | null;
   weight: number | null;
   rpe: number | null;
+  // the set's percent of max (a wave's sets differ by it)
+  pctMax?: number | null;
 }
 export interface PlanExercise {
   id: string;
@@ -154,7 +157,7 @@ export interface PlanDay {
 export type DayOp =
   | { op: "add"; name: string; sets: number; reps: string | null; weight: number | null; rpe: number | null; position: "start" | "end" | { afterId: string } }
   | { op: "remove"; exerciseId: string; name: string }
-  | { op: "change"; exerciseId: string; name: string; sets: number | null; reps: string | null; weight: number | null; rpe: number | null; before: { sets: number; reps: string | null; weight: number | null; rpe: number | null } }
+  | { op: "change"; exerciseId: string; name: string; sets: number | null; reps: string | null; weight: number | null; rpe: number | null; before: { sets: number; reps: string | null; weight: number | null; rpe: number | null; text?: string } }
   | { op: "swap"; exerciseId: string; name: string; newName: string };
 
 export interface PlannedDay {
@@ -168,6 +171,8 @@ export interface WeekEditPlan {
   days: PlannedDay[];
   skipped: string[];
   flags: string[];
+  // rows whose sets differ, left as they are (one line per exercise)
+  leftAlone: string[];
 }
 
 // "Goblet squats" finds "Goblet Squat"; a shorter name finds the one exercise in the day that contains it ("rows" -> "Seated Cable Row" when it is the only row). Two candidates: nothing is guessed.
@@ -196,10 +201,30 @@ export function findExercise(exercises: PlanExercise[], name: string): PlanExerc
 const describeSets = (sets: number, reps: string | null, weight: number | null, rpe: number | null) =>
   `${sets}${reps ? `x${reps}` : " sets"}${weight != null ? ` @ ${weight}` : ""}${rpe != null ? ` RPE ${rpe}` : ""}`;
 
-export function planWeekEdits(input: { changes: AiChange[]; days: PlanDay[]; weeks: number[]; youth: boolean; cleanName?: (name: string) => string }): WeekEditPlan {
+// A row whose sets are not all the same (a wave's 5, 5, 5+ at rising percents, a top set and back-offs): read set by set, never as "sets x the first set's reps", and a change that would
+// make every set the same is not made unless the coach says so (workflow audit, Dec 6: "make week 2 squats 8 reps" turned 5/5/5+ and 5x10 into eight sets of 8 at the old percents).
+export function setsDiffer(sets: PlanSet[]): boolean {
+  const first = sets[0];
+  return !!first && sets.some((s) => s.reps !== first.reps || (s.pctMax ?? null) !== (first.pctMax ?? null) || s.weight !== first.weight);
+}
+export function exerciseSetsText(sets: PlanSet[]): string {
+  const first = sets[0];
+  if (!setsDiffer(sets)) return describeSets(sets.length, first?.reps ?? null, first?.weight ?? null, first?.rpe ?? null);
+  return `${describeSetPlan(sets.map((s) => ({ reps: s.reps, pctMax: s.pctMax ?? null })))}${first?.rpe != null && sets.every((s) => s.rpe === first.rpe) ? ` RPE ${first.rpe}` : ""}`;
+}
+// The coach said to make every set of it the same ("all sets", "every set", "straight sets").
+export function namesEverySet(text: string): boolean {
+  return /\b(?:all|every|each)\s+(?:of\s+(?:the|its|their|his|her)\s+)?(?:\w+\s+)?sets?\b|\bstraight\s+sets\b/i.test(text);
+}
+export const differentSetsLine = (name: string) => `${name} has different sets, so I left it. Tell me which sets to change`;
+
+// `instruction`: the coach's words (with corrections), which decide whether a row whose sets differ may be made all the same.
+export function planWeekEdits(input: { changes: AiChange[]; days: PlanDay[]; weeks: number[]; youth: boolean; cleanName?: (name: string) => string; instruction?: string }): WeekEditPlan {
+  const everySet = namesEverySet(input.instruction ?? "");
   const clean = input.cleanName ?? ((n: string) => cleanExerciseName(n));
   const weekSet = new Set(input.weeks);
   const skipped: string[] = [];
+  const leftAlone = new Set<string>();
   const flags = new Set<string>();
   const out: PlannedDay[] = [];
   const target = input.days.filter((d) => weekSet.has(d.week) && d.exercises.length > 0).sort((a, b) => a.week - b.week || a.day - b.day);
@@ -236,6 +261,11 @@ export function planWeekEdits(input: { changes: AiChange[]; days: PlanDay[]; wee
         if (!newName || exerciseNameProblem(newName)) continue;
         ops.push({ op: "swap", exerciseId: ex.id, name: ex.name, newName });
       } else {
+        // A row whose sets differ is left as it is unless the coach said to make every set the same: one line says so.
+        if (setsDiffer(ex.sets) && !everySet) {
+          leftAlone.add(differentSetsLine(ex.name));
+          continue;
+        }
         const first = ex.sets[0];
         ops.push({
           op: "change",
@@ -245,7 +275,7 @@ export function planWeekEdits(input: { changes: AiChange[]; days: PlanDay[]; wee
           reps: c.reps ?? null,
           weight: c.weight ?? null,
           rpe: c.rpe ?? null,
-          before: { sets: ex.sets.length, reps: first?.reps ?? null, weight: first?.weight ?? null, rpe: first?.rpe ?? null },
+          before: { sets: ex.sets.length, reps: first?.reps ?? null, weight: first?.weight ?? null, rpe: first?.rpe ?? null, ...(setsDiffer(ex.sets) ? { text: exerciseSetsText(ex.sets) } : {}) },
         });
       }
     }
@@ -257,13 +287,15 @@ export function planWeekEdits(input: { changes: AiChange[]; days: PlanDay[]; wee
       for (const o of ops) {
         if (o.op !== "add" && o.op !== "change") continue;
         o.rpe = clamped.rows[i].rpe;
+        // a plus set the clamp made a fixed number (no sets to failure for a youth)
+        o.reps = clamped.rows[i].reps;
         i++;
       }
       for (const f of clamped.flags) flags.add(f);
     }
     if (ops.length > 0) out.push({ workoutId: d.workoutId, week: d.week, day: d.day, ops });
   }
-  return { days: out, skipped, flags: [...flags] };
+  return { days: out, skipped, flags: [...flags], leftAlone: [...leftAlone] };
 }
 
 export function describeOp(o: DayOp): string {
@@ -275,7 +307,7 @@ export function describeOp(o: DayOp): string {
   if (o.op === "swap") return `swap ${o.name} for ${o.newName}`;
   const b = o.before;
   const after = { sets: o.sets ?? b.sets, reps: o.reps ?? b.reps, weight: o.weight ?? b.weight, rpe: o.rpe ?? b.rpe };
-  return `${o.name} ${describeSets(b.sets, b.reps, b.weight, b.rpe)} -> ${describeSets(after.sets, after.reps, after.weight, after.rpe)}`;
+  return `${o.name} ${b.text ?? describeSets(b.sets, b.reps, b.weight, b.rpe)} -> ${describeSets(after.sets, after.reps, after.weight, after.rpe)}`;
 }
 
 // The preview: one line per day, with the same day in neighbouring weeks said once ("Weeks 2-6, Day 1: add Farmer Carry 3x40 yd at the end; Goblet Squat 3x10 -> 3x8").
@@ -495,7 +527,7 @@ export function editUserText(input: { instruction: string; corrections: string[]
     const ex = d.exercises
       .slice()
       .sort((a, b) => a.order - b.order)
-      .map((e) => `${e.name} ${describeSets(e.sets.length, e.sets[0]?.reps ?? null, e.sets[0]?.weight ?? null, e.sets[0]?.rpe ?? null)}`);
+      .map((e) => `${e.name} ${exerciseSetsText(e.sets)}`);
     lines.push(`Day ${d.day}: ${ex.join("; ")}`);
   }
   return [

@@ -34,7 +34,7 @@ describe("health answers are read through the database's door", () => {
       expect(code.indexOf('parQ.kind === "error"'), f).toBeLessThan(code.indexOf("callClaude("));
     }
     expect(src("app/api/account/export/route.ts")).toContain('ownAnswers?.kind === "error"');
-    expect(src("components/coach/desktop/program-assign-panel.tsx")).toContain("screening.failed");
+    expect(src("lib/assign-notice-load.ts")).toContain("screening.failed");
     expect(src("components/coach/desktop/import-wizard.tsx")).toContain('parQ.kind === "error" ||');
     const page = src("app/(coach)/groups/[groupId]/athletes/[athleteId]/page.tsx");
     expect(page).toContain('const answersFailed = health.kind === "error";');

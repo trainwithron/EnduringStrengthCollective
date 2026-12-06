@@ -9,39 +9,68 @@ export interface BuildRequest {
   finishWeek: boolean;
 }
 
-const WORDS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fourteen: 14, sixteen: 16, eighteen: 18, twenty: 20, twentyfour: 24 };
+const WORDS: Record<string, number> = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
+  thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20,
+};
 
 function numberFrom(token: string): number | null {
   const t = token.toLowerCase().replace(/[\s-]+/g, "");
   if (/^\d+$/.test(t)) return Number(t);
+  // "twenty-one" to "twenty-four" (review, Dec 6: "twenty-one weeks" was read as 1 week)
+  const tens = /^twenty(one|two|three|four)$/.exec(t);
+  if (tens) return 20 + WORDS[tens[1]];
   return WORDS[t] ?? null;
+}
+
+// ---- the program's length ----
+// Ron, Dec 6: it asked "How many weeks?" when the request already said. Read: "4 weeks", "a 4-week cycle", "12 wk", number words ("sixteen weeks", "twenty-one weeks"), months
+// (4 weeks a month) and a length in days ("a 28-day program", "30 day challenge"); never "3 days a week".
+// Review, Dec 6: a figure that is the client's history is not the program's length ("he has been lifting for 6 months", "ACL surgery 3 months ago", "6 months postpartum", "two years
+// of training"). So no figure counts when ago, old, post-op, postpartum, pregnant or "of lifting / experience" follows it ("of training" too, unless the figure opens its phrase), or
+// "has been ... for", "lifting for", "trained for", "for the last" or "past" comes before it. Months count only as a length: next to a length word (program, plan, block, cycle, phase,
+// challenge, "long"), after "for", "for the next", "over", "next", "make it" or "lasting", or standing alone in their phrase ("5/3/1, two months, 3 days a week"); days only next to a
+// length word. Weeks are read as before ("the meet is 8 weeks out" is the program's length).
+const LENGTH_WORD = "(\\d{1,2}|twenty(?:[\\s-]?(?:one|two|three|four))?|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|eleven|twelve|one|two|three|four|five|six|seven|eight|nine|ten)";
+// never the tail of a longer number word ("twenty-five": not "five") or of a word ("someone")
+const NOT_A_TAIL = "(?<!(?:twenty|thirty|forty|fifty|sixty)[\\s-]?)(?<![a-z])";
+const HISTORY_AFTER = /^[\s-]*(?:ago|old|post\b|post[\s-]?(?:op|surgery|partum)|postpartum|pregnant|of\s+(?:lifting|experience|training\s+experience|being|working\s+out))/;
+// "of training" is history ("6 months of training under his belt") unless the figure opens its phrase or follows a length word ("a month of training, 3 days a week")
+const TRAINING_AFTER = /^[\s-]*of\s+training\b/;
+// "has been ... for", "for the last", "past", and a past or ongoing activity before "for" ("lifting for 6 months", "trained for 3 months")
+const HISTORY_BEFORE = /\b(?:has|have|had|was|were|'s|'ve)\s+been\b[^.,;:!?]*$|\b(?:for\s+the\s+)?(?:last|past|previous)\s+$|\b(?:trained|lifted|lifting|ran|running|played|playing|worked|done|did|injured|off)\b[^.,;:!?]{0,20}\bfor\s+$/;
+const LENGTH_NEXT = /^[\s-]*(?:long\b|(?:[a-z]+[\s-]+){0,2}(?:program|programme|plan|block|cycle|mesocycle|phase|challenge)\b)/;
+const LENGTH_BEFORE = /\b(?:for\s+the\s+next|for|over(?:\s+the\s+next)?|next|make\s+it|lasting)\s+$/;
+const ALONE_BEFORE = /(?:^|[.,;:!?(])\s*(?:(?:a|an|about|around|roughly)\s+)?$/;
+
+function lengthFrom(t: string): number | null {
+  const opens = (at: number) => ALONE_BEFORE.test(t.slice(Math.max(0, at - 30), at)) || LENGTH_BEFORE.test(t.slice(Math.max(0, at - 30), at));
+  const history = (at: number, end: number) => HISTORY_AFTER.test(t.slice(end)) || (TRAINING_AFTER.test(t.slice(end)) && !opens(at)) || HISTORY_BEFORE.test(t.slice(Math.max(0, at - 60), at));
+  const asLength = (at: number, end: number) => LENGTH_NEXT.test(t.slice(end)) || LENGTH_BEFORE.test(t.slice(Math.max(0, at - 30), at)) || (ALONE_BEFORE.test(t.slice(Math.max(0, at - 30), at)) && /^\s*(?:[.,;:!?)]|of\s+training\b|$)/.test(t.slice(end)));
+  for (const w of t.matchAll(new RegExp(`${NOT_A_TAIL}${LENGTH_WORD}\\s*[- ]?\\s*(?:weeks?|wks?)\\b(?!\\s*(?:a|per|/)\\s*week)`, "g"))) {
+    const n = numberFrom(w[1]);
+    if (n != null && n >= 1 && n <= 24 && !history(w.index ?? 0, (w.index ?? 0) + w[0].length)) return n;
+  }
+  for (const m of t.matchAll(new RegExp(`${NOT_A_TAIL}(?:${LENGTH_WORD}|(a|an))[\\s-]+months?\\b`, "g"))) {
+    const n = m[2] ? 1 : numberFrom(m[1]);
+    const at = m.index ?? 0;
+    const end = at + m[0].length;
+    if (n != null && n >= 1 && n <= 6 && !history(at, end) && asLength(at, end)) return n * 4;
+  }
+  // a length in days is at least two weeks (a "4 day program" is the week's days, read below)
+  for (const d of t.matchAll(/(?<![a-z\d])(\d{2,3})[\s-]*days?\s+(?:[a-z]+\s+){0,2}(?:program|programme|plan|block|cycle|challenge|phase)\b/g)) {
+    const n = Number(d[1]);
+    if (n >= 14 && n <= 168 && !history(d.index ?? 0, (d.index ?? 0) + d[0].length)) return Math.round(n / 7);
+  }
+  return null;
 }
 
 export function parseBuildRequest(textIn: string): BuildRequest {
   // a hyphen or dash typed on a phone or pasted from a document ("8‑week", "8–week") reads as a plain hyphen
   const t = textIn.toLowerCase().replace(/[‐-―−]/g, "-");
   const word = "(\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|twelve)";
-  // The program's length (Ron, Dec 6: it asked "How many weeks?" when the request already said). "4 weeks", "a 4-week cycle", "12 wk"; longer number words ("sixteen weeks",
-  // "twenty-four weeks"); months ("a month", "1-month", "two months", "3 month block": 4 weeks a month); a length in days ("a 28-day program", "30 day challenge"). Never "3 days a week".
-  const lengthWord = "(\\d{1,2}|twenty[\\s-]?four|eleven|fourteen|sixteen|eighteen|twenty|one|two|three|four|five|six|seven|eight|nine|ten|twelve)";
-  let weeks: number | null = null;
-  const w = new RegExp(`${lengthWord}\\s*[- ]?\\s*(?:weeks?|wks?)\\b(?!\\s*(?:a|per|/)\\s*week)`).exec(t);
-  if (w) {
-    const n = numberFrom(w[1]);
-    if (n != null && n >= 1 && n <= 24) weeks = n;
-  }
-  if (weeks == null && /\b(?:a|one|1)[\s-]+month\b/.test(t)) weeks = 4;
-  if (weeks == null) {
-    const m = new RegExp(`(?<![a-z\\d])${lengthWord}[\\s-]+months?\\b`).exec(t);
-    const n = m ? numberFrom(m[1]) : null;
-    if (n != null && n >= 1 && n <= 6) weeks = n * 4;
-  }
-  if (weeks == null) {
-    // a length in days is at least two weeks (a "4 day program" is the week's days, read below)
-    const d = /(?<![a-z\d])(\d{2,3})[\s-]*days?\s+(?:[a-z]+\s+){0,2}(?:program|programme|plan|block|cycle|challenge|phase)\b/.exec(t);
-    const n = d ? Number(d[1]) : null;
-    if (n != null && n >= 14 && n <= 168) weeks = Math.round(n / 7);
-  }
+  // the program's length (lengthFrom above)
+  const weeks = lengthFrom(t);
   let daysPerWeek: number | null = null;
   // A named "N-day split / program / week" is the week's shape and wins over an "N days a week" said about part of it (Ron, Nov 23: "5-day split ... 3 days a week full body ...
   // on the days in between ... core, cardio and mobility" is 5 days, not 3).

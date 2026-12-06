@@ -202,10 +202,13 @@ export function ImportWizard({
   onActivity,
   orgProgram = false,
   openProgram = null,
+  fromProgramId = null,
 }: {
   coachId: string;
   // The program whose builder the import was started in: filled when it has no days yet, instead of making a second program (lib/write-imported-program.ts).
   openProgram?: OpenProgram | null;
+  // The program whose builder the import was started in, days or not: an AI request from a draft started for a client is written for that client (workflow audit, Dec 6).
+  fromProgramId?: string | null;
   groupId: string;
   // Imported from the program library (or from an organization program's builder): the new program is the organization's own (0435), not the group's it is stored in.
   orgProgram?: boolean;
@@ -806,7 +809,7 @@ export function ImportWizard({
       const res = await fetch("/api/ai/generate-program", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ prompt: aiPrompt, groupId, athleteId: athleteId ?? undefined }),
+        body: JSON.stringify({ prompt: aiPrompt, groupId, athleteId: athleteId ?? undefined, programId: fromProgramId ?? undefined }),
       });
       const data = await readAiJson(res);
 

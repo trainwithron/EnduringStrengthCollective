@@ -6,6 +6,7 @@ import { createBrowserClient } from "@/lib/supabase/client";
 import { clearWorkspaceStorage } from "@/lib/workspace-layout";
 import { clearAllNoteDrafts } from "@/lib/note-draft";
 import { clearAllFunLineMemory } from "@/lib/fun-line-memory";
+import { clearAllRunMemory } from "@/lib/builder-chat";
 import { unsubscribeFromPush } from "@/lib/push-client";
 import { purgeOfflinePages } from "@/lib/offline-pages";
 import { SPOT_NEEDS_CACHE_KEY } from "@/lib/spot-needs";
@@ -25,6 +26,8 @@ export function SignOutButton() {
     clearAllNoteDrafts();
     // Nor the lines their share cards showed (they hold their workout numbers).
     clearAllFunLineMemory(window.localStorage);
+    // Nor a paused AI build (its request can name a client's injury, and it holds a run token).
+    clearAllRunMemory(window.localStorage);
     // Nor the workout pages kept for opening with no signal.
     purgeOfflinePages();
     // What needed the coach (Spotlight's dot), kept for a minute per tab: never shown to the next person on a shared phone.

@@ -35,12 +35,13 @@ describe("a coach building their own program is not capped for want of a birthda
     for (const p of ["app/api/ai/build-day/route.ts", "app/api/ai/generate-program/route.ts", "app/api/ai/pick-template/route.ts"]) expect(src(p), p).toContain("effectiveAgeStatus(");
   });
   it("the Assign screen does not claim 'no birthdate' when the read failed", () => {
-    expect(src("components/coach/desktop/program-assign-panel.tsx")).toContain("if (intakeError) {");
+    expect(src("lib/assign-notice-load.ts")).toContain("if (intakeError) return [];");
+    expect(src("components/coach/desktop/program-assign-panel.tsx")).toContain("loadAssignNotices(createBrowserClient()");
   });
 });
 
 describe("a young client's program is clamped on the server", () => {
-  it("effort above RPE 8 is lowered, reps outside 6 to 15 are flagged, AMRAP and in-range reps are left", () => {
+  it("effort above RPE 8 is lowered, reps outside 6 to 15 are flagged, an AMRAP row with no RPE gets RPE 8 and is flagged, in-range reps are left", () => {
     const rows = [
       { exerciseName: "Squat", reps: "5", rpe: 9 },
       { exerciseName: "Curl", reps: "20", rpe: 7 },
@@ -48,7 +49,8 @@ describe("a young client's program is clamped on the server", () => {
       { exerciseName: "Plank Hold", reps: "AMRAP", rpe: null },
     ];
     const out = clampYouthRows(rows);
-    expect(out.rows.map((r) => r.rpe)).toEqual([YOUTH_RPE_CAP, 7, 8, null]);
+    expect(out.rows.map((r) => r.rpe)).toEqual([YOUTH_RPE_CAP, 7, 8, YOUTH_RPE_CAP]);
+    expect(out.flags.some((f) => f.startsWith("Plank Hold is written as AMRAP"))).toBe(true);
     expect(out.flags.some((f) => f.startsWith("Squat is written as 5 reps"))).toBe(true);
     expect(out.flags.some((f) => f.startsWith("Curl is written as 20 reps"))).toBe(true);
     expect(out.flags.some((f) => f.startsWith("Row"))).toBe(false);
@@ -83,7 +85,7 @@ describe("assigning a program tells the coach what is on file now", () => {
       "Kim has a flagged health concern on their screening. Check the program works around it.",
     ]);
     expect(assignNotices([{ name: "Pat", dateOfBirth: "1990-01-05", parqFlagged: false }], now)).toEqual([]);
-    expect(src("components/coach/desktop/program-assign-panel.tsx")).toContain("assignNotices(");
+    expect(src("lib/assign-notice-load.ts")).toContain("return assignNotices(");
   });
 });
 

@@ -4,6 +4,7 @@ import { createServerClient } from "@/lib/supabase/server";
 import { callClaude, isAiConfigured } from "@/lib/anthropic-client";
 import { AiRateLimitedError, aiInputTooLong } from "@/lib/ai-usage";
 import { answerConcisely, cleanThread, explainSettings, splitChange, threadText } from "@/lib/explain-program";
+import { describeSets } from "@/lib/program-methods";
 
 export const maxDuration = 60;
 
@@ -34,7 +35,7 @@ export async function POST(request: Request) {
   const [{ data: workoutRows }, { data: prefs }] = await Promise.all([
     supabase
       .from("workouts")
-      .select("title, week_number, day_index, group_workout_exercises ( exercise_name, exercise_order, group_workout_exercise_sets ( target_reps, target_time_seconds ) )")
+      .select("title, week_number, day_index, group_workout_exercises ( exercise_name, exercise_order, group_workout_exercise_sets ( set_order, target_reps, target_time_seconds, target_pct_max ) )")
       .eq("program_id", programId)
       .order("week_number", { ascending: true })
       .order("day_index", { ascending: true }),
@@ -46,9 +47,10 @@ export async function POST(request: Request) {
         .slice()
         .sort((a, b) => a.exercise_order - b.exercise_order)
         .map((e) => {
-          const sets = (e.group_workout_exercise_sets ?? []) as any[];
+          const sets = ((e.group_workout_exercise_sets ?? []) as any[]).slice().sort((a, b) => (a.set_order ?? 0) - (b.set_order ?? 0));
           const first = sets[0];
-          const what = first?.target_time_seconds ? `${first.target_time_seconds}s` : first?.target_reps ? `${sets.length}x${first.target_reps}` : "";
+          // each set's reps and percent when they differ (a wave), never "sets x the first set's reps" (workflow audit, Dec 6)
+          const what = first?.target_time_seconds ? `${first.target_time_seconds}s` : first?.target_reps ? describeSets(sets.map((s) => ({ reps: (s.target_reps as string | null) ?? null, pctMax: s.target_pct_max == null ? null : Number(s.target_pct_max) }))) ?? "" : "";
           return `${e.exercise_name}${what ? " " + what : ""}`;
         });
       return `Week ${w.week_number}, Day ${w.day_index} (${w.title}): ${items.join("; ") || "no exercises"}`;

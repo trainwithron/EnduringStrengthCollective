@@ -15,6 +15,7 @@ import { loadNotesBlock } from "@/lib/client-notes-server";
 import { loadReferenceBlock } from "@/lib/reference-context";
 import { choicesForSlot, slotLabel, type LadderRung, type Level, type Side, type SlotTier } from "@/lib/slot-templates";
 import { dayHeading, type TemplateSlot } from "@/lib/use-template";
+import { CLIENT_READ_FAILED_MESSAGE, resolveCoachedClient } from "@/lib/program-client";
 import {
   PICK_FAILED_MESSAGE,
   TEMPLATE_PICK_MAX_TEXT,
@@ -45,7 +46,7 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => ({}));
   const programId = typeof body.programId === "string" ? body.programId : "";
   const text = typeof body.text === "string" ? body.text.slice(0, TEMPLATE_PICK_MAX_TEXT) : "";
-  const clientId = typeof body.clientId === "string" && body.clientId ? body.clientId : null;
+  const askedClientId = typeof body.clientId === "string" && body.clientId ? body.clientId : null;
   const chosenLevel = typeof body.level === "string" && LEVELS.has(body.level) ? (body.level as Level) : null;
   if (!programId) return NextResponse.json({ error: "Missing template." }, { status: 400 });
 
@@ -108,12 +109,17 @@ export async function POST(request: Request) {
   let storedLevel: Level | null = null;
   let injuryContext: string | null = null;
   let youthBlock: string | null = null;
+  // The chosen client counts only while this coach coaches them, and is read in the group where they are coached, not the template's (workflow audit, Dec 6).
+  const client = askedClientId ? await resolveCoachedClient(supabase, user.id, askedClientId, program.group_id as string) : null;
+  if (client === "error") return NextResponse.json({ error: CLIENT_READ_FAILED_MESSAGE }, { status: 503 });
+  const clientId = client?.clientId ?? null;
+  const clientGroupId = client?.groupId ?? (program.group_id as string);
   if (clientId) {
-    const { data: seat } = await supabase.from("group_memberships").select("training_level").eq("profile_id", clientId).eq("group_id", program.group_id as string).maybeSingle();
+    const { data: seat } = await supabase.from("group_memberships").select("training_level").eq("profile_id", clientId).eq("group_id", clientGroupId).maybeSingle();
     storedLevel = ((seat as { training_level?: Level | null } | null)?.training_level ?? null) as Level | null;
     const [parQ, { data: noteRow }] = await Promise.all([
       readHealthAnswers(supabase, clientId),
-      supabase.from("athlete_notes").select("body").eq("athlete_id", clientId).eq("group_id", program.group_id as string).maybeSingle(),
+      supabase.from("athlete_notes").select("body").eq("athlete_id", clientId).eq("group_id", clientGroupId).maybeSingle(),
     ]);
     // A screening that could not be read is not "no concern": nothing is generated.
     if (parQ.kind === "error") return NextResponse.json({ error: HEALTH_READ_FAILED_MESSAGE }, { status: 503 });
@@ -126,7 +132,7 @@ export async function POST(request: Request) {
   const level = levelUsed(text, storedLevel ?? chosenLevel);
   const taught = learnedBlock(await loadLearnedLines(supabase, user.id, clientId));
   // The client's own notes for the AI, then what they said about the plan on their goal sheet (lib/client-plan-context.ts).
-  const notes = [await loadNotesBlock(supabase, user.id, clientId), await loadClientPlanBlock(supabase, clientId, program.group_id as string)].filter(Boolean).join("\n\n") || null;
+  const notes = [await loadNotesBlock(supabase, user.id, clientId), await loadClientPlanBlock(supabase, clientId, clientGroupId)].filter(Boolean).join("\n\n") || null;
   const referenceId = typeof body.referenceClientId === "string" && /^[0-9a-f-]{36}$/i.test(body.referenceClientId) ? body.referenceClientId : null;
   const reference = await loadReferenceBlock(supabase, user.id, referenceId, program.group_id as string);
 

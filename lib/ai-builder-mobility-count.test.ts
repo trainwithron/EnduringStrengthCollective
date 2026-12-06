@@ -96,7 +96,7 @@ describe("where the mobility days go: planned up front, never the model's choice
     const route = read("app/api/ai/build-day/route.ts");
     expect(route).toContain("const role = mobilityPlan ? planRole(day, mobilityPlan) : mobilityRole({ wanted: wantedMobility, builtMobility, daysLeft });");
     expect(route.indexOf("parseBuildRequest(sayings).daysPerWeek ??")).toBeLessThan(route.indexOf("(Number.isInteger(sentDays)"));
-    expect(route).toContain('select("id, group_id, athlete_id, name, training_days")');
+    expect(route).toContain('select("id, group_id, athlete_id, for_client_id, name, training_days")');
     const box = read("components/coach/desktop/program-builder-chat.tsx");
     expect(box).toContain("daysInWeek: runPlan.current?.daysPerWeek");
     expect(box).toContain("runPlan.current = { weeks: [week], daysPerWeek: weekDaysFor(existing, { daysPerWeek: lastRequest.current.daysPerWeek }, trainingDaysCount) };");

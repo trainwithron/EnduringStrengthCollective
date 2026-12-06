@@ -19,6 +19,7 @@ import { buildProgramSystemPrompt, plainProgramRow, plainProgramText, readProgra
 import { methodGuidance, usesTrainingMax } from "@/lib/program-methods";
 import { loadLearnedLines } from "@/lib/learned-for-prompt";
 import { loadClientNotes } from "@/lib/client-notes-server";
+import { CLIENT_READ_FAILED_MESSAGE, resolveCoachedClient, resolveProgramClient, type ProgramClient } from "@/lib/program-client";
 import { buildProgrammingProfile, libraryContext, mentionsExercise, rankLibrary, type LibraryItem } from "@/lib/builder-context";
 
 // The longest description the builder will read. A longer one is almost certainly pasted text, not a request.
@@ -63,7 +64,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { prompt, groupId, athleteId } = await request.json();
+  const { prompt, groupId, athleteId, programId } = await request.json();
   if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
     return NextResponse.json({ error: "Describe the program you want first." }, { status: 400 });
   }
@@ -95,44 +96,47 @@ export async function POST(request: Request) {
   // Injury-awareness (injury_pain_science_research_and_ai_gap_sept15.md)
   // — real gap this closes: until now, nothing about a specific client's
   // stated injury/health history ever reached generation at all. Only
-  // trusted when the athlete is actually a real athlete in this same
-  // group (never take an arbitrary id at face value for a coach-only
+  // trusted when the athlete is actually a real athlete in a group this
+  // coach coaches (never take an arbitrary id at face value for a coach-only
   // action like this).
   let injuryContextText: string | null = null;
   // What this client said about the plan (goal sheet + goals, lib/client-plan-context.ts): only for a real client of this group.
   let clientPlanText: string | null = null;
   let isYouth = false;
   let ageStatus: "minor" | "adult" | "unknown" = "adult";
-  if (typeof athleteId === "string" && athleteId) {
-    const { data: athleteMembership } = await supabase
-      .from("group_memberships")
-      .select("role")
-      .eq("group_id", groupId)
-      .eq("profile_id", athleteId)
-      .maybeSingle();
-    if (athleteMembership?.role === "athlete") {
-      const [parQ, { data: noteRow }, planText] = await Promise.all([
-        readHealthAnswers(supabase, athleteId),
-        supabase.from("athlete_notes").select("body").eq("athlete_id", athleteId).eq("group_id", groupId).maybeSingle(),
-        loadClientPlanBlock(supabase, athleteId, groupId),
-      ]);
-      clientPlanText = planText;
-      // Under 18, or no birthdate on file: the youth protections apply (an unknown age is never treated as an adult).
-      ageStatus = effectiveAgeStatus(await athleteAgeStatus(supabase, athleteId), athleteId === user.id);
-      isYouth = ageStatus !== "adult";
-      // A screening that could not be read is not "no concern": nothing is generated.
-      if (parQ.kind === "error") return NextResponse.json({ error: HEALTH_READ_FAILED_MESSAGE }, { status: 503 });
-      const flagged = hasFlaggedMusculoskeletalConcern(parQ.kind === "ok" ? parQ.answers : []);
-      const noteText = noteRow?.body?.trim() || null;
-      if (flagged || noteText) {
-        injuryContextText =
-          `This client has flagged a musculoskeletal/health concern on their intake screening` +
-          (flagged ? " (PAR-Q+: yes to the bone/joint/soft-tissue question)" : "") +
-          `.\n` +
-          (noteText
-            ? `The coach's own note about this client: "${noteText}"`
-            : `No further detail was provided by the coach — treat this as a general caution, not a specific exclusion you can target.`);
-      }
+  // The client: the one the import names, else the one the program it fills was started for (programs.for_client_id, workflow audit, Dec 6); either only while this coach coaches
+  // them, read in the group where they are coached.
+  let client: ProgramClient | null | "error" = null;
+  if (typeof athleteId === "string" && athleteId) client = await resolveCoachedClient(supabase, user.id, athleteId, groupId);
+  else if (typeof programId === "string" && programId) {
+    const { data: openProgram } = await supabase.from("programs").select("group_id, athlete_id, for_client_id").eq("id", programId).maybeSingle();
+    if (openProgram && openProgram.group_id === groupId) client = await resolveProgramClient(supabase, openProgram as { group_id: string; athlete_id: string | null; for_client_id: string | null }, user.id);
+  }
+  if (client === "error") return NextResponse.json({ error: CLIENT_READ_FAILED_MESSAGE }, { status: 503 });
+  const clientId = client?.clientId ?? null;
+  if (client) {
+    const clientGroupId = client.groupId;
+    const [parQ, { data: noteRow }, planText] = await Promise.all([
+      readHealthAnswers(supabase, client.clientId),
+      supabase.from("athlete_notes").select("body").eq("athlete_id", client.clientId).eq("group_id", clientGroupId).maybeSingle(),
+      loadClientPlanBlock(supabase, client.clientId, clientGroupId),
+    ]);
+    clientPlanText = planText;
+    // Under 18, or no birthdate on file: the youth protections apply (an unknown age is never treated as an adult).
+    ageStatus = effectiveAgeStatus(await athleteAgeStatus(supabase, client.clientId), client.clientId === user.id);
+    isYouth = ageStatus !== "adult";
+    // A screening that could not be read is not "no concern": nothing is generated.
+    if (parQ.kind === "error") return NextResponse.json({ error: HEALTH_READ_FAILED_MESSAGE }, { status: 503 });
+    const flagged = hasFlaggedMusculoskeletalConcern(parQ.kind === "ok" ? parQ.answers : []);
+    const noteText = noteRow?.body?.trim() || null;
+    if (flagged || noteText) {
+      injuryContextText =
+        `This client has flagged a musculoskeletal/health concern on their intake screening` +
+        (flagged ? " (PAR-Q+: yes to the bone/joint/soft-tissue question)" : "") +
+        `.\n` +
+        (noteText
+          ? `The coach's own note about this client: "${noteText}"`
+          : `No further detail was provided by the coach — treat this as a general caution, not a specific exclusion you can target.`);
     }
   }
   // A request that says the program is for under-18s gets the youth protections too, with or without a client attached (AI audit, Dec 5).
@@ -210,11 +214,11 @@ export async function POST(request: Request) {
     .limit(100);
 
   // Rules the coach taught that fit this client (the client's notes, level and age band decide which reach it).
-  const taughtLines = await loadLearnedLines(supabase, user.id, typeof athleteId === "string" && athleteId ? athleteId : null);
+  const taughtLines = await loadLearnedLines(supabase, user.id, clientId);
   const preferenceLines = [
     ...(prefRows ?? []).map((p) => `- When ${p.condition_text}: ${p.preference_text}`),
     ...taughtLines.map((l) => `- ${l} (taught by this coach)`),
-    ...(await loadClientNotes(supabase, user.id, typeof athleteId === "string" && athleteId ? athleteId : null)).bullets.map((b) => `- Past AI build note for this client: ${b.text} (${b.date})`),
+    ...(await loadClientNotes(supabase, user.id, clientId)).bullets.map((b) => `- Past AI build note for this client: ${b.text} (${b.date})`),
     ...(spotterPrefRows ?? []).map(
       (p) => `- When ${p.condition_text}: ${p.preference_text} (from Programming Spotter feedback)`
     ),
@@ -237,11 +241,17 @@ export async function POST(request: Request) {
     .select("profile_id, profiles ( full_name )")
     .eq("group_id", groupId)
     .eq("role", "athlete");
+  const roster = (athleteRows ?? []) as { profile_id: string; profiles: { full_name?: string | null } | null }[];
+  // the client a draft was started for is coached in their own group, not this one: their maxes are read too (workflow audit, Dec 6)
+  if (client && !roster.some((r) => r.profile_id === client.clientId)) {
+    const { data: who } = await supabase.from("profiles").select("full_name").eq("id", client.clientId).maybeSingle();
+    roster.unshift({ profile_id: client.clientId, profiles: { full_name: (who as { full_name?: string | null } | null)?.full_name ?? null } });
+  }
   // Only the clients the request is about: the one it is attached to and any the description names (first or full name), at most ten. A whole roster's training maxes are never put in a prompt.
   const requestLower = String(prompt ?? "").toLowerCase();
-  const namedRows = (athleteRows ?? [])
+  const namedRows = roster
     .filter((r: any) => {
-      if (athleteId && r.profile_id === athleteId) return true;
+      if (clientId && r.profile_id === clientId) return true;
       const full = String(r.profiles?.full_name ?? "").trim().toLowerCase();
       const first = (full.split(/\s+/)[0] ?? "").replace(/[^a-z0-9]/g, "");
       return (full.length >= 3 && requestLower.includes(full)) || (first.length >= 3 && new RegExp("\\b" + first + "\\b").test(requestLower));
@@ -341,7 +351,7 @@ export async function POST(request: Request) {
       // a percent of max, each set's own reps and percent, and the client's cue (a set plan decides the sets and the reps)
       // a training-max method's percents are converted to the one-rep max in code, never trusted to the model (Commander, Dec 5)
       ...readProgramRowExtras(r, { trainingMaxMethod }),
-      })), { trainingMaxMethod })
+      })), { trainingMaxMethod, youth: isYouth, pctOf: r.pctOf })
     );
 
     if (rows.length === 0) {

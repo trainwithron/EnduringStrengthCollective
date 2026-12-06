@@ -37,6 +37,7 @@ export function ProgramBuilderDesktop({
   programId,
   groupId,
   athleteId,
+  forClient = null,
   canAddSlot = false,
   openSlotOnFirstDay = false,
   startedAsTemplate = false,
@@ -69,6 +70,8 @@ export function ProgramBuilderDesktop({
   // WeekGrid/DuplicateWeekPanel so "% of training max" can query a real
   // athlete_training_maxes row instead of having no athlete context.
   athleteId: string | null;
+  // A draft started from a client's page, checked on the server (the builder chat reads their goal sheet).
+  forClient?: { id: string; groupId: string } | null;
   canAddSlot?: boolean;
   // A new template (Nov 30): the slot adder opens on Week 1 Day 1.
   openSlotOnFirstDay?: boolean;
@@ -433,6 +436,7 @@ export function ProgramBuilderDesktop({
               programId={programId}
               groupId={groupId}
               athleteId={athleteId}
+              forClient={forClient}
               days={days}
               trainingDays={trainingDays && trainingDays.length > 0 ? trainingDays : null}
               demoLibrary={demoLibrary}

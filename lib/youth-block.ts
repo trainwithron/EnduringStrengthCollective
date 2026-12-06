@@ -134,15 +134,36 @@ export function youthRepIsDistanceOrTime(reps: string): boolean {
   return /\d\s*(?:m|yd|yds|yards?|meters?|metres?|ft|feet|s|sec|secs|seconds?|min|mins|minutes?)\b/i.test(reps);
 }
 
+// The heaviest percent of the one-rep max a youth program is written at without a note for the coach (the youth block: no maximal or near-maximal loads).
+export const YOUTH_PCT_CAP = 85;
+// A plus set ("5+", the minimum then as many as possible): never "10+10", which is each side.
+const PLUS_SET = /(\d)\s*\+(?!\s*\d)/g;
+
 // Whatever the model wrote, a youth program never asks for more than RPE 8 and says so when the reps leave the moderate range. Pure; returns the rows (RPE capped) and plain notes for the coach.
-export function clampYouthRows<T extends { exerciseName: string; reps: string | null; rpe: number | null }>(rows: T[]): { rows: T[]; flags: string[] } {
+// Review, Dec 6 (a youth build must never have less protection than before): a percent or as-many-as-possible row that came with NO RPE gets RPE 8 (said with the same note); a plus set
+// ("5+", a set to failure) becomes the fixed number ("5") and is said once per exercise; "AMRAP" written as words is said (it cannot become a number); a set above 85% of the one-rep
+// max is said (the load itself is the coach's call).
+export function clampYouthRows<T extends { exerciseName: string; reps: string | null; rpe: number | null; pctMax?: number | null; setPlan?: { reps: string | null; pctMax: number | null }[] | null }>(rows: T[]): { rows: T[]; flags: string[] } {
   const flags: string[] = [];
   const out = rows.map((r) => {
     let next = r;
+    const pcts = [r.pctMax, ...(r.setPlan ?? []).map((s) => s.pctMax)].filter((x): x is number => typeof x === "number");
+    const allReps = [r.reps, ...(r.setPlan ?? []).map((s) => s.reps)].filter((x): x is string => typeof x === "string");
+    const plus = allReps.some((x) => new RegExp(PLUS_SET.source).test(x));
+    const amrapWords = allReps.some((x) => /\bamrap\b/i.test(x));
     if (r.rpe != null && r.rpe > YOUTH_RPE_CAP) next = { ...next, rpe: YOUTH_RPE_CAP };
-    const nums = (r.reps ?? "").match(/\d+/g)?.map(Number) ?? [];
-    if (nums.length > 0 && !/amrap/i.test(r.reps ?? "") && !youthRepIsDistanceOrTime(r.reps ?? "") && ((Math.min(...nums) < YOUTH_REP_LOW && !YOUTH_LOW_REP_BY_DESIGN.test(r.exerciseName)) || Math.max(...nums) > YOUTH_REP_HIGH)) {
-      flags.push(`${r.exerciseName} is written as ${r.reps} reps, outside the moderate range for a young client (${YOUTH_REP_LOW} to ${YOUTH_REP_HIGH}). Worth a look.`);
+    if (r.rpe == null && (pcts.length > 0 || plus || amrapWords)) next = { ...next, rpe: YOUTH_RPE_CAP };
+    if (plus) {
+      const fixed = (x: string | null) => (x == null ? x : x.replace(PLUS_SET, "$1"));
+      next = { ...next, reps: fixed(next.reps), ...(next.setPlan ? { setPlan: next.setPlan.map((s) => ({ ...s, reps: fixed(s.reps) })) } : {}) };
+      flags.push(`${r.exerciseName}: the as-many-as-possible set was changed to a fixed number of reps, because this client is under 18 or has no birthdate on file (no sets to failure).`);
+    }
+    if (amrapWords) flags.push(`${r.exerciseName} is written as AMRAP (as many reps as possible), which the youth rules leave out. Worth a look.`);
+    const top = pcts.length > 0 ? Math.max(...pcts) : null;
+    if (top != null && top > YOUTH_PCT_CAP) flags.push(`${r.exerciseName} has a set at ${top}% of max, above ${YOUTH_PCT_CAP}% (the youth rules leave out near-maximal loads). Worth a look.`);
+    const nums = (next.reps ?? "").match(/\d+/g)?.map(Number) ?? [];
+    if (nums.length > 0 && !/amrap/i.test(next.reps ?? "") && !youthRepIsDistanceOrTime(next.reps ?? "") && ((Math.min(...nums) < YOUTH_REP_LOW && !YOUTH_LOW_REP_BY_DESIGN.test(r.exerciseName)) || Math.max(...nums) > YOUTH_REP_HIGH)) {
+      flags.push(`${r.exerciseName} is written as ${next.reps} reps, outside the moderate range for a young client (${YOUTH_REP_LOW} to ${YOUTH_REP_HIGH}). Worth a look.`);
     }
     return next;
   });

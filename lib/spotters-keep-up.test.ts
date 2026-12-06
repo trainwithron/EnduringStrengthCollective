@@ -152,10 +152,10 @@ describe("the program AI reads the goal sheet", () => {
 
   it("the whole-program builder, the day builder and the template picker read it for the client", () => {
     const gen = read("app/api/ai/generate-program/route.ts");
-    expect(gen).toContain("loadClientPlanBlock(supabase, athleteId, groupId)");
+    expect(gen).toContain("loadClientPlanBlock(supabase, client.clientId, clientGroupId)");
     expect(gen).toContain("(clientPlanText ? `${clientPlanText}\\n\\n` : \"\")");
-    expect(read("app/api/ai/build-day/route.ts")).toContain("loadClientPlanBlock(supabase, athleteId, groupId)");
-    expect(read("app/api/ai/pick-template/route.ts")).toContain("loadClientPlanBlock(supabase, clientId, program.group_id as string)");
+    expect(read("app/api/ai/build-day/route.ts")).toContain("loadClientPlanBlock(supabase, athleteId, clientGroupId)");
+    expect(read("app/api/ai/pick-template/route.ts")).toContain("loadClientPlanBlock(supabase, clientId, clientGroupId)");
   });
 });
 

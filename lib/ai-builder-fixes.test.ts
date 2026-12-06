@@ -182,7 +182,7 @@ describe("fix 8: an answer that cannot be read is written once more", () => {
     expect(parseDayAnswer('```json\n{"title":"Upper","exercises":[{"exerciseName":"Bench Press","sets":3,"reps":"8","rpe":7,"rest":"120"}]}\n```', "Day 3", extractJson)?.exercises[0]).toMatchObject({ exerciseName: "Bench Press", sets: 3, reps: "8", rpe: 7, rest: "120" });
   });
   it("the route retries once with the note, in the time left; a cut-off or a time-out on that retry is the plain message", () => {
-    expect(route).toContain("const parsed = parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod });");
+    expect(route).toContain("const parsed = parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod, youth: youthBlock !== null });");
     const retry = route.slice(route.indexOf("    if (!first) {\n      const retryTimeout = truncatedRetryTimeoutMs(Date.now() - startedAt);"), route.indexOf('    if (!first) return NextResponse.json({ error: "Couldn\'t build that day.'));
     expect(retry).toContain("first = await attempt(UNUSABLE_RETRY_NOTE, retryTimeout);");
     expect(retry).toContain("if (!(err instanceof AiTruncatedError) && !(err instanceof AiTimeoutError)) throw err;");
@@ -190,7 +190,7 @@ describe("fix 8: an answer that cannot be read is written once more", () => {
   });
   it("not charged again: the credit is spent once per run, after the day is written; the retry's call is counted on the token like any other", () => {
     expect(route).toContain("if (!run.ok) {\n      const spend = await checkAndSpendCoachCredits(createServiceRoleClient(), user.id, \"program_generation\");");
-    expect(route).toContain("    calls++;\n    const parsed = parseDayAnswer(");
+    expect(route).toMatch(/ {4}calls\+\+;\n(?: {4}\/\/.*\n)? {4}const parsed = parseDayAnswer\(/);
   });
 });
 
@@ -357,7 +357,7 @@ describe("audit round 2 (Nov 30): the program builder, fixes A-E", () => {
     expect(clientProfileLine("unknown")).toBeNull();
     const base = { slot: { week: 1, day: 1 }, instruction: "x", corrections: [], built: [], fixing: null, youthBlock: null, injuryContext: null, libraryText: "" };
     expect(buildDayUserText({ ...base, clientLine: "The client's training level: beginner." })).toContain("The client's training level: beginner.");
-    expect(route).toContain('supabase.from("group_memberships").select("training_level").eq("profile_id", athleteId).eq("group_id", groupId).maybeSingle()');
+    expect(route).toContain('supabase.from("group_memberships").select("training_level").eq("profile_id", athleteId).eq("group_id", clientGroupId).maybeSingle()');
     expect(route).not.toMatch(/date_of_birth|\bbirthday\b/);
   });
   it("C: double progression: a rep within the range first, then load at the top of the range, RPE only last; a deload drops a set", () => {
