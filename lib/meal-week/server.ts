@@ -23,7 +23,7 @@ import { canRunAiAction, checkAndSpendCoachCredits } from "@/lib/coach-credits";
 import type { FoodRules } from "@/lib/allergen-check";
 import { resolvePick, usableStars } from "./pick";
 import { buildWeek, editMeal, isGateError, lockMeal, pickRecipe, rebuildWeek, recheckDraft, redoDay, redoMeal, rescaleWeek, type EngineResult, type WeekEngineDeps } from "./engine";
-import { youthNamed, youthWordingProblem } from "./check";
+import { youthFoodLinesProblem, youthNamed } from "./check";
 import { allowanceOutcome, isBigUse, needsAllowanceCheck } from "./allowance";
 import { targetsProblem } from "./days";
 import type { MealWeekProgress, MealWeekRequest, MealWeekResult, WeekBuildInput, WeekDraft, WeekOption, Weekday } from "./types";
@@ -207,16 +207,16 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
     rules,
     youth,
     coachMeals,
-    // For a client under 18, the library's and the coach's meals get the same wording check as an AI meal: the name cleaned, a line with diet wording skipped.
+    // For a youth plan, the library's and the coach's meals get the same wording check as an AI meal: the name cleaned, a meal whose food lines use diet wording skipped (the cooking note is not a food line).
     library: (slot, target, exclude) => {
       const found = selectOptions(slot, target, { ...ctx, excludeKeys: exclude }, youth ? 3 : 1).options.map((m) => optionFromScaled(m) as WeekOption);
-      const m = youth ? found.find((o) => !youthWordingProblem(o.ingredients)) : found[0];
+      const m = youth ? found.find((o) => !youthFoodLinesProblem(o.ingredients)) : found[0];
       return m ? (youth ? youthNamed(m) : m) : null;
     },
     // Many of them, best first (the same selection and the same rules), for a prep week that shares its bases when the week's design failed.
     libraryPool: (slot, target, exclude) => {
       const found = selectOptions(slot, target, { ...ctx, excludeKeys: exclude }, LIBRARY_POOL_SIZE).options.map((m) => optionFromScaled(m) as WeekOption);
-      return youth ? found.filter((o) => !youthWordingProblem(o.ingredients)).map((o) => youthNamed(o)) : found;
+      return youth ? found.filter((o) => !youthFoodLinesProblem(o.ingredients)).map((o) => youthNamed(o)) : found;
     },
     pick: (key, slot, target) => {
       const r = resolvePick(key, slot, target, ctx);

@@ -26,6 +26,16 @@ export function youthWordingProblem(lines: string[]): string | null {
   return null;
 }
 
+// A starter meal's cooking note ("<strong>Preparation:</strong> ... slow-cook it and shred it"): how to make the meal, not a food line.
+const PREP_NOTE = /^\s*<strong>\s*Preparation:\s*<\/strong>/i;
+export const isPrepNote = (line: string): boolean => PREP_NOTE.test(line);
+
+// The same check on a meal's FOOD lines only: the cooking note is skipped ("shred it" is how to cut the beef, not diet talk: two starter chuck-roast meals were dropped for
+// youth plans, Commander review Dec 6). A diet word in a food line still fails the meal, and the name is still cleaned (youthNamed).
+export function youthFoodLinesProblem(lines: string[]): string | null {
+  return youthWordingProblem(lines.filter((l) => !isPrepNote(l)));
+}
+
 // The option with its name cleaned for a youth plan (the same object when nothing changes).
 export function youthNamed<T extends { recipeName: string }>(o: T): T {
   const name = youthName(o.recipeName);

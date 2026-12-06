@@ -8,8 +8,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 vi.mock("@/lib/supabase/client", () => ({ createBrowserClient: () => ({}) }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {}, push: () => {} }), usePathname: () => "/" }));
 
-import { removeSavedWeek, savedPlanDates, weekDates } from "./remove";
-import { RemoveWeek, removeWeekMessage } from "@/components/coach/desktop/ai-week/remove-week";
+import { removeSavedWeek, savedWeeks, weekDates } from "./remove";
+import { getWeekDates } from "@/lib/meal-plan-assignment";
+import { weekStartFor } from "@/components/coach/desktop/ai-week/view";
+import { RemoveWeek, RemoveWeeks, removeWeekMessage } from "@/components/coach/desktop/ai-week/remove-week";
 
 // "Remove this week" (Ron, Dec 6): a coach takes back a saved meal week. The rows go through the coach's own session (row security: meal_plans_delete_coach).
 
@@ -75,28 +77,46 @@ describe("removing a saved meal week", () => {
     expect((await removeSavedWeek(r.client, { athleteId: "", groupId: G, weekStart: "2026-12-06" })).ok).toBe(false);
     expect(r.log.op).toBeUndefined();
   });
-  it("reads which of the week's days are saved (null when the read failed)", async () => {
-    const r = recorder({ data: [{ log_date: "2026-12-08" }, { log_date: "2026-12-06" }], error: null });
-    expect(await savedPlanDates(r.client, A, G, "2026-12-06")).toEqual(["2026-12-06", "2026-12-08"]);
+  it("reads both weeks in one go, each with its saved days; the same week twice is one; a failed read is no saved days", async () => {
+    const r = recorder({ data: [{ log_date: "2026-12-15" }, { log_date: "2026-12-08" }, { log_date: "2026-12-06" }], error: null });
+    // midweek (Wed Dec 9): the current week starts Sun Dec 6, the planner's coming week Sun Dec 13
+    expect(await savedWeeks(r.client, A, G, [getWeekDates("2026-12-09")[0], weekStartFor("2026-12-09")])).toEqual([
+      { weekStart: "2026-12-06", dates: ["2026-12-06", "2026-12-08"] },
+      { weekStart: "2026-12-13", dates: ["2026-12-15"] },
+    ]);
     expect(r.log.filters).toEqual([
       ["eq", "athlete_id", A],
       ["eq", "group_id", G],
-      ["in", "log_date", weekDates("2026-12-06")],
+      ["in", "log_date", [...weekDates("2026-12-06"), ...weekDates("2026-12-13")]],
     ]);
-    expect(await savedPlanDates(recorder({ data: null, error: { message: "boom" } }).client, A, G, "2026-12-06")).toBeNull();
+    // on a Sunday both are the same week: one line
+    expect(getWeekDates("2026-12-06")[0]).toBe(weekStartFor("2026-12-06"));
+    const sunday = await savedWeeks(recorder({ data: [{ log_date: "2026-12-06" }], error: null }).client, A, G, [getWeekDates("2026-12-06")[0], weekStartFor("2026-12-06")]);
+    expect(sunday).toEqual([{ weekStart: "2026-12-06", dates: ["2026-12-06"] }]);
+    expect(await savedWeeks(recorder({ data: null, error: { message: "boom" } }).client, A, G, ["2026-12-06"])).toEqual([{ weekStart: "2026-12-06", dates: [] }]);
+  });
+  it("shows one line and button per week that has saved days, and nothing for a week with none", () => {
+    const html = renderToStaticMarkup(
+      createElement(RemoveWeeks, { athleteId: A, groupId: G, firstName: "Sam", clientName: "Sam Lee", weeks: [{ weekStart: "2026-12-06", dates: ["2026-12-06", "2026-12-08"] }, { weekStart: "2026-12-13", dates: [] }] }),
+    );
+    expect(html.match(/Remove this week/g)).toHaveLength(1);
+    expect(html).toContain("Saved for Sam: ");
+    expect(html).toContain('data-remove-week="2026-12-06"');
+    expect(html).not.toContain("2026-12-13");
   });
   it("the confirm step is plain", () => {
     expect(removeWeekMessage("Sam Lee")).toBe("Remove this week's meal plan for Sam Lee? This can't be undone.");
   });
   it("shows nothing before a saved week is found (the empty state)", () => {
-    expect(renderToStaticMarkup(createElement(RemoveWeek, { athleteId: A, groupId: G, weekStart: "2026-12-06", firstName: "Sam", clientName: "Sam Lee" }))).toBe("");
+    expect(renderToStaticMarkup(createElement(RemoveWeek, { athleteId: A, groupId: G, weekStart: "2026-12-06", saved: [], firstName: "Sam", clientName: "Sam Lee" }))).toBe("");
   });
-  it("is on the coach's meal planner only, through the coach's own session, confirmed first, and the page is read again after", () => {
+  it("is on the coach's meal plan section only (both build modes), through the coach's own session, confirmed first, and the page is read again after", () => {
     const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
-    const planner = read("components/coach/desktop/ai-week/ai-week-planner.tsx");
-    expect(planner).toContain("<RemoveWeek athleteId={athleteId} groupId={groupId} weekStart={weekStart}");
-    // read again after Assign
-    expect(planner).toContain("setSavedKey((k) => k + 1);");
+    const tools = read("components/coach/desktop/nutrition-tools.tsx");
+    expect(tools).toContain("<RemoveWeeks weeks={savedWeeks}");
+    expect(tools.indexOf("<RemoveWeeks")).toBeLessThan(tools.indexOf('plannerPrefs && mode === "week" ?'));
+    // read on the server for the current week and the planner's week, so every save's page refresh updates it
+    expect(read("components/coach/nutrition/client-nutrition.tsx")).toContain("await savedWeeks(supabase, athleteId, groupId, [getWeekDates(todayKey)[0], weekStartFor(todayKey)]);");
     const ui = read("components/coach/desktop/ai-week/remove-week.tsx");
     expect(ui).toContain("removeSavedWeek(createBrowserClient(),");
     expect(ui.indexOf("confirmDialog(")).toBeLessThan(ui.indexOf("removeSavedWeek(createBrowserClient(),"));

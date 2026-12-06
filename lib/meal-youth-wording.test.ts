@@ -8,7 +8,7 @@ import { buildSelectionContext } from "@/lib/library-meal-plan";
 import type { LibraryRecipe } from "@/lib/library-scaling";
 import { gridFor } from "@/lib/meal-templates/grid";
 import { DIET_TYPES } from "@/lib/meal-templates/types";
-import { youthName, youthNamed, youthWordingProblem } from "@/lib/meal-week/check";
+import { recheckOption, youthFoodLinesProblem, youthName, youthNamed, youthWordingProblem } from "@/lib/meal-week/check";
 
 // Ron, Dec 6 (reports/audit-dec5-security.md items 6 and 7): in the meal planners an unknown age that no coach confirmed 18 or older gets the youth WORDING (the program builder's
 // rule), a coach's own food is an adult, and the library-built plans get the same wording check as the AI week planner.
@@ -139,6 +139,19 @@ describe("the library keeps diet wording off a youth plan (every library path: p
     expect(read("components/coach/desktop/meal-plan-generator.tsx")).toContain("youth: youthWording,");
     expect(read("components/coach/desktop/nutrition-tools.tsx")).toContain("youthWording={youthWording}");
     expect(read("components/coach/nutrition/client-nutrition.tsx")).toContain("youthWording={youthWording}");
+  });
+  it("the cooking note is not a food line: \"shred it\" there keeps the chuck-roast meals, in the library, the week planner's fallback and its draft recheck (Commander review, Dec 6)", () => {
+    const prep = "<strong>Preparation:</strong> Trim the visible fat from the chuck roast, slow-cook it and shred it.";
+    expect(youthFoodLinesProblem([prep, "<strong>Chuck roast:</strong> 150g"])).toBeNull();
+    // a diet word in a food line still fails the meal
+    expect(youthFoodLinesProblem([prep, "Detox tea: 1 cup"])).toMatch(/"detox"/);
+    const option = { recipeName: "Skinny Chuck Bowl", ingredients: [prep, "Chuck roast: 150g"], lines: [{ name: "Chuck roast", label: "Chuck roast", grams: 150 }] } as never;
+    expect(recheckOption(option, null, true)).toBeNull();
+    expect(recheckOption({ ...(option as object), ingredients: [prep, "Diet soda: 330g"] } as never, null, true)).toMatch(/"diet"/);
+    const server = readFileSync(join(process.cwd(), "lib/meal-week/server.ts"), "utf8");
+    expect(server).toContain("found.find((o) => !youthFoodLinesProblem(o.ingredients))");
+    expect(server).toContain("found.filter((o) => !youthFoodLinesProblem(o.ingredients))");
+    expect(server).not.toContain("youthWordingProblem(o.ingredients)");
   });
   it("the week planner's helpers are the same ones (re-exported)", () => {
     expect(youthNamed({ recipeName: "Low-Cal Detox Wrap" }).recipeName).toBe("Wrap");

@@ -10,12 +10,23 @@ export const weekDates = (weekStart: string): string[] => Array.from({ length: 7
 
 const isKey = (s: unknown): s is string => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
 
-// Which of the week's days have a saved plan for this client in this group (null when the read failed).
-export async function savedPlanDates(supabase: SupabaseClient, athleteId: string, groupId: string, weekStart: string): Promise<string[] | null> {
-  if (!isKey(weekStart)) return null;
-  const { data, error } = await supabase.from("meal_plans").select("log_date").eq("athlete_id", athleteId).eq("group_id", groupId).in("log_date", weekDates(weekStart));
-  if (error || !Array.isArray(data)) return null;
-  return (data as { log_date: string }[]).map((r) => r.log_date).sort();
+export interface SavedWeek {
+  weekStart: string;
+  // The week's days that have a saved plan (none: nothing to remove).
+  dates: string[];
+}
+
+// The weeks a coach can take back (Commander review, Dec 6): the CURRENT Sunday-to-Saturday week (what "Build one day" writes) and the week the AI planner is on (the coming
+// one), once when they are the same week. Each with the days this client has a saved plan for in this group. A read that failed is no saved days (no button), never a guess.
+export async function savedWeeks(supabase: SupabaseClient, athleteId: string, groupId: string, weekStarts: string[]): Promise<SavedWeek[]> {
+  const starts = [...new Set(weekStarts.filter(isKey))];
+  if (starts.length === 0) return [];
+  const { data, error } = await supabase.from("meal_plans").select("log_date").eq("athlete_id", athleteId).eq("group_id", groupId).in("log_date", starts.flatMap(weekDates));
+  const saved = error || !Array.isArray(data) ? [] : (data as { log_date: string }[]).map((r) => r.log_date);
+  return starts.map((weekStart) => {
+    const days = new Set(weekDates(weekStart));
+    return { weekStart, dates: saved.filter((d) => days.has(d)).sort() };
+  });
 }
 
 export type RemoveWeekResult = { ok: true; removed: number } | { ok: false; error: string };

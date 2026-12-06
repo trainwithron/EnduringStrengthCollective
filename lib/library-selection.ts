@@ -15,7 +15,7 @@ import type { DietType, Slot } from "@/lib/meal-templates/types";
 import { checkTextOf, fromTemplateMeal, type ScaledMeal } from "@/lib/scaled-meal";
 import { MAX_STARS_PER_SLOT, starredBuilderKeys, STAR_RANK_BONUS } from "@/lib/starred-in-plans";
 import type { StarredMeal } from "@/lib/starred-meals";
-import { youthName, youthWordingProblem } from "@/lib/youth-wording";
+import { youthFoodLinesProblem, youthName } from "@/lib/youth-wording";
 
 export const OPTIONS_PER_SLOT = 3;
 export const DEFAULT_RECENT_DAYS = 7;
@@ -111,8 +111,6 @@ export function rankScore(meal: ScaledMeal, target: SlotTarget, ctx: SelectionCo
   return score;
 }
 
-const PREP_LINE = /^<strong>Preparation:<\/strong>/i;
-
 // A meal offered on a youth plan, its name cleaned of diet wording (the same meal when nothing changes).
 function youthNamedMeal(m: ScaledMeal): ScaledMeal {
   const name = youthName(m.name);
@@ -125,9 +123,8 @@ export function selectOptions(slot: Slot, target: SlotTarget, ctx: SelectionCont
   // name one of the client's allergies is never offered.
   const allergyKeys = allergyKeysOf(ctx.rules.allergies);
   const safe = landed.filter((m) => checkLines(checkTextOf(m), ctx.rules).length === 0 && !(m.allergenTags ?? []).some((t) => (allergyKeys as Set<string>).has(t)));
-  // A youth plan: a meal whose food lines use diet wording is left out (its name is cleaned below, on the meals picked). A starter meal's cooking note is not read here: "slow-cook
-  // it and shred it" is how to cut the beef, not diet talk (two starter chuck-roast meals), and the starter notes are our own text.
-  const ranked = (ctx.youth ? safe.filter((m) => !youthWordingProblem([...m.displayLines.filter((l) => !PREP_LINE.test(l)), ...m.lines.map((l) => l.label)])) : safe)
+  // A youth plan: a meal whose food lines use diet wording is left out (its name is cleaned below, on the meals picked). The cooking note is not a food line (youthFoodLinesProblem).
+  const ranked = (ctx.youth ? safe.filter((m) => !youthFoodLinesProblem([...m.displayLines, ...m.lines.map((l) => l.label)])) : safe)
     .map((m) => ({ m, s: rankScore(m, target, ctx) }))
     // Ties keep a stable order (by key), so the same inputs always give the same menu.
     .sort((a, b) => a.s - b.s || a.m.key.localeCompare(b.m.key))

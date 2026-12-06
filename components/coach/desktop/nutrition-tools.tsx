@@ -5,6 +5,8 @@ import { MealPlanGenerator, type PlanTarget } from "@/components/coach/desktop/m
 import { AiWeekPlanner, type PlannerPrefs } from "@/components/coach/desktop/ai-week/ai-week-planner";
 import type { Weekday } from "@/lib/meal-week/types";
 import type { FoodRules } from "@/lib/allergen-check";
+import type { SavedWeek } from "@/lib/meal-week/remove";
+import { RemoveWeeks } from "@/components/coach/desktop/ai-week/remove-week";
 
 interface SavedPlanShape {
   archetype: string;
@@ -35,6 +37,7 @@ export function NutritionTools({
   metric = false,
   trainingWeekdays = null,
   youthWording = false,
+  savedWeeks = [],
 }: {
   athleteId: string;
   groupId: string;
@@ -60,6 +63,8 @@ export function NutritionTools({
   trainingWeekdays?: Weekday[] | null;
   // A youth plan (under 18, or age unknown and not confirmed 18 or older): the day-by-day library planner keeps diet wording off it.
   youthWording?: boolean;
+  // The current week and the AI planner's coming week, each with the days saved for this client in this group: "Remove this week" (Ron, Dec 6).
+  savedWeeks?: SavedWeek[];
 }) {
   // Ron, Dec 2: the AI meal planner builds the whole week first; the per-meal builder stays one tap away ("Build one day").
   const [mode, setMode] = useState<"week" | "day">(plannerPrefs ? "week" : "day");
@@ -67,6 +72,7 @@ export function NutritionTools({
     target && target.calories != null && target.protein != null && target.carbs != null && target.fats != null
       ? { daily: { calories: target.calories, protein: target.protein, carbs: target.carbs, fats: target.fats } }
       : null;
+  const fullName = (clientName ?? "").trim();
   return (
     <div className="space-y-4">
       {plannerPrefs && (
@@ -87,6 +93,7 @@ export function NutritionTools({
           ))}
         </div>
       )}
+      <RemoveWeeks weeks={savedWeeks} athleteId={athleteId} groupId={groupId} firstName={fullName.split(/\s+/)[0] || "your client"} clientName={fullName || "your client"} />
       {plannerPrefs && mode === "week" ? (
         <AiWeekPlanner
           athleteId={athleteId}

@@ -1,36 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { confirmDialog } from "@/components/shared/confirm-dialog";
 import { createBrowserClient } from "@/lib/supabase/client";
-import { removeSavedWeek, savedPlanDates } from "@/lib/meal-week/remove";
+import { removeSavedWeek, type SavedWeek } from "@/lib/meal-week/remove";
 import { dayList } from "@/lib/week-replace";
 
 // The confirm step's words (plain, and the same every time).
 export const removeWeekMessage = (clientName: string): string => `Remove this week's meal plan for ${clientName}? This can't be undone.`;
 
-// "Remove this week" on the coach's meal planner (Ron, Dec 6): shown only when the client has a saved plan for the planner's week in this group. The coach confirms, the
-// rows are deleted through the coach's own session (lib/meal-week/remove.ts), and the page is read again, so the shopping list and the week show no plan.
-// refreshKey: changed by the planner after it saves a week, so the saved days are read again.
-export function RemoveWeek({ athleteId, groupId, weekStart, firstName, clientName, refreshKey = 0 }: { athleteId: string; groupId: string; weekStart: string; firstName: string; clientName: string; refreshKey?: number }) {
+// "Remove this week" on the coach's meal plan section (Ron, Dec 6): one line for a week the client has a saved plan for in this group (`saved`: its saved days, read on the
+// server, so the page refresh after every save or removal updates it). The coach confirms, the rows are deleted through the coach's own session (lib/meal-week/remove.ts), and
+// the page is read again, so the shopping list and the week show no plan.
+export function RemoveWeek({ athleteId, groupId, weekStart, saved, firstName, clientName }: { athleteId: string; groupId: string; weekStart: string; saved: string[]; firstName: string; clientName: string }) {
   const router = useRouter();
-  const [saved, setSaved] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let live = true;
-    savedPlanDates(createBrowserClient(), athleteId, groupId, weekStart)
-      .then((dates) => {
-        if (live) setSaved(dates ?? []);
-      })
-      .catch(() => undefined);
-    return () => {
-      live = false;
-    };
-  }, [athleteId, groupId, weekStart, refreshKey]);
 
   async function remove() {
     if (busy) return;
@@ -44,7 +31,6 @@ export function RemoveWeek({ athleteId, groupId, weekStart, firstName, clientNam
         setError(result.error);
         return;
       }
-      setSaved([]);
       setStatus(`This week's meal plan was removed. ${firstName} has no plan for it now.`);
       router.refresh();
     } finally {
@@ -54,7 +40,7 @@ export function RemoveWeek({ athleteId, groupId, weekStart, firstName, clientNam
 
   if (saved.length === 0 && !status && !error) return null;
   return (
-    <div className="space-y-1" data-remove-week>
+    <div className="space-y-1" data-remove-week={weekStart}>
       {saved.length > 0 && (
         <div className="flex flex-wrap items-center gap-3">
           <p className="font-body text-sm text-steel">Saved for {firstName}: {dayList(saved)}.</p>
@@ -74,5 +60,16 @@ export function RemoveWeek({ athleteId, groupId, weekStart, firstName, clientNam
         </p>
       )}
     </div>
+  );
+}
+
+// Every week the coach can take back (each line shows only when that week has saved days).
+export function RemoveWeeks({ weeks, ...rest }: { weeks: SavedWeek[]; athleteId: string; groupId: string; firstName: string; clientName: string }) {
+  return (
+    <>
+      {weeks.map((w) => (
+        <RemoveWeek key={w.weekStart} {...rest} weekStart={w.weekStart} saved={w.dates} />
+      ))}
+    </>
   );
 }

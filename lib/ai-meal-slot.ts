@@ -9,6 +9,7 @@ import { KCAL_TOLERANCE_MIN, MACRO_TOLERANCE_MIN_G, MACRO_TOLERANCE_PCT, targetK
 import { rulesForPrompt } from "@/lib/plan-preference-check";
 import { allergyKeysOf, type FoodRules } from "@/lib/allergen-check";
 import type { MealRecipeChoice } from "@/lib/meal-plan-assignment";
+import { youthNamed } from "@/lib/youth-wording";
 
 // The Nutrition Spot's one-meal suggestion, shared by the coach's planner (app/api/ai/generate-meal-plan) and the automatic allergy rebuild (app/api/nutrition/allergy-rebuild): the model is
 // told the client's rules and the meal's target, and NOTHING it returns is trusted as-is. Every option's lines are matched to real food data and recomputed (lib/meal-option-verification.ts),
@@ -211,9 +212,11 @@ export async function suggestMealSlotOptions(
   const target = { proteinG: req.proteinTarget, carbsG: req.carbsTarget, fatG: req.fatTarget };
   // The rules again on the capped lines, then the macros.
   const checked = checkMealOptions(allVerified, req.rules, target);
-  // Every option that passed is safe and on target; three of them are shown, the ones that answer the coach's request first.
+  // Every option that passed is safe and on target; three of them are shown, the ones that answer the coach's request first. For a youth plan their names are cleaned of diet
+  // wording, the same as the week planner's (Commander review, Dec 6: the per-meal AI and the allergy rebuild only told the model the age band).
+  const shown = bestOptions(checked.options, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null);
   return {
-    options: bestOptions(checked.options, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null),
+    options: req.youth ? shown.map((o) => youthNamed(o)) : shown,
     droppedForPreferences: safe.dropped + checked.droppedForPreferences,
     droppedForMacros: checked.droppedForMacros + unreadable,
   };

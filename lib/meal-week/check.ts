@@ -8,7 +8,7 @@
 // A failed meal comes back with its reason in plain words (for the one rewrite, and for the coach's note).
 import type { VerifiedMealOption, RawMealOption } from "@/lib/meal-option-verification";
 import { ALLERGEN_KEYS, checkLines, describeHit, textHasAllergen, type FoodRules } from "@/lib/allergen-check";
-import { youthName, youthNamed, youthWordingProblem } from "@/lib/youth-wording";
+import { youthFoodLinesProblem, youthName, youthNamed, youthWordingProblem } from "@/lib/youth-wording";
 import { capAiPortions } from "@/lib/meal-option-portions";
 import type { MealSlot, MealSpec } from "@/lib/meal-engine";
 import type { MealLine } from "@/lib/meal-line";
@@ -40,7 +40,7 @@ export function ruleProblem(o: Pick<VerifiedMealOption, "recipeName" | "ingredie
 
 // ---- a client under 18 (the youth block) --------------------------------------------------------------------------------------------------------------------------------
 // No diet-culture wording reaches a youth plan: the words and the three helpers live in lib/youth-wording.ts (the library selection uses the same ones).
-export { youthName, youthNamed, youthWordingProblem };
+export { youthFoodLinesProblem, youthName, youthNamed, youthWordingProblem };
 
 // ---- real food, not one bowl seven ways (Ron, Dec 2, after the first live week) ----------------------------------------------------------------------------------------
 
@@ -440,7 +440,7 @@ export async function checkRawMeals(
 
 // A week option again under (possibly different) food rules: a saved or rescaled meal, a draft sent back by the browser, or a coach's pick. EVERYTHING it carries is read:
 // its structured lines with their matched foods, the printed ingredient text the client sees, and an AI meal's own lines (a line that only one of them names still counts).
-// For a client under 18, its lines are also read for diet wording (its name is cleaned separately: youthNamed).
+// For a youth plan, its food lines are also read for diet wording (its name is cleaned separately: youthNamed; the cooking note is not a food line).
 export function recheckOption(o: WeekOption, rules: FoodRules | null, youth = false): string | null {
   const ingredients = [
     ...(o.lines ?? []).map((l) => ({ rawLine: l.label, matchedDescription: l.matched ?? (l.name !== l.label ? l.name : null) })),
@@ -449,5 +449,5 @@ export function recheckOption(o: WeekOption, rules: FoodRules | null, youth = fa
   ];
   const problem = ruleProblem({ recipeName: o.recipeName, ingredients } as never, rules);
   if (problem) return problem;
-  return youth ? youthWordingProblem([...(o.ingredients ?? []), ...(o.lines ?? []).map((l) => l.label), ...(o.aiLines ?? []).map((l) => l.rawLine)]) : null;
+  return youth ? youthFoodLinesProblem([...(o.ingredients ?? []), ...(o.lines ?? []).map((l) => l.label), ...(o.aiLines ?? []).map((l) => l.rawLine)]) : null;
 }
