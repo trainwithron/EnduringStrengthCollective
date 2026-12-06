@@ -41,7 +41,7 @@ describe("Complete workout is where complete, pause and resume live", () => {
     expect(complete).toContain("window.removeEventListener(\"popstate\", guard)");
   });
   it("a finished or paused workout has a plain Back link", () => {
-    expect(page).toContain('<Link href={backHref} className="font-body text-xs text-steel uppercase tracking-wide">');
+    expect(page).toContain('<Link href={backHref} data-old-back className="font-body text-xs text-steel uppercase tracking-wide">');
     expect(page).toContain("<ExitWorkoutButton sessionId={session.id} backHref={backHref} />");
   });
   it("shows Paused for 48 hours, then Not finished, and ?resume=1 resumes where he left off", () => {

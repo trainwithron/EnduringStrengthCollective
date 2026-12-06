@@ -18,6 +18,6 @@ describe("Back from a session", () => {
     const page = readFileSync("app/sessions/[sessionId]/page.tsx", "utf8").replace(/\r\n/g, "\n");
     expect(page).toContain("sessionBackHref({ groupId: session.group_id, athleteId: session.athlete_id, workoutId: session.workout_id, coachMode: !!coachModeClient })");
     expect(page).toContain("<ExitWorkoutButton sessionId={session.id} backHref={backHref} />");
-    expect(page).toContain('<Link href={backHref} className="font-body text-xs text-steel uppercase tracking-wide">');
+    expect(page).toContain('<Link href={backHref} data-old-back className="font-body text-xs text-steel uppercase tracking-wide">');
   });
 });
