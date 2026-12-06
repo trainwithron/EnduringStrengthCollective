@@ -26,6 +26,7 @@ import { FOLLOWED_PROGRAM_MESSAGE, readProgramIsFollowed } from "@/lib/ai-live-p
 import { dayNotes, keptLine, repairNote, takeRetry, type DayLookups } from "@/lib/builder-spotter";
 import type { SpotterCategory, SpotterTier } from "@/lib/programming-spotter";
 import { describeSets, methodGuidance, usesTrainingMax } from "@/lib/program-methods";
+import { setTypeForTargetReps } from "@/lib/set-types";
 
 // ONE workout per call (about 10 to 20 seconds), so a long program is many short calls and none of them can hit a time limit.
 export const maxDuration = 60;
@@ -272,7 +273,8 @@ export async function POST(request: Request) {
     sent++;
     // the call came back (logged "ok"), whatever is done with its answer
     calls++;
-    const parsed = parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod }); // a training-max method's percents become one-rep-max percents in code (Commander, Dec 5)
+    // a training-max method's percents become one-rep-max percents in code (Commander, Dec 5); a youth build keeps the wave's RPE, for the youth clamp (review, Dec 6)
+    const parsed = parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod, youth: youthBlock !== null });
     if (!parsed) return null;
     // An exercise the coach named stays exactly as named (the library never renames it); only the ones the AI chose are snapped to the library, and only on a confident match.
     const snapped = parsed.exercises
@@ -412,6 +414,8 @@ export async function POST(request: Request) {
         set_order: setOrder,
         // each set's own reps and percent when the AI wrote a set plan, else the row's; a percent only when no fixed weight was given
         target_reps: r.setPlan?.[setOrder]?.reps ?? r.reps,
+        // a "5+" set is saved as an AMRAP set (lib/set-types.ts setTypeForTargetReps)
+        set_type: setTypeForTargetReps(r.setPlan?.[setOrder]?.reps ?? r.reps),
         target_weight: r.weight,
         target_pct_max: r.weight == null ? (r.setPlan?.[setOrder]?.pctMax ?? r.pctMax ?? null) : null,
         target_rpe: r.rpe,

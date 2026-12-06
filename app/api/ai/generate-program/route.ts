@@ -341,7 +341,7 @@ export async function POST(request: Request) {
       // a percent of max, each set's own reps and percent, and the client's cue (a set plan decides the sets and the reps)
       // a training-max method's percents are converted to the one-rep max in code, never trusted to the model (Commander, Dec 5)
       ...readProgramRowExtras(r, { trainingMaxMethod }),
-      })), { trainingMaxMethod })
+      })), { trainingMaxMethod, youth: isYouth, pctOf: r.pctOf })
     );
 
     if (rows.length === 0) {

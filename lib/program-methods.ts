@@ -161,10 +161,14 @@ export function toOneRepMaxPercents<T extends { pctMax?: number | null; setPlan?
 // ---- no RPE on a wave's percent and AMRAP sets (Ron, Dec 6) ---------------------------------------------------------------------------
 // The builder labelled 5/3/1 main sets "RPE 8-9" next to the "5+": in a training-max wave or a rep-standard wave the percent and the plus set the effort, so a row of such a method that
 // carries a percent or an AMRAP set is saved with no RPE. Every other row (accessories, and every program of another method) keeps its RPE. Never left to the model.
-export function dropWaveRpe<T extends { rpe: number | null; reps: string | null; pctMax?: number | null; setPlan?: SetPlanEntry[] | null }>(row: T, trainingMaxMethod: boolean): T {
+// The callers pass `trainingMaxMethod` false for a youth or unknown-age build: those keep the RPE, and the youth clamp caps it (lib/youth-block.ts clampYouthRows; review, Dec 6).
+// Only the wave's own rows (review, Dec 6): a set plan with percents, or a percent the model said is of the training max. An accessory at a percent of the one-rep max ("Front Squat
+// 3x8 @ 60%") keeps its RPE, and "10+10" (each side) is not an AMRAP.
+export const AMRAP_REPS = /\d\s*\+(?!\s*\d)|\bamrap\b/i;
+export function dropWaveRpe<T extends { rpe: number | null; reps: string | null; pctMax?: number | null; setPlan?: SetPlanEntry[] | null }>(row: T, trainingMaxMethod: boolean, basis: PctBasis | null = null): T {
   if (!trainingMaxMethod || row.rpe == null) return row;
-  const pct = row.pctMax != null || (row.setPlan ?? []).some((s) => s.pctMax != null);
-  const amrap = [row.reps, ...(row.setPlan ?? []).map((s) => s.reps)].some((r) => r != null && (/\d\s*\+/.test(r) || /\bamrap\b/i.test(r)));
+  const pct = (row.setPlan ?? []).some((s) => s.pctMax != null) || (row.pctMax != null && basis === "training_max");
+  const amrap = [row.reps, ...(row.setPlan ?? []).map((s) => s.reps)].some((r) => r != null && AMRAP_REPS.test(r));
   return pct || amrap ? { ...row, rpe: null } : row;
 }
 
@@ -172,21 +176,28 @@ export function dropWaveRpe<T extends { rpe: number | null; reps: string | null;
 // 5/3/1 is a registered trademark covering fitness software, and Ron's standing call is "don't name-drop branded systems". The builder still understands the names when a coach types them
 // (METHODS above); what it SAVES (program name, day titles, notes, sequencing notes) uses plain words. The prompt says so; this makes sure a slip by the model never saves a brand name.
 // Method brand names only: generic words ("conjugate", "linear progression", "AMRAP", "training max") stay. Longest wordings first.
-const FIVE_THREE_ONE = String.raw`(?:wendler(?:['’]s)?\s+)?(?:(?<![\d/.])5\s*\/\s*3\s*\/\s*1(?![\d/])|\b531\b(?!\s*(?:lbs?|kg|%)))`;
+// Review, Dec 6: a bare 5/3/1 is often a rep scheme ("Week 3: 5/3/1+ at 75/85/95%", "Reps 5/3/1", "Tempo 5/3/1") and a bare 531 a number ("Deadlift 531 pounds", "a total of 531"), and
+// "starting strength" or "texas method" in lower case are ordinary words. So: 5/3/1 or 531 named with a supplement (BBB, FSL) or "Wendler" is the brand; a bare 5/3/1 is, unless it is a
+// rep scheme (a "+" after it, or reps, sets, tempo or "Week N:" next to it); a bare 531 only with "method", "program", "cycle", "template", "wave" or "block"; the two-word names only
+// when written as names (capitalised).
+const FIVE_THREE_ONE = String.raw`(?:wendler(?:['’]s)?\s+)?(?:(?<![\d/.])5\s*\/\s*3\s*\/\s*1(?![\d/])|\b531\b(?!\s*(?:lbs?|kg|%|pounds?)))`;
+const BARE_FIVE_THREE_ONE = String.raw`(?<!\b(?:reps?|sets?|tempo|week\s*\d+)\s*:?\s*)(?<![\d/.])5\s*\/\s*3\s*\/\s*1(?![\d/])(?!\s*\+)(?!\s*(?:reps?|sets?|tempo)\b)(?:\s+(?:method|program)\b)?`;
 const BRAND_NAMES: [RegExp, string | ((match: string, group?: string) => string)][] = [
   [new RegExp(String.raw`${FIVE_THREE_ONE}(?:\s+(?:method|program))?\s*(?:[-:–]\s*)?(?:boring\s+but\s+big|\bbbb\b)`, "gi"), "4-Week Training-Max Wave + 5x10"],
   [new RegExp(String.raw`${FIVE_THREE_ONE}(?:\s+(?:method|program))?\s*(?:[-:–]\s*)?(?:first\s+set\s+last|\bfsl\b)`, "gi"), "4-Week Training-Max Wave + Back-Off Sets"],
   [/(\d+\s*[x×]\s*\d+\s+)(?:boring\s+but\s+big|\bbbb\b)/gi, (_m, sets) => `${sets}supplemental`],
   [/\bboring\s+but\s+big\b|\bbbb\b/gi, "5x10 supplemental"],
   [/\bfirst\s+set\s+last\b|\bfsl\b/gi, "first-set back-off"],
-  [new RegExp(String.raw`${FIVE_THREE_ONE}(?:\s+(?:method|program))?`, "gi"), "Training-Max Wave"],
+  [/\bwendler(?:['’]s)?\s+(?:5\s*\/\s*3\s*\/\s*1|531)(?![\d/])(?:\s+(?:method|program)\b)?/gi, "Training-Max Wave"],
+  [new RegExp(BARE_FIVE_THREE_ONE, "gi"), "Training-Max Wave"],
+  [/\b531(?:\s+(?:method|program)\b|(?=\s+(?:cycle|template|wave|block)\b))/gi, "Training-Max Wave"],
   [/\bwendler(?:['’]s)?(?:\s+(?:method|program))?\b/gi, "Training-Max Wave"],
   [/\bjuggernaut(?:\s+method)?(?:\s*(?:[-:–]\s*)?(10|8|5|3)s\s+wave\b)?/gi, (_m, wave) => (wave ? `Rep-Standard Waves (${wave}s)` : "Rep-Standard Waves")],
   [/\bgzclp\b/gi, "Tiered Linear Progression"],
   [/\bgzcl(?:\s+method)?\b/gi, "Tiered Training"],
-  [/\btexas\s+method\b/gi, "Volume-Recovery-Intensity"],
+  [/\bTexas\s+[Mm]ethod\b|\bTEXAS\s+METHOD\b/g, "Volume-Recovery-Intensity"],
   [/\bwestside(?:\s+barbell)?(?:\s+(?:conjugate|method))*\b/gi, "Conjugate"],
-  [/\bstarting\s+strength\b/gi, "Novice Linear Progression"],
+  [/\bStarting\s+Strength\b|\bSTARTING\s+STRENGTH\b/g, "Novice Linear Progression"],
   [/\bstronglifts(?:\s*5\s*[x×]\s*5)?\b/gi, "Novice 5x5"],
 ];
 
@@ -194,18 +205,40 @@ export function plainMethodNames(text: string): string;
 export function plainMethodNames(text: string | null): string | null;
 export function plainMethodNames(text: string | null): string | null {
   if (text == null) return null;
-  let out = text;
+  // A bracket holding only a brand name goes, with the space before it (Commander, Dec 6: "(BBB)" after "Supplemental: 5x10 @ 50%" was saved as "(5x10 supplemental)", saying it twice);
+  // unless the bracket is all there is.
+  const unbracketed = text.replace(/\s*\(([^()]*)\)/g, (whole: string, inner: string) => (isOnlyBrandNames(inner) ? "" : whole));
+  let out = unbracketed.trim() ? unbracketed : text;
   for (const [re, to] of BRAND_NAMES) out = typeof to === "string" ? out.replace(re, to) : out.replace(re, (m: string, g?: string) => to(m, g));
   return out === text ? text : out.replace(/[ \t]{2,}/g, " ");
 }
 
+// Words that are only brand names ("BBB", "5/3/1 Boring But Big", "Juggernaut 10s wave"), with nothing else but spaces and joining marks.
+function isOnlyBrandNames(words: string): boolean {
+  let rest = words;
+  // a set count said with the name ("5x10 BBB") is not a brand name, so the bracket stays
+  for (const [re] of BRAND_NAMES) rest = rest.replace(re, (_m: string, g?: unknown) => (typeof g === "string" && /\d\s*[x×]\s*\d/.test(g) ? g : ""));
+  return rest !== words && /^[\s\-–:,/+&]*$/.test(rest);
+}
+
 // The guides for the methods the coach's words name, in the order above; null when none is named.
 export function methodGuidance(text: string): string | null {
-  const hits = METHODS.filter((m) => m.names.test(text));
+  const hits = METHODS.filter((m) => namedNotDenied(m.names, text));
   if (hits.length === 0) return null;
   return `The training method the coach named, and its real structure (follow it; the coach's own words still win where they differ):\n${hits.map((m) => `- ${m.guide}`).join("\n")}`;
 }
 
 export function methodKeys(text: string): string[] {
-  return METHODS.filter((m) => m.names.test(text)).map((m) => m.key);
+  return METHODS.filter((m) => namedNotDenied(m.names, text)).map((m) => m.key);
+}
+
+// A method the coach names only to rule it out is not the method (review, Dec 6: "not 5/3/1, plain linear progression with percents" was read as 5/3/1, so its percents were
+// converted as training-max percents). A mention counts unless "not", "no", "without", "instead of", "rather than", "avoid", "skip" or "never" comes before it in the same phrase.
+const DENIED_BEFORE = /\b(?:not|no|without|instead\s+of|rather\s+than|avoid|skip|never|don'?t\s+(?:want|use|do))\b[^.,;!?]*$/i;
+function namedNotDenied(names: RegExp, text: string): boolean {
+  for (const m of text.matchAll(new RegExp(names.source, names.flags.includes("g") ? names.flags : `${names.flags}g`))) {
+    const at = m.index ?? 0;
+    if (!DENIED_BEFORE.test(text.slice(Math.max(0, at - 40), at))) return true;
+  }
+  return false;
 }

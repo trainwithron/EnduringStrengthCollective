@@ -140,7 +140,9 @@ describe("the thread is kept with the program and comes back after a reload", ()
     expect(load).toContain("await findThread()");
     expect(load).not.toContain("ensureThread");
     expect(chat.slice(chat.indexOf("function findThread("), chat.indexOf("function ensureThread("))).not.toContain(".insert(");
-    expect(chat).toContain('.from("coach_chat_messages").select("id, role, body").eq("thread_id", id).order("created_at", { ascending: true })');
+    // the newest 200, shown oldest first
+    expect(chat).toContain('.from("coach_chat_messages").select("id, role, body").eq("thread_id", id).order("created_at", { ascending: false }).limit(200);');
+    expect(chat).toContain("as { id: string; role: string; body: string }[]).reverse().map((r) => decodeMsg(r.id, r.role, r.body))");
     expect(chat).toContain("decodeMsg(r.id, r.role, r.body)");
     expect(chat).toContain('.from("coach_chat_messages").insert({ thread_id: id, coach_id: coachId.current, role: row.role, body: row.body })');
     expect(chat).toContain("This conversation isn't saving right now, so it won't be here next time. The program itself is saved.");

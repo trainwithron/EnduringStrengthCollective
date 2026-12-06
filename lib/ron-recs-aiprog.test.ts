@@ -17,7 +17,13 @@ describe("1. plain names, not method brand names, in what the builder saves", ()
   it("the names the audit saved come out in plain words", () => {
     expect(plainMethodNames("5/3/1 Boring But Big")).toBe("4-Week Training-Max Wave + 5x10");
     expect(plainMethodNames("Juggernaut Method 10s Wave")).toBe("Rep-Standard Waves (10s)");
-    expect(plainMethodNames("Squat (5/3/1 Boring But Big)")).toBe("Squat (4-Week Training-Max Wave + 5x10)");
+    // a bracket that is only a brand name goes, with the space before it (Commander, Dec 6: "Supplemental: 5x10 @ 50% (BBB)." was saved with "(5x10 supplemental)")
+    expect(plainMethodNames("Squat (5/3/1 Boring But Big)")).toBe("Squat");
+    expect(plainMethodNames("Supplemental: 5x10 @ 50% (BBB).")).toBe("Supplemental: 5x10 @ 50%.");
+    expect(plainMethodNames("Squat Day (Juggernaut 10s wave - Accumulation)")).toBe("Squat Day (Rep-Standard Waves (10s) - Accumulation)");
+    expect(plainMethodNames("Back squat (5x10 BBB)")).toBe("Back squat (5x10 supplemental)");
+    expect(plainMethodNames("(BBB)")).toBe("(5x10 supplemental)");
+    expect(plainMethodNames("Squat (heavy)")).toBe("Squat (heavy)");
     expect(plainMethodNames("Wendler 5/3/1 BBB - Week 1")).toBe("4-Week Training-Max Wave + 5x10 - Week 1");
     expect(plainMethodNames("531 FSL")).toBe("4-Week Training-Max Wave + Back-Off Sets");
     expect(plainMethodNames("Main sets: 65/75/85% of training max, last set AMRAP. Then 5x10 BBB at 50% TM.")).toBe("Main sets: 65/75/85% of training max, last set AMRAP. Then 5x10 supplemental at 50% TM.");
@@ -61,7 +67,7 @@ describe("1. plain names, not method brand names, in what the builder saves", ()
       "Day 1",
       { trainingMaxMethod: true },
     )!;
-    expect(day.title).toBe("Squat (4-Week Training-Max Wave + 5x10)");
+    expect(day.title).toBe("Squat");
     expect(day.exercises[0].note).toBe("Then 5x10 supplemental at 50% TM.");
     // the exercise's own name is never touched
     expect(day.exercises[0].exerciseName).toBe("Barbell Back Squat");
@@ -80,7 +86,7 @@ describe("1. plain names, not method brand names, in what the builder saves", ()
     expect(gen).toContain("plainProgramText({");
     expect(gen).toContain("plainProgramRow(clampAiRow(normalizeTimedRow({");
     // the day builder's title and notes come through readDayResult (lib/ai-day-run.ts)
-    expect(read("app/api/ai/build-day/route.ts")).toContain("parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod })");
+    expect(read("app/api/ai/build-day/route.ts")).toContain("parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod, youth: youthBlock !== null })");
     expect(read("lib/write-imported-program.ts")).not.toContain("plainMethodNames");
     expect(read("lib/workout-import-parser.ts")).not.toContain("plainMethodNames");
   });
@@ -98,7 +104,9 @@ describe("4. a wave's percent and AMRAP sets carry no RPE", () => {
   it("an AMRAP row with no percent in such a method loses its RPE too; a row with neither keeps it", () => {
     expect(dropWaveRpe({ rpe: 9, reps: "10+" }, true).rpe).toBeNull();
     expect(dropWaveRpe({ rpe: 9, reps: "AMRAP" }, true).rpe).toBeNull();
-    expect(dropWaveRpe({ rpe: 8, reps: "5", pctMax: 70 }, true).rpe).toBeNull();
+    // a percent alone is the wave's only when the model said it is of the training max (review, Dec 6)
+    expect(dropWaveRpe({ rpe: 8, reps: "5", pctMax: 70 }, true, "training_max").rpe).toBeNull();
+    expect(dropWaveRpe({ rpe: 8, reps: "5", pctMax: 70 }, true).rpe).toBe(8);
     expect(dropWaveRpe({ rpe: 7, reps: "8-10" }, true).rpe).toBe(7);
   });
   it("every other program keeps its RPE, percent and AMRAP sets included", () => {
@@ -111,10 +119,12 @@ describe("4. a wave's percent and AMRAP sets carry no RPE", () => {
     expect(plainProgramRow({ ...row, setPlan: undefined, pctMax: undefined, reps: "10" }, { trainingMaxMethod: true }).rpe).toBe(8);
     expect(plainProgramRow(row).rpe).toBe(8);
   });
-  it("the youth clamp still caps an RPE that is there, and leaves a dropped one empty", () => {
-    const day = readDayResult({ title: "Squat", exercises: [wave, { ...accessory, rpe: 9 }] }, "Day 1", { trainingMaxMethod: true })!;
+  it("a youth build never loses the RPE: the wave's rows keep it and the youth clamp caps it at 8 (review, Dec 6)", () => {
+    const day = readDayResult({ title: "Squat", exercises: [wave, { ...accessory, rpe: 9 }] }, "Day 1", { trainingMaxMethod: true, youth: true })!;
+    expect(day.exercises[0].rpe).toBe(8.5);
     const youth = clampYouthRows(day.exercises);
-    expect(youth.rows.map((r) => r.rpe)).toEqual([null, 8]);
+    expect(youth.rows.map((r) => r.rpe)).toEqual([8, 8]);
+    expect(youth.flags).toContain("Effort was lowered to RPE 8 where it was higher, because this client is under 18 or has no birthdate on file.");
     // and a non-wave youth program is capped as before
     expect(clampYouthRows([{ exerciseName: "Barbell Back Squat", reps: "5", rpe: 9 }]).rows[0].rpe).toBe(8);
   });
@@ -197,6 +207,7 @@ describe("2. a paused build comes back after a reload", () => {
     referenceId: null,
     token: "body.sig",
     items: [{ week: 1, day: 1, title: "Full body A", state: "done" }, { week: 1, day: 2, title: "Mobility", state: "done" }],
+    building: { week: 1, day: 3 },
   };
   it("what is kept reads back the same; nothing usable when missing, broken, too old or empty", () => {
     expect(readRunMemory(encodeRunMemory(memory), now)).toEqual(memory);

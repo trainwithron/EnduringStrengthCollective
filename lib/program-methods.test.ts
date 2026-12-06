@@ -189,7 +189,7 @@ describe("training-max percents are converted to the one-rep max in code", () =>
     expect(noBasis?.exercises[0].setPlan?.map((x) => x.pctMax)).toEqual([58.5, 67.5, 76.5]);
     const route = read("app/api/ai/build-day/route.ts");
     expect(route).toContain("const trainingMaxMethod = usesTrainingMax(sayings);");
-    expect(route).toContain("parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod });");
+    expect(route).toContain("parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod, youth: youthBlock !== null });");
     expect(route).toContain("target_pct_max: r.weight == null ? (r.setPlan?.[setOrder]?.pctMax ?? r.pctMax ?? null) : null,");
   });
   it("both prompts ask for the method's own percents and their basis, never a converted number", () => {

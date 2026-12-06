@@ -30,6 +30,7 @@ import type { DemoRow } from "@/lib/exercise-demo";
 import {
   decodeMsg,
   encodeMsg,
+  builtDayAction,
   encodeRunMemory,
   isReplyToPlan,
   KEPT_KINDS,
@@ -183,8 +184,9 @@ export function ProgramBuilderChat({
       const id = await findThread();
       let back: ChatMsg[] = [];
       if (id) {
-        const { data } = await supabase.from("coach_chat_messages").select("id, role, body").eq("thread_id", id).order("created_at", { ascending: true }).limit(200);
-        back = ((data ?? []) as { id: string; role: string; body: string }[]).map((r) => decodeMsg(r.id, r.role, r.body)).filter((m): m is ChatMsg => m !== null);
+        // the NEWEST 200, shown oldest first (review, Dec 6: the oldest 200 were read, so on a long thread the newest message, which decides what comes back open, was not the last one)
+        const { data } = await supabase.from("coach_chat_messages").select("id, role, body").eq("thread_id", id).order("created_at", { ascending: false }).limit(200);
+        back = ((data ?? []) as { id: string; role: string; body: string }[]).reverse().map((r) => decodeMsg(r.id, r.role, r.body)).filter((m): m is ChatMsg => m !== null);
       }
       // A paused run (or one the reload cut off) comes back paused, and a plan still waiting on its questions comes back open (lib/builder-chat.ts reopenOnLoad; Ron, Dec 6).
       // Only when nothing has started in this sitting meanwhile.
@@ -203,6 +205,7 @@ export function ProgramBuilderChat({
         saidKeys.current = m.saidKeys;
         referenceId.current = m.referenceId;
         token.current = m.token;
+        interrupted.current = m.building;
         finishedWeeks.current = new Set(m.built.map((s) => s.week));
         progressItems.current = m.items;
         progressId.current = reopened.progressId;
@@ -247,6 +250,8 @@ export function ProgramBuilderChat({
   const existingNow = () => daysRef.current.map((d) => ({ week: d.weekNumber, day: d.dayIndex, hasExercises: d.items.some((i) => i.kind === "exercise") }));
   const hasBuilt = () => daysRef.current.some((d) => d.items.some((i) => i.kind === "exercise"));
   const queue = useRef<DaySlot[]>([]);
+  // The day a reload cut off mid-build (set only when a kept run comes back): when the run reaches it again it is the run's own day (takeExistingDay).
+  const interrupted = useRef<DaySlot | null>(null);
   const token = useRef<string | null>(null);
   const request = useRef("");
   const corrections = useRef<string[]>([]);
@@ -312,6 +317,7 @@ export function ProgramBuilderChat({
           token: token.current,
           // the days built so far (the one being built when the page goes is built again on Resume, unless it was finished)
           items: progressItems.current.filter((i) => i.state === "done"),
+          building: progressItems.current.filter((i) => i.state === "now").map((i) => ({ week: i.week, day: i.day }))[0] ?? null,
         }),
       );
     } catch {
@@ -331,7 +337,7 @@ export function ProgramBuilderChat({
     if (res?.ok) setApplied((prev) => prev.filter((a) => a.id !== rule.id));
   }
 
-  async function callDay(mode: "build" | "fix", slot: DaySlot): Promise<{ ok: true; workoutId: string; flags: string[]; applied: AppliedRule[] } | { ok: false; message: string }> {
+  async function callDay(mode: "build" | "fix", slot: DaySlot): Promise<{ ok: true; workoutId: string; flags: string[]; applied: AppliedRule[] } | { ok: false; message: string; exists?: boolean }> {
     try {
       const res = await fetch("/api/ai/build-day", {
         method: "POST",
@@ -341,7 +347,8 @@ export function ProgramBuilderChat({
       const data = await readAiJson(res);
       // a day that failed after the run's AI calls hands back a token counting them: kept, so Resume is the same run and is not charged again (review of ee32d2c1)
       if (typeof data.runToken === "string") token.current = data.runToken;
-      if (!res.ok || !data.workoutId) return { ok: false, message: (data.error as string | undefined) ?? COULDNT };
+      // the day already has exercises (the route's 409, before any AI work): the run decides what to do with it (takeExistingDay)
+      if (!res.ok || !data.workoutId) return { ok: false, message: (data.error as string | undefined) ?? COULDNT, exists: res.status === 409 && /already has exercises/.test(String(data.error ?? "")) };
       for (const k of Array.isArray(data.kept) ? (data.kept as { key?: unknown; line?: unknown; onPurpose?: unknown }[]) : []) {
         if (typeof k?.key !== "string" || typeof k.line !== "string") continue;
         // only what was kept on purpose is left alone on later days; every note is said once
@@ -406,6 +413,8 @@ export function ProgramBuilderChat({
       setProgress([...progressItems.current.filter((i) => i.state === "done"), { week: slot.week, day: slot.day, title: null, state: "now" }], null);
       const result = await callDay("build", slot);
       if (!result.ok) {
+        // A day that already has exercises is taken, built again or left, and the run goes on (Commander, Dec 6: after a reload Resume stopped on it every time).
+        if (result.exists && (await takeExistingDay(slot))) continue;
         setPhase("paused");
         setProgress(progressItems.current.filter((i) => i.state === "done"), "paused");
         say(result.message.includes("already has exercises") ? `Week ${slot.week}, Day ${slot.day} already has exercises, so I left it. Say "redo day ${slot.day}" to replace it.` : result.message, "error");
@@ -434,6 +443,47 @@ export function ProgramBuilderChat({
     if (top < 24) push({ kind: "offer_week", week: top + 1 });
   }
 
+  // The run reached a day that already has exercises (lib/builder-chat.ts builtDayAction): the run's own day that a reload cut off and the server finished is ticked with its title;
+  // the run's own day only partly saved is cleared to be built again (once); a day the run did not build is left as it is, said once. True: the run goes on.
+  async function takeExistingDay(slot: DaySlot): Promise<boolean> {
+    const own = interrupted.current;
+    interrupted.current = null;
+    const supabase = createBrowserClient();
+    const { data } = await supabase.from("workouts").select("id, week_number, day_index, group_workout_exercises ( id, group_workout_exercise_sets ( id ) )").eq("program_id", programId);
+    const rows = (data ?? []) as { id: string; week_number: number; day_index: number; group_workout_exercises: { id: string; group_workout_exercise_sets: { id: string }[] | null }[] | null }[];
+    const at = (s: DaySlot) => rows.find((w) => w.week_number === s.week && w.day_index === s.day);
+    const day = at(slot);
+    const setsPerExercise = (day?.group_workout_exercises ?? []).map((e) => (e.group_workout_exercise_sets ?? []).length);
+    const finishedCounts = builtByRun.current.map((s) => (at(s)?.group_workout_exercises ?? []).length).filter((n) => n > 0);
+    const action = builtDayAction({ slot, interrupted: own, setsPerExercise, finishedCounts });
+    const done = progressItems.current.filter((i) => i.state === "done");
+    if (action === "take" && day) {
+      const title = await show(day.id);
+      lastBuilt.current = slot;
+      builtByRun.current.push(slot);
+      finishedWeeks.current.add(slot.week);
+      queue.current.shift();
+      setProgress([...done, { week: slot.week, day: slot.day, title, state: "done" }], null);
+      return true;
+    }
+    if (action === "rebuild" && day) {
+      // the same rule as a rebuild: a program clients are already training on is never changed
+      if (await readProgramIsFollowed(supabase, programId)) return false;
+      const cleared = await checked(supabase.from("group_workout_exercises").delete().eq("workout_id", day.id).select("id"), { expectRows: true });
+      if (!cleared.ok) return false;
+      await show(day.id);
+      // the loop builds this day again, now that it is empty
+      return true;
+    }
+    if (action === "skip") {
+      queue.current.shift();
+      setProgress(done, null);
+      say(`Week ${slot.week}, Day ${slot.day} already has exercises, so I left it. Say "redo day ${slot.day}" to replace it.`);
+      return true;
+    }
+    return false;
+  }
+
   // A run from the coach's words: the days in order, the week's size sent with each day (where its mobility days go). `slots` for a rebuild (the days just cleared).
   // `keep`: changes that go along from the first day (a correction typed into a run whose days were deleted).
   function startRun(said: string, slots?: DaySlot[], keep: string[] = []) {
@@ -443,6 +493,7 @@ export function ProgramBuilderChat({
     saidKeys.current = [];
     corrections.current = keep;
     token.current = null;
+    interrupted.current = null;
     pauseRequested.current = false;
     finishedWeeks.current = new Set();
     runFlags.current = [];
@@ -543,6 +594,7 @@ export function ProgramBuilderChat({
     if (phase === "building") return;
     patch(msgId, { done: true });
     token.current = null;
+    interrupted.current = null;
     pauseRequested.current = false;
     finishedWeeks.current = new Set();
     runFlags.current = [];

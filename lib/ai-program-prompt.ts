@@ -149,9 +149,9 @@ export function plainProgramText<T extends { programName: string; sequencingNote
 }
 
 // One row as the whole-program builder keeps it: its week and day labels (the day label becomes the day's title) in plain words, and a wave's percent and AMRAP sets with no RPE
-// (lib/program-methods.ts dropWaveRpe).
-export function plainProgramRow<T extends { week: string; day: string; rpe: number | null; reps: string | null; pctMax?: number | null; setPlan?: SetPlanEntry[] | null }>(row: T, opts: { trainingMaxMethod?: boolean } = {}): T {
-  return dropWaveRpe({ ...row, week: plainMethodNames(row.week), day: plainMethodNames(row.day) }, opts.trainingMaxMethod === true);
+// (lib/program-methods.ts dropWaveRpe; `pctOf` is the model's own basis for the row's percents). A youth build keeps the RPE, for the youth clamp to cap (review, Dec 6).
+export function plainProgramRow<T extends { week: string; day: string; rpe: number | null; reps: string | null; pctMax?: number | null; setPlan?: SetPlanEntry[] | null }>(row: T, opts: { trainingMaxMethod?: boolean; youth?: boolean; pctOf?: unknown } = {}): T {
+  return dropWaveRpe({ ...row, week: plainMethodNames(row.week), day: plainMethodNames(row.day) }, opts.trainingMaxMethod === true && opts.youth !== true, readPctBasis(opts.pctOf));
 }
 
 function readRowPercents(r: { pctMax?: unknown; setPlan?: unknown }): { pctMax?: number; setPlan?: SetPlanEntry[]; sets?: number; reps?: string | null; note?: string } {

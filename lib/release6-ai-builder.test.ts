@@ -40,7 +40,7 @@ describe("a coach building their own program is not capped for want of a birthda
 });
 
 describe("a young client's program is clamped on the server", () => {
-  it("effort above RPE 8 is lowered, reps outside 6 to 15 are flagged, AMRAP and in-range reps are left", () => {
+  it("effort above RPE 8 is lowered, reps outside 6 to 15 are flagged, an AMRAP row with no RPE gets RPE 8 and is flagged, in-range reps are left", () => {
     const rows = [
       { exerciseName: "Squat", reps: "5", rpe: 9 },
       { exerciseName: "Curl", reps: "20", rpe: 7 },
@@ -48,7 +48,8 @@ describe("a young client's program is clamped on the server", () => {
       { exerciseName: "Plank Hold", reps: "AMRAP", rpe: null },
     ];
     const out = clampYouthRows(rows);
-    expect(out.rows.map((r) => r.rpe)).toEqual([YOUTH_RPE_CAP, 7, 8, null]);
+    expect(out.rows.map((r) => r.rpe)).toEqual([YOUTH_RPE_CAP, 7, 8, YOUTH_RPE_CAP]);
+    expect(out.flags.some((f) => f.startsWith("Plank Hold is written as AMRAP"))).toBe(true);
     expect(out.flags.some((f) => f.startsWith("Squat is written as 5 reps"))).toBe(true);
     expect(out.flags.some((f) => f.startsWith("Curl is written as 20 reps"))).toBe(true);
     expect(out.flags.some((f) => f.startsWith("Row"))).toBe(false);

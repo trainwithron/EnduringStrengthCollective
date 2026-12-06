@@ -233,10 +233,43 @@ export interface RunMemory {
   referenceId: string | null;
   token: string | null;
   items: ProgressItem[];
+  // The day being built when the page went (the server may have finished it anyway): when Resume reaches it, it is this run's own day, not the coach's (builtDayAction).
+  building: { week: number; day: number } | null;
 }
 
+// A day the run reaches that already has exercises (Commander, Dec 6: after a reload during "Week 1, Day 2 · building" the server finished Day 2 anyway, and Resume said "already has
+// exercises" and stopped there, every time). Which of three:
+//  * "take": the run's own day the reload cut off, and the server finished it (every exercise has its sets, and as many exercises as the fewest in a day this run finished, or 4
+//    when it finished none): it counts as built, ticked with its title, and the run goes on;
+//  * "rebuild": the run's own day, only partly saved (an exercise with no sets, or fewer exercises than that): it is cleared and built again, then the run goes on;
+//  * "skip": a day the run did not build (the coach's own work): it is left as it is with the usual line ("say redo day 2"), and the run goes on to the next day.
+export const FINISHED_DAY_MIN_EXERCISES = 4;
+export function builtDayAction(input: { slot: { week: number; day: number }; interrupted: { week: number; day: number } | null; setsPerExercise: number[]; finishedCounts: number[] }): "take" | "rebuild" | "skip" {
+  const own = input.interrupted != null && input.interrupted.week === input.slot.week && input.interrupted.day === input.slot.day;
+  if (!own) return "skip";
+  const fewest = input.finishedCounts.length > 0 ? Math.min(...input.finishedCounts) : FINISHED_DAY_MIN_EXERCISES;
+  const finished = input.setsPerExercise.length > 0 && input.setsPerExercise.every((n) => n > 0) && input.setsPerExercise.length >= fewest;
+  return finished ? "take" : "rebuild";
+}
+
+export const RUN_MEMORY_PREFIX = "builder-run:";
 export function runMemoryKey(coachId: string, programId: string): string {
-  return `builder-run:${coachId}:${programId}`;
+  return `${RUN_MEMORY_PREFIX}${coachId}:${programId}`;
+}
+
+// Signing out clears every kept run on this device (review, Dec 6: they hold the coach's request, which can name a client's injury, and a run token).
+export function clearAllRunMemory(storage: { length: number; key(i: number): string | null; removeItem(k: string): void } | null): void {
+  if (!storage) return;
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < storage.length; i++) {
+      const k = storage.key(i);
+      if (k && k.startsWith(RUN_MEMORY_PREFIX)) keys.push(k);
+    }
+    for (const k of keys) storage.removeItem(k);
+  } catch {
+    // Storage blocked: nothing to clear.
+  }
 }
 
 export function encodeRunMemory(m: RunMemory): string {
@@ -266,6 +299,7 @@ export function readRunMemory(raw: string | null | undefined, now: number): RunM
     plan,
     built: (Array.isArray(o.built) ? o.built : []).filter(isSlot).map((s) => ({ week: s.week, day: s.day })),
     lastBuilt: isSlot(o.lastBuilt) ? { week: o.lastBuilt.week, day: o.lastBuilt.day } : null,
+    building: isSlot(o.building) ? { week: o.building.week, day: o.building.day } : null,
     daysPerWeek: Number.isInteger(o.daysPerWeek) ? (o.daysPerWeek as number) : null,
     keptKeys: strings(o.keptKeys, 20),
     saidKeys: strings(o.saidKeys, 50),

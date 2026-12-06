@@ -237,7 +237,8 @@ export function fillCarryTimes<T extends { exerciseName: string; reps: string | 
 
 // Checks the model's day: at least one exercise, at most 14, each with a name and a whole number of sets. Returns null when it is not usable.
 // `trainingMaxMethod`: the request names a method written in training-max percents; its percents are converted to the one-rep max here, never by the model (Commander, Dec 5).
-export function readDayResult(parsed: unknown, fallbackTitle: string, opts: { trainingMaxMethod?: boolean } = {}): DayResult | null {
+// `youth`: the build is for a client under 18 or with no birthdate on file (or the request names under-18s): the wave's rows keep their RPE, for the youth clamp to cap (review, Dec 6).
+export function readDayResult(parsed: unknown, fallbackTitle: string, opts: { trainingMaxMethod?: boolean; youth?: boolean } = {}): DayResult | null {
   if (!parsed || typeof parsed !== "object") return null;
   const p = parsed as { title?: unknown; exercises?: unknown };
   if (!Array.isArray(p.exercises) || p.exercises.length === 0 || p.exercises.length > 14) return null;
@@ -251,8 +252,9 @@ export function readDayResult(parsed: unknown, fallbackTitle: string, opts: { tr
     // the client's cue in plain words, never a method's brand name (lib/program-methods.ts plainMethodNames)
     const note = typeof r.note === "string" && r.note.trim() ? plainMethodNames(r.note.trim()).slice(0, 200) : null;
     // percents as percents of the one-rep max (a training-max percent converted: lib/program-methods.ts toOneRepMaxPercents)
-    const pcts = toOneRepMaxPercents({ pctMax: readPctMax(r.pctMax), setPlan }, readPctBasis(r.pctOf), opts.trainingMaxMethod === true);
-    // a wave's percent and AMRAP sets carry no RPE (lib/program-methods.ts dropWaveRpe; Ron, Dec 6)
+    const basis = readPctBasis(r.pctOf);
+    const pcts = toOneRepMaxPercents({ pctMax: readPctMax(r.pctMax), setPlan }, basis, opts.trainingMaxMethod === true);
+    // a wave's percent and AMRAP sets carry no RPE (lib/program-methods.ts dropWaveRpe; Ron, Dec 6), except in a youth build
     exercises.push(dropWaveRpe(clampAiRow({
       exerciseName: name,
       // a set plan decides the number of sets and the row's reps
@@ -267,7 +269,7 @@ export function readDayResult(parsed: unknown, fallbackTitle: string, opts: { tr
       rest: typeof r.rest === "string" && r.rest.trim() ? r.rest.trim().slice(0, 40) : typeof r.rest === "number" && Number.isFinite(r.rest) && r.rest >= 0 ? String(r.rest) : null,
       timeSeconds: num(r.timeSeconds),
       coachNamed: r.coachNamed === true,
-    }), opts.trainingMaxMethod === true));
+    }), opts.trainingMaxMethod === true && opts.youth !== true, basis));
   }
   const title = typeof p.title === "string" && p.title.trim() ? plainMethodNames(p.title.trim()).slice(0, 60) : fallbackTitle;
   // after the Spotter's repair note (lib/builder-spotter.ts): why the day keeps stacked work on purpose, in a few words
@@ -286,7 +288,7 @@ export const TOO_LONG_MESSAGE = "That day was too long to write. Try Resume, or 
 export const UNUSABLE_RETRY_NOTE = "Your last answer for this day could not be read. Write the day again as valid JSON only, exactly the shape above, with the number of exercises asked above.";
 
 // Reads the model's answer text into a day, or null when it is not usable (never throws): the route's one retry decides what to do with a null.
-export function parseDayAnswer(text: string, fallbackTitle: string, extract: (t: string) => string, opts: { trainingMaxMethod?: boolean } = {}): DayResult | null {
+export function parseDayAnswer(text: string, fallbackTitle: string, extract: (t: string) => string, opts: { trainingMaxMethod?: boolean; youth?: boolean } = {}): DayResult | null {
   try {
     return readDayResult(JSON.parse(extract(text)), fallbackTitle, opts);
   } catch {
