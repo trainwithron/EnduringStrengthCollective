@@ -29,6 +29,7 @@ import { describeSets, methodGuidance, methodKeys, usesTrainingMax } from "@/lib
 import { loadProgramMethodRequest, methodWordsFor } from "@/lib/program-method-memory";
 import { setTypeForTargetReps } from "@/lib/set-types";
 import { CLIENT_READ_FAILED_MESSAGE, resolveProgramClient } from "@/lib/program-client";
+import { fillSameMovementTags, tagLookupNames } from "@/lib/exercise-demo";
 
 // ONE workout per call (about 10 to 20 seconds), so a long program is many short calls and none of them can hit a time limit.
 export const maxDuration = 60;
@@ -238,7 +239,7 @@ export async function POST(request: Request) {
     if (names.length === 0) return info;
     const [{ data: patternRows }, { data: tagRows }] = await Promise.all([
       supabase.from("movement_pattern_exercises").select("exercise_name, movement_pattern_id, tier, movement_patterns!inner ( created_by )").eq("movement_patterns.created_by", user!.id).in("exercise_name", names),
-      supabase.from("exercise_biomech_tags").select("exercise_name, biomech_tags!inner ( key, joint )").eq("role", "prime_mover").in("exercise_name", names),
+      supabase.from("exercise_biomech_tags").select("exercise_name, biomech_tags!inner ( key, joint )").eq("role", "prime_mover").in("exercise_name", tagLookupNames(names)),
     ]);
     for (const r of (patternRows ?? []) as any[]) if (!info.patternByName.has(r.exercise_name)) info.patternByName.set(r.exercise_name, { id: r.movement_pattern_id as string, tier: (r.tier ?? null) as SpotterTier | null });
     for (const r of (tagRows ?? []) as any[]) {
@@ -248,6 +249,7 @@ export async function POST(request: Request) {
       t.joints.push((r.biomech_tags.joint as string | null) ?? null);
       info.tagsByName.set(r.exercise_name, t);
     }
+    fillSameMovementTags(names, info.tagsByName); // an older spelling reads the tags of the final name (lib/exercise-demo.ts)
     return info;
   }
   const libraryItems: LibraryItem[] = (libraryRows ?? []).filter((r: any) => !isBadExerciseName(r.name as string)).map((r: any) => ({ name: r.name as string, category: (r.category as string | null) ?? null, pattern: null, tier: null }));

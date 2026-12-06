@@ -16,6 +16,7 @@ import { loadReferenceBlock } from "@/lib/reference-context";
 import { choicesForSlot, slotLabel, type LadderRung, type Level, type Side, type SlotTier } from "@/lib/slot-templates";
 import { dayHeading, type TemplateSlot } from "@/lib/use-template";
 import { CLIENT_READ_FAILED_MESSAGE, resolveCoachedClient } from "@/lib/program-client";
+import { fillSameMovementTags, tagLookupNames } from "@/lib/exercise-demo";
 import {
   PICK_FAILED_MESSAGE,
   TEMPLATE_PICK_MAX_TEXT,
@@ -87,11 +88,12 @@ export async function POST(request: Request) {
   const candidateNames = [...new Set(Object.values(ladders).flat().map((r) => r.exerciseName))];
   const tagsByName = new Map<string, string[]>();
   if (candidateNames.length > 0) {
-    const { data: tagRows } = await supabase.from("exercise_biomech_tags").select("exercise_name, biomech_tags ( label )").in("exercise_name", candidateNames.slice(0, 400));
+    const { data: tagRows } = await supabase.from("exercise_biomech_tags").select("exercise_name, biomech_tags ( label )").in("exercise_name", tagLookupNames(candidateNames.slice(0, 400)));
     for (const t of (tagRows ?? []) as any[]) {
       const label = (t.biomech_tags as { label?: string } | null)?.label;
       if (label) tagsByName.set(t.exercise_name, [...(tagsByName.get(t.exercise_name) ?? []), label]);
     }
+    fillSameMovementTags(candidateNames, tagsByName); // an older spelling reads the tags of the final name (lib/exercise-demo.ts)
   }
 
   const slotCandidates: TemplateSlotCandidates[] = slots.map((s, i) => {
