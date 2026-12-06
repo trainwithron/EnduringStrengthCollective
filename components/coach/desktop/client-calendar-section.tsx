@@ -14,6 +14,7 @@ import type { WorkoutOption } from "@/components/coach/desktop/assign-workout-fo
 import { computeScheduledDates } from "@/lib/program-schedule";
 import { isHabitDueOn } from "@/lib/habits";
 import { RecipeLibraryRail } from "@/components/coach/desktop/recipe-library-rail";
+import { mealYouthWording } from "@/lib/youth-block";
 import { assignedMealsBySlotFromMeals, type MealEntryPayload } from "@/lib/meal-plan-assignment";
 
 function dateKey(d: Date): string {
@@ -185,6 +186,8 @@ export async function ClientCalendarSection({
     : { data: [] };
   const mealPlanByDateKey = new Map((mealPlanRows ?? []).map((m) => [m.log_date, m]));
   const standingTarget = macrosEnabled ? await fetchStandingHistory(supabase, athleteId) : null;
+  // The meal planners' youth wording rule for a meal dragged onto a day from the recipe rail (a read that failed counts as youth).
+  const youthWording = macrosEnabled ? ((await mealYouthWording(supabase, athleteId, athleteId === coachId)) ?? true) : false;
 
   // The coach's own bookings this month, across every client — an overlay
   // so scheduling for this athlete doesn't happen blind to the coach's own
@@ -327,6 +330,7 @@ export async function ClientCalendarSection({
           workoutOptions={workoutOptions}
           latestBodyWeight={latestWeightRow?.weight ?? null}
           coachId={coachId}
+          youthWording={youthWording}
         />
       </div>
 

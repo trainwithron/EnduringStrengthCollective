@@ -1,14 +1,15 @@
 // Server-side helper: computes today's real, coach-mappable Key-12
 // micronutrient estimate across every meal in a GeneratedMeal[] plan.
-// Reuses lib/meal-nutrient-estimate.ts's pure math per meal (built-in
-// recipes via lib/builtin-recipe-ingredients.ts, custom Recipe Hub v2
-// recipes via their own recipe_ingredients rows), then sums across the
-// day. Honest about partial coverage — never presents a total that
+// Reuses lib/meal-nutrient-estimate.ts's pure math per meal (a coach's
+// own Recipe Hub v2 recipes, via their own recipe_ingredients rows), then
+// sums across the day. A meal is only ever estimated from its OWN recipe's
+// rows: a starter-library meal ("l_chicken_rice_broccoli") or an AI option
+// has none here and adds nothing (the 24 retired built-in recipes and their
+// rough ingredient table are gone, Ron Dec 6). Honest about partial coverage — never presents a total that
 // silently omits an unmapped ingredient's contribution as if complete.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { GeneratedMeal } from "./meal-engine";
 import { estimateMealMicronutrients, type NutrientTotals } from "./meal-nutrient-estimate";
-import { BUILTIN_RECIPE_INGREDIENTS, toRecipeIngredientDefs } from "./builtin-recipe-ingredients";
 import { KEY_12_NUTRIENTS } from "./nutrient-keys";
 import type { RecipeIngredientDef } from "./recipe-scaling";
 
@@ -19,6 +20,8 @@ export interface DailyMicronutrientEstimate {
   hasAnyData: boolean;
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export async function computeTodaysMicronutrients(
   supabase: SupabaseClient,
   meals: GeneratedMeal[]
@@ -28,27 +31,16 @@ export async function computeTodaysMicronutrients(
   let coveredIngredientCount = 0;
   let totalIngredientCount = 0;
 
-  const recipeIds = meals.map((m) => m.options[0]?.recipeId).filter((id): id is string => !!id);
-  if (recipeIds.length === 0) {
+  // Only a coach recipe's id is a uuid (recipe_ingredients.recipe_id is one): a starter id sent in the same filter would fail the whole read.
+  const customIds = [...new Set(meals.map((m) => m.options[0]?.recipeId).filter((id): id is string => !!id && UUID.test(id)))];
+  if (customIds.length === 0) {
     return { totals, coveredIngredientCount: 0, totalIngredientCount: 0, hasAnyData: false };
   }
 
-  const builtinIds = recipeIds.filter((id) => id in BUILTIN_RECIPE_INGREDIENTS);
-  const customIds = recipeIds.filter((id) => !(id in BUILTIN_RECIPE_INGREDIENTS));
-
-  const [{ data: builtinMappingRows }, { data: customIngredientRows }] = await Promise.all([
-    supabase.from("builtin_ingredient_usda_mappings").select("ingredient_key, usda_fdc_id"),
-    customIds.length > 0
-      ? supabase
-          .from("recipe_ingredients")
-          .select("recipe_id, id, label, role, protein_per_100g, carbs_per_100g, fat_per_100g, fixed_display_text, usda_fdc_id")
-          .in("recipe_id", customIds)
-      : Promise.resolve({ data: [] as any[] }),
-  ]);
-
-  const builtinMappings = new Map<string, number | null>(
-    (builtinMappingRows ?? []).map((r) => [r.ingredient_key, r.usda_fdc_id])
-  );
+  const { data: customIngredientRows } = await supabase
+    .from("recipe_ingredients")
+    .select("recipe_id, id, label, role, protein_per_100g, carbs_per_100g, fat_per_100g, fixed_display_text, usda_fdc_id")
+    .in("recipe_id", customIds);
 
   const customIngredientsByRecipe = new Map<string, RecipeIngredientDef[]>();
   for (const row of customIngredientRows ?? []) {
@@ -67,7 +59,6 @@ export async function computeTodaysMicronutrients(
   }
 
   const allFdcIds = new Set<number>();
-  for (const [, fdcId] of builtinMappings) if (fdcId) allFdcIds.add(fdcId);
   for (const list of customIngredientsByRecipe.values()) {
     for (const i of list) if (i.usdaFdcId) allFdcIds.add(i.usdaFdcId);
   }
@@ -88,9 +79,7 @@ export async function computeTodaysMicronutrients(
   for (const meal of meals) {
     const recipeId = meal.options[0]?.recipeId;
     if (!recipeId) continue;
-    const ingredients = builtinIds.includes(recipeId)
-      ? toRecipeIngredientDefs(recipeId, builtinMappings)
-      : customIngredientsByRecipe.get(recipeId) ?? [];
+    const ingredients = customIngredientsByRecipe.get(recipeId) ?? [];
     if (ingredients.length === 0) continue;
 
     const result = estimateMealMicronutrients(

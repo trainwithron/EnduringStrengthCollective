@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { execSync } from "node:child_process";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { showFavoritesTab } from "@/lib/starred-meals";
-import { homeTabs, homeOfPath, type HomeFacts } from "@/lib/desktop-coach-homes";
+import { homeTabs, type HomeFacts } from "@/lib/desktop-coach-homes";
 import { NutritionClientList } from "@/components/coach/nutrition/nutrition-client-list";
 import { openOwnNutritionSpace } from "@/lib/personal-space";
 
@@ -14,28 +14,25 @@ import { openOwnNutritionSpace } from "@/lib/personal-space";
 const read = (p: string) => readFileSync(join(__dirname, "..", p), "utf8").replace(/\r\n/g, "\n");
 const NUTRITION = "app/(coach)/groups/[groupId]/nutrition/page.tsx";
 
-describe("the built-in recipe ingredients are a platform admin's page, not a coach's Nutrition", () => {
+describe("the built-in recipe ingredients are gone with the 24 built-in recipes (Ron, Dec 6)", () => {
   it("are gone from Favorite meals", () => {
     const tab = read("components/coach/nutrition/favorite-meals-tab.tsx");
     expect(tab).not.toContain("<BuiltinIngredientMappings");
     expect(tab).not.toContain("is_platform_admin");
     expect(tab).not.toContain("Built-in recipe ingredients");
   });
-  it("live on /admin/nutrition-ingredients, only for the platform admin, and nowhere else", () => {
-    const page = read("app/admin/nutrition-ingredients/page.tsx");
-    expect(page).toContain('if (!me?.is_platform_admin) return <NoAccess>You don&apos;t have access to this page.</NoAccess>;');
-    expect(page).toContain("<BuiltinIngredientMappings initialRows={rows} />");
-    const users = execSync('git grep --untracked -l "<BuiltinIngredientMappings" -- app components', { cwd: join(__dirname, ".."), encoding: "utf8" }).split("\n").filter(Boolean);
-    expect(users).toEqual(["app/admin/nutrition-ingredients/page.tsx"]);
-  });
-  it("are linked from the admin menu (computer; on a phone Settings > Admin) and from Machine requests", () => {
-    const base: HomeFacts = { groupId: "g", coachLevel: false, groupKind: "team", teamMode: false, teamSport: false, moneyHidden: false, navFacts: null, isPlatformAdmin: false, onFrontDesk: false };
-    expect(homeTabs({ ...base, isPlatformAdmin: true }).settings.map((t) => t.key)).toContain("admin-ingredients");
+  it("the admin page and every link to it are gone", () => {
+    expect(existsSync(join(__dirname, "..", "app/admin/nutrition-ingredients/page.tsx"))).toBe(false);
+    let found = "";
+    try {
+      found = execSync("git grep --untracked -l -e nutrition-ingredients -e BuiltinIngredientMappings -- app components lib", { cwd: join(__dirname, ".."), encoding: "utf8" });
+    } catch {
+      // git grep exits 1 when nothing matches
+    }
+    const users = found.split("\n").filter((f) => f.trim() && !/\.test\.tsx?$/.test(f.trim()));
+    expect(users).toEqual([]);
+    const base: HomeFacts = { groupId: "g", coachLevel: false, groupKind: "team", teamMode: false, teamSport: false, moneyHidden: false, navFacts: null, isPlatformAdmin: true, onFrontDesk: false };
     expect(homeTabs(base).settings.map((t) => t.key)).not.toContain("admin-ingredients");
-    expect(homeOfPath("/admin/nutrition-ingredients")).toEqual({ home: "settings", tab: "admin-ingredients" });
-    // not on Spotlight's Business tile (Nov 21, PH16: the phone's admin tools are in Settings > Admin)
-    expect(read("components/coach/mobile/coach-spot-hub.tsx")).not.toContain("/admin/nutrition-ingredients");
-    expect(read("app/admin/machine-catalog/page.tsx")).toContain('<Link href="/admin/nutrition-ingredients"');
   });
 });
 

@@ -10,11 +10,10 @@ import type { DietType } from "@/lib/meal-templates/types";
 import { fromTemplateMeal } from "@/lib/scaled-meal";
 import { choiceFromOption, optionFromScaled } from "@/lib/library-meal-plan";
 import { libraryRecipeFromRow, scaleLibraryRecipe } from "@/lib/library-scaling";
-import { youthName, youthWordingProblem } from "@/lib/meal-week/check";
+import { youthName } from "@/lib/youth-wording";
 import { selectOptions } from "@/lib/library-selection";
 import { assignedMealsBySlotFromMeals, mealRecipeChoices, type MealEntryPayload } from "@/lib/meal-plan-assignment";
 import { filterPlanForClient } from "@/lib/plan-preference-check";
-import { BUILTIN_RECIPE_INGREDIENTS } from "@/lib/builtin-recipe-ingredients";
 import { computeTodaysMicronutrients } from "@/lib/todays-micronutrients";
 import { railDropChoice, railMatches, railMeals, STARTER_RAIL_MEALS, type RailMeal } from "@/lib/recipe-rail";
 
@@ -38,6 +37,12 @@ function landing(r: TemplateRecipe): SlotTarget | null {
 }
 const starter = (r: TemplateRecipe): RailMeal => STARTER_RAIL_MEALS.find((m) => m.recipeId === r.id)!;
 const noRules = { allergies: [], intolerances: [], dislikes: [], dietType: null };
+// A thenable stand-in for a Supabase select (select().in() resolves to the rows).
+const fakeQuery = (rows: unknown[], onIn?: (col: string, ids: unknown[]) => void) => {
+  const q = { select: () => q, in: (col: string, ids: unknown[]) => (onIn?.(col, ids), q), then: (ok: (v: unknown) => unknown) => Promise.resolve({ data: rows, error: null }).then(ok) };
+  return q;
+};
+const mealOf = (recipeId: string) => ({ spec: { id: "2", slot: "lunch" as const, title: "Meal 2: Lunch", proteinTarget: 45, carbsTarget: 60, fatTarget: 15, categoryIndex: 1 }, options: [{ recipeId, recipeName: "x", ingredients: [] }], restrictionDropped: false });
 
 describe("the rail offers the starter library", () => {
   it("every starter meal the planner can offer, once, grouped breakfast, lunch, dinner, snack", () => {
@@ -74,7 +79,7 @@ describe("dropping a starter meal", () => {
       const target = landing(r);
       if (!target) continue;
       const diet = r.archetypes[0];
-      const res = railDropChoice({ meal: starter(r), slot: r.slot, target, diet, rules: noRules });
+      const res = railDropChoice({ meal: starter(r), slot: r.slot, target, diet, rules: noRules, youth: false });
       expect(res.ok, r.id).toBe(true);
       if (!res.ok) continue;
       const planner = choiceFromOption(optionFromScaled(fromTemplateMeal(scaleTemplate(r, target)!, r)));
@@ -92,7 +97,7 @@ describe("dropping a starter meal", () => {
     const target = landing(r)!;
     const ctx = { rules: noRules, diet: "omnivore" as DietType, likes: [], favorites: { ids: new Set<string>(), names: new Set<string>() }, recentlyOffered: new Map(), mixItUp: false, recentDays: 7, coachRecipes: [] };
     const offered = selectOptions("lunch", target, ctx, 200).options.find((m) => m.recipeId === r.id);
-    const res = railDropChoice({ meal: starter(r), slot: "lunch", target, diet: "omnivore", rules: noRules });
+    const res = railDropChoice({ meal: starter(r), slot: "lunch", target, diet: "omnivore", rules: noRules, youth: false });
     expect(offered).toBeDefined();
     expect(res.ok && res.choice).toEqual(choiceFromOption(optionFromScaled(offered!)));
   });
@@ -102,33 +107,34 @@ describe("dropping a starter meal", () => {
     for (const [tag, allergy] of [["peanut", "peanut"], ["wheat or gluten", "gluten"], ["shellfish", "shellfish"]]) {
       const r = withTag(tag);
       expect(r, tag).toBeDefined();
-      const res = railDropChoice({ meal: starter(r), slot: r.slot, target: landing(r)!, diet: r.archetypes[0], rules: { ...noRules, allergies: [allergy] } });
+      const res = railDropChoice({ meal: starter(r), slot: r.slot, target: landing(r)!, diet: r.archetypes[0], rules: { ...noRules, allergies: [allergy] }, youth: false });
       expect(res.ok, `${r.id} ${tag}`).toBe(false);
       if (!res.ok) expect(res.reason).toMatch(/^Not added: .*allergy/);
     }
     const meaty = ENABLED_TEMPLATES.find((r) => !r.archetypes.includes("vegan") && landing(r))!;
-    const res = railDropChoice({ meal: starter(meaty), slot: meaty.slot, target: landing(meaty)!, diet: "vegan", rules: noRules });
+    const res = railDropChoice({ meal: starter(meaty), slot: meaty.slot, target: landing(meaty)!, diet: "vegan", rules: noRules, youth: false });
     expect(res).toEqual({ ok: false, reason: `Not added: ${meaty.name} isn't made for a vegan diet.` });
   });
 
-  it("passes the under-18 wording check unchanged, so a young client gets the same meal the AI week would give them", () => {
-    const changed: string[] = [];
+  it("on a youth plan, every starter meal still goes in, by the same name (the planners' youth rule reads food lines, not the cooking note)", () => {
+    const refused: string[] = [];
     for (const r of ENABLED_TEMPLATES) {
-      if (youthName(r.name) !== r.name) changed.push(`name: ${r.name}`);
       const target = landing(r);
-      const res = target && railDropChoice({ meal: starter(r), slot: r.slot, target, diet: r.archetypes[0], rules: noRules });
-      const problem = res && res.ok ? youthWordingProblem(res.choice.ingredients) : null;
-      // "shred" as a cooking step (shred the roast) is read as diet wording by that check; it is not diet talk, so it is not a reason to keep a meal from the rail.
-      if (problem && !problem.startsWith("\"shred\"")) changed.push(`${r.id}: ${problem}`);
+      if (!target) continue;
+      const res = railDropChoice({ meal: starter(r), slot: r.slot, target, diet: r.archetypes[0], rules: noRules, youth: true });
+      if (!res.ok) refused.push(`${r.id}: ${res.reason}`);
+      else if (res.choice.recipeName !== youthName(r.name)) refused.push(`${r.id}: named ${res.choice.recipeName}`);
     }
-    expect(changed).toEqual([]);
+    expect(refused).toEqual([]);
+    // the two chuck-roast meals whose cooking note says "shred it" are among them
+    for (const id of ["l_chuck_roast_sweet_potato_bowl", "d_chuck_roast_root_veggie_dinner"]) expect(ENABLED_TEMPLATES.some((r) => r.id === id), id).toBe(true);
   });
 
   it("a day with no target, or a meal no longer in the library, adds nothing", () => {
     const r = ENABLED_TEMPLATES[0];
-    expect(railDropChoice({ meal: starter(r), slot: r.slot, target: { proteinG: 0, carbsG: 0, fatG: 0 }, diet: r.archetypes[0], rules: noRules }).ok).toBe(false);
+    expect(railDropChoice({ meal: starter(r), slot: r.slot, target: { proteinG: 0, carbsG: 0, fatG: 0 }, diet: r.archetypes[0], rules: noRules, youth: false }).ok).toBe(false);
     const gone: RailMeal = { kind: "starter", recipeId: "l_chicken_rice", recipeName: "Chicken Breast & Jasmine Rice Bowl", slot: "lunch", keywords: [] };
-    expect(railDropChoice({ meal: gone, slot: "lunch", target: { proteinG: 40, carbsG: 50, fatG: 15 }, diet: "omnivore", rules: noRules })).toEqual({ ok: false, reason: "That meal is no longer in the library." });
+    expect(railDropChoice({ meal: gone, slot: "lunch", target: { proteinG: 40, carbsG: 50, fatG: 15 }, diet: "omnivore", rules: noRules, youth: false })).toEqual({ ok: false, reason: "That meal is no longer in the library." });
   });
 });
 
@@ -151,16 +157,28 @@ describe("dropping one of the coach's own recipes", () => {
 
   it("is scaled by the planner's recipe scaler and saved in the planner's shape", () => {
     const recipe = row("Chicken Rice Bowl");
-    const res = railDropChoice({ meal, slot: "lunch", target, diet: "omnivore", rules: noRules, coachRecipe: recipe });
+    const res = railDropChoice({ meal, slot: "lunch", target, diet: "omnivore", rules: noRules, youth: false, coachRecipe: recipe });
     expect(res.ok && res.choice).toEqual(choiceFromOption(optionFromScaled(scaleLibraryRecipe(recipe, "lunch", target)!)));
     expect(res.ok && res.choice.key).toBe("r:r1");
     expect(res.ok && res.choice.source).toBe("coach");
   });
 
+  it("on a youth plan its name loses the diet word, and a food line with diet wording keeps it out (selectOptions' youth rule)", () => {
+    const young = railDropChoice({ meal, slot: "lunch", target, diet: "omnivore", rules: noRules, youth: true, coachRecipe: row("Skinny Chicken Rice Bowl") });
+    expect(young.ok && young.choice.recipeName).toBe("Chicken Rice Bowl");
+    const adult = railDropChoice({ meal, slot: "lunch", target, diet: "omnivore", rules: noRules, youth: false, coachRecipe: row("Skinny Chicken Rice Bowl") });
+    expect(adult.ok && adult.choice.recipeName).toBe("Skinny Chicken Rice Bowl");
+    const detox = row("Chicken Rice Bowl");
+    detox.lines = [...detox.lines, { id: "d", label: "Detox Tea", role: "fixed", proteinPer100g: 0, carbsPer100g: 0, fatPer100g: 0, fixedDisplayText: "1 cup", usdaFdcId: null, gramsRef: null }];
+    const res = railDropChoice({ meal, slot: "lunch", target, diet: "omnivore", rules: noRules, youth: true, coachRecipe: detox });
+    expect(res).toEqual({ ok: false, reason: expect.stringMatching(/^Not added: "detox" is diet wording/) });
+    expect(railDropChoice({ meal, slot: "lunch", target, diet: "omnivore", rules: noRules, youth: false, coachRecipe: detox }).ok).toBe(true);
+  });
+
   it("a recipe tagged with the client's allergy, or one that can't be read, adds nothing", () => {
-    const tagged = railDropChoice({ meal, slot: "lunch", target, diet: "omnivore", rules: { ...noRules, allergies: ["sesame"] }, coachRecipe: row("Bowl", { allergens: ["sesame"] }) });
+    const tagged = railDropChoice({ meal, slot: "lunch", target, diet: "omnivore", rules: { ...noRules, allergies: ["sesame"] }, youth: false, coachRecipe: row("Bowl", { allergens: ["sesame"] }) });
     expect(tagged.ok).toBe(false);
-    expect(railDropChoice({ meal, slot: "lunch", target, diet: "omnivore", rules: noRules, coachRecipe: null }).ok).toBe(false);
+    expect(railDropChoice({ meal, slot: "lunch", target, diet: "omnivore", rules: noRules, youth: false, coachRecipe: null }).ok).toBe(false);
   });
 });
 
@@ -192,19 +210,28 @@ describe("a day saved with one of the retired recipes still shows", () => {
     expect(html).toContain("Jasmine White Rice:");
   });
 
-  it("its Key nutrients estimate still reads the retired recipe's ingredients (kept for display only)", async () => {
-    expect(BUILTIN_RECIPE_INGREDIENTS.l_chicken_rice.map((i) => i.key)).toEqual(["chicken_breast", "jasmine_rice_dry", "olive_oil"]);
+  it("adds nothing to the Key nutrients estimate: the retired recipes' rough ingredient table is gone", async () => {
+    const reads: string[] = [];
+    const est = await computeTodaysMicronutrients({ from: (t: string) => (reads.push(t), fakeQuery([])) } as never, [mealOf("l_chicken_rice")]);
+    expect(est.hasAnyData).toBe(false);
+    expect(reads).toEqual([]);
+  });
+});
+
+describe("Key nutrients come only from a meal's own recipe", () => {
+  it("only a coach recipe's uuid goes to the recipe_ingredients filter; starter ids (b_power_oats included) never borrow other data or fail the read", async () => {
+    const coachId = "6f1c2a9e-1b2c-4d3e-8f90-0a1b2c3d4e5f";
+    const sent: unknown[][] = [];
     const tables: Record<string, unknown[]> = {
-      builtin_ingredient_usda_mappings: [{ ingredient_key: "chicken_breast", usda_fdc_id: 171077 }],
+      recipe_ingredients: [{ recipe_id: coachId, id: "i1", label: "Chicken Breast", role: "protein_source", protein_per_100g: 31, carbs_per_100g: 0, fat_per_100g: 3.6, fixed_display_text: null, usda_fdc_id: 171077 }],
       usda_food_nutrients: [{ fdc_id: 171077, nutrient_key: "potassium_mg", amount_per_100g: 256 }],
-      recipe_ingredients: [],
     };
-    const query = (t: string) => {
-      const q = { select: () => q, in: () => q, then: (ok: (v: unknown) => unknown) => Promise.resolve({ data: tables[t] ?? [], error: null }).then(ok) };
-      return q;
-    };
-    const est = await computeTodaysMicronutrients({ from: query } as never, [{ spec: { id: "2", slot: "lunch", title: old.title, proteinTarget: 45, carbsTarget: 60, fatTarget: 15, categoryIndex: 1 }, options: [{ recipeId: "l_chicken_rice", recipeName: "x", ingredients: [] }], restrictionDropped: false }]);
-    expect(est.totalIngredientCount).toBe(3);
+    const db = { from: (t: string) => fakeQuery(tables[t] ?? [], (col, ids) => t === "recipe_ingredients" && sent.push(ids)) };
+    const est = await computeTodaysMicronutrients(db as never, [mealOf("b_power_oats"), mealOf("l_chicken_rice_broccoli"), mealOf(coachId)]);
+    expect(sent).toEqual([[coachId]]);
+    expect(est.totalIngredientCount).toBe(1);
     expect(est.coveredIngredientCount).toBe(1);
+    const startersOnly = await computeTodaysMicronutrients({ from: () => fakeQuery([]) } as never, [mealOf("b_power_oats")]);
+    expect(startersOnly.hasAnyData).toBe(false);
   });
 });

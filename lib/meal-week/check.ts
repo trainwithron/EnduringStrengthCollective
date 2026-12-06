@@ -8,6 +8,7 @@
 // A failed meal comes back with its reason in plain words (for the one rewrite, and for the coach's note).
 import type { VerifiedMealOption, RawMealOption } from "@/lib/meal-option-verification";
 import { ALLERGEN_KEYS, checkLines, describeHit, textHasAllergen, type FoodRules } from "@/lib/allergen-check";
+import { youthName, youthNamed, youthWordingProblem } from "@/lib/youth-wording";
 import { capAiPortions } from "@/lib/meal-option-portions";
 import type { MealSlot, MealSpec } from "@/lib/meal-engine";
 import type { MealLine } from "@/lib/meal-line";
@@ -38,37 +39,8 @@ export function ruleProblem(o: Pick<VerifiedMealOption, "recipeName" | "ingredie
 }
 
 // ---- a client under 18 (the youth block) --------------------------------------------------------------------------------------------------------------------------------
-// No diet-culture wording reaches a minor's plan: a meal's NAME is cleaned of it ("Skinny Shred Burrito Bowl" -> "Burrito Bowl"); a LINE that uses it ("detox tea") fails
-// the meal with the reason, so it is rewritten or replaced. "Shredded" is a way of cutting food and is fine; "light" is dropped from names only ("light mayo" is a food).
-const YOUTH_WORDS = /\b(?:diet|dieting|low[- ]?cal(?:orie)?s?|skinny|cutting|shreds?|fat[- ]?burn(?:er|ers|ing)?|detox\w*|weight[- ]loss|slim(?:ming)?|guilt[- ]free)\b/gi;
-const YOUTH_NAME_ONLY = /\blight\b/gi;
-
-export function youthName(name: string): string {
-  const cleaned = name
-    .replace(YOUTH_WORDS, " ")
-    .replace(YOUTH_NAME_ONLY, " ")
-    .replace(/\s+([,&+/-])(?=\s*(?:[,&+/-]|$))/g, " ")
-    .replace(/\s+/g, " ")
-    .replace(/^[\s,&+/-]+|[\s,&+/-]+$/g, "")
-    .trim();
-  if (!/[a-z]/i.test(cleaned)) return "Meal";
-  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
-}
-
-// The first diet word a meal's lines use, as a reason, or null.
-export function youthWordingProblem(lines: string[]): string | null {
-  for (const l of lines) {
-    const m = new RegExp(YOUTH_WORDS.source, "i").exec(l.replace(/<[^>]+>/g, ""));
-    if (m) return `"${m[0].toLowerCase()}" is diet wording, kept off plans for clients under 18`;
-  }
-  return null;
-}
-
-// The option with its name cleaned for a client under 18 (the same object when nothing changes).
-export function youthNamed<T extends { recipeName: string }>(o: T): T {
-  const name = youthName(o.recipeName);
-  return name === o.recipeName ? o : { ...o, recipeName: name };
-}
+// No diet-culture wording reaches a youth plan: the words and the three helpers live in lib/youth-wording.ts (the library selection uses the same ones).
+export { youthName, youthNamed, youthWordingProblem };
 
 // ---- real food, not one bowl seven ways (Ron, Dec 2, after the first live week) ----------------------------------------------------------------------------------------
 

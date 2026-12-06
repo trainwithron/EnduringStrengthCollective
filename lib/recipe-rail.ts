@@ -1,9 +1,8 @@
 // The calendar's recipe rail (Ron, Dec 6): it offers the starter library, the same USDA-checked meals the meal planner builds from, plus the coach's own saved recipes. The 24
 // older built-in recipes it used to offer are retired (reports/audit-dec5-library-food.md F2/F3: their formulas missed the numbers the client sees).
 // A dropped meal is scaled to that meal's own target the way the planner scales it (scaleTemplate for a starter meal, scaleLibraryRecipe for a coach recipe), and it passes the
-// same checks the planner's options pass: the client's diet and their food rules (allergies, intolerances, dislikes, the strict gluten check). The AI week's under-18 wording
-// pass (lib/meal-week/check.ts) finds no diet wording in any starter meal (lib/recipe-rail.test.ts holds that); it sits in server-only code, so it is not run in the browser
-// here, the same as in the meal planner. Pure.
+// same checks the planner's options pass: the client's diet, their food rules (allergies, intolerances, dislikes, the strict gluten check) and, on a youth plan
+// (lib/youth-block.ts mealYouthWording), no diet wording in its food lines and a name cleaned of it (selectOptions' youth rule). Pure.
 import { ENABLED_TEMPLATES } from "@/lib/meal-templates";
 import { scaleTemplate } from "@/lib/meal-templates/scale";
 import { SLOTS, type DietType, type Slot } from "@/lib/meal-templates/types";
@@ -11,7 +10,8 @@ import type { SlotTarget } from "@/lib/meal-templates/tolerance";
 import type { FoodRules } from "@/lib/allergen-check";
 import { fromTemplateMeal, type ScaledMeal } from "@/lib/scaled-meal";
 import { scaleLibraryRecipe, type LibraryRecipe } from "@/lib/library-scaling";
-import { ruleProblemOf } from "@/lib/library-selection";
+import { ruleProblemOf, youthLineProblem } from "@/lib/library-selection";
+import { youthNamed } from "@/lib/youth-wording";
 import { choiceFromOption, optionFromScaled } from "@/lib/library-meal-plan";
 import type { MealRecipeChoice } from "@/lib/meal-plan-assignment";
 
@@ -64,6 +64,8 @@ export function railDropChoice(args: {
   target: SlotTarget;
   diet: DietType;
   rules: FoodRules;
+  // A youth plan: the meal planners' wording rule applies.
+  youth: boolean;
   coachRecipe?: LibraryRecipe | null;
 }): RailDropResult {
   const { meal, target, diet } = args;
@@ -84,5 +86,10 @@ export function railDropChoice(args: {
   if (!scaled) return { ok: false, reason: `Not added: ${meal.recipeName} can't be sized to land on this meal's target.` };
   const problem = ruleProblemOf(scaled, args.rules);
   if (problem) return { ok: false, reason: `Not added: ${meal.recipeName} ${problem}, against this client's food preferences.` };
-  return { ok: true, choice: choiceFromOption(optionFromScaled(scaled)) };
+  if (args.youth) {
+    const wording = youthLineProblem(scaled);
+    if (wording) return { ok: false, reason: `Not added: ${wording}.` };
+  }
+  const option = optionFromScaled(scaled);
+  return { ok: true, choice: choiceFromOption(args.youth ? youthNamed(option) : option) };
 }

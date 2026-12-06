@@ -34,6 +34,7 @@ export function NutritionTools({
   plannerPrefs = null,
   metric = false,
   trainingWeekdays = null,
+  youthWording = false,
 }: {
   athleteId: string;
   groupId: string;
@@ -57,6 +58,8 @@ export function NutritionTools({
   metric?: boolean;
   // The weekdays the client trains on (their active programs), for a carb-cycling week.
   trainingWeekdays?: Weekday[] | null;
+  // A youth plan (under 18, or age unknown and not confirmed 18 or older): the day-by-day library planner keeps diet wording off it.
+  youthWording?: boolean;
 }) {
   // Ron, Dec 2: the AI meal planner builds the whole week first; the per-meal builder stays one tap away ("Build one day").
   const [mode, setMode] = useState<"week" | "day">(plannerPrefs ? "week" : "day");
@@ -111,6 +114,7 @@ export function NutritionTools({
         rulesReadable={rulesReadable}
         allergiesAsked={allergiesAsked}
         clientName={clientName}
+        youthWording={youthWording}
       />
       )}
     </div>

@@ -646,7 +646,6 @@ export default async function SettingsPage(
                 ["Support inbox", "/admin/support"],
                 ["Organizations", "/admin/organizations"],
                 ["Machine requests", "/admin/machine-catalog"],
-                ["Recipe ingredients", "/admin/nutrition-ingredients"],
               ].map(([label, href]) => (
                 <Link key={href} href={href} className="min-h-11 inline-flex items-center font-body text-sm text-chalk">
                   {label} &rarr;

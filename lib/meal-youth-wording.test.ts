@@ -1,0 +1,146 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { mealYouthWording } from "@/lib/youth-block";
+import { selectOptions, type SelectionContext } from "@/lib/library-selection";
+import { buildSelectionContext } from "@/lib/library-meal-plan";
+import type { LibraryRecipe } from "@/lib/library-scaling";
+import { gridFor } from "@/lib/meal-templates/grid";
+import { DIET_TYPES } from "@/lib/meal-templates/types";
+import { youthName, youthNamed, youthWordingProblem } from "@/lib/meal-week/check";
+
+// Ron, Dec 6 (reports/audit-dec5-security.md items 6 and 7): in the meal planners an unknown age that no coach confirmed 18 or older gets the youth WORDING (the program builder's
+// rule), a coach's own food is an adult, and the library-built plans get the same wording check as the AI week planner.
+
+const child = "2014-03-01";
+const adult = "1990-03-01";
+const ID = "00000000-0000-4000-8000-000000000001";
+
+// A reader with the intake rows, the profile rows and the confirmed-adult answer. `fail` names a read that errors.
+function db(opts: { intake?: unknown[]; profile?: unknown[]; vouched?: boolean; fail?: "intake" | "profile" | "rpc" }) {
+  const calls = { rpc: 0 };
+  const table = (t: string) => {
+    const rows = t === "client_intake" ? opts.intake ?? [] : opts.profile ?? [];
+    const failed = (t === "client_intake" && opts.fail === "intake") || (t === "athlete_profile_details" && opts.fail === "profile");
+    const c = { select: () => c, eq: () => c, limit: async () => (failed ? { data: null, error: { message: "boom" } } : { data: rows, error: null }) };
+    return c;
+  };
+  const client = {
+    from: table,
+    rpc: async () => {
+      calls.rpc++;
+      if (opts.fail === "rpc") return { data: null, error: { message: "boom" } };
+      return { data: opts.vouched ? [ID] : [], error: null };
+    },
+  } as unknown as SupabaseClient;
+  return { client, calls };
+}
+
+describe("mealYouthWording: who gets the youth wording in the meal planners", () => {
+  it("no birthday on file and not vouched 18 or older: youth wording", async () => {
+    expect(await mealYouthWording(db({}).client, ID, false)).toBe(true);
+    expect(await mealYouthWording(db({ intake: [{ date_of_birth: null }], profile: [{ birthday: null }] }).client, ID, false)).toBe(true);
+  });
+  it("no birthday on file but a coach ticked 18 or older: adult", async () => {
+    expect(await mealYouthWording(db({ vouched: true }).client, ID, false)).toBe(false);
+  });
+  it("a coach planning their own food with no birthday on file: adult (the vouch is not even asked)", async () => {
+    const d = db({});
+    expect(await mealYouthWording(d.client, ID, true)).toBe(false);
+    expect(d.calls.rpc).toBe(0);
+  });
+  it("a date of birth under 18 is youth even when vouched, and even for the coach's own food", async () => {
+    expect(await mealYouthWording(db({ intake: [{ date_of_birth: child }], vouched: true }).client, ID, false)).toBe(true);
+    expect(await mealYouthWording(db({ profile: [{ birthday: child }], vouched: true }).client, ID, false)).toBe(true);
+    expect(await mealYouthWording(db({ intake: [{ date_of_birth: child }] }).client, ID, true)).toBe(true);
+    // any date under 18 wins over an adult one
+    expect(await mealYouthWording(db({ intake: [{ date_of_birth: adult }], profile: [{ birthday: child }] }).client, ID, false)).toBe(true);
+  });
+  it("a date of birth that says 18 or over is an adult", async () => {
+    expect(await mealYouthWording(db({ intake: [{ date_of_birth: adult }] }).client, ID, false)).toBe(false);
+    expect(await mealYouthWording(db({ profile: [{ birthday: adult }] }).client, ID, false)).toBe(false);
+  });
+  it("a failed read of the dates answers null (every caller treats it as youth or stops); a vouch that could not be read confirms nobody", async () => {
+    expect(await mealYouthWording(db({ fail: "intake" }).client, ID, false)).toBeNull();
+    expect(await mealYouthWording(db({ fail: "profile", intake: [{ date_of_birth: adult }] }).client, ID, false)).toBeNull();
+    expect(await mealYouthWording(db({ fail: "rpc" }).client, ID, false)).toBe(true);
+  });
+  it("every meal path uses it, failing closed", () => {
+    const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
+    expect(read("lib/meal-week/server.ts")).toContain("const youthAnswer = await mealYouthWording(service, input.athleteId, input.athleteId === user.id);");
+    expect(read("app/api/ai/generate-meal-plan/route.ts")).toContain("((await mealYouthWording(supabase, athleteId, athleteId === user.id)) ?? true)");
+    expect(read("app/api/nutrition/allergy-rebuild/route.ts")).toContain("(await mealYouthWording(service, user.id, self)) ?? true");
+    expect(read("app/api/nutrition/plan-retry/route.ts")).toContain("const youth = (await mealYouthWording(service, user.id, ownSpace)) ?? true;");
+    expect(read("components/coach/nutrition/client-nutrition.tsx")).toContain("const youthWording = (await mealYouthWording(supabase, athleteId, athleteId === coachId)) ?? true;");
+  });
+});
+
+const ctxOf = (over: Partial<SelectionContext> = {}): SelectionContext => ({
+  rules: {},
+  diet: "omnivore",
+  likes: [],
+  favorites: { ids: new Set(), names: new Set() },
+  recentlyOffered: new Map(),
+  mixItUp: false,
+  recentDays: 7,
+  coachRecipes: [],
+  ...over,
+});
+const line = (id: string, label: string, role: "protein_source" | "carb_source" | "fat_source", p: number, c: number, f: number, gramsRef: number) => ({ id, label, role, proteinPer100g: p, carbsPer100g: c, fatPer100g: f, fixedDisplayText: null, usdaFdcId: null, gramsRef });
+const shredBowl: LibraryRecipe = {
+  id: "c1",
+  name: "Skinny Shred Bowl",
+  slot: "lunch",
+  diets: ["omnivore"],
+  keywords: [],
+  mainProtein: "chicken",
+  source: "coach",
+  lines: [line("1", "Chicken breast", "protein_source", 31, 0, 3.6, 200), line("2", "White rice", "carb_source", 2.7, 28, 0.3, 250), line("3", "Olive oil", "fat_source", 0, 0, 100, 10)],
+};
+const detoxBowl: LibraryRecipe = { ...shredBowl, id: "c2", name: "Chicken rice bowl", lines: [line("1", "Chicken breast", "protein_source", 31, 0, 3.6, 200), line("2", "Detox rice", "carb_source", 2.7, 28, 0.3, 250), line("3", "Olive oil", "fat_source", 0, 0, 100, 10)] };
+const t = { proteinG: 70, carbsG: 70, fatG: 18 };
+const fav = (id: string) => ({ ids: new Set([id]), names: new Set<string>() });
+
+describe("the library keeps diet wording off a youth plan (every library path: plan-retry, allergy rebuild swaps, the day-by-day planner, the week fallback)", () => {
+  it("a coach recipe named \"Skinny Shred Bowl\" reaches a youth plan as \"Bowl\", and an adult plan unchanged", () => {
+    const grown = selectOptions("lunch", t, ctxOf({ coachRecipes: [shredBowl], favorites: fav("c1") }));
+    expect(grown.options.find((m) => m.key === "r:c1")?.name).toBe("Skinny Shred Bowl");
+    const young = selectOptions("lunch", t, ctxOf({ coachRecipes: [shredBowl], favorites: fav("c1"), youth: true }));
+    const m = young.options.find((o) => o.key === "r:c1");
+    expect(m?.name).toBe("Bowl");
+    for (const o of young.options) expect(o.name).toBe(youthName(o.name));
+  });
+  it("a meal whose lines use diet wording is not offered to a youth plan (and is to an adult one)", () => {
+    expect(selectOptions("lunch", t, ctxOf({ coachRecipes: [detoxBowl], favorites: fav("c2") })).options.map((m) => m.key)).toContain("r:c2");
+    const young = selectOptions("lunch", t, ctxOf({ coachRecipes: [detoxBowl], favorites: fav("c2"), youth: true }));
+    expect(young.options.map((m) => m.key)).not.toContain("r:c2");
+    for (const o of young.options) expect(youthWordingProblem(o.displayLines.filter((l) => !l.startsWith("<strong>Preparation:</strong>")))).toBeNull();
+  });
+  it("the starter library loses nothing: every starter meal a youth plan is offered is the same meal an adult is offered (only names change)", () => {
+    for (const diet of DIET_TYPES) {
+      for (const slot of ["breakfast", "lunch", "dinner", "snack"] as const) {
+        for (const target of gridFor("standard", slot)) {
+          const a = selectOptions(slot, target, ctxOf({ diet }), 200).options.map((m) => m.key);
+          const y = selectOptions(slot, target, ctxOf({ diet, youth: true }), 200).options.map((m) => m.key);
+          expect(y, `${diet} ${slot}`).toEqual(a);
+        }
+      }
+    }
+  });
+  it("buildSelectionContext carries the youth flag, and only when it is on", () => {
+    expect(buildSelectionContext({ libraryData: null, rules: {}, archetype: "omnivore", youth: true }).youth).toBe(true);
+    expect(buildSelectionContext({ libraryData: null, rules: {}, archetype: "omnivore" }).youth).toBeUndefined();
+  });
+  it("the routes and the coach's day-by-day planner pass it to the library", () => {
+    const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
+    expect(read("app/api/nutrition/plan-retry/route.ts")).toContain('variety: "mix_it_up", youth })');
+    expect(read("app/api/nutrition/allergy-rebuild/route.ts")).toContain("buildSelectionContext({ libraryData: library, rules, archetype, youth })");
+    expect(read("components/coach/desktop/meal-plan-generator.tsx")).toContain("youth: youthWording,");
+    expect(read("components/coach/desktop/nutrition-tools.tsx")).toContain("youthWording={youthWording}");
+    expect(read("components/coach/nutrition/client-nutrition.tsx")).toContain("youthWording={youthWording}");
+  });
+  it("the week planner's helpers are the same ones (re-exported)", () => {
+    expect(youthNamed({ recipeName: "Low-Cal Detox Wrap" }).recipeName).toBe("Wrap");
+  });
+});

@@ -34,12 +34,15 @@ export function MealSlotDropZones({
   coachId,
   date,
   assignedBySlot,
+  youthWording,
 }: {
   athleteId: string;
   groupId: string;
   coachId: string;
   date: string; // "YYYY-MM-DD"
   assignedBySlot: Partial<Record<Exclude<MealSlot, "any">, string[]>>;
+  // The client gets the meal planners' youth wording (worked out on the server: lib/youth-block.ts mealYouthWording).
+  youthWording: boolean;
 }) {
   const router = useRouter();
   const [dragOverSlot, setDragOverSlot] = useState<string | null>(null);
@@ -120,6 +123,7 @@ export function MealSlotDropZones({
       target: specTarget(spec),
       diet: libraryDietFor(prefs.dietType, existing?.archetype ?? "omnivore"),
       rules: { allergies: prefs.allergies, intolerances: prefs.intolerances, dislikes: prefs.dislikes, dietType: prefs.dietType },
+      youth: youthWording,
       coachRecipe,
     });
     if (!result.ok) return fail(result.reason);

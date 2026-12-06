@@ -1,7 +1,6 @@
 // Estimates a generated meal's Key-12 micronutrient panel from its real
 // scaled ingredient grams (lib/recipe-scaling.ts's scaleRecipe, already
-// used for both custom Recipe Hub v2 recipes and the retired built-in
-// recipes of plans saved with them, via lib/builtin-recipe-ingredients.ts) and real
+// used for custom Recipe Hub v2 recipes) and real
 // per-100g USDA nutrient data for whichever ingredients a coach has
 // mapped. Ingredients with no USDA mapping yet are simply skipped —
 // `coveredIngredientCount`/`totalIngredientCount` let the UI say

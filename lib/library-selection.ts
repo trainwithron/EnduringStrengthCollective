@@ -15,6 +15,7 @@ import type { DietType, Slot } from "@/lib/meal-templates/types";
 import { checkTextOf, fromTemplateMeal, type ScaledMeal } from "@/lib/scaled-meal";
 import { MAX_STARS_PER_SLOT, starredBuilderKeys, STAR_RANK_BONUS } from "@/lib/starred-in-plans";
 import type { StarredMeal } from "@/lib/starred-meals";
+import { youthName, youthWordingProblem } from "@/lib/youth-wording";
 
 export const OPTIONS_PER_SLOT = 3;
 export const DEFAULT_RECENT_DAYS = 7;
@@ -35,6 +36,9 @@ export interface SelectionContext {
   excludeKeys?: Set<string>;
   // The coach's starred meals (Ron, Nov 21): worked in first, scaled to this client (lib/starred-in-plans.ts).
   starred?: StarredMeal[];
+  // A youth plan (under 18, or age unknown and not confirmed 18 or older: lib/youth-block.ts mealYouthWording): a meal whose lines use diet wording is not offered, and the
+  // names offered are cleaned of it (Ron, Dec 6: the same check as the AI week planner, so a coach recipe named "Skinny Shred Bowl" never reaches a youth plan by that name).
+  youth?: boolean;
 }
 
 export interface SlotSelection {
@@ -117,10 +121,24 @@ export function ruleProblemOf(m: ScaledMeal, rules: FoodRules): string | null {
   return tagged ? `is marked as containing ${tagged}` : null;
 }
 
+const PREP_LINE = /^<strong>Preparation:<\/strong>/i;
+
+// A youth plan: a meal whose food lines use diet wording is left out (its name is cleaned, on the meals picked). A starter meal's cooking note is not read here: "slow-cook
+// it and shred it" is how to cut the beef, not diet talk (two starter chuck-roast meals), and the starter notes are our own text. Also used by the recipe rail.
+export function youthLineProblem(m: Pick<ScaledMeal, "displayLines" | "lines">): string | null {
+  return youthWordingProblem([...m.displayLines.filter((l) => !PREP_LINE.test(l)), ...m.lines.map((l) => l.label)]);
+}
+
+// A meal offered on a youth plan, its name cleaned of diet wording (the same meal when nothing changes).
+function youthNamedMeal(m: ScaledMeal): ScaledMeal {
+  const name = youthName(m.name);
+  return name === m.name ? m : { ...m, name };
+}
+
 export function selectOptions(slot: Slot, target: SlotTarget, ctx: SelectionContext, count = OPTIONS_PER_SLOT): SlotSelection {
   const landed = scaledCandidates(slot, target, ctx).filter((m) => !ctx.excludeKeys?.has(m.key));
   const safe = landed.filter((m) => ruleProblemOf(m, ctx.rules) === null);
-  const ranked = safe
+  const ranked = (ctx.youth ? safe.filter((m) => !youthLineProblem(m)) : safe)
     .map((m) => ({ m, s: rankScore(m, target, ctx) }))
     // Ties keep a stable order (by key), so the same inputs always give the same menu.
     .sort((a, b) => a.s - b.s || a.m.key.localeCompare(b.m.key))
@@ -149,5 +167,6 @@ export function selectOptions(slot: Slot, target: SlotTarget, ctx: SelectionCont
   }
   // Keep the rank order inside the three (best first), whichever pass added it.
   picked.sort((a, b) => ranked.indexOf(a) - ranked.indexOf(b));
-  return { options: picked, shortfall: Math.max(0, count - picked.length), landed: landed.length, leftOutForRules: landed.length - safe.length };
+  const options = ctx.youth ? picked.map((m) => youthNamedMeal(m)) : picked;
+  return { options, shortfall: Math.max(0, count - picked.length), landed: landed.length, leftOutForRules: landed.length - safe.length };
 }

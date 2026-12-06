@@ -181,7 +181,6 @@ export const PHONE_PAGES: Record<string, PhonePage> = {
   "/admin/health": { kind: "desktop" },
   "/admin/machine-catalog": { kind: "desktop" },
   "/admin/marketplace-ranking": { kind: "desktop" },
-  "/admin/nutrition-ingredients": { kind: "desktop" },
   "/admin/organizations": { kind: "desktop" },
   "/admin/payments": { kind: "desktop" },
   "/admin/support": { kind: "desktop" },
