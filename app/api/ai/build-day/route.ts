@@ -35,6 +35,8 @@ import { fillSameMovementTags, tagLookupNames } from "@/lib/exercise-demo";
 export const maxDuration = 60;
 
 const MAX_TEXT_CHARS = 2000;
+// The answer (a 409) for a day that has exercises: before the AI work, and again right before the day is written. The builder chat reads these words and goes on to the next day.
+const DAY_ALREADY_BUILT = "That day already has exercises, so it was left as it is.";
 
 // The AI Program Builder, one day at a time. Writes the day straight into the program (the builder saves as it goes, nothing reaches the client until the program is assigned) and returns
 // where it went. In "build" mode it only fills a day that has no exercises (it never wipes a day); in "fix" mode it replaces the one day the coach pointed at.
@@ -147,7 +149,7 @@ export async function POST(request: Request) {
         .join("; ")}`
     : null;
   if (mode === "build" && target?.hasExercises) {
-    return NextResponse.json({ error: "That day already has exercises, so it was left as it is." }, { status: 409 });
+    return NextResponse.json({ error: DAY_ALREADY_BUILT }, { status: 409 });
   }
   if (mode === "fix" && !targetBuilt?.exercises.length) {
     return NextResponse.json({ error: "There is nothing in that day to change yet." }, { status: 409 });
@@ -376,6 +378,17 @@ export async function POST(request: Request) {
     const result = first.result;
     const rows = first.rows;
     const dayTitle = role === "must" && !isMobilityTitle(result.title) ? "Mobility" : result.title;
+
+    // The day is read again right before it is written (Dec 6): the AI work took 10 to 20 seconds, and a Resume pressed while the request a reload cut off was still building this same day
+    // would write its exercises a second time. A day that has exercises by now is left as it is, with the same answer as the check before the AI work, so the run goes on to the next day.
+    // Nothing is written or charged here; the calls already made stay logged and the token handed back counts them (failDay), so the log and the token agree.
+    if (mode === "build") {
+      const { data: nowRows, error: nowError } = await supabase.from("workouts").select("id, group_workout_exercises ( id )").eq("program_id", programId).eq("week_number", week).eq("day_index", day);
+      // a read that failed is not "still empty": nothing is written
+      if (nowError) return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 500);
+      const builtMeanwhile = ((nowRows ?? []) as { group_workout_exercises: { id: string }[] | null }[]).some((w) => (w.group_workout_exercises ?? []).length > 0);
+      if (builtMeanwhile) return failDay(DAY_ALREADY_BUILT, 409);
+    }
 
     // Write the day: an empty day is filled, a missing day is made, a day being fixed has its exercises replaced.
     let workoutId = target?.id ?? null;

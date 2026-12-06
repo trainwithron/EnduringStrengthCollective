@@ -243,3 +243,66 @@ describe("The route counts a run this way", () => {
     expect(route).toContain('if (!run.ok) {\n    const take = await takeFreeTierUse(createServiceRoleClient(), user.id, "program");');
   });
 });
+
+// Resume pressed while the request the reload cut off is still building the same day: both requests found the day empty before their AI work, and both wrote it, so the day had its
+// exercises twice. The route now reads the day again right before it writes.
+describe("A day another request built meanwhile is not written a second time", () => {
+  const recheck = route.slice(route.indexOf("// The day is read again right before it is written"), route.indexOf("// Write the day: an empty day is filled"));
+  it("the day is read again after the AI work and before anything is written or charged", () => {
+    expect(recheck.length).toBeGreaterThan(0);
+    const at = route.indexOf("// The day is read again right before it is written");
+    expect(at).toBeGreaterThan(route.indexOf("first = await attempt(null, 50_000);"));
+    expect(at).toBeGreaterThan(route.indexOf("const second = await attempt(retryNote"));
+    expect(at).toBeLessThan(route.indexOf(".insert({ program_id: programId, group_id: groupId, title: dayTitle, week_number: week, day_index: day })"));
+    expect(at).toBeLessThan(route.indexOf(".insert({ workout_id: workoutId, group_id: groupId, exercise_name: r.exerciseName"));
+    expect(at).toBeLessThan(route.indexOf("const spend = await checkAndSpendCoachCredits("));
+    // the day is found by its program, week and day (the other request may have made the day itself), and it is the exercises that are looked at
+    expect(recheck).toContain('.from("workouts").select("id, group_workout_exercises ( id )").eq("program_id", programId).eq("week_number", week).eq("day_index", day)');
+    expect(recheck).toContain("some((w) => (w.group_workout_exercises ?? []).length > 0)");
+    // only when building: fixing a day replaces what is there
+    expect(recheck).toContain('if (mode === "build") {');
+  });
+  it("it answers the same way as the check before the AI work, so the chat goes on to the next day", () => {
+    expect(recheck).toContain("if (builtMeanwhile) return failDay(DAY_ALREADY_BUILT, 409);");
+    expect(route).toContain("return NextResponse.json({ error: DAY_ALREADY_BUILT }, { status: 409 });");
+    const words = /const DAY_ALREADY_BUILT = "([^"]+)";/.exec(route)?.[1] ?? "";
+    expect(words).toBe("That day already has exercises, so it was left as it is.");
+    // the chat knows the answer by its status and these words (takeExistingDay), and keeps the token before it looks at either
+    const chat = read("components/coach/desktop/program-builder-chat.tsx");
+    expect(chat).toContain('exists: res.status === 409 && /already has exercises/.test(String(data.error ?? ""))');
+    expect(/already has exercises/.test(words)).toBe(true);
+    expect(chat.indexOf('if (typeof data.runToken === "string") token.current = data.runToken;')).toBeLessThan(chat.indexOf("exists: res.status === 409"));
+  });
+  it("a read that fails is not an empty day: nothing is written", () => {
+    expect(recheck).toContain(`if (nowError) return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 500);`);
+    expect(recheck.indexOf("if (nowError)")).toBeLessThan(recheck.indexOf("if (builtMeanwhile)"));
+  });
+  it("the token handed back counts the calls this request made, on the run as the log has it: the next day is not charged and no day is added for the one not written", () => {
+    // failDay carries the token for a run already charged (the line the server() above copies)
+    expect(route).toContain("return NextResponse.json({ error, ...failToken() }, { status });");
+    const s = server();
+    const t1 = s.day(null);
+    const t2 = s.day(t1);
+    // day 3: cut off by the reload, still being built (its call is in the log) when Resume asks for day 3 again with the token from day 2
+    s.day(t2);
+    const resumed = s.day(t2, { fails: true });
+    expect(s.state).toEqual({ charged: 1, written: 3 });
+    // 3 days built, 4 calls logged (the cut-off day and the one whose answer was not written)
+    const first = s.read(t1);
+    expect(s.read(resumed)).toEqual({ ok: true, days: 3, calls: 4, issuedAt: first.ok ? first.issuedAt : -1 });
+    // day 4 is the same run, with nothing left over in the log
+    const t4 = s.day(resumed);
+    expect(s.state).toEqual({ charged: 1, written: 4 });
+    expect(s.read(t4)).toEqual({ ok: true, days: 4, calls: 5, issuedAt: first.ok ? first.issuedAt : -1 });
+  });
+  it("a new run (no token) that finds the day built meanwhile is not charged: the credit is spent only after the day is written", () => {
+    expect(route.indexOf("if (builtMeanwhile) return failDay(DAY_ALREADY_BUILT, 409);")).toBeLessThan(route.indexOf("const spend = await checkAndSpendCoachCredits("));
+    const s = server();
+    expect(s.day(null, { fails: true })).toBeNull();
+    expect(s.state).toEqual({ charged: 0, written: 0 });
+  });
+  it("two requests cannot both make the day itself: the day number is unique in a week of a program, and the one that loses writes nothing", () => {
+    expect(read("supabase/migrations/0380_program_day_numbers_unique.sql")).toContain("add constraint workouts_program_week_day_key unique (program_id, week_number, day_index)");
+    expect(route).toContain(`if (createError || !created) return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 500);`);
+  });
+});

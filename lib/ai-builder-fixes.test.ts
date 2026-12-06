@@ -304,7 +304,9 @@ describe("review of bf338e1a", () => {
     expect(take).toBeGreaterThan(route.indexOf("readProgramIsFollowed(supabase, programId)"));
     expect(take).toBeGreaterThan(route.indexOf('canRunAiAction(supabase, user.id, "program_generation")'));
     expect(take).toBeGreaterThan(route.indexOf("HEALTH_READ_FAILED_MESSAGE }, { status: 503 }"));
-    expect(take).toBeGreaterThan(route.indexOf('"That day already has exercises, so it was left as it is."'));
+    const alreadyBuilt = route.indexOf("return NextResponse.json({ error: DAY_ALREADY_BUILT }, { status: 409 });");
+    expect(alreadyBuilt).toBeGreaterThan(0);
+    expect(take).toBeGreaterThan(alreadyBuilt);
     expect(take).toBeLessThan(route.indexOf("first = await attempt(null"));
     expect(route).not.toContain("freeTierUseOrRefuse(");
   });
