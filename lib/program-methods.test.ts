@@ -114,10 +114,10 @@ describe("the prompts", () => {
 
 describe("a request for under-18s gets the youth protections without a client attached", () => {
   it("reads ages and the usual words", () => {
-    for (const t of ["High school football, athletes 15-17 years old", "a 14 year old", "a 16-year-old soccer player", "ages 12 to 16", "aged 15", "U16 team", "under 18 squad", "middle school PE", "16-19 year olds"]) expect(requestNamesMinors(t), t).toBe(true);
+    for (const t of ["High school football, athletes 15-17 years old", "a 14 year old", "a 16-year-old soccer player", "ages 12 to 16", "aged 15", "U16 team", "under 18 squad", "middle school PE", "16-19 year olds", "a program for minors", "built for a minor"]) expect(requestNamesMinors(t), t).toBe(true);
   });
   it("leaves adults and other numbers alone", () => {
-    for (const t of ["a deconditioned 50-year-old", "8 weeks out", "18-22 year old college players", "3 days a week, 45 minutes", "4 sets of 12", "15 minute sessions"]) expect(requestNamesMinors(t), t).toBe(false);
+    for (const t of ["a deconditioned 50-year-old", "8 weeks out", "18-22 year old college players", "3 days a week, 45 minutes", "4 sets of 12", "15 minute sessions", "client has a minor knee injury", "minor shoulder pain"]) expect(requestNamesMinors(t), t).toBe(false);
   });
   it("jumps, throws and distances are not flagged as outside the 6 to 15 rep range; a loaded 3x3 still is", () => {
     const out = clampYouthRows([

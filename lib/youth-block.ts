@@ -139,7 +139,7 @@ export function clampYouthRows<T extends { exerciseName: string; reps: string | 
 // program was built as for adults). A range that only starts under 18 ("16-19 year olds") counts. Ages 18 and up, and numbers that are not ages ("8 weeks", "a 50-year-old"), do not.
 export function requestNamesMinors(text: string): boolean {
   const t = text.toLowerCase();
-  if (/\bunder[\s-]?18\b|\bu-?1[0-7]s?\b|\bmiddle[\s-]school\b|\bjunior[\s-]high\b|\bminors?\b/.test(t)) return true;
+  if (/\bunder[\s-]?18\b|\bu-?1[0-7]s?\b|\bmiddle[\s-]school\b|\bjunior[\s-]high\b|\bminors\b|\bfor (?:a |one )?minor\b/.test(t)) return true; // ("a minor knee injury" is not an age: Commander review, Dec 5)
   const ages: number[] = [];
   for (const m of t.matchAll(/\b(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})[\s-]*(?:years?|yrs?|yo|y\/o)\b/g)) ages.push(Number(m[1]));
   for (const m of t.matchAll(/\b(\d{1,2})[\s-]*(?:years?|yrs?)[\s-]*olds?\b/g)) ages.push(Number(m[1]));
