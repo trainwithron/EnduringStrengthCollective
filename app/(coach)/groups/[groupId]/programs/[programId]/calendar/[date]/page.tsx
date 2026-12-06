@@ -37,10 +37,11 @@ import { rowToPreferences } from "@/lib/nutrition-preferences";
 import { filterPlanForClient, hidePlanRecipes } from "@/lib/plan-preference-check";
 import { computeScheduledDates } from "@/lib/program-schedule";
 import { isHabitDueOn } from "@/lib/habits";
-import { resolveDayMacros, standingForDate } from "@/lib/macro-resolution";
+import { standingForDate } from "@/lib/macro-resolution";
+import { dayTargetSourcesOf } from "@/lib/client-day-target";
 import { fetchStandingHistory } from "@/lib/standing-macros";
 import { getActivePrograms } from "@/lib/active-programs";
-import { bucketsForDay, dayTypeForDate, liveMeals, mealsForDay, planTotals, type PlanMeals } from "@/lib/client-meal-view";
+import { clientDayTarget, dayTypeForDate, type PlanMeals } from "@/lib/client-meal-view";
 import { CalendarPurchasePrompt } from "@/components/athlete/calendar-purchase-prompt";
 import { isStripeConfigured } from "@/lib/stripe";
 import { payeeReadyForGroup } from "@/lib/connect-payee";
@@ -194,7 +195,7 @@ export default async function DayDetailPage(
 
       const { data: mealPlanRow } = await supabase
         .from("meal_plans")
-        .select("meals, macros")
+        .select("meals, macros, meal_count, include_snack")
         .eq("athlete_id", athleteId)
         .eq("log_date", params.date)
         .maybeSingle();
@@ -208,32 +209,25 @@ export default async function DayDetailPage(
         ? hidePlanRecipes(dayMeals)
         : filterPlanForClient(dayMeals, { allergies: dayPrefs.allergies, intolerances: dayPrefs.intolerances, dislikes: dayPrefs.dislikes, dietType: dayPrefs.dietType });
 
-      // A day's meal plan carries its own macros, computed for the exact
-      // meals shown below — that target wins over daily_macros when both
-      // exist, so the number here never contradicts what's actually
-      // assigned. See lib/todays-macros.ts.
-      dayMacros = resolveDayMacros(
-        macrosRow ?? null,
-        mealPlanRow?.macros ?? null,
-        dayMeals,
-        standingForDate(await fetchStandingHistory(supabase, athleteId), params.date)
-      ).target;
-
-      // With a plan for the day, its target IS the plan (the same numbers the Nutrition page shows: the featured options of the meals there is something to eat in, for the
-      // day's type from the client's training days). A carb-cycling day whose type is not known keeps the day's target.
+      // The day's target is the one number Home and Nutrition show for it (lib/client-meal-view.ts clientDayTarget): the coach's own target for the day, else a whole plan's
+      // total (the featured options of the meals there is something to eat in, for the day's type from the client's training days), else the day's target (a plan for only
+      // part of the day, a carb-cycling day whose type is not known, or no plan).
       const viewMeals = dayMealsView.meals as PlanMeals | null;
-      if (viewMeals && Object.values(viewMeals).some((m) => (m ?? []).length > 0)) {
-        let trainingWeekdays: number[] | null = null;
+      let trainingWeekdays: number[] | null = null;
+      if (viewMeals && (viewMeals.train ?? []).length > 0 && (viewMeals.rest ?? []).length > 0) {
         try {
           const days = [...new Set((await getActivePrograms(supabase, params.groupId, athleteId)).flatMap((p) => p.trainingDays ?? []))];
           trainingWeekdays = days.length > 0 ? days : null;
         } catch {
           trainingWeekdays = null;
         }
-        const { buckets, choose } = bucketsForDay(viewMeals, dayTypeForDate(params.date, trainingWeekdays));
-        const live = choose ? [] : liveMeals(mealsForDay(viewMeals, buckets), dayMealsView.emptiedMeals);
-        if (live.length > 0) dayMacros = planTotals(live);
       }
+      dayMacros = clientDayTarget(
+        dayTargetSourcesOf(macrosRow ?? null, mealPlanRow ?? null, standingForDate(await fetchStandingHistory(supabase, athleteId), params.date)),
+        viewMeals,
+        dayTypeForDate(params.date, trainingWeekdays),
+        dayMealsView.emptiedMeals
+      ).target;
 
       const [{ data: trackingRow }, { data: youthRow }] = await Promise.all([
         supabase.from("group_memberships").select("food_tracking_enabled").eq("group_id", params.groupId).eq("profile_id", athleteId).maybeSingle(),

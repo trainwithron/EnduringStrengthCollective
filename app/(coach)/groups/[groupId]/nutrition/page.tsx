@@ -61,7 +61,7 @@ import { ClientGroceryList } from "@/components/athlete/client-grocery-list";
 import { FoodCheckinCard } from "@/components/athlete/food-checkin-card";
 import { getActivePrograms } from "@/lib/active-programs";
 import { getWeekDates } from "@/lib/meal-plan-assignment";
-import { bucketsForDay, dayTypeForDate, liveMeals, mealsForDay, noPlanCase, planTotals, weekRow, type DayType, type NoPlanCase, type PlanMeals, type WeekRow } from "@/lib/client-meal-view";
+import { bucketsForDay, clientDayTarget, dayTypeForDate, noPlanCase, weekRow, type DayTargetSources, type DayType, type NoPlanCase, type PlanMeals, type WeekRow } from "@/lib/client-meal-view";
 import { NoPlanTodayCard } from "@/components/athlete/no-plan-today-card";
 import { MealPlanWeek } from "@/components/athlete/meal-plan-week";
 import { loadOpenFoodCheckin } from "@/lib/food-checkin-server";
@@ -386,7 +386,7 @@ export default async function NutritionPage(
     macrosEnabled
       ? supabase
           .from("meal_plans")
-          .select("meals, macros")
+          .select("meals, macros, meal_count, include_snack")
           .eq("athlete_id", athleteId)
           .eq("log_date", todayKey)
           .maybeSingle()
@@ -446,7 +446,7 @@ export default async function NutritionPage(
     ? [{ data: todayMealPlan }, { data: todayMacroRow }]
     : macrosEnabled
       ? await Promise.all([
-          supabase.from("meal_plans").select("meals, macros").eq("athlete_id", athleteId).eq("log_date", shownDay).maybeSingle(),
+          supabase.from("meal_plans").select("meals, macros, meal_count, include_snack").eq("athlete_id", athleteId).eq("log_date", shownDay).maybeSingle(),
           supabase.from("daily_macros").select("calories, protein_g, carbs_g, fat_g").eq("athlete_id", athleteId).eq("log_date", shownDay).maybeSingle(),
         ])
       : [{ data: null }, { data: null }];
@@ -514,6 +514,17 @@ export default async function NutritionPage(
       ? resolveDayMacros(shownMacroRow ?? null, (shownMealPlan?.macros as any) ?? null, (shownMealPlan?.meals as any) ?? null, standingForDate(standingHistory, shownDay)).target
       : null;
 
+  // What a day's target on the plan is worked out from (lib/client-meal-view.ts clientDayTarget: the same answer Home and the calendar's day show).
+  type PlanRowLike = { macros?: unknown; meal_count?: number | null; include_snack?: boolean | null } | null | undefined;
+  const targetSourcesFor = (dayKey: string, macroRow: typeof todayMacroRow, planRow: PlanRowLike): DayTargetSources => ({
+    dailyRow: macroRow ?? null,
+    planMacros: (planRow?.macros as Record<string, unknown> | null | undefined) ?? null,
+    standing: standingForDate(standingHistory, dayKey),
+    mealCount: planRow?.meal_count ?? null,
+    includeSnack: planRow?.include_snack ?? null,
+  });
+  const shownTargetSources = macrosEnabled ? targetSourcesFor(shownDay, shownMacroRow, shownMealPlan as PlanRowLike) : null;
+
   // The client's meal-plan screen (Ron's approved mockup, Dec 1). The kind of day comes from the client's own training days (every active program's), for a carb-cycling plan.
   let trainingWeekdays: number[] | null = null;
   try {
@@ -566,16 +577,14 @@ export default async function NutritionPage(
     });
   }
 
-  // A young athlete's "Today's targets": with a plan for today, the plan's own numbers (the same ones the plan shows: the featured options of the meals there is something to
-  // eat in, for the day's type); otherwise the day's target.
+  // A young athlete's "Today's targets": with a plan for today, the same numbers the plan line shows (clientDayTarget: a whole plan's own total for the day's type, the day's
+  // target when the plan covers only part of the day); otherwise the day's target.
   // On a carb-cycling day whose type the client picks on the device, both types' totals go to the page: it shows the picked one's (the plan line's own), the day target before.
   const todayPlanTargets = (() => {
     if (!macrosEnabled || !hasMeals(savedPlanMeals)) return null;
     const view = clientRules === "unreadable" ? hidePlanRecipes(savedPlanMeals) : filterPlanForClient(savedPlanMeals, clientRules);
-    const totalsFor = (type: DayType | null) => {
-      const live = liveMeals(mealsForDay(view.meals, bucketsForDay(view.meals, type).buckets), view.emptiedMeals);
-      return live.length > 0 ? planTotals(live) : null;
-    };
+    const todaySources = targetSourcesFor(todayKey, todayMacroRow, todayMealPlan as PlanRowLike);
+    const totalsFor = (type: DayType | null) => clientDayTarget(todaySources, view.meals, type, view.emptiedMeals).target;
     const todayType = dayTypeForDate(todayKey, trainingWeekdays);
     if (!bucketsForDay(view.meals, todayType).choose) return { single: totalsFor(todayType), byType: null };
     const [train, rest] = [totalsFor("train"), totalsFor("rest")];
@@ -760,6 +769,7 @@ export default async function NutritionPage(
                   coachProgramming={macrosEnabled && coachSetsMacros}
                   nutrients={nutrientData}
                   plan={shownPlanMeals ? { meals: clientPlan.meals, hiddenCount: clientPlan.hiddenCount, emptiedMeals: clientPlan.emptiedMeals } : null}
+                  planTargetSources={shownTargetSources}
                   planRetry={shownIsToday ? planRetry : null}
                   athleteId={athleteId}
                   groupId={params.groupId}

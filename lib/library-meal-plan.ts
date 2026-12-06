@@ -112,6 +112,9 @@ export function libraryDietFor(ownDiet: string | null | undefined, archetype: st
   return (DIET_TYPES as string[]).includes(archetype) ? (archetype as DietType) : "omnivore";
 }
 
+// The diet with its article, for a sentence: "an omnivore", "a vegan".
+export const aDiet = (diet: string): string => `${/^[aeiou]/i.test(diet) ? "an" : "a"} ${diet}`;
+
 // Everything a library build reads, in one place: the client's rules, what they like (saved, plus anything typed for this build), what they have eaten and been offered, and the
 // coach's own recipes. Used by the coach's planner and by a client's request for a different plan, so both build from the same inputs. A request for a different plan passes
 // variety "mix_it_up": the client asked for change, so meals offered lately are moved down whatever their usual setting.

@@ -14,8 +14,9 @@ import type { WorkoutOption } from "@/components/coach/desktop/assign-workout-fo
 import { computeScheduledDates } from "@/lib/program-schedule";
 import { isHabitDueOn } from "@/lib/habits";
 import { RecipeLibraryRail } from "@/components/coach/desktop/recipe-library-rail";
-import { mealYouthWording } from "@/lib/youth-block";
+import { coachMealYouthWording } from "@/lib/meal-youth-server";
 import { assignedMealsBySlotFromMeals, type MealEntryPayload } from "@/lib/meal-plan-assignment";
+import { loadRailDiet } from "@/lib/library-data";
 
 function dateKey(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -186,8 +187,10 @@ export async function ClientCalendarSection({
     : { data: [] };
   const mealPlanByDateKey = new Map((mealPlanRows ?? []).map((m) => [m.log_date, m]));
   const standingTarget = macrosEnabled ? await fetchStandingHistory(supabase, athleteId) : null;
-  // The meal planners' youth wording rule for a meal dragged onto a day from the recipe rail (a read that failed counts as youth).
-  const youthWording = macrosEnabled ? ((await mealYouthWording(supabase, athleteId, athleteId === coachId)) ?? true) : false;
+  // The meal planners' youth wording rule for a meal dragged onto a day from the recipe rail, read as the week planner reads it (a read that failed counts as youth).
+  const youthWording = macrosEnabled ? await coachMealYouthWording(coachId, athleteId) : false;
+  // The recipe rail lists only meals made for this client's diet (the one a drop checks). A day's targets change by day here, so a meal that can't be sized says so on the drop.
+  const railDiet = macrosEnabled ? await loadRailDiet(supabase, athleteId) : null;
 
   // The coach's own bookings this month, across every client — an overlay
   // so scheduling for this athlete doesn't happen blind to the coach's own
@@ -336,7 +339,7 @@ export async function ClientCalendarSection({
 
       <div className="space-y-6">
         <ProgramDayDragList options={workoutOptions} />
-        {macrosEnabled && <RecipeLibraryRail coachId={coachId} />}
+        {macrosEnabled && <RecipeLibraryRail coachId={coachId} diet={railDiet} />}
         <HabitManager athleteId={athleteId} groupId={groupId} initialHabits={habits} />
         {macrosEnabled && (
           <BulkMacroRangeForm

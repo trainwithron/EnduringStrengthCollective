@@ -57,7 +57,8 @@ import { prefersAthleteStyleView } from "@/lib/pwa-server";
 import { getEffectiveAthlete } from "@/lib/acting-as";
 import { getViewerOrgTheme } from "@/lib/org-theme-server";
 import { dateKeyInZone, getGroupCoachTimezone, nowInZone } from "@/lib/timezone";
-import { resolveDayMacros, calorieTargetForDate, standingForDate } from "@/lib/macro-resolution";
+import { calorieTargetForDate, standingForDate } from "@/lib/macro-resolution";
+import { loadClientDayTarget, type DayPlanRow } from "@/lib/client-day-target";
 import { resolveDayMacroTarget } from "@/lib/todays-macros";
 import { fetchStandingHistory } from "@/lib/standing-macros";
 import { dateKeyOf, parseDateKey, type DayWorkoutInfo } from "@/lib/athlete-day-schedule";
@@ -692,7 +693,7 @@ export default async function GroupHubPage(
               macrosEnabled
                 ? supabase
                     .from("meal_plans")
-                    .select("meals, macros")
+                    .select("meals, macros, meal_count, include_snack")
                     .eq("athlete_id", athleteId)
                     .eq("log_date", targetDateKey)
                     .maybeSingle()
@@ -793,11 +794,17 @@ export default async function GroupHubPage(
         nextWorkoutText = nextWorkoutLabel(findNextWorkoutDate(programContexts, loggedIds, today), today);
       }
 
-      dayMacros = resolveDayMacros(
-        macroResult.data ?? null,
-        (mealPlanResult.data?.macros as any) ?? null,
-        (mealPlanResult.data?.meals as any) ?? null,
-        standingForDate(standingTarget, targetDateKey)
+      // The Nutrition card's target is the number Nutrition's own plan shows for the day (lib/client-meal-view.ts clientDayTarget, audit Dec 6: Home showed the plan's saved
+      // target where Nutrition showed what the plan's meals add up to): the coach's own target for the day, else a whole plan's total, else the day's target.
+      dayMacros = (
+        await loadClientDayTarget(supabase, {
+          athleteId,
+          groupId: params.groupId,
+          dateKey: targetDateKey,
+          dailyRow: macroResult.data ?? null,
+          planRow: (mealPlanResult.data as DayPlanRow | null) ?? null,
+          standing: standingForDate(standingTarget, targetDateKey),
+        })
       ).target;
 
       // Today's log: what is eaten so far (the Nutrition card shows eaten / target, CL22, Nov 21; the same sum as the Nutrition page's ring), and the meals checked off when there is

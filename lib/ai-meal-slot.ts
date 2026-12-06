@@ -9,7 +9,7 @@ import { KCAL_TOLERANCE_MIN, MACRO_TOLERANCE_MIN_G, MACRO_TOLERANCE_PCT, targetK
 import { rulesForPrompt } from "@/lib/plan-preference-check";
 import { allergyKeysOf, type FoodRules } from "@/lib/allergen-check";
 import type { MealRecipeChoice } from "@/lib/meal-plan-assignment";
-import { youthNamed } from "@/lib/youth-wording";
+import { youthFoodLinesProblem, youthNamed } from "@/lib/youth-wording";
 
 // The Nutrition Spot's one-meal suggestion, shared by the coach's planner (app/api/ai/generate-meal-plan) and the automatic allergy rebuild (app/api/nutrition/allergy-rebuild): the model is
 // told the client's rules and the meal's target, and NOTHING it returns is trusted as-is. Every option's lines are matched to real food data and recomputed (lib/meal-option-verification.ts),
@@ -93,7 +93,8 @@ export interface MealSlotRequest {
   dietaryRestrictions?: string | null;
   favoriteFoods?: string | null;
   rules: FoodRules | null;
-  // True only when the client's date of birth on file says under 18. The age band is told to the model (never the date); nothing else about the request changes.
+  // A youth plan (lib/youth-block.ts mealYouthWording). The age band is told to the model (never the date), an option whose food lines use diet wording is left out, and the
+  // names shown are cleaned of it.
   youth?: boolean;
   // One shorter retry when the answer is cut off at the token limit (default true). The allergy rebuild passes false: it runs inside a 120 s request and must reach its apply step.
   retryShorter?: boolean;
@@ -212,9 +213,11 @@ export async function suggestMealSlotOptions(
   const target = { proteinG: req.proteinTarget, carbsG: req.carbsTarget, fatG: req.fatTarget };
   // The rules again on the capped lines, then the macros.
   const checked = checkMealOptions(allVerified, req.rules, target);
-  // Every option that passed is safe and on target; three of them are shown, the ones that answer the coach's request first. For a youth plan their names are cleaned of diet
-  // wording, the same as the week planner's (Commander review, Dec 6: the per-meal AI and the allergy rebuild only told the model the age band).
-  const shown = bestOptions(checked.options, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null);
+  // Every option that passed is safe and on target; three of them are shown, the ones that answer the coach's request first. For a youth plan an option whose food lines use
+  // diet wording is left out before the three are picked (the rest stay; none left is the caller's "no options" path), and the names shown are cleaned of it, the same as the
+  // week planner's (Commander review, Dec 6: the per-meal AI and the allergy rebuild only told the model the age band).
+  const worded = req.youth ? checked.options.filter((o) => !youthFoodLinesProblem(o.ingredients.map((l) => l.rawLine), false)) : checked.options;
+  const shown = bestOptions(worded, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null);
   return {
     options: req.youth ? shown.map((o) => youthNamed(o)) : shown,
     droppedForPreferences: safe.dropped + checked.droppedForPreferences,

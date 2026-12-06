@@ -332,3 +332,30 @@ describe("gluten-free clients: the prompt says how to write grain lines", () => 
     }
   });
 });
+
+// Review, Dec 6: the per-meal AI and the allergy rebuild cleaned names but still showed a meal whose food lines use diet wording.
+describe("a youth plan: an option whose food lines use diet wording is dropped, the rest are kept", () => {
+  const withLines = (options: [string, string[]][]) => JSON.stringify({ options: options.map(([recipeName, ingredients]) => ({ recipeName, ingredients })) });
+  const food = ["Chicken Breast (raw): 150g", "Rice (cooked): 180g"];
+  it("drops only that option, before the three are picked; an adult plan keeps it", async () => {
+    const four: [string, string[]][] = [["Exact 40/50/15/495", [...food, "Detox tea: 240g"]], ["Near 41/49/15/495", food], ["Close 42/48/16/504", food], ["Far 43/47/16/504", food]];
+    answers = [withLines(four)];
+    const young = await suggestMealSlotOptions({} as never, { ...(req as object), youth: true } as never);
+    expect(young.options.map((o) => o.recipeName)).toEqual(["Near 41/49/15/495", "Close 42/48/16/504", "Far 43/47/16/504"]);
+    answers = [withLines(four)];
+    const grown = await suggestMealSlotOptions({} as never, req);
+    expect(grown.options.map((o) => o.recipeName)).toEqual(["Exact 40/50/15/495", "Near 41/49/15/495", "Close 42/48/16/504"]);
+  });
+  it("none left: no options (the planner's library fallback, the rebuild's coach note)", async () => {
+    answers = [withLines([["Exact 40/50/15/495", ["Skinny syrup: 30g", ...food]], ["Near 41/49/15/495", [...food, "Diet soda: 330g"]]])];
+    const young = await suggestMealSlotOptions({} as never, { ...(req as object), youth: true } as never);
+    expect(young.options).toEqual([]);
+  });
+  it("an AI line that starts with \"Preparation\" is read like any other (no cooking-note skip for an AI meal)", async () => {
+    answers = [withLines([["Exact 40/50/15/495", ["<strong>Preparation:</strong> detox blend 10g", ...food]], ["Near 41/49/15/495", food]])];
+    const young = await suggestMealSlotOptions({} as never, { ...(req as object), youth: true } as never);
+    expect(young.options.map((o) => o.recipeName)).toEqual(["Near 41/49/15/495"]);
+    // the allergy rebuild goes through the same function with the same flag
+    expect(src("app/api/nutrition/allergy-rebuild/route.ts")).toMatch(/suggestMealSlotOptions\(service, \{[\s\S]{0,400}youth,/);
+  });
+});

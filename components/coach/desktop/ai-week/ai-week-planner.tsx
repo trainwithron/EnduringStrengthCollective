@@ -16,13 +16,14 @@ import { ALLERGY_LABELS } from "@/lib/nutrition-preferences";
 import { weekToPlanRows } from "@/lib/meal-week/save";
 import type { MealWeekProgress, MealWeekRequest, MealWeekResult, WeekBases, WeekBuildInput, WeekDraft, WeekPlanRow, WeekTargets, Weekday } from "@/lib/meal-week/types";
 import { dayList, planWeekReplacement } from "@/lib/week-replace";
+import { stillAssigned } from "@/lib/meal-week/remove";
 import { assignTemplate, buildWeek, listTemplates, saveTemplate, savedWeekDays, weekAction, type TemplateSummary } from "./api";
 import type { PanelBusy, PickableRecipe } from "./meal-panel";
 import { BuildProgress } from "./build-progress";
 import { TemplatePicker, type TemplateList } from "./template-picker";
 import { cyclingOn, DEFAULT_COOK_DAYS, WeekForm, type WeekFormValues } from "./week-form";
 import { WeekReview, type MealSelection, type WeekBusy } from "./week-review";
-import { slotRowId, weekStartFor, weekTargetsFor } from "./view";
+import { dayLabel, slotRowId, weekStartFor, weekTargetsFor } from "./view";
 import { addAllergyTo, buildAllergies, coveredGroups, fineFor, type PrefsTable } from "./note-mentions";
 
 // Training days when the client has no program with set days: four, spread through the week.
@@ -57,6 +58,10 @@ export function pickableRecipes(starred: StarredMeal[], coachRecipes: { id: stri
 
 // The AI meal planner for coaches (Ron approved the mockup, Dec 2): screen 1 builds the whole week in one go (with progress while it runs), screen 2 reviews and changes it,
 // then "Assign to <client>" saves it through the usual plan-saving path (one meal_plans row a day). Every meal the client can see has passed the same checks as today.
+// One line when the client's target changes inside the week being planned (the week is built on the target in force on its first day).
+export const targetChangeLine = (firstName: string, weekStart: string, changeOn: string): string =>
+  `${firstName}'s target changes on ${dayLabel(changeOn)}, inside this week. The week is built on the target in force on ${dayLabel(weekStart)}.`;
+
 export function AiWeekPlanner({
   athleteId,
   groupId,
@@ -68,13 +73,19 @@ export function AiWeekPlanner({
   allergiesAsked,
   metric = false,
   trainingWeekdays = null,
+  targetChangeOn = null,
+  savedDates,
 }: {
   athleteId: string;
   groupId: string;
   todayKey: string;
   clientName: string;
-  // The client's standing target (null pieces: not set).
+  // The client's standing target in force on the planned week's first day (null pieces: not set).
   targets: WeekTargets | null;
+  // The date the standing target changes inside the planned week (null: it does not).
+  targetChangeOn?: string | null;
+  // The days from today on that this client has a saved plan for (read on the server, so every save or removal updates them).
+  savedDates?: string[];
   prefs: PlannerPrefs;
   rulesReadable: boolean;
   allergiesAsked: boolean;
@@ -126,6 +137,15 @@ export function AiWeekPlanner({
   // One change at a time: a second change sent while one runs would be made to the old week, and one of them would be lost.
   const inFlight = useRef(false);
   useEffect(() => () => abortRef.current?.abort(), []);
+  // "Assigned to <client>" stays true: when the saved days change and none of the days this planner assigned is saved any more (the coach removed the week), the line goes.
+  const assignedDates = useRef<string[]>([]);
+  const savedKey = savedDates ? savedDates.join(",") : null;
+  useEffect(() => {
+    if (savedKey === null || assignedDates.current.length === 0) return;
+    if (stillAssigned(assignedDates.current, savedKey.split(","))) return;
+    assignedDates.current = [];
+    setAssignStatus(null);
+  }, [savedKey]);
 
   // (a11y audit Dec 5) Each screen replaces the last, taking the pressed button with it: focus goes to the new screen's heading, or back to Build when a build stopped or failed
   // (its message is right under that button).
@@ -374,6 +394,7 @@ export function AiWeekPlanner({
         setWeekError("Couldn't save the week. Nothing was changed. Try again.");
         return;
       }
+      assignedDates.current = replacement.write;
       setAssignStatus(`Assigned to ${firstName}: ${dayList(replacement.write)}. ${firstName} sees it on their Nutrition page.`);
       router.refresh();
     } finally {
@@ -450,6 +471,11 @@ export function AiWeekPlanner({
 
   return (
     <div ref={rootRef} className="space-y-3">
+      {targets && targetChangeOn && (
+        <p role="note" className="font-body text-sm text-steel" data-week-target-change>
+          {targetChangeLine(firstName, weekStart, targetChangeOn)}
+        </p>
+      )}
       <WeekForm
         key={formKey}
         firstName={firstName}

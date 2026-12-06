@@ -111,6 +111,14 @@ export function standingForDate(history: StandingHistory | null | undefined, dat
   return found && hasAnyValue(found) ? found : null;
 }
 
+// The target a week is planned on: the one in force on the week's FIRST day (the AI week planner plans the coming week, so today's target can be the wrong one: audit, Dec 6),
+// and the date of a change of target that falls later inside that week (null: none), so the planner can say so.
+export function weekTargetFor(history: StandingHistory | null | undefined, weekStart: string): { target: StandingRow | null; changeOn: string | null } {
+  const weekEnd = addDaysKey(weekStart, 6);
+  const change = (history ?? []).find((r) => r.effective_from > weekStart && r.effective_from <= weekEnd);
+  return { target: standingForDate(history, weekStart), changeOn: change?.effective_from ?? null };
+}
+
 // The newest row, whatever date it takes effect (what the coach's card shows for editing).
 export function latestStanding(history: StandingHistory | null | undefined): StandingRow | null {
   if (!history || history.length === 0) return null;

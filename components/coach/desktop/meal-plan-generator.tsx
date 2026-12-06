@@ -188,6 +188,8 @@ export function MealPlanGenerator({
   const RULES_UNREADABLE = !rulesReadableProp
     ? "Couldn't read this client's food rules, so nothing can be built. Reload the page and try again."
     : "Allergies haven't been answered yet, so nothing can be built. Wait for the client's answer, or enter it under About below.";
+  const SIGNED_OUT = "You're signed out. Sign in again, then try.";
+  const PLAN_UNREADABLE = "Couldn't read what is already planned on those days, so nothing was changed. Try again.";
   const NO_TARGET = target?.calories
     ? "Add protein, carbs and fat to the standing target, or log a weight, so the plan can be split."
     : "Set the standing target first: the plan is built from it.";
@@ -327,6 +329,7 @@ export function MealPlanGenerator({
     } = await supabase.auth.getUser();
     if (!user) {
       setSaving(false);
+      setError(SIGNED_OUT);
       return;
     }
 
@@ -418,15 +421,22 @@ export function MealPlanGenerator({
     } = await supabase.auth.getUser();
     if (!user) {
       setAssigning(null);
+      setAssignedMsg((prev) => ({ ...prev, [meal.spec.id]: SIGNED_OUT }));
       return;
     }
 
     const targetDates = getDatesForWeekdays(date, weekdays);
-    const { data: existingRows } = await supabase
+    const { data: existingRows, error: existingError } = await supabase
       .from("meal_plans")
       .select("log_date, archetype, meal_count, include_snack, carb_cycling, rationale, macros, meals")
       .eq("athlete_id", athleteId)
       .in("log_date", targetDates);
+    // Those days' plans could not be read: saving now would write one-meal days over whatever is there, so nothing is saved (audit, Dec 6).
+    if (existingError) {
+      setAssigning(null);
+      setAssignedMsg((prev) => ({ ...prev, [meal.spec.id]: PLAN_UNREADABLE }));
+      return;
+    }
     const existingByDate = new Map((existingRows ?? []).map((r) => [r.log_date, r as unknown as MealPlanRow]));
 
     const isCycling = trainMacros != null && restMacros != null;
@@ -512,7 +522,10 @@ export function MealPlanGenerator({
       const {
         data: { user },
       } = await supabase.auth.getUser();
-      if (!user) return;
+      if (!user) {
+        setError(SIGNED_OUT);
+        return;
+      }
       const dates = getWeekDates(date);
       const nMeals = parseInt(mealCount, 10) || 4;
       const isCycling = trainMacros != null && restMacros != null;

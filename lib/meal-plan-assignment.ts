@@ -161,6 +161,14 @@ export function getDatesForWeekdays(anchorDateStr: string, weekdays: number[]): 
   return weekdays.map((wd) => week[wd]);
 }
 
+// The menus of a day a meal dropped on it goes into (the calendar's recipe rail, lib/recipe-rail.ts), so the client sees it: the menus the day's plan really uses. A carb-cycling
+// day's plan is saved as a training-day or a rest-day menu (the AI week planner saves the one for that day, the day planner both); every other day, and a day with no plan
+// yet, uses the everyday menu.
+export function dropBucketsFor(meals: Record<string, MealEntryPayload[]> | null | undefined): MealPlanBucket[] {
+  const cycling = (["train", "rest"] as MealPlanBucket[]).filter((b) => Array.isArray(meals?.[b]) && meals[b].length > 0);
+  return cycling.length > 0 ? cycling : ["daily"];
+}
+
 // Merges one meal-slot entry into an existing (or brand-new) day's meal
 // plan row. Only the targeted bucket/mealId is touched — every other
 // meal slot already saved for that day, and every other bucket (e.g. a

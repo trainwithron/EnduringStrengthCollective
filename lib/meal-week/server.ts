@@ -210,13 +210,13 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
     // For a youth plan, the library's and the coach's meals get the same wording check as an AI meal: the name cleaned, a meal whose food lines use diet wording skipped (the cooking note is not a food line).
     library: (slot, target, exclude) => {
       const found = selectOptions(slot, target, { ...ctx, excludeKeys: exclude }, youth ? 3 : 1).options.map((m) => optionFromScaled(m) as WeekOption);
-      const m = youth ? found.find((o) => !youthFoodLinesProblem(o.ingredients)) : found[0];
+      const m = youth ? found.find((o) => !youthFoodLinesProblem(o.ingredients, o.source === "library")) : found[0];
       return m ? (youth ? youthNamed(m) : m) : null;
     },
     // Many of them, best first (the same selection and the same rules), for a prep week that shares its bases when the week's design failed.
     libraryPool: (slot, target, exclude) => {
       const found = selectOptions(slot, target, { ...ctx, excludeKeys: exclude }, LIBRARY_POOL_SIZE).options.map((m) => optionFromScaled(m) as WeekOption);
-      return youth ? found.filter((o) => !youthFoodLinesProblem(o.ingredients)).map((o) => youthNamed(o)) : found;
+      return youth ? found.filter((o) => !youthFoodLinesProblem(o.ingredients, o.source === "library")).map((o) => youthNamed(o)) : found;
     },
     pick: (key, slot, target) => {
       const r = resolvePick(key, slot, target, ctx);

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   bucketsForDay,
   caloriesProteinLine,
+  clientDayTarget,
   dayTypeForDate,
   entryForMeal,
   exactOptionMacros,
@@ -233,5 +234,68 @@ describe("low round", () => {
     const row = weekRow("2026-12-01", plan, null, [], emptied);
     expect(row).toMatchObject({ askType: true, meals: 0, mealsMax: 0, updating: 2 });
     expect(weekRow("2026-12-01", plan, null, []).updating).toBe(0);
+  });
+});
+
+// Audit, Dec 6: one meal dragged onto an empty day became the client's whole "plan" on Nutrition ("Friday's plan: 620 calories", and a line saying they were over it) while
+// Home showed the day's 2,645; and on a whole plan Home showed the saved target (2,645) where Nutrition showed the meals' total (2,689). One helper answers for both.
+describe("the day's target the client is shown (Home, Nutrition's plan, the calendar's day)", () => {
+  const standing = { calories: 2645, protein_g: 180, carbs_g: 300, fat_g: 80 };
+  const stored = { daily: { calories: 2645, protein: 180, carbs: 300, fats: 80 } };
+  const dinner = meal("3", [{ name: "Dinner", cal: 620, p: 45, c: 60, f: 20 }]);
+  const whole = { daily: [meal("1", [{ name: "B", cal: 700, p: 45, c: 80, f: 20 }]), meal("2", [{ name: "L", cal: 780, p: 50, c: 90, f: 22 }]), meal("3", [{ name: "D", cal: 820, p: 55, c: 85, f: 26 }]), meal("snack", [{ name: "S", cal: 389, p: 30, c: 45, f: 10 }])] };
+  const sources = { dailyRow: null, planMacros: stored, standing, mealCount: 3, includeSnack: true };
+
+  it("one meal dropped on an empty day: the day's own target, marked as part of a day (no 'over the plan')", () => {
+    const res = clientDayTarget(sources, { daily: [dinner] }, null);
+    expect(res).toEqual({ target: { calories: 2645, proteinG: 180, carbsG: 300, fatG: 80 }, partial: true });
+    // never the one meal's 620
+    expect(res.target?.calories).not.toBe(planTotals([{ meal: dinner }]).calories);
+    // three of the plan's four meals is still part of a day
+    expect(clientDayTarget(sources, { daily: whole.daily.slice(0, 3) }, null).partial).toBe(true);
+    // with no day target anywhere the meals' own numbers show, and still nothing is "over"
+    expect(clientDayTarget({ dailyRow: null, planMacros: null, standing: null, mealCount: 3, includeSnack: true }, { daily: [dinner] }, null)).toEqual({ target: { calories: 620, proteinG: 45, carbsG: 60, fatG: 20 }, partial: true });
+  });
+
+  it("a whole day's plan: what its meals add up to (the cards add up to the line above them), on every screen", () => {
+    const res = clientDayTarget(sources, whole, null);
+    expect(res.partial).toBe(false);
+    expect(res.target).toEqual(planTotals(whole.daily.map((m) => ({ meal: m }))));
+    expect(res.target?.calories).toBe(2689);
+    // a meal the coach is updating (nothing to eat in it) is left out of the numbers, and the day is still a whole plan
+    const emptied = clientDayTarget(sources, whole, null, [{ bucket: "daily", mealId: "snack" }]);
+    expect(emptied).toEqual({ target: planTotals(whole.daily.slice(0, 3).map((m) => ({ meal: m }))), partial: false });
+    // a plan saved before its meal count was read (not given) is taken as whole
+    expect(clientDayTarget({ dailyRow: null, planMacros: stored, standing }, { daily: [dinner] }, null).partial).toBe(false);
+  });
+
+  it("the coach's own target for that day beats the plan (the coach is told the client sees it); a number it lacks comes from the meals", () => {
+    const day = { calories: 2000, protein_g: 150, carbs_g: 200, fat_g: 67 };
+    expect(clientDayTarget({ ...sources, dailyRow: day }, whole, null)).toEqual({ target: { calories: 2000, proteinG: 150, carbsG: 200, fatG: 67 }, partial: false });
+    expect(clientDayTarget({ ...sources, dailyRow: { calories: 2000, protein_g: null, carbs_g: null, fat_g: null } }, whole, null).target).toEqual({ calories: 2000, proteinG: 180, carbsG: 300, fatG: 78 });
+  });
+
+  it("no plan for the day: the day's target (the standing one); nothing at all is no target", () => {
+    expect(clientDayTarget({ dailyRow: null, planMacros: null, standing }, null, null)).toEqual({ target: { calories: 2645, proteinG: 180, carbsG: 300, fatG: 80 }, partial: false });
+    expect(clientDayTarget(null, null, null)).toEqual({ target: null, partial: false });
+    // a screen that gives no sources keeps the plan's total
+    expect(clientDayTarget(null, whole, null).target?.calories).toBe(2689);
+  });
+
+  it("a carb-cycling plan: the menu the day shows decides, for the total and for a part-day's saved target; an unknown kind of day keeps the day's target", () => {
+    const train = [meal("1", [{ name: "T1", cal: 900, p: 60, c: 120, f: 20 }]), meal("2", [{ name: "T2", cal: 900, p: 60, c: 120, f: 20 }])];
+    const rest = [meal("1", [{ name: "R1", cal: 700, p: 60, c: 60, f: 25 }]), meal("2", [{ name: "R2", cal: 700, p: 60, c: 60, f: 25 }])];
+    const macros = { train: { calories: 2700, protein: 180, carbs: 360, fats: 60 }, rest: { calories: 2100, protein: 180, carbs: 180, fats: 75 } };
+    const two = { dailyRow: null, planMacros: macros, standing, mealCount: 2, includeSnack: false };
+    expect(clientDayTarget(two, { train, rest }, "train").target?.calories).toBe(1800);
+    expect(clientDayTarget(two, { train, rest }, "rest").target?.calories).toBe(1400);
+    // part of a rest day: the rest day's saved target, not the training day's
+    const three = { ...two, mealCount: 3 };
+    expect(clientDayTarget(three, { train, rest }, "rest")).toEqual({ target: { calories: 2100, proteinG: 180, carbsG: 180, fatG: 75 }, partial: true });
+    expect(clientDayTarget(three, { train, rest }, "train").target?.calories).toBe(2700);
+    // the AI week planner's shape (one menu a day)
+    expect(clientDayTarget({ ...two, planMacros: { rest: macros.rest } }, { rest }, null).target?.calories).toBe(1400);
+    // the kind of day is not known yet (the client picks it on the device): the day's target
+    expect(clientDayTarget(two, { train, rest }, null)).toEqual({ target: { calories: 2700, proteinG: 180, carbsG: 360, fatG: 60 }, partial: false });
   });
 });

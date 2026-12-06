@@ -69,10 +69,16 @@ describe("mealYouthWording: who gets the youth wording in the meal planners", ()
   it("every meal path uses it, failing closed", () => {
     const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
     expect(read("lib/meal-week/server.ts")).toContain("const youthAnswer = await mealYouthWording(service, input.athleteId, input.athleteId === user.id);");
-    expect(read("app/api/ai/generate-meal-plan/route.ts")).toContain("((await mealYouthWording(supabase, athleteId, athleteId === user.id)) ?? true)");
+    // the per-meal AI, the day planner and the calendar's recipe rail read it as the week planner does (lib/meal-youth-server.ts: the server's access, the coach's seat checked)
+    expect(read("app/api/ai/generate-meal-plan/route.ts")).toContain("const youth = typeof athleteId === \"string\" ? await coachMealYouthWording(user.id, athleteId) : false;");
+    expect(read("components/coach/desktop/client-calendar-section.tsx")).toContain("const youthWording = macrosEnabled ? await coachMealYouthWording(coachId, athleteId) : false;");
+    expect(read("app/(coach)/groups/[groupId]/athletes/[athleteId]/calendar/[date]/page.tsx")).toContain("const youthWording = macrosEnabled ? await coachMealYouthWording(user.id, params.athleteId) : false;");
+    expect(read("components/coach/nutrition/favorite-meals-tab.tsx")).toContain("coachMealYouthWording(userId, id)");
     expect(read("app/api/nutrition/allergy-rebuild/route.ts")).toContain("(await mealYouthWording(service, user.id, self)) ?? true");
     expect(read("app/api/nutrition/plan-retry/route.ts")).toContain("const youth = (await mealYouthWording(service, user.id, ownSpace)) ?? true;");
-    expect(read("components/coach/nutrition/client-nutrition.tsx")).toContain("const youthWording = (await mealYouthWording(supabase, athleteId, athleteId === coachId)) ?? true;");
+    expect(read("components/coach/nutrition/client-nutrition.tsx")).toContain("const youthWording = await coachMealYouthWording(coachId, athleteId);");
+    // none of those server paths reads a birthday through the coach's session any more
+    for (const p of ["app/api/ai/generate-meal-plan/route.ts", "components/coach/desktop/client-calendar-section.tsx", "components/coach/nutrition/favorite-meals-tab.tsx"]) expect(read(p)).not.toContain("mealYouthWording(supabase");
   });
 });
 
@@ -142,16 +148,46 @@ describe("the library keeps diet wording off a youth plan (every library path: p
   });
   it("the cooking note is not a food line: \"shred it\" there keeps the chuck-roast meals, in the library, the week planner's fallback and its draft recheck (Commander review, Dec 6)", () => {
     const prep = "<strong>Preparation:</strong> Trim the visible fat from the chuck roast, slow-cook it and shred it.";
-    expect(youthFoodLinesProblem([prep, "<strong>Chuck roast:</strong> 150g"])).toBeNull();
+    expect(youthFoodLinesProblem([prep, "<strong>Chuck roast:</strong> 150g"], true)).toBeNull();
     // a diet word in a food line still fails the meal
-    expect(youthFoodLinesProblem([prep, "Detox tea: 1 cup"])).toMatch(/"detox"/);
-    const option = { recipeName: "Skinny Chuck Bowl", ingredients: [prep, "Chuck roast: 150g"], lines: [{ name: "Chuck roast", label: "Chuck roast", grams: 150 }] } as never;
+    expect(youthFoodLinesProblem([prep, "Detox tea: 1 cup"], true)).toMatch(/"detox"/);
+    const option = { recipeName: "Skinny Chuck Bowl", source: "library", ingredients: [prep, "Chuck roast: 150g"], lines: [{ name: "Chuck roast", label: "Chuck roast", grams: 150 }] } as never;
     expect(recheckOption(option, null, true)).toBeNull();
     expect(recheckOption({ ...(option as object), ingredients: [prep, "Diet soda: 330g"] } as never, null, true)).toMatch(/"diet"/);
     const server = readFileSync(join(process.cwd(), "lib/meal-week/server.ts"), "utf8");
-    expect(server).toContain("found.find((o) => !youthFoodLinesProblem(o.ingredients))");
-    expect(server).toContain("found.filter((o) => !youthFoodLinesProblem(o.ingredients))");
+    expect(server).toContain("found.find((o) => !youthFoodLinesProblem(o.ingredients, o.source === \"library\"))");
+    expect(server).toContain("found.filter((o) => !youthFoodLinesProblem(o.ingredients, o.source === \"library\"))");
     expect(server).not.toContain("youthWordingProblem(o.ingredients)");
+  });
+  it("only a starter meal's own cooking note is skipped: its first line. A line a coach labelled \"Preparation\" is read like any other (review, Dec 6)", () => {
+    const typed = "<strong>Preparation:</strong> detox tea blend";
+    // not a starter meal: every line is read
+    expect(youthFoodLinesProblem([typed, "<strong>Chicken breast:</strong> 150g"], false)).toMatch(/"detox"/);
+    // a starter meal: only its first line is the cooking note
+    expect(youthFoodLinesProblem(["<strong>Preparation:</strong> Sear the steak.", typed], true)).toMatch(/"detox"/);
+    expect(youthFoodLinesProblem([], true)).toBeNull();
+    // a coach recipe with a fixed line labelled "Preparation" is kept off a youth plan, in the library and in the week planner's recheck
+    const fixed = { id: "9", label: "Preparation", role: "fixed" as const, proteinPer100g: 0, carbsPer100g: 0, fatPer100g: 0, fixedDisplayText: "detox tea blend", usdaFdcId: null, gramsRef: null };
+    const sneaky: LibraryRecipe = { ...shredBowl, id: "c3", name: "Chicken rice bowl", lines: [fixed, ...shredBowl.lines] };
+    expect(selectOptions("lunch", t, ctxOf({ coachRecipes: [sneaky], favorites: fav("c3") })).options.map((m) => m.key)).toContain("r:c3");
+    expect(selectOptions("lunch", t, ctxOf({ coachRecipes: [sneaky], favorites: fav("c3"), youth: true })).options.map((m) => m.key)).not.toContain("r:c3");
+    expect(recheckOption({ recipeName: "Bowl", source: "coach", ingredients: [typed, "Chicken breast: 150g"], lines: [] } as never, null, true)).toMatch(/"detox"/);
+    expect(recheckOption({ recipeName: "Bowl", ingredients: [typed], lines: [] } as never, null, true)).toMatch(/"detox"/);
+  });
+  it("every starter meal writes its cooking note first and only there, so the rule above skips exactly that line", () => {
+    let seen = 0;
+    for (const diet of DIET_TYPES) {
+      for (const slot of ["breakfast", "lunch", "dinner", "snack"] as const) {
+        for (const target of gridFor("standard", slot)) {
+          for (const m of selectOptions(slot, target, ctxOf({ diet }), 200).options) {
+            expect(m.source).toBe("library");
+            expect(m.displayLines.slice(1).filter((l) => /Preparation:/i.test(l)), m.key).toEqual([]);
+            seen++;
+          }
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(100);
   });
   it("the week planner's helpers are the same ones (re-exported)", () => {
     expect(youthNamed({ recipeName: "Low-Cal Detox Wrap" }).recipeName).toBe("Wrap");

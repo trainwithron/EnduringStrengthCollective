@@ -37,7 +37,7 @@ import {
   milestoneTagToNutritionPhase,
   type MilestonePhaseTag,
 } from "@/lib/nutrition-trend-classifier";
-import { calorieSeriesWithStanding, resolveDayMacros, standingForDate } from "@/lib/macro-resolution";
+import { calorieSeriesWithStanding, resolveDayMacros, standingForDate, weekTargetFor } from "@/lib/macro-resolution";
 import { fetchStandingHistory } from "@/lib/standing-macros";
 import { dateKeyInZone, getGroupCoachTimezone } from "@/lib/timezone";
 import { addDaysToKey, daysBetweenKeys } from "@/lib/date-key";
@@ -59,7 +59,8 @@ import { BaselinePrompt } from "@/components/coach/nutrition/baseline-prompt";
 import { PhaseOfRecordCard } from "@/components/coach/nutrition/phase-of-record-card";
 import { readDateOfBirth, rowToBodyProfile } from "@/lib/client-body-profile";
 import { minorSafetyLine } from "@/lib/minor-safety";
-import { loadConfirmedAdults, mealYouthWording } from "@/lib/youth-block";
+import { loadConfirmedAdults } from "@/lib/youth-block";
+import { coachMealYouthWording } from "@/lib/meal-youth-server";
 import { savedWeeks } from "@/lib/meal-week/remove";
 import { getWeekDates } from "@/lib/meal-plan-assignment";
 import { weekStartFor } from "@/components/coach/desktop/ai-week/view";
@@ -111,6 +112,8 @@ export async function ClientNutrition({
   // The target in force TODAY (what the editor shows and edits); a target scheduled for a later date is listed separately and is not mistaken for the current one.
   const standingTarget = standingForDate(standingHistory, todayKey);
   const scheduledTargets = standingHistory.filter((r) => r.effective_from > todayKey).map((r) => ({ date: r.effective_from, calories: r.calories }));
+  // The AI week planner plans the COMING week, so it is given the target in force on that week's first day (not today's), and told when the target changes inside that week.
+  const plannerWeek = weekTargetFor(standingHistory, weekStartFor(todayKey));
   // The goal sheet's 3-day eating recall: shown under This week only when nothing is logged this week (Nov 23). Read alongside everything below; a failed read shows nothing.
   const recallRead = Promise.resolve(
     supabase.from("client_goal_sheets").select("food_day_1, food_day_2, food_day_3, filled_at").eq("athlete_id", athleteId).eq("group_id", groupId).maybeSingle()
@@ -489,11 +492,11 @@ export async function ClientNutrition({
   const minorLine = minorSafetyLine({ ageYears, phase: phasePlan?.phase ?? derivedPhase?.phase ?? milestoneTagToNutritionPhase(phaseTag), clientName: firstName, confirmedAdult });
   const dobLabel = readDateOfBirth(bodyProfile) ? shortDateLabel(readDateOfBirth(bodyProfile) as string) : null;
   // The day-by-day library planner keeps diet wording off a youth plan (Ron, Dec 6): under 18, or no date on file and not confirmed 18 or older; the coach's own food with no
-  // date is an adult. A read that failed is youth. Wording only: the targets above do not use it.
-  const youthWording = (await mealYouthWording(supabase, athleteId, athleteId === coachId)) ?? true;
+  // date is an adult. A read that failed is youth. Wording only: the targets above do not use it. Read as the week planner reads it (lib/meal-youth-server.ts).
+  const youthWording = await coachMealYouthWording(coachId, athleteId);
   // The weeks the coach can take back ("Remove this week"): the current Sunday-to-Saturday week (what "Build one day" writes) and the AI planner's coming week, once when
-  // they are the same; read through the coach's own session, so every save's page refresh updates them.
-  const savedWeekList = await savedWeeks(supabase, athleteId, groupId, [getWeekDates(todayKey)[0], weekStartFor(todayKey)]);
+  // they are the same; read through the coach's own session, so every save's page refresh updates them. Only today and later: a day that has passed is never removed.
+  const savedWeekList = await savedWeeks(supabase, athleteId, groupId, [getWeekDates(todayKey)[0], weekStartFor(todayKey)], todayKey);
 
   // The phase review: on the review date the coach sees what actually happened over the phase. It only raises a prompt; nothing changes until the coach picks a choice.
   let reviewCard: PhaseReviewCardProps | null = null;
@@ -856,6 +859,8 @@ export async function ClientNutrition({
               latestBodyWeight={weightLogs?.[0]?.weight ?? null}
               existingPlan={existingPlan ?? null}
               target={standingTarget ? { calories: standingTarget.calories, protein: standingTarget.protein_g, carbs: standingTarget.carbs_g, fats: standingTarget.fat_g } : null}
+              weekTarget={plannerWeek.target ? { calories: plannerWeek.target.calories, protein: plannerWeek.target.protein_g, carbs: plannerWeek.target.carbs_g, fats: plannerWeek.target.fat_g } : null}
+              weekTargetChangeOn={plannerWeek.changeOn}
               defaultDietaryRestrictions={rulesText || (lastCheckin?.dietaryRestrictions ?? null)}
               proteinGPerLb={prefs.proteinGPerLb}
               foodRules={foodRules}
@@ -872,7 +877,7 @@ export async function ClientNutrition({
           {planTries.length > 0 && (
             <div>
               <h3 className="font-display font-bold text-lg uppercase leading-none mb-2">Past tries</h3>
-              <PlanTriesPanel clientName={firstName} tries={planTries} />
+              <PlanTriesPanel clientName={firstName} tries={planTries} athleteId={athleteId} />
             </div>
           )}
           <div>

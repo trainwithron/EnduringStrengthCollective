@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { shortDateLabel } from "@/lib/apply-from";
-import { MAX_PLAN_TRIES } from "@/lib/meal-plan-retry";
+import { MAX_PLAN_TRIES, PUT_BACK_ALL_REMOVED, putBackDaysLeft, putBackMessage } from "@/lib/meal-plan-retry";
 import type { MealRecipeChoice } from "@/lib/meal-plan-assignment";
 import { caloriesProteinLine, starFromChoice } from "@/lib/starred-meals";
 import { StarMealButton } from "@/components/coach/nutrition/star-meal-button";
@@ -52,11 +52,13 @@ function MealsBefore({ meals }: { meals?: MealRecipeChoice[] }) {
   );
 }
 
-export function PlanTriesPanel({ clientName, tries }: { clientName: string; tries: PlanTryView[] }) {
+export function PlanTriesPanel({ clientName, tries, athleteId }: { clientName: string; tries: PlanTryView[]; athleteId?: string }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // A try whose rebuilt days were all removed from the plan: nothing to put back, so its button goes.
+  const [nothingLeft, setNothingLeft] = useState<string | null>(null);
   if (tries.length === 0) return null;
 
   // The latest change that has not been put back: the only one that can be put back now (an allergy rebuild never can, and a try older than one cannot either).
@@ -64,11 +66,29 @@ export function PlanTriesPanel({ clientName, tries }: { clientName: string; trie
   const latestId = latest && latest.source === "client" ? latest.id : null;
   const asked = tries.some((t) => t.source === "client");
 
-  async function putBack(id: string) {
+  async function putBack(id: string, athleteId: string | undefined, dates: string[]) {
     setError(null);
     setMessage(null);
     setBusy(true);
     const supabase = createBrowserClient();
+    // Which of the days this try rebuilt are still on the plan (a week removed since takes them off it). None: nothing to put back, and the try is left as it is.
+    let removed = 0;
+    if (athleteId && dates.length > 0) {
+      const { data: savedRows, error: savedError } = await supabase.from("meal_plans").select("log_date").eq("athlete_id", athleteId).in("log_date", dates);
+      if (savedError) {
+        setBusy(false);
+        setError("Couldn't check the plan. Check your connection and try again.");
+        return;
+      }
+      const days = putBackDaysLeft(dates, ((savedRows ?? []) as { log_date: string }[]).map((r) => r.log_date));
+      if (!days) {
+        setBusy(false);
+        setNothingLeft(id);
+        setMessage(PUT_BACK_ALL_REMOVED);
+        return;
+      }
+      removed = days.removed;
+    }
     const { data, error: rpcError } = await supabase.rpc("restore_meal_plan_try", { p_try_id: id });
     setBusy(false);
     if (rpcError) {
@@ -77,7 +97,7 @@ export function PlanTriesPanel({ clientName, tries }: { clientName: string; trie
       return;
     }
     const n = typeof data === "number" ? data : 0;
-    setMessage(n === 0 ? "Nothing needed to change: every day was already changed by hand." : `Put back ${n} ${n === 1 ? "day" : "days"} from before that try.`);
+    setMessage(putBackMessage(n, removed));
     router.refresh();
   }
 
@@ -101,8 +121,8 @@ export function PlanTriesPanel({ clientName, tries }: { clientName: string; trie
             {t.note ? `“${t.note}”` : "(no note)"}
             {t.summary ? <span className="block text-xs text-steel">Understood as: {t.summary}</span> : null}
             {/never offered/.test(t.summary) ? <span className="block text-xs text-steel">If this is a real allergy, add it in Preferences.</span> : null}
-            {t.id === latestId && (
-              <button type="button" disabled={busy} onClick={() => putBack(t.id)} className="mt-1 min-h-11 px-4 border border-steel/40 text-chalk font-body text-sm disabled:opacity-40">
+            {t.id === latestId && t.id !== nothingLeft && (
+              <button type="button" disabled={busy} onClick={() => putBack(t.id, athleteId, t.dates)} className="mt-1 min-h-11 px-4 border border-steel/40 text-chalk font-body text-sm disabled:opacity-40">
                 {busy ? "Putting back…" : "Put back the plan from before"}
               </button>
             )}

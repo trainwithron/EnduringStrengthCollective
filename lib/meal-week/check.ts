@@ -440,7 +440,7 @@ export async function checkRawMeals(
 
 // A week option again under (possibly different) food rules: a saved or rescaled meal, a draft sent back by the browser, or a coach's pick. EVERYTHING it carries is read:
 // its structured lines with their matched foods, the printed ingredient text the client sees, and an AI meal's own lines (a line that only one of them names still counts).
-// For a youth plan, its food lines are also read for diet wording (its name is cleaned separately: youthNamed; the cooking note is not a food line).
+// For a youth plan, its food lines are also read for diet wording (its name is cleaned separately: youthNamed; a starter meal's own cooking note is not a food line).
 export function recheckOption(o: WeekOption, rules: FoodRules | null, youth = false): string | null {
   const ingredients = [
     ...(o.lines ?? []).map((l) => ({ rawLine: l.label, matchedDescription: l.matched ?? (l.name !== l.label ? l.name : null) })),
@@ -449,5 +449,5 @@ export function recheckOption(o: WeekOption, rules: FoodRules | null, youth = fa
   ];
   const problem = ruleProblem({ recipeName: o.recipeName, ingredients } as never, rules);
   if (problem) return problem;
-  return youth ? youthFoodLinesProblem([...(o.ingredients ?? []), ...(o.lines ?? []).map((l) => l.label), ...(o.aiLines ?? []).map((l) => l.rawLine)]) : null;
+  return youth ? youthFoodLinesProblem([...(o.ingredients ?? []), ...(o.lines ?? []).map((l) => l.label), ...(o.aiLines ?? []).map((l) => l.rawLine)], o.source === "library") : null;
 }
