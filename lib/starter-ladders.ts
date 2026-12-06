@@ -67,7 +67,7 @@ const ROWS: Row[] = [
   ["Lunge", "Dumbbell Split Squat", 4, "B", true],
   ["Lunge", "Dumbbell Reverse Lunge", 5, "B", true],
   ["Lunge", "Dumbbell Walking Lunge", 5, "B", true],
-  ["Lunge", "Bulgarian Split Squat", 6, "A", true],
+  ["Lunge", "Dumbbell Rear Foot Elevated Split Squat", 6, "A", true],
   ["Lunge", "Barbell Front Rack Walking Lunge", 8, "B", true],
   ["Lunge", "Barbell Rear Foot Elevated Split Squat", 8, "A", true],
   // Hinge
@@ -125,7 +125,7 @@ const ROWS: Row[] = [
   ["Horizontal Press", "Alternating Dumbbell Flat Bench Press", 5, "B", true],
   // Horizontal Pull
   ["Horizontal Pull", "Band Pull Apart", 0, "C", false],
-  ["Horizontal Pull", "Rear Delt Fly", 1, "C", false],
+  ["Horizontal Pull", "Dumbbell Rear Delt Raise", 1, "C", false],
   ["Horizontal Pull", "Banded Face Pull", 2, "C", false],
   ["Horizontal Pull", "Inverted Row", 3, "B", false],
   ["Horizontal Pull", "Seated Cable Row", 4, "B", false],
@@ -219,6 +219,8 @@ const ALIAS_GROUPS: string[][] = [
   ["Barbell Front Squat", "Front Squat"],
   ["Barbell Box Squat", "Box Squat"],
   ["Dumbbell Split Squat", "Split Squat"],
+  ["Dumbbell Rear Foot Elevated Split Squat", "Bulgarian Split Squat", "Dumbbell Bulgarian Split Squat"], // the final names of the step 238 merge (Ron, Dec 6)
+  ["Dumbbell Rear Delt Raise", "Rear Delt Fly", "Dumbbell Rear Delt Fly"],
   ["Barbell Romanian Deadlift", "Romanian Deadlift", "RDL"],
   ["Single Leg Romanian Deadlift", "DB Single-Leg RDL", "Dumbbell Single Leg Romanian Deadlift", "Single-Leg RDL"],
   ["Barbell Single Leg Romanian Deadlift", "Barbell Single-Leg RDL"],
