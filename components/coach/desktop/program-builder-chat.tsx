@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { readAiJson } from "@/lib/ai-fetch";
 import { checked } from "@/lib/checked-write";
-import { FOLLOWED_PROGRAM_MESSAGE, readProgramIsFollowed } from "@/lib/ai-live-program";
+import { ASSIGNED_RESUME_MESSAGE, FOLLOWED_PROGRAM_MESSAGE, readProgramIsAssigned, readProgramIsFollowed } from "@/lib/ai-live-program";
 import { BUILDER_ONE_WORKOUT_SELECT, mapWorkoutRowToBuilderDay } from "@/lib/program-builder-data";
 import { headersOfWorkouts } from "@/lib/section-headers";
 import { MicButton, stopAllMics } from "@/components/shared/mic-button";
@@ -75,6 +75,7 @@ export function ProgramBuilderChat({
   programId,
   groupId,
   athleteId = null,
+  forClient = null,
   days,
   trainingDays,
   demoLibrary,
@@ -88,6 +89,8 @@ export function ProgramBuilderChat({
   programId: string;
   groupId: string;
   athleteId?: string | null;
+  // A program started from a client's page (checked on the server): their goal sheet is read as for their own program (workflow audit, Dec 6).
+  forClient?: { id: string; groupId: string } | null;
   days: BuilderDay[];
   trainingDays: number[] | null;
   demoLibrary: DemoRow[];
@@ -210,13 +213,15 @@ export function ProgramBuilderChat({
         progressItems.current = m.items;
         progressId.current = reopened.progressId;
         pauseRequested.current = false;
+        restored.current = true;
         setPhase("paused");
       }
-      // The client's goal sheet, read first (it says how many days they can realistically train, and what got in the way before).
-      if (athleteId) {
+      // The client's goal sheet, read first (it says how many days they can realistically train, and what got in the way before). A program started from a client's page reads theirs.
+      const sheetClient = athleteId ? { id: athleteId, groupId } : forClient;
+      if (sheetClient) {
         const [{ data: sheet }, { data: who }] = await Promise.all([
-          supabase.from("client_goal_sheets").select("days_per_week, obstacles").eq("athlete_id", athleteId).eq("group_id", groupId).maybeSingle(),
-          supabase.from("profiles").select("full_name").eq("id", athleteId).maybeSingle(),
+          supabase.from("client_goal_sheets").select("days_per_week, obstacles").eq("athlete_id", sheetClient.id).eq("group_id", sheetClient.groupId).maybeSingle(),
+          supabase.from("profiles").select("full_name").eq("id", sheetClient.id).maybeSingle(),
         ]);
         const first = ((who?.full_name as string | null) ?? "").trim().split(/\s+/)[0] || "The client";
         const parts: string[] = [];
@@ -252,6 +257,8 @@ export function ProgramBuilderChat({
   const queue = useRef<DaySlot[]>([]);
   // The day a reload cut off mid-build (set only when a kept run comes back): when the run reaches it again it is the run's own day (takeExistingDay).
   const interrupted = useRef<DaySlot | null>(null);
+  // The paused run came back after a reload (not paused in this sitting): typing does not set it going, only Resume does.
+  const restored = useRef(false);
   const token = useRef<string | null>(null);
   const request = useRef("");
   const corrections = useRef<string[]>([]);
@@ -293,11 +300,11 @@ export function ProgramBuilderChat({
       return null;
     }
   }
-  function rememberRun(ended: "done" | "paused" | null) {
+  function rememberRun(ended: "done" | "paused" | "stopped" | null) {
     const key = memoryKey();
     if (!key) return;
     try {
-      if (ended === "done") {
+      if (ended === "done" || ended === "stopped") {
         window.localStorage.removeItem(key);
         return;
       }
@@ -380,7 +387,7 @@ export function ProgramBuilderChat({
     if (lines.length > 0) say(lines.join("\n"));
     router.refresh();
   }
-  function setProgress(items: ProgressItem[], ended: "done" | "paused" | null) {
+  function setProgress(items: ProgressItem[], ended: "done" | "paused" | "stopped" | null) {
     progressItems.current = items;
     const said = request.current;
     if (!progressId.current) progressId.current = push({ kind: "progress", items, ended, request: said });
@@ -487,6 +494,7 @@ export function ProgramBuilderChat({
   // A run from the coach's words: the days in order, the week's size sent with each day (where its mobility days go). `slots` for a rebuild (the days just cleared).
   // `keep`: changes that go along from the first day (a correction typed into a run whose days were deleted).
   function startRun(said: string, slots?: DaySlot[], keep: string[] = []) {
+    restored.current = false;
     request.current = said;
     keptKeys.current = [];
     keptLines.current = [];
@@ -533,6 +541,11 @@ export function ProgramBuilderChat({
         pauseRequested.current = true;
         if (said.trim()) say("Got it. I'll finish the day I'm on, then make that change.");
         await runPromise.current;
+      }
+      // a program a client has now (switched on, or a client's copy made since the build paused) is not built into: the run stops here (workflow audit, Dec 6)
+      if (await readProgramIsAssigned(createBrowserClient(), programId)) {
+        stopBuild(ASSIGNED_RESUME_MESSAGE);
+        return;
       }
       await resumeNow(said);
     } finally {
@@ -586,7 +599,20 @@ export function ProgramBuilderChat({
 
   async function resumeButton() {
     stopAllMics();
+    restored.current = false;
     await correct("");
+  }
+
+  // "Stop this build" beside Resume: the paused run ends here (the days it built stay in the builder), is no longer kept for a reload, and nothing more is built (workflow audit, Dec 6).
+  function stopBuild(message?: string) {
+    stopAllMics();
+    restored.current = false;
+    queue.current = [];
+    interrupted.current = null;
+    pauseRequested.current = false;
+    setProgress(progressItems.current.filter((i) => i.state === "done"), "stopped");
+    setPhase("done");
+    if (message) say(message);
   }
 
   function continueInto(week: number, msgId: string) {
@@ -801,7 +827,8 @@ export function ProgramBuilderChat({
     try {
       setComposer("");
       push({ kind: "coach", text: said });
-      const intent = messageIntent(said, { phase, hasBuilt: hasBuilt(), editOpen: !!edit.current });
+      // a run brought back after a reload stays paused while the coach types: their words are an edit, a question or a new request, never a change that sets the run going (workflow audit, Dec 6)
+      const intent = messageIntent(said, { phase: phase === "paused" && restored.current ? "done" : phase, hasBuilt: hasBuilt(), editOpen: !!edit.current });
       if (intent === "pasted") {
         push({ kind: "import", text: said });
         return;
@@ -891,17 +918,28 @@ export function ProgramBuilderChat({
                       {i.title ? ` · ${i.title}` : i.state === "now" ? " · building" : ""}
                     </p>
                   ))}
-                  {m.ended === "paused" && <p className="font-body text-sm text-steel">Paused. Tell me what to change, or press Resume.</p>}
+                  {m.ended === "paused" && (
+                    <p className="font-body text-sm text-steel">
+                      {/* brought back after a reload: typing does not set it going */}
+                      {!m.historic && m.id === progressId.current && phase === "paused" && restored.current ? "Paused. Press Resume to go on, or stop this build." : "Paused. Tell me what to change, or press Resume."}
+                    </p>
+                  )}
                   {m.ended === "done" && <p className="font-body text-sm text-steel">Done. It&apos;s in the builder.</p>}
+                  {m.ended === "stopped" && <p className="font-body text-sm text-steel">Stopped. What it built is in the builder.</p>}
                   {!m.historic && m.id === progressId.current && building && (
                     <button type="button" onClick={pause} className={`${plain} mt-1`}>
                       Pause
                     </button>
                   )}
                   {!m.historic && m.id === progressId.current && phase === "paused" && (
-                    <button type="button" onClick={() => void resumeButton()} className={`${solid} mt-1`}>
-                      Resume
-                    </button>
+                    <div className="mt-1 flex flex-wrap gap-2">
+                      <button type="button" onClick={() => void resumeButton()} className={solid}>
+                        Resume
+                      </button>
+                      <button type="button" onClick={() => stopBuild()} className={plain} data-builder-stop>
+                        Stop this build
+                      </button>
+                    </div>
                   )}
                   {!m.historic && m.id === progressId.current && applied.length > 0 && (
                     <ul className="mt-1 space-y-1" aria-label="Rules applied">

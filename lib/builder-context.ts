@@ -90,7 +90,8 @@ export function buildProgrammingProfile(sessions: ProfileSession[], slotOf: (exe
     shapes.set(key, entry);
     total += s.exercises.length;
     s.exercises.forEach((e, i) => {
-      const scheme = `${e.sets}x${e.reps ?? "?"}`;
+      // sets that differ are said one by one ("5, 5, 5+"), not as sets x the first set's reps (workflow audit, Dec 6)
+      const scheme = e.reps && e.reps.includes(",") ? e.reps : `${e.sets}x${e.reps ?? "?"}`;
       const m = schemes.get(slots[i]) ?? new Map<string, number>();
       m.set(scheme, (m.get(scheme) ?? 0) + 1);
       schemes.set(slots[i], m);

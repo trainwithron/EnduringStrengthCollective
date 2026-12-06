@@ -35,7 +35,8 @@ describe("a coach building their own program is not capped for want of a birthda
     for (const p of ["app/api/ai/build-day/route.ts", "app/api/ai/generate-program/route.ts", "app/api/ai/pick-template/route.ts"]) expect(src(p), p).toContain("effectiveAgeStatus(");
   });
   it("the Assign screen does not claim 'no birthdate' when the read failed", () => {
-    expect(src("components/coach/desktop/program-assign-panel.tsx")).toContain("if (intakeError) {");
+    expect(src("lib/assign-notice-load.ts")).toContain("if (intakeError) return [];");
+    expect(src("components/coach/desktop/program-assign-panel.tsx")).toContain("loadAssignNotices(createBrowserClient()");
   });
 });
 
@@ -84,7 +85,7 @@ describe("assigning a program tells the coach what is on file now", () => {
       "Kim has a flagged health concern on their screening. Check the program works around it.",
     ]);
     expect(assignNotices([{ name: "Pat", dateOfBirth: "1990-01-05", parqFlagged: false }], now)).toEqual([]);
-    expect(src("components/coach/desktop/program-assign-panel.tsx")).toContain("assignNotices(");
+    expect(src("lib/assign-notice-load.ts")).toContain("return assignNotices(");
   });
 });
 

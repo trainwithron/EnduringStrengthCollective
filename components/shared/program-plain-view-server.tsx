@@ -35,7 +35,7 @@ export async function ProgramPlainView({
   const supabase = await createServerClient();
   const { data: workouts } = await supabase
     .from("workouts")
-    .select("id, title, week_number, day_index, scheduled_date, group_workout_exercises ( exercise_name, exercise_order, notes, athlete_id, group_workout_exercise_sets ( target_reps, target_time_seconds ) )")
+    .select("id, title, week_number, day_index, scheduled_date, group_workout_exercises ( exercise_name, exercise_order, notes, athlete_id, group_workout_exercise_sets ( set_order, target_reps, target_time_seconds ) )")
     .eq("program_id", programId)
     .order("week_number", { ascending: true })
     .order("day_index", { ascending: true });
@@ -87,7 +87,7 @@ export async function ProgramPlainView({
       .filter((e) => e.athlete_id == null || e.athlete_id === subjectId || e.athlete_id === userId)
       .sort((a, b) => a.exercise_order - b.exercise_order)
       .map((e) => {
-        const sets = ((e.group_workout_exercise_sets ?? []) as any[]).map((s) => ({ target_reps: (s.target_reps as string | null) ?? null, target_time_seconds: (s.target_time_seconds as number | null) ?? null }));
+        const sets = ((e.group_workout_exercise_sets ?? []) as any[]).slice().sort((a, b) => (a.set_order ?? 0) - (b.set_order ?? 0)).map((s) => ({ target_reps: (s.target_reps as string | null) ?? null, target_time_seconds: (s.target_time_seconds as number | null) ?? null }));
         totalSets += Math.max(1, sets.length);
         const demo = findDemo(demoLibrary, e.exercise_name as string);
         return { name: e.exercise_name as string, line: exerciseLine(sets), note: (e.notes as string | null)?.trim() || null, thumbUrl: demo ? demoThumbPath(demo.youtubeUrl) : null };

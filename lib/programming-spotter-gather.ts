@@ -22,6 +22,7 @@ import {
   type BiomechTaggedEntry,
 } from "./programming-spotter";
 import { shouldPromptStopSuggesting } from "./spotter-feedback";
+import { resolveProgramClient } from "./program-client";
 
 export interface SpotterFlag {
   // lifting_days (Nov 24): more main lifting days in a week than the client's goal sheet says they can train. Shown only in this panel: it has no cornerstone in
@@ -60,7 +61,7 @@ export async function gatherProgrammingSpotterFlags(
     supabase.from("workouts").select("id, week_number, day_index").eq("program_id", programId),
     supabase.from("programming_spotter_dismissals").select("check_kind, pattern_key, dismissed_count").eq("program_id", programId),
     // whose program it is: the lifting-days check is for a program of ONE client
-    supabase.from("programs").select("athlete_id, group_id").eq("id", programId).maybeSingle(),
+    supabase.from("programs").select("athlete_id, for_client_id, group_id").eq("id", programId).maybeSingle(),
   ]);
   if (!workouts || workouts.length === 0) return [];
 
@@ -235,9 +236,11 @@ export async function gatherProgrammingSpotterFlags(
     });
   }
 
-  // More lifting days than the client can do (Nov 24): only for a program of one client whose goal sheet says how many days a week they can realistically train.
-  const clientId = (programRow as { athlete_id: string | null; group_id: string | null } | null)?.athlete_id ?? null;
-  const clientGroupId = (programRow as { athlete_id: string | null; group_id: string | null } | null)?.group_id ?? null;
+  // More lifting days than the client can do (Nov 24): only for a program of one client whose goal sheet says how many days a week they can realistically train. A draft started from a
+  // client's page counts as theirs (programs.for_client_id, while this coach coaches them; workflow audit, Dec 6); a failed read just leaves the check out.
+  const owner = programRow ? await resolveProgramClient(supabase, programRow as { group_id: string; athlete_id: string | null; for_client_id: string | null }, coachId) : null;
+  const clientId = owner && owner !== "error" ? owner.clientId : null;
+  const clientGroupId = owner && owner !== "error" ? owner.groupId : null;
   if (clientId && clientGroupId) {
     const [{ data: sheet }, { data: client }] = await Promise.all([
       supabase.from("client_goal_sheets").select("days_per_week").eq("athlete_id", clientId).eq("group_id", clientGroupId).maybeSingle(),

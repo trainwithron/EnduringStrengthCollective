@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { SLOT_ACTIVE_BLOCKED } from "@/lib/slot-templates";
 import { createServerClient } from "@/lib/supabase/server";
 import { diffDraft, type DraftRow } from "@/lib/edit-diff";
+import { planRepsSummary } from "@/lib/program-methods";
 import { detectSwapPatterns, patternKey, suggestionText } from "@/lib/edit-patterns";
 
 // Signing off an AI-built program: it becomes active (the one update that clears the draft flag), and, quietly, the changes the coach made to the AI's draft are noted so the
@@ -46,13 +47,14 @@ export async function POST(request: Request) {
     if (snapshot && snapshot.length > 0) {
       const { data: workouts } = await supabase
         .from("workouts")
-        .select("week_number, day_index, group_workout_exercises ( exercise_name, exercise_order, group_workout_exercise_sets ( target_reps ) )")
+        .select("week_number, day_index, group_workout_exercises ( exercise_name, exercise_order, group_workout_exercise_sets ( set_order, target_reps ) )")
         .eq("program_id", programId);
       const after: DraftRow[] = [];
       for (const w of (workouts ?? []) as any[]) {
         for (const e of w.group_workout_exercises ?? []) {
-          const sets = e.group_workout_exercise_sets ?? [];
-          after.push({ week: w.week_number, day: w.day_index, order: e.exercise_order, name: e.exercise_name, sets: sets.length, reps: sets[0]?.target_reps ?? null });
+          const sets = ((e.group_workout_exercise_sets ?? []) as { set_order: number | null; target_reps: string | null }[]).slice().sort((x, y) => (x.set_order ?? 0) - (y.set_order ?? 0));
+          // the reps read the way the draft wrote them: one value, or each set's in order when they differ ("5, 5, 5+"), so a wave is not a phantom sets/reps edit (workflow audit, Dec 6)
+          after.push({ week: w.week_number, day: w.day_index, order: e.exercise_order, name: e.exercise_name, sets: sets.length, reps: planRepsSummary(sets.map((s) => ({ reps: s.target_reps, pctMax: null }))) });
         }
       }
       const events = diffDraft(snapshot, after).slice(0, 200);

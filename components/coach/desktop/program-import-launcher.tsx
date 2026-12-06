@@ -192,6 +192,7 @@ export function ProgramImportPanel({
             initialText={text}
             orgProgram={orgProgram}
             openProgram={loaded.openProgram}
+            fromProgramId={programId}
             onActivity={(active) => {
               activeRef.current = active;
             }}

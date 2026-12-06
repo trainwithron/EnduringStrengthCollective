@@ -33,7 +33,7 @@ export type ChatMsg = Base &
     // for a rebuild, `request` is the run's own request and `said` the rebuild words, which go along as a change (review of b60a390f)
     | { kind: "plan"; request: string; line: string; sheetLine: string | null; questions: PlanQuestion[]; rebuild: (RebuildTarget & { replaces: string; said?: string | null }) | null }
     // `request`: what the run was built from (the words with the tapped answers), so a rebuild after a reload still knows it
-    | { kind: "progress"; items: ProgressItem[]; ended: "done" | "paused" | null; request?: string }
+    | { kind: "progress"; items: ProgressItem[]; ended: "done" | "paused" | "stopped" | null; request?: string }
     | { kind: "say"; text: string; tone?: "info" | "error" }
     | { kind: "warn"; lines: string[] }
     | { kind: "offer_week"; week: number }

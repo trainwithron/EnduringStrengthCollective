@@ -31,3 +31,14 @@ export async function readProgramIsFollowed(supabase: SupabaseClient, programId:
   }
   return programIsFollowed({ isActive: !!program.is_active, aiDraft: !!program.ai_draft, hasStartedWorkouts });
 }
+
+// A paused build is not resumed into a program a client has now: switched on for its client, or assigned (a client's copy made from it) since the build paused (workflow audit, Dec 6:
+// after a reload, Resume went on writing into it). A read that fails counts as assigned: nothing is written.
+export const ASSIGNED_RESUME_MESSAGE = "This program is assigned now. Start a new build to add to it.";
+export async function readProgramIsAssigned(supabase: SupabaseClient, programId: string): Promise<boolean> {
+  const { data: program, error } = await supabase.from("programs").select("is_active, athlete_id").eq("id", programId).maybeSingle();
+  if (error || !program) return true;
+  if (program.is_active && program.athlete_id) return true;
+  const { count, error: copyError } = await supabase.from("programs").select("id", { count: "exact", head: true }).eq("source_program_id", programId).not("athlete_id", "is", null).is("archived_at", null);
+  return !!copyError || (count ?? 0) > 0;
+}

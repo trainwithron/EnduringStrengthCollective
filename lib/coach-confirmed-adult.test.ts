@@ -123,7 +123,7 @@ describe("where the rule is used (and where it is not)", () => {
       ["lib/share-identity.ts", "resolveShowName(stored, dob, new Date(), confirmedAdult)"],
       ["lib/shared-workout.ts", "authorConfirmedAdult"],
       ["lib/assign-notice.ts", "ageStatusOf(c.dateOfBirth, !!c.coachConfirmedAdult, asOf)"],
-      ["components/coach/desktop/program-assign-panel.tsx", "coachConfirmedAdult: confirmedAdults.has(id)"],
+      ["lib/assign-notice-load.ts", "coachConfirmedAdult: confirmedAdults.has(id)"],
       ["app/(coach)/groups/[groupId]/settings/page.tsx", "ageStatusOf(ownDob, ownConfirmedAdult)"],
       ["app/(coach)/groups/[groupId]/calendar/[date]/page.tsx", "await loadConfirmedAdults(supabase, bookingAthleteIds)"],
       ["app/api/bookings/[bookingId]/video-room/route.ts", "!confirmedAdult && (!intake?.date_of_birth"],

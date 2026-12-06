@@ -1,18 +1,15 @@
 "use client";
 
-import { readHealthAnswersMany } from "@/lib/health-answers";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { createBrowserClient } from "@/lib/supabase/client";
-import { loadConfirmedAdults } from "@/lib/youth-block";
 import { confirmDialog } from "@/components/shared/confirm-dialog";
 import { loadAssignableClients, type AssignClient } from "@/lib/assign-clients";
 import { loadAssignedTo, type AssignedInstance } from "@/lib/program-assigned";
 import { assignProgramToClient } from "@/lib/program-duplication";
 import { removeProgramMessage } from "@/lib/program-archive";
 import { APPROVE_AND_ASSIGN_FAILED, ensureSignedOff } from "@/components/coach/approve-and-assign";
-import { assignNotices } from "@/lib/assign-notice";
-import { hasFlaggedMusculoskeletalConcern, type ParQAnswer } from "@/lib/athlete-injury-flag";
+import { loadAssignNotices } from "@/lib/assign-notice-load";
 import { notifyPush } from "@/lib/push-notify";
 import { localDateKey } from "@/lib/timezone";
 import { useTerm } from "@/components/coach/terminology-provider";
@@ -153,39 +150,10 @@ export function ProgramAssignPanel({ programId, programName, groupId, aiDraft, o
     }
     let cancelled = false;
     (async () => {
-      const { data, error: intakeError } = await createBrowserClient().from("client_intake").select("athlete_id, date_of_birth").in("athlete_id", ids);
-      const screening = await readHealthAnswersMany(createBrowserClient(), ids);
-      if (cancelled) return;
-      // A failed read says nothing (it must not claim every client has no birthdate).
-      if (intakeError) {
-        setNotices([]);
-        return;
-      }
-      // The screening could not be read: say so, never read it as "nobody has a concern".
-      if (screening.failed) {
-        setNotices(["The health screening could not be checked just now. Look at each client's screening before assigning."]);
-        return;
-      }
-      const byId = new Map(((data ?? []) as { athlete_id: string; date_of_birth: string | null }[]).map((r) => [r.athlete_id, r]));
-      // No birthday on file but confirmed 18 or older by a coach (step 230): not "no birthdate on file".
-      const confirmedAdults = await loadConfirmedAdults(createBrowserClient(), ids);
-      if (cancelled) return;
-      // The coach's own decisions on flagged screenings (best effort: without them the other notes still show).
-      const { data: ackRows } = await createBrowserClient().from("athlete_injury_flag_acknowledgements").select("athlete_id, decision").in("athlete_id", ids);
-      if (cancelled) return;
-      const holdIds = new Set(((ackRows ?? []) as { athlete_id: string; decision: string | null }[]).filter((r) => r.decision === "hold").map((r) => r.athlete_id));
       const names = new Map((clients ?? []).map((c) => [c.id, c.fullName]));
-      setNotices(
-        assignNotices(
-          ids.map((id) => ({
-            name: names.get(id) ?? "A client",
-            dateOfBirth: byId.get(id)?.date_of_birth ?? null,
-            coachConfirmedAdult: confirmedAdults.has(id),
-            parqFlagged: hasFlaggedMusculoskeletalConcern((screening.answers.get(id) as ParQAnswer[]) ?? []),
-            onHold: holdIds.has(id),
-          }))
-        )
-      );
+      // the same reads and notes as the "Assign to [First]" banner (lib/assign-notice-load.ts)
+      const next = await loadAssignNotices(createBrowserClient(), ids.map((id) => ({ id, name: names.get(id) ?? "A client" })));
+      if (!cancelled) setNotices(next);
     })();
     return () => {
       cancelled = true;

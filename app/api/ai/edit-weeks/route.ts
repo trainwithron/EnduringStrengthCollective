@@ -11,6 +11,7 @@ import { isBadExerciseName } from "@/lib/exercise-name-guard";
 import { existingLibraryName } from "@/lib/exercise-search";
 import { chunk } from "@/lib/chunk";
 import { defaultTrackedFieldsFor } from "@/lib/exercise-fields";
+import { CLIENT_READ_FAILED_MESSAGE, resolveProgramClient } from "@/lib/program-client";
 import {
   EDIT_SYSTEM_PROMPT,
   applyWeekEdits,
@@ -49,7 +50,7 @@ export async function POST(request: Request) {
   const mode = body.mode === "apply" ? "apply" : "preview";
   if (!programId) return NextResponse.json({ error: "Missing program." }, { status: 400 });
 
-  const { data: program } = await supabase.from("programs").select("id, group_id, athlete_id").eq("id", programId).maybeSingle();
+  const { data: program } = await supabase.from("programs").select("id, group_id, athlete_id, for_client_id").eq("id", programId).maybeSingle();
   if (!program) return NextResponse.json({ error: "Program not found." }, { status: 404 });
   const groupId = program.group_id as string;
   const { data: membership } = await supabase.from("group_memberships").select("role").eq("group_id", groupId).eq("profile_id", user.id).maybeSingle();
@@ -61,7 +62,10 @@ export async function POST(request: Request) {
   const { days, snapshot } = read;
 
   // A young client (or one with no birthdate on file): edited sets never go above RPE 8, as when the days were built.
-  const athleteId = program.athlete_id as string | null;
+  // the program's own client, or the client a draft was started for while this coach coaches them (workflow audit, Dec 6)
+  const client = await resolveProgramClient(supabase, program as { group_id: string; athlete_id: string | null; for_client_id: string | null }, user.id);
+  if (client === "error") return NextResponse.json({ error: CLIENT_READ_FAILED_MESSAGE }, { status: 503 });
+  const athleteId = client?.clientId ?? null;
   let youth = false;
   let unknownAge = false;
   if (athleteId) {
@@ -117,7 +121,7 @@ export async function POST(request: Request) {
           timeoutMs: 45_000,
         });
         const answer = readAiChanges(JSON.parse(extractJson(text)));
-        const plan = planWeekEdits({ changes: answer.changes, days, weeks, youth, cleanName });
+        const plan = planWeekEdits({ changes: answer.changes, days, weeks, youth, cleanName, instruction: sayings });
         return { answer, plan };
       },
       hasChanges: (r) => r.plan.days.length > 0,
@@ -132,7 +136,8 @@ export async function POST(request: Request) {
     const { answer, plan } = outcome.result;
     if (plan.days.length === 0) {
       // Nothing to change (or only a question back): never charged.
-      const why = answer.question ?? (plan.skipped.length > 0 ? "Every day those changes touch has already been started, so there is nothing to change." : "I couldn't find those exercises in those weeks. Name them as they appear in the program.");
+      // a row whose sets differ (a wave) was left as it is: said, with what to tell (workflow audit, Dec 6)
+      const why = answer.question ?? (plan.leftAlone.length > 0 ? `${plan.leftAlone.join(". ")}.` : plan.skipped.length > 0 ? "Every day those changes touch has already been started, so there is nothing to change." : "I couldn't find those exercises in those weeks. Name them as they appear in the program.");
       return NextResponse.json({ question: why, skipped: plan.skipped, lines: [], plan: [] });
     }
     const flags = [...plan.flags];
@@ -143,7 +148,7 @@ export async function POST(request: Request) {
       }
     }
     if (unknownAge) flags.push(UNKNOWN_AGE_BANNER_TEXT);
-    return NextResponse.json({ lines: previewLines(plan), skipped: plan.skipped, flags: [...new Set(flags)].slice(0, 8), plan: plan.days });
+    return NextResponse.json({ lines: previewLines(plan), skipped: [...plan.skipped, ...plan.leftAlone], flags: [...new Set(flags)].slice(0, 8), plan: plan.days });
   } catch (err) {
     if (err instanceof AiRateLimitedError) return NextResponse.json({ error: err.message }, { status: 429 });
     if (err instanceof AiNotConfiguredError) return NextResponse.json({ error: err.message }, { status: 503 });
@@ -191,7 +196,7 @@ async function readProgramDays(supabase: Awaited<ReturnType<typeof createServerC
       order: (e.exercise_order as number | null) ?? 0,
       trackedFields: (e.tracked_fields as string[] | null) ?? null,
       sets: ((e.group_workout_exercise_sets ?? []) as any[])
-        .map((s) => ({ id: s.id as string, setOrder: (s.set_order as number | null) ?? 0, reps: (s.target_reps as string | null) ?? null, weight: (s.target_weight as number | null) ?? null, rpe: (s.target_rpe as number | null) ?? null, row: s as Record<string, unknown> }))
+        .map((s) => ({ id: s.id as string, setOrder: (s.set_order as number | null) ?? 0, reps: (s.target_reps as string | null) ?? null, weight: (s.target_weight as number | null) ?? null, rpe: (s.target_rpe as number | null) ?? null, pctMax: s.target_pct_max == null ? null : Number(s.target_pct_max), row: s as Record<string, unknown> }))
         .sort((a, b) => a.setOrder - b.setOrder),
     }));
     snapshot.set(w.id, exercises);

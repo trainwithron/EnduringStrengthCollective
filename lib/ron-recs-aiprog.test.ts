@@ -251,7 +251,7 @@ describe("2. a paused build comes back after a reload", () => {
     const chat = read("components/coach/desktop/program-builder-chat.tsx");
     const setProgress = chat.slice(chat.indexOf("function setProgress("), chat.indexOf("function runQueue("));
     expect(setProgress).toContain("rememberRun(ended);");
-    expect(chat).toContain('if (ended === "done") {\n        window.localStorage.removeItem(key);');
+    expect(chat).toContain('if (ended === "done" || ended === "stopped") {\n        window.localStorage.removeItem(key);');
     expect(chat).toContain("reopenOnLoad(back, readMemory(), newId)");
     const load = chat.slice(chat.indexOf("useEffect(() => {"), chat.indexOf("// The client's goal sheet"));
     for (const s of ["request.current = m.request;", "corrections.current = m.corrections;", "runPlan.current = m.plan;", "builtByRun.current = m.built;", "token.current = m.token;", 'setPhase("paused");']) expect(load).toContain(s);

@@ -357,7 +357,7 @@ describe("audit round 2 (Nov 30): the program builder, fixes A-E", () => {
     expect(clientProfileLine("unknown")).toBeNull();
     const base = { slot: { week: 1, day: 1 }, instruction: "x", corrections: [], built: [], fixing: null, youthBlock: null, injuryContext: null, libraryText: "" };
     expect(buildDayUserText({ ...base, clientLine: "The client's training level: beginner." })).toContain("The client's training level: beginner.");
-    expect(route).toContain('supabase.from("group_memberships").select("training_level").eq("profile_id", athleteId).eq("group_id", groupId).maybeSingle()');
+    expect(route).toContain('supabase.from("group_memberships").select("training_level").eq("profile_id", athleteId).eq("group_id", clientGroupId).maybeSingle()');
     expect(route).not.toMatch(/date_of_birth|\bbirthday\b/);
   });
   it("C: double progression: a rep within the range first, then load at the top of the range, RPE only last; a deload drops a set", () => {
