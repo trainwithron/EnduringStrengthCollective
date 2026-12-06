@@ -51,6 +51,10 @@ describe("desktop Home for a team organization", () => {
     expect(page).toContain("{!moneyHidden && (\n      <div className=\"order-7\">\n      <DashboardTileGrid");
     expect(page).toContain("{!moneyHidden && clientCards.length === 0");
   });
+  it("a brand-new coach sees Get started: the starter group made at signup holds only the coach, so it does not hide the card", () => {
+    expect(page).toContain("[...teamCards, ...socialCards].every((c) => c.memberCount <= 1)");
+    expect(page).not.toContain("clientCards.length === 0 && teamCards.length === 0 && socialCards.length === 0");
+  });
   it("keeps the team tiles, the coach profile card and Your day", () => {
     expect(page).toContain("<TeamCoachHome");
     expect(page).toContain("<CoachProfileEditor");
