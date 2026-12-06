@@ -162,6 +162,16 @@ describe("searchBranded", () => {
     await searchBranded({ rpc } as never, "milk", 500);
     expect(rpc).toHaveBeenLastCalledWith("search_branded_foods", { p_tokens: ["milk"], p_limit: 50 });
   });
+  it("waits for a word of three letters: a two-letter start like \"ch\" matches most of the table and ran past the database's time limit (Dec 5 ops audit)", async () => {
+    const rpc = vi.fn(async () => ({ data: [row()], error: null }));
+    expect(await searchBranded({ rpc } as never, "ch")).toEqual([]);
+    expect(await searchBranded({ rpc } as never, "2% oj")).toEqual([]);
+    expect(rpc).not.toHaveBeenCalled();
+    await searchBranded({ rpc } as never, "chi");
+    expect(rpc).toHaveBeenLastCalledWith("search_branded_foods", { p_tokens: ["chi"], p_limit: 40 });
+    await searchBranded({ rpc } as never, "chicken br");
+    expect(rpc).toHaveBeenLastCalledWith("search_branded_foods", { p_tokens: ["chicken", "br"], p_limit: 40 });
+  });
   it("one product once: the same brand, name and kcal (a size or a UPC apart) shows once, in rank order; a different kcal or brand stays; `limit` different products come back", async () => {
     const wm = (fdc: number, over: Partial<BrandedRow> = {}) => row({ fdc_id: fdc, gtin: String(fdc), brand_name: "365 WHOLE FOODS MARKET", description: "WHOLE MILK", kcal: 61, ...over });
     const rows = [

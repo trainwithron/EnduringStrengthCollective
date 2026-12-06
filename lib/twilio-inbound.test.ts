@@ -41,6 +41,7 @@ describe("classifySmsKeyword", () => {
   it("recognises opt-in and help", () => {
     for (const w of ["START", "yes", "UNSTOP"]) expect(classifySmsKeyword(w)).toBe("start");
     expect(classifySmsKeyword("HELP")).toBe("help");
+    for (const w of ["INFO", " info. ", "Info\n"]) expect(classifySmsKeyword(w), w).toBe("help");
   });
 
   it("treats everything else as an ordinary reply, not an opt-out", () => {

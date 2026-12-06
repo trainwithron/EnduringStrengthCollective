@@ -48,6 +48,8 @@ const fakeDb = () => ({
 });
 
 vi.mock("@/lib/supabase/server", () => ({ createServerClient: async () => fakeDb() }));
+// The coach's other busy times are read with the server key: never from a test (Dec 5 ops audit: a run with the real keys in its environment sent "coach-1" to the live database).
+vi.mock("@/lib/coach-busy", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/coach-busy")>()), coachBusyRanges: async () => [] }));
 vi.mock("@/lib/acting-as", () => ({ getEffectiveAthlete: async () => state.acting }));
 vi.mock("@/lib/pwa-server", () => ({ prefersAthleteStyleView: async () => state.phone, isMobileUserAgent: async () => state.phone, getViewOverride: async () => null, isPwaStandalone: async () => false, isTabletUserAgent: async () => false }));
 vi.mock("next/navigation", () => ({

@@ -36,7 +36,8 @@ export function classifySmsKeyword(body: string | null | undefined): SmsKeyword 
   const word = (body ?? "").toLowerCase().replace(/[^a-z]+/g, " ").trim();
   if (STOP_WORDS.has(word)) return "stop";
   if (START_WORDS.has(word)) return "start";
-  if (word === "help") return "help";
+  // HELP and INFO are Twilio's two standard help words (Dec 5 ops audit: INFO was read as an ordinary reply).
+  if (word === "help" || word === "info") return "help";
   return "other";
 }
 

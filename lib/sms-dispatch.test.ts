@@ -11,6 +11,9 @@ function fakeSupabase(opts: {
   smsEnabled?: boolean;
   logInsertError?: boolean;
   sentToday?: number;
+  countError?: boolean;
+  suppressed?: boolean;
+  suppressedError?: boolean;
 }) {
   const calls = { rpc: [] as unknown[], logInserts: [] as unknown[] };
   const client = {
@@ -36,11 +39,21 @@ function fakeSupabase(opts: {
       }
       if (table === "sms_log") {
         return {
-          select: () => ({ eq: () => ({ gte: async () => ({ count: opts.sentToday ?? 0 }) }) }),
+          select: () => ({ eq: () => ({ gte: async () => (opts.countError ? { count: null, error: { message: "down" } } : { count: opts.sentToday ?? 0, error: null }) }) }),
           insert: async (row: unknown) => {
             calls.logInserts.push(row);
             return { error: opts.logInsertError ? { message: "dup" } : null };
           },
+        };
+      }
+      if (table === "sms_suppressed_numbers") {
+        return {
+          select: () => ({
+            eq: () => ({
+              maybeSingle: async () =>
+                opts.suppressedError ? { data: null, error: { message: "down" } } : { data: opts.suppressed ? { phone_e164: "+15551234567" } : null, error: null },
+            }),
+          }),
         };
       }
       throw new Error("unexpected table " + table);
@@ -197,5 +210,41 @@ describe("dispatchSms daily cap", () => {
     });
     expect(result).toEqual({ sent: false, reason: "daily_cap" });
     expect(calls.logInserts).toHaveLength(0);
+  });
+});
+
+describe("dispatchSms fails closed on the caps and on a coach's own STOP (Dec 5 ops audit)", () => {
+  beforeEach(() => {
+    process.env.TWILIO_ACCOUNT_SID = "AC_test";
+    process.env.TWILIO_AUTH_TOKEN = "tok";
+    process.env.TWILIO_FROM_NUMBER = "+15555550100";
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true })));
+  });
+  afterEach(() => {
+    delete process.env.TWILIO_ACCOUNT_SID;
+    delete process.env.TWILIO_AUTH_TOKEN;
+    delete process.env.TWILIO_FROM_NUMBER;
+    vi.unstubAllGlobals();
+  });
+  const coachAlert = { coachId: "coach-1", messageType: "low_credit_alert" as const, referenceId: "r-1", body: "hi", recipientPhone: "(555) 123-4567" };
+
+  it("a text count that cannot be read stops the send (never \"no limit\")", async () => {
+    const { client, calls } = fakeSupabase({ countError: true });
+    expect(await dispatchSms(client, coachAlert)).toEqual({ sent: false, reason: "monthly_cap" });
+    expect(calls.logInserts).toHaveLength(0);
+  });
+  it("the monthly cap stops the 61st text of the month", async () => {
+    const { client, calls } = fakeSupabase({ sentToday: 60 });
+    expect(await dispatchSms(client, coachAlert)).toEqual({ sent: false, reason: "monthly_cap" });
+    expect(calls.logInserts).toHaveLength(0);
+  });
+  it("a coach's own phone that replied STOP gets no alert, and a failed check sends nothing", async () => {
+    const stopped = fakeSupabase({ suppressed: true });
+    expect(await dispatchSms(stopped.client, coachAlert)).toEqual({ sent: false, reason: "opted_out" });
+    expect(stopped.calls.logInserts).toHaveLength(0);
+    const down = fakeSupabase({ suppressedError: true });
+    expect(await dispatchSms(down.client, coachAlert)).toEqual({ sent: false, reason: "opted_out" });
+    const fine = fakeSupabase({});
+    expect((await dispatchSms(fine.client, coachAlert)).sent).toBe(true);
   });
 });
