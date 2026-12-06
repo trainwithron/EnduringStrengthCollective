@@ -8,6 +8,7 @@ import { buildSelectionContext } from "@/lib/library-meal-plan";
 import { MAX_PLAN_TRIES, mergeTastes, planChanged, readRetryNote, rebuildRows, retryDays, rulesForRetry, triesUsed, type ExistingPlanRow } from "@/lib/meal-plan-retry";
 import { rateLimitResponse } from "@/lib/rate-limit";
 import { preferencesToRow, rowToPreferences } from "@/lib/nutrition-preferences";
+import { mealYouthWording } from "@/lib/youth-block";
 
 export const maxDuration = 60;
 
@@ -80,13 +81,16 @@ export async function POST(request: Request) {
 
   const coachId = plan[0].created_by;
   const library = await loadLibraryContext(service, { coachId, athleteId: user.id, todayKey });
+  // The youth wording (Ron, Dec 6): under 18, or no date on file and not confirmed 18 or older, gets no diet wording from the library (a coach in their own space with no date is
+  // an adult). A read that FAILED is youth (fail closed, the same helper as the week planner).
+  const youth = (await mealYouthWording(service, user.id, ownSpace)) ?? true;
   const rules = rulesForRetry({ allergies: merged.allergies, intolerances: merged.intolerances, dislikes: merged.dislikes, dietType: merged.dietType }, read);
   const rebuilt = rebuildRows({
     plan,
     // The database function takes at most 31 days at once; a plan is usually a week or two.
     days: days.rebuild.slice(0, 31),
     // The client asked for change, so meals offered lately move down whatever their usual variety setting says.
-    ctxFor: (archetype) => buildSelectionContext({ libraryData: library, rules, archetype, extraLikes: read.likes, variety: "mix_it_up" }),
+    ctxFor: (archetype) => buildSelectionContext({ libraryData: library, rules, archetype, extraLikes: read.likes, variety: "mix_it_up", youth }),
     rotateFeatured: true,
   });
   if (rebuilt.rows.length === 0 || rebuilt.hasEmptyMeal) {

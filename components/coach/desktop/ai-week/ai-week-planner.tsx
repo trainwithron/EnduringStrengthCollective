@@ -24,6 +24,7 @@ import { cyclingOn, DEFAULT_COOK_DAYS, WeekForm, type WeekFormValues } from "./w
 import { WeekReview, type MealSelection, type WeekBusy } from "./week-review";
 import { slotRowId, weekStartFor, weekTargetsFor } from "./view";
 import { addAllergyTo, buildAllergies, coveredGroups, fineFor, type PrefsTable } from "./note-mentions";
+import { RemoveWeek } from "./remove-week";
 
 // Training days when the client has no program with set days: four, spread through the week.
 export const DEFAULT_TRAINING_DAYS: Weekday[] = [1, 2, 4, 5];
@@ -119,6 +120,8 @@ export function AiWeekPlanner({
   const [assignStatus, setAssignStatus] = useState<string | null>(null);
   const [budgetNote, setBudgetNote] = useState<string | null>(null);
   const [meterKey, setMeterKey] = useState(0);
+  // Read the week's saved days again after Assign (the "Remove this week" line).
+  const [savedKey, setSavedKey] = useState(0);
   const [templateList, setTemplateList] = useState<TemplateList>({ state: "closed" });
   const [usingTemplate, setUsingTemplate] = useState<string | null>(null);
   const [useError, setUseError] = useState<string | null>(null);
@@ -375,6 +378,7 @@ export function AiWeekPlanner({
         return;
       }
       setAssignStatus(`Assigned to ${firstName}: ${dayList(replacement.write)}. ${firstName} sees it on their Nutrition page.`);
+      setSavedKey((k) => k + 1);
       router.refresh();
     } finally {
       inFlight.current = false;
@@ -397,6 +401,9 @@ export function AiWeekPlanner({
     setWeekBusy(null);
     setTemplateStatus(result.ok ? `Saved "${name}" to your templates.` : result.error);
   }
+
+  // The week the planner is on, when it is already saved for the client: "Remove this week" (Ron, Dec 6).
+  const removeWeek = <RemoveWeek athleteId={athleteId} groupId={groupId} weekStart={weekStart} firstName={firstName} clientName={clientName.trim() || firstName} refreshKey={savedKey} />;
 
   if (phase === "building") {
     return (
@@ -438,6 +445,7 @@ export function AiWeekPlanner({
           templateStatus={templateStatus}
           assignStatus={assignStatus}
         />
+        {removeWeek}
         {budgetNote && (
           <p role="status" className="font-body text-sm text-steel">
             {budgetNote}
@@ -468,6 +476,7 @@ export function AiWeekPlanner({
         busy={usingTemplate !== null}
         onBuild={handleBuild}
       />
+      {removeWeek}
       {/* right under the Build button, where the coach is looking (Dec 4 audit: at the top of the tall form it was off screen) */}
       {buildError && (
         <p role="alert" className="font-body text-sm text-alert">

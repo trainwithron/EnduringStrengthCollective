@@ -448,17 +448,17 @@ describe("fix 13: the prompt is told the age band when under 18", () => {
   });
   it("the route reads only an under-18 yes or no (the youth helper), never the date itself", () => {
     const route = src("app/api/ai/generate-meal-plan/route.ts");
-    // fail closed: a read that failed is under 18 (Dec 5 audit)
-    expect(route).toContain("((await athleteIsMinorOrUnknown(supabase, athleteId)) ?? true)");
+    // fail closed: a read that failed is youth (Dec 5 audit); no date and not vouched is youth wording, the coach's own food an adult (Ron, Dec 6)
+    expect(route).toContain("((await mealYouthWording(supabase, athleteId, athleteId === user.id)) ?? true)");
     expect(route).toMatch(/rules,\s+youth,\s+\}\);/);
     expect(route).not.toMatch(/date_of_birth|birthday/);
   });
   it("the automatic allergy rebuild tells the model the same band, read the same way", () => {
     const rebuild = src("app/api/nutrition/allergy-rebuild/route.ts");
-    expect(rebuild).toContain('import { athleteIsMinorOrUnknown } from "@/lib/youth-block";');
-    expect(rebuild).toContain("(await athleteIsMinorOrUnknown(supabase, user.id)) ?? true");
+    expect(rebuild).toContain('import { mealYouthWording } from "@/lib/youth-block";');
+    expect(rebuild).toContain("(await mealYouthWording(service, user.id, self)) ?? true");
     expect(rebuild).not.toContain(".catch(() => false)");
-    expect(rebuild).toMatch(/rules,\s+youth: await isYouth\(\),\s+retryShorter: false,/);
+    expect(rebuild).toMatch(/rules,\s+youth,\s+retryShorter: false,/);
     expect(rebuild).not.toMatch(/date_of_birth|birthday/);
   });
 });

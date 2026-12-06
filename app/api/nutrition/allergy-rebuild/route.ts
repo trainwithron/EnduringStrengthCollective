@@ -13,7 +13,7 @@ import { emptyMealKey, fillEmptyMeals, planAllergySwaps, rebuildNotice, safeDays
 import { choiceFromVerified, suggestMealSlotOptions } from "@/lib/ai-meal-slot";
 import { AiRateLimitedError } from "@/lib/ai-usage";
 import { AiNotConfiguredError, AiTimeoutError } from "@/lib/anthropic-client";
-import { athleteIsMinorOrUnknown } from "@/lib/youth-block";
+import { mealYouthWording } from "@/lib/youth-block";
 import type { MealRecipeChoice } from "@/lib/meal-plan-assignment";
 import type { FoodRules } from "@/lib/allergen-check";
 
@@ -58,7 +58,8 @@ export async function POST() {
   // The plan days from yesterday on (each group's own "today" is worked out below), in the groups where they are a client.
   const { data: seats } = await service.from("group_memberships").select("group_id").eq("profile_id", user.id).eq("role", "athlete");
   // the groups where they are the athlete, and their own personal space (a coach's own plan lives there, with them as the athlete: Ron, Nov 21)
-  const groupIds = [...new Set([...(seats ?? []).map((s) => s.group_id as string), ...(await ownPersonalSpaceIds(service, user.id))])];
+  const ownSpaces = await ownPersonalSpaceIds(service, user.id);
+  const groupIds = [...new Set([...(seats ?? []).map((s) => s.group_id as string), ...ownSpaces])];
   if (groupIds.length === 0) return NextResponse.json({ daysChanged: 0, mealsNeedingCoach: 0 }, { headers: { "Cache-Control": "no-store" } });
   const { data: allPlanRows, error: planError } = await service
     .from("meal_plans")
@@ -79,10 +80,15 @@ export async function POST() {
   let mealsNeedingCoach = 0;
   let aiLeft = MAX_AI_MEALS;
   let aiStopped = false;
-  // Under 18 by what is on file (the youth helper's yes or no, read once and only if a meal goes to the AI): the model is told the age band, never the date. No date on file is no; a read that FAILED is yes
-  // (fail closed, the same helper as the week planner: Dec 5 audit).
-  let youth: boolean | null = null;
-  const isYouth = async () => (youth ??= (await athleteIsMinorOrUnknown(supabase, user.id)) ?? true);
+  // The youth wording (the helper's yes or no, read once per kind of plan): under 18 by what is on file, or no date on file and not confirmed 18 or older (Ron, Dec 6); in their
+  // own personal space a coach with no date is an adult. It keeps diet wording off the library swaps and tells the AI the age band, never the date. A read that FAILED is yes
+  // (fail closed, the same helper as the week planner).
+  const youthBySelf = new Map<boolean, boolean>();
+  const isYouth = async (groupId: string) => {
+    const self = ownSpaces.includes(groupId);
+    if (!youthBySelf.has(self)) youthBySelf.set(self, (await mealYouthWording(service, user.id, self)) ?? true);
+    return youthBySelf.get(self)!;
+  };
   const byGroup = new Map<string, { log_date: string; group_id: string; archetype: string; meals: unknown; created_by: string }[]>();
   for (const r of planRows as { log_date: string; group_id: string; archetype: string; meals: unknown; created_by: string }[]) byGroup.set(r.group_id, [...(byGroup.get(r.group_id) ?? []), r]);
 
@@ -92,9 +98,10 @@ export async function POST() {
     if (days.length === 0) continue;
     const coachId = days[0].created_by;
     const library = await loadLibraryContext(service, { coachId, athleteId: user.id, todayKey });
+    const youth = await isYouth(groupId);
     const contexts = new Map<string, ReturnType<typeof buildSelectionContext>>();
     const ctxFor = (archetype: string) => {
-      if (!contexts.has(archetype)) contexts.set(archetype, buildSelectionContext({ libraryData: library, rules, archetype }));
+      if (!contexts.has(archetype)) contexts.set(archetype, buildSelectionContext({ libraryData: library, rules, archetype, youth }));
       return contexts.get(archetype)!;
     };
     const plan = planAllergySwaps(days as unknown as ConflictPlanRow[], rules, todayKey, (slot, target, excludeKeys, count, archetype): MealRecipeChoice[] =>
@@ -118,7 +125,7 @@ export async function POST() {
           fatTarget: e.target.fatG,
           archetype,
           rules,
-          youth: await isYouth(),
+          youth,
           retryShorter: false,
           timeoutMs: Math.max(1, AI_FINISH_BY_MS - (Date.now() - startedAt)),
         });

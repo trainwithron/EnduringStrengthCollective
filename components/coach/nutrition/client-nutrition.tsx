@@ -59,7 +59,7 @@ import { BaselinePrompt } from "@/components/coach/nutrition/baseline-prompt";
 import { PhaseOfRecordCard } from "@/components/coach/nutrition/phase-of-record-card";
 import { readDateOfBirth, rowToBodyProfile } from "@/lib/client-body-profile";
 import { minorSafetyLine } from "@/lib/minor-safety";
-import { loadConfirmedAdults } from "@/lib/youth-block";
+import { loadConfirmedAdults, mealYouthWording } from "@/lib/youth-block";
 import { rowToPhasePlan, resolvePhaseOfRecord, reviewIsDue } from "@/lib/phase-plan";
 import { chooseBaselinePhase, computeBaseline } from "@/lib/nutrition-baseline";
 import { PhaseReviewCard, type PhaseReviewCardProps } from "@/components/coach/nutrition/phase-review-card";
@@ -485,6 +485,9 @@ export async function ClientNutrition({
   const confirmedAdult = ageYears == null && (await loadConfirmedAdults(supabase, [athleteId])).has(athleteId);
   const minorLine = minorSafetyLine({ ageYears, phase: phasePlan?.phase ?? derivedPhase?.phase ?? milestoneTagToNutritionPhase(phaseTag), clientName: firstName, confirmedAdult });
   const dobLabel = readDateOfBirth(bodyProfile) ? shortDateLabel(readDateOfBirth(bodyProfile) as string) : null;
+  // The day-by-day library planner keeps diet wording off a youth plan (Ron, Dec 6): under 18, or no date on file and not confirmed 18 or older; the coach's own food with no
+  // date is an adult. A read that failed is youth. Wording only: the targets above do not use it.
+  const youthWording = (await mealYouthWording(supabase, athleteId, athleteId === coachId)) ?? true;
 
   // The phase review: on the review date the coach sees what actually happened over the phase. It only raises a prompt; nothing changes until the coach picks a choice.
   let reviewCard: PhaseReviewCardProps | null = null;
@@ -856,6 +859,7 @@ export async function ClientNutrition({
               plannerPrefs={{ likes: prefs.likes, dislikes: prefs.dislikes, allergies: prefs.allergies, intolerances: prefs.intolerances, dietType: prefs.dietType, mealsPerDay: prefs.mealsPerDay, includeSnack: prefs.includeSnack, notes: prefs.notes }}
               metric={bodyProfile.weightUnit === "kg"}
               trainingWeekdays={trainingWeekdays}
+              youthWording={youthWording}
             />
           </div>
           {planTries.length > 0 && (

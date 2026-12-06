@@ -59,7 +59,8 @@ describe("(c) a different plan and the allergy rebuild for the coach's own plan"
   });
   it("allergy-rebuild: the groups where they are the athlete, plus their own personal space", () => {
     const route = read("app/api/nutrition/allergy-rebuild/route.ts");
-    expect(route).toContain("...(await ownPersonalSpaceIds(service, user.id))");
+    expect(route).toContain("const ownSpaces = await ownPersonalSpaceIds(service, user.id);");
+    expect(route).toContain("...(seats ?? []).map((s) => s.group_id as string), ...ownSpaces]");
     expect(route).toContain("p_athlete_id: user.id,");
   });
   it("the database step lets the same one case through, and tells nobody about their own request", () => {
