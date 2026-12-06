@@ -59,7 +59,7 @@ describe("a meal's name names the protein its lines have", () => {
     expect(proteinNamed("Turkey Dinner", ["Salmon (raw): 180g", "Asparagus: 150g"])).toBe("Salmon & Asparagus Plate");
     expect(proteinNamed("Turkey Scramble", ["Eggs: 150g"])).toBe("Eggs Scramble");
   });
-  it("a library meal whose protein was changed and its title left is renamed when it joins a week; a coach's own recipe keeps its title", () => {
+  it("a library meal whose protein was changed and its title left is renamed when it joins a week; a coach's own recipe is renamed the same way", () => {
     const week = { weekId: "wk1", style: "prep", cookDays: [0], bases: { proteins: [], carbs: [] }, flavours: [] } as unknown as WeekPrepSettings;
     const swapped = { recipeId: "t_x", recipeName: "Chicken, Rice & Broccoli Bowl", ingredients: ["Ground Turkey (raw): 150g", "White Rice (dry): 80g", "Broccoli: 120g"], source: "library", lines: [] } as unknown as WeekOption;
     expect(libraryWeekOption(swapped, week, "LIB1").recipeName).toBe("Ground Turkey & White Rice Bowl");
@@ -67,6 +67,7 @@ describe("a meal's name names the protein its lines have", () => {
     const right = { ...swapped, recipeName: "Turkey, Rice & Broccoli Bowl" };
     expect(libraryWeekOption(right, week, "LIB1").recipeName).toBe("Turkey, Rice & Broccoli Bowl");
     expect(proteinNamedOption(right)).toBe(right);
-    expect(libraryWeekOption({ ...swapped, source: "coach" } as WeekOption, week, "LIB1").recipeName).toBe("Chicken, Rice & Broccoli Bowl");
+    expect(libraryWeekOption({ ...swapped, source: "coach" } as WeekOption, week, "LIB1").recipeName).toBe("Ground Turkey & White Rice Bowl");
+    expect(libraryWeekOption({ ...right, source: "coach" } as WeekOption, week, "LIB1").recipeName).toBe("Turkey, Rice & Broccoli Bowl");
   });
 });

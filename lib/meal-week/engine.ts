@@ -61,8 +61,8 @@ const defaultId = () => `w${Date.now().toString(36)}${Math.random().toString(36)
 export function libraryWeekOption(o: WeekOption, week: WeekPrepSettings, mealKey: string): WeekOption {
   const parts = libraryPrepPartsOf(o.lines ?? [], week.style);
   // its name names the protein its lines have (a recipe whose protein was changed and its title left: check.ts proteinNamed)
-  // (a coach's own recipe keeps the title the coach gave it)
-  if (o.source !== "coach") o = proteinNamedOption(o);
+  // (a coach's own recipe too: Ron, Dec 5 "rename my recipes too"; the saved recipe itself keeps its title)
+  o = proteinNamedOption(o);
   return { ...o, prep: { mealKey, cookDay: week.cookDays[0] ?? 0, batch: parts.batch, fresh: parts.fresh, week } };
 }
 
