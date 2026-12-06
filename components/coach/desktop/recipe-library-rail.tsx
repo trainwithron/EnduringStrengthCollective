@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { railMatches, railMeals, type RailCoachRecipeRow, type RailMeal } from "@/lib/recipe-rail";
-import { SLOTS, type Slot } from "@/lib/meal-templates/types";
+import { SLOTS, type DietType, type Slot } from "@/lib/meal-templates/types";
 import { DraggableRecipe } from "./draggable-recipe";
 
 const SLOT_LABEL: Record<Slot, string> = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snack: "Snack" };
@@ -12,7 +12,9 @@ const SLOT_FILTERS: { value: Slot | "all"; label: string }[] = [{ value: "all", 
 
 // The drag SOURCE for the meal-slot drop zones: the coach's own saved recipes, then the starter library (the same USDA-checked meals the meal planner builds from), grouped
 // by meal (lib/recipe-rail.ts). Sits in the month page's right rail next to ProgramDayDragList, its workout-drag sibling.
-export function RecipeLibraryRail({ coachId }: { coachId: string }) {
+// Only what can go on this client's plan is listed: meals made for their diet (diet, worked out on the server; null when their preferences could not be read: everything is
+// listed and the drop still checks) and, on the single-day page, not the starter meals that can't be sized to that day's targets (leaveOut).
+export function RecipeLibraryRail({ coachId, diet = null, leaveOut }: { coachId: string; diet?: DietType | null; leaveOut?: string[] }) {
   const [own, setOwn] = useState<RailCoachRecipeRow[]>([]);
   const [filter, setFilter] = useState<Slot | "all">("all");
   const [query, setQuery] = useState("");
@@ -21,7 +23,7 @@ export function RecipeLibraryRail({ coachId }: { coachId: string }) {
     let cancelled = false;
     createBrowserClient()
       .from("recipes")
-      .select("id, name, slot, keywords")
+      .select("id, name, slot, keywords, archetypes")
       .eq("created_by", coachId)
       .then(({ data }) => {
         if (!cancelled) setOwn((data ?? []) as RailCoachRecipeRow[]);
@@ -32,7 +34,7 @@ export function RecipeLibraryRail({ coachId }: { coachId: string }) {
   }, [coachId]);
 
   const groups = useMemo(() => {
-    const visible = railMeals(own).filter((r) => (filter === "all" || r.slot === filter || r.slot === "any") && railMatches(r, query));
+    const visible = railMeals(own, { diet, leaveOut }).filter((r) => (filter === "all" || r.slot === filter || r.slot === "any") && railMatches(r, query));
     const out: { label: string; meals: RailMeal[] }[] = [];
     const yours = visible.filter((r) => r.kind === "coach");
     if (yours.length > 0) out.push({ label: "Your recipes", meals: yours });
@@ -41,7 +43,7 @@ export function RecipeLibraryRail({ coachId }: { coachId: string }) {
       if (meals.length > 0) out.push({ label: SLOT_LABEL[s], meals });
     }
     return out;
-  }, [own, filter, query]);
+  }, [own, filter, query, diet, leaveOut]);
 
   return (
     <div className="border border-steel/20 p-3">

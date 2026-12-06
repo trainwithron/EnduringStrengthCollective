@@ -3,10 +3,12 @@ import { checkPlanAgainstPreferences, describeFlagged } from "@/lib/plan-prefere
 import type { FoodRules } from "@/lib/allergen-check";
 import type { LibraryRecipe } from "@/lib/library-scaling";
 import { scaleStarForMeal } from "@/lib/star-to-plan";
-import { choiceFromOption, libraryDietFor, optionFromScaled } from "@/lib/library-meal-plan";
+import { aDiet, choiceFromOption, libraryDietFor, optionFromScaled } from "@/lib/library-meal-plan";
 import { ENABLED_TEMPLATES } from "@/lib/meal-templates";
 import { allergyKeysOf } from "@/lib/allergen-check";
 import { checkTolerance } from "@/lib/meal-templates/tolerance";
+import { youthChoiceProblem, youthLineProblem } from "@/lib/library-selection";
+import { youthName, youthNamed } from "@/lib/youth-wording";
 
 // A whole-portion star cannot be re-split into carbs and fat, so it never goes into a low-carb plan (Assistant review, Nov 21).
 const NO_PORTION_DIETS = new Set(["keto", "carnivore", "paleo"]);
@@ -134,12 +136,15 @@ export type AddToMealResult = { ok: true; row: MealPlanRow } | { ok: false; reas
 
 // The starred meal, scaled to the chosen meal's own target (Ron, Nov 21: the builder's scaling, ingredient by ingredient, or a whole portion when it has no amounts), checked against
 // the client's food rules, added as one more option of that meal. The day is marked as changed by hand (so "Build the week" asks before replacing it), and every other meal of the
-// day is left exactly as it is. coachRecipe: the coach's own recipe a "r:" star stands for, read by the caller.
-export function addStarredToPlan(args: { plan: MealPlanRow; bucket: MealPlanBucket; mealId: string; star: StarredMeal; rules: FoodRules; clientFirst: string; coachRecipe?: LibraryRecipe | null }): AddToMealResult {
+// day is left exactly as it is. coachRecipe: the coach's own recipe a "r:" star stands for, read by the caller. youth: a youth plan (lib/youth-block.ts mealYouthWording, answered
+// on the server): a star whose food lines use diet wording is not added, and the name it goes in under is cleaned of it (the planners' rule; review, Dec 6).
+export function addStarredToPlan(args: { plan: MealPlanRow; bucket: MealPlanBucket; mealId: string; star: StarredMeal; rules: FoodRules; clientFirst: string; coachRecipe?: LibraryRecipe | null; youth?: boolean }): AddToMealResult {
   const entry = (args.plan.meals?.[args.bucket] ?? []).find((m) => m.mealId === args.mealId);
   if (!entry) return { ok: false, reason: "That meal isn't in the plan for that day any more. Pick the day again." };
   const choices = mealRecipeChoices(entry);
-  if (choices.some((c) => starredMealKey(c.recipeName ?? "") === args.star.key)) return { ok: false, reason: `${args.star.name} is already an option for ${entry.title} that day.` };
+  // (on a youth plan it went in under its cleaned name)
+  const starKeys = new Set([args.star.key, ...(args.youth ? [starredMealKey(youthName(args.star.name))] : [])]);
+  if (choices.some((c) => starKeys.has(starredMealKey(c.recipeName ?? "")))) return { ok: false, reason: `${args.star.name} is already an option for ${entry.title} that day.` };
   const hasTarget = [entry.proteinTarget, entry.carbsTarget, entry.fatTarget].every((n) => typeof n === "number" && Number.isFinite(n)) && (entry.proteinTarget ?? 0) + (entry.carbsTarget ?? 0) + (entry.fatTarget ?? 0) > 0;
   const target = hasTarget ? { proteinG: entry.proteinTarget as number, carbsG: entry.carbsTarget as number, fatG: entry.fatTarget as number } : null;
   const scaled = target ? scaleStarForMeal(args.star, target, args.coachRecipe) : null;
@@ -155,13 +160,19 @@ export function addStarredToPlan(args: { plan: MealPlanRow; bucket: MealPlanBuck
     const diet = libraryDietFor(args.rules.dietType, args.plan.archetype);
     const key = args.star.meal.key ?? "";
     const diets = key.startsWith("t:") ? ENABLED_TEMPLATES.find((r) => `t:${r.id}` === key)?.archetypes : key.startsWith("r:") ? recipe?.diets : undefined;
-    if (diets && !(diets as string[]).includes(diet)) return { ok: false, reason: `Not added: ${args.star.name} isn't made for a ${diet} diet, so it can't go into ${args.clientFirst}'s ${diet} plan.` };
+    if (diets && !(diets as string[]).includes(diet)) return { ok: false, reason: `Not added: ${args.star.name} isn't made for ${aDiet(diet)} diet, so it can't go into ${args.clientFirst}'s ${diet} plan.` };
   }
   // A coach recipe tagged with one of the client's allergies when it was saved is never added (the builder's second net).
   const allergyKeys = allergyKeysOf(args.rules.allergies) as Set<string>;
   const taggedHit = (recipe?.allergens ?? []).find((t) => allergyKeys.has(t));
   if (taggedHit) return { ok: false, reason: `Not added: ${args.star.name} is marked as containing ${taggedHit}, against ${args.clientFirst}'s food preferences.` };
-  const choice: MealRecipeChoice = scaled ? { ...choiceFromOption(optionFromScaled(scaled)), fromFavorite: true } : { ...args.star.meal, fromFavorite: true };
+  // A youth plan: the lines the client would see (the scaled meal's, or the star's own as it was starred) are read for diet wording, and the name is cleaned.
+  if (args.youth) {
+    const wording = scaled && scaled.portion == null ? youthLineProblem(scaled) : youthChoiceProblem(args.star.meal);
+    if (wording) return { ok: false, reason: `Not added: ${wording}.` };
+  }
+  const added: MealRecipeChoice = scaled ? { ...choiceFromOption(optionFromScaled(scaled)), fromFavorite: true } : { ...args.star.meal, fromFavorite: true };
+  const choice = args.youth && added.recipeName ? youthNamed({ ...added, recipeName: added.recipeName }) : added;
   // The rules on what is added AND on the meal as it was starred: a hit on either refuses it.
   const flagged = checkPlanAgainstPreferences({ [args.bucket]: [{ ...entry, recipes: [choice, args.star.meal] }] }, args.rules);
   if (flagged.length > 0) return { ok: false, reason: `Not added: ${describeFlagged(flagged[0])}, against ${args.clientFirst}'s food preferences.` };

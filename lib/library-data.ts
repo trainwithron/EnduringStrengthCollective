@@ -8,6 +8,9 @@ import { libraryRecipeFromRow, type LibraryRecipe } from "@/lib/library-scaling"
 import { choiceKey, mealRecipeChoices, type MealEntryPayload } from "@/lib/meal-plan-assignment";
 import { addDaysToKey } from "@/lib/date-key";
 import { MAX_STARRED_MEALS, rowToStarredMeal, type StarredMeal, type StarredRow } from "@/lib/starred-meals";
+import { libraryDietFor } from "@/lib/library-meal-plan";
+import type { DietType } from "@/lib/meal-templates/types";
+import { rowToPreferences } from "@/lib/nutrition-preferences";
 
 export interface LibraryContextData {
   coachRecipes: LibraryRecipe[];
@@ -122,15 +125,31 @@ export async function loadLibraryContext(supabase: SupabaseClient, args: { coach
   return { coachRecipes, likes, variety, favorites, recentlyOffered, starred, notes };
 }
 
+// The diet the calendar's recipe rail lists meals for: the one a drop checks (libraryDietFor on the client's saved diet type; archetype: the day's plan, when there is one). Null when
+// the client has no saved preferences or they could not be read: the rail then lists everything, and the drop still checks.
+export async function loadRailDiet(supabase: SupabaseClient, athleteId: string, archetype: string = "omnivore"): Promise<DietType | null> {
+  const { data, error } = await supabase.from("client_nutrition_preferences").select("diet_type").eq("athlete_id", athleteId).maybeSingle();
+  if (error || !data) return null;
+  return libraryDietFor(rowToPreferences(data as Record<string, unknown>).dietType, archetype);
+}
+
 // One of the coach's OWN saved recipes, read exactly as the builder reads them (loadLibraryContext): what a starred coach recipe ("r:<id>") is scaled from when it is added to a plan
 // (Favorite meals' Add to plan). Each matched line gets its real food (the USDA description) so the client's rules are checked against it too. Null when it is gone or not the
 // coach's (the star then goes in as a whole portion); "unreadable" when its matched foods could not be read (fail closed: nothing is added).
 export async function loadCoachRecipe(supabase: SupabaseClient, recipeId: string, coachId: string): Promise<LibraryRecipe | null | "unreadable"> {
+  const recipe = await readCoachRecipe(supabase, recipeId, coachId);
+  return recipe === "no_ingredients" ? null : recipe;
+}
+
+// The same read, telling a recipe that is there but has no ingredient lines yet ("no_ingredients": nothing to size, and the calendar's recipe rail says so) from one that is
+// gone, not the coach's, or could not be read (null).
+export async function readCoachRecipe(supabase: SupabaseClient, recipeId: string, coachId: string): Promise<LibraryRecipe | null | "unreadable" | "no_ingredients"> {
   let res = await supabase.from("recipes").select(RECIPE_SELECT(true)).eq("id", recipeId).eq("created_by", coachId).maybeSingle();
   if (res.error) res = await supabase.from("recipes").select(RECIPE_SELECT(false)).eq("id", recipeId).eq("created_by", coachId).maybeSingle();
   if (res.error || !res.data) return null;
-  const recipe = libraryRecipeFromRow(res.data as unknown as Record<string, unknown>);
-  if (!recipe) return null;
+  const row = res.data as unknown as Record<string, unknown>;
+  const recipe = libraryRecipeFromRow(row);
+  if (!recipe) return Array.isArray(row.recipe_ingredients) && row.recipe_ingredients.length === 0 ? "no_ingredients" : null;
   const ids = [...new Set(recipe.lines.map((l) => l.usdaFdcId).filter((id): id is number => typeof id === "number"))];
   if (ids.length > 0) {
     const { data: foods, error } = await supabase.from("usda_foods").select("fdc_id, description").in("fdc_id", ids);

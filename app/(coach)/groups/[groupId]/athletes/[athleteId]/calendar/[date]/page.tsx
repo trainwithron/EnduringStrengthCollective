@@ -22,12 +22,14 @@ import { DayHabitsPanel } from "@/components/coach/desktop/day-habits-panel";
 import type { DueHabit } from "@/components/coach/desktop/habit-day-checklist";
 import { MealSlotDropZones } from "@/components/coach/desktop/meal-slot-drop-zones";
 import { RecipeLibraryRail } from "@/components/coach/desktop/recipe-library-rail";
-import { mealYouthWording } from "@/lib/youth-block";
+import { coachMealYouthWording } from "@/lib/meal-youth-server";
 import { ProShopDayPin } from "@/components/coach/desktop/pro-shop-day-pin";
 import { computeScheduledDates } from "@/lib/program-schedule";
 import { isHabitDueOn } from "@/lib/habits";
 import { gatherMacroSuggestion } from "@/lib/nutrition-block-adjustment-gather";
-import { assignedMealsBySlotFromMeals, type MealEntryPayload } from "@/lib/meal-plan-assignment";
+import { assignedMealsBySlotFromMeals, type MealEntryPayload, type MealPlanRow } from "@/lib/meal-plan-assignment";
+import { loadRailDiet } from "@/lib/library-data";
+import { railDayMenus, unsizedStarterIds } from "@/lib/recipe-rail";
 
 export const metadata = { title: "Calendar" };
 
@@ -77,8 +79,8 @@ export default async function ClientCalendarDayPage(
   // for — the feature is hidden entirely for that tier rather than shown
   // and blocked.
   const macrosEnabled = athleteMembership.client_tier !== "group";
-  // The meal planners' youth wording rule for a meal dragged onto this day from the recipe rail (a read that failed counts as youth).
-  const youthWording = macrosEnabled ? ((await mealYouthWording(supabase, params.athleteId, params.athleteId === user.id)) ?? true) : false;
+  // The meal planners' youth wording rule for a meal dragged onto this day from the recipe rail, read as the week planner reads it (a read that failed counts as youth).
+  const youthWording = macrosEnabled ? await coachMealYouthWording(user.id, params.athleteId) : false;
 
   const { data: group } = await supabase
     .from("groups")
@@ -146,7 +148,7 @@ export default async function ClientCalendarDayPage(
       : Promise.resolve(null),
     supabase
       .from("meal_plans")
-      .select("meals, macros")
+      .select("archetype, meal_count, include_snack, carb_cycling, rationale, meals, macros")
       .eq("athlete_id", params.athleteId)
       .eq("log_date", params.date)
       .maybeSingle(),
@@ -161,6 +163,13 @@ export default async function ClientCalendarDayPage(
     (mealPlanRow?.meals ?? null) as never,
     standingForDate(standingTarget, params.date)
   );
+
+  // The recipe rail lists only what can go on this client's plan today: meals made for their diet (the one a drop checks) that can be sized to this day's own per-meal targets
+  // (lib/recipe-rail.ts). Preferences that could not be read list everything; the drop still checks.
+  const railDiet = macrosEnabled ? await loadRailDiet(supabase, params.athleteId, (mealPlanRow as { archetype?: string } | null)?.archetype ?? "omnivore") : null;
+  const railLeaveOut = railDiet
+    ? unsizedStarterIds(railDiet, railDayMenus({ plan: (mealPlanRow as unknown as MealPlanRow | null) ?? null, dailyMacros: macros ?? null, standing: standingForDate(standingTarget, params.date) }))
+    : [];
 
   const { data: latestWeightRow } = await supabase
     .from("body_weight_logs")
@@ -390,7 +399,7 @@ export default async function ClientCalendarDayPage(
               assignedBySlot={assignedBySlot}
               youthWording={youthWording}
             />
-            <RecipeLibraryRail coachId={user.id} />
+            <RecipeLibraryRail coachId={user.id} diet={railDiet} leaveOut={railLeaveOut} />
           </div>
         </section>
       )}

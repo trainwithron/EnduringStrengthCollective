@@ -121,10 +121,15 @@ export function ruleProblemOf(m: ScaledMeal, rules: FoodRules): string | null {
   return tagged ? `is marked as containing ${tagged}` : null;
 }
 
-// A youth plan: a meal whose food lines use diet wording is left out (its name is cleaned, on the meals picked). The cooking note is not a food line (youthFoodLinesProblem:
-// "slow-cook it and shred it" is how to cut the beef, not diet talk). Also used by the recipe rail.
-export function youthLineProblem(m: Pick<ScaledMeal, "displayLines" | "lines">): string | null {
-  return youthFoodLinesProblem([...m.displayLines, ...m.lines.map((l) => l.label)]);
+// A youth plan: a meal whose food lines use diet wording is left out (its name is cleaned, on the meals picked). A starter meal's own cooking note is not a food line
+// (youthFoodLinesProblem: "slow-cook it and shred it" is how to cut the beef, not diet talk); every line of a coach's recipe is read. Also used by the recipe rail.
+export function youthLineProblem(m: Pick<ScaledMeal, "displayLines" | "lines" | "source">): string | null {
+  return youthFoodLinesProblem([...m.displayLines, ...m.lines.map((l) => l.label)], m.source === "library");
+}
+
+// The same for an option as a plan or a star stores it (its printed lines and its structured lines' labels).
+export function youthChoiceProblem(c: { ingredients?: string[] | null; lines?: { label: string }[] | null; source?: string }): string | null {
+  return youthFoodLinesProblem([...(c.ingredients ?? []), ...(c.lines ?? []).map((l) => l.label)], c.source === "library");
 }
 
 // A meal offered on a youth plan, its name cleaned of diet wording (the same meal when nothing changes).

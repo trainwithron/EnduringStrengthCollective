@@ -54,6 +54,8 @@ const REVIEWED_PERMISSION_ONLY = new Set([
   // checks that the caller coaches a group the client trains in before re-sending that client's guardian request
   "app/api/guardian-consent/resend/route.ts",
   "app/api/guardian-consent/void/route.ts",
+  // the meal planners' youth wording (Dec 6): checks that the caller coaches a group the client trains in before the server answers one yes or no about that client; nothing is listed or shown
+  "lib/meal-youth-server.ts",
   // only decides whether the menus show the selling tools: it asks if the coach has any client of their own in their one-on-one spaces (one row), nothing is listed or shown
   "components/coach/use-coach-type.ts",
   "lib/collective-intelligence-lookups.ts",

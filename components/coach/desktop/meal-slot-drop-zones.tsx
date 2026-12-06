@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
-import { buildMealSpecs, type MealSlot } from "@/lib/meal-engine";
-import { libraryDietFor, specTarget } from "@/lib/library-meal-plan";
-import { loadCoachRecipe } from "@/lib/library-data";
+import type { MealSlot } from "@/lib/meal-engine";
+import { libraryDietFor } from "@/lib/library-meal-plan";
+import { readCoachRecipe } from "@/lib/library-data";
 import { rowToPreferences } from "@/lib/nutrition-preferences";
-import { railDropChoice } from "@/lib/recipe-rail";
-import { mergeMealIntoPlan, type MealEntryPayload, type MealPlanRow } from "@/lib/meal-plan-assignment";
-import { resolveDayMacros, standingForDate } from "@/lib/macro-resolution";
+import { railDropRow } from "@/lib/recipe-rail";
+import type { MealPlanRow } from "@/lib/meal-plan-assignment";
+import { standingForDate } from "@/lib/macro-resolution";
 import { fetchStandingHistory } from "@/lib/standing-macros";
 import { RECIPE_DRAG_MIME, type DraggedRecipe } from "./draggable-recipe";
 
@@ -82,7 +82,7 @@ export function MealSlotDropZones({
         .maybeSingle(),
       fetchStandingHistory(supabase as never, athleteId),
       supabase.from("client_nutrition_preferences").select("*").eq("athlete_id", athleteId).maybeSingle(),
-      dragged.kind === "coach" ? loadCoachRecipe(supabase as never, dragged.recipeId, coachId) : Promise.resolve(null),
+      dragged.kind === "coach" ? readCoachRecipe(supabase as never, dragged.recipeId, coachId) : Promise.resolve(null),
     ]);
     if (prefsRes.error) return fail("Couldn't read this client's food preferences, so nothing was added. Try again.");
     if (!prefsRes.data) return fail("This client hasn't answered the allergy question yet, so nothing can be added. Enter it under About on their Nutrition page.");
@@ -90,59 +90,19 @@ export function MealSlotDropZones({
     const prefs = rowToPreferences(prefsRes.data as Record<string, unknown>);
     const existing = (existingRow as unknown as MealPlanRow | null) ?? null;
 
-    // A bare drop on a day with no full plan inherits whatever the day's
-    // real macro target already is (the same resolution lib/todays-macros
-    // uses to decide which source wins) — never phantom/zero macros when
-    // a real target exists.
-    const resolved = resolveDayMacros(
-      dailyMacrosRow ?? null,
-      (existing?.macros as Record<string, any> | null) ?? null,
-      (existing?.meals as Record<string, unknown[]> | null) ?? null,
-      standingForDate(standingTarget, date)
-    ).target;
-    const dayMacros = {
-      calories: resolved?.calories ?? 0,
-      protein: resolved?.proteinG ?? 0,
-      carbs: resolved?.carbsG ?? 0,
-      fats: resolved?.fatG ?? 0,
-    };
-
-    // Per-slot targets from the same split the generator uses. A brand-new
-    // day defaults to 3 meals + snack so every one of the four zones has a
-    // real spec to land in.
-    const mealCount = existing?.meal_count ?? 3;
-    const includeSnack = existing?.include_snack ?? true;
-    const specs = buildMealSpecs(dayMacros, mealCount, includeSnack);
-    const spec = specs.find((s) => s.slot === slot);
-    if (!spec) return fail(`This day's plan has no ${slot} slot — open the meal planner to add one.`);
-
-    // Sized to this meal's target and checked the way the planner does it (lib/recipe-rail.ts).
-    const result = railDropChoice({
+    // Sized to the meal's own target and checked the way the planner does it, then merged into the menu the day's plan really uses (lib/recipe-rail.ts railDropRow: a bare
+    // drop on a day with no full plan inherits the day's real macro target, and a carb-cycling day takes the meal in its training-day or rest-day menu).
+    const result = railDropRow({
+      day: { plan: existing, dailyMacros: dailyMacrosRow ?? null, standing: standingForDate(standingTarget, date) },
       meal: dragged,
       slot,
-      target: specTarget(spec),
       diet: libraryDietFor(prefs.dietType, existing?.archetype ?? "omnivore"),
       rules: { allergies: prefs.allergies, intolerances: prefs.intolerances, dislikes: prefs.dislikes, dietType: prefs.dietType },
       youth: youthWording,
       coachRecipe,
     });
     if (!result.ok) return fail(result.reason);
-    const entry: MealEntryPayload = {
-      mealId: spec.id,
-      title: spec.title,
-      proteinTarget: spec.proteinTarget,
-      carbsTarget: spec.carbsTarget,
-      fatTarget: spec.fatTarget,
-      recipes: [result.choice],
-    };
-
-    const merged = mergeMealIntoPlan(existing, "daily", entry, {
-      archetype: existing?.archetype ?? "omnivore",
-      mealCount,
-      includeSnack,
-      carbCycling: existing?.carb_cycling ?? false,
-      macros: { daily: dayMacros },
-    });
+    const merged = result.row;
 
     const { error: saveError } = await supabase.from("meal_plans").upsert(
       {

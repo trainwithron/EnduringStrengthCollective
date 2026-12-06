@@ -59,7 +59,8 @@ import { BaselinePrompt } from "@/components/coach/nutrition/baseline-prompt";
 import { PhaseOfRecordCard } from "@/components/coach/nutrition/phase-of-record-card";
 import { readDateOfBirth, rowToBodyProfile } from "@/lib/client-body-profile";
 import { minorSafetyLine } from "@/lib/minor-safety";
-import { loadConfirmedAdults, mealYouthWording } from "@/lib/youth-block";
+import { loadConfirmedAdults } from "@/lib/youth-block";
+import { coachMealYouthWording } from "@/lib/meal-youth-server";
 import { savedWeeks } from "@/lib/meal-week/remove";
 import { getWeekDates } from "@/lib/meal-plan-assignment";
 import { weekStartFor } from "@/components/coach/desktop/ai-week/view";
@@ -489,11 +490,11 @@ export async function ClientNutrition({
   const minorLine = minorSafetyLine({ ageYears, phase: phasePlan?.phase ?? derivedPhase?.phase ?? milestoneTagToNutritionPhase(phaseTag), clientName: firstName, confirmedAdult });
   const dobLabel = readDateOfBirth(bodyProfile) ? shortDateLabel(readDateOfBirth(bodyProfile) as string) : null;
   // The day-by-day library planner keeps diet wording off a youth plan (Ron, Dec 6): under 18, or no date on file and not confirmed 18 or older; the coach's own food with no
-  // date is an adult. A read that failed is youth. Wording only: the targets above do not use it.
-  const youthWording = (await mealYouthWording(supabase, athleteId, athleteId === coachId)) ?? true;
+  // date is an adult. A read that failed is youth. Wording only: the targets above do not use it. Read as the week planner reads it (lib/meal-youth-server.ts).
+  const youthWording = await coachMealYouthWording(coachId, athleteId);
   // The weeks the coach can take back ("Remove this week"): the current Sunday-to-Saturday week (what "Build one day" writes) and the AI planner's coming week, once when
-  // they are the same; read through the coach's own session, so every save's page refresh updates them.
-  const savedWeekList = await savedWeeks(supabase, athleteId, groupId, [getWeekDates(todayKey)[0], weekStartFor(todayKey)]);
+  // they are the same; read through the coach's own session, so every save's page refresh updates them. Only today and later: a day that has passed is never removed.
+  const savedWeekList = await savedWeeks(supabase, athleteId, groupId, [getWeekDates(todayKey)[0], weekStartFor(todayKey)], todayKey);
 
   // The phase review: on the review date the coach sees what actually happened over the phase. It only raises a prompt; nothing changes until the coach picks a choice.
   let reviewCard: PhaseReviewCardProps | null = null;

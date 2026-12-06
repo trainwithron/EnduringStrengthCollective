@@ -449,7 +449,7 @@ describe("fix 13: the prompt is told the age band when under 18", () => {
   it("the route reads only an under-18 yes or no (the youth helper), never the date itself", () => {
     const route = src("app/api/ai/generate-meal-plan/route.ts");
     // fail closed: a read that failed is youth (Dec 5 audit); no date and not vouched is youth wording, the coach's own food an adult (Ron, Dec 6)
-    expect(route).toContain("((await mealYouthWording(supabase, athleteId, athleteId === user.id)) ?? true)");
+    expect(route).toContain("const youth = typeof athleteId === \"string\" ? await coachMealYouthWording(user.id, athleteId) : false;");
     expect(route).toMatch(/rules,\s+youth,\s+\}\);/);
     expect(route).not.toMatch(/date_of_birth|birthday/);
   });

@@ -458,7 +458,7 @@ describe("lib/meal-week/server.ts keeps", () => {
   it("M3: a draft sent back is rechecked before every change; L1: library meals for a client under 18 are named and read for diet wording", () => {
     expect(src).toContain('const draft = body.action !== "build" && body.action !== "rescale" ? recheckDraft({ ...body.draft, input }, d) : (null as never);');
     expect(src).not.toContain("{ ...body.draft, input }, String(");
-    expect(src).toContain("const m = youth ? found.find((o) => !youthFoodLinesProblem(o.ingredients)) : found[0];");
+    expect(src).toContain("const m = youth ? found.find((o) => !youthFoodLinesProblem(o.ingredients, o.source === \"library\")) : found[0];");
   });
   it("Pick from my recipes resolves r: and fav: keys; stars with no recipe lines stay out of the prompt", () => {
     expect(src).toContain("const r = resolvePick(key, slot, target, ctx);");

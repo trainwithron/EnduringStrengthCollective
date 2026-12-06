@@ -316,3 +316,62 @@ describe("Add to plan keeps a scaled star's diet", () => {
     expect(addStarredToPlan({ plan, bucket: "daily", mealId: "m1", star, rules: {}, clientFirst: "Sawyer", coachRecipe: bowl }).ok).toBe(true);
   });
 });
+
+// Review, Dec 6: Favorite meals' Add to plan did no youth name cleaning and no diet-word line check (the planners' rule: lib/youth-block.ts mealYouthWording).
+describe("Add to plan on a youth plan", () => {
+  const line = (id: string, label: string, role: "protein_source" | "carb_source" | "fat_source" | "fixed", p: number, c: number, f: number, gramsRef: number | null, fixedDisplayText: string | null = null) => ({ id, label, role, proteinPer100g: p, carbsPer100g: c, fatPer100g: f, fixedDisplayText, usdaFdcId: null, gramsRef });
+  const bowl: LibraryRecipe = { id: "rec7", name: "Skinny Shred Bowl", slot: "lunch", diets: ["omnivore"], keywords: [], lines: [line("l1", "Chicken breast", "protein_source", 31, 0, 3.6, 100), line("l2", "White rice", "carb_source", 2.8, 28, 0.3, 150), line("l3", "Olive oil", "fat_source", 0, 0, 100, 10)], mainProtein: "chicken", source: "coach" };
+  const star: StarredMeal = { key: "meal:skinny shred bowl", name: "Skinny Shred Bowl", calories: 434, proteinG: 35, carbsG: 42, fatG: 14, meal: { recipeId: "rec7", recipeName: "Skinny Shred Bowl", ingredients: ["Chicken breast", "White rice", "Olive oil"], key: "r:rec7", macros: { proteinG: 35, carbsG: 42, fatG: 14, calories: 434 } } };
+  const plan = { meals: { daily: [{ mealId: "m1", title: "Lunch", proteinTarget: 35, carbsTarget: 42, fatTarget: 14, recipes: [] }] }, archetype: "standard", meal_count: 3, include_snack: false, carb_cycling: false, macros: null } as unknown as MealPlanRow;
+  const names = (r: ReturnType<typeof addStarredToPlan>) => (r.ok ? r.row.meals.daily[0].recipes!.map((c) => c.recipeName) : r.reason);
+
+  it("the name goes in cleaned of diet words; an adult plan keeps it", () => {
+    expect(names(addStarredToPlan({ plan, bucket: "daily", mealId: "m1", star, rules: {}, clientFirst: "Sawyer", coachRecipe: bowl, youth: true }))).toEqual(["Bowl"]);
+    expect(names(addStarredToPlan({ plan, bucket: "daily", mealId: "m1", star, rules: {}, clientFirst: "Sawyer", coachRecipe: bowl, youth: false }))).toEqual(["Skinny Shred Bowl"]);
+    expect(names(addStarredToPlan({ plan, bucket: "daily", mealId: "m1", star, rules: {}, clientFirst: "Sawyer", coachRecipe: bowl }))).toEqual(["Skinny Shred Bowl"]);
+  });
+  it("adding it twice is still refused, though it went in under the cleaned name", () => {
+    const first = addStarredToPlan({ plan, bucket: "daily", mealId: "m1", star, rules: {}, clientFirst: "Sawyer", coachRecipe: bowl, youth: true });
+    expect(first.ok).toBe(true);
+    if (!first.ok) return;
+    const again = addStarredToPlan({ plan: first.row, bucket: "daily", mealId: "m1", star, rules: {}, clientFirst: "Sawyer", coachRecipe: bowl, youth: true });
+    expect(again).toEqual({ ok: false, reason: "Skinny Shred Bowl is already an option for Lunch that day." });
+  });
+  it("a food line with diet wording keeps it out (scaled from the recipe, or as it was starred); an adult plan takes it", () => {
+    const detox: LibraryRecipe = { ...bowl, name: "Chicken bowl", lines: [...bowl.lines, line("l4", "Detox tea", "fixed", 0, 0, 0, null, "1 cup")] };
+    const plainStar: StarredMeal = { ...star, key: "meal:chicken bowl", name: "Chicken bowl", meal: { ...star.meal, recipeName: "Chicken bowl" } };
+    expect(addStarredToPlan({ plan, bucket: "daily", mealId: "m1", star: plainStar, rules: {}, clientFirst: "Sawyer", coachRecipe: detox, youth: true })).toEqual({ ok: false, reason: expect.stringMatching(/^Not added: "detox" is diet wording, kept off plans for clients under 18\.$/) });
+    expect(addStarredToPlan({ plan, bucket: "daily", mealId: "m1", star: plainStar, rules: {}, clientFirst: "Sawyer", coachRecipe: detox, youth: false }).ok).toBe(true);
+    // a star with no recipe to scale goes in as a whole portion: its own lines, as starred, are read
+    const loggedStar: StarredMeal = { key: "meal:lunch box", name: "Lunch box", calories: 434, proteinG: 35, carbsG: 42, fatG: 14, meal: { recipeId: null, recipeName: "Lunch box", ingredients: ["Turkey sandwich", "Fat-burner shake"], macros: { proteinG: 35, carbsG: 42, fatG: 14, calories: 434 } } };
+    const young = addStarredToPlan({ plan, bucket: "daily", mealId: "m1", star: loggedStar, rules: {}, clientFirst: "Sawyer", youth: true });
+    expect(young.ok ? "" : young.reason).toMatch(/^Not added: "fat-burner" is diet wording/);
+    expect(addStarredToPlan({ plan, bucket: "daily", mealId: "m1", star: loggedStar, rules: {}, clientFirst: "Sawyer" }).ok).toBe(true);
+  });
+  it("a starter meal's own cooking note is not a food line: the starred chuck-roast meals still go in", () => {
+    let added = 0;
+    for (const recipe of ENABLED_TEMPLATES.filter((r) => /chuck_roast/.test(r.id))) {
+      for (const target of gridFor("standard", recipe.slot)) {
+        const scaled = scaleTemplate(recipe, target);
+        if (!scaled) continue;
+        const meal = fromTemplateMeal(scaled, recipe);
+        const s = starFromChoice(choiceFromOption(optionFromScaled(meal)))!;
+        const p = { ...plan, archetype: "omnivore", meals: { daily: [{ mealId: "m1", title: "Lunch", proteinTarget: target.proteinG, carbsTarget: target.carbsG, fatTarget: target.fatG, recipes: [] }] } } as unknown as MealPlanRow;
+        const r = addStarredToPlan({ plan: p, bucket: "daily", mealId: "m1", star: s, rules: {}, clientFirst: "Sawyer", youth: true });
+        expect(r.ok ? "" : r.reason, recipe.id).toBe("");
+        added++;
+        break;
+      }
+    }
+    expect(added).toBeGreaterThan(0);
+  });
+  it("the yes or no is answered on the server for each client (the week planner's reader), and a client with no answer is a youth plan", () => {
+    const tab = read("components/coach/nutrition/favorite-meals-tab.tsx");
+    expect(tab).toContain("coachMealYouthWording(userId, id)");
+    expect(tab).toContain("youth: youthById.get(c.id) ?? true");
+    expect(tab).not.toMatch(/date_of_birth|birthday/);
+    const list = read("components/coach/nutrition/favorite-meals-list.tsx");
+    expect(list).toContain("youth: client.youth !== false,");
+    expect(list).not.toContain('from "@/lib/meal-youth-server"');
+  });
+});

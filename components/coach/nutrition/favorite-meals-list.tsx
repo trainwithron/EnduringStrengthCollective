@@ -15,6 +15,8 @@ export interface FavoriteClient {
   id: string;
   groupId: string;
   fullName: string;
+  // The client gets the meal planners' youth wording (answered on the server: lib/meal-youth-server.ts). Not given counts as yes.
+  youth?: boolean;
 }
 
 // The coach's starred meals, each with its calories and protein, a star to take it off, and "Add to plan": pick a client and a day, then which of that day's meals it becomes one
@@ -173,6 +175,7 @@ function AddToPlan({ meal, clients, todayKey }: { meal: StarredMeal; clients: Fa
       rules: { allergies: prefs.allergies, intolerances: prefs.intolerances, dislikes: prefs.dislikes, dietType: prefs.dietType },
       clientFirst: first,
       coachRecipe,
+      youth: client.youth !== false,
     });
     if (!result.ok) {
       setBusy(false);

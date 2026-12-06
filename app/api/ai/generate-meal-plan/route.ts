@@ -8,7 +8,7 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { rowToPreferences } from "@/lib/nutrition-preferences";
 import { AiMealShapeError, suggestMealSlotOptions } from "@/lib/ai-meal-slot";
 import { RESTRICTIONS_FIELD, rulesFromTypedText, stricterDiet } from "@/lib/typed-restrictions";
-import { mealYouthWording } from "@/lib/youth-block";
+import { coachMealYouthWording } from "@/lib/meal-youth-server";
 
 // "The Nutrition Spot" (nutrition_spot_revamp_scoping_sept19.md,
 // retiring the old "Mix & Macros" name — AI is now the primary meal-
@@ -131,8 +131,9 @@ export async function POST(request: Request) {
     };
   }
   // The youth wording (the model is told the age band, never the date): under 18 by the date of birth on file, or no date on file and not confirmed 18 or older (Ron, Dec 6: the
-  // program builder's rule; a coach's own food with no date is an adult). A read that FAILED is treated as youth (fail closed, the same helper as the week planner), never as an adult.
-  const youth = typeof athleteId === "string" ? ((await mealYouthWording(supabase, athleteId, athleteId === user.id)) ?? true) : false;
+  // program builder's rule; a coach's own food with no date is an adult). Read as the week planner reads it (lib/meal-youth-server.ts: the server's own access, for a client this
+  // coach coaches), so both planners answer the same. A read that FAILED, or a client who is not this coach's, is treated as youth (fail closed), never as an adult.
+  const youth = typeof athleteId === "string" ? await coachMealYouthWording(user.id, athleteId) : false;
   try {
     const { options: verifiedOptions, droppedForPreferences, droppedForMacros } = await suggestMealSlotOptions(supabase, {
       meta: { feature: "meal_plan_slot", userId: user.id },
