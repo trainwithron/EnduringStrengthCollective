@@ -75,7 +75,8 @@ export function ProgramDayPicker({
     <main className="min-h-screen bg-graphite text-chalk font-body pb-28">
       <header className={`px-5 ${belowSpotlight ? "pt-16" : "pt-8"} pb-3`}>
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <Link href={backHref} className="font-body text-sm text-rust-ink min-h-11 inline-flex items-center">
+          {/* data-old-back: hidden on a phone that shows the one back arrow (app/globals.css; Dec 5 audit: two backs to two different pages) */}
+          <Link href={backHref} data-old-back className="font-body text-sm text-rust-ink min-h-11 inline-flex items-center">
             &larr; Back
           </Link>
           <span className="flex flex-wrap items-center justify-end gap-2">
@@ -140,7 +141,14 @@ export function ProgramDayPicker({
               {startLabel ? startLabel : isCoachViewing ? "Open" : "Continue"}: {dayCardTitle(upNext.week, upNext.day)}
             </Link>
           )}
-          {programComplete && <p className="mx-5 mt-4 font-body text-sm text-chalk text-center">Program complete. Every week is below if you want to do one again.</p>}
+          {/* (Dec 5 audit: "3/5" sat above "Program complete" when the last workout was done but earlier ones were skipped) */}
+          {programComplete && (
+            <p className="mx-5 mt-4 font-body text-sm text-chalk text-center">
+              {stats.complete < stats.workouts
+                ? "You reached the end of this program. Every week is below if you want to do a workout you skipped."
+                : "Program complete. Every week is below if you want to do one again."}
+            </p>
+          )}
 
           <nav className="mt-4 overflow-x-auto px-5" aria-label="Weeks">
             <div className="flex gap-2 w-max">

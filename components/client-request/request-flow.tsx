@@ -185,7 +185,7 @@ export function RequestFlow({ slug, coachName, coachId, logoUrl = null, orgName 
 
   // A quiet way back to the coach's page from the form itself (the result screens get the big button).
   const backLink = (
-    <Link href={`/c/${slug}`} className="inline-flex items-center justify-center min-h-11 px-2 mx-auto mt-2 font-body text-sm text-steel underline">
+    <Link href={`/c/${slug}`} data-old-back className="inline-flex items-center justify-center min-h-11 px-2 mx-auto mt-2 font-body text-sm text-steel underline">
       &larr; Back to {first}&apos;s page
     </Link>
   );

@@ -414,7 +414,10 @@ function WorkoutSection({
           </Link>
         )}
         {workout.status === "done" && !workout.workoutId && (
-          <p className="font-body text-sm text-win">You finished every workout in this program.</p>
+          // (Dec 5 audit: "3 of 5 workouts done" sat above "You finished every workout" when the last workout was done but earlier ones were skipped)
+          <p className="font-body text-sm text-win">
+            {program && program.total > 0 && program.done < program.total ? "You reached the end of this program." : "You finished every workout in this program."}
+          </p>
         )}
         {workout.status === "missed" && (
           <p className="font-body text-sm text-steel">Not logged.</p>

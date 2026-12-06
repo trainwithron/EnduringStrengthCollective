@@ -320,10 +320,10 @@ function EntryRow({
       <FoodNutrientPanel nutrients={entry.nutrients} />
       <div className="flex flex-wrap items-center gap-1 mt-1">
         <FavoriteStar profileId={athleteId} entry={entry} />
-        <button type="button" onClick={() => setEditing(true)} className="min-h-[44px] px-2 font-body text-xs text-steel underline">
+        <button type="button" onClick={() => setEditing(true)} aria-label={`Edit ${entry.description ?? "this entry"}`} className="min-h-[44px] px-2 font-body text-xs text-steel underline">
           Edit
         </button>
-        <button type="button" onClick={remove} disabled={busy} className="min-h-[44px] px-2 font-body text-xs text-steel underline disabled:opacity-50">
+        <button type="button" onClick={remove} disabled={busy} aria-label={`Delete ${entry.description ?? "this entry"}`} className="min-h-[44px] px-2 font-body text-xs text-steel underline disabled:opacity-50">
           Delete
         </button>
       </div>

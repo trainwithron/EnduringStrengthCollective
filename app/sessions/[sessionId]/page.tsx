@@ -658,7 +658,7 @@ export default async function SessionPage(
             </div>
           </div>
         ) : (
-          <Link href={backHref} className="font-body text-xs text-steel uppercase tracking-wide">
+          <Link href={backHref} data-old-back className="font-body text-xs text-steel uppercase tracking-wide">
             &larr; Back
           </Link>
         )}

@@ -472,8 +472,9 @@ export function ExerciseCard({
               )}
               {exercise.displayName ?? (exercise.exerciseName || "Untitled exercise")}
               {exercise.isSwapped && (
-                <span className="font-body text-xs text-steel ml-2 align-middle">
-                  swapped
+                <span className="font-body text-xs text-steel ml-1 align-middle">
+                  {/* the space keeps a screen reader from reading "Squatswapped" (Dec 5 audit) */}
+                  {" "}swapped
                 </span>
               )}
             </h2>

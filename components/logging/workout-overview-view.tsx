@@ -59,7 +59,7 @@ export async function WorkoutOverviewView({
       <RefreshOnBfcacheRestore />
       {actingAs && <ActingAsBanner athleteFullName={actingAs.fullName} groupId={actingAs.groupId} />}
       <header className="px-5 pt-8 pb-6 border-b border-steel/20">
-        <Link href={backHref} className="font-body text-xs text-steel uppercase tracking-wide">
+        <Link href={backHref} data-old-back className="font-body text-xs text-steel uppercase tracking-wide">
           &larr; Back to program
         </Link>
         {loggingForName && (

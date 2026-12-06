@@ -16,7 +16,7 @@ export function LegalPage({
   return (
     <main className="min-h-screen bg-graphite text-chalk px-6 py-12">
       <div className="max-w-2xl mx-auto">
-        <Link href="/" className="font-body text-xs text-steel uppercase tracking-wide">
+        <Link href="/" data-old-back className="font-body text-xs text-steel uppercase tracking-wide">
           &larr; Back
         </Link>
         <h1 className="font-display font-bold text-3xl uppercase leading-none mt-4">{title}</h1>

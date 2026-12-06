@@ -27,6 +27,7 @@ export function BackOrHomeLink({ fallbackHref, className, children }: { fallback
       }}
       className={className}
       data-back-or-home
+      data-old-back
     >
       {children}
     </Link>

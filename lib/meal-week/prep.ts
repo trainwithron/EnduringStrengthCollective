@@ -151,6 +151,8 @@ interface Yield {
 const VEG_COOKED = 0.85;
 const YIELD: Yield[] = [
   { re: /pasta|noodles?|spaghetti|penne|macaroni/i, cooked: 2.2, grain: true, gPerCup: 140 },
+  // cooked brown rice is heavier a cup than white (195 g, as lib/portions.ts householdMeasure; Dec 5 audit: "180 g brown rice (1¼ cups)" was 1 cup)
+  { re: /brown rice/i, cooked: 3, grain: true, gPerCup: 195 },
   { re: /rice/i, cooked: 3, grain: true, gPerCup: 158 },
   { re: /quinoa/i, cooked: 2.7, grain: true, gPerCup: 185 },
   { re: /couscous/i, cooked: 2.5, grain: true, gPerCup: 157 },
