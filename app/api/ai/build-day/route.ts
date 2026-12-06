@@ -457,13 +457,25 @@ export async function POST(request: Request) {
       if (setError) failed++;
     }
     // Put the day back the way it was: what this try wrote is removed, and a day this try made is removed too. The old exercises of a day being fixed are never touched until everything new is in.
-    const undoWrite = async () => {
+    // `keepDay`: only this try's own exercises are removed (by their ids); the day itself stays, because another request's exercises are in it.
+    const undoWrite = async (keepDay = false) => {
       if (newIds.length > 0) await supabase.from("group_workout_exercises").delete().in("id", newIds);
-      if (madeWorkout && workoutId) await supabase.from("workouts").delete().eq("id", workoutId);
+      if (madeWorkout && workoutId && !keepDay) await supabase.from("workouts").delete().eq("id", workoutId);
     };
     if (failed > 0) {
       await undoWrite();
       return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 500);
+    }
+    // Two requests building the same empty day can both pass the read above in the moment before either has saved a row. So the day is read once more now that this try's rows are in:
+    // the request whose exercise was saved first (by time saved, then id: the same order for both, whichever reads) keeps the day. The other removes its own rows, never the first one's,
+    // and answers as above: the same 409, the token counting its calls, nothing charged (this is before the credit is spent). A read that fails leaves the day as written.
+    if (mode === "build" && newIds.length > 0) {
+      const { data: firstSaved } = await supabase.from("group_workout_exercises").select("id").eq("workout_id", workoutId).order("created_at", { ascending: true }).order("id", { ascending: true }).limit(1);
+      const firstId = ((firstSaved ?? []) as { id: string }[])[0]?.id;
+      if (firstId && !newIds.includes(firstId)) {
+        await undoWrite(true);
+        return failDay(DAY_ALREADY_BUILT, 409);
+      }
     }
     // The credit is spent once per run, only now that the whole day is really written.
     if (!run.ok) {

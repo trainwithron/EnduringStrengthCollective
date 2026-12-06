@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkRunToken, issueRunToken, runFromLog, MAX_DAYS_PER_RUN, RUN_TTL_MS } from "./ai-day-run";
+import { DAY_SETTLE_LIMIT_MS, DAY_SETTLE_WAIT_MS, settledDayAction, type DayLook } from "./builder-chat";
 
 // One interrupted build cost the coach two (Dec 6). A reload while a day was being built: the server finished the day and logged its calls, the browser never got the new run token, and Resume
 // sent the token from the day before. The log then showed more calls than that token counted, the token was called stale, and Resume was charged as a second build.
@@ -304,5 +305,117 @@ describe("A day another request built meanwhile is not written a second time", (
   it("two requests cannot both make the day itself: the day number is unique in a week of a program, and the one that loses writes nothing", () => {
     expect(read("supabase/migrations/0380_program_day_numbers_unique.sql")).toContain("add constraint workouts_program_week_day_key unique (program_id, week_number, day_index)");
     expect(route).toContain(`if (createError || !created) return failDay("Couldn't build that day. Try Resume, or tell it what to change.", 500);`);
+  });
+});
+
+// The moment that was still left: two requests both read the day as empty right before either has saved a row. After its own rows are in, each reads which exercise was saved first.
+describe("Two requests that both wrote the same day: the one saved first keeps it", () => {
+  const guard = route.slice(route.indexOf("// Two requests building the same empty day can both pass the read above"), route.indexOf("// The credit is spent once per run"));
+  it("after this try's rows are in and before the credit is spent, the day's first saved exercise is read, in an order that is the same for both requests", () => {
+    expect(guard.length).toBeGreaterThan(0);
+    const at = route.indexOf("// Two requests building the same empty day can both pass the read above");
+    expect(at).toBeGreaterThan(route.indexOf('await supabase.from("group_workout_exercise_sets").insert(sets);'));
+    expect(at).toBeGreaterThan(route.indexOf("if (failed > 0) {"));
+    expect(at).toBeLessThan(route.indexOf("const spend = await checkAndSpendCoachCredits("));
+    expect(at).toBeLessThan(route.indexOf("freeUseId = null;\n    if (oldIds.length > 0)"));
+    // by time saved, then by id: both columns are saved values, so both requests sort the rows the same way even when two were saved in the same instant
+    expect(guard).toContain('.from("group_workout_exercises").select("id").eq("workout_id", workoutId).order("created_at", { ascending: true }).order("id", { ascending: true }).limit(1)');
+    const table = read("supabase/migrations/0001_initial_schema.sql");
+    const exercises = table.slice(table.indexOf("create table public.group_workout_exercises ("), table.indexOf("create index idx_gwe_workout"));
+    expect(exercises).toContain("id uuid primary key");
+    expect(exercises).toContain("created_at timestamptz not null default now()");
+    // only when building (a day being fixed has its old exercises until the new ones are in)
+    expect(guard).toContain('if (mode === "build" && newIds.length > 0) {');
+  });
+  it("the request that was not first removes only its own rows, answers the same 409 with its token, and is not charged", () => {
+    expect(guard).toContain("if (firstId && !newIds.includes(firstId)) {\n        await undoWrite(true);\n        return failDay(DAY_ALREADY_BUILT, 409);\n      }");
+    // its own exercises by their ids (their sets go with them); the day itself stays, even one this request made, because the other request's exercises are in it
+    const undo = route.slice(route.indexOf("const undoWrite = async (keepDay = false) => {"), route.indexOf("if (failed > 0) {"));
+    expect(undo).toContain('if (newIds.length > 0) await supabase.from("group_workout_exercises").delete().in("id", newIds);');
+    expect(undo).toContain('if (madeWorkout && workoutId && !keepDay) await supabase.from("workouts").delete().eq("id", workoutId);');
+    expect(undo.match(/\.delete\(\)/g)?.length).toBe(2);
+    // the token is the one a day not written gets: the run as the log has it, plus this request's calls, no day added
+    expect(route).toContain("return NextResponse.json({ error, ...failToken() }, { status });");
+  });
+  it("a read that fails, or a day whose first exercise is this request's own, leaves the day as written", () => {
+    // no error branch: without a first row to compare, nothing is removed
+    expect(guard).not.toContain("failDay(\"Couldn't build that day");
+    expect(guard.match(/undoWrite\(/g)?.length).toBe(1);
+  });
+});
+
+// The browser's side of the same moment: the 409 can arrive while the other request is still saving the day's rows. Clearing a day that only looks partly saved would leave half of it.
+describe("A partly saved day is read again until it stops changing before it is cleared", () => {
+  const slot = { week: 1, day: 2 };
+  const look = (setsPerExercise: number[], finishedCounts: number[] = [5]): DayLook => ({ dayId: "d2", setsPerExercise, finishedCounts });
+  // what each read finds, in turn (the last one again after that); null is a read that failed
+  const run = async (looks: (DayLook | null)[], interrupted: { week: number; day: number } | null = slot) => {
+    let reads = 0;
+    const sleeps: number[] = [];
+    const result = await settledDayAction({
+      slot,
+      interrupted,
+      read: async () => looks[Math.min(reads++, looks.length - 1)],
+      sleep: async (ms) => {
+        sleeps.push(ms);
+      },
+    });
+    return { ...result, reads, sleeps };
+  };
+  it("a whole day on the first look is taken at once, with no wait", async () => {
+    const r = await run([look([8, 3, 3, 3, 3, 3])]);
+    expect(r.action).toBe("take");
+    expect(r.look?.dayId).toBe("d2");
+    expect(r).toMatchObject({ reads: 1, sleeps: [] });
+  });
+  it("partly saved, then whole: taken after the wait, never cleared", async () => {
+    const r = await run([look([3, 3, 0]), look([3, 3, 3, 3, 3])]);
+    expect(r.action).toBe("take");
+    expect(r.look?.setsPerExercise).toEqual([3, 3, 3, 3, 3]);
+    expect(r).toMatchObject({ reads: 2, sleeps: [DAY_SETTLE_WAIT_MS] });
+    // still growing at the first wait, whole at the second
+    const slow = await run([look([3]), look([3, 3, 3]), look([3, 3, 3, 3, 3])]);
+    expect(slow).toMatchObject({ action: "take", reads: 3, sleeps: [DAY_SETTLE_WAIT_MS, DAY_SETTLE_WAIT_MS] });
+  });
+  it("partly saved and no longer changing: built again, as before, after one wait", async () => {
+    const r = await run([look([3, 3, 0]), look([3, 3, 0])]);
+    expect(r).toMatchObject({ action: "rebuild", reads: 2, sleeps: [DAY_SETTLE_WAIT_MS] });
+    // it grew, then stopped short of a whole day
+    const stopped = await run([look([3]), look([3, 3]), look([3, 3])]);
+    expect(stopped).toMatchObject({ action: "rebuild", reads: 3 });
+    expect(stopped.look?.setsPerExercise).toEqual([3, 3]);
+  });
+  it("partly saved and still changing after the limit: built again, about 10 seconds in all and no longer", async () => {
+    const growing = [look([1]), look([2]), look([3]), look([3, 1]), look([3, 2]), look([3, 3]), look([3, 3, 1]), look([3, 3, 2])];
+    const r = await run(growing);
+    expect(r.action).toBe("rebuild");
+    expect(r.sleeps.reduce((sum, ms) => sum + ms, 0)).toBe(DAY_SETTLE_LIMIT_MS);
+    expect(r.reads).toBe(1 + DAY_SETTLE_LIMIT_MS / DAY_SETTLE_WAIT_MS);
+    // decided on the newest read
+    expect(r.look?.setsPerExercise).toEqual([3, 3]);
+    expect(DAY_SETTLE_WAIT_MS).toBe(2000);
+    expect(DAY_SETTLE_LIMIT_MS).toBe(10_000);
+  });
+  it("a read that fails decides nothing: the run pauses and nothing is cleared, on the first look or a later one", async () => {
+    expect(await run([null])).toMatchObject({ action: "stop", look: null, reads: 1, sleeps: [] });
+    expect(await run([look([3, 3, 0]), null])).toMatchObject({ action: "stop", look: null, reads: 2, sleeps: [DAY_SETTLE_WAIT_MS] });
+  });
+  it("a day the run did not build is left as before, with no read and no wait", async () => {
+    expect(await run([look([3, 0])], null)).toMatchObject({ action: "skip", look: null, reads: 0, sleeps: [] });
+    expect(await run([look([3, 0])], { week: 1, day: 3 })).toMatchObject({ action: "skip", reads: 0, sleeps: [] });
+  });
+  it("the chat decides through it: a real two-second wait, a failed read is null, and the day is cleared only on its answer", () => {
+    const chat = read("components/coach/desktop/program-builder-chat.tsx");
+    const take = chat.slice(chat.indexOf("async function takeExistingDay("), chat.indexOf("// A run from the coach's words"));
+    expect(take).toContain("const { action, look } = await settledDayAction({ slot, interrupted: own, read, sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)) });");
+    expect(take).toContain("if (error) return null;");
+    expect(take).toContain("if (!saved) return null;");
+    expect(take).not.toContain("builtDayAction(");
+    // the one delete comes after the settled answer, and only for "rebuild"
+    expect(take.match(/\.delete\(\)/g)?.length).toBe(1);
+    expect(take.indexOf("await settledDayAction(")).toBeLessThan(take.indexOf(".delete()"));
+    expect(take.indexOf('if (action === "rebuild" && day) {')).toBeLessThan(take.indexOf(".delete()"));
+    // "stop" matches no branch: the run pauses (false), nothing cleared
+    expect(take.trimEnd().endsWith("return false;\n  }")).toBe(true);
   });
 });

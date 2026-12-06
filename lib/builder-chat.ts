@@ -252,6 +252,41 @@ export function builtDayAction(input: { slot: { week: number; day: number }; int
   return finished ? "take" : "rebuild";
 }
 
+// The run's own day that reads as only partly saved may still be being written: the request the reload cut off is saving its rows while the "already has exercises" answer arrives, and
+// clearing the day then would leave half of it (Dec 6). So a partly saved day is not cleared straight away: it is read again after DAY_SETTLE_WAIT_MS, and again while its saved rows
+// (exercises and sets) are still changing, for DAY_SETTLE_LIMIT_MS at most, and only then decided as above. A day that reads whole is taken at once, with no wait; a day the run did
+// not build is left without a read. A read that fails decides nothing ("stop": the run pauses and nothing is cleared). `read` and `sleep` are handed in, so this can be tested.
+export const DAY_SETTLE_WAIT_MS = 2000;
+export const DAY_SETTLE_LIMIT_MS = 10_000;
+export interface DayLook {
+  dayId: string;
+  setsPerExercise: number[];
+  finishedCounts: number[];
+}
+export async function settledDayAction(input: {
+  slot: { week: number; day: number };
+  interrupted: { week: number; day: number } | null;
+  read: () => Promise<DayLook | null>;
+  sleep: (ms: number) => Promise<void>;
+}): Promise<{ action: "take" | "rebuild" | "skip" | "stop"; look: DayLook | null }> {
+  const decide = (look: DayLook) => builtDayAction({ slot: input.slot, interrupted: input.interrupted, setsPerExercise: look.setsPerExercise, finishedCounts: look.finishedCounts });
+  if (decide({ dayId: "", setsPerExercise: [], finishedCounts: [] }) === "skip") return { action: "skip", look: null };
+  const saved = (look: DayLook) => look.setsPerExercise.length + look.setsPerExercise.reduce((sum, n) => sum + n, 0);
+  let look = await input.read();
+  if (!look) return { action: "stop", look: null };
+  let action = decide(look);
+  for (let waited = 0; action === "rebuild" && waited < DAY_SETTLE_LIMIT_MS; waited += DAY_SETTLE_WAIT_MS) {
+    await input.sleep(DAY_SETTLE_WAIT_MS);
+    const next = await input.read();
+    if (!next) return { action: "stop", look: null };
+    const still = saved(next) === saved(look);
+    look = next;
+    action = decide(look);
+    if (still) break;
+  }
+  return { action, look };
+}
+
 export const RUN_MEMORY_PREFIX = "builder-run:";
 export function runMemoryKey(coachId: string, programId: string): string {
   return `${RUN_MEMORY_PREFIX}${coachId}:${programId}`;
