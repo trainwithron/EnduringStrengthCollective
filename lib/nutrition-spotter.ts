@@ -112,11 +112,10 @@ export function detectMacroSumMismatch(
 }
 
 // Check #3 — a restricted ingredient slipping into an already-assigned
-// meal. generateMealOptions() already screens a coach's typed dietary-
-// restrictions text against each recipe's own keyword list at
-// generation time — this runs the same ban-list logic in reverse,
-// against whatever was actually saved, so a plan assigned before a
-// restriction was added (or edited by hand) still gets caught.
+// meal. A coach's typed dietary-restrictions text is checked when a plan
+// is built — this runs a ban-list check against whatever was actually
+// saved, so a plan assigned before a restriction was added (or edited by
+// hand) still gets caught.
 export interface RestrictedIngredientSlip {
   mealId: string;
   mealTitle: string;
@@ -124,8 +123,7 @@ export interface RestrictedIngredientSlip {
   matchedRestriction: string;
 }
 
-// Mirrors generateMealOptions' own exclusion in lib/meal-engine.ts — a
-// diet-style label ("vegan", "keto") isn't an ingredient to ban, and
+// A diet-style label ("vegan", "keto") isn't an ingredient to ban, and
 // checking for the literal word inside ingredient text would never
 // usefully match anyway.
 const ARCHETYPE_LABELS = ["vegan", "plant-based", "carnivore", "keto", "paleo"];

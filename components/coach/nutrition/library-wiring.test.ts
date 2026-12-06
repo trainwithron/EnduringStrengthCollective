@@ -85,7 +85,8 @@ describe("what the builder reads", () => {
     expect(data).toContain("RECIPE_SELECT(false)");
   });
   it("checks the client's rules again on what each meal really contains, before ranking", () => {
-    expect(selection).toContain("checkLines(checkTextOf(m), ctx.rules)");
+    expect(selection).toContain("checkLines(checkTextOf(m), rules)");
+    expect(selection).toContain("landed.filter((m) => ruleProblemOf(m, ctx.rules) === null)");
     expect(selection.indexOf("checkLines(")).toBeLessThan(selection.indexOf("rankScore(m, target, ctx)"));
   });
   it("a week avoids repeats and rotates the featured meal", () => {
@@ -129,7 +130,7 @@ describe("review fixes", () => {
   it("S1: a saved recipe is checked by the real food each line was matched to, and by its own allergen tags", () => {
     expect(data).toContain('from("usda_foods")');
     expect(data).toContain("filter((r) => r.lines.every((l) => l.usdaFdcId === null))");
-    expect(selection).toContain("allergyKeysOf(ctx.rules.allergies)");
+    expect(selection).toContain("allergyKeysOf(rules.allergies)");
     expect(selection).toContain("allergenTags");
   });
   it("S2: a second tap on 'I ate this' cannot log twice", () => {

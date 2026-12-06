@@ -1,50 +1,47 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { RECIPE_DATABASE, type Recipe, type MealSlot } from "@/lib/meal-engine";
-import { fetchCustomRecipes } from "@/lib/custom-recipes";
+import { createBrowserClient } from "@/lib/supabase/client";
+import { railMatches, railMeals, type RailCoachRecipeRow, type RailMeal } from "@/lib/recipe-rail";
+import { SLOTS, type Slot } from "@/lib/meal-templates/types";
 import { DraggableRecipe } from "./draggable-recipe";
 
-const SLOT_FILTERS: { value: MealSlot | "all"; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "breakfast", label: "Breakfast" },
-  { value: "lunch", label: "Lunch" },
-  { value: "dinner", label: "Dinner" },
-  { value: "snack", label: "Snack" },
-];
+const SLOT_LABEL: Record<Slot, string> = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snack: "Snack" };
 
-// The drag SOURCE for the meal-slot drop zones — the coach's own recipes
-// (Recipe Hub v2, fetchCustomRecipes) pooled with the built-in
-// RECIPE_DATABASE, exactly the same pool MealPlanGenerator already draws
-// from. Sits in the month page's right rail next to ProgramDayDragList,
-// its workout-drag sibling. Custom recipes list first so a coach's own
-// work isn't buried under the built-ins.
+const SLOT_FILTERS: { value: Slot | "all"; label: string }[] = [{ value: "all", label: "All" }, ...SLOTS.map((s) => ({ value: s, label: SLOT_LABEL[s] }))];
+
+// The drag SOURCE for the meal-slot drop zones: the coach's own saved recipes, then the starter library (the same USDA-checked meals the meal planner builds from), grouped
+// by meal (lib/recipe-rail.ts). Sits in the month page's right rail next to ProgramDayDragList, its workout-drag sibling.
 export function RecipeLibraryRail({ coachId }: { coachId: string }) {
-  const [custom, setCustom] = useState<Recipe[]>([]);
-  const [filter, setFilter] = useState<MealSlot | "all">("all");
+  const [own, setOwn] = useState<RailCoachRecipeRow[]>([]);
+  const [filter, setFilter] = useState<Slot | "all">("all");
   const [query, setQuery] = useState("");
 
   useEffect(() => {
     let cancelled = false;
-    fetchCustomRecipes(coachId).then((rows) => {
-      if (!cancelled) setCustom(rows);
-    });
+    createBrowserClient()
+      .from("recipes")
+      .select("id, name, slot, keywords")
+      .eq("created_by", coachId)
+      .then(({ data }) => {
+        if (!cancelled) setOwn((data ?? []) as RailCoachRecipeRow[]);
+      });
     return () => {
       cancelled = true;
     };
   }, [coachId]);
 
-  const visible = useMemo(() => {
-    const pool = [...custom, ...RECIPE_DATABASE];
-    const q = query.trim().toLowerCase();
-    return pool.filter((r) => {
-      if (filter !== "all" && r.slot !== filter && r.slot !== "any") return false;
-      if (q && !r.name.toLowerCase().includes(q) && !r.keywords.some((k) => k.includes(q))) return false;
-      return true;
-    });
-  }, [custom, filter, query]);
-
-  const customIds = useMemo(() => new Set(custom.map((r) => r.id)), [custom]);
+  const groups = useMemo(() => {
+    const visible = railMeals(own).filter((r) => (filter === "all" || r.slot === filter || r.slot === "any") && railMatches(r, query));
+    const out: { label: string; meals: RailMeal[] }[] = [];
+    const yours = visible.filter((r) => r.kind === "coach");
+    if (yours.length > 0) out.push({ label: "Your recipes", meals: yours });
+    for (const s of SLOTS) {
+      const meals = visible.filter((r) => r.kind === "starter" && r.slot === s);
+      if (meals.length > 0) out.push({ label: SLOT_LABEL[s], meals });
+    }
+    return out;
+  }, [own, filter, query]);
 
   return (
     <div className="border border-steel/20 p-3">
@@ -52,7 +49,7 @@ export function RecipeLibraryRail({ coachId }: { coachId: string }) {
         Recipe library
       </p>
       <p className="font-body text-xs text-steel mb-2">
-        Drag a recipe onto a meal slot in an expanded day.
+        Drag a meal onto a meal slot in an expanded day. It is sized to that meal&apos;s target.
       </p>
       <input aria-label="Search recipes"
         type="search"
@@ -75,22 +72,20 @@ export function RecipeLibraryRail({ coachId }: { coachId: string }) {
           </button>
         ))}
       </div>
-      <div className="max-h-[360px] overflow-y-auto space-y-1 pr-1">
-        {visible.length === 0 ? (
+      <div className="max-h-[360px] overflow-y-auto space-y-2 pr-1">
+        {groups.length === 0 ? (
           <p className="font-body text-xs text-steel">No recipes match.</p>
         ) : (
-          visible.map((r) => (
-            <DraggableRecipe
-              key={r.id}
-              recipe={{ recipeId: r.id, recipeName: r.name, slot: r.slot }}
-              className="border border-steel/20 px-2 py-1.5 hover:border-steel/50"
-            >
-              <p className="font-body text-xs text-chalk leading-tight">{r.name}</p>
-              <p className="font-body text-xs text-steel">
-                {r.slot === "any" ? "any meal" : r.slot}
-                {customIds.has(r.id) ? " · yours" : ""}
-              </p>
-            </DraggableRecipe>
+          groups.map((g) => (
+            <div key={g.label} className="space-y-1">
+              <p className="font-body text-xs text-steel uppercase tracking-wide">{g.label}</p>
+              {g.meals.map((r) => (
+                <DraggableRecipe key={`${r.kind}:${r.recipeId}`} recipe={r} className="border border-steel/20 px-2 py-1.5 hover:border-steel/50">
+                  <p className="font-body text-xs text-chalk leading-tight">{r.recipeName}</p>
+                  {r.kind === "coach" && <p className="font-body text-xs text-steel">{r.slot === "any" ? "any meal" : r.slot}</p>}
+                </DraggableRecipe>
+              ))}
+            </div>
           ))
         )}
       </div>

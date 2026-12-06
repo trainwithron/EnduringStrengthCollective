@@ -1,15 +1,16 @@
-// Structured, per-100g ingredient data for the 24 built-in
-// RECIPE_DATABASE recipes (lib/meal-engine.ts), parallel to that file's
-// own FOOD_DENSITY table but reshaped into RecipeIngredientDef so
+// Structured, per-100g ingredient data for the 24 built-in recipes the
+// old engine had. The recipes themselves are retired (Ron, Dec 6: the
+// calendar's recipe rail offers the starter library, lib/recipe-rail.ts);
+// this stays, for display only, so the Key nutrients estimate of a plan
+// saved with one of them still reads. Reshaped into RecipeIngredientDef so
 // lib/recipe-scaling.ts's scaleRecipe() (already used for Recipe Hub v2
 // custom recipes) can compute real ingredient grams here too.
 //
-// This does NOT replace or call each recipe's own build() function —
-// those keep producing their exact hand-tuned display text, untouched.
-// This is a second, parallel representation used only to estimate the
-// Key-12 micronutrient panel for a generated meal: one dominant
-// protein/carb/fat ingredient per recipe (not every conditional swap a
-// recipe's build() can produce), each mappable to a real USDA food via
+// A saved plan carries its own printed ingredient lines, so nothing here
+// is needed to show the meal itself. This is used only to estimate the
+// Key-12 micronutrient panel for a saved meal: one dominant
+// protein/carb/fat ingredient per recipe (not every conditional swap the
+// recipe printed), each mappable to a real USDA food via
 // builtin_ingredient_usda_mappings. Framed to the athlete as an
 // estimate, same honesty standard as every other AI/estimated figure
 // in this app — not a claim of exact recipe-instance precision.

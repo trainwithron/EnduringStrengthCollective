@@ -152,10 +152,6 @@ export function MealPlanGenerator({
   const [assigning, setAssigning] = useState<string | null>(null);
   const [assignedMsg, setAssignedMsg] = useState<Record<string, string>>({});
 
-  // Recipe Hub v2 — this coach's own submitted recipes, pooled alongside
-  // the built-in RECIPE_DATABASE every time a plan generates. Fetched once
-  // on mount since the coach viewing this page is always the one whose
-  // recipes should appear (this page is coach-gated one level up).
   // Library-first (nutrition phase 4b): the coach's own recipes, the foods this client likes, what they have eaten (their favorites) and what they were offered lately, read once
   // when the planner opens. A build before this has loaded is held back, so a menu is never made without the client's history.
   const [libraryData, setLibraryData] = useState<LibraryContextData | null>(null);

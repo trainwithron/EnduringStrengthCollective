@@ -1,7 +1,7 @@
 // Kitchen amounts on a printed meal line (Ron, Dec 1: client meal plan view, item 5; spec C3). The recipes compute exact grams for the macros; the client measures with spoons,
 // cups and whole pieces, so the line says "3 tbsp (45 g)" and not "9.6 tsp", "1 wrap" and not "1 wrap(s)". Only the printed TEXT changes: every number the macros, the checks,
 // the grocery list and the scaling read (qty, unit) stays exactly as the recipe computed it. Applied where a line is built: at the end of scaleTemplate (the library recipes),
-// in printLine (a re-scaled or swapped line) and on the old engine's drag-in recipes (lib/meal-engine.ts).
+// and in printLine (a re-scaled or swapped line).
 import type { TemplateItem } from "./types";
 import { isIngredient } from "./types";
 import type { FoodKey } from "./food-table";

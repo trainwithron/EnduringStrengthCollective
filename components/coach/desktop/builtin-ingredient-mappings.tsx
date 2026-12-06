@@ -12,7 +12,7 @@ export interface BuiltinIngredientMappingRow {
   usdaDescription: string | null;
 }
 
-// The 24 built-in RECIPE_DATABASE recipes' shared ingredient vocabulary
+// The 24 retired built-in recipes' shared ingredient vocabulary (kept for the Key nutrients of plans saved with them)
 // (lib/builtin-recipe-ingredients.ts) — global, not per-coach, since it's
 // shared platform code. Any coach can correct a mapping; changes apply
 // to every group's Key nutrients grid immediately.

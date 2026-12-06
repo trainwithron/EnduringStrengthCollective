@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RECIPE_DATABASE, type GeneratedMeal } from "./meal-engine";
+import type { GeneratedMeal } from "./meal-engine";
 import { buildSelectionContext, choiceFromOption, entriesFromMeals, generateLibraryWeek, optionFromScaled, weekEmptyMeals } from "./library-meal-plan";
 import { selectOptions } from "./library-selection";
 import { planAllergySwaps, stillEmpty, type ConflictPlanRow } from "./allergy-conflict-rebuild";
@@ -220,15 +220,6 @@ describe("library polish (code review, Dec 1)", () => {
         const shake = m.ingredients.some((i) => /side shake/i.test(i.text));
         if (/drink the (?:pea|plant) protein on the side/i.test(prepOf(m))) expect(shake, r.id).toBe(true);
       }
-    }
-  });
-
-  it("the old engine's shake-and-rice-cake snack counts rice cakes as rice cakes", () => {
-    const snack = RECIPE_DATABASE.find((r) => r.id === "s_shake_ricecake")!;
-    for (const c of [7, 20, 30]) {
-      const line = snack.build(25, c, 8, { enableLiquid: false, produce: "" }).find((l) => /Rice Cakes/.test(l))!;
-      expect(line).toMatch(/<strong>Plain Rice Cakes:<\/strong> \d+ rice cakes? \(/);
-      expect(line).not.toMatch(/\d+ cakes/);
     }
   });
 

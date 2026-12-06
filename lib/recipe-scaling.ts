@@ -1,6 +1,6 @@
 // Recipe Hub v2: scales a coach-submitted recipe to hit a target
 // protein/carbs/fat split. Deliberately simpler than the hand-tuned
-// RECIPE_DATABASE builders in lib/meal-engine.ts (which juggle multiple
+// built-in recipe builders the old engine had (retired Dec 6; they juggled multiple
 // interacting ingredient swaps per macro, e.g. picking a different fruit
 // once carbs drop below a threshold) — a generic algorithm can't replicate
 // that bespoke intelligence for an arbitrary submitted recipe. Instead:
@@ -61,9 +61,9 @@ const TARGET_KEY_PER_ROLE: Record<Exclude<IngredientRole, "fixed">, keyof MacroT
   fat_source: "fat",
 };
 
-// Matches the "<strong>Label:</strong> value" convention every hand-built
-// RECIPE_DATABASE entry already uses, so a custom recipe's ingredient list
-// reads identically to a built-in one once both are rendered as HTML.
+// Matches the "<strong>Label:</strong> value" convention every library
+// recipe uses, so a custom recipe's ingredient list reads identically to
+// a library one once both are rendered as HTML.
 export function formatIngredientLineHtml(line: ScaledIngredientLine): string {
   if (line.grams === null) {
     return line.fixedDisplayText
