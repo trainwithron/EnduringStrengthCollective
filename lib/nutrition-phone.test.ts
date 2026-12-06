@@ -24,8 +24,7 @@ describe("page order (item 1)", () => {
     expect(at("<FoodLogSection")).toBeLessThan(at('<section id="my-targets"'));
     expect(at('<section id="my-targets"')).toBeLessThan(at("<NutritionPreferencesCard"));
     expect(at("<NutritionPreferencesCard")).toBeLessThan(at("<ClientGroceryList"));
-    expect(at("<ClientGroceryList")).toBeLessThan(at("{!trackingOn && nutrientData && planEstimate && ("));
-    expect(at("{!trackingOn && nutrientData && planEstimate && (")).toBeLessThan(at("Why your target is what it is"));
+    expect(at("<ClientGroceryList")).toBeLessThan(at("Why your target is what it is"));
     // and it shows only when there is a reason to show (CL3)
     expect(page).toContain("{macrosEnabled && latestCheckin && (");
   });

@@ -16,9 +16,11 @@ describe("clutter part A review fixes", () => {
     const home = read(HOME);
     expect(home).toContain('.select("food_tracking_enabled")');
     expect(home).toContain("food_tracking_enabled !== false");
-    expect(home).toContain("if (foodTrackingOn) dayEaten = sumLoggedFood(");
+    // tracking off: the food log is not read at all
+    expect(home).toContain("if (isToday && macrosEnabled && foodTrackingOn) {");
+    expect(home).toContain("if (!loggedError) dayEaten = sumLoggedFood(");
     // the read comes before the food log is summed
-    expect(home.indexOf('.select("food_tracking_enabled")')).toBeLessThan(home.indexOf("if (foodTrackingOn) dayEaten"));
+    expect(home.indexOf('.select("food_tracking_enabled")')).toBeLessThan(home.indexOf("if (isToday && macrosEnabled && foodTrackingOn) {"));
   });
 
   it("2: 'For <group> only' sits over just the three group switches, after Google Calendar, the calendar feed and Read during rest", () => {

@@ -34,7 +34,6 @@ export function TodayWidget({
   macros,
   habits,
   pinnedLinks,
-  mealLine,
   mealHref,
   eaten = null,
   proteinOnly = false,
@@ -49,8 +48,7 @@ export function TodayWidget({
   // (e.g. an intra-workout supplement on a heavy-training day).
   // Optional/undefined for any caller that hasn't fetched it.
   pinnedLinks?: PinnedProShopLink[];
-  // "Meals logged: 2 of 4" and where to log the rest.
-  mealLine?: string | null;
+  // Where the day's food is logged (Nutrition): the targets block opens it.
   mealHref?: string;
   // A young athlete (youth mode): no calorie number.
   proteinOnly?: boolean;
@@ -79,7 +77,7 @@ export function TodayWidget({
   }
 
   const hasMacros = macros && (macros.calories != null || macros.proteinG != null);
-  if (!hasMacros && state.length === 0 && !mealLine) return null;
+  if (!hasMacros && state.length === 0) return null;
 
   return (
     <div className="bg-surface rounded-card p-4">
@@ -104,18 +102,6 @@ export function TodayWidget({
             ))}
           </div>
         </Link>
-      )}
-
-      {mealLine && (
-        <p className={`font-body text-sm ${state.length > 0 ? "mb-3" : ""}`}>
-          {mealHref ? (
-            <Link href={mealHref} className="text-chalk underline underline-offset-2">
-              {mealLine}
-            </Link>
-          ) : (
-            mealLine
-          )}
-        </p>
       )}
 
       {error && (

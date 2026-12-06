@@ -43,7 +43,6 @@ import { sumLoggedFood, type FoodTotals } from "@/lib/nutrition-tracking";
 import { ProgramCardList } from "@/components/athlete/program-card-list";
 import { HomeThread } from "@/components/athlete/home-thread";
 import { buildHomeThread } from "@/lib/home-thread";
-import { mealProgress, mealProgressLine } from "@/lib/meal-progress";
 import { computeProgramCardVisuals } from "@/lib/program-card-data";
 import { BottomTabBar } from "@/components/athlete/bottom-tab-bar";
 import { ActingAsBanner } from "@/components/athlete/acting-as-bar";
@@ -625,7 +624,6 @@ export default async function GroupHubPage(
   // No workout logged yet: the wellness check-in becomes a plain card under the workout, not a full-screen block.
   let isFirstDay = false;
   let homeThreadLines: string[] = [];
-  let mealLine: string | null = null;
   let dayEaten: FoodTotals | null = null;
   // The coach's food tracking switch for this client (on unless turned off): the Nutrition card's "Eaten today" and the Log food tile (CL10) need it on.
   let foodTrackingOn = true;
@@ -807,8 +805,8 @@ export default async function GroupHubPage(
         })
       ).target;
 
-      // Today's log: what is eaten so far (the Nutrition card shows eaten / target, CL22, Nov 21; the same sum as the Nutrition page's ring), and the meals checked off when there is
-      // a meal plan. Any failure just leaves them out. With the coach's food tracking off for this client there is no "Eaten today": the card shows the targets only (read on its own,
+      // Today's log: what is eaten so far (the Nutrition card shows eaten / target, CL22, Nov 21; the same sum as the Nutrition page's ring). Any failure just leaves it out.
+      // With the coach's food tracking off for this client there is no "Eaten today": the card shows the targets only (read on its own,
       // as the Nutrition page does, so a database without the column reads as on). It is read for every tier: the Log food tile follows the Nutrition page, where anyone with
       // tracking on logs food (Commander, Nov 21).
       if (isToday) {
@@ -832,26 +830,15 @@ export default async function GroupHubPage(
           nutritionYouthMode = false;
         }
       }
-      if (isToday && macrosEnabled) {
+      if (isToday && macrosEnabled && foodTrackingOn) {
         try {
           const { data: loggedMeals, error: loggedError } = await supabase
             .from("food_log_entries")
-            .select("meal_slot, status, calories, protein_g, carbs_g, fat_g")
+            .select("status, calories, protein_g, carbs_g, fat_g")
             .eq("athlete_id", athleteId)
             .eq("log_date", targetDateKey);
-          if (!loggedError) {
-            if (foodTrackingOn) dayEaten = sumLoggedFood(((loggedMeals ?? []) as any[]).map((l) => ({ status: l.status, calories: l.calories, proteinG: l.protein_g, carbsG: l.carbs_g, fatG: l.fat_g })));
-            if (Array.isArray(mealPlanResult.data?.meals)) {
-              mealLine = mealProgressLine(
-                mealProgress(
-                  (mealPlanResult.data!.meals as any[]).filter((m) => m?.spec?.id),
-                  (loggedMeals ?? []).map((l: any) => ({ mealSlot: l.meal_slot }))
-                )
-              );
-            }
-          }
+          if (!loggedError) dayEaten = sumLoggedFood(((loggedMeals ?? []) as any[]).map((l) => ({ status: l.status, calories: l.calories, proteinG: l.protein_g, carbsG: l.carbs_g, fatG: l.fat_g })));
         } catch {
-          mealLine = null;
           dayEaten = null;
         }
       }
@@ -1062,7 +1049,6 @@ export default async function GroupHubPage(
                 weightUnit={weightUnit}
                 canBook={canBook}
                 wellnessCheckin={wellnessCheckin}
-                mealLine={mealLine}
                 eaten={dayEaten}
                 // Log food (CL10): today, for anyone who can log food on Nutrition (food tracking on), whatever their tier
                 foodTile={isToday && foodTrackingOn}

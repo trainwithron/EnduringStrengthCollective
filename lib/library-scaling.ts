@@ -169,7 +169,6 @@ export function scaleLibraryRecipe(recipe: LibraryRecipe, slot: Slot, target: Sl
     carbsPer100g: l.carbsPer100g,
     fatPer100g: l.fatPer100g,
     fixedDisplayText: l.fixedDisplayText,
-    usdaFdcId: l.usdaFdcId,
   }));
   const scaled: ScaledIngredientLine[] = scaleRecipe(defs, { protein: target.proteinG, carbs: target.carbsG, fat: target.fatG });
   const gramsById = new Map(scaled.map((s) => [s.ingredientId, s.grams ?? 0]));

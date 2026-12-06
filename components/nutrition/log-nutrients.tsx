@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { NutrientDetailSheet } from "@/components/nutrition/nutrient-detail-sheet";
 import { dayTotals, type DayTotals, type LoggedEntry } from "@/lib/nutrient-day";
-import { buildOverviewFromDays, GAP_WINDOW_DAYS, NUTRIENT_KEYS, type NutrientRow, type PlanEstimate } from "@/lib/nutrient-view";
+import { buildOverviewFromDays, GAP_WINDOW_DAYS, NUTRIENT_KEYS, type NutrientRow } from "@/lib/nutrient-view";
 import { focusRows, groupRows } from "@/lib/nutrient-focus";
 import { gapMessageForCoach } from "@/lib/nutrient-gaps";
 import { formatNutrientAmount } from "@/lib/nutrient-panel";
@@ -22,7 +22,6 @@ export function LogNutrients({
   entries,
   audience,
   clientName,
-  planEstimate,
   partialLog = false,
 }: {
   groupId: string;
@@ -36,21 +35,19 @@ export function LogNutrients({
   entries: LoggedEntry[];
   audience: "client" | "coach";
   clientName?: string;
-  // Today's planned meals added up from their ingredients; used (clearly labelled) only when none of today's logged foods has vitamin and mineral detail.
-  planEstimate?: PlanEstimate | null;
   // True when the past days were read from a log longer than can be read at once.
   partialLog?: boolean;
 }) {
   const [showAll, setShowAll] = useState(false);
   const [open, setOpen] = useState<{ key: string; label: string } | null>(null);
   const o = useMemo(
-    () => buildOverviewFromDays({ days30: [...pastDays, dayTotals(todayKey, entries, NUTRIENT_KEYS)], todayEntries: entries, todayKey, age, sex, plan: planEstimate }),
-    [pastDays, entries, todayKey, age, sex, planEstimate]
+    () => buildOverviewFromDays({ days30: [...pastDays, dayTotals(todayKey, entries, NUTRIENT_KEYS)], todayEntries: entries, todayKey, age, sex }),
+    [pastDays, entries, todayKey, age, sex]
   );
   const who = audience === "coach" ? clientName ?? "this client" : "you";
   const focus = focusRows(o);
   const groups = groupRows(o);
-  const nothingYet = o.todayEntries === 0 && o.source !== "plan";
+  const nothingYet = o.todayEntries === 0;
 
   return (
     <section className="border border-steel/20 p-3" aria-label="Vitamins and minerals today" data-testid="log-nutrients">
@@ -69,22 +66,15 @@ export function LogNutrients({
         </p>
       ) : (
         <>
-          {o.source === "plan" ? (
-            <p className="font-body text-xs text-amber-400 border-l-2 border-amber-400/60 pl-2 mb-2" data-testid="plan-estimate-note">
-              An ESTIMATE from today&apos;s meal plan, not from food {audience === "coach" ? "logged" : "you logged"}.
-              {o.planCoverage && o.planCoverage.total > 0 ? ` ${o.planCoverage.covered} of ${o.planCoverage.total} planned ingredients matched nutrition data, so it may be partial.` : ""}
-            </p>
-          ) : (
-            <p className="font-body text-xs text-steel mb-2" data-testid="detail-share">
-              {o.detail.detailed} of {o.detail.total} {o.detail.total === 1 ? "food" : "foods"} logged today {o.detail.detailed === 1 ? "has" : "have"} vitamin and mineral detail
-              {o.detail.detailed < o.detail.total ? " (foods from search or a label do; a quick calorie entry or a photo estimate does not)" : ""}.
-            </p>
-          )}
+          <p className="font-body text-xs text-steel mb-2" data-testid="detail-share">
+            {o.detail.detailed} of {o.detail.total} {o.detail.total === 1 ? "food" : "foods"} logged today {o.detail.detailed === 1 ? "has" : "have"} vitamin and mineral detail
+            {o.detail.detailed < o.detail.total ? " (foods from search or a label do; a quick calorie entry or a photo estimate does not)" : ""}.
+          </p>
 
           {!showAll ? (
             <ul className="divide-y divide-steel/15" data-testid="nutrient-focus">
               {focus.map((r) => (
-                <NutrientButtonRow key={r.nutrient.key} row={r} fromPlan={o.source === "plan"} audience={audience} who={who} onOpen={() => setOpen({ key: r.nutrient.key, label: r.nutrient.label })} />
+                <NutrientButtonRow key={r.nutrient.key} row={r} audience={audience} who={who} onOpen={() => setOpen({ key: r.nutrient.key, label: r.nutrient.label })} />
               ))}
             </ul>
           ) : (
@@ -94,7 +84,7 @@ export function LogNutrients({
                   <h4 className="font-body text-xs text-steel uppercase tracking-wide mb-0.5">{g.label}</h4>
                   <ul className="divide-y divide-steel/15">
                     {g.rows.map((r) => (
-                      <NutrientButtonRow key={r.nutrient.key} row={r} fromPlan={o.source === "plan"} audience={audience} who={who} onOpen={() => setOpen({ key: r.nutrient.key, label: r.nutrient.label })} />
+                      <NutrientButtonRow key={r.nutrient.key} row={r} audience={audience} who={who} onOpen={() => setOpen({ key: r.nutrient.key, label: r.nutrient.label })} />
                     ))}
                   </ul>
                 </div>
@@ -115,7 +105,7 @@ export function LogNutrients({
   );
 }
 
-function NutrientButtonRow({ row, fromPlan, audience, who, onOpen }: { row: NutrientRow; fromPlan: boolean; audience: "client" | "coach"; who: string; onOpen: () => void }) {
+function NutrientButtonRow({ row, audience, who, onOpen }: { row: NutrientRow; audience: "client" | "coach"; who: string; onOpen: () => void }) {
   const { nutrient: n, ref, total, pct, coveragePct } = row;
   const reported = total != null;
   const isGap = row.summary.status === "gap";
@@ -139,7 +129,7 @@ function NutrientButtonRow({ row, fromPlan, audience, who, onOpen }: { row: Nutr
             <p className="font-body text-xs text-steel mt-1 [font-variant-numeric:tabular-nums]">
               {reported ? `${pct}% of ` : "Reference: "}
               {formatNutrientAmount(ref.target)} {n.unit} {ref.kind ? `(${ref.kind})` : ""}
-              {reported && (fromPlan || coveragePct < 99.5) ? ` · ${fromPlan ? "estimated from the meal plan" : `counted from foods making up about ${Math.round(coveragePct)}% of today's calories`}` : ""}
+              {reported && coveragePct < 99.5 ? ` · counted from foods making up about ${Math.round(coveragePct)}% of today's calories` : ""}
             </p>
           </>
         )}

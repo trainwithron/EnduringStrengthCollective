@@ -19,7 +19,6 @@ import { RecentFoodChips } from "./recent-food-chips";
 import { withJustLogged, type RecentFoodLogOption } from "@/lib/recent-food-logs";
 import { LogNutrients } from "@/components/nutrition/log-nutrients";
 import type { DayTotals, LoggedEntry } from "@/lib/nutrient-day";
-import type { PlanEstimate } from "@/lib/nutrient-view";
 import type { Sex } from "@/lib/dri-data";
 import { COACH_CAN_SEE_LINE, hasTarget, noTargetLine, sumLoggedFood, type DayTargetLike } from "@/lib/nutrition-tracking";
 import { NutritionTotalsCard } from "./nutrition-totals-card";
@@ -69,8 +68,8 @@ export function FoodLogSection({
   target?: DayTargetLike | null;
   // False for a client on a tier with no targets or meal plans (the group tier): the no-target line then does not promise a target.
   coachProgramming?: boolean;
-  // Vitamins and minerals shown with the log: the 29 days before the day added up on the server, the person's age and sex for their reference intake, and (optionally) an estimate from the meal plan.
-  nutrients?: { pastDays: DayTotals[]; age: number | null; sex: Sex | null; planEstimate: PlanEstimate | null; partialLog?: boolean } | null;
+  // Vitamins and minerals shown with the log: the 29 days before the day added up on the server, and the person's age and sex for their reference intake.
+  nutrients?: { pastDays: DayTotals[]; age: number | null; sex: Sex | null; partialLog?: boolean } | null;
   // "Not feeling it? Tell us what to change." under the meals. Null for a coach acting as the client, a client with no saved plan, and anyone who may not ask.
   planRetry?: RetryState | null;
   // A coach in their own personal space is their own coach: "No target yet" / "No meal plan yet", never "your coach".
@@ -199,7 +198,6 @@ export function FoodLogSection({
                 sex={nutrients.sex}
                 entries={loggedToday}
                 audience="client"
-                planEstimate={nutrients.planEstimate}
                 partialLog={nutrients.partialLog}
               />
             )}
@@ -289,7 +287,6 @@ export function FoodLogSection({
           sex={nutrients.sex}
           entries={loggedToday}
           audience="client"
-          planEstimate={nutrients.planEstimate}
           partialLog={nutrients.partialLog}
         />
       )}

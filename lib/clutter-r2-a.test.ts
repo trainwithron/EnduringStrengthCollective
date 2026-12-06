@@ -41,7 +41,7 @@ describe("CL10: the third tile is Log food", () => {
     expect(home).toContain("foodTile={isToday && foodTrackingOn}");
     // the tracking switch is read for every tier, before the macros-only eaten totals
     expect(home).toContain("      if (isToday) {\n        try {\n          const { data: trackingRow }");
-    expect(home.indexOf('.select("food_tracking_enabled")')).toBeLessThan(home.indexOf("if (isToday && macrosEnabled) {\n        try {\n          const { data: loggedMeals"));
+    expect(home.indexOf('.select("food_tracking_enabled")')).toBeLessThan(home.indexOf("if (isToday && macrosEnabled && foodTrackingOn) {\n        try {\n          const { data: loggedMeals"));
     const card = read("components/athlete/day-card.tsx");
     expect(card).toContain("{isToday && <TodayTiles showFood={foodTile} />}");
     expect(card).toContain("{foodTile && <LogFoodSheet athleteId={athleteId} groupId={groupId} logDate={dateKey} />}");

@@ -40,10 +40,8 @@ import { rowToPreferences } from "@/lib/nutrition-preferences";
 import { filterGeneratedMealsForClient, filterPlanForClient, hidePlanRecipes } from "@/lib/plan-preference-check";
 import { asWeightUnit, displayWeightValue } from "@/lib/units";
 import type { FoodLogEntry } from "@/components/athlete/meal-checkoff-list";
-import { computeTodaysMicronutrients } from "@/lib/todays-micronutrients";
-import { LogNutrients } from "@/components/nutrition/log-nutrients";
 import { fetchAgeAndSex, fetchNutrientLog } from "@/lib/nutrient-data";
-import { pastDaysFor, type PlanEstimate } from "@/lib/nutrient-view";
+import { pastDaysFor } from "@/lib/nutrient-view";
 import { NutritionYouthModeToggle } from "@/components/coach/desktop/nutrition-youth-mode-toggle";
 import { dedupeRecentFoodLogs } from "@/lib/recent-food-logs";
 import { FOOD_LOG_BASE_SELECT, FOOD_LOG_DETAIL_SELECT, entryFromRow, type FoodLogRow } from "@/lib/food-entry";
@@ -595,21 +593,15 @@ export default async function NutritionPage(
   const youthByType = todayPlanTargets?.byType ?? null;
   const youthTargetsShown = youthMode && (youthTargets?.proteinG != null || youthByType != null);
 
-  const micronutrients = macrosEnabled
-    ? await computeTodaysMicronutrients(supabase, todayMeals)
-    : { totals: {}, coveredIngredientCount: 0, totalIngredientCount: 0, hasAnyData: false };
   // Vitamins and minerals live WITH the food log: the 29 days before today are added up here once; today is added up in the browser as foods are logged.
-  const planEstimate: PlanEstimate | null = micronutrients.hasAnyData ? { totals: micronutrients.totals, coveredIngredientCount: micronutrients.coveredIngredientCount, totalIngredientCount: micronutrients.totalIngredientCount } : null;
-  const nutrientData =
-    trackingOn || planEstimate
-      ? await Promise.all([fetchNutrientLog(supabase, athleteId, shownDay), fetchAgeAndSex(supabase, athleteId, todayKey)]).then(([log, who]) => ({
-          pastDays: pastDaysFor(log.entries, shownDay),
-          age: who.age,
-          sex: who.sex,
-          planEstimate,
-          partialLog: log.truncated,
-        }))
-      : null;
+  const nutrientData = trackingOn
+    ? await Promise.all([fetchNutrientLog(supabase, athleteId, shownDay), fetchAgeAndSex(supabase, athleteId, todayKey)]).then(([log, who]) => ({
+        pastDays: pastDaysFor(log.entries, shownDay),
+        age: who.age,
+        sex: who.sex,
+        partialLog: log.truncated,
+      }))
+    : null;
 
   // The client's own unit: stored pounds are only converted for display.
   const { data: unitRow } = await supabase.from("athlete_profile_details").select("weight_unit").eq("athlete_id", athleteId).maybeSingle();
@@ -820,20 +812,6 @@ export default async function NutritionPage(
             </div>
           )}
 
-          {!trackingOn && nutrientData && planEstimate && (
-            <LogNutrients
-              groupId={params.groupId}
-              athleteId={athleteId}
-              todayKey={todayKey}
-              pastDays={nutrientData.pastDays}
-              age={nutrientData.age}
-              sex={nutrientData.sex}
-              entries={[]}
-              audience="client"
-              planEstimate={planEstimate}
-              partialLog={nutrientData.partialLog}
-            />
-          )}
           {/* Each of these shows only when it has something to show (CL3, Nov 21: empty sections under the food log were filler). */}
           {macrosEnabled && latestCheckin && (
           <section>

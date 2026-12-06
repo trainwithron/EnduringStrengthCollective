@@ -58,13 +58,6 @@ describe("vitamins and minerals with the food log", () => {
     expect(render([], { audience: "coach" })).toContain("Sam hasn&#x27;t logged any food today.");
     expect(render([])).not.toContain("Show all");
   });
-  it("labels a meal-plan estimate plainly, with how many ingredients were matched, and never as logged food", () => {
-    const html = render([], { planEstimate: { totals: { calcium_mg: 600 }, coveredIngredientCount: 7, totalIngredientCount: 10 } });
-    expect(html).toContain("An ESTIMATE from today&#x27;s meal plan, not from food you logged");
-    expect(html).toContain("7 of 10 planned ingredients matched");
-    expect(html).toContain("estimated from the meal plan");
-    expect(html).not.toContain("Log a food and its vitamins");
-  });
   it("says plainly when the earlier days rest on part of the log", () => {
     expect(render(day(TODAY, 500), { partialLog: true })).toContain("based on part of the log");
     expect(render(day(TODAY, 500))).not.toContain("based on part of the log");

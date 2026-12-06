@@ -41,7 +41,6 @@ export function DayCard({
   canBook,
   wellnessCheckin,
   nextLabel = null,
-  mealLine = null,
   sessionsLeft = null,
   bookHref = null,
   doneSessionByWorkout = {},
@@ -72,8 +71,6 @@ export function DayCard({
   wellnessCheckin?: WellnessCheckinValues | null;
   // "Tomorrow" or a weekday: the next workout, shown on the condensed done card.
   nextLabel?: string | null;
-  // "Meals logged: 2 of 4", when there is a meal plan today.
-  mealLine?: string | null;
   // The client's sessions left, shown beside "Book a session" when they have any.
   sessionsLeft?: number | null;
   // Where "Book a session" goes (audit C1): the Calendar card's place (first open day, the day to ask, or Messages). Absent: the day's own page, as before.
@@ -127,7 +124,7 @@ export function DayCard({
 
       {isToday ? (
         <>
-          <TodayWidget todayDate={dateKey} macros={macros} habits={habits} mealLine={mealLine ?? null} mealHref={`/groups/${groupId}/nutrition`} eaten={eaten} proteinOnly={proteinOnly} />
+          <TodayWidget todayDate={dateKey} macros={macros} habits={habits} mealHref={`/groups/${groupId}/nutrition`} eaten={eaten} proteinOnly={proteinOnly} />
           {/* The Log weight and Log food tiles open these (CL1: no second weight row; CL10: InBody is on My progress, not Home). */}
           <div id="log-weight" className="scroll-mt-4">
             <WeightLogWidget athleteId={athleteId} groupId={groupId} initialLogs={weightLogs} weightUnit={weightUnit} opensFromTile />

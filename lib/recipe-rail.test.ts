@@ -14,7 +14,6 @@ import { youthName } from "@/lib/youth-wording";
 import { selectOptions } from "@/lib/library-selection";
 import { assignedMealsBySlotFromMeals, mealRecipeChoices, type MealEntryPayload } from "@/lib/meal-plan-assignment";
 import { filterPlanForClient } from "@/lib/plan-preference-check";
-import { computeTodaysMicronutrients } from "@/lib/todays-micronutrients";
 import { NO_INGREDIENTS, railDayMenus, railDropChoice, railDropRow, railMatches, railMeals, STARTER_RAIL_MEALS, unsizedStarterIds, type RailMeal } from "@/lib/recipe-rail";
 import { aDiet } from "@/lib/library-meal-plan";
 import { loadCoachRecipe, loadLibraryContext, loadRailDiet, readCoachRecipe } from "@/lib/library-data";
@@ -42,12 +41,6 @@ function landing(r: TemplateRecipe): SlotTarget | null {
 }
 const starter = (r: TemplateRecipe): RailMeal => STARTER_RAIL_MEALS.find((m) => m.recipeId === r.id)!;
 const noRules = { allergies: [], intolerances: [], dislikes: [], dietType: null };
-// A thenable stand-in for a Supabase select (select().in() resolves to the rows).
-const fakeQuery = (rows: unknown[], onIn?: (col: string, ids: unknown[]) => void) => {
-  const q = { select: () => q, in: (col: string, ids: unknown[]) => (onIn?.(col, ids), q), then: (ok: (v: unknown) => unknown) => Promise.resolve({ data: rows, error: null }).then(ok) };
-  return q;
-};
-const mealOf = (recipeId: string) => ({ spec: { id: "2", slot: "lunch" as const, title: "Meal 2: Lunch", proteinTarget: 45, carbsTarget: 60, fatTarget: 15, categoryIndex: 1 }, options: [{ recipeId, recipeName: "x", ingredients: [] }], restrictionDropped: false });
 
 describe("the rail offers the starter library", () => {
   it("every starter meal the planner can offer, once, grouped breakfast, lunch, dinner, snack", () => {
@@ -213,31 +206,6 @@ describe("a day saved with one of the retired recipes still shows", () => {
     expect(html).toContain("Chicken Breast &amp; Jasmine Rice Bowl");
     expect(html).toContain("Chicken Breast:");
     expect(html).toContain("Jasmine White Rice:");
-  });
-
-  it("adds nothing to the Key nutrients estimate: the retired recipes' rough ingredient table is gone", async () => {
-    const reads: string[] = [];
-    const est = await computeTodaysMicronutrients({ from: (t: string) => (reads.push(t), fakeQuery([])) } as never, [mealOf("l_chicken_rice")]);
-    expect(est.hasAnyData).toBe(false);
-    expect(reads).toEqual([]);
-  });
-});
-
-describe("Key nutrients come only from a meal's own recipe", () => {
-  it("only a coach recipe's uuid goes to the recipe_ingredients filter; starter ids (b_power_oats included) never borrow other data or fail the read", async () => {
-    const coachId = "6f1c2a9e-1b2c-4d3e-8f90-0a1b2c3d4e5f";
-    const sent: unknown[][] = [];
-    const tables: Record<string, unknown[]> = {
-      recipe_ingredients: [{ recipe_id: coachId, id: "i1", label: "Chicken Breast", role: "protein_source", protein_per_100g: 31, carbs_per_100g: 0, fat_per_100g: 3.6, fixed_display_text: null, usda_fdc_id: 171077 }],
-      usda_food_nutrients: [{ fdc_id: 171077, nutrient_key: "potassium_mg", amount_per_100g: 256 }],
-    };
-    const db = { from: (t: string) => fakeQuery(tables[t] ?? [], (col, ids) => t === "recipe_ingredients" && sent.push(ids)) };
-    const est = await computeTodaysMicronutrients(db as never, [mealOf("b_power_oats"), mealOf("l_chicken_rice_broccoli"), mealOf(coachId)]);
-    expect(sent).toEqual([[coachId]]);
-    expect(est.totalIngredientCount).toBe(1);
-    expect(est.coveredIngredientCount).toBe(1);
-    const startersOnly = await computeTodaysMicronutrients({ from: () => fakeQuery([]) } as never, [mealOf("b_power_oats")]);
-    expect(startersOnly.hasAnyData).toBe(false);
   });
 });
 
