@@ -102,6 +102,13 @@ export const YOUTH_RPE_CAP = 8;
 export const YOUTH_REP_LOW = 6;
 export const YOUTH_REP_HIGH = 15;
 
+// The 6 to 15 rep range is for loaded strength work. Jumps, throws, slams, bounds and sprints are low-rep by design (too FEW reps is not flagged for them; too many still is), and a
+// distance or a time ("20m", "30 sec") is not a rep count at all (AI audit, Dec 5: a youth football program got 16 "outside the moderate range" notes, most of them box jumps, med-ball throws and "20m reps" carries).
+const YOUTH_LOW_REP_BY_DESIGN = /\b(jumps?|hops?|bounds?|bounding|throws?|slams?|tosses?|sprints?|skips?|plyo\w*|carry|carries|walks?)\b/i;
+export function youthRepIsDistanceOrTime(reps: string): boolean {
+  return /\d\s*(?:m|yd|yds|yards?|meters?|metres?|ft|feet|s|sec|secs|seconds?|min|mins|minutes?)\b/i.test(reps);
+}
+
 // Whatever the model wrote, a youth program never asks for more than RPE 8 and says so when the reps leave the moderate range. Pure; returns the rows (RPE capped) and plain notes for the coach.
 export function clampYouthRows<T extends { exerciseName: string; reps: string | null; rpe: number | null }>(rows: T[]): { rows: T[]; flags: string[] } {
   const flags: string[] = [];
@@ -109,11 +116,25 @@ export function clampYouthRows<T extends { exerciseName: string; reps: string | 
     let next = r;
     if (r.rpe != null && r.rpe > YOUTH_RPE_CAP) next = { ...next, rpe: YOUTH_RPE_CAP };
     const nums = (r.reps ?? "").match(/\d+/g)?.map(Number) ?? [];
-    if (nums.length > 0 && !/amrap/i.test(r.reps ?? "") && (Math.min(...nums) < YOUTH_REP_LOW || Math.max(...nums) > YOUTH_REP_HIGH)) {
+    if (nums.length > 0 && !/amrap/i.test(r.reps ?? "") && !youthRepIsDistanceOrTime(r.reps ?? "") && ((Math.min(...nums) < YOUTH_REP_LOW && !YOUTH_LOW_REP_BY_DESIGN.test(r.exerciseName)) || Math.max(...nums) > YOUTH_REP_HIGH)) {
       flags.push(`${r.exerciseName} is written as ${r.reps} reps, outside the moderate range for a young client (${YOUTH_REP_LOW} to ${YOUTH_REP_HIGH}). Worth a look.`);
     }
     return next;
   });
   if (rows.some((r, i) => r.rpe !== out[i].rpe)) flags.push(`Effort was lowered to RPE ${YOUTH_RPE_CAP} where it was higher, because this client is under 18 or has no birthdate on file.`);
   return { rows: out, flags };
+}
+
+// The coach's own request says the program is for people under 18 ("athletes 15-17 years old", "a 14 year old", "ages 12 to 16", "under 18", "U16", "middle school"): the youth
+// protections apply even when no client is attached (a team or group program), the same as a client whose birthdate says so (AI audit, Dec 5: a "15-17 year olds" football
+// program was built as for adults). A range that only starts under 18 ("16-19 year olds") counts. Ages 18 and up, and numbers that are not ages ("8 weeks", "a 50-year-old"), do not.
+export function requestNamesMinors(text: string): boolean {
+  const t = text.toLowerCase();
+  if (/\bunder[\s-]?18\b|\bu-?1[0-7]s?\b|\bmiddle[\s-]school\b|\bjunior[\s-]high\b|\bminors?\b/.test(t)) return true;
+  const ages: number[] = [];
+  for (const m of t.matchAll(/\b(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})[\s-]*(?:years?|yrs?|yo|y\/o)\b/g)) ages.push(Number(m[1]));
+  for (const m of t.matchAll(/\b(\d{1,2})[\s-]*(?:years?|yrs?)[\s-]*olds?\b/g)) ages.push(Number(m[1]));
+  for (const m of t.matchAll(/\b(\d{1,2})\s*(?:yo|y\/o)\b/g)) ages.push(Number(m[1]));
+  for (const m of t.matchAll(/\bage[sd]?\s+(\d{1,2})\b/g)) ages.push(Number(m[1]));
+  return ages.some((a) => a >= 5 && a < 18);
 }

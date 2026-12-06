@@ -171,6 +171,10 @@ export interface ParsedImportRow {
   timeSeconds: number | null;
   // What the weight cell said when it was not a plain number ("135-185", "BW+25", "60%"): kept as a note instead of being turned into a wrong number.
   weightNote?: string | null;
+  // An AI row's percent of the client's one-rep max (every set), and each set's own reps and percent when they differ (lib/program-methods.ts; AI audit, Dec 5). Saved as
+  // group_workout_exercise_sets.target_pct_max and target_reps, so each client sees their own weight.
+  pctMax?: number | null;
+  setPlan?: { reps: string | null; pctMax: number | null }[] | null;
   // The set count was more than the limit and was cut to it.
   setsCapped?: boolean;
   // The exercise's place in a generated program ("T1", "T2", "T3" in GZCLP): its progression rule is the one for this name AND this slot. Left out for every other import.
@@ -661,6 +665,9 @@ export interface ImportedExercise {
   restSeconds?: number | null;
   // Saved as group_workout_exercises.progression_slot (see ParsedImportRow).
   progressionSlot?: string;
+  // Saved on the sets (see ParsedImportRow).
+  pctMax?: number | null;
+  setPlan?: { reps: string | null; pctMax: number | null }[] | null;
 }
 
 export interface ImportedDay {
@@ -707,6 +714,8 @@ export function groupIntoWeeks(rows: ParsedImportRow[]): ImportedWeek[] {
       ...(noteOf(row) ? { note: noteOf(row) } : {}),
       ...(row.setsCapped ? { setsCapped: true } : {}),
       ...(row.progressionSlot ? { progressionSlot: row.progressionSlot } : {}),
+      ...(row.pctMax != null ? { pctMax: row.pctMax } : {}),
+      ...(row.setPlan && row.setPlan.length > 0 ? { setPlan: row.setPlan } : {}),
     });
     if (!supersetsByWeekDay.has(key)) supersetsByWeekDay.set(key, []);
     supersetsByWeekDay.get(key)!.push(row.superset?.trim().toUpperCase() || null);

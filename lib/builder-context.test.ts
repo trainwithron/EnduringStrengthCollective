@@ -101,6 +101,6 @@ describe("the builder uses all of it", () => {
     expect(route).toContain('.eq("ai_draft", false)');
   });
   it("tells the builder to follow the coach's session shapes and let preferences choose within a slot", () => {
-    expect(route).toContain("let the coach's standing preferences decide WHICH exercise");
+    expect(read("lib/ai-program-prompt.ts")).toContain("let the coach's standing preferences decide WHICH exercise");
   });
 });
