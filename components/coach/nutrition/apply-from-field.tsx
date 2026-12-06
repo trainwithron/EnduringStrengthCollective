@@ -24,8 +24,8 @@ export function ApplyFromField({
         max={maxApplyFromKey(todayKey)}
         disabled={disabled}
         onChange={(e) => onChange(clampApplyFrom(e.target.value, todayKey))}
-        aria-label="Date the new target starts"
-        className="h-8 bg-graphite border border-steel/30 text-chalk px-2 font-body text-xs"
+        aria-label="Apply from: the date the new target starts"
+        className="h-11 sm:h-8 bg-graphite border border-steel/30 text-chalk px-2 font-body text-xs"
       />
       <span className="text-steel">{value === todayKey ? "today" : shortDateLabel(value)}</span>
     </label>

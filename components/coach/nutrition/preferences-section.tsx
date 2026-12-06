@@ -96,7 +96,11 @@ export function PreferencesSection({
         <button type="button" onClick={save} disabled={busy || !dirty} className="h-11 px-5 bg-rust text-graphite font-body text-sm font-medium disabled:opacity-40">
           {busy ? "Saving…" : "Save preferences"}
         </button>
-        {message && <span className="font-body text-xs text-positive">{message}</span>}
+        {message && (
+          <span className="font-body text-xs text-positive" role="status">
+            {message}
+          </span>
+        )}
       </div>
       {error && (
         <p className="font-body text-xs text-rust-ink" role="alert">

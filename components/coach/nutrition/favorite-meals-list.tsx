@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { checked } from "@/lib/checked-write";
@@ -22,16 +22,31 @@ export interface FavoriteClient {
 export function FavoriteMealsList({ initialMeals, clients, todayKey }: { initialMeals: StarredMeal[]; clients: FavoriteClient[]; todayKey: string }) {
   const [meals, setMeals] = useState(initialMeals);
   const [openKey, setOpenKey] = useState<string | null>(null);
+  // (a11y audit Dec 5) Unstarring here removes the row whose star had focus: focus goes to the star of the row that takes its place (or the one above).
+  const listRef = useRef<HTMLUListElement>(null);
+  const refocusAt = useRef<number | null>(null);
 
   // A meal unstarred anywhere on the page leaves the list.
   useEffect(() => {
     const changed = (e: Event) => {
       const d = (e as CustomEvent<{ key: string; on: boolean }>).detail;
-      if (d && !d.on) setMeals((prev) => prev.filter((m) => m.key !== d.key));
+      if (!d || d.on) return;
+      const rows = Array.from(listRef.current?.children ?? []);
+      const at = rows.findIndex((li) => li.contains(document.activeElement));
+      if (at >= 0) refocusAt.current = at;
+      setMeals((prev) => prev.filter((m) => m.key !== d.key));
     };
     window.addEventListener(STARRED_MEALS_CHANGED, changed);
     return () => window.removeEventListener(STARRED_MEALS_CHANGED, changed);
   }, []);
+  useEffect(() => {
+    const at = refocusAt.current;
+    refocusAt.current = null;
+    if (at === null || (document.activeElement && document.activeElement !== document.body)) return;
+    const rows = listRef.current?.children;
+    const row = rows && rows.length > 0 ? rows[Math.min(at, rows.length - 1)] : null;
+    row?.querySelector<HTMLElement>("button")?.focus();
+  }, [meals]);
 
   if (meals.length === 0) {
     return (
@@ -44,7 +59,7 @@ export function FavoriteMealsList({ initialMeals, clients, todayKey }: { initial
   return (
     <div className="max-w-3xl">
       <p className="font-body text-sm text-steel mb-4 max-w-[70ch]">Meals you starred, newest first. Add one to a client&apos;s plan as one more option for a meal.</p>
-      <ul className="border border-steel/20 divide-y divide-steel/15" data-starred-meals>
+      <ul ref={listRef} className="border border-steel/20 divide-y divide-steel/15" data-starred-meals>
         {meals.map((m) => (
           <li key={m.key} className="px-3 py-2">
             <div className="flex items-center gap-2">
@@ -198,7 +213,11 @@ function AddToPlan({ meal, clients, todayKey }: { meal: StarredMeal; clients: Fa
           <input type="date" value={day} min={todayKey} onChange={(e) => setDay(e.target.value)} className="mt-1 w-full min-h-11 bg-graphite border border-steel/30 px-2 text-chalk font-body text-sm" />
         </label>
       </div>
-      {state.kind === "loading" && <p className="font-body text-xs text-steel">Reading that day&apos;s plan…</p>}
+      {state.kind === "loading" && (
+        <p className="font-body text-xs text-steel" role="status">
+          Reading that day&apos;s plan…
+        </p>
+      )}
       {state.kind === "error" && (
         <p className="font-body text-xs text-rust-ink" role="alert">
           {state.message}

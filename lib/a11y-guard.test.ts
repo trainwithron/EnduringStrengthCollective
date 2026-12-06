@@ -113,6 +113,12 @@ describe("every full-screen sheet is a dialog", () => {
     }
   });
 
+  it("the Use this template sheet is a real dialog too (a11y audit Dec 5: it had a role but no focus handling, Escape or aria-modal)", () => {
+    const text = read("components/coach/desktop/use-template-panel.tsx");
+    expect(text).toContain("useDialogA11y(true, onClose");
+    expect(text).toContain('ref={dialogRef} role="dialog" aria-modal="true"');
+  });
+
   it("Tab stays inside a dialog: from the last control it goes to the first, from the first with Shift to the last", () => {
     expect(trapTarget(3, 2, false)).toBe("first");
     expect(trapTarget(3, 0, true)).toBe("last");
@@ -158,6 +164,24 @@ describe("every full-screen sheet is a dialog", () => {
     expect(read("components/coach/desktop/expanded-day-scheduler.tsx")).toContain('assigning ? "block"');
     expect(read("components/coach/desktop/recap-and-up-next.tsx")).toContain('? "ask" : "close"');
     expect(read("components/coach/auto-categorize-button.tsx")).toContain('applying ? "block" : "close"');
+  });
+});
+
+describe("screens that replace the pressed button move focus on (a11y audit Dec 5)", () => {
+  it("the AI meal planner moves focus to each new screen, announces its build stages, and its meal panel and forms hand focus back", () => {
+    expect(read("components/coach/desktop/ai-week/ai-week-planner.tsx")).toContain('querySelector<HTMLElement>("h3"))?.focus()');
+    expect(read("components/coach/desktop/ai-week/build-progress.tsx")).toMatch(/<p role="status" className="sr-only">\s*\{current < BUILD_STAGES\.length/);
+    const review = read("components/coach/desktop/ai-week/week-review.tsx");
+    expect(review).toContain('<p role="status" className="sr-only" data-ai-week-live>');
+    expect(review).toContain("focusBack(basesButtonRef.current)");
+    expect(read("components/coach/desktop/ai-week/meal-panel.tsx")).toContain("document.activeElement === document.body)) headingRef.current?.focus()");
+  });
+
+  it("a logged meal's actions hand focus to its check, and saved messages on the coach's nutrition page are read out", () => {
+    expect(read("components/athlete/plan-meal-card.tsx")).toContain("checkRef.current?.focus()");
+    for (const file of ["components/coach/nutrition/body-profile-editor.tsx", "components/coach/nutrition/preferences-section.tsx", "components/coach/nutrition/apply-outcome-notice.tsx"]) {
+      expect(read(file), file).toMatch(/text-positive" role="status"/);
+    }
   });
 });
 

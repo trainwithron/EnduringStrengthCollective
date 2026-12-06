@@ -49,7 +49,7 @@ export function MealPrepList({
   return (
     <section aria-labelledby="prep-list-title" className="space-y-4" data-meal-prep-list>
       <div>
-        <h1 id="prep-list-title" className="font-display font-semibold text-3xl leading-none">
+        <h1 id="prep-list-title" tabIndex={-1} className="font-display font-semibold text-3xl leading-none focus:outline-none">
           Prep list · {WEEKDAY_LONG[day]}
         </h1>
         {list && (list.covers || list.minutes) && (
@@ -122,7 +122,15 @@ export function MealPrepList({
         <div className="rounded-card border border-steel/30 p-4" data-next-prep>
           {next !== day ? (
             // another cook day this week: opens its list
-            <button type="button" onClick={() => setDay(next)} className="w-full text-left min-h-11">
+            // (a11y audit Dec 5) the whole list above changes: focus goes to its title, which names the new day
+            <button
+              type="button"
+              onClick={() => {
+                setDay(next);
+                document.getElementById("prep-list-title")?.focus();
+              }}
+              className="w-full text-left min-h-11"
+            >
               <span className="block font-body text-base font-semibold text-chalk">Next prep · {WEEKDAY_LONG[next]}</span>
               {(summaries[next] ?? nextList?.covers) && <span className="block font-body text-sm text-chalk mt-1" data-next-prep-foods>{summaries[next] ?? nextList?.covers}</span>}
             </button>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 
@@ -11,6 +11,14 @@ export function MacrosOffToggle({ athleteId, groupId, initialOff, clientFirstNam
   const [off, setOff] = useState(initialOff);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // (a11y audit Dec 5) the pressed button is replaced by the other one: focus moves to it
+  const boxRef = useRef<HTMLDivElement>(null);
+  const refocus = useRef(false);
+  useEffect(() => {
+    if (!refocus.current) return;
+    refocus.current = false;
+    boxRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+  }, [off]);
 
   async function set(next: boolean) {
     setSaving(true);
@@ -20,6 +28,7 @@ export function MacrosOffToggle({ athleteId, groupId, initialOff, clientFirstNam
     if (saveError || !data || data.length === 0) {
       setError("That didn't save. Nothing was changed.");
     } else {
+      refocus.current = true;
       setOff(next);
       router.refresh();
     }
@@ -27,7 +36,7 @@ export function MacrosOffToggle({ athleteId, groupId, initialOff, clientFirstNam
   }
 
   return (
-    <div className="font-body text-sm text-steel" data-testid="macros-off-toggle">
+    <div ref={boxRef} className="font-body text-sm text-steel" data-testid="macros-off-toggle">
       {off ? (
         <p className="flex flex-wrap items-center gap-x-2">
           <span>Macros are off for {clientFirstName}.</span>

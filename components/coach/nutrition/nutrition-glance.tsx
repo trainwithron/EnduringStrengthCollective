@@ -64,7 +64,7 @@ export function NutritionGlance({
                 type="button"
                 onClick={() => setMode(m)}
                 aria-pressed={mode === m}
-                className={`h-9 px-3 font-body text-xs ${mode === m ? "bg-chalk text-graphite" : "text-steel"}`}
+                className={`h-11 sm:h-9 px-3 font-body text-xs ${mode === m ? "bg-chalk text-graphite" : "text-steel"}`}
               >
                 {m === "consumed" ? "Consumed" : "Remaining"}
               </button>

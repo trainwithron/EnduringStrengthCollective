@@ -30,6 +30,7 @@ export function FoodCheckinPanel({ checkin, groupId, athleteId, clientFirstName 
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const inFlight = useRef(false);
+  const boxRef = useRef<HTMLDivElement>(null);
   const answered = checkin.status === "answered";
   const requests = reworkRequests({ reasons: checkin.reasons, note: checkin.note });
 
@@ -60,11 +61,13 @@ export function FoodCheckinPanel({ checkin, groupId, athleteId, clientFirstName 
       setError("That didn't save. Try again.");
       return;
     }
+    // (a11y audit Dec 5) a handled check-in leaves the page with this button: focus goes to the heading of the section it sat in, not the top of the page
+    boxRef.current?.closest("details")?.querySelector<HTMLElement>("summary")?.focus();
     router.refresh();
   }
 
   return (
-    <div id={FOOD_CHECKIN_ANCHOR} className="border border-rust/40 bg-rust/5 p-4 space-y-3 scroll-mt-24" data-food-checkin-panel>
+    <div ref={boxRef} id={FOOD_CHECKIN_ANCHOR} className="border border-rust/40 bg-rust/5 p-4 space-y-3 scroll-mt-24" data-food-checkin-panel>
       <p className="font-body text-xs text-rust-ink uppercase tracking-wide font-medium">Nutrition Spotter</p>
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center min-h-7 px-2.5 rounded-token-pill border border-rust/50 font-body text-xs text-rust-ink" data-food-checkin-pill>
@@ -96,7 +99,11 @@ export function FoodCheckinPanel({ checkin, groupId, athleteId, clientFirstName 
           {busy ? "Saving…" : "Mark handled"}
         </button>
       </div>
-      {message && <p className="font-body text-xs text-steel">{message}</p>}
+      {message && (
+        <p className="font-body text-xs text-steel" role="status">
+          {message}
+        </p>
+      )}
       {error && (
         <p className="font-body text-xs text-rust-ink" role="alert">
           {error}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
@@ -58,6 +58,12 @@ export function PhaseReviewCard(p: PhaseReviewCardProps) {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  // (a11y audit Dec 5) the Save button that had focus is gone once it is done: focus goes to the result, which is read out
+  const doneRef = useRef<HTMLDivElement>(null);
+  const isDone = done !== null;
+  useEffect(() => {
+    if (isDone) doneRef.current?.focus();
+  }, [isDone]);
 
   const moving = p.next != null && p.next !== p.phase;
   // One highlighted choice at most: the one the numbers point to.
@@ -130,7 +136,7 @@ export function PhaseReviewCard(p: PhaseReviewCardProps) {
 
   if (done) {
     return (
-      <div className="border border-steel/20 p-4" role="status">
+      <div ref={doneRef} tabIndex={-1} className="border border-steel/20 p-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-rust" role="status">
         <p className="font-body text-sm text-positive">{done}</p>
       </div>
     );

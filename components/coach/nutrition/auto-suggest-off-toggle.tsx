@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 
@@ -14,6 +14,14 @@ export function AutoSuggestOffToggle({ athleteId, groupId, initialState, clientF
   const [state, setState] = useState<AutoSuggestState>(initialState);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // (a11y audit Dec 5) the pressed button is replaced by the other one: focus moves to it
+  const boxRef = useRef<HTMLDivElement>(null);
+  const refocus = useRef(false);
+  useEffect(() => {
+    if (!refocus.current) return;
+    refocus.current = false;
+    boxRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+  }, [state]);
 
   async function set(next: boolean) {
     setSaving(true);
@@ -26,6 +34,7 @@ export function AutoSuggestOffToggle({ athleteId, groupId, initialState, clientF
     if (saveError || !data || data.length === 0) {
       setError("That didn't save. Nothing was changed.");
     } else {
+      refocus.current = true;
       setState(next ? "this" : "none");
       // The person may still be switched off in another group; the screen is read again to say so.
       router.refresh();
@@ -34,7 +43,7 @@ export function AutoSuggestOffToggle({ athleteId, groupId, initialState, clientF
   }
 
   return (
-    <div className="font-body text-sm text-steel" data-testid="auto-suggest-off-toggle">
+    <div ref={boxRef} className="font-body text-sm text-steel" data-testid="auto-suggest-off-toggle">
       {state === "this" && (
         <p className="flex flex-wrap items-center gap-x-2">
           <span>Automatic nutrition suggestions are off for {clientFirstName}, in all their groups. Doesn&apos;t stop suggestions you ask for yourself.</span>

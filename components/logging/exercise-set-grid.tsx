@@ -247,11 +247,10 @@ function GridCell({
 
   if (field === "rest" && coachRest != null) {
     return (
-      <div
-        className="w-full h-12 flex items-center justify-center rounded-row bg-surface-2/60 text-chalk font-body text-sm tabular-nums"
-        aria-label={`Rest after set ${setNumber}: ${formatRestSpan(coachRest, coachRestMax)}, set by your coach`}
-      >
-        {coachRestMax != null ? `${Math.round(coachRest)}-${Math.round(coachRestMax)}` : formatRest(coachRest)}
+      // (a11y audit Dec 5) an aria-label on a plain div is not read by most screen readers: the words are in an sr-only span and the short form is hidden from them
+      <div className="w-full h-12 flex items-center justify-center rounded-row bg-surface-2/60 text-chalk font-body text-sm tabular-nums">
+        <span aria-hidden="true">{coachRestMax != null ? `${Math.round(coachRest)}-${Math.round(coachRestMax)}` : formatRest(coachRest)}</span>
+        <span className="sr-only">{`Rest after set ${setNumber}: ${formatRestSpan(coachRest, coachRestMax)}, set by your coach`}</span>
       </div>
     );
   }
@@ -264,7 +263,7 @@ function GridCell({
         inputMode={isNumeric ? (field === "reps" ? "numeric" : "decimal") : undefined}
         aria-label={`${field === "weight" ? `Weight (${liftUnitLabel(unit)})` : def.label} for set ${setNumber}${
           suggestion != null && draft.trim() === "" ? `, suggested ${suggestionText ?? suggestion}` : ""
-        }`}
+        }${unsaved ? ", not saved yet" : ""}`}
         placeholder={placeholder}
         value={draft}
         disabled={readOnly}

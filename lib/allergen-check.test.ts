@@ -221,3 +221,16 @@ describe("Assistant review: a plant-based word clears only the word it sits on",
     expect(checkLines(["honey drizzle"], { dietType: "vegetarian" })).toHaveLength(0);
   });
 });
+
+// Audit Dec 5 (flaky B11): each term's matcher is now built once and kept. A kept global matcher carries a position between uses; it is reset before each one, so the same lines
+// checked again (and checked after other lines) give exactly the same hits.
+describe("kept matchers give the same answer every time", () => {
+  it("the same lines checked twice, with other lines between, find the same words", () => {
+    const lines = ["Gluten-free oats, rolled: 40 g", "Wheat tortilla with almond butter", "Chickpea pasta, gluten-free (matched: Pasta, dry)", "2 large eggs, scrambled in butter"];
+    const rules = { allergies: ["wheat or gluten", "tree nut", "dairy", "egg"] };
+    const first = checkLines(lines, rules);
+    checkLines(["Barley soup with walnut bread", "Oatmeal made from certified gluten-free oats"], rules);
+    expect(checkLines(lines, rules)).toEqual(first);
+    expect(checkLines([...lines].reverse(), rules).length).toBe(first.length);
+  });
+});

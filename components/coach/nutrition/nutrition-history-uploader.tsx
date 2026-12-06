@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { confirmDialog } from "@/components/shared/confirm-dialog";
@@ -24,6 +24,15 @@ export function NutritionHistoryUploader({ athleteId, groupId, clientName }: { a
   const router = useRouter();
   const first = clientName.trim().split(/\s+/)[0] || "this client";
   const [open, setOpen] = useState(false);
+  // (a11y audit Dec 5) opening replaces the Upload button with the panel, and Close puts it back: focus follows (the panel's heading, then the Upload button)
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const uploadRef = useRef<HTMLButtonElement>(null);
+  const toggled = useRef(false);
+  useEffect(() => {
+    if (!toggled.current) return;
+    if (open) headingRef.current?.focus();
+    else uploadRef.current?.focus();
+  }, [open]);
   const [status, setStatus] = useState<"idle" | "reviewing" | "saving" | "done" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [parsed, setParsed] = useState<Parsed | null>(null);
@@ -163,7 +172,14 @@ export function NutritionHistoryUploader({ athleteId, groupId, clientName }: { a
   if (!open) {
     return (
       <div className="mb-6">
-        <button type="button" onClick={() => setOpen(true)} className="min-h-11 inline-flex items-center font-body text-xs text-rust-ink border border-rust px-3" data-nutrition-history-upload>
+        <button
+          ref={uploadRef}
+          type="button"
+          onClick={() => {
+            toggled.current = true;
+            setOpen(true);
+          }}
+          className="min-h-11 inline-flex items-center font-body text-xs text-rust-ink border border-rust px-3" data-nutrition-history-upload>
           Upload nutrition history
         </button>
       </div>
@@ -189,8 +205,10 @@ export function NutritionHistoryUploader({ athleteId, groupId, clientName }: { a
   return (
     <div className="mb-6 max-w-2xl border border-steel/20 bg-surface/40 p-6" data-nutrition-history-panel>
       <div className="flex items-start justify-between gap-3 mb-1">
-        <h3 className="font-display uppercase text-sm tracking-wide">Upload nutrition history</h3>
-        <button type="button" onClick={() => { reset(); setOpen(false); }} className="min-h-11 -mt-3 -mr-2 px-2 font-body text-xs text-steel">
+        <h3 ref={headingRef} tabIndex={-1} className="font-display uppercase text-sm tracking-wide focus:outline-none">
+          Upload nutrition history
+        </h3>
+        <button type="button" onClick={() => { reset(); toggled.current = true; setOpen(false); }} className="min-h-11 -mt-3 -mr-2 px-2 font-body text-xs text-steel">
           Close
         </button>
       </div>
@@ -249,7 +267,11 @@ export function NutritionHistoryUploader({ athleteId, groupId, clientName }: { a
               {error}
             </p>
           )}
-          {progress && <p className="font-body text-xs text-steel mb-2">{progress}</p>}
+          {progress && (
+            <p className="font-body text-xs text-steel mb-2" role="status">
+              {progress}
+            </p>
+          )}
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={handleSave} disabled={status === "saving"} className="min-h-11 px-4 bg-rust text-graphite font-body text-sm font-medium disabled:opacity-40">
               {status === "saving" ? "Saving…" : `Save ${plural(parsed.dayCount, "day", "days")}`}
