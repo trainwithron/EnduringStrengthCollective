@@ -114,6 +114,17 @@ describe("A: five options asked, the best three shown", () => {
     expect(calls[0].retryOnTruncation).toBe(false);
   });
 
+  it("a youth plan gets the names cleaned of diet wording after the checks; an adult plan keeps them (Commander review, Dec 6)", async () => {
+    answers = [answer(["Skinny Shred Bowl 40/50/15/495", "Low-Cal Wrap 41/49/15/495"])];
+    const young = await suggestMealSlotOptions({} as never, { ...(req as object), youth: true } as never);
+    expect(young.options.map((o) => o.recipeName)).toEqual(["Bowl 40/50/15/495", "Wrap 41/49/15/495"]);
+    answers = [answer(["Skinny Shred Bowl 40/50/15/495"])];
+    const grown = await suggestMealSlotOptions({} as never, req);
+    expect(grown.options.map((o) => o.recipeName)).toEqual(["Skinny Shred Bowl 40/50/15/495"]);
+    // the per-meal AI route and the allergy rebuild both pass the mealYouthWording answer as `youth`
+    expect(src("app/api/ai/generate-meal-plan/route.ts")).toMatch(/rules,\s+youth,\s+\}\);/);
+  });
+
   it("fewer than three passing: all that pass are shown", async () => {
     answers = [answer(["Off 25/80/30/690", "Exact 40/50/15/495"])];
     const r = await suggestMealSlotOptions({} as never, req);

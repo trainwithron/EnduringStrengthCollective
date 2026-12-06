@@ -84,6 +84,7 @@ export function MealPlanGenerator({
   rulesReadable: rulesReadableProp = true,
   allergiesAsked = true,
   clientName,
+  youthWording = false,
 }: {
   athleteId: string;
   groupId: string;
@@ -102,6 +103,8 @@ export function MealPlanGenerator({
   allergiesAsked?: boolean;
   // The client's name, only so it can be kept OUT of the meals saved to the coach's library.
   clientName?: string;
+  // A youth plan (under 18, or age unknown and not confirmed 18 or older: lib/youth-block.ts mealYouthWording, read on the server): the library keeps diet wording off it.
+  youthWording?: boolean;
 }) {
   const router = useRouter();
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -207,6 +210,7 @@ export function MealPlanGenerator({
       archetype: recipeArchetype,
       extraLikes: [...typed.likes, ...favorites.split(/[,/]/).map((x) => x.trim()).filter(Boolean)],
       excludeKeys,
+      youth: youthWording,
     });
   }
 

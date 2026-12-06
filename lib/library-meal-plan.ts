@@ -122,6 +122,8 @@ export function buildSelectionContext(args: {
   extraLikes?: string[];
   variety?: string | null;
   excludeKeys?: Set<string>;
+  // A youth plan (lib/library-selection.ts SelectionContext.youth): diet wording kept off it.
+  youth?: boolean;
 }): SelectionContext {
   const v = varietySettings(args.variety !== undefined ? args.variety : args.libraryData?.variety);
   return {
@@ -135,6 +137,7 @@ export function buildSelectionContext(args: {
     coachRecipes: args.libraryData?.coachRecipes ?? [],
     excludeKeys: args.excludeKeys,
     starred: args.libraryData?.starred ?? [],
+    ...(args.youth ? { youth: true } : {}),
   };
 }
 

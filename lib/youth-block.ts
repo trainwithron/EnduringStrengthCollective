@@ -19,20 +19,36 @@ export async function athleteIsMinor(supabase: SupabaseClient, athleteId: string
 // The profile's own birthday counts too (the one date-of-birth reader, lib/client-body-profile.ts, is the intake's date, else the profile's: Dec 5 audit), so a client who gave a birthday only
 // on their profile is not planned for as an adult.
 export async function athleteIsMinorOrUnknown(supabase: SupabaseClient, athleteId: string): Promise<boolean | null> {
+  const dates = await readBirthDates(supabase, athleteId);
+  return dates === null ? null : dates.some((d) => isMinorDob(d));
+}
+
+// Every date of birth on file for the client (the intake rows the reader may see, and the profile's birthday), or null when a read failed.
+async function readBirthDates(supabase: SupabaseClient, athleteId: string): Promise<(string | null | undefined)[] | null> {
   try {
     const [intake, profile] = await Promise.all([
       supabase.from("client_intake").select("date_of_birth").eq("athlete_id", athleteId).limit(5),
       supabase.from("athlete_profile_details").select("birthday").eq("athlete_id", athleteId).limit(5),
     ]);
     if (intake.error || !Array.isArray(intake.data) || profile.error || !Array.isArray(profile.data)) return null;
-    const dates = [
-      ...(intake.data as { date_of_birth?: string | null }[]).map((r) => r?.date_of_birth),
-      ...(profile.data as { birthday?: string | null }[]).map((r) => r?.birthday),
-    ];
-    return dates.some((d) => isMinorDob(d));
+    return [...(intake.data as { date_of_birth?: string | null }[]).map((r) => r?.date_of_birth), ...(profile.data as { birthday?: string | null }[]).map((r) => r?.birthday)];
   } catch {
     return null;
   }
+}
+
+// The meal planners' WORDING rule (Ron, Dec 6): meal names cleaned of diet words and diet-wording lines skipped for a client under 18 AND for a client whose age is not known
+// and whom no coach confirmed 18 or older: the same "unknown is youth" rule as the AI program builder (ageStatusOf). A date of birth that says 18 or over, or the coach's 18+
+// tick, is an adult; any date under 18 wins over both. A coach planning their OWN food with no date on file is an adult (effectiveAgeStatus). A read of the dates that failed
+// answers null (the caller treats it as youth, or stops); a vouch that could not be read confirms nobody (youth). Wording only: calorie suggestions and targets do NOT use
+// this (Oct 14 rule: the "age unknown" note plus the coach's decision).
+export async function mealYouthWording(supabase: SupabaseClient, athleteId: string, forSelf: boolean): Promise<boolean | null> {
+  const dates = await readBirthDates(supabase, athleteId);
+  if (dates === null) return null;
+  if (dates.some((d) => isMinorDob(d))) return true;
+  const status: AgeStatus = dates.some((d) => ageStatusFromDob(d) === "adult") ? "adult" : "unknown";
+  if (effectiveAgeStatus(status, forSelf) === "adult") return false;
+  return !(await loadConfirmedAdults(supabase, [athleteId])).has(athleteId);
 }
 
 export const YOUTH_PROMPT_BLOCK =`This client is under 18. Treat the following as HARD CONSTRAINTS that override anything in the description:

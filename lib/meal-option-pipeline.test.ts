@@ -70,7 +70,8 @@ describe("how it is wired", () => {
     expect(src("lib/ai-meal-slot.ts")).toContain("const allVerified = cappedAll.filter((c) => !c.unreadable).map((c) => c.option);");
     expect(src("lib/ai-meal-slot.ts")).toContain("droppedForMacros: checked.droppedForMacros + unreadable,");
     expect(src("lib/ai-meal-slot.ts")).toContain("droppedForPreferences: safe.dropped + checked.droppedForPreferences,");
-    expect(src("lib/ai-meal-slot.ts")).toContain("options: bestOptions(checked.options, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null),");
+    expect(src("lib/ai-meal-slot.ts")).toContain("const shown = bestOptions(checked.options, target, MEAL_SLOT_SHOW, req.favoriteFoods ?? null);");
+    expect(src("lib/ai-meal-slot.ts")).toContain("options: req.youth ? shown.map((o) => youthNamed(o)) : shown,");
     expect(route).toContain("droppedForPreferences, droppedForMacros });");
     const screen = src("components/coach/desktop/meal-plan-generator.tsx");
     expect(screen).toContain("None of the suggestions fit this meal's macros and portions.");

@@ -12,7 +12,7 @@ import { callClaude, isAiConfigured, AiInputTooLargeError, AiNotConfiguredError,
 import { AiRateLimitedError } from "@/lib/ai-usage";
 import { rowToPreferences } from "@/lib/nutrition-preferences";
 import { noteAllergens, rulesFromTypedText, stricterDiet } from "@/lib/typed-restrictions";
-import { athleteIsMinorOrUnknown } from "@/lib/youth-block";
+import { mealYouthWording } from "@/lib/youth-block";
 import { isUuid } from "@/lib/meal-plan-templates";
 import { verifyMealOption } from "@/lib/meal-option-verification";
 import { loadLibraryContext } from "@/lib/library-data";
@@ -23,7 +23,7 @@ import { canRunAiAction, checkAndSpendCoachCredits } from "@/lib/coach-credits";
 import type { FoodRules } from "@/lib/allergen-check";
 import { resolvePick, usableStars } from "./pick";
 import { buildWeek, editMeal, isGateError, lockMeal, pickRecipe, rebuildWeek, recheckDraft, redoDay, redoMeal, rescaleWeek, type EngineResult, type WeekEngineDeps } from "./engine";
-import { youthNamed, youthWordingProblem } from "./check";
+import { youthFoodLinesProblem, youthNamed } from "./check";
 import { allowanceOutcome, isBigUse, needsAllowanceCheck } from "./allowance";
 import { targetsProblem } from "./days";
 import type { MealWeekProgress, MealWeekRequest, MealWeekResult, WeekBuildInput, WeekDraft, WeekOption, Weekday } from "./types";
@@ -159,10 +159,11 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
     dislikes: [...new Set([...(saved?.dislikes ?? []), ...letters(input.dislikes), ...letters(typed.dislikes ?? [])])],
     dietType,
   };
-  // Under 18 or not, read the same way and FAIL CLOSED like the food rules (Dec 4 audit, B1): any row under 18 means under 18; a read that failed stops the request.
+  // The youth wording, read the same way and FAIL CLOSED like the food rules (Dec 4 audit, B1): any row under 18 means under 18; a read that failed stops the request.
+  // No date on file and not confirmed 18 or older gets the youth wording too (Ron, Dec 6: the program builder's rule), except a coach planning their own food (an adult).
   // Read with the server's own access, now that the seat above is checked: the coach's session cannot see an intake filed in another of the client's groups (or another
   // organization's workspace), which would read as "no date on file" for a client under 18 (Dec 5 audit). Only the yes or no leaves this line.
-  const youthAnswer = await athleteIsMinorOrUnknown(service, input.athleteId);
+  const youthAnswer = await mealYouthWording(service, input.athleteId, input.athleteId === user.id);
   if (youthAnswer === null) return fail("Couldn't check this client's details, so nothing was planned. Try again in a moment.", 503);
   const youth = youthAnswer;
 
@@ -206,16 +207,16 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
     rules,
     youth,
     coachMeals,
-    // For a client under 18, the library's and the coach's meals get the same wording check as an AI meal: the name cleaned, a line with diet wording skipped.
+    // For a youth plan, the library's and the coach's meals get the same wording check as an AI meal: the name cleaned, a meal whose food lines use diet wording skipped (the cooking note is not a food line).
     library: (slot, target, exclude) => {
       const found = selectOptions(slot, target, { ...ctx, excludeKeys: exclude }, youth ? 3 : 1).options.map((m) => optionFromScaled(m) as WeekOption);
-      const m = youth ? found.find((o) => !youthWordingProblem(o.ingredients)) : found[0];
+      const m = youth ? found.find((o) => !youthFoodLinesProblem(o.ingredients)) : found[0];
       return m ? (youth ? youthNamed(m) : m) : null;
     },
     // Many of them, best first (the same selection and the same rules), for a prep week that shares its bases when the week's design failed.
     libraryPool: (slot, target, exclude) => {
       const found = selectOptions(slot, target, { ...ctx, excludeKeys: exclude }, LIBRARY_POOL_SIZE).options.map((m) => optionFromScaled(m) as WeekOption);
-      return youth ? found.filter((o) => !youthWordingProblem(o.ingredients)).map((o) => youthNamed(o)) : found;
+      return youth ? found.filter((o) => !youthFoodLinesProblem(o.ingredients)).map((o) => youthNamed(o)) : found;
     },
     pick: (key, slot, target) => {
       const r = resolvePick(key, slot, target, ctx);
