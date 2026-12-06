@@ -130,6 +130,17 @@ export async function dispatchSms(
   const normalizedPhone = normalizePhoneToE164(phoneToText);
   if (!normalizedPhone) return { sent: false, reason: "invalid_phone" };
 
+  // A coach's own phone that replied STOP is remembered in sms_suppressed_numbers like anyone's (record_sms_stop); a client's number is already checked by the consent
+  // function, the coach's own was not (Dec 5 ops audit). A read that fails stops the send.
+  if (scope === "coach_only") {
+    const { data: stopped, error: stoppedError } = await supabase
+      .from("sms_suppressed_numbers")
+      .select("phone_e164")
+      .eq("phone_e164", normalizedPhone)
+      .maybeSingle();
+    if (stoppedError || stopped) return { sent: false, reason: "opted_out" };
+  }
+
   const { data: config } = await supabase
     .from("coach_sms_config")
     .select("sms_enabled, quiet_hours_start, quiet_hours_end")
@@ -149,18 +160,24 @@ export async function dispatchSms(
     return { sent: false, reason: "quiet_hours" };
   }
 
-  // The monthly cap: past it nothing more is texted this month (clients still get in-app messages and notifications).
-  if ((await smsUsedThisMonth(supabase, params.coachId)) >= smsMonthlyCap()) return { sent: false, reason: "monthly_cap" };
+  // The monthly cap: past it nothing more is texted this month (clients still get in-app messages and notifications). A count that cannot be read counts as used up: the
+  // platform pays for texts, so a failed read must never mean "no limit" (Dec 5 ops audit; before, a failed count read as 0).
+  const month = await supabase
+    .from("sms_log")
+    .select("id", { count: "exact", head: true })
+    .eq("coach_id", params.coachId)
+    .gte("sent_at", startOfMonthUtc());
+  if (month.error || (month.count ?? 0) >= smsMonthlyCap()) return { sent: false, reason: "monthly_cap" };
 
   // A per-coach daily ceiling, so a bug or a flood of events can never run up a text bill: the platform pays for
-  // these. Adjustable with SMS_DAILY_CAP_PER_COACH (default 40 a day).
+  // these. Adjustable with SMS_DAILY_CAP_PER_COACH (default 40 a day). A count that cannot be read stops the send too.
   const dailyCap = Number(process.env.SMS_DAILY_CAP_PER_COACH) > 0 ? Number(process.env.SMS_DAILY_CAP_PER_COACH) : 40;
-  const { count: sentToday } = await supabase
+  const { count: sentToday, error: dayError } = await supabase
     .from("sms_log")
     .select("id", { count: "exact", head: true })
     .eq("coach_id", params.coachId)
     .gte("sent_at", new Date(Date.now() - 24 * 3600 * 1000).toISOString());
-  if ((sentToday ?? 0) >= dailyCap) return { sent: false, reason: "daily_cap" };
+  if (dayError || (sentToday ?? 0) >= dailyCap) return { sent: false, reason: "daily_cap" };
 
   const { error: logError } = await supabase.from("sms_log").insert({
     coach_id: params.coachId,

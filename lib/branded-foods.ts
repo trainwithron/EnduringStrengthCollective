@@ -86,6 +86,9 @@ export function brandedHitFromRow(row: BrandedRow): BrandedHit {
 export async function searchBranded(supabase: SupabaseClient, query: string, limit = 10): Promise<BrandedHit[] | null> {
   const tokens = tokenize(query);
   if (tokens.length === 0) return [];
+  // Not until a word has three letters (Dec 5 ops audit): the last word is matched as the start of a word, and a two-letter start ("ch", "co") matches 130,000 to 166,000
+  // products, which ran past the database's 8-second limit (a client's search failed that way twice on Dec 2) and kept it busy while the person was still typing.
+  if (!tokens.some((t) => t.length >= 3)) return [];
   const want = Math.min(Math.max(Math.round(limit), 1), 50);
   try {
     // Extra rows (the database gives at most 50), so after dropping repeats there are still `limit` different products.

@@ -42,15 +42,18 @@ export async function getNeedsAttentionItems(
 ): Promise<NeedsAttentionItem[]> {
   if (groupIds.length === 0) return [];
 
-  const { data: groupRows } = await supabase.from("groups").select("id, name, group_kind").in("id", groupIds);
+  // Three reads that do not depend on each other, at the same time (Dec 5 ops audit).
+  const [{ data: groupRows }, { data: prefsRow }, { data: snoozeRows }] = await Promise.all([
+    supabase.from("groups").select("id, name, group_kind").in("id", groupIds),
+    supabase
+      .from("coach_preferences")
+      .select("suggestion_mode, suggestion_lead_days, suggestion_lead_mode, suggestion_lead_weekday")
+      .eq("coach_id", coachId)
+      .maybeSingle(),
+    supabase.from("attention_snoozes").select("athlete_id, trigger_key, until_date").eq("coach_id", coachId),
+  ]);
   const groupNameById = new Map<string, string>((groupRows ?? []).map((g: any) => [g.id, g.name]));
   const oneOnOneGroupIds = new Set<string>((groupRows ?? []).filter((g: any) => g.group_kind === "one_on_one").map((g: any) => g.id as string));
-
-  const { data: prefsRow } = await supabase
-    .from("coach_preferences")
-    .select("suggestion_mode, suggestion_lead_days, suggestion_lead_mode, suggestion_lead_weekday")
-    .eq("coach_id", coachId)
-    .maybeSingle();
 
   const suggestionMode = (prefsRow?.suggestion_mode ?? "list") as "list" | "auto_add";
   const suggestionLeadDays = prefsRow?.suggestion_lead_days ?? 3;
@@ -88,7 +91,6 @@ export async function getNeedsAttentionItems(
       ).data
     : withMacrosSwitch.data;
   // "Not now": items the coach put off for a week stay hidden until that day passes (and come back only if they are still true).
-  const { data: snoozeRows } = await supabase.from("attention_snoozes").select("athlete_id, trigger_key, until_date").eq("coach_id", coachId);
   const snoozed = (athleteId: string, triggerKey: string) =>
     (snoozeRows ?? []).some((r: any) => r.athlete_id === athleteId && r.trigger_key === triggerKey && isSnoozed(r.until_date as string, new Date()));
 
@@ -126,15 +128,15 @@ export async function getNeedsAttentionItems(
     macrosOff: a.coach_sets_macros === false,
   }));
 
-  const athleteInfos: AthleteProgramInfo[] = [];
-
-  for (const groupId of groupIds) {
+  // Each space's active program and its workouts are read ten spaces at a time (Dec 5 ops audit: one space after another was two waits per space, and a coach can have
+  // hundreds of spaces, so not all at once either); the order of the list is the spaces' own order, as before.
+  const oneGroup = async (groupId: string): Promise<AthleteProgramInfo[]> => {
     // In a one-on-one space only a program made for the client counts; a no-client program there is the coach's template.
     let programQuery = supabase.from("programs").select("id, start_date, training_days").eq("group_id", groupId).eq("is_active", true).eq("org_program", false);
     if (oneOnOneGroupIds.has(groupId)) programQuery = programQuery.not("athlete_id", "is", null);
     const { data: activeProgram } = await programQuery.order("created_at", { ascending: false }).limit(1).maybeSingle();
 
-    if (!activeProgram?.start_date || !activeProgram.training_days?.length) continue;
+    if (!activeProgram?.start_date || !activeProgram.training_days?.length) return [];
 
     const { data: workoutRows } = await supabase
       .from("workouts")
@@ -143,7 +145,7 @@ export async function getNeedsAttentionItems(
       .order("week_number", { ascending: true })
       .order("day_index", { ascending: true });
 
-    if (!workoutRows || workoutRows.length === 0) continue;
+    if (!workoutRows || workoutRows.length === 0) return [];
 
     const scheduleMap = computeScheduledDates(
       activeProgram.start_date,
@@ -151,12 +153,14 @@ export async function getNeedsAttentionItems(
       workoutRows.map((w: any) => ({ id: w.id, scheduledDate: w.scheduled_date }))
     );
     const dates = Array.from(scheduleMap.values());
-    if (dates.length === 0) continue;
+    if (dates.length === 0) return [];
     const programEndDate = new Date(Math.max(...dates.map((d) => d.getTime())));
 
-    for (const a of allAthletes.filter((a) => a.groupId === groupId)) {
-      athleteInfos.push({ ...a, programEndDate });
-    }
+    return allAthletes.filter((a) => a.groupId === groupId).map((a) => ({ ...a, programEndDate }));
+  };
+  const athleteInfos: AthleteProgramInfo[] = [];
+  for (let i = 0; i < groupIds.length; i += 10) {
+    for (const infos of await Promise.all(groupIds.slice(i, i + 10).map(oneGroup))) athleteInfos.push(...infos);
   }
 
   const rawSuggestions = computeProgramEndingSuggestions(athleteInfos, today, reminderRule);
