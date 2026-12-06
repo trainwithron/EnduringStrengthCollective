@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { IngredientLine } from "@/components/shared/ingredient-line";
 import { choicesFeaturedFirst, type MealEntryPayload, type MealRecipeChoice } from "@/lib/meal-plan-assignment";
 import { MEAL_STATE_WORD, caloriesProteinLine, optionMacros, plainMacroLine, splitRecipeLines, type MealState } from "@/lib/client-meal-view";
@@ -63,6 +63,16 @@ export function PlanMealCard({
   // Unique on the page (a training-day and a rest-day menu can share a meal id).
   const bodyId = `meal-body-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
+  // (a11y audit Dec 5) Logging a meal from its actions (part, skipped, something else) takes those buttons away, and the check is off while it saves: when focus was lost that
+  // way it goes to the meal's check, which now says what was logged (and undoes it).
+  const checkRef = useRef<HTMLButtonElement>(null);
+  const wasLogged = useRef(logged);
+  useEffect(() => {
+    if (wasLogged.current === logged) return;
+    wasLogged.current = logged;
+    if (!document.activeElement || document.activeElement === document.body) checkRef.current?.focus();
+  }, [logged]);
+
   return (
     <article className="bg-surface rounded-card border border-steel/20" data-plan-meal={meal.mealId}>
       <div className="flex items-start gap-3 p-4">
@@ -87,6 +97,7 @@ export function PlanMealCard({
         </button>
         {interactive && !emptied && (
           <button
+            ref={checkRef}
             type="button"
             onClick={() => (logged ? onUndo?.() : onCheck?.(choice))}
             disabled={busy}

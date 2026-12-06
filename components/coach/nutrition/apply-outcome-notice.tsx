@@ -79,7 +79,11 @@ export function ApplyOutcomeNotice({
           )}
         </div>
       )}
-      {done && <p className="font-body text-xs text-positive">{done}</p>}
+      {done && (
+        <p className="font-body text-xs text-positive" role="status">
+          {done}
+        </p>
+      )}
       {error && (
         <p className="font-body text-xs text-rust-ink" role="alert">
           {error}

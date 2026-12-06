@@ -74,6 +74,14 @@ export function ClientMealPlan({
     if (!trainingDayType) setAskedType(readDayType(athleteId, logDate));
   }, [athleteId, logDate, trainingDayType]);
   const dayType = trainingDayType ?? askedType;
+  // (a11y audit Dec 5) answering "training day or rest day?" takes the question and its buttons away: focus goes to the day's chip that replaces them
+  const chipRef = useRef<HTMLButtonElement>(null);
+  const answered = useRef(false);
+  useEffect(() => {
+    if (!answered.current) return;
+    answered.current = false;
+    chipRef.current?.focus();
+  }, [askedType]);
   const { buckets, carbCycling, choose } = bucketsForDay(meals, dayType);
   const dayMeals = mealsForDay(meals, buckets);
   // The meals there is something to eat in: a meal the coach is updating (every option hidden by the client's food rules) has no numbers and is not counted.
@@ -150,6 +158,7 @@ export function ClientMealPlan({
       ) : (
         // The client picked the kind of day themself: a tap switches it (a mis-tap is never stuck).
         <button
+          ref={chipRef}
           type="button"
           onClick={() => {
             const other: DayType = dayType === "train" ? "rest" : "train";
@@ -173,6 +182,7 @@ export function ClientMealPlan({
                 key={t}
                 type="button"
                 onClick={() => {
+                  answered.current = true;
                   setAskedType(t);
                   writeDayType(athleteId, logDate, t);
                 }}

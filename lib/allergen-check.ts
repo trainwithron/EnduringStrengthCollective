@@ -162,16 +162,37 @@ export function normalizeText(text: string): string {
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // A whole-word, plural-aware matcher for one term over text already run through normalizeText (spaces on both ends).
+// Each term's matcher is built once and kept (a week build checks thousands of lines against hundreds of terms, and building the regex every time was most of its cost).
+// The plain one has no "g" flag, so exec keeps no state between calls; the global one is reset before each use.
+const TERM_RE = new Map<string, RegExp>();
+const TERM_RE_G = new Map<string, RegExp>();
 function termRegex(term: string): RegExp {
-  const t = normalizeText(term).trim();
-  const body = t.endsWith("y") && t.length > 2 ? `${escapeRe(t.slice(0, -1))}(?:y|ies)` : `${escapeRe(t)}(?:s|es)?`;
-  return new RegExp(`(?<![a-z0-9])${body}(?![a-z0-9])`);
+  let re = TERM_RE.get(term);
+  if (!re) {
+    const t = normalizeText(term).trim();
+    const body = t.endsWith("y") && t.length > 2 ? `${escapeRe(t.slice(0, -1))}(?:y|ies)` : `${escapeRe(t)}(?:s|es)?`;
+    re = new RegExp(`(?<![a-z0-9])${body}(?![a-z0-9])`);
+    // (typed dislikes add terms of their own; a long-running server keeps the cache bounded)
+    if (TERM_RE.size > 5000) TERM_RE.clear();
+    TERM_RE.set(term, re);
+  }
+  return re;
+}
+function termRegexGlobal(term: string): RegExp {
+  let re = TERM_RE_G.get(term);
+  if (!re) {
+    re = new RegExp(termRegex(term).source, "g");
+    if (TERM_RE_G.size > 5000) TERM_RE_G.clear();
+    TERM_RE_G.set(term, re);
+  }
+  re.lastIndex = 0;
+  return re;
 }
 
 // Removes the safe phrases from already-normalized text, plural-aware like the terms ("chia egg" also removes "chia eggs").
 function stripPhrases(normalized: string, phrases: string[]): string {
   let out = normalized;
-  for (const p of phrases) out = out.replace(new RegExp(termRegex(p).source, "g"), " ");
+  for (const p of phrases) out = out.replace(termRegexGlobal(p), " ");
   return out;
 }
 
@@ -363,7 +384,7 @@ function foodParts(own: string): FoodPart[] {
 function partHits(text: string, terms: string[]): { start: number; end: number; word: string; term: string }[] {
   const all: { start: number; end: number; word: string; term: string }[] = [];
   for (const term of terms) {
-    const re = new RegExp(termRegex(term).source, "g");
+    const re = termRegexGlobal(term);
     for (let m = re.exec(text); m; m = re.exec(text)) all.push({ start: m.index, end: m.index + m[0].length, word: m[0].trim(), term });
   }
   all.sort((a, b) => a.start - b.start || b.end - a.end);
@@ -573,7 +594,7 @@ function matchedForGluten(matched: string, covered: string[]): string {
   // (gf-simple, Dec 1, block-only) a record that names a wheat bread or a wheat noodle is that bread or noodle: the line's label covers none of its words ("Gluten-free naan
   // (matched: Naan)", "Gluten-free noodles (matched: Noodles, egg)" and "(matched: Noodles, japanese, udon)" are read in full)
   if (NAMED_WHEAT_RECORD.test(text)) return text.replace(/ cereals? /g, " ").replace(/\s+/g, " ");
-  for (const w of covered) text = text.replace(new RegExp(termRegex(w).source, "g"), " ").replace(new RegExp(termRegex(w.replace(/s$/, "")).source, "g"), " ");
+  for (const w of covered) text = text.replace(termRegexGlobal(w), " ").replace(termRegexGlobal(w.replace(/s$/, "")), " ");
   // crumbs are the same food however the record names them: labelled breadcrumbs / panko matched to a PLAIN crumb record ("Bread, crumbs, dry, grated, plain"). A seasoned,
   // white-bread, stuffing or crouton record is read in full, and so is any record for a crumble or crumb topping.
   const crumbRecord = / (?:crumbs?|breadcrumbs?|panko) /.test(text) && text.trim().split(" ").every((w) => PLAIN_CRUMB_MATCH.has(w));

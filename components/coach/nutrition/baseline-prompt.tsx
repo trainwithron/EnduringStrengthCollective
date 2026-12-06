@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { PHASE_LABELS } from "@/lib/phase-plan";
@@ -33,6 +33,12 @@ export function BaselinePrompt({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState(!hasStanding);
+  // (a11y audit Dec 5) the button pressed to open it is replaced by the panel: focus goes to the panel's heading
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const openedByTap = useRef(false);
+  useEffect(() => {
+    if (open && openedByTap.current) headingRef.current?.focus();
+  }, [open]);
   if (hasPendingBaseline) return null;
 
   async function create() {
@@ -48,7 +54,14 @@ export function BaselinePrompt({
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className="font-body text-xs text-rust-ink">
+      <button
+        type="button"
+        onClick={() => {
+          openedByTap.current = true;
+          setOpen(true);
+        }}
+        className="min-h-11 sm:min-h-0 font-body text-xs text-rust-ink"
+      >
         Suggest a starting target from {clientName}&apos;s numbers
       </button>
     );
@@ -56,7 +69,9 @@ export function BaselinePrompt({
 
   return (
     <div className="border border-steel/20 p-4 space-y-2">
-      <h3 className="font-display font-bold text-sm uppercase tracking-wide text-steel">Starting target</h3>
+      <h3 ref={headingRef} tabIndex={-1} className="font-display font-bold text-sm uppercase tracking-wide text-steel focus:outline-none">
+        Starting target
+      </h3>
       {outcome.ok ? (
         <>
           <p className="font-body text-sm text-chalk [font-variant-numeric:tabular-nums]">
@@ -69,7 +84,7 @@ export function BaselinePrompt({
               {error}
             </p>
           )}
-          <button type="button" onClick={create} disabled={busy} className="h-9 px-4 bg-rust text-graphite font-body text-sm font-medium disabled:opacity-40">
+          <button type="button" onClick={create} disabled={busy} className="h-11 sm:h-9 px-4 bg-rust text-graphite font-body text-sm font-medium disabled:opacity-40">
             {busy ? "Making it…" : "Make this a suggestion to review"}
           </button>
         </>

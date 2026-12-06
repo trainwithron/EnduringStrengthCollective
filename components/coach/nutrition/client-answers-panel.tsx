@@ -1,7 +1,7 @@
 "use client";
 
 import { confirmDialog } from "@/components/shared/confirm-dialog";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { moreVariety, type RecalcAnswer } from "@/lib/recalc-prompt";
@@ -37,6 +37,7 @@ export function ClientAnswersPanel({
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [currentVariety, setCurrentVariety] = useState(variety);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const open = answers.filter((a) => a.status === "new");
   const handled = answers.filter((a) => a.status === "handled");
   const wantsVariety = open.some((a) => a.boring);
@@ -61,6 +62,8 @@ export function ClientAnswersPanel({
       setError("Couldn't mark that handled. Check your connection and try again.");
       return;
     }
+    // (a11y audit Dec 5) the answer and its button leave the list: focus goes to the panel's heading, not the top of the page
+    headingRef.current?.focus();
     router.refresh();
   }
 
@@ -113,7 +116,9 @@ export function ClientAnswersPanel({
   return (
     <div className="border border-rust/40 p-4 space-y-4" role="region" aria-label={`${clientName}'s answers about their meal plan`}>
       <div>
-        <h3 className="font-display uppercase text-sm tracking-wide">Client answers</h3>
+        <h3 ref={headingRef} tabIndex={-1} className="font-display uppercase text-sm tracking-wide focus:outline-none">
+          Client answers
+        </h3>
         <p className="font-body text-xs text-steel mt-1 max-w-[70ch]">
           After a new target, {clientName} was asked whether they are happy with their meal plan.{open.length === 0 ? " Everything they sent has been handled." : ""}
         </p>
@@ -128,7 +133,7 @@ export function ClientAnswersPanel({
           {a.changeText && <p className="font-body text-sm text-chalk">&ldquo;{a.changeText}&rdquo;</p>}
           {a.requestsText && <p className="font-body text-sm text-chalk">&ldquo;{a.requestsText}&rdquo;</p>}
           {a.boring && <p className="font-body text-xs text-amber-400">Says the plan is getting boring.</p>}
-          <button type="button" onClick={() => markHandled(a.id)} disabled={busy !== null} className="h-10 px-4 border border-steel/40 text-chalk font-body text-sm disabled:opacity-40">
+          <button type="button" onClick={() => markHandled(a.id)} disabled={busy !== null} className="h-11 sm:h-10 px-4 border border-steel/40 text-chalk font-body text-sm disabled:opacity-40">
             {busy === a.id ? "Saving…" : "Mark handled"}
           </button>
         </div>

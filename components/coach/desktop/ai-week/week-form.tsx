@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ALLERGY_LABELS, DIET_LABELS } from "@/lib/nutrition-preferences";
 import { DIET_TYPES, type DietType } from "@/lib/meal-templates/types";
 import { WEEKDAY_SHORT, type WeekBases, type WeekStyle, type WeekTargets, type Weekday } from "@/lib/meal-week/types";
@@ -87,6 +87,24 @@ export function WeekForm({
   }
   const dismiss = (group: string) => set("dismissedMentions", withDismissed(v.dismissedMentions, group, v.notes));
 
+  // (a11y audit Dec 5) Controls that take themselves away when pressed hand focus on: an answered note question goes back to the note, and switching who picks the base foods
+  // goes to what replaced the button.
+  const notesRef = useRef<HTMLTextAreaElement>(null);
+  const proteinsRef = useRef<HTMLInputElement>(null);
+  const chooseBasesRef = useRef<HTMLButtonElement>(null);
+  const basesToggled = useRef(false);
+  useEffect(() => {
+    if (!basesToggled.current) return;
+    basesToggled.current = false;
+    (basesMine ? proteinsRef.current : chooseBasesRef.current)?.focus();
+  }, [basesMine]);
+  const pendingCount = pending.length;
+  const lastPending = useRef(pendingCount);
+  useEffect(() => {
+    if (pendingCount < lastPending.current && (!document.activeElement || document.activeElement === document.body)) notesRef.current?.focus();
+    lastPending.current = pendingCount;
+  }, [pendingCount]);
+
   const list = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 4);
   const basesValid = !basesMine || (list(proteinsText).length > 0 && list(carbsText).length > 0);
   const cycling = cyclingOn(v);
@@ -103,7 +121,7 @@ export function WeekForm({
   return (
     <div className="space-y-5" data-ai-week-form>
       <header className="flex flex-wrap items-end justify-between gap-3">
-        <h3 className="font-display font-bold text-3xl uppercase tracking-wide leading-none text-chalk">Build a meal plan</h3>
+        <h3 tabIndex={-1} className="font-display font-bold text-3xl uppercase tracking-wide leading-none text-chalk focus:outline-none">Build a meal plan</h3>
         <span className="font-body text-sm text-steel">Week of {dayLabel(weekStart)}</span>
       </header>
 
@@ -167,6 +185,7 @@ export function WeekForm({
           <label className="flex flex-col gap-1.5 font-body text-sm text-steel">
             Anything else for the AI
             <textarea
+              ref={notesRef}
               rows={3}
               maxLength={500}
               value={v.notes}
@@ -297,20 +316,33 @@ export function WeekForm({
               <div className="flex flex-col gap-2.5">
                 <label className="flex flex-col gap-1.5 font-body text-sm text-steel">
                   Proteins (up to 2, comma between)
-                  <input value={proteinsText} onChange={(e) => setProteinsText(e.target.value)} placeholder="Chicken breast, lean ground turkey" className="min-h-11 rounded-token-md border border-steel/60 bg-surface-2 text-chalk font-body text-[15px] px-3" />
+                  <input ref={proteinsRef} value={proteinsText} onChange={(e) => setProteinsText(e.target.value)} placeholder="Chicken breast, lean ground turkey" className="min-h-11 rounded-token-md border border-steel/60 bg-surface-2 text-chalk font-body text-[15px] px-3" />
                 </label>
                 <label className="flex flex-col gap-1.5 font-body text-sm text-steel">
                   Carbs (up to 2, comma between)
                   <input value={carbsText} onChange={(e) => setCarbsText(e.target.value)} placeholder="White rice, potatoes" className="min-h-11 rounded-token-md border border-steel/60 bg-surface-2 text-chalk font-body text-[15px] px-3" />
                 </label>
-                <button type="button" onClick={() => setBasesMine(false)} className="self-start min-h-11 font-body text-sm font-medium text-rust-ink">
+                <button
+                  type="button"
+                  onClick={() => {
+                    basesToggled.current = true;
+                    setBasesMine(false);
+                  }}
+                  className="self-start min-h-11 font-body text-sm font-medium text-rust-ink">
                   Let the AI pick them
                 </button>
               </div>
             ) : (
               <>
                 <span className="font-body text-[15px] text-chalk">Let the AI pick from what {firstName} likes</span>
-                <button type="button" onClick={() => setBasesMine(true)} className="self-start min-h-11 font-body text-sm font-medium text-rust-ink">
+                <button
+                  ref={chooseBasesRef}
+                  type="button"
+                  onClick={() => {
+                    basesToggled.current = true;
+                    setBasesMine(true);
+                  }}
+                  className="self-start min-h-11 font-body text-sm font-medium text-rust-ink">
                   Choose them myself
                 </button>
               </>
@@ -351,11 +383,23 @@ function ChipList({
   const [adding, setAdding] = useState(false);
   const [text, setText] = useState("");
   const labelId = useId();
+  // (a11y audit Dec 5) the add box and a removed chip's × take focus with them: it goes to "+ Add"
+  const addRef = useRef<HTMLButtonElement>(null);
+  const backToAdd = useRef(false);
+  useEffect(() => {
+    if (!backToAdd.current || adding) return;
+    backToAdd.current = false;
+    addRef.current?.focus();
+  });
+  function close() {
+    backToAdd.current = true;
+    setAdding(false);
+  }
   function add() {
     const t = text.trim().slice(0, 60);
     if (t && !items.some((i) => i.toLowerCase() === t.toLowerCase()) && items.length < 40) onChange([...items, t]);
     setText("");
-    setAdding(false);
+    close();
   }
   return (
     <div className="flex flex-col gap-2">
@@ -374,7 +418,13 @@ function ChipList({
         {items.map((i) => (
           <li key={`i-${i}`} className="min-h-11 inline-flex items-center gap-1 pl-3 rounded-token-pill bg-surface-2 font-body text-sm text-chalk">
             {i}
-            <button type="button" onClick={() => onChange(items.filter((x) => x !== i))} aria-label={`Remove ${i}`} className="min-w-11 min-h-11 inline-flex items-center justify-center text-steel">
+            <button
+              type="button"
+              onClick={() => {
+                backToAdd.current = true;
+                onChange(items.filter((x) => x !== i));
+              }}
+              aria-label={`Remove ${i}`} className="min-w-11 min-h-11 inline-flex items-center justify-center text-steel">
               ×
             </button>
           </li>
@@ -392,14 +442,14 @@ function ChipList({
                   if (e.key === "Enter") {
                     e.preventDefault();
                     add();
-                  } else if (e.key === "Escape") setAdding(false);
+                  } else if (e.key === "Escape") close();
                 }}
                 className="min-h-11 w-44 rounded-token-pill border border-steel/60 bg-surface-2 text-chalk font-body text-sm px-3"
               />
               <button type="button" onClick={add} className="min-h-11 px-3 rounded-token-pill bg-rust text-graphite font-body text-sm font-semibold">Add</button>
             </span>
           ) : (
-            <button type="button" onClick={() => setAdding(true)} aria-label={addLabel} className="min-h-11 px-3 rounded-token-pill border border-dashed border-steel/60 font-body text-sm font-medium text-chalk">
+            <button ref={addRef} type="button" onClick={() => setAdding(true)} aria-label={addLabel} className="min-h-11 px-3 rounded-token-pill border border-dashed border-steel/60 font-body text-sm font-medium text-chalk">
               + Add
             </button>
           )}

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { createBrowserClient } from "@/lib/supabase/client";
+import { useDialogA11y } from "@/lib/use-dialog-a11y";
 import { loadAssignableClients, type AssignClient } from "@/lib/assign-clients";
 import { assignProgramToClient, duplicateProgram, isImportRefusal } from "@/lib/program-duplication";
 import { localDateKey } from "@/lib/timezone";
@@ -58,6 +59,8 @@ export function UseTemplatePanel({
   const [aiFlags, setAiFlags] = useState<string[]>([]);
   // "Like Rob": the client the AI should look at as a reference for this request.
   const [referenceId, setReferenceId] = useState<string | null>(null);
+  // (a11y audit Dec 5) a real dialog: focus moves in, Tab stays inside, Escape closes (not while a program is being made or picked), focus goes back to what opened it
+  const dialogRef = useDialogA11y(true, onClose, undefined, { guard: () => (busy || picking ? "block" : "close") });
 
   useEffect(() => {
     const supabase = createBrowserClient();
@@ -245,7 +248,7 @@ export function UseTemplatePanel({
   return createPortal(
     // data-spot-keep-open: a tap on this backdrop closes the template, not Spotlight behind it (audit P10)
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60" onClick={onClose} data-spot-keep-open>
-      <div role="dialog" aria-label="Use this template" className="w-full sm:max-w-xl bg-graphite border-t sm:border border-steel/30 p-5 max-h-[90dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Use this template" className="w-full sm:max-w-xl bg-graphite border-t sm:border border-steel/30 p-5 max-h-[90dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between gap-3">
           <h2 className="font-display font-bold uppercase text-lg leading-none">Use this template</h2>
           <button type="button" onClick={onClose} className="min-h-11 px-2 font-body text-xs text-steel uppercase tracking-wide">
@@ -259,7 +262,7 @@ export function UseTemplatePanel({
             {done}
           </p>
         ) : slots === null ? (
-          <p className="font-body text-sm text-steel mt-4">One moment…</p>
+          <p className="font-body text-sm text-steel mt-4" role="status">One moment…</p>
         ) : (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">

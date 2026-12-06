@@ -107,14 +107,43 @@ export function WeekReview({
   const [templateOpen, setTemplateOpen] = useState(false);
   const [templateName, setTemplateName] = useState(defaultTemplateName);
 
+  // (a11y audit Dec 5) The bases and template forms close when they are sent or cancelled, taking the focused button with them: focus goes back to the button that opens each.
+  const basesButtonRef = useRef<HTMLButtonElement>(null);
+  const templateButtonRef = useRef<HTMLButtonElement>(null);
+  const formWasOpen = useRef({ bases: false, template: false });
+  // (While the change those forms sent runs, that button is disabled and cannot take focus: the week's heading takes it.)
+  const focusBack = (button: HTMLButtonElement | null) => {
+    if (button && !button.disabled) button.focus();
+    else rootRef.current?.querySelector<HTMLElement>("h3")?.focus();
+  };
+  useEffect(() => {
+    if (formWasOpen.current.bases && !basesOpen) focusBack(basesButtonRef.current);
+    if (formWasOpen.current.template && !templateOpen) focusBack(templateButtonRef.current);
+    formWasOpen.current = { bases: basesOpen, template: templateOpen };
+  }, [basesOpen, templateOpen]);
+
+  // (a11y audit Dec 5) A change to a meal or a day only changed a button's words and the grid: a screen reader is told when it starts and when it is done (errors are alerts already).
+  const [doneNote, setDoneNote] = useState("");
+  const lastBusy = useRef<string | null>(null);
+  const busyNow = panelBusy ?? (weekBusy?.startsWith("day:") ? weekBusy : null);
+  useEffect(() => {
+    const was = lastBusy.current;
+    lastBusy.current = busyNow;
+    if (busyNow) setDoneNote("");
+    // (a lock says so in the panel itself)
+    else if (was && was !== "lock" && !panelError && !weekError) setDoneNote(was.startsWith("day:") ? "The day was redone. Its meals and totals are updated." : "The meal was updated.");
+  }, [busyNow, panelError, weekError]);
+  const busyDay = busyNow?.startsWith("day:") ? grid.days.find((d) => `day:${d.weekday}` === busyNow)?.label : null;
+  const liveNote = busyNow ? (busyDay ? `Redoing ${busyDay}…` : panelBusy === "lock" ? "" : "Changing the meal…") : doneNote;
+
   return (
     <div ref={rootRef} className="space-y-[18px]" data-ai-week-review>
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <button type="button" onClick={onBack} disabled={busyAny} className="self-start min-h-11 font-body text-[13px] text-steel disabled:opacity-40">
-            ‹ Back to the form
+            <span aria-hidden="true">‹ </span>Back to the form
           </button>
-          <h3 className="font-display font-bold text-3xl uppercase tracking-wide leading-none text-chalk">
+          <h3 tabIndex={-1} className="focus:outline-none font-display font-bold text-3xl uppercase tracking-wide leading-none text-chalk">
             {firstName}&apos;s week · {styleLabel}
           </h3>
         </div>
@@ -137,6 +166,9 @@ export function WeekReview({
           {weekError}
         </p>
       )}
+      <p role="status" className="sr-only" data-ai-week-live>
+        {liveNote}
+      </p>
       {draft.notes.length > 0 && (
         <ul className="font-body text-sm text-steel space-y-1" aria-label="Notes on this week">
           {draft.notes.map((n, i) => (
@@ -171,7 +203,7 @@ export function WeekReview({
         {/* a variety week cooks nothing ahead: no cook days and no bases to change (Dec 4 audit, M5) */}
         {isPrep && (
         <>
-        <button type="button" onClick={() => setBasesOpen((o) => !o)} disabled={busyAny} aria-expanded={basesOpen} className="min-h-11 px-3 rounded-token-md border border-steel/30 font-body text-sm font-medium text-chalk disabled:opacity-40">
+        <button ref={basesButtonRef} type="button" onClick={() => setBasesOpen((o) => !o)} disabled={busyAny} aria-expanded={basesOpen} className="min-h-11 px-3 rounded-token-md border border-steel/30 font-body text-sm font-medium text-chalk disabled:opacity-40">
           Change bases
         </button>
         {basesOpen && (
@@ -294,9 +326,11 @@ export function WeekReview({
                       {d.totals.proteinG} g {d.onTarget ? "✓" : "· off target"}
                     </span>
                     {/* the day's carbs and fat, from the same totals (W2) */}
-                    <span className="block text-steel" data-day-carbs-fat aria-label={`${d.totals.carbsG} grams carbs, ${d.totals.fatG} grams fat`}>
+                    {/* (a11y audit Dec 5) an aria-label on a plain span is not read by most screen readers: the short form is hidden from them and the words are given instead */}
+                    <span className="block text-steel" data-day-carbs-fat aria-hidden="true">
                       {d.totals.carbsG} C · {d.totals.fatG} F
                     </span>
+                    <span className="sr-only">{`${d.totals.carbsG} grams carbs, ${d.totals.fatG} grams fat`}</span>
                   </td>
                 ))}
               </tr>
@@ -380,7 +414,7 @@ export function WeekReview({
             <span className="text-steel flex-1 min-w-[240px]">
               &ldquo;{templateName}&rdquo;. Assign it to any client and it rescales to their own targets, then runs the same checks for their allergies.
             </span>
-            <button type="button" onClick={() => setTemplateOpen(true)} disabled={busyAny} className="min-h-11 px-3 font-body text-sm font-medium text-rust-ink disabled:opacity-40">
+            <button ref={templateButtonRef} type="button" onClick={() => setTemplateOpen(true)} disabled={busyAny} className="min-h-11 px-3 font-body text-sm font-medium text-rust-ink disabled:opacity-40">
               Name and save
             </button>
           </>

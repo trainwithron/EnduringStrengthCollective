@@ -92,7 +92,7 @@ export function BodyProfileEditor({
     <div className="border border-steel/20 p-4 space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-display font-bold text-sm uppercase tracking-wide text-steel">About {clientName}</h3>
-        <button type="button" onClick={() => setOpen((o) => !o)} className="font-body text-xs text-rust-ink">
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="min-h-11 sm:min-h-0 font-body text-xs text-rust-ink">
           {open ? "Close" : "Edit"}
         </button>
       </div>
@@ -157,8 +157,12 @@ export function BodyProfileEditor({
               {error}
             </p>
           )}
-          {message && <p className="font-body text-xs text-positive">{message}</p>}
-          <button type="button" onClick={save} disabled={busy} className="h-9 px-4 bg-rust text-graphite font-body text-sm font-medium disabled:opacity-40">
+          {message && (
+            <p className="font-body text-xs text-positive" role="status">
+              {message}
+            </p>
+          )}
+          <button type="button" onClick={save} disabled={busy} className="h-11 sm:h-9 px-4 bg-rust text-graphite font-body text-sm font-medium disabled:opacity-40">
             {busy ? "Saving…" : "Save"}
           </button>
         </div>

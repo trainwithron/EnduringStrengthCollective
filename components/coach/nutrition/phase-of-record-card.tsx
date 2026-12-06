@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { addDaysToKey } from "@/lib/date-key";
@@ -38,6 +38,13 @@ export function PhaseOfRecordCard({
   const [next, setNext] = useState<NutritionPhase | "">(plan?.plannedNextPhase ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // (a11y audit Dec 5) Save and Cancel close the form they sit in: focus goes back to the Change button, not to the top of the page
+  const changeRef = useRef<HTMLButtonElement>(null);
+  const wasEditing = useRef(false);
+  useEffect(() => {
+    if (wasEditing.current && !editing) changeRef.current?.focus();
+    wasEditing.current = editing;
+  }, [editing]);
 
   async function save() {
     setError(null);
@@ -58,7 +65,7 @@ export function PhaseOfRecordCard({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-display font-bold text-sm uppercase tracking-wide text-steel">Phase</h3>
         {!editing && (
-          <button type="button" onClick={() => setEditing(true)} className="font-body text-xs text-rust-ink">
+          <button ref={changeRef} type="button" onClick={() => setEditing(true)} className="min-h-11 sm:min-h-0 font-body text-xs text-rust-ink">
             {current ? "Change" : "Set a phase"}
           </button>
         )}
@@ -97,7 +104,7 @@ export function PhaseOfRecordCard({
           <div className="flex flex-wrap gap-4">
             <label className="font-body text-xs text-steel">
               Phase
-              <select value={phase} onChange={(e) => setPhase(e.target.value as NutritionPhase)} className={`${selectClass} block mt-1`}>
+              <select autoFocus value={phase} onChange={(e) => setPhase(e.target.value as NutritionPhase)} className={`${selectClass} block mt-1`}>
                 {PHASES.map((p) => (
                   <option key={p} value={p}>
                     {PHASE_LABELS[p]}
@@ -123,9 +130,9 @@ export function PhaseOfRecordCard({
               <input type="date" value={reviewOn} min={todayKey} onChange={(e) => setReviewOn(e.target.value)} className={`${selectClass} block mt-1`} />
             </label>
             <div className="flex flex-wrap gap-3 mt-1 font-body text-xs text-rust-ink">
-              <button type="button" onClick={() => setReviewOn(addDaysToKey(todayKey, 7))}>In 1 week</button>
-              <button type="button" onClick={() => setReviewOn(suggestedReviewDate(todayKey))}>In 2 weeks</button>
-              <button type="button" onClick={() => setReviewOn("")} className="text-steel">No review</button>
+              <button type="button" onClick={() => setReviewOn(addDaysToKey(todayKey, 7))} className="min-h-11 sm:min-h-0">In 1 week</button>
+              <button type="button" onClick={() => setReviewOn(suggestedReviewDate(todayKey))} className="min-h-11 sm:min-h-0">In 2 weeks</button>
+              <button type="button" onClick={() => setReviewOn("")} className="min-h-11 sm:min-h-0 text-steel">No review</button>
             </div>
           </div>
           {phase !== (plan?.phase ?? phase) && (
@@ -137,10 +144,10 @@ export function PhaseOfRecordCard({
             </p>
           )}
           <div className="flex gap-3">
-            <button type="button" onClick={save} disabled={busy} className="h-9 px-4 bg-rust text-graphite font-body text-sm font-medium disabled:opacity-40">
+            <button type="button" onClick={save} disabled={busy} className="h-11 sm:h-9 px-4 bg-rust text-graphite font-body text-sm font-medium disabled:opacity-40">
               {busy ? "Saving…" : "Save"}
             </button>
-            <button type="button" onClick={() => setEditing(false)} disabled={busy} className="font-body text-sm text-steel">
+            <button type="button" onClick={() => setEditing(false)} disabled={busy} className="min-h-11 sm:min-h-0 font-body text-sm text-steel">
               Cancel
             </button>
           </div>

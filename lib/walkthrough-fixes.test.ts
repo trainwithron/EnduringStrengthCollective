@@ -49,7 +49,9 @@ describe("W2: each day's carbs and fat show under its total", () => {
     const shown = [...html.matchAll(/data-day-carbs-fat="true"[^>]*>([^<]*)</g)].map((m) => m[1]);
     expect(shown).toEqual(draft.days.map((d) => `${d.totals.carbsG} C · ${d.totals.fatG} F`));
     expect(shown.length).toBe(7);
-    expect(html).toContain(`aria-label="${draft.days[0].totals.carbsG} grams carbs, ${draft.days[0].totals.fatG} grams fat"`);
+    // (a11y audit Dec 5) read out as words from an sr-only span (an aria-label on a plain span is not read), the short form hidden from screen readers
+    expect(html).toContain(`<span class="sr-only">${draft.days[0].totals.carbsG} grams carbs, ${draft.days[0].totals.fatG} grams fat</span>`);
+    expect(html).toMatch(/data-day-carbs-fat="true" aria-hidden="true"/);
     expect(html).toContain("carbs (C) and fat (F) under each day");
   });
 });

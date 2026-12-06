@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { IngredientLine } from "@/components/shared/ingredient-line";
 import { foodMacroLine } from "@/lib/client-meal-view";
 import type { WeekMeal, WeekOption } from "@/lib/meal-week/types";
@@ -63,6 +63,13 @@ export function MealPanel({
   const working = busy != null || disabled;
   const note = checkNote(meal.check);
 
+  // (a11y audit Dec 5) A change can give the meal a new key, and the panel is drawn again without the button that was pressed: focus then goes to the meal's name here, not
+  // to the top of the page. A meal opened from the week keeps focus on the week (the coach may be looking through the meals).
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (typeof document !== "undefined" && (!document.activeElement || document.activeElement === document.body)) headingRef.current?.focus();
+  }, []);
+
   function submit(text: string) {
     const t = text.trim();
     if (!t || working || locked) return;
@@ -79,7 +86,7 @@ export function MealPanel({
         <span className="font-body text-xs font-semibold uppercase tracking-wider text-steel">
           {shortTitle(meal.spec.title)} · {days.join(", ")}
         </span>
-        <h4 className="font-body text-xl font-semibold text-chalk break-words">{opt?.recipeName ?? meal.spec.title}</h4>
+        <h4 ref={headingRef} tabIndex={-1} className="font-body text-xl font-semibold text-chalk break-words focus:outline-none">{opt?.recipeName ?? meal.spec.title}</h4>
         <span className="font-body text-sm text-steel [font-variant-numeric:tabular-nums]">{foodMacroLine(n)}</span>
       </div>
 
@@ -181,6 +188,8 @@ export function MealPanel({
                     disabled={working}
                     onClick={() => {
                       setPicking(false);
+                      // the list closes with this button in it: focus goes to the meal's name (the Pick button is off while the recipe goes in)
+                      headingRef.current?.focus();
                       onPick(r.key);
                     }}
                     className="w-full min-h-11 text-left px-3 rounded-token-md bg-surface-2 font-body text-sm text-chalk disabled:opacity-40"

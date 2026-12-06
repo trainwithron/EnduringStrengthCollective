@@ -127,6 +127,19 @@ export function AiWeekPlanner({
   const inFlight = useRef(false);
   useEffect(() => () => abortRef.current?.abort(), []);
 
+  // (a11y audit Dec 5) Each screen replaces the last, taking the pressed button with it: focus goes to the new screen's heading, or back to Build when a build stopped or failed
+  // (its message is right under that button).
+  const rootRef = useRef<HTMLDivElement>(null);
+  const lastPhase = useRef(phase);
+  useEffect(() => {
+    const from = lastPhase.current;
+    lastPhase.current = phase;
+    if (from === phase) return;
+    const root = rootRef.current;
+    const build = from === "building" && phase === "form" ? root?.querySelector<HTMLButtonElement>("[data-build-week]") : null;
+    (build && !build.disabled ? build : root?.querySelector<HTMLElement>("h3"))?.focus();
+  }, [phase]);
+
   const blocked = !rulesReadable
     ? `${firstName}'s food rules couldn't be read, so nothing is built (a plan without their allergies is how an allergen reaches a client). Reload the page.`
     : !allergiesAsked
@@ -386,12 +399,16 @@ export function AiWeekPlanner({
   }
 
   if (phase === "building") {
-    return <BuildProgress firstName={firstName} progress={progress} onStop={cancelBuild} />;
+    return (
+      <div ref={rootRef}>
+        <BuildProgress firstName={firstName} progress={progress} onStop={cancelBuild} />
+      </div>
+    );
   }
 
   if (phase === "review" && draft) {
     return (
-      <div className="space-y-3">
+      <div ref={rootRef} className="space-y-3">
         <WeekReview
           firstName={firstName}
           draft={draft}
@@ -432,7 +449,7 @@ export function AiWeekPlanner({
   }
 
   return (
-    <div className="space-y-3">
+    <div ref={rootRef} className="space-y-3">
       <WeekForm
         key={formKey}
         firstName={firstName}
