@@ -138,7 +138,7 @@ describe("fix 5: every lifting row has an RPE and a rest", () => {
     expect(prompt).toContain('"rpe": number | null,   // REQUIRED on every lifting row: the effort, 6 to 9 (never above 8 for a client under 18)');
     expect(prompt).toContain('"rest": string | null,   // REQUIRED on every lifting row');
     expect(prompt).toContain("null only for timed work, warm-up and mobility items");
-    expect(prompt).toContain("Every lifting row has an RPE and a rest. RPE 6 to 9 (a beginner mostly 6 to 7, never above 8 for a client under 18).");
+    expect(prompt).toContain("Every lifting row has an RPE and a rest. RPE 6 to 9 (a beginner mostly 6 to 7, never above 8 for a client under 18; an adult's AMRAP set may reach 9 to 10).");
   });
   it("the youth rule still wins: the youth block and the server's own clamp are unchanged", () => {
     expect(buildDaySystemPrompt({ youthBlock: "UNDER-18 RULES", hasInjury: false })).toContain("UNDER-18 RULES");
@@ -156,13 +156,15 @@ describe("fix 6: a later week progresses the week before", () => {
   it("the vary rule is within one week only; a later week keeps the lifts and progresses them", () => {
     expect(prompt).toContain("- Within one week, do not repeat a day that is already built");
     expect(prompt).not.toContain("Do not repeat a day that is already built; vary the focus");
-    expect(prompt).toContain('In a later week (week 2 on), the same day of the week before is given below as "Progress this day". Keep the same exercises in the same order and progress EVERY lift by double progression');
+    expect(prompt).toContain('In a later week (week 2 on), the same day of the week before is given below as "Progress this day". Keep the same exercises in the same order.');
+    // a named method writes its own week (AI audit, Dec 5); double progression is the rule only without one
+    expect(prompt).toContain("Otherwise progress EVERY lift by double progression");
     expect(prompt).toContain("Change an exercise only when the coach's words ask for variety or a change.");
   });
   it("the route sends that day in full (sets, reps, RPE, rest, load); a day being fixed is not told to progress", () => {
-    expect(route).toContain("group_workout_exercise_sets ( target_reps, target_time_seconds, target_rpe, target_rest_seconds, target_weight )");
+    expect(route).toContain("group_workout_exercise_sets ( set_order, target_reps, target_time_seconds, target_rpe, target_rest_seconds, target_weight, target_pct_max ), notes )");
     expect(route).toContain("const dayBefore = week > 1 ? ((workoutRows ?? []) as any[]).find((w) => w.week_number === week - 1 && w.day_index === day && (w.group_workout_exercises ?? []).length > 0) : null;");
-    expect(route).toContain("progressFrom, sessionNote, clientLine }),");
+    expect(route).toContain("progressFrom, sessionNote, clientLine, methodBlock }),");
     const base = { slot: { week: 2, day: 1 }, instruction: "x", corrections: [], built: [], youthBlock: null, injuryContext: null, libraryText: "" };
     const line = "Week 1, Day 1 (Upper): Barbell Bench Press 4x6, RPE 7, rest 180s";
     expect(buildDayUserText({ ...base, fixing: null, progressFrom: line })).toContain(`Progress this day (the same day of the week before; keep its exercises and progress them):\n${line}`);
@@ -363,7 +365,7 @@ describe("audit round 2 (Nov 30): the program builder, fixes A-E", () => {
     expect(prompt).toContain("when a weight is known, go back to the bottom of the range and add about 2.5 to 5% to the weight;");
     // with no weight known (the usual case) the progression still shows: the reps stay at the top and the RPE goes up about half a point (review of 26b5c324)
     expect(prompt).toContain("when no weight is known, keep the reps there and raise the RPE about half a point (never past the limits in these rules): the load is the client's to add.");
-    expect(prompt).toContain("A deload week (when the coach asks for one), instead of progressing, drops one set from each lift (never below 1) and lowers the RPE about a point (not below 6).");
+    expect(prompt).toContain("A deload week (when the coach asks for one, or the method's week is a deload), instead of progressing, drops one set from each lift (never below 1) and lowers the RPE about a point (not below 6).");
     expect(prompt).not.toContain("add a little load, a rep, a set, or about half to one point of RPE");
   });
   it("timed work: the same time within a week; a later week may add about 5 s to a hold or carry; a mobility day keeps its times", () => {

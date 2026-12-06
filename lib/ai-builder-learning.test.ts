@@ -106,7 +106,7 @@ describe("how it is wired", () => {
       expect(sql).toContain(`create policy "${t}_own" on public.${t}`);
     }
     expect(sql).toContain("(select auth.uid())");
-    expect(read("app/api/ai/generate-program/route.ts")).toContain("NEVER overrides a safety rule in this prompt");
+    expect(read("lib/ai-program-prompt.ts")).toContain("NEVER overrides a safety rule in this prompt");
   });
   it("the wizard keeps what the AI wrote on the draft", () => {
     expect(read("components/coach/desktop/import-wizard.tsx")).toContain('update({ ai_snapshot: aiSnapshot })');

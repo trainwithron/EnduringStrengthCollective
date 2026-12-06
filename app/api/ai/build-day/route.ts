@@ -10,7 +10,7 @@ import { callClaude, extractJson, isAiConfigured, AiNotConfiguredError, AiTrunca
 import { AiRateLimitedError } from "@/lib/ai-usage";
 import { checkAndSpendCoachCredits, canRunAiAction } from "@/lib/coach-credits";
 import { hasFlaggedMusculoskeletalConcern } from "@/lib/athlete-injury-flag";
-import { athleteAgeStatus, clampYouthRows, effectiveAgeStatus, UNKNOWN_AGE_BANNER_TEXT, YOUTH_PROMPT_BLOCK } from "@/lib/youth-block";
+import { athleteAgeStatus, clampYouthRows, effectiveAgeStatus, requestNamesMinors, UNKNOWN_AGE_BANNER_TEXT, YOUTH_PROMPT_BLOCK } from "@/lib/youth-block";
 import { libraryContext, rankLibrary, type LibraryItem } from "@/lib/builder-context";
 import { scanConstraints } from "@/lib/constraint-scan";
 import { exerciseRangeForMinutes, parseBuildRequest, sessionMinutesFrom } from "@/lib/ai-day-request";
@@ -25,6 +25,7 @@ import { clientProfileLine, DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NO
 import { FOLLOWED_PROGRAM_MESSAGE, readProgramIsFollowed } from "@/lib/ai-live-program";
 import { dayNotes, keptLine, repairNote, takeRetry, type DayLookups } from "@/lib/builder-spotter";
 import type { SpotterCategory, SpotterTier } from "@/lib/programming-spotter";
+import { describeSets, methodGuidance } from "@/lib/program-methods";
 
 // ONE workout per call (about 10 to 20 seconds), so a long program is many short calls and none of them can hit a time limit.
 export const maxDuration = 60;
@@ -89,7 +90,7 @@ export async function POST(request: Request) {
   // The days already in the program (so a new day knows them and does not repeat them).
   const { data: workoutRows } = await supabase
     .from("workouts")
-    .select("id, title, week_number, day_index, group_workout_exercises ( id, exercise_name, exercise_order, group_workout_exercise_sets ( target_reps, target_time_seconds, target_rpe, target_rest_seconds, target_weight ) )")
+    .select("id, title, week_number, day_index, group_workout_exercises ( id, exercise_name, exercise_order, group_workout_exercise_sets ( set_order, target_reps, target_time_seconds, target_rpe, target_rest_seconds, target_weight, target_pct_max ), notes )")
     .eq("program_id", programId)
     .order("week_number", { ascending: true })
     .order("day_index", { ascending: true });
@@ -125,10 +126,12 @@ export async function POST(request: Request) {
         .slice()
         .sort((a, b) => a.exercise_order - b.exercise_order)
         .map((e) => {
-          const sets = (e.group_workout_exercise_sets ?? []) as any[];
+          const sets = ((e.group_workout_exercise_sets ?? []) as any[]).slice().sort((a, b) => (a.set_order ?? 0) - (b.set_order ?? 0));
           const s0 = sets[0] ?? {};
           const dose = s0.target_time_seconds ? `${s0.target_time_seconds}s` : s0.target_reps ?? "";
-          return [`${e.exercise_name} ${sets.length || 1}x${dose}`, s0.target_rpe != null ? `RPE ${s0.target_rpe}` : null, s0.target_rest_seconds != null ? `rest ${s0.target_rest_seconds}s` : null, s0.target_weight != null ? `${s0.target_weight} lb` : null].filter(Boolean).join(", ");
+          // each set's reps and percent when they differ (a wave: "5 @58.5%, 5 @67.5%, 5+ @76.5%"), so next week's day sees the method's structure, not just the first set (AI audit, Dec 5)
+          const perSet = s0.target_time_seconds ? null : describeSets(sets.map((st) => ({ reps: (st.target_reps as string | null) ?? null, pctMax: st.target_pct_max == null ? null : Number(st.target_pct_max) })));
+          return [perSet ? `${e.exercise_name} ${perSet}` : `${e.exercise_name} ${sets.length || 1}x${dose}`, e.notes ? `note: ${String(e.notes).slice(0, 120)}` : null, s0.target_rpe != null ? `RPE ${s0.target_rpe}` : null, s0.target_rest_seconds != null ? `rest ${s0.target_rest_seconds}s` : null, s0.target_weight != null ? `${s0.target_weight} lb` : null].filter(Boolean).join(", ");
         })
         .join("; ")}`
     : null;
@@ -198,6 +201,9 @@ export async function POST(request: Request) {
     clientLine = clientProfileLine((seatRow as { training_level?: string | null } | null)?.training_level);
   }
 
+  // A request that says the program is for under-18s gets the youth protections too, with or without a client attached (AI audit, Dec 5).
+  if (!youthBlock && requestNamesMinors(sayings)) youthBlock = YOUTH_PROMPT_BLOCK;
+
   // What the coach has taught the AI that fits THIS client (the client's notes, level and age band decide which rules reach it).
   const taughtRules = await loadApplicableRules(supabase, user.id, athleteId);
   const taught = learnedBlock(linesFor(taughtRules));
@@ -240,6 +246,8 @@ export async function POST(request: Request) {
   const libraryNames = libraryItems.map((i) => i.name);
   const aliases = (aliasRows ?? []).map((a: any) => ({ rawName: a.raw_name as string, exerciseName: a.exercise_name as string }));
   const allowRepeat = allowsRepeats(sayings);
+  // The real structure of a training method the coach named (lib/program-methods.ts), so each week is that week of the method (AI audit, Dec 5: a 5/3/1 week 2 came back as 3x6).
+  const methodBlock = methodGuidance(sayings);
 
   // The AI calls this request made that the usage log counts (it leaves out errors and cut-off answers): carried on the run token, so a retried day is not "another run".
   let calls = 0;
@@ -251,7 +259,7 @@ export async function POST(request: Request) {
       text = await callClaude({ retryOnTruncation: false,
       meta: { feature: "program_day", userId: user!.id },
       system: buildDaySystemPrompt({ youthBlock, hasInjury: injuryContext !== null }),
-      userText: buildDayUserText({ slot: { week, day }, instruction, corrections, built, fixing: mode === "fix" ? targetBuilt : null, youthBlock, injuryContext, libraryText, mobilityNote, retryNote, learnedBlock: taught, notesBlock: notes, referenceBlock: reference, progressFrom, sessionNote, clientLine }),
+      userText: buildDayUserText({ slot: { week, day }, instruction, corrections, built, fixing: mode === "fix" ? targetBuilt : null, youthBlock, injuryContext, libraryText, mobilityNote, retryNote, learnedBlock: taught, notesBlock: notes, referenceBlock: reference, progressFrom, sessionNote, clientLine, methodBlock }),
       maxTokens: DAY_MAX_TOKENS,
       timeoutMs,
       });
@@ -390,7 +398,7 @@ export async function POST(request: Request) {
       ];
       const { data: ex, error: exError } = await supabase
         .from("group_workout_exercises")
-        .insert({ workout_id: workoutId, group_id: groupId, exercise_name: r.exerciseName, exercise_order: i, tracked_fields: trackedFields })
+        .insert({ workout_id: workoutId, group_id: groupId, exercise_name: r.exerciseName, exercise_order: i, tracked_fields: trackedFields, ...(r.note ? { notes: r.note } : {}) })
         .select("id")
         .single();
       if (exError || !ex) {
@@ -401,8 +409,10 @@ export async function POST(request: Request) {
       const sets = Array.from({ length: Math.max(1, r.sets) }, (_, setOrder) => ({
         group_workout_exercise_id: ex.id,
         set_order: setOrder,
-        target_reps: r.reps,
+        // each set's own reps and percent when the AI wrote a set plan, else the row's; a percent only when no fixed weight was given
+        target_reps: r.setPlan?.[setOrder]?.reps ?? r.reps,
         target_weight: r.weight,
+        target_pct_max: r.weight == null ? (r.setPlan?.[setOrder]?.pctMax ?? r.pctMax ?? null) : null,
         target_rpe: r.rpe,
         target_time_seconds: r.timeSeconds,
         target_rest_seconds: restSpan?.low ?? null,

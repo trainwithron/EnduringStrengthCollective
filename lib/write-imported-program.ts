@@ -196,8 +196,10 @@ export async function writeImportedProgram(supabase: SupabaseClient, input: Writ
         const setsPayload = Array.from({ length: Math.max(1, ex.sets) }, (_, setOrder) => ({
           group_workout_exercise_id: exerciseRow.id,
           set_order: setOrder,
-          target_reps: ex.reps,
+          // an AI row's own reps and percent for this set when its sets differ, else the exercise's (lib/program-methods.ts)
+          target_reps: ex.setPlan?.[setOrder]?.reps ?? ex.reps,
           target_weight: ex.weight,
+          target_pct_max: ex.weight == null ? (ex.setPlan?.[setOrder]?.pctMax ?? ex.pctMax ?? null) : null,
           target_rpe: ex.rpe,
           target_time_seconds: ex.timeSeconds,
           target_rest_seconds: ex.restSeconds ?? null,

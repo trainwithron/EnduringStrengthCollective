@@ -61,7 +61,8 @@ describe("the day builder says the same about pain as the whole-program builder"
   it("a client with a flagged concern gets the shared pain guidance in the day prompt", () => {
     expect(buildDaySystemPrompt({ youthBlock: null, hasInjury: true })).toContain(PAIN_MONITORING_GUIDANCE);
     expect(buildDaySystemPrompt({ youthBlock: null, hasInjury: false })).not.toContain(PAIN_MONITORING_GUIDANCE);
-    expect(src("app/api/ai/generate-program/route.ts")).toContain('from "@/lib/pain-guidance"');
+    expect(src("lib/ai-program-prompt.ts")).toContain('from "@/lib/pain-guidance"');
+    expect(src("app/api/ai/generate-program/route.ts")).toContain('from "@/lib/ai-program-prompt"');
   });
 });
 
