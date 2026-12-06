@@ -30,8 +30,8 @@ describe("Ron's taxonomy and the starter ladders", () => {
     const lunge = STARTER_RUNGS.filter((r) => r.pattern === "Lunge");
     expect(lunge.length).toBe(9);
     expect(lunge.every((r) => r.unilateral)).toBe(true);
-    expect(lunge.map((r) => r.exercise)).toEqual(expect.arrayContaining(["Bodyweight Reverse Lunge", "Step Up", "Goblet Cossack Squat", "Dumbbell Split Squat", "Bulgarian Split Squat", "Barbell Rear Foot Elevated Split Squat"]));
-    expect(STARTER_RUNGS.find((r) => r.exercise === "Bulgarian Split Squat")).toMatchObject({ pattern: "Lunge", unilateral: true, tier: "A", rank: 6 });
+    expect(lunge.map((r) => r.exercise)).toEqual(expect.arrayContaining(["Bodyweight Reverse Lunge", "Step Up", "Goblet Cossack Squat", "Dumbbell Split Squat", "Dumbbell Rear Foot Elevated Split Squat", "Barbell Rear Foot Elevated Split Squat"]));
+    expect(STARTER_RUNGS.find((r) => r.exercise === "Dumbbell Rear Foot Elevated Split Squat")).toMatchObject({ pattern: "Lunge", unilateral: true, tier: "A", rank: 6 });
     expect(STARTER_PATTERNS.find((p) => p.name === "Lunge")).toEqual({ name: "Lunge", plane: "sagittal", core: true });
   });
   it("Ron's example slots all have something to pick: class A bilateral hinge, class A horizontal press, class B horizontal pull, class C biceps", () => {
