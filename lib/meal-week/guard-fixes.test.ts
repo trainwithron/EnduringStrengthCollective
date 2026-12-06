@@ -90,6 +90,18 @@ describe("B1: under 18 or not, failing closed", () => {
     expect(await athleteIsMinorOrUnknown(db({ data: [{ date_of_birth: adult }, { date_of_birth: null }] }).client, "a")).toBe(false);
     expect(await athleteIsMinorOrUnknown(db({ data: [] }).client, "a")).toBe(false);
   });
+  it("a birthday given only on the profile counts too (the one date-of-birth reader: the intake's, else the profile's; Dec 5 audit)", async () => {
+    const byTable = (rows: Record<string, unknown[]>) => {
+      const q = (t: string) => {
+        const c = { select: () => c, eq: () => c, limit: async () => ({ data: rows[t] ?? [], error: null }) };
+        return c;
+      };
+      return { from: (t: string) => q(t) } as unknown as SupabaseClient;
+    };
+    expect(await athleteIsMinorOrUnknown(byTable({ client_intake: [], athlete_profile_details: [{ birthday: child }] }), "a")).toBe(true);
+    expect(await athleteIsMinorOrUnknown(byTable({ client_intake: [], athlete_profile_details: [{ birthday: adult }] }), "a")).toBe(false);
+    expect(await athleteIsMinorOrUnknown(byTable({ client_intake: [{ date_of_birth: null }], athlete_profile_details: [] }), "a")).toBe(false);
+  });
   it("a read that failed, threw, or answered nothing readable is null (could not tell), never an adult", async () => {
     expect(await athleteIsMinorOrUnknown(db({ error: { message: "boom" } }).client, "a")).toBeNull();
     expect(await athleteIsMinorOrUnknown(db({ data: [{ date_of_birth: adult }], error: { message: "partial" } }).client, "a")).toBeNull();

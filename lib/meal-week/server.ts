@@ -160,7 +160,9 @@ export async function prepareMealWeekAction(supabase: SupabaseClient, user: { id
     dietType,
   };
   // Under 18 or not, read the same way and FAIL CLOSED like the food rules (Dec 4 audit, B1): any row under 18 means under 18; a read that failed stops the request.
-  const youthAnswer = await athleteIsMinorOrUnknown(supabase, input.athleteId);
+  // Read with the server's own access, now that the seat above is checked: the coach's session cannot see an intake filed in another of the client's groups (or another
+  // organization's workspace), which would read as "no date on file" for a client under 18 (Dec 5 audit). Only the yes or no leaves this line.
+  const youthAnswer = await athleteIsMinorOrUnknown(service, input.athleteId);
   if (youthAnswer === null) return fail("Couldn't check this client's details, so nothing was planned. Try again in a moment.", 503);
   const youth = youthAnswer;
 
