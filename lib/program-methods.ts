@@ -11,8 +11,8 @@ export const PROGRAM_QUALITY_RULES = `Program quality (the standard a strength c
 - Rest: 2 to 5 minutes for heavy main lifts, 90 seconds to 2 minutes for secondary compounds, 45 to 90 seconds for accessories and core.
 - Progression: every week builds on the last in the way the method calls for (see below). Without a named method, use double progression (add reps inside the range, then load).
 - Deload: a block of 4 weeks or more for an intermediate or advanced lifter ends with (or includes) a lighter week (about 40% less volume, lower effort), unless the coach says otherwise or the method places it elsewhere.
-- Percentages: when the method is written in percentages of a max, give the percent in "pctMax" (a percent of the client's ONE-REP max, so each client sees their own weight) and keep "weight" null unless a real number was given. A training max is itself a percent of the one-rep max, so 65% of a 90% training max is pctMax 58.5.
-- When the sets of one exercise differ (65% x5, 75% x5, 85% x5+; or a ramp to a top set), keep it ONE row and list every set in order in "setPlan" ([{"reps":"5","pctMax":58.5},{"reps":"5","pctMax":67.5},{"reps":"5+","pctMax":76.5}]); "sets" is then the number of entries. Leave setPlan null when every set is the same.
+- Percentages: when the method is written in percentages of a max, write the method's OWN percentages exactly as the method states them in "pctMax" (65, 75, 85 for a training-max wave; never convert them yourself) and say which max they are of in "pctOf": "training_max" or "one_rep_max". The app converts a training-max percent to the client's one-rep max (a training max is 90% of it), so each client sees their own weight. Keep "weight" null unless a real number was given.
+- When the sets of one exercise differ (65% x5, 75% x5, 85% x5+; or a ramp to a top set), keep it ONE row and list every set in order in "setPlan" ([{"reps":"5","pctMax":65},{"reps":"5","pctMax":75},{"reps":"5+","pctMax":85}], with "pctOf": "training_max" on the row); "sets" is then the number of entries. Leave setPlan null when every set is the same.
 - One exercise is one row in a day: extra sets of the same lift (back-off or supplemental sets) are more entries in its setPlan, never a second row with the same name.
 - An AMRAP set (as many reps as possible) is written as the minimum with a plus: "5+".
 - "note" is a short cue the client reads on that exercise (e.g. "Last set: as many good reps as possible" or "Percent of training max: 65/75/85"); null when there is nothing to add.`;
@@ -109,7 +109,51 @@ export function describeSets(sets: { reps: string | null; pctMax: number | null 
   if (sets.length === 0) return null;
   const same = sets.every((s) => s.reps === sets[0].reps && s.pctMax === sets[0].pctMax);
   const one = (s: { reps: string | null; pctMax: number | null }) => `${s.reps ?? ""}${s.pctMax != null ? ` @${s.pctMax}%` : ""}`.trim();
-  return same ? `${sets.length}x${one(sets[0])}` : sets.map(one).join(", ");
+  const text = same ? `${sets.length}x${one(sets[0])}` : sets.map(one).join(", ");
+  // the saved percents are of the one-rep max (already converted from a training max): said so, so next week's day is not read as training-max percents
+  return sets.some((s) => s.pctMax != null) ? `${text} (percents of 1RM)` : text;
+}
+
+// ---- training max -> one-rep max (Commander, Dec 5) ---------------------------------------------------------------------------------
+// The live check saved a 5/3/1 squat as 65/75/85% of the ONE-rep max: the model wrote the training-max percents in pctMax despite the prompt, so clients would load about 11% heavy
+// (week 3's 95% x1+ would be 95% of their max). The conversion is never left to the model: it writes the method's own percents and their basis ("pctOf"), and this converts.
+export const TRAINING_MAX_FRACTION = 0.9;
+export type PctBasis = "training_max" | "one_rep_max";
+// The methods written in percents of a training max.
+const TM_METHODS = new Set(["wave_tm", "rep_standard_waves"]);
+export function usesTrainingMax(text: string): boolean {
+  return methodKeys(text).some((k) => TM_METHODS.has(k));
+}
+// Every percent those methods prescribe of the training max (5/3/1 waves, deload and BBB; the Juggernaut waves). A row of a training-max method that gives no basis and whose
+// percents are ALL from this list is read as training-max percents (an already converted row, 58.5/67.5/76.5, is not all from it and is left as it is).
+const KNOWN_TM_PERCENTS = new Set([40, 50, 55, 60, 62.5, 65, 67.5, 70, 72.5, 75, 77.5, 80, 82.5, 85, 90, 95]);
+
+const WAVE_TRIPLES = [[65, 75, 85], [70, 80, 90], [75, 85, 95], [40, 50, 60]];
+
+export function readPctBasis(raw: unknown): PctBasis | null {
+  if (typeof raw !== "string") return null;
+  const t = raw.toLowerCase().replace(/[\s-]+/g, "_");
+  if (/^(training_max|tm|working_max)$/.test(t)) return "training_max";
+  if (/^(one_rep_max|1rm|max|1_rep_max|e1rm)$/.test(t)) return "one_rep_max";
+  return null;
+}
+
+// The row's percents as percents of the client's ONE-rep max (what target_pct_max means): converted from a training max when the basis says so, or when a training-max method's row
+// gives no basis and reads as that method's own table. Rounded to one decimal place (the column is numeric(5,1)).
+export function toOneRepMaxPercents<T extends { pctMax?: number | null; setPlan?: SetPlanEntry[] | null }>(row: T, basis: PctBasis | null, trainingMaxMethod: boolean): T {
+  const pcts = [row.pctMax, ...(row.setPlan ?? []).map((s) => s.pctMax)].filter((x): x is number => typeof x === "number");
+  if (pcts.length === 0) return row;
+  // the 5/3/1 main-set triples are training-max percents by definition, whatever basis the row claims
+  const plan = (row.setPlan ?? []).map((st) => st.pctMax);
+  const waveTriple = trainingMaxMethod && WAVE_TRIPLES.some((w) => w.every((x, i) => plan[i] === x));
+  const fromTm = basis === "training_max" || waveTriple || (basis == null && trainingMaxMethod && pcts.every((x) => KNOWN_TM_PERCENTS.has(x)));
+  if (!fromTm) return row;
+  const conv = (x: number | null | undefined) => (typeof x === "number" ? Math.round(x * TRAINING_MAX_FRACTION * 10) / 10 : (x ?? null));
+  return {
+    ...row,
+    ...(row.pctMax != null ? { pctMax: conv(row.pctMax) } : {}),
+    ...(row.setPlan ? { setPlan: row.setPlan.map((st) => ({ ...st, pctMax: conv(st.pctMax) })) } : {}),
+  };
 }
 
 // The guides for the methods the coach's words name, in the order above; null when none is named.

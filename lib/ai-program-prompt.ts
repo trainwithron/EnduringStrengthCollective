@@ -1,7 +1,7 @@
 import { PAIN_MONITORING_GUIDANCE } from "@/lib/pain-guidance";
 import { YOUTH_PROMPT_BLOCK } from "@/lib/youth-block";
 import { EQUIPMENT_RULE } from "@/lib/ai-day-run";
-import { PROGRAM_QUALITY_RULES, planRepsSummary, readPctMax, readSetPlan, type SetPlanEntry } from "@/lib/program-methods";
+import { PROGRAM_QUALITY_RULES, planRepsSummary, readPctBasis, readPctMax, readSetPlan, toOneRepMaxPercents, type SetPlanEntry } from "@/lib/program-methods";
 import { clampReps } from "@/lib/ai-row-clamps";
 
 // The whole-program AI builder's instructions (app/api/ai/generate-program/route.ts), kept here so they can be tested and run outside the route.
@@ -67,7 +67,8 @@ fences, no explanation:
                                  // week 1" with Sarah's Back Squat max listed as 225 -> compute 65/75/85%
                                  // of 225 for that week's sets). Never invent a training-max number that
                                  // isn't either stated in the description or listed below.
-      "pctMax": number | null, // percent of the client's one-rep max for every set (each client sees their own weight); null when not percent-based
+      "pctMax": number | null, // the method's own percent for every set, as the method writes it (never converted); null when not percent-based
+      "pctOf": "training_max" | "one_rep_max" | null, // which max pctMax and the setPlan percents are of; the app converts a training max
       "setPlan": [ { "reps": string | null, "pctMax": number | null } ] | null, // only when this exercise's sets differ (see Program quality); null otherwise
       "rpe": number | null,
       "rest": string | null,
@@ -133,7 +134,15 @@ ${PROGRAM_QUALITY_RULES}
 
 // The extra fields of one AI row (both builders write the same three): a percent of the client's one-rep max for every set, each set's own reps and percent when they differ, and
 // a short cue for the client. A set plan decides the number of sets and the row's reps. Anything unsound is left out (lib/program-methods.ts readSetPlan / readPctMax).
-export function readProgramRowExtras(r: { pctMax?: unknown; setPlan?: unknown; note?: unknown }): { pctMax?: number; setPlan?: SetPlanEntry[]; sets?: number; reps?: string | null; note?: string } {
+// The percents come back as percents of the ONE-rep max (what target_pct_max means): a training-max percent is converted here, never by the model (lib/program-methods.ts
+// toOneRepMaxPercents; `trainingMaxMethod`: the request names a method written in training-max percents).
+export function readProgramRowExtras(r: { pctMax?: unknown; pctOf?: unknown; setPlan?: unknown; note?: unknown }, opts: { trainingMaxMethod?: boolean } = {}): { pctMax?: number; setPlan?: SetPlanEntry[]; sets?: number; reps?: string | null; note?: string } {
+  const out = toOneRepMaxPercents(readRowPercents(r), readPctBasis(r.pctOf), opts.trainingMaxMethod === true);
+  if (typeof r.note === "string" && r.note.trim()) out.note = r.note.trim().slice(0, 200);
+  return out;
+}
+
+function readRowPercents(r: { pctMax?: unknown; setPlan?: unknown }): { pctMax?: number; setPlan?: SetPlanEntry[]; sets?: number; reps?: string | null; note?: string } {
   const out: { pctMax?: number; setPlan?: SetPlanEntry[]; sets?: number; reps?: string | null; note?: string } = {};
   const pct = readPctMax(r.pctMax);
   if (pct != null) out.pctMax = pct;
@@ -143,6 +152,5 @@ export function readProgramRowExtras(r: { pctMax?: unknown; setPlan?: unknown; n
     out.sets = plan.length;
     out.reps = planRepsSummary(plan);
   }
-  if (typeof r.note === "string" && r.note.trim()) out.note = r.note.trim().slice(0, 200);
   return out;
 }

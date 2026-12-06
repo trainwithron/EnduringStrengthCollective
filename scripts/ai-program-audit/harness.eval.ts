@@ -14,7 +14,7 @@ vi.mock("@/lib/ai-usage-server", () => ({ reserveAiCall: async () => ({ complete
 import { createClient } from "@supabase/supabase-js";
 import { callClaude, extractJson } from "@/lib/anthropic-client";
 import { buildProgramSystemPrompt, readProgramRowExtras } from "@/lib/ai-program-prompt";
-import { describeSets, methodGuidance } from "@/lib/program-methods";
+import { describeSets, methodGuidance, usesTrainingMax } from "@/lib/program-methods";
 import { requestNamesMinors } from "@/lib/youth-block";
 import { buildDaySystemPrompt, buildDayUserText, parseDayAnswer, fillCarryTimes, type BuiltDay } from "@/lib/ai-day-run";
 import { buildProgrammingProfile, libraryContext, mentionsExercise, rankLibrary, type LibraryItem } from "@/lib/builder-context";
@@ -139,7 +139,7 @@ async function runProgram(brief: Brief, ctx: Ctx) {
           rpe: typeof r.rpe === "number" ? r.rpe : null,
           rest: r.rest != null ? String(r.rest) : null,
           timeSeconds: typeof r.timeSeconds === "number" ? r.timeSeconds : null,
-          ...readProgramRowExtras(r),
+          ...readProgramRowExtras(r, { trainingMaxMethod: usesTrainingMax(brief.text) }),
         } as ParsedImportRow)
       )
     );
@@ -200,7 +200,7 @@ async function runDays(brief: Brief, ctx: Ctx) {
       sessionNote: fits ? `Session length: ${sessionMinutes} minutes, so about ${fits.min} to ${fits.max} exercises in this day.` : null,
     });
     const text = await callClaude({ retryOnTruncation: false, system: buildDaySystemPrompt({ youthBlock: youthDay, hasInjury: false }), userText, maxTokens: 8000, timeoutMs: 55_000, meta: { feature: "program_day", userId: COACH } as any });
-    const parsed = parseDayAnswer(text, `Day ${day}`, extractJson);
+    const parsed = parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod: usesTrainingMax(brief.text) });
     if (!parsed) {
       days.push({ week, day, error: "unusable", raw: text });
       continue;

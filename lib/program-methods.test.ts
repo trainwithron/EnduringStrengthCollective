@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { describeSets, methodGuidance, methodKeys, planRepsSummary, readPctMax, readSetPlan, PROGRAM_QUALITY_RULES } from "./program-methods";
+import { describeSets, methodGuidance, methodKeys, planRepsSummary, readPctBasis, readPctMax, readSetPlan, toOneRepMaxPercents, usesTrainingMax, PROGRAM_QUALITY_RULES } from "./program-methods";
+import { parseDayAnswer } from "./ai-day-run";
 import { clampReps } from "./ai-row-clamps";
 import { buildProgramSystemPrompt, readProgramRowExtras } from "./ai-program-prompt";
 import { buildDaySystemPrompt, buildDayUserText, readDayResult, EQUIPMENT_RULE } from "./ai-day-run";
@@ -69,8 +70,8 @@ describe("percents and set plans the AI writes", () => {
     expect(day?.exercises[1]).toMatchObject({ sets: 5, reps: "10", pctMax: 45 });
   });
   it("next week's day sees each set when they differ", () => {
-    expect(describeSets([{ reps: "5", pctMax: 58.5 }, { reps: "5", pctMax: 67.5 }, { reps: "5+", pctMax: 76.5 }])).toBe("5 @58.5%, 5 @67.5%, 5+ @76.5%");
-    expect(describeSets([{ reps: "10", pctMax: 54 }, { reps: "10", pctMax: 54 }])).toBe("2x10 @54%");
+    expect(describeSets([{ reps: "5", pctMax: 58.5 }, { reps: "5", pctMax: 67.5 }, { reps: "5+", pctMax: 76.5 }])).toBe("5 @58.5%, 5 @67.5%, 5+ @76.5% (percents of 1RM)");
+    expect(describeSets([{ reps: "10", pctMax: 54 }, { reps: "10", pctMax: 54 }])).toBe("2x10 @54% (percents of 1RM)");
     expect(describeSets([{ reps: "8", pctMax: null }, { reps: "8", pctMax: null }, { reps: "8", pctMax: null }])).toBe("3x8");
   });
   it("an imported AI row keeps its percent and plan through to the saved sets", () => {
@@ -132,5 +133,68 @@ describe("a request for under-18s gets the youth protections without a client at
   it("both routes use it", () => {
     expect(read("app/api/ai/generate-program/route.ts")).toContain("if (!isYouth && requestNamesMinors(prompt)) isYouth = true;");
     expect(read("app/api/ai/build-day/route.ts")).toContain("if (!youthBlock && requestNamesMinors(sayings)) youthBlock = YOUTH_PROMPT_BLOCK;");
+  });
+});
+
+// Commander, Dec 5: the live check saved a 5/3/1 squat as 65/75/85% of the ONE-rep max (the model put training-max percents in pctMax), so clients would load about 11% heavy.
+// The model now writes the method's own percents and their basis; the conversion is code, in both builders, before anything is saved.
+describe("training-max percents are converted to the one-rep max in code", () => {
+  const wave = [{ reps: "5", pctMax: 65 }, { reps: "5", pctMax: 75 }, { reps: "5+", pctMax: 85 }, ...Array.from({ length: 5 }, () => ({ reps: "10", pctMax: 50 }))];
+  const saved = [58.5, 67.5, 76.5, 45, 45, 45, 45, 45];
+  it("which methods are written in training-max percents, and how the basis is read", () => {
+    expect(usesTrainingMax("5/3/1 Boring But Big, 4 days")).toBe(true);
+    expect(usesTrainingMax("Juggernaut 10s wave")).toBe(true);
+    expect(usesTrainingMax("GZCLP, 4 days")).toBe(false);
+    expect(readPctBasis("training_max")).toBe("training_max");
+    expect(readPctBasis("TM")).toBe("training_max");
+    expect(readPctBasis("one rep max")).toBe("one_rep_max");
+    expect(readPctBasis("whatever")).toBeNull();
+  });
+  it("a training-max basis is converted (90%), to one decimal place", () => {
+    expect(toOneRepMaxPercents({ pctMax: null, setPlan: wave }, "training_max", false).setPlan?.map((x) => x.pctMax)).toEqual(saved);
+    expect(toOneRepMaxPercents({ pctMax: 62.5 }, "training_max", false).pctMax).toBe(56.3);
+    expect(toOneRepMaxPercents({ pctMax: 95 }, "training_max", true).pctMax).toBe(85.5);
+  });
+  it("a one-rep-max basis is left alone, except a 5/3/1 main-set triple, which is a training max by definition", () => {
+    expect(toOneRepMaxPercents({ pctMax: 75 }, "one_rep_max", true).pctMax).toBe(75);
+    expect(toOneRepMaxPercents({ pctMax: null, setPlan: wave }, "one_rep_max", true).setPlan?.map((x) => x.pctMax)).toEqual(saved);
+    expect(toOneRepMaxPercents({ pctMax: null, setPlan: wave }, "one_rep_max", false).setPlan?.[0].pctMax).toBe(65);
+  });
+  it("no basis: converted only for a training-max method whose percents are all from its own table (an already converted row is never converted twice)", () => {
+    expect(toOneRepMaxPercents({ pctMax: null, setPlan: wave }, null, true).setPlan?.map((x) => x.pctMax)).toEqual(saved);
+    expect(toOneRepMaxPercents({ pctMax: 60 }, null, true).pctMax).toBe(54);
+    const already = [{ reps: "5", pctMax: 58.5 }, { reps: "5", pctMax: 67.5 }, { reps: "5+", pctMax: 76.5 }];
+    expect(toOneRepMaxPercents({ pctMax: null, setPlan: already }, null, true).setPlan).toEqual(already);
+    expect(toOneRepMaxPercents({ pctMax: 75 }, null, false).pctMax).toBe(75);
+  });
+  it("the whole-program builder's save path: the row the route builds carries one-rep-max percents", () => {
+    const row = readProgramRowExtras({ pctOf: "training_max", setPlan: wave }, { trainingMaxMethod: true });
+    expect(row.setPlan?.map((x) => x.pctMax)).toEqual(saved);
+    expect(row.sets).toBe(8);
+    // the live failure: training-max percents with no basis, in a 5/3/1 request
+    expect(readProgramRowExtras({ setPlan: wave }, { trainingMaxMethod: true }).setPlan?.map((x) => x.pctMax)).toEqual(saved);
+    // through the import grouping to the sets that are written
+    const weeks = groupIntoWeeks([{ week: "Week 1", day: "Day 1", exerciseName: "Barbell Back Squat", sets: row.sets!, reps: row.reps ?? null, weight: null, rpe: 8, rest: "180", timeSeconds: null, setPlan: row.setPlan }]);
+    expect(weeks[0].days[0].exercises[0].setPlan?.map((x) => x.pctMax)).toEqual(saved);
+    const route = read("app/api/ai/generate-program/route.ts");
+    expect(route).toContain("const trainingMaxMethod = usesTrainingMax(prompt);");
+    expect(route).toContain("...readProgramRowExtras(r, { trainingMaxMethod }),");
+  });
+  it("the day builder's save path: the day it reads carries one-rep-max percents", () => {
+    const answer = JSON.stringify({ title: "Squat", exercises: [{ exerciseName: "Barbell Back Squat", sets: 8, reps: "5", pctOf: "training_max", setPlan: wave, rpe: 8, rest: "180" }, { exerciseName: "Chest Supported Row", sets: 3, reps: "10", rpe: 7, rest: "90" }] });
+    const day = parseDayAnswer(answer, "Day 1", (t) => t, { trainingMaxMethod: true });
+    expect(day?.exercises[0].setPlan?.map((x) => x.pctMax)).toEqual(saved);
+    expect(day?.exercises[1].pctMax).toBeNull();
+    const noBasis = parseDayAnswer(JSON.stringify({ title: "Squat", exercises: [{ exerciseName: "Barbell Back Squat", sets: 3, reps: "5", setPlan: wave.slice(0, 3), rpe: 8, rest: "180" }] }), "Day 1", (t) => t, { trainingMaxMethod: true });
+    expect(noBasis?.exercises[0].setPlan?.map((x) => x.pctMax)).toEqual([58.5, 67.5, 76.5]);
+    const route = read("app/api/ai/build-day/route.ts");
+    expect(route).toContain("const trainingMaxMethod = usesTrainingMax(sayings);");
+    expect(route).toContain("parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod });");
+    expect(route).toContain("target_pct_max: r.weight == null ? (r.setPlan?.[setOrder]?.pctMax ?? r.pctMax ?? null) : null,");
+  });
+  it("both prompts ask for the method's own percents and their basis, never a converted number", () => {
+    expect(PROGRAM_QUALITY_RULES).toContain(`write the method's OWN percentages exactly as the method states them in "pctMax"`);
+    expect(buildProgramSystemPrompt(false)).toContain('"pctOf": "training_max" | "one_rep_max" | null');
+    expect(buildDaySystemPrompt({ youthBlock: null, hasInjury: false })).toContain('"pctOf": "training_max" | "one_rep_max" | null');
   });
 });

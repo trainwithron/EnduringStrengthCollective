@@ -16,7 +16,7 @@ import { scanConstraints } from "@/lib/constraint-scan";
 import { clampAiRow } from "@/lib/ai-row-clamps";
 import { athleteAgeStatus, clampYouthRows, effectiveAgeStatus, requestNamesMinors } from "@/lib/youth-block";
 import { buildProgramSystemPrompt, readProgramRowExtras } from "@/lib/ai-program-prompt";
-import { methodGuidance } from "@/lib/program-methods";
+import { methodGuidance, usesTrainingMax } from "@/lib/program-methods";
 import { loadLearnedLines } from "@/lib/learned-for-prompt";
 import { loadClientNotes } from "@/lib/client-notes-server";
 import { buildProgrammingProfile, libraryContext, mentionsExercise, rankLibrary, type LibraryItem } from "@/lib/builder-context";
@@ -275,6 +275,7 @@ export async function POST(request: Request) {
   if (noFreeUse) return noFreeUse;
 
   const methodText = methodGuidance(prompt);
+  const trainingMaxMethod = usesTrainingMax(prompt);
   try {
     const text = await callClaude({
       meta: { feature: "program_generation", userId: user.id },
@@ -337,7 +338,8 @@ export async function POST(request: Request) {
       rest: r.rest != null ? String(r.rest) : null,
       timeSeconds: typeof r.timeSeconds === "number" ? r.timeSeconds : null,
       // a percent of max, each set's own reps and percent, and the client's cue (a set plan decides the sets and the reps)
-      ...readProgramRowExtras(r),
+      // a training-max method's percents are converted to the one-rep max in code, never trusted to the model (Commander, Dec 5)
+      ...readProgramRowExtras(r, { trainingMaxMethod }),
       }))
     );
 

@@ -25,7 +25,7 @@ import { clientProfileLine, DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NO
 import { FOLLOWED_PROGRAM_MESSAGE, readProgramIsFollowed } from "@/lib/ai-live-program";
 import { dayNotes, keptLine, repairNote, takeRetry, type DayLookups } from "@/lib/builder-spotter";
 import type { SpotterCategory, SpotterTier } from "@/lib/programming-spotter";
-import { describeSets, methodGuidance } from "@/lib/program-methods";
+import { describeSets, methodGuidance, usesTrainingMax } from "@/lib/program-methods";
 
 // ONE workout per call (about 10 to 20 seconds), so a long program is many short calls and none of them can hit a time limit.
 export const maxDuration = 60;
@@ -248,6 +248,7 @@ export async function POST(request: Request) {
   const allowRepeat = allowsRepeats(sayings);
   // The real structure of a training method the coach named (lib/program-methods.ts), so each week is that week of the method (AI audit, Dec 5: a 5/3/1 week 2 came back as 3x6).
   const methodBlock = methodGuidance(sayings);
+  const trainingMaxMethod = usesTrainingMax(sayings);
 
   // The AI calls this request made that the usage log counts (it leaves out errors and cut-off answers): carried on the run token, so a retried day is not "another run".
   let calls = 0;
@@ -271,7 +272,7 @@ export async function POST(request: Request) {
     sent++;
     // the call came back (logged "ok"), whatever is done with its answer
     calls++;
-    const parsed = parseDayAnswer(text, `Day ${day}`, extractJson);
+    const parsed = parseDayAnswer(text, `Day ${day}`, extractJson, { trainingMaxMethod }); // a training-max method's percents become one-rep-max percents in code (Commander, Dec 5)
     if (!parsed) return null;
     // An exercise the coach named stays exactly as named (the library never renames it); only the ones the AI chose are snapped to the library, and only on a confident match.
     const snapped = parsed.exercises

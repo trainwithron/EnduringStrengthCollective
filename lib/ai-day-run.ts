@@ -7,7 +7,7 @@ import { MAX_DAYS_PER_RUN, daysPerWeekOf, type DaySlot } from "@/lib/ai-day-slot
 import { clampAiRow } from "@/lib/ai-row-clamps";
 import { PAIN_MONITORING_GUIDANCE } from "@/lib/pain-guidance";
 import { readKept } from "@/lib/builder-spotter";
-import { PROGRAM_QUALITY_RULES, planRepsSummary, readPctMax, readSetPlan, type SetPlanEntry } from "@/lib/program-methods";
+import { PROGRAM_QUALITY_RULES, planRepsSummary, readPctBasis, readPctMax, readSetPlan, toOneRepMaxPercents, type SetPlanEntry } from "@/lib/program-methods";
 import { clampReps } from "@/lib/ai-row-clamps";
 
 // What counts as equipment, and what "bodyweight only", "at home" and "dumbbells only" leave out. Shared with the whole-program builder (lib/ai-program-prompt.ts).
@@ -134,7 +134,8 @@ export function buildDaySystemPrompt(input: { youthBlock: string | null; hasInju
       "sets": number,         // integer, at least 1
       "reps": string | null,  // e.g. "8", "8-10", "AMRAP"; null only for pure time-based work
       "weight": number | null,// null unless the coach gave a real number
-      "pctMax": number | null,// percent of the client's one-rep max for every set, when the method is written in percents; else null
+      "pctMax": number | null,// the method's own percent for every set, as the method writes it (never converted); else null
+      "pctOf": "training_max" | "one_rep_max" | null, // which max pctMax and the setPlan percents are of; the app converts a training max
       "setPlan": [ { "reps": string | null, "pctMax": number | null } ] | null, // only when this exercise's sets differ (see Program quality); else null
       "note": string | null,  // a short cue the client reads on this exercise (e.g. "Last set: as many good reps as possible"), or null
       "rpe": number | null,   // REQUIRED on every lifting row: the effort, 6 to 9 (never above 8 for a client under 18); null only for timed work, warm-up and mobility items
@@ -235,7 +236,8 @@ export function fillCarryTimes<T extends { exerciseName: string; reps: string | 
 }
 
 // Checks the model's day: at least one exercise, at most 14, each with a name and a whole number of sets. Returns null when it is not usable.
-export function readDayResult(parsed: unknown, fallbackTitle: string): DayResult | null {
+// `trainingMaxMethod`: the request names a method written in training-max percents; its percents are converted to the one-rep max here, never by the model (Commander, Dec 5).
+export function readDayResult(parsed: unknown, fallbackTitle: string, opts: { trainingMaxMethod?: boolean } = {}): DayResult | null {
   if (!parsed || typeof parsed !== "object") return null;
   const p = parsed as { title?: unknown; exercises?: unknown };
   if (!Array.isArray(p.exercises) || p.exercises.length === 0 || p.exercises.length > 14) return null;
@@ -247,13 +249,15 @@ export function readDayResult(parsed: unknown, fallbackTitle: string): DayResult
     if (!name || name.length > 120 || sets == null || sets < 1) return null;
     const setPlan = readSetPlan(r.setPlan, clampReps);
     const note = typeof r.note === "string" && r.note.trim() ? r.note.trim().slice(0, 200) : null;
+    // percents as percents of the one-rep max (a training-max percent converted: lib/program-methods.ts toOneRepMaxPercents)
+    const pcts = toOneRepMaxPercents({ pctMax: readPctMax(r.pctMax), setPlan }, readPctBasis(r.pctOf), opts.trainingMaxMethod === true);
     exercises.push(clampAiRow({
       exerciseName: name,
       // a set plan decides the number of sets and the row's reps
       sets: setPlan ? setPlan.length : Math.round(sets),
       reps: setPlan ? planRepsSummary(setPlan) : typeof r.reps === "string" && r.reps.trim() ? r.reps.trim().slice(0, 40) : typeof r.reps === "number" ? String(r.reps) : null,
-      pctMax: readPctMax(r.pctMax),
-      ...(setPlan ? { setPlan } : {}),
+      pctMax: pcts.pctMax ?? null,
+      ...(pcts.setPlan ? { setPlan: pcts.setPlan } : {}),
       ...(note ? { note } : {}),
       weight: num(r.weight),
       rpe: num(r.rpe),
@@ -280,9 +284,9 @@ export const TOO_LONG_MESSAGE = "That day was too long to write. Try Resume, or 
 export const UNUSABLE_RETRY_NOTE = "Your last answer for this day could not be read. Write the day again as valid JSON only, exactly the shape above, with the number of exercises asked above.";
 
 // Reads the model's answer text into a day, or null when it is not usable (never throws): the route's one retry decides what to do with a null.
-export function parseDayAnswer(text: string, fallbackTitle: string, extract: (t: string) => string): DayResult | null {
+export function parseDayAnswer(text: string, fallbackTitle: string, extract: (t: string) => string, opts: { trainingMaxMethod?: boolean } = {}): DayResult | null {
   try {
-    return readDayResult(JSON.parse(extract(text)), fallbackTitle);
+    return readDayResult(JSON.parse(extract(text)), fallbackTitle, opts);
   } catch {
     return null;
   }
