@@ -961,6 +961,25 @@ export function ExerciseBuilderCard({
     (k) => !exercise.trackedFields.includes(k)
   );
 
+  // The energy systems in plain words, with what each fills in: the adaptation question's answers, and what the Energy System button opens.
+  const presetGrid = (
+    <div className="grid gap-1.5 sm:grid-cols-2">
+      {CARDIO_PRESETS.map((p) => (
+        <button
+          key={p.key}
+          type="button"
+          onClick={() => applyCardioPreset(p)}
+          disabled={presetBusy}
+          className="min-h-11 text-left px-3 py-2 border border-steel/30 rounded-card font-body text-xs text-chalk hover:border-rust active:border-rust disabled:opacity-40"
+        >
+          <span className="block text-sm font-medium">{p.label}</span>
+          <span className="block text-steel mt-0.5">{p.goal}</span>
+          <span className="block text-steel mt-0.5">{presetDose(p)}</span>
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <div className="rounded-row border border-steel/20 p-3 bg-surface-2">
       <div className="flex items-center gap-1 mb-1">
@@ -1121,21 +1140,7 @@ export function ExerciseBuilderCard({
             <div role="group" aria-label="What adaptation are you after?" className="mb-3" data-cardio-adaptation>
               <p className="font-body text-sm font-semibold text-chalk">What adaptation are you after?</p>
               <p className="font-body text-xs text-steel mb-1.5">Pick one to fill in the work and rest, or type your own below.</p>
-              <div className="grid gap-1.5 sm:grid-cols-2">
-                {CARDIO_PRESETS.map((p) => (
-                  <button
-                    key={p.key}
-                    type="button"
-                    onClick={() => applyCardioPreset(p)}
-                    disabled={presetBusy}
-                    className="min-h-11 text-left px-3 py-2 border border-steel/30 rounded-card font-body text-xs text-chalk hover:border-rust active:border-rust disabled:opacity-40"
-                  >
-                    <span className="block text-sm font-medium">{p.label}</span>
-                    <span className="block text-steel mt-0.5">{p.goal}</span>
-                    <span className="block text-steel mt-0.5">{presetDose(p)}</span>
-                  </button>
-                ))}
-              </div>
+              {presetGrid}
             </div>
           )}
 
@@ -1283,34 +1288,17 @@ export function ExerciseBuilderCard({
               )}
             </div>
 
-            <div className="relative">
+            {!asksAdaptation && (
               <button
                 type="button"
                 onClick={() => setPresetMenuOpen((v) => !v)}
                 disabled={presetBusy}
-                className="font-body text-xs text-steel active:text-rust-ink transition-colors disabled:opacity-30"
+                aria-expanded={presetMenuOpen}
+                className="min-h-11 sm:min-h-0 font-body text-xs text-steel active:text-rust-ink transition-colors disabled:opacity-30"
               >
                 ⚡ Energy System
               </button>
-              {presetMenuOpen && (
-                <div className="absolute z-10 left-0 mt-1 bg-surface border border-steel/30 flex flex-col w-56">
-                  {CARDIO_PRESETS.map((p) => (
-                    <button
-                      key={p.key}
-                      type="button"
-                      onClick={() => applyCardioPreset(p)}
-                      disabled={presetBusy}
-                      className="text-left px-2.5 py-2 border-b border-steel/15 last:border-b-0 text-chalk font-body text-xs hover:bg-graphite/50 disabled:opacity-40"
-                    >
-                      <span className="block">{p.label}</span>
-                      <span className="block text-steel text-xs mt-0.5">
-                        {presetDose(p)}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            )}
 
             <button
               type="button"
@@ -1352,6 +1340,12 @@ export function ExerciseBuilderCard({
               </div>
             )}
           </div>
+
+          {presetMenuOpen && !asksAdaptation && (
+            <div role="group" aria-label="Energy System" className="mt-2" data-energy-systems>
+              {presetGrid}
+            </div>
+          )}
 
           <textarea
             value={notesDraft}
