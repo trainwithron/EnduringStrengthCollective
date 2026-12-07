@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { validDateOfBirth } from "@/lib/dob-gate";
 import { CHECK_THE_YEAR, yearLooksWrong } from "@/lib/client-birthday";
@@ -28,6 +28,7 @@ export function ProfileDetailsEditor({
   showEmergencyContact?: boolean;
 }) {
   const [details, setDetails] = useState(initial);
+  const saved = useRef(initial);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -44,16 +45,18 @@ export function ProfileDetailsEditor({
       emergency_contact_phone: next.emergencyContactPhone || null,
       updated_at: new Date().toISOString(),
     });
-    if (upsertError) setError("Couldn't save that. Check your connection and try again."); // never the database's own words (audit, Nov 6)
+    if (!upsertError) saved.current = next;
+    else setError("Couldn't save that. Check your connection and try again."); // never the database's own words (audit, Nov 6)
     setSaving(false);
   }
 
   function handleBlur(field: keyof ProfileDetails) {
     return () => {
-      if (details[field] === initial[field]) return;
-      // a wrong year is asked again, not saved (it would make them a child to the app)
-      if (details.birthday && (!validDateOfBirth(details.birthday) || yearLooksWrong(details.birthday))) return setError(CHECK_THE_YEAR);
-      persist(details);
+      // A wrong year is asked again, not saved (it would make them a child to the app); the other fields still save, with the birthday as it was.
+      const wrongYear = !!details.birthday && details.birthday !== saved.current.birthday && (!validDateOfBirth(details.birthday) || yearLooksWrong(details.birthday));
+      const next = wrongYear ? { ...details, birthday: saved.current.birthday } : details;
+      if (next[field] === saved.current[field]) return setError(wrongYear ? CHECK_THE_YEAR : null);
+      void persist(next).then(() => wrongYear && setError(CHECK_THE_YEAR));
     };
   }
 

@@ -14,11 +14,11 @@ export async function POST(request: Request) {
   const limited = await rateLimitResponse("coach-client-birthday", user.id, 60, 3600);
   if (limited) return limited;
 
-  const body = (await request.json().catch(() => null)) as { athleteId?: unknown; date?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { athleteId?: unknown; date?: unknown; seen?: unknown } | null;
   const athleteId = typeof body?.athleteId === "string" ? body.athleteId : "";
   const date = typeof body?.date === "string" ? body.date : "";
   if (!/^[0-9a-f-]{36}$/i.test(athleteId)) return NextResponse.json({ error: "Missing the client." }, { status: 400 });
 
-  const result = await setClientBirthday(createServiceRoleClient(), { coachId: user.id, athleteId, date });
-  return result.ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: result.error }, { status: result.status });
+  const result = await setClientBirthday(createServiceRoleClient(), { coachId: user.id, athleteId, date, seen: typeof body?.seen === "string" ? body.seen : null });
+  return result.ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: result.error, onFile: result.onFile }, { status: result.status });
 }

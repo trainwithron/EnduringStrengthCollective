@@ -4,13 +4,14 @@ import { validDateOfBirth } from "@/lib/dob-gate";
 import { ageBand, guardianWithdrawalStands } from "@/lib/guardian-consent";
 import { readByIds } from "@/lib/read-by-ids";
 
-export type SetBirthdayResult = { ok: true } | { ok: false; status: number; error: string };
+export type SetBirthdayResult = { ok: true } | { ok: false; status: number; error: string; onFile?: string };
 const TRY_AGAIN = { ok: false, status: 502, error: "That didn't save. Try again." } as const;
 
+// seen: the date the coach was looking at; a different one on file is never replaced without them being asked (onFile).
 // db is the server's own client: the database locks a saved birthday for everyone signed in, so WHO may do it is decided here. The same rule as the coach's "18 or older" tick
 // (coach_confirmed_adult, migration 0474): never for yourself, only a coach of a live group where the client trains, who coaches EVERY live group the client is in (a made-up second
 // coach account cannot change the age of a real coach's client). A parent or guardian's withdrawal still wins: an adult date would let the child back in past their "no".
-export async function setClientBirthday(db: SupabaseClient, input: { coachId: string; athleteId: string; date: string; now?: Date }): Promise<SetBirthdayResult> {
+export async function setClientBirthday(db: SupabaseClient, input: { coachId: string; athleteId: string; date: string; seen: string | null; now?: Date }): Promise<SetBirthdayResult> {
   const { coachId, athleteId, date } = input;
   const now = input.now ?? new Date();
   if (!validDateOfBirth(date, now)) return { ok: false, status: 400, error: "Enter a real date of birth." };
@@ -47,6 +48,7 @@ export async function setClientBirthday(db: SupabaseClient, input: { coachId: st
 
   const before = ((intakeRead.data as { date_of_birth?: string | null } | null)?.date_of_birth ?? null) as string | null;
   const profileBirthday = ((profileRead.data as { birthday?: string | null } | null)?.birthday ?? null) as string | null;
+  if (before && before !== date && before !== input.seen) return { ok: false, status: 409, error: "Another birthday is on file.", onFile: before };
   // The birthday in the client's own Settings goes with it (the younger of the two counts in places, so a wrong one left behind would still make them a child). First: if it fails, nothing that lets anyone in has changed.
   if (profileBirthday && profileBirthday !== date) {
     const { error } = await db.from("athlete_profile_details").update({ birthday: date }).eq("athlete_id", athleteId);

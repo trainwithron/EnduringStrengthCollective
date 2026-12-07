@@ -1094,7 +1094,7 @@ export default async function AthleteProfilePage(
       {guardianWaiting && (
         <section className="mb-6 rounded-lg border border-rust/40 p-4" data-guardian-waiting>
           <GuardianConsentStatus athleteId={params.athleteId} info={guardianStateRow as GuardianStateInfo} />
-          {!selfView && <ClientBirthday athleteId={params.athleteId} date={birthdayOnFile} clientName={profile?.full_name ?? "this client"} />}
+          {!selfView && <ClientBirthday athleteId={params.athleteId} date={birthdayOnFile} saved={!!intake?.date_of_birth} clientName={profile?.full_name ?? "this client"} />}
         </section>
       )}
 
@@ -1269,7 +1269,7 @@ export default async function AthleteProfilePage(
               defaultExpanded={parqNotice}
             >
               <div className="space-y-4">
-                {!selfView && <ClientBirthday athleteId={params.athleteId} date={birthdayOnFile} clientName={profile?.full_name ?? "this client"} />}
+                {!selfView && <ClientBirthday athleteId={params.athleteId} date={birthdayOnFile} saved={!!intake?.date_of_birth} clientName={profile?.full_name ?? "this client"} />}
                 {showAdultConfirm && <AdultConfirmToggle athleteId={params.athleteId} initial={adultConfirmed} />}
                 {hasAboutInfo && (
                   <div>
@@ -1556,7 +1556,7 @@ export default async function AthleteProfilePage(
             <section className="space-y-2">
               <p className="font-body text-xs text-steel uppercase tracking-wide">Under 13</p>
               <p className="font-body text-sm text-rust-ink">Spotlight Coaching is for people 13 and older, so this client is stopped at the start and nothing more is collected. No consent from a parent lets them in. If the birthday is wrong, change it here and they can start.</p>
-              {!selfView && <ClientBirthday athleteId={params.athleteId} date={birthdayOnFile} clientName={profile?.full_name ?? "this client"} />}
+              {!selfView && <ClientBirthday athleteId={params.athleteId} date={birthdayOnFile} saved={!!intake?.date_of_birth} clientName={profile?.full_name ?? "this client"} />}
             </section>
           )}
           {isTeen && !guardianWaiting && (

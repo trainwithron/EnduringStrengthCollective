@@ -8,7 +8,9 @@ import { ageBand, type AgeBand, type GuardianConsentState } from "@/lib/guardian
 export type DobGate = "ok" | "need_dob" | "blocked" | "need_guardian" | "check_failed";
 
 // "_v2": passes issued before the rule that a minor is never remembered stopped being honored at that deploy (the name changed and so did the signed text).
-export const DOB_OK_COOKIE = "dob_ok_v2";
+// "_v3" (Dec 7): a coach can correct a birthday, so a pass given to a date that said adult must not outlive the correction. It lasts 15 minutes, and the end is part of the signed text (a kept copy dies too).
+export const DOB_OK_COOKIE = "dob_ok_v3";
+export const DOB_OK_SECONDS = 15 * 60;
 
 // The "already checked" cookie is signed (HMAC with a server secret) so a child cannot write it by hand to skip the check. With no secret configured nothing is cached and the check runs every time.
 async function hmacHex(message: string, secret: string): Promise<string> {
@@ -16,13 +18,14 @@ async function hmacHex(message: string, secret: string): Promise<string> {
   const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
   return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-export async function signDobOk(userId: string, secret: string | undefined): Promise<string | null> {
-  return secret ? `${userId}.${await hmacHex(`dob_ok_v2:${userId}`, secret)}` : null;
+export async function signDobOk(userId: string, secret: string | undefined, now: number = Date.now()): Promise<string | null> {
+  return secret ? signUntil(userId, secret, now + DOB_OK_SECONDS * 1000) : null;
 }
-export async function dobOkCookieValid(value: string | undefined, userId: string, secret: string | undefined): Promise<boolean> {
+const signUntil = async (userId: string, secret: string, until: number) => `${userId}.${until}.${await hmacHex(`dob_ok_v3:${userId}:${until}`, secret)}`;
+export async function dobOkCookieValid(value: string | undefined, userId: string, secret: string | undefined, now: number = Date.now()): Promise<boolean> {
   if (!value || !secret) return false;
-  const expected = await signDobOk(userId, secret);
-  return !!expected && value === expected;
+  const until = Number(value.split(".")[1]);
+  return Number.isFinite(until) && until > now && value === (await signUntil(userId, secret, until));
 }
 
 // Pure, so the order of the checks can be tested: no date yet is asked BEFORE anything else; under 13 is always blocked; 13 to 17 needs a signed guardian consent.
@@ -59,7 +62,7 @@ export interface DobGateFacts {
   dateOfBirth: string | null;
   profileBirthday: string | null;
   ageBand: AgeBand;
-  // May this pass be remembered for a week? Only an adult client whose date of birth is on file, or a coach (a coach seat is what makes someone "not a client only" for a lasting reason). Never when the person has no seat at all
+  // May this pass be remembered (for 15 minutes)? Only an adult client whose date of birth is on file, or a coach (a coach seat is what makes someone "not a client only" for a lasting reason). Never when the person has no seat at all
   // (they may become a client any minute: a removed client who is put back, a new account that joins by invite), and never after a failed lookup. A client with no date, a teen and a child are checked on every page.
   cacheable: boolean;
   // Only read for a client aged 13 to 17.
@@ -110,7 +113,7 @@ export async function loadDobGate(supabase: SupabaseClient, userId: string): Pro
   return { gate, groupId, dateOfBirth, profileBirthday, ageBand: band, cacheable: gate === "ok" && band === "adult", guardian };
 }
 
-// May this request skip the lookup? Only with the week-long pass (dob_ok_v2), signed for THIS person and this secret. Such a pass is only ever issued to a coach or an adult client with a birthday on file (mayRememberPass),
+// May this request skip the lookup? Only with the 15-minute pass (dob_ok_v3), signed for THIS person and this secret. Such a pass is only ever issued to a coach or an adult client with a birthday on file (mayRememberPass),
 // never to a person with no seat, a child, a teen, a client without a date or after a failed lookup, so a seatless or unknown person is checked on every request.
 export async function mayRememberPass(facts: Pick<DobGateFacts, "gate" | "cacheable">): Promise<boolean> {
   return facts.gate === "ok" && facts.cacheable;

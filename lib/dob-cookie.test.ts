@@ -11,7 +11,7 @@ async function oldFormatPass(userId: string, secret: string): Promise<string> {
 
 describe("the pass cookie", () => {
   it("has a new name, and a pass made the old way no longer opens anything", async () => {
-    expect(DOB_OK_COOKIE).toBe("dob_ok_v2");
+    expect(DOB_OK_COOKIE).toBe("dob_ok_v3");
     const old = await oldFormatPass("user-1", "secret");
     expect(await dobOkCookieValid(old, "user-1", "secret")).toBe(false);
     const fresh = await signDobOk("user-1", "secret");

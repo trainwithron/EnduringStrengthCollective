@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { birthdayText, CHECK_THE_YEAR, yearLooksWrong } from "./client-birthday";
 import { setClientBirthday } from "./client-birthday-server";
+import { dobOkCookieValid, signDobOk } from "./dob-gate";
 
 // Ron, Dec 7: "I need to be able to override client's birthday. Someone just put in the wrong date and it literally has them set for a year old."
 const src = (p: string) => readFileSync(join(__dirname, "..", p), "utf8").replace(/\r\n/g, "\n");
@@ -42,7 +43,7 @@ const db: any = {
     return q;
   },
 };
-const set = (over: Partial<{ coachId: string; athleteId: string; date: string }> = {}) => setClientBirthday(db, { coachId: "coach", athleteId: "kid", date: "2005-09-10", now: NOW, ...over });
+const set = (over: Partial<{ coachId: string; athleteId: string; date: string; seen: string | null }> = {}) => setClientBirthday(db, { coachId: "coach", athleteId: "kid", date: "2005-09-10", seen: (tables.client_intake[0]?.date_of_birth as string) ?? null, now: NOW, ...over });
 const intake = () => tables.client_intake[0];
 
 beforeEach(() => {
@@ -85,6 +86,29 @@ describe("the coach corrects a client's birthday", () => {
     expect(await set()).toEqual({ ok: true });
     expect(intake()).toEqual({ athlete_id: "kid", group_id: "g1", date_of_birth: "2005-09-10" });
     expect(tables.notifications).toEqual([]);
+  });
+
+  it("a date on file that the coach was not looking at is not replaced until they say so", async () => {
+    expect(await set({ seen: null })).toMatchObject({ ok: false, status: 409, onFile: "2026-09-10" });
+    expect(writes).toEqual([]);
+    expect(await set({ seen: "2026-09-10" })).toEqual({ ok: true });
+  });
+
+  it("a birthday only in the client's Settings is filed where the age rules read it, even when it was right", async () => {
+    tables.client_intake = [];
+    tables.athlete_profile_details = [{ athlete_id: "kid", birthday: "2005-09-10" }];
+    expect(await set({ seen: "2005-09-10" })).toEqual({ ok: true });
+    expect(intake().date_of_birth).toBe("2005-09-10");
+    expect(tables.notifications).toEqual([]);
+    expect(src("components/coach/client-birthday.tsx")).toContain("if (saved && value === date) return setEditing(false);");
+  });
+
+  it("a pass given to an adult date ends within 15 minutes, a kept copy too, so a correction to a child's age takes hold", async () => {
+    const pass = (await signDobOk("kid", "s", NOW.getTime()))!;
+    expect(await dobOkCookieValid(pass, "kid", "s", NOW.getTime() + 14 * 60000)).toBe(true);
+    expect(await dobOkCookieValid(pass, "kid", "s", NOW.getTime() + 15 * 60000)).toBe(false);
+    const [id, until, sig] = pass.split(".");
+    expect(await dobOkCookieValid(`${id}.${Number(until) + 9e6}.${sig}`, "kid", "s", NOW.getTime())).toBe(false);
   });
 
   it("a failed read or save says so and leaves the date that was there", async () => {
@@ -141,7 +165,7 @@ describe("who may, and which dates", () => {
 describe("where it shows, and the wrong year is caught before it is saved", () => {
   it("the client page: in Personal Info, beside the under-13 stop and beside a teen's wait, never on your own page", () => {
     const page = src("app/(coach)/groups/[groupId]/athletes/[athleteId]/page.tsx");
-    expect(page.split('{!selfView && <ClientBirthday athleteId={params.athleteId} date={birthdayOnFile} clientName={profile?.full_name ?? "this client"} />}').length - 1).toBe(3);
+    expect(page.split('{!selfView && <ClientBirthday athleteId={params.athleteId} date={birthdayOnFile} saved={!!intake?.date_of_birth} clientName={profile?.full_name ?? "this client"} />}').length - 1).toBe(3);
     expect(page).toContain("const birthdayOnFile = (intake?.date_of_birth ?? profileDetails?.birthday ?? null)");
   });
 
