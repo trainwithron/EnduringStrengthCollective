@@ -6,6 +6,8 @@ import { sendEmail } from "@/lib/email";
 
 // A coach cancels a guardian's permission on file (for example, they phoned the parent and the person who signed was not them). The signed record is kept, marked withdrawn with who did it; the client is stopped
 // again on their next page. Only a coach of the client.
+// A coach's tick ("I've talked with their parent or guardian", step 199) lets the client in the same as a signature, so it is removed here too: Cancel always stops the client, even when a tick
+// stands (another coach's, or one made in another tab). The same way as the guardian's own withdrawal (withdraw route). A coach may tick again afterwards: a coach's cancel is not the guardian's "no".
 export async function POST(request: Request) {
   const supabase = await createServerClient();
   const {
@@ -22,6 +24,14 @@ export async function POST(request: Request) {
   if (!mine || mine.length === 0) return NextResponse.json({ error: "Only the client's coach can do that." }, { status: 403 });
 
   const db = createServiceRoleClient();
+  const { data: standing, error: findError } = await db.from("guardian_consents").select("id").eq("athlete_id", athleteId).eq("status", "signed").limit(1);
+  if (findError) return NextResponse.json({ error: "Couldn't do that. Try again." }, { status: 502 });
+  if (!standing || standing.length === 0) return NextResponse.json({ error: "There is no permission on file to cancel." }, { status: 404 });
+
+  // The tick goes first: if it cannot be removed nothing has changed yet, and the coach can try again.
+  const { error: tickError } = await db.from("guardian_coach_confirmations").delete().eq("athlete_id", athleteId);
+  if (tickError) return NextResponse.json({ error: "Couldn't do that. Try again." }, { status: 502 });
+
   const { data: voided, error } = await db
     .from("guardian_consents")
     .update({ status: "withdrawn", withdrawn_at: new Date().toISOString(), voided_by: user.id })
@@ -30,6 +40,8 @@ export async function POST(request: Request) {
     .select("id, guardian_email");
   if (error) return NextResponse.json({ error: "Couldn't do that. Try again." }, { status: 502 });
   if (!voided || voided.length === 0) return NextResponse.json({ error: "There is no permission on file to cancel." }, { status: 404 });
+  // and once more, for a tick made in the moment between the two steps above
+  await db.from("guardian_coach_confirmations").delete().eq("athlete_id", athleteId);
   // The guardian is told, in the same way as when they withdraw themselves, but saying who cancelled it.
   const { data: profile } = await db.from("profiles").select("full_name").eq("id", athleteId).maybeSingle();
   const childName = (profile as { full_name?: string | null } | null)?.full_name?.trim() || "your child";

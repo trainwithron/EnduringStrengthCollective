@@ -64,7 +64,7 @@ export function GuardianConsentStatus({ athleteId, info }: { athleteId: string; 
   }
 
   async function voidIt() {
-    if (!(await confirmDialog({ message: "Cancel this permission? The client is stopped again until a parent or guardian signs. The record of it is kept.", confirmLabel: "Cancel the permission", destructive: true }))) return;
+    if (!(await confirmDialog({ message: "Cancel this permission? A tick that stands now is removed too. The client is stopped until a parent or guardian signs again or a coach ticks the box. The record of it is kept.", confirmLabel: "Cancel the permission", destructive: true }))) return;
     await post("/api/guardian-consent/void", "Cancelled.");
   }
 
@@ -77,10 +77,14 @@ export function GuardianConsentStatus({ athleteId, info }: { athleteId: string; 
       </div>
     );
   }
+  // 'signed' comes two ways from the database (guardian_consent_state): a parent or guardian's signature that stands (with their name, address and signed_at), or a coach's tick with no
+  // signature (coach_confirmed, and no signed_at). Unticking stops the client only in the second; with a signature, only Cancel this permission stops them (it removes any tick too).
+  const tickOnly = state === "signed" && !!info?.coach_confirmed && !info?.signed_at;
+  const signedByGuardian = state === "signed" && !tickOnly;
   return (
     <div>
       <p className="font-body text-xs text-steel uppercase tracking-wide mb-1">Parent or guardian permission (under 18)</p>
-      {state === "signed" && info?.coach_confirmed && (
+      {tickOnly && (
         <>
           <label className="flex items-start gap-2 font-body text-sm cursor-pointer">
             <input type="checkbox" checked onChange={() => void setConfirmed(false)} disabled={busy} className="mt-0.5 w-4 h-4 accent-[#D2703B]" />
@@ -93,8 +97,19 @@ export function GuardianConsentStatus({ athleteId, info }: { athleteId: string; 
           </label>
         </>
       )}
-      {state === "signed" && !info?.coach_confirmed && (
+      {signedByGuardian && (
         <>
+          {info?.coach_confirmed && (
+            <label className="mb-2 flex items-start gap-2 font-body text-sm cursor-pointer">
+              <input type="checkbox" checked onChange={() => void setConfirmed(false)} disabled={busy} className="mt-0.5 w-4 h-4 accent-[#D2703B]" />
+              <span>
+                I&apos;ve talked with their parent or guardian, and they&apos;re OK with it.
+                <span className="block font-body text-xs text-steel mt-0.5">
+                  Ticked by {info.confirmed_by_name ?? "a coach"} on {when(info.confirmed_at)}. A parent or guardian has also signed, so unticking does not stop them; use Cancel this permission to stop them.
+                </span>
+              </span>
+            </label>
+          )}
           <p className="font-body text-sm">
             Signed by {info?.guardian_name} ({info?.relationship}), {info?.guardian_email}, on {when(info?.signed_at)}.
           </p>
