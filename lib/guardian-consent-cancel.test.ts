@@ -5,8 +5,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 // Dec 6: a coach's "Cancel this permission" must always stop the client. Before, it marked the parent's signature withdrawn but left a coach's tick ("I've talked with their parent or
-// guardian") standing, and the tick lets the client in the same as a signature. And when a parent had signed AND a coach had ticked, the card told the coach "Untick it to stop them
-// again", which was false (the signature still let them in). Now Cancel removes the tick too, and the card says which control stops the client.
+// guardian") standing, and the tick lets the client in the same as a signature, so the client stayed in. Now Cancel removes the tick too. The card is unchanged but for the Cancel
+// question: with a signature the database's answer leaves out any tick, so the card shows who signed and Cancel; "Untick it" shows only for a tick alone, where it is true.
 const read = (p: string) => readFileSync(join(__dirname, "..", p), "utf8").replace(/\r\n/g, "\n");
 
 type Row = Record<string, unknown>;
@@ -150,28 +150,18 @@ describe("a coach cancels a permission while a tick stands", () => {
   });
 });
 
-describe("the coach's card says which control stops the client", () => {
+describe("the coach's card: what the database sends for each case", () => {
   const signed: GuardianStateInfo = { state: "signed", guardian_name: "Pat Parent", relationship: "Parent", guardian_email: "pat@example.com", signed_at: "2026-12-01T10:00:00Z" };
   const tick = { coach_confirmed: true, confirmed_at: "2026-12-02T10:00:00Z", confirmed_by_name: "Coach Dee" };
 
-  it("signed AND ticked: the ticked box with the true line, who signed, and Cancel this permission", () => {
-    const html = card({ ...signed, ...tick });
-    expect(html).toContain("Ticked by Coach Dee on ");
-    expect(html).toContain("A parent or guardian has also signed, so unticking does not stop them; use Cancel this permission to stop them.");
-    expect(html).not.toContain("Untick it to stop them again.");
-    expect(html).toContain("Signed by Pat Parent (Parent), pat@example.com, on ");
-    expect(html).toContain("Cancel this permission</button>");
-    expect(html).toMatch(/<input type="checkbox"[^>]*checked=""/);
-  });
   it("ticked with no signature: unchanged, unticking is what stops them, and there is nothing to cancel", () => {
     // what guardian_consent_state sends for a tick alone: 'signed', coach_confirmed, no signer and no signed_at
     const html = card({ state: "signed", ...tick });
     expect(html).toContain("Untick it to stop them again.");
-    expect(html).not.toContain("also signed");
     expect(html).not.toContain("Signed by");
     expect(html).not.toContain("Cancel this permission");
   });
-  it("signed with no tick: who signed and Cancel, no tick box", () => {
+  it("a parent's signature (the database leaves out any tick standing with it): who signed and Cancel, no tick box", () => {
     const html = card(signed);
     expect(html).toContain("Signed by Pat Parent (Parent), pat@example.com, on ");
     expect(html).toContain("Cancel this permission</button>");
@@ -181,11 +171,5 @@ describe("the coach's card says which control stops the client", () => {
   it("the Cancel question says the tick goes too and how the client gets back in", () => {
     const ui = read("components/coach/guardian-consent-status.tsx");
     expect(ui).toContain("Cancel this permission? A tick that stands now is removed too. The client is stopped until a parent or guardian signs again or a coach ticks the box. The record of it is kept.");
-  });
-  it("the coach's page fills in a tick that stands under a signature (the database's answer leaves it out), only for a coach the database answered", () => {
-    const page = read("app/(coach)/groups/[groupId]/athletes/[athleteId]/page.tsx");
-    expect(page).toContain('if (!selfView && guardianInfo?.state === "signed" && guardianInfo.signed_at && !guardianInfo.coach_confirmed) {');
-    expect(page).toContain('admin.from("guardian_coach_confirmations").select("confirmed_at, confirmed_by").eq("athlete_id", params.athleteId).maybeSingle()');
-    expect(page).not.toContain("info={guardianStateRow");
   });
 });

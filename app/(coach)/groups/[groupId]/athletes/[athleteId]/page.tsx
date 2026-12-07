@@ -684,20 +684,8 @@ export default async function AthleteProfilePage(
     // the coach's own unit, for typing and reading a tested max
     loadLiftUnit(supabase, user.id),
   ]);
-  // The database's answer leaves out a coach's tick when a parent or guardian's signature stands. The card needs it, to say that unticking would not stop the client (only Cancel does).
-  // Read only when the database answered this coach above (a coach of a live group where the client trains): the tick table is server-only.
-  let guardianInfo = (guardianStateRow as GuardianStateInfo | null) ?? null;
-  if (!selfView && guardianInfo?.state === "signed" && guardianInfo.signed_at && !guardianInfo.coach_confirmed) {
-    const admin = createServiceRoleClient();
-    const { data: tick } = await admin.from("guardian_coach_confirmations").select("confirmed_at, confirmed_by").eq("athlete_id", params.athleteId).maybeSingle();
-    if (tick) {
-      const t = tick as { confirmed_at: string; confirmed_by: string | null };
-      const { data: ticker } = t.confirmed_by ? await admin.from("profiles").select("full_name").eq("id", t.confirmed_by).maybeSingle() : { data: null };
-      guardianInfo = { ...guardianInfo, coach_confirmed: true, confirmed_at: t.confirmed_at, confirmed_by_name: (ticker as { full_name?: string | null } | null)?.full_name ?? null };
-    }
-  }
   // A teen not yet let in (no signed permission and no coach tick): the checkbox is shown first, above the tabs.
-  const guardianWaiting = isTeen && !!guardianInfo && guardianInfo.state !== "signed";
+  const guardianWaiting = isTeen && !!guardianStateRow && (guardianStateRow as GuardianStateInfo).state !== "signed";
 
   const sharedPhotos = signedPhotoResults;
   const subGoals: SubGoalView[] = ((subGoalRows ?? []) as any[]).map((r: any) => ({ id: r.id as string, title: r.title as string, targetDate: (r.target_date as string | null) ?? null, proposedBy: r.proposed_by as string, status: r.status as SubGoalStatus }));
@@ -1102,7 +1090,7 @@ export default async function AthleteProfilePage(
       {/* A teen still waiting on a parent: the checkbox comes first, on every tab (Ron, Nov 5: "I'm not seeing a place to allow Sawyer access to the app"). */}
       {guardianWaiting && (
         <section className="mb-6 rounded-lg border border-rust/40 p-4" data-guardian-waiting>
-          <GuardianConsentStatus athleteId={params.athleteId} info={guardianInfo} />
+          <GuardianConsentStatus athleteId={params.athleteId} info={guardianStateRow as GuardianStateInfo} />
         </section>
       )}
 
@@ -1567,7 +1555,7 @@ export default async function AthleteProfilePage(
           )}
           {isTeen && !guardianWaiting && (
             <section>
-              <GuardianConsentStatus athleteId={params.athleteId} info={guardianInfo} />
+              <GuardianConsentStatus athleteId={params.athleteId} info={(guardianStateRow as GuardianStateInfo | null) ?? null} />
             </section>
           )}
           </div>
