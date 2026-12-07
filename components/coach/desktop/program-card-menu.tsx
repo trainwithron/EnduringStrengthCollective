@@ -320,7 +320,9 @@ export function ProgramCardMenu({
       setError("Couldn't delete — it may still have logged sessions tied to it.");
       return;
     }
-    router.refresh();
+    // deleted from its own page: that page is gone, so on to the programs (Dec 7: it read "This program isn't available")
+    if (assignOnPage && !hideAssignAndDuplicate) router.replace("/programs");
+    else router.refresh();
   }
 
   return (

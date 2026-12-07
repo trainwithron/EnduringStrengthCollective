@@ -132,7 +132,7 @@ describe("A run token cannot be used again to skip the charge", () => {
   });
   it("the route checks the log before trusting a token, and a new run's token starts counting before its first day is logged", () => {
     const route = read("app/api/ai/build-day/route.ts");
-    expect(route).toContain("run = runFromLog(run, count ?? 0);");
+    expect(route).toContain("run = runFromLog(run, await callsLoggedSince(run.issuedAt));");
     expect(route).toContain('.eq("feature", "program_day")');
     expect(route).toContain('.neq("status", "error")');
     expect(route).toContain("run.ok ? run.issuedAt : startedAt");

@@ -206,6 +206,7 @@ describe("2. a paused build comes back after a reload", () => {
     saidKeys: ["stacked::quads"],
     referenceId: null,
     token: "body.sig",
+    runId: "3f0a2c1e-9b7d-4c55-8a10-5d2f6e7b8c90",
     items: [{ week: 1, day: 1, title: "Full body A", state: "done" }, { week: 1, day: 2, title: "Mobility", state: "done" }],
     building: { week: 1, day: 3 },
   };

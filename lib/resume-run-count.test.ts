@@ -223,18 +223,17 @@ describe("The tolerance cannot be used to build more on one charge", () => {
 });
 
 describe("The route counts a run this way", () => {
-  it("the log is read for a signed token only, and the run is taken from it before anything is charged", () => {
-    expect(route).toContain("run = runFromLog(run, count ?? 0);");
+  it("the log is read for a run already charged only (a signed token, or the id of a run with a row: lib/first-day-run.test.ts), and the run is taken from it before anything is charged", () => {
+    expect(route).toContain("if (run.ok) run = runFromLog(run, await callsLoggedSince(run.issuedAt));");
     expect(route).not.toContain("runTokenIsStale");
     const check = route.slice(route.indexOf("let run = checkRunToken("), route.indexOf("// The days already in the program"));
-    expect(check.indexOf("if (run.ok) {")).toBeLessThan(check.indexOf("run = runFromLog(run, count ?? 0);"));
-    expect(check.indexOf("run = runFromLog(run, count ?? 0);")).toBeLessThan(check.indexOf('canRunAiAction(supabase, user.id, "program_generation")'));
+    expect(check.indexOf("run = runFromLog(run, await callsLoggedSince(run.issuedAt));")).toBeLessThan(check.indexOf('canRunAiAction(supabase, user.id, "program_generation")'));
     // the calls counted are this coach's day calls since the run began, without errors and cut-off answers
     expect(check).toContain('.eq("user_id", user.id)');
     expect(check).toContain('.eq("feature", "program_day")');
     expect(check).toContain('.neq("status", "error")');
     expect(check).toContain('.neq("status", "truncated")');
-    expect(check).toContain('.gte("created_at", new Date(run.issuedAt).toISOString())');
+    expect(check).toContain('.gte("created_at", new Date(since).toISOString())');
   });
   it("both tokens the route hands back are built on the run as the log has it (the lines the tests above copy)", () => {
     expect(route).toContain("const failToken = () => (run.ok && calls > 0 ? { runToken: issueRunToken(user!.id, programId, run.days, Date.now(), run.issuedAt, run.calls + calls) } : {});");

@@ -22,6 +22,7 @@ import { loadNotesBlock } from "@/lib/client-notes-server";
 import { loadReferenceBlock } from "@/lib/reference-context";
 import { resolveAiExerciseName, exercisesWanted, allowsRepeats, applyTimedConsistency, dedupeDay, isMobilityTitle, longDayFlag, mobilityDayPlan, mobilityDaysWanted, mobilityInstruction, mobilityRole, namedMobilityDays, planRole, plainLibraryName, ruleKey } from "@/lib/ai-day-rules";
 import { clientProfileLine, DAY_MAX_TOKENS, TOO_LONG_MESSAGE, TRUNCATED_RETRY_NOTE, UNUSABLE_RETRY_NOTE, buildDaySystemPrompt, fillCarryTimes, buildDayUserText, checkRunToken, issueRunToken, parseDayAnswer, runFromLog, truncatedRetryTimeoutMs, type BuiltDay } from "@/lib/ai-day-run";
+import { claimRun, findCountedRun, readRunKey, releaseRun, restartRun } from "@/lib/ai-program-run-server";
 import { FOLLOWED_PROGRAM_MESSAGE, readProgramIsFollowed } from "@/lib/ai-live-program";
 import { dayNotes, keptLine, repairNote, takeRetry, type DayLookups } from "@/lib/builder-spotter";
 import type { SpotterCategory, SpotterTier } from "@/lib/programming-spotter";
@@ -75,9 +76,12 @@ export async function POST(request: Request) {
   // A run is charged once, on its first day. Later days carry the signed token instead. A token is also checked against the log: calls logged since the run began that the token does not count (a
   // day whose answer never reached the browser after a reload, or the token used again after a newer one was issued) are taken off the run's days, one day each, and the run goes on without a
   // second charge; once that reaches the day cap the token is refused and the run is charged as a new one (lib/ai-day-run.ts runFromLog).
+  // No token (a reload while the FIRST day was being built): the run is known by the id the browser gave it, once it was charged (lib/ai-program-run-server.ts; Ron, Dec 7).
   const startedAt = Date.now();
   let run = checkRunToken(typeof body.runToken === "string" ? body.runToken : null, user.id, programId);
-  if (run.ok) {
+  const runKey = readRunKey(user.id, programId, body.runId);
+  if (!run.ok) run = await findCountedRun(createServiceRoleClient(), runKey, startedAt);
+  const callsLoggedSince = async (since: number): Promise<number> => {
     const { count } = await createServiceRoleClient()
       .from("ai_usage_log")
       .select("id", { count: "exact", head: true })
@@ -86,9 +90,12 @@ export async function POST(request: Request) {
       .neq("status", "error")
       // A day that came back cut off was never built, so it is not a day under this token.
       .neq("status", "truncated")
-      .gte("created_at", new Date(run.issuedAt).toISOString());
-    run = runFromLog(run, count ?? 0);
-  }
+      .gte("created_at", new Date(since).toISOString());
+    return count ?? 0;
+  };
+  // a run already counted when this request began (it may be used up, and then a new one is counted)
+  const knownRun = run.ok;
+  if (run.ok) run = runFromLog(run, await callsLoggedSince(run.issuedAt));
   if (!run.ok) {
     const canRun = await canRunAiAction(supabase, user.id, "program_generation");
     if (!canRun.ok) return NextResponse.json({ error: canRun.error }, { status: 402 });
@@ -329,8 +336,9 @@ export async function POST(request: Request) {
   }
   // Every answer that does not write the day: the token counts the calls (a run already charged). The free use goes back ONLY when no request reached the model (the gate refused before
   // anything was sent: `gate`); once one was sent it counts, as every other big use does (Ron, Oct 17: a failed attempt counts too, so retrying cannot spend money for free).
+  // It also goes back when this turns out to be a run another request already counted (Resume pressed while the request a reload cut off was still building): one build, one use.
   const failDay = async (error: string, status: number, gate = false) => {
-    if (freeUseId && gate && sent === 0) {
+    if (freeUseId && ((gate && sent === 0) || (!knownRun && (await findCountedRun(createServiceRoleClient(), runKey)).ok))) {
       await giveBackFreeTierUse(createServiceRoleClient(), freeUseId);
       freeUseId = null;
     }
@@ -477,13 +485,23 @@ export async function POST(request: Request) {
         return failDay(DAY_ALREADY_BUILT, 409);
       }
     }
+    // The run's row is made first: when another request of this same run made it meanwhile (the one a reload cut off), that run goes on and this day is not charged. Its days are the
+    // calls logged since it began, less the ones this request made (the token below counts those). Only a run that began before this request: a later one would not count this request's calls.
+    const claim = !run.ok && runKey ? await claimRun(createServiceRoleClient(), runKey, startedAt) : null;
+    if (claim === "exists") {
+      const counted = await findCountedRun(createServiceRoleClient(), runKey);
+      if (counted.ok && counted.issuedAt <= startedAt) run = runFromLog(counted, Math.max(0, (await callsLoggedSince(counted.issuedAt)) - calls));
+      if (run.ok && freeUseId) await giveBackFreeTierUse(createServiceRoleClient(), freeUseId);
+    }
     // The credit is spent once per run, only now that the whole day is really written.
     if (!run.ok) {
       const spend = await checkAndSpendCoachCredits(createServiceRoleClient(), user.id, "program_generation");
       if (!spend.ok) {
+        if (runKey && claim === "new") await releaseRun(createServiceRoleClient(), runKey);
         await undoWrite();
         return failDay(spend.error ?? "Couldn't build that day.", 402);
       }
+      if (runKey && claim === "exists") await restartRun(createServiceRoleClient(), runKey, startedAt);
     }
     // the day is written (and a new run charged): the free use is final, whatever happens after
     freeUseId = null;

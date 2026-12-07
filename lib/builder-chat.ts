@@ -232,6 +232,8 @@ export interface RunMemory {
   saidKeys: string[];
   referenceId: string | null;
   token: string | null;
+  // The run's own id, given before its first day: with no token yet (a reload during the first day) it is how the server knows the run was already counted (lib/ai-program-run-server.ts).
+  runId: string | null;
   items: ProgressItem[];
   // The day being built when the page went (the server may have finished it anyway): when Resume reaches it, it is this run's own day, not the coach's (builtDayAction).
   building: { week: number; day: number } | null;
@@ -340,6 +342,7 @@ export function readRunMemory(raw: string | null | undefined, now: number): RunM
     saidKeys: strings(o.saidKeys, 50),
     referenceId: typeof o.referenceId === "string" ? o.referenceId : null,
     token: typeof o.token === "string" ? o.token : null,
+    runId: typeof o.runId === "string" ? o.runId : null,
     items,
   };
 }

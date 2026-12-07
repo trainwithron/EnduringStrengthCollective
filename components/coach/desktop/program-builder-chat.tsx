@@ -209,6 +209,7 @@ export function ProgramBuilderChat({
         saidKeys.current = m.saidKeys;
         referenceId.current = m.referenceId;
         token.current = m.token;
+        runId.current = m.runId;
         interrupted.current = m.building;
         finishedWeeks.current = new Set(m.built.map((s) => s.week));
         progressItems.current = m.items;
@@ -261,6 +262,8 @@ export function ProgramBuilderChat({
   // The paused run came back after a reload (not paused in this sitting): typing does not set it going, only Resume does.
   const restored = useRef(false);
   const token = useRef<string | null>(null);
+  // The run's own id, made when it starts and kept with it: a reload during the first day leaves no token, and this is how Resume is the same build (lib/ai-program-run-server.ts).
+  const runId = useRef<string | null>(null);
   const request = useRef("");
   const corrections = useRef<string[]>([]);
   const lastBuilt = useRef<DaySlot | null>(null);
@@ -323,6 +326,7 @@ export function ProgramBuilderChat({
           saidKeys: saidKeys.current,
           referenceId: referenceId.current,
           token: token.current,
+          runId: runId.current,
           // the days built so far (the one being built when the page goes is built again on Resume, unless it was finished)
           items: progressItems.current.filter((i) => i.state === "done"),
           building: progressItems.current.filter((i) => i.state === "now").map((i) => ({ week: i.week, day: i.day }))[0] ?? null,
@@ -350,7 +354,7 @@ export function ProgramBuilderChat({
       const res = await fetch("/api/ai/build-day", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ programId, week: slot.week, day: slot.day, daysInWeek: runPlan.current?.daysPerWeek, mode, instruction: request.current, corrections: corrections.current, runToken: token.current ?? undefined, referenceClientId: referenceId.current, keptKeys: keptKeys.current }),
+        body: JSON.stringify({ programId, week: slot.week, day: slot.day, daysInWeek: runPlan.current?.daysPerWeek, mode, instruction: request.current, corrections: corrections.current, runToken: token.current ?? undefined, runId: runId.current ?? undefined, referenceClientId: referenceId.current, keptKeys: keptKeys.current }),
       });
       const data = await readAiJson(res);
       // a day that failed after the run's AI calls hands back a token counting them: kept, so Resume is the same run and is not charged again (review of ee32d2c1)
@@ -512,6 +516,7 @@ export function ProgramBuilderChat({
     saidKeys.current = [];
     corrections.current = keep;
     token.current = null;
+    runId.current = crypto.randomUUID();
     interrupted.current = null;
     pauseRequested.current = false;
     finishedWeeks.current = new Set();
@@ -631,6 +636,7 @@ export function ProgramBuilderChat({
     if (phase === "building") return;
     patch(msgId, { done: true });
     token.current = null;
+    runId.current = crypto.randomUUID();
     interrupted.current = null;
     pauseRequested.current = false;
     finishedWeeks.current = new Set();

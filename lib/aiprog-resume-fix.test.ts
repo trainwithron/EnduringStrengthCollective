@@ -31,7 +31,7 @@ describe("Resume after a reload goes on past a day that already has exercises", 
     expect(builtDayAction({ slot: { week: 1, day: 3 }, interrupted: day2, setsPerExercise: [3], finishedCounts: [5] })).toBe("skip");
   });
   it("the run keeps the day it is building, so a reload knows which day was its own", () => {
-    const m: RunMemory = { at: 1, request: "5/3/1", corrections: [], plan: { weeks: [1], daysPerWeek: 4 }, built: [{ week: 1, day: 1 }], lastBuilt: { week: 1, day: 1 }, daysPerWeek: 4, keptKeys: [], saidKeys: [], referenceId: null, token: null, items: [], building: day2 };
+    const m: RunMemory = { at: 1, request: "5/3/1", corrections: [], plan: { weeks: [1], daysPerWeek: 4 }, built: [{ week: 1, day: 1 }], lastBuilt: { week: 1, day: 1 }, daysPerWeek: 4, keptKeys: [], saidKeys: [], referenceId: null, token: null, runId: null, items: [], building: day2 };
     expect(readRunMemory(encodeRunMemory(m), 2)?.building).toEqual(day2);
     expect(readRunMemory(encodeRunMemory({ ...m, building: null }), 2)?.building).toBeNull();
     expect(between("function rememberRun(", "function rememberForClient(")).toContain('building: progressItems.current.filter((i) => i.state === "now")');

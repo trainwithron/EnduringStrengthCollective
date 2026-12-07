@@ -255,3 +255,4 @@ Not covered by this: the real database's data, real Supabase Auth, real storage,
 | 0484 | yes | applies only | 0 | - |
 | 0485 | yes | applies only | 0 | - |
 | 0486 | yes | yes | 28 | 0486 assign to yourself, and a large program copies at once |
+| 0487 | yes | yes | 12 | 0487 a build is counted once, also after a reload on its first day |

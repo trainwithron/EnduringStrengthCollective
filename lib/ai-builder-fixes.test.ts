@@ -310,10 +310,10 @@ describe("review of bf338e1a", () => {
     expect(take).toBeLessThan(route.indexOf("first = await attempt(null"));
     expect(route).not.toContain("freeTierUseOrRefuse(");
   });
-  it("Ron's Oct 17 rule holds: once a request reached the model the use counts; it goes back only when the gate refused before anything was sent", () => {
-    // the one give-back, and only for a gate refusal with nothing sent
-    expect(route.split("giveBackFreeTierUse(").length - 1).toBe(1);
-    expect(route).toContain("  const failDay = async (error: string, status: number, gate = false) => {\n    if (freeUseId && gate && sent === 0) {\n      await giveBackFreeTierUse(createServiceRoleClient(), freeUseId);");
+  it("Ron's Oct 17 rule holds: once a request reached the model the use counts; it goes back only when the gate refused before anything was sent, or the build already has its use", () => {
+    // a gate refusal with nothing sent, or a run another request counted meanwhile (step 243, Dec 7: Resume beside the request a reload cut off is one build, so one use)
+    expect(route.split("giveBackFreeTierUse(").length - 1).toBe(2);
+    expect(route).toContain("  const failDay = async (error: string, status: number, gate = false) => {\n    if (freeUseId && ((gate && sent === 0) || (!knownRun && (await findCountedRun(createServiceRoleClient(), runKey)).ok))) {\n      await giveBackFreeTierUse(createServiceRoleClient(), freeUseId);");
     // a request that was sent counts, even one cut off, timed out or refused by the provider; the gate's own refusals do not
     expect(route).toContain("if (!(err instanceof AiRateLimitedError) && !(err instanceof AiNotConfiguredError)) sent++;\n      throw err;\n    }\n    sent++;");
     // only the gate errors pass gate = true
