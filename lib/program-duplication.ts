@@ -26,6 +26,13 @@ export async function importRefusal(supabase: SupabaseClient, programId: string)
   }
 }
 
+// The database stops a request that runs too long, and its own words for that ("canceling statement due to statement timeout") mean nothing to a coach (Dec 7). The copy is all or nothing.
+export const COPY_TOO_SLOW = "That took too long, so nothing was saved. Try again.";
+export function copyErrorText(message: string | null | undefined, fallback: string): string {
+  if (!message) return fallback;
+  return /statement timeout/i.test(message) ? COPY_TOO_SLOW : message;
+}
+
 export interface DuplicateProgramOptions {
   sourceProgramId: string;
   destinationGroupId: string;
@@ -76,7 +83,7 @@ export async function duplicateProgram(
   });
 
   if (error || !data) {
-    return { error: error?.message ?? "Couldn't create the duplicated program." };
+    return { error: copyErrorText(error?.message, "Couldn't create the duplicated program.") };
   }
   return { programId: data as string };
 }
@@ -101,6 +108,6 @@ export async function assignProgramToClient(
     })
     .single();
   const row = data as { assigned_program_id?: string | null; was_attached?: boolean | null } | null;
-  if (error || !row?.assigned_program_id) return { error: error?.message ?? "Couldn't assign the program." };
+  if (error || !row?.assigned_program_id) return { error: copyErrorText(error?.message, "Couldn't assign the program.") };
   return { programId: row.assigned_program_id, attached: row.was_attached === true };
 }
