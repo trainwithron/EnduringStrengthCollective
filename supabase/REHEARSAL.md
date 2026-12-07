@@ -253,3 +253,4 @@ Not covered by this: the real database's data, real Supabase Auth, real storage,
 | 0482 | yes | applies only | 0 | - |
 | 0483 | yes | applies only | 0 | - |
 | 0484 | yes | applies only | 0 | - |
+| 0485 | yes | applies only | 0 | - |
