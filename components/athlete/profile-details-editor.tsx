@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
+import { validDateOfBirth } from "@/lib/dob-gate";
+import { CHECK_THE_YEAR, yearLooksWrong } from "@/lib/client-birthday";
 
 export interface ProfileDetails {
   bio: string;
@@ -49,6 +51,8 @@ export function ProfileDetailsEditor({
   function handleBlur(field: keyof ProfileDetails) {
     return () => {
       if (details[field] === initial[field]) return;
+      // a wrong year is asked again, not saved (it would make them a child to the app)
+      if (details.birthday && (!validDateOfBirth(details.birthday) || yearLooksWrong(details.birthday))) return setError(CHECK_THE_YEAR);
       persist(details);
     };
   }

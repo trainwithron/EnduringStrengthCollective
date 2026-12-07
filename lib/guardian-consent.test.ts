@@ -287,7 +287,7 @@ describe("the small edges", () => {
   });
 
   it("a refused birthday change is said plainly, in the database and on the screen", () => {
-    const sentence = "Your birthday can't be changed here. Ask your coach to contact support.";
+    const sentence = "Your birthday can't be changed here. Ask your coach to change it on your page.";
     expect(src("components/intake/birthday-form.tsx")).toContain(sentence);
     expect(src("supabase/migrations/0402_guardian_consent.sql")).toContain("Your birthday can''t be changed here. Ask your coach to contact support.");
     expect(src("docs/NEEDS_RON.md")).toContain("birthday_corrected");

@@ -53,7 +53,7 @@ export default async function BirthdayPage(props: { searchParams: Promise<{ next
             <h1 className="font-display font-bold text-3xl uppercase leading-none mb-2">One more thing</h1>
             <p className="font-body text-sm text-steel mb-8">We need a parent or guardian&apos;s OK before you start.</p>
             <GuardianRequestPanel state={facts.guardian?.state ?? "none"} guardianEmail={facts.guardian?.guardianEmail ?? null} requestedAt={facts.guardian?.requestedAt ?? null} coachName={coachName} />
-            <p className="font-body text-xs text-steel mt-6">If the date of birth on your account is wrong, ask {coachName ?? "your coach"} to contact support.</p>
+            <p className="font-body text-xs text-steel mt-6">If the date of birth on your account is wrong, ask {coachName ?? "your coach"} to change it on your page.</p>
           </>
         ) : (
           <>

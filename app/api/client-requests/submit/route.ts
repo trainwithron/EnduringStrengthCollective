@@ -4,6 +4,7 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { rateLimitResponse } from "@/lib/rate-limit";
 import { limitByIp } from "@/lib/public-booking-route";
 import { isRealCalendarDate, requestTargetFor } from "@/lib/client-requests";
+import { CHECK_THE_YEAR, yearLooksWrong } from "@/lib/client-birthday";
 import { coachQuietNotice } from "@/lib/quiet-notice";
 
 // A SIGNED-IN person sends a request to train with a coach, from the coach's public page. The body is only { slug, dob }: no message and no link of any kind. The database function does the checking (the page is on and
@@ -23,6 +24,7 @@ export async function POST(request: Request) {
   const dob = typeof raw?.dob === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.dob) ? raw.dob : null;
   // a date shaped like a date that is not a day on the calendar (2020-13-45) is answered here in plain words, not passed on to fail in the database
   if (dob !== null && !isRealCalendarDate(dob)) return NextResponse.json({ error: "That date of birth is not a real date.", code: "dob_invalid" }, { status: 400 });
+  if (dob !== null && yearLooksWrong(dob)) return NextResponse.json({ error: CHECK_THE_YEAR, code: "dob_invalid" }, { status: 400 });
 
   const target = await requestTargetFor(createServiceRoleClient(), slug);
   if (!target) return NextResponse.json({ error: "This coach isn't taking requests through this page.", code: "not_taking" }, { status: 404 });

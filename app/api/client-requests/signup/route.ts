@@ -3,6 +3,7 @@ import { createServerClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { limitByIp } from "@/lib/public-booking-route";
 import { isRealCalendarDate, requestTargetFor } from "@/lib/client-requests";
+import { CHECK_THE_YEAR, yearLooksWrong } from "@/lib/client-birthday";
 import { friendlySignUpError } from "@/lib/sign-in-errors";
 import { coachQuietNotice } from "@/lib/quiet-notice";
 
@@ -24,6 +25,7 @@ export async function POST(request: Request) {
   if (!email || !password) return NextResponse.json({ error: "Enter your email and a password.", code: "signup_failed" }, { status: 400 });
   if (!dob) return NextResponse.json({ error: "Please enter your date of birth.", code: "dob_needed" }, { status: 400 });
   if (!isRealCalendarDate(dob)) return NextResponse.json({ error: "That date of birth is not a real date.", code: "dob_invalid" }, { status: 400 });
+  if (yearLooksWrong(dob)) return NextResponse.json({ error: CHECK_THE_YEAR, code: "dob_invalid" }, { status: 400 });
 
   const service = createServiceRoleClient();
   const target = await requestTargetFor(service, slug);

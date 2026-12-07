@@ -176,9 +176,9 @@ describe("one shared guard closes the API to a blocked child, and the page list 
 });
 
 describe("the blocked and guardian screens say what to do about a wrong birthday", () => {
-  it("both name the coach and support, before any failed save", () => {
-    expect(src("app/birthday/page.tsx")).toContain("ask {coachName ?? \"your coach\"} to contact support");
-    expect(src("components/intake/birthday-form.tsx")).toContain("If the date you entered is wrong, ask {coachName ?? \"your coach\"} to contact support.");
+  it("both name the coach, who can change it on the client's page, before any failed save", () => {
+    expect(src("app/birthday/page.tsx")).toContain("ask {coachName ?? \"your coach\"} to change it on your page");
+    expect(src("components/intake/birthday-form.tsx")).toContain("If the date you entered is wrong, ask {coachName ?? \"your coach\"} to change it on your page.");
   });
 
   it("a failed check has its own screen with a way to try again, and the intake route says so too", () => {

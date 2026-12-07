@@ -8,6 +8,8 @@ import { DEFAULT_WAIVER_TEXT } from "@/lib/intake-waiver";
 import { isUnder13 } from "@/lib/coppa";
 import { ageBand } from "@/lib/guardian-consent";
 import { LegalLinks } from "@/components/legal/legal-links";
+import { validDateOfBirth } from "@/lib/dob-gate";
+import { CHECK_THE_YEAR, yearLooksWrong } from "@/lib/client-birthday";
 
 type Step = "dob" | "blocked" | "form";
 
@@ -76,6 +78,8 @@ export function IntakeForm({
 
   async function handleDobSubmit() {
     if (!dateOfBirth || dobSubmitting) return;
+    if (!validDateOfBirth(dateOfBirth)) return setDobError("Enter a real date of birth.");
+    if (yearLooksWrong(dateOfBirth)) return setDobError(CHECK_THE_YEAR);
     setDobSubmitting(true);
     setDobError(null);
 
@@ -95,7 +99,7 @@ export function IntakeForm({
     );
 
     if (upsertError) {
-      setDobError(upsertError.code === "42501" || /birthday can't be changed here/i.test(upsertError.message ?? "") ? "Your birthday can't be changed here. Ask your coach to contact support." : "We couldn't save that. Check your connection and try again."); // same words as the Birthday screen, never the database's
+      setDobError(upsertError.code === "42501" || /birthday can't be changed here/i.test(upsertError.message ?? "") ? "Your birthday can't be changed here. Ask your coach to change it on your page." : "We couldn't save that. Check your connection and try again."); // same words as the Birthday screen, never the database's
       setDobSubmitting(false);
       return;
     }

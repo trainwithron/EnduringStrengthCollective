@@ -74,6 +74,7 @@ import { parqNoticeNeeded } from "@/lib/parq-notice";
 import { ClientCalendarSection } from "@/components/coach/desktop/client-calendar-section";
 import { GuardianConsentStatus, type GuardianStateInfo } from "@/components/coach/guardian-consent-status";
 import { AdultConfirmToggle } from "@/components/coach/adult-confirm-toggle";
+import { ClientBirthday } from "@/components/coach/client-birthday";
 import { isMinorDob, loadConfirmedAdults } from "@/lib/youth-block";
 import { ageBand } from "@/lib/guardian-consent";
 import { ClientSignInPanel } from "@/components/coach/client-signin-panel";
@@ -707,9 +708,11 @@ export default async function AthleteProfilePage(
   // "18 or older (no birthday on file)" (step 230): for the coach only, while no birthday is on file (and no profile birthday says under 18, which would decide instead).
   const showAdultConfirm = !selfView && !intake?.date_of_birth && !(profileDetails?.birthday && isMinorDob(profileDetails.birthday));
   const adultConfirmed = showAdultConfirm ? (await loadConfirmedAdults(supabase, [params.athleteId])).has(params.athleteId) : false;
+  // The one date the age rules read (the health form's), else the birthday in the client's own Settings. The coach can correct it here; the client cannot once it is saved.
+  const birthdayOnFile = (intake?.date_of_birth ?? profileDetails?.birthday ?? null) as string | null;
   const hasAboutInfo = !!(
     profileDetails?.bio ||
-    profileDetails?.birthday ||
+    (selfView && profileDetails?.birthday) ||
     profileDetails?.phone ||
     profileDetails?.emergency_contact_name
   );
@@ -1091,6 +1094,7 @@ export default async function AthleteProfilePage(
       {guardianWaiting && (
         <section className="mb-6 rounded-lg border border-rust/40 p-4" data-guardian-waiting>
           <GuardianConsentStatus athleteId={params.athleteId} info={guardianStateRow as GuardianStateInfo} />
+          {!selfView && <ClientBirthday athleteId={params.athleteId} date={birthdayOnFile} clientName={profile?.full_name ?? "this client"} />}
         </section>
       )}
 
@@ -1265,6 +1269,7 @@ export default async function AthleteProfilePage(
               defaultExpanded={parqNotice}
             >
               <div className="space-y-4">
+                {!selfView && <ClientBirthday athleteId={params.athleteId} date={birthdayOnFile} clientName={profile?.full_name ?? "this client"} />}
                 {showAdultConfirm && <AdultConfirmToggle athleteId={params.athleteId} initial={adultConfirmed} />}
                 {hasAboutInfo && (
                   <div>
@@ -1272,7 +1277,7 @@ export default async function AthleteProfilePage(
                       <p className="font-body text-sm text-chalk mb-2">{profileDetails.bio}</p>
                     )}
                     <div className="font-body text-xs text-steel space-y-0.5">
-                      {profileDetails?.birthday && (
+                      {selfView && profileDetails?.birthday && (
                         <p>Birthday: {new Date(`${profileDetails.birthday}T00:00:00`).toLocaleDateString()}</p>
                       )}
                       {profileDetails?.phone && <p>Phone: {profileDetails.phone}</p>}
@@ -1550,7 +1555,8 @@ export default async function AthleteProfilePage(
           {isMinor && (
             <section className="space-y-2">
               <p className="font-body text-xs text-steel uppercase tracking-wide">Under 13</p>
-              <p className="font-body text-sm text-rust-ink">Spotlight Coaching is for people 13 and older, so this client is stopped at the start and nothing more is collected. No consent from a parent lets them in.</p>
+              <p className="font-body text-sm text-rust-ink">Spotlight Coaching is for people 13 and older, so this client is stopped at the start and nothing more is collected. No consent from a parent lets them in. If the birthday is wrong, change it here and they can start.</p>
+              {!selfView && <ClientBirthday athleteId={params.athleteId} date={birthdayOnFile} clientName={profile?.full_name ?? "this client"} />}
             </section>
           )}
           {isTeen && !guardianWaiting && (

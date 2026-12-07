@@ -6,6 +6,7 @@ import { createBrowserClient } from "@/lib/supabase/client";
 import { isUnder13 } from "@/lib/coppa";
 import { ageBand } from "@/lib/guardian-consent";
 import { validDateOfBirth } from "@/lib/dob-gate";
+import { CHECK_THE_YEAR, yearLooksWrong } from "@/lib/client-birthday";
 
 // The one-field date-of-birth step every client passes once. The date is saved where the app already reads it (client_intake.date_of_birth). A child under 13 stops at the message below: the app is for people 13
 // and older. (A client aged 13 to 17 goes on to ask a parent or guardian for permission, on the next screen.)
@@ -35,6 +36,10 @@ export function BirthdayForm({
       setError("Enter a real date, like 1990-04-23.");
       return;
     }
+    if (yearLooksWrong(dob)) {
+      setError(CHECK_THE_YEAR);
+      return;
+    }
     setSaving(true);
     setError(null);
     const supabase = createBrowserClient();
@@ -53,7 +58,7 @@ export function BirthdayForm({
       : await supabase.from("client_intake").insert({ athlete_id: user.id, group_id: groupId, date_of_birth: dob });
     if (upsertError) {
       // A date that is already on file cannot be changed from here (a database guard); everything else is a plain failure to save.
-      setError(upsertError.code === "42501" || /birthday can't be changed here/i.test(upsertError.message ?? "") ? "Your birthday can't be changed here. Ask your coach to contact support." : "We couldn't save that. Check your connection and try again.");
+      setError(upsertError.code === "42501" || /birthday can't be changed here/i.test(upsertError.message ?? "") ? "Your birthday can't be changed here. Ask your coach to change it on your page." : "We couldn't save that. Check your connection and try again.");
       setSaving(false);
       return;
     }
@@ -74,7 +79,7 @@ export function BirthdayForm({
     return (
       <div className="border border-steel/20 p-6 space-y-4">
         <p className="font-body text-sm">
-          Spotlight Coaching is for people 13 and older, so we can&apos;t set up an account for you yet, and we haven&apos;t asked you for anything else. A parent or guardian can talk to {coachName ?? "your coach"} about other options. If the date you entered is wrong, ask {coachName ?? "your coach"} to contact support.
+          Spotlight Coaching is for people 13 and older, so we can&apos;t set up an account for you yet, and we haven&apos;t asked you for anything else. A parent or guardian can talk to {coachName ?? "your coach"} about other options. If the date you entered is wrong, ask {coachName ?? "your coach"} to change it on your page.
         </p>
       </div>
     );
