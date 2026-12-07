@@ -13,6 +13,7 @@ import type { BuilderDay, BuilderItem, BuilderExercise, BuilderNote } from "@/li
 import {
   DEFAULT_TRACKED_FIELDS,
   defaultTrackedFieldsFor,
+  isCardioName,
   isCarryName,
   SET_ROW_SELECT,
   mapSetRow,
@@ -385,8 +386,9 @@ export function DayCard({
           exercise_order: nextOrder,
           // A timed exercise (a plank for 60 seconds) tracks Time, not reps, so the logger shows a time field; a carry or loaded walk weight + distance (lib/exercise-fields.ts).
           ...(parsed.timeSeconds != null
-            ? { tracked_fields: [...(isCarryName(resolvedExerciseName) ? ["weight"] : []), "time", ...(parsed.rpe != null ? ["rpe"] : [])] }
-            : { tracked_fields: defaultTrackedFieldsFor(resolvedExerciseName) }),
+            ? { tracked_fields: [...(isCarryName(resolvedExerciseName) ? ["weight"] : []), "time", ...(isCardioName(resolvedExerciseName) ? ["distance"] : []), ...(parsed.rpe != null ? ["rpe"] : [])] }
+            : // Reps typed for cardio or a carry are kept, so nothing typed is hidden.
+              { tracked_fields: [...(parsed.reps && !defaultTrackedFieldsFor(resolvedExerciseName).includes("reps") ? ["reps"] : []), ...defaultTrackedFieldsFor(resolvedExerciseName)] }),
           ...(quickNote(parsed) ? { notes: quickNote(parsed) } : {}),
         })
         .select("id, tracked_fields")

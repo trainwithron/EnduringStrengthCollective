@@ -446,12 +446,12 @@ export function ImportWizard({
       );
       // Timed work with no reps anywhere (a plank for 60 seconds) tracks Time instead of reps.
       const usesReps = parsed.some((r) => normalizeName(r.exerciseName) === key && r.reps != null && r.reps !== "");
-      // The name's default (a carry or loaded walk: weight + distance, lib/exercise-fields.ts), keeping reps when the sheet wrote reps for it.
+      // The name's default (a carry or loaded walk: weight + distance, cardio: time + distance, lib/exercise-fields.ts), keeping reps when the sheet wrote reps for it.
       const base = defaultTrackedFieldsFor(match.exerciseName ?? rawDisplay);
       const named: TrackedField[] = usesReps && !base.includes("reps") ? ["reps", ...base] : base;
       const trackedFields: TrackedField[] = [
         ...(usesTime && !usesReps ? named.filter((f) => f !== "reps") : named),
-        ...(usesTime ? (["time"] as TrackedField[]) : []),
+        ...(usesTime && !named.includes("time") ? (["time"] as TrackedField[]) : []),
         ...(usesRest ? (["rest"] as TrackedField[]) : []),
       ];
 

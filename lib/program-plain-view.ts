@@ -1,4 +1,5 @@
 import { describeSets } from "@/lib/program-methods";
+import { workTimeText } from "@/lib/exercise-fields";
 
 // The plain PROGRAM VIEW on a phone (FitPros is the reference): a stats card, a row of weeks, one card per day of the chosen week, and a bottom sheet with the day's workout. Read-only; no builder,
 // no calendar lock by default. Pure helpers, tested.
@@ -30,11 +31,11 @@ export interface PlainWeek {
   days: PlainDay[];
 }
 
-// "3 x 5", "3 x 8-10", or "1 x 60" (seconds) for timed work, from a row's sets (in set order). Sets that differ are each said ("5, 5, 5+", a wave; workflow audit, Dec 6: it read "3 x 5").
+// "3 x 5", "3 x 8-10", or "1 x 60" (seconds; "1 x 20:00" from two minutes on) for timed work, from a row's sets (in set order). Sets that differ are each said ("5, 5, 5+", a wave; workflow audit, Dec 6: it read "3 x 5").
 export function exerciseLine(sets: { target_reps: string | null; target_time_seconds: number | null }[]): string {
   const first = sets[0];
   if (!first) return "";
-  if (first.target_time_seconds && first.target_time_seconds > 0) return `${sets.length} × ${first.target_time_seconds}`;
+  if (first.target_time_seconds && first.target_time_seconds > 0) return `${sets.length} × ${first.target_time_seconds < 120 ? first.target_time_seconds : workTimeText(first.target_time_seconds)}`;
   if (sets.some((s) => (s.target_reps ?? null) !== first.target_reps)) return describeSets(sets.map((s) => ({ reps: s.target_reps, pctMax: null }))) ?? "";
   if (first.target_reps) return `${sets.length} × ${first.target_reps}`;
   return `${sets.length} ${sets.length === 1 ? "set" : "sets"}`;

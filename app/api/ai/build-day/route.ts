@@ -429,12 +429,12 @@ export async function POST(request: Request) {
       const usesReps = r.reps != null && r.reps !== "";
       const restSpan = parseRestSpan(r.rest);
       const usesRest = restSpan != null;
-      // The name's default (a carry or loaded walk: weight + distance, lib/exercise-fields.ts), keeping reps when the plan wrote reps for it.
+      // The name's default (a carry or loaded walk: weight + distance, cardio: time + distance, lib/exercise-fields.ts), keeping reps when the plan wrote reps for it.
       const base = defaultTrackedFieldsFor(r.exerciseName);
       const named: TrackedField[] = usesReps && !base.includes("reps") ? ["reps", ...base] : base;
       const trackedFields: TrackedField[] = [
         ...(usesTime && !usesReps ? named.filter((f) => f !== "reps") : named),
-        ...(usesTime ? (["time"] as TrackedField[]) : []),
+        ...(usesTime && !named.includes("time") ? (["time"] as TrackedField[]) : []),
         ...(usesRest ? (["rest"] as TrackedField[]) : []),
       ];
       const { data: ex, error: exError } = await supabase

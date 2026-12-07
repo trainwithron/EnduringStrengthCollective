@@ -1,4 +1,5 @@
 import type { ExerciseSetTarget } from "@/lib/types";
+import { workTimeText } from "@/lib/exercise-fields";
 
 // The printable program (Ron: a coach must never be stuck in our software). One line per exercise, the way the builder's collapsed view reads: the name, then what is prescribed
 // ("3 x 10 @ 135 lb, RPE 7"), with blank write-in boxes beside it for what was actually done. No videos.
@@ -21,7 +22,7 @@ export function describePrescription(sets: ExerciseSetTarget[]): string {
   const repSet = distinct(reps);
   if (repSet.length === 1 && reps.every((r) => r)) main = `${n} x ${repSet[0]}`;
   else if (repSet.length > 1) main = `${n} sets: ${slash(reps.map((r) => r || "-"))}`;
-  else if (seconds.some((s) => s)) main = distinct(seconds).length === 1 ? `${n} x ${seconds[0]}s` : `${n} sets: ${slash(seconds.map((s) => (s ? `${s}s` : "-")))}`;
+  else if (seconds.some((s) => s)) main = distinct(seconds).length === 1 ? `${n} x ${workTimeText(seconds[0] as number)}` : `${n} sets: ${slash(seconds.map((s) => (s ? workTimeText(s) : "-")))}`;
   else if (distance.some((d) => d)) main = distinct(distance).length === 1 ? `${n} x ${clean(distance[0] as number)}` : `${n} sets: ${slash(distance.map((d) => (d ? clean(d) : "-")))}`;
   else main = `${n} ${n === 1 ? "set" : "sets"}`;
 

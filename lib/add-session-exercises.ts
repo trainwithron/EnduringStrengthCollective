@@ -3,8 +3,8 @@ import type { SessionExerciseEntry } from "@/lib/types";
 import type { WeightUnit } from "@/lib/units";
 import { liftStoredFromInput } from "@/lib/lift-weight";
 import { loggableReps, loggableWeight } from "@/lib/set-value-limits";
-import { isCarryName } from "@/lib/exercise-fields";
-import { CARDIO_FIELDS, loggedAsCardio, loggerFieldsFor } from "@/lib/cardio-fields";
+import { CARDIO_TRACKED_FIELDS, defaultTrackedFieldsFor, isCardioName, isCarryName } from "@/lib/exercise-fields";
+import { loggedAsCardio } from "@/lib/cardio-fields";
 
 // Adds exercises, each with its sets, to a session that is under way: the wing-it logger (components/logging/wing-it-box.tsx) and the coach's Quick add (say it) both write through here,
 // the same session_exercises / set_logs shape the logger's own "+ Add exercise" uses. Every one is is_added. The sets are only prefilled: a set counts as done when it is touched in the
@@ -26,12 +26,12 @@ export const SET_LOG_RETURN = "id, set_order, weight, reps, rpe, rir, tempo, tim
 
 // The tracked fields for a draft: a timed exercise tracks time (and effort when said); weight and reps otherwise, with effort when said. Null keeps the table's default (reps, weight).
 export function draftTrackedFields(d: Pick<ExerciseDraft, "timeSeconds" | "rpe"> & Partial<Pick<ExerciseDraft, "exerciseName" | "reps" | "weight">>): string[] | null {
-  // A timed carry ("Farmer's carry 3x60s at 70 lb") keeps its weight with the time.
-  if (d.timeSeconds != null) return [...(isCarryName(d.exerciseName) ? ["weight"] : []), "time", ...(d.rpe != null ? ["rpe"] : [])];
+  // A timed carry ("Farmer's carry 3x60s at 70 lb") keeps its weight with the time, timed cardio its distance.
+  if (d.timeSeconds != null) return [...(isCarryName(d.exerciseName) ? ["weight"] : []), "time", ...(isCardioName(d.exerciseName) ? ["distance"] : []), ...(d.rpe != null ? ["rpe"] : [])];
   // A carry or loaded walk logs weight + distance (lib/exercise-fields.ts isCarryName); reps the person typed are kept so nothing they wrote is hidden.
   if (isCarryName(d.exerciseName)) return [...(d.reps != null ? ["reps"] : []), "weight", "distance", ...(d.rpe != null ? ["rpe"] : [])];
   // Cardio with no reps or weight said ("assault bike") logs time + distance.
-  if (d.reps == null && d.weight == null && loggedAsCardio(loggerFieldsFor(d.exerciseName))) return [...CARDIO_FIELDS, ...(d.rpe != null ? ["rpe"] : [])];
+  if (d.reps == null && d.weight == null && loggedAsCardio(defaultTrackedFieldsFor(d.exerciseName))) return [...CARDIO_TRACKED_FIELDS, ...(d.rpe != null ? ["rpe"] : [])];
   return d.rpe != null ? ["reps", "weight", "rpe"] : null;
 }
 

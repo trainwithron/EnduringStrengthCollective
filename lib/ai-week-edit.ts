@@ -1,6 +1,7 @@
 import { clampYouthRows } from "@/lib/youth-block";
 import { cleanExerciseName, exerciseNameProblem } from "@/lib/exercise-name-guard";
-import { trackedFieldsAfterRename } from "@/lib/exercise-fields";
+import { defaultTrackedFieldsFor, trackedFieldsAfterRename } from "@/lib/exercise-fields";
+import { MAX_TIME_SECONDS, parseRestInput } from "@/lib/rest-time";
 import { describeSets as describeSetPlan } from "@/lib/program-methods";
 
 // The AI Program Builder changing days that are already built (Ron, Oct 26: "the workout was a little short, so I want to add XYZ and then the reps were too high on these two exercises, so drop
@@ -332,8 +333,15 @@ export function previewLines(plan: WeekEditPlan): string[] {
 }
 
 // Writing the plan. All of it or none of it: everything that only adds or updates goes first, and if any of it fails it is put back the way it was; the removals go last, in one request each.
+// "20 min", "1:30" or "45s" as seconds; a bare number or anything else is not a time.
+function timeSaid(text: string | null): number | null {
+  if (!text || !/[:a-z]/i.test(text)) return null;
+  const t = parseRestInput(text, MAX_TIME_SECONDS);
+  return t.ok ? t.seconds : null;
+}
+
 export interface EditDb {
-  updateSet(id: string, values: { target_reps?: string | null; target_weight?: number | null; target_rpe?: number | null }): Promise<boolean>;
+  updateSet(id: string, values: { target_reps?: string | null; target_time_seconds?: number | null; target_weight?: number | null; target_rpe?: number | null }): Promise<boolean>;
   insertSets(rows: Record<string, unknown>[]): Promise<string[] | null>;
   insertExercise(row: Record<string, unknown>): Promise<string | null>;
   updateExercise(id: string, values: { exercise_name?: string; display_name?: string | null; exercise_order?: number; tracked_fields?: string[] }): Promise<boolean>;
@@ -370,8 +378,11 @@ export async function applyWeekEdits(db: EditDb, plan: PlannedDay[], snapshot: M
       if (o.op === "change") {
         const ex = byId.get(o.exerciseId);
         if (!ex) continue;
-        const values: { target_reps?: string | null; target_weight?: number | null; target_rpe?: number | null } = {};
-        if (o.reps != null) values.target_reps = o.reps;
+        const values: { target_reps?: string | null; target_time_seconds?: number | null; target_weight?: number | null; target_rpe?: number | null } = {};
+        // a timed exercise (cardio, a plank) told "30 min" gets a new time, not hidden reps
+        const seconds = ex.trackedFields?.includes("time") && !ex.trackedFields.includes("reps") ? timeSaid(o.reps) : null;
+        if (seconds != null) values.target_time_seconds = seconds;
+        else if (o.reps != null) values.target_reps = o.reps;
         if (o.weight != null) values.target_weight = o.weight;
         if (o.rpe != null) values.target_rpe = o.rpe;
         const sets = ex.sets.slice().sort((a, b) => a.setOrder - b.setOrder);
@@ -379,7 +390,7 @@ export async function applyWeekEdits(db: EditDb, plan: PlannedDay[], snapshot: M
         if (Object.keys(values).length > 0) {
           for (const s of keep) {
             if (!(await db.updateSet(s.id, values))) return (await rollback(), { ok: false, changedWorkoutIds: [] });
-            undo.push(() => db.updateSet(s.id, { target_reps: s.reps, target_weight: s.weight, target_rpe: s.rpe }));
+            undo.push(() => db.updateSet(s.id, { target_reps: s.reps, target_weight: s.weight, target_rpe: s.rpe, ...(seconds != null ? { target_time_seconds: (s.row.target_time_seconds as number | null | undefined) ?? null } : {}) }));
           }
         }
         if (o.sets != null && o.sets > sets.length) {
@@ -405,10 +416,13 @@ export async function applyWeekEdits(db: EditDb, plan: PlannedDay[], snapshot: M
       } else if (o.op === "remove") {
         if (byId.has(o.exerciseId)) removeExercises.push(o.exerciseId);
       } else {
-        const id = await db.insertExercise({ workout_id: day.workoutId, group_id: groupId, exercise_name: o.name, exercise_order: 0 });
+        // "20 min" said for cardio is its time; reps said for cardio or a carry are kept, so nothing is hidden.
+        const fields = defaultTrackedFieldsFor(o.name);
+        const seconds = fields.includes("time") ? timeSaid(o.reps) : null;
+        const id = await db.insertExercise({ workout_id: day.workoutId, group_id: groupId, exercise_name: o.name, exercise_order: 0, tracked_fields: seconds == null && o.reps && !fields.includes("reps") ? ["reps", ...fields] : fields });
         if (!id) return (await rollback(), { ok: false, changedWorkoutIds: [] });
         undo.push(() => db.deleteExercises([id]));
-        const ids = await db.insertSets(Array.from({ length: Math.max(1, o.sets) }, (_, i) => ({ group_workout_exercise_id: id, set_order: i, target_reps: o.reps, target_weight: o.weight, target_rpe: o.rpe })));
+        const ids = await db.insertSets(Array.from({ length: Math.max(1, o.sets) }, (_, i) => ({ group_workout_exercise_id: id, set_order: i, target_reps: seconds == null ? o.reps : null, ...(seconds != null ? { target_time_seconds: seconds } : {}), target_weight: o.weight, target_rpe: o.rpe })));
         if (!ids) return (await rollback(), { ok: false, changedWorkoutIds: [] });
         const entry = { kind: "new" as const, id };
         if (o.position === "start") order.unshift(entry);

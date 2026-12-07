@@ -213,7 +213,7 @@ export function DuplicateWeekPanel({
       notes: string | null;
       tier: "A" | "B" | "C" | null;
       supersetNext: boolean;
-      otherTargets: { rpe: number | null; rir: number | null; tempo: string | null; height: number | null };
+      otherTargets: { rpe: number | null; rir: number | null; tempo: string | null; height: number | null; distance: number | null };
       results: IntervalResultWeek[];
     }
 
@@ -268,6 +268,7 @@ export function DuplicateWeekPanel({
               rir: firstSet?.targetRir ?? null,
               tempo: firstSet?.targetTempo ?? null,
               height: firstSet?.targetHeight ?? null,
+              distance: firstSet?.targetDistance ?? null,
             },
             results,
           });
@@ -529,6 +530,7 @@ export function DuplicateWeekPanel({
               target_rir: intervalTrack.otherTargets.rir,
               target_tempo: intervalTrack.otherTargets.tempo,
               target_height: intervalTrack.otherTargets.height,
+              target_distance: intervalTrack.otherTargets.distance,
             }));
 
             const { data: setsData, error: setsError } = await supabase

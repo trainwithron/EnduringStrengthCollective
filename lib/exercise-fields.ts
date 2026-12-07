@@ -73,10 +73,30 @@ export function isCarryName(name: string | null | undefined): boolean {
   return n !== "" && CARRY_NAME.test(n) && !NOT_A_CARRY.test(n.replace(SLED_PUSH_PULL, " "));
 }
 
-// The fields a NEW exercise starts with, from its name: weight + distance for a carry, otherwise the plain default. Only ever replaces the plain
+// Cardio is logged as time and distance (Ron, Dec 7: an Assault Bike asked for reps and pounds; "default to time and distance" in the builder too). The same words are step 244's
+// public.is_cardio_name, tested on the same names (scripts/sql-tests/fixtures/cardio-names.json).
+export const CARDIO_TRACKED_FIELDS: TrackedField[] = ["time", "distance"];
+const CARDIO_NAME = new RegExp(
+  `${B}(?:bikes?|biking|cycling|airdyne|peloton|spin(?:ning)? class|rowers?|rowing(?: machine)?|row ?ergs?|bike ?ergs?|ski ?ergs?|ergs?|ergometers?|treadmills?|ellipticals?|arc train(?:ers?)|stair ?(?:master|climbers?|climb(?:ing)?|stepper|mill)|stairs|step ?mill|versa ?climber|jacob${APOS}?s ladder|(?:jump|skipping) rope|battle ropes?|runs?|running|jog(?:s|ging)?|sprints?|swim(?:ming)?|walks?|walking|hik(?:e|es|ing)|ruck(?:s|ing)?|cardio|conditioning|zone 2)${E}`,
+  "iu"
+);
+// Names that hold one of those words and are a lift, a drill or a band walk.
+const NOT_CARDIO = new RegExp(
+  `${B}(?:lunges?|squats?|press(?:es)?|curls?|raises?|crunch(?:es)?|kicks?|planks?|deadlifts?|rdls?|push[- ]?ups?|pull[- ]?ups?|step[- ]?ups?|rows|drills?|skips?|starts?|sled|band(?:ed)?|monster|lateral|crab|bear|duck|wall|hand walks?|inchworm|stretch(?:es)?|mobility|cars?|(?:heel|toe|tip ?toe) walks?|walk[- ]?outs?|t-?bar|barbell|dumbbell|kettlebell|cable|seated row(?:ing)?|chest[- ]supported|plate|hammer)${E}`,
+  "iu"
+);
+export function isCardioName(name: string | null | undefined): boolean {
+  const n = (name ?? "").replace(SPACES, " ").trim();
+  return n !== "" && CARDIO_NAME.test(n) && !NOT_CARDIO.test(n) && !isCarryName(n);
+}
+// "Rowing Machine" is also what some coaches call a seated row (it has been logged as 8 reps at 180 lb), so it starts as it always has; the Cardio button or an adaptation switches it.
+const ROWING_MACHINE = new RegExp(`${B}rowing machine${E}`, "iu");
+const startsAsCardio = (name: string | null | undefined) => isCardioName(name) && !ROWING_MACHINE.test((name ?? "").replace(SPACES, " "));
+
+// The fields a NEW exercise starts with, from its name: weight + distance for a carry, time + distance for cardio, otherwise the plain default. Only ever replaces the plain
 // default: fields a coach, a client or the AI chose on purpose are kept by the callers. Always a fresh array.
 export function defaultTrackedFieldsFor(name: string | null | undefined): TrackedField[] {
-  return (isCarryName(name) ? CARRY_TRACKED_FIELDS : DEFAULT_TRACKED_FIELDS).slice();
+  return (isCarryName(name) ? CARRY_TRACKED_FIELDS : startsAsCardio(name) ? CARDIO_TRACKED_FIELDS : DEFAULT_TRACKED_FIELDS).slice();
 }
 
 // The same set of fields (any order, a repeat counts once), as in Postgres (public.tracked_fields_after_rename).
@@ -201,6 +221,12 @@ export function mapSetRow(row: {
   };
 }
 
+// A worked time in a summary: "90s", and from two minutes on "20:00" (never "1200s").
+export function workTimeText(seconds: number): string {
+  const s = Math.round(seconds);
+  return s < 120 ? `${seconds}s` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
 // A one-line summary for an exercise's sets when a day is shown in
 // condensed form — "3×8", "3×30s", or just "3 sets" if the primary
 // tracked field has nothing set yet. Assumes uniform sets (same
@@ -218,7 +244,7 @@ export function formatCondensedSets(
     return `${setCount}×${first.targetReps}`;
   }
   if (trackedFields.includes("time") && first.targetTimeSeconds != null) {
-    return `${setCount}×${first.targetTimeSeconds}s`;
+    return `${setCount}×${workTimeText(first.targetTimeSeconds)}`;
   }
   if (trackedFields.includes("distance") && first.targetDistance != null) {
     return `${setCount}×${first.targetDistance}`;

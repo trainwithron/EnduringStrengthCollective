@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { saved } from "@/lib/saved";
 import type { SessionExerciseEntry, SetLogEntry } from "@/lib/types";
-import { TRACKED_FIELD_DEFS, ACTUAL_COLUMN, ACTUAL_PROP, fieldDef, type TrackedField } from "@/lib/exercise-fields";
+import { TRACKED_FIELD_DEFS, ACTUAL_COLUMN, ACTUAL_PROP, fieldDef, isCardioName, type TrackedField } from "@/lib/exercise-fields";
 import { UnclearPointsNote } from "@/components/logging/unclear-points-note";
 import { ExerciseSetGrid } from "./exercise-set-grid";
 import { AddSetButton, SetStepper } from "./set-stepper";
@@ -15,7 +15,7 @@ import { UNDO_REMOVE_SET_MS, canRemoveSet, lastSet, prescribedNote, removeSetCon
 import { useSetSave } from "./set-save-context";
 import { classifyEquipmentType } from "@/lib/equipment-classifier";
 import { isNoLoadExercise } from "@/lib/exercise-load";
-import { cardioSwitched, isCardioName, loggedAsCardio, loggerFieldsAfterSwap } from "@/lib/cardio-fields";
+import { cardioSwitched, loggedAsCardio, loggerFieldsAfterSwap } from "@/lib/cardio-fields";
 import { isSetFilled } from "@/lib/set-complete";
 import { ExerciseVideoThread } from "./exercise-video-thread";
 import { useDemoLibrary, useOpenDemo } from "./demo-library-context";

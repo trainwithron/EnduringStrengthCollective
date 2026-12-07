@@ -30,6 +30,7 @@ import {
   mapSetRow,
   orderTrackedFields,
   fieldDef,
+  isCardioName,
   type TrackedField,
 } from "@/lib/exercise-fields";
 import { ChevronDown, ChevronUp, Copy, GripVertical, Link2, Trash2 } from "lucide-react";
@@ -37,7 +38,7 @@ import { SET_TYPE_LABELS, SET_TYPES, type SetType } from "@/lib/set-types";
 import { useBuilderLastTime } from "./builder-last-time";
 import { lastTimeLine } from "@/lib/superset-links";
 import { useSaveToastChannel } from "./desktop/save-toast-channel";
-import { CARDIO_PRESETS, type CardioPreset } from "@/lib/cardio-presets";
+import { CARDIO_PRESETS, presetDose, presetFields, type CardioPreset } from "@/lib/cardio-presets";
 import type { RestTempoSuggestion } from "@/lib/training-intent";
 import { loggedText, suggestionText, type LoggedValues } from "@/lib/day-logged";
 import type { WeightUnit } from "@/lib/units";
@@ -348,6 +349,12 @@ export function ExerciseBuilderCard({
   const [setsBusy, setSetsBusy] = useState(false);
   // A day the client has already logged this exercise on: its cells show what they did (read-only) instead of the prescription.
   const isLoggedDay = !!loggedBySet && Object.keys(loggedBySet).length > 0;
+  // Cardio with nothing prescribed yet asks what it is for (Ron, Dec 7: "default to time and distance, then maybe ask what adaptation we're looking for"); one tap fills the intervals.
+  // Typing a time, a distance or anything else the card shows answers it too.
+  const asksAdaptation =
+    isCardioName(exercise.exerciseName) &&
+    !isLoggedDay &&
+    exercise.sets.every((s) => exercise.trackedFields.every((f) => targetValue(s, f) === ""));
 
   // The sets that were typed after the name, put on this card when it has none (never over sets the coach already entered).
   async function applyPrescription(p: NonNullable<ReturnType<typeof splitPrescriptionName>>) {
@@ -708,7 +715,7 @@ export function ExerciseBuilderCard({
   }
 
   // One-click energy-system preset: switches this exercise to Time+Rest
-  // tracking, adjusts its set count to match the preset's round count
+  // tracking (cardio keeps its distance; a steady effort has no rest), adjusts its set count to match the preset's round count
   // (adding or removing rows as needed), and fills every set with the
   // preset's work/rest — all fully editable afterward, same as every
   // other prefilled default in this app.
@@ -716,7 +723,7 @@ export function ExerciseBuilderCard({
     if (presetBusy) return;
     setPresetBusy(true);
     try {
-      const nextFields = orderTrackedFields(["time", "rest"]);
+      const nextFields = orderTrackedFields(presetFields(preset, isCardioName(exercise.exerciseName)));
       const supabase = createBrowserClient();
       const { error: fieldsError } = await supabase
         .from("group_workout_exercises")
@@ -1110,6 +1117,28 @@ export function ExerciseBuilderCard({
             </div>
           )}
 
+          {asksAdaptation && (
+            <div role="group" aria-label="What adaptation are you after?" className="mb-3" data-cardio-adaptation>
+              <p className="font-body text-sm font-semibold text-chalk">What adaptation are you after?</p>
+              <p className="font-body text-xs text-steel mb-1.5">Pick one to fill in the work and rest, or type your own below.</p>
+              <div className="grid gap-1.5 sm:grid-cols-2">
+                {CARDIO_PRESETS.map((p) => (
+                  <button
+                    key={p.key}
+                    type="button"
+                    onClick={() => applyCardioPreset(p)}
+                    disabled={presetBusy}
+                    className="min-h-11 text-left px-3 py-2 border border-steel/30 rounded-card font-body text-xs text-chalk hover:border-rust active:border-rust disabled:opacity-40"
+                  >
+                    <span className="block text-sm font-medium">{p.label}</span>
+                    <span className="block text-steel mt-0.5">{p.goal}</span>
+                    <span className="block text-steel mt-0.5">{presetDose(p)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="flex items-center gap-2 mb-2">
             <button
               type="button"
@@ -1275,7 +1304,7 @@ export function ExerciseBuilderCard({
                     >
                       <span className="block">{p.label}</span>
                       <span className="block text-steel text-xs mt-0.5">
-                        {p.workSeconds}s work / {p.restSeconds}s rest × {p.rounds}
+                        {presetDose(p)}
                       </span>
                     </button>
                   ))}

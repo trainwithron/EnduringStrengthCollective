@@ -1,7 +1,8 @@
 "use client";
 
 import type { SessionExerciseEntry } from "@/lib/types";
-import { clockText, isCardioName } from "@/lib/cardio-fields";
+import { clockText } from "@/lib/cardio-fields";
+import { isCardioName } from "@/lib/exercise-fields";
 import type { WeightUnit } from "@/lib/units";
 import { formatLift } from "@/lib/lift-weight";
 import { useLiftUnit } from "./lift-unit-context";

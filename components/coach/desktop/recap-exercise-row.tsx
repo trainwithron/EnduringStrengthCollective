@@ -4,7 +4,8 @@ import { useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { checked } from "@/lib/checked-write";
 import { fieldDef, orderTrackedFields, type TrackedField } from "@/lib/exercise-fields";
-import { CLOCK_LABEL, clockText, isCardioName } from "@/lib/cardio-fields";
+import { CLOCK_LABEL, clockText } from "@/lib/cardio-fields";
+import { isCardioName } from "@/lib/exercise-fields";
 import { recapSetValue, type RecapExercise } from "@/lib/session-recap-data";
 import { ChevronDown, ChevronUp } from "lucide-react";
 

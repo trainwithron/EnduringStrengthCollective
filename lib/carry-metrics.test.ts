@@ -118,10 +118,10 @@ describe("the AI week edit's swap", () => {
 
 describe("every place a new exercise gets its fields uses the name", () => {
   it("logger add, quick add, scan, builder quick entry, slot, rename, swap, AI builder, AI week edit, import", () => {
-    expect(src("components/logging/session-logger.tsx")).toContain("tracked_fields: loggerFieldsFor(name),");
+    expect(src("components/logging/session-logger.tsx")).toContain("tracked_fields: defaultTrackedFieldsFor(name),");
     expect(src("lib/add-session-exercises.ts")).toMatch(/if \(isCarryName\(d\.exerciseName\)\) return \[/);
-    expect(src("app/scan/[exerciseId]/page.tsx")).toContain("isCarryName(exercise.name) ? defaultTrackedFieldsFor(exercise.name)");
-    expect(src("components/coach/desktop/day-card.tsx")).toContain(": { tracked_fields: defaultTrackedFieldsFor(resolvedExerciseName) }");
+    expect(src("app/scan/[exerciseId]/page.tsx")).toContain("isCarryName(exercise.name) || isCardioName(exercise.name) ? defaultTrackedFieldsFor(exercise.name)");
+    expect(src("components/coach/desktop/day-card.tsx")).toContain("...defaultTrackedFieldsFor(resolvedExerciseName)] }");
     expect(src("components/coach/desktop/slot-card.tsx")).toContain("tracked_fields: defaultTrackedFieldsFor(slotPlaceholderName(spec)),");
     expect(src("lib/rename-program-exercise.ts")).toContain("const trackedFields = trackedFieldsAfterRename(oldName, name,");
     expect(src("components/coach/exercise-builder-card.tsx")).toContain("...(renamed.trackedFields ? { trackedFields: renamed.trackedFields } : {})");
@@ -135,7 +135,7 @@ describe("every place a new exercise gets its fields uses the name", () => {
     // the AI week edit reads each exercise's fields for its swap
     expect(src("app/api/ai/edit-weeks/route.ts")).toContain("trackedFields: (e.tracked_fields as string[] | null) ?? null,");
     // the scan checks a carry first (a library may file one under Cardio/Mobility)
-    expect(src("app/scan/[exerciseId]/page.tsx")).toContain('isCarryName(exercise.name) ? defaultTrackedFieldsFor(exercise.name) : exercise.category === "Cardio/Mobility"');
+    expect(src("app/scan/[exerciseId]/page.tsx")).toContain('isCarryName(exercise.name) || isCardioName(exercise.name) ? defaultTrackedFieldsFor(exercise.name) : exercise.category === "Cardio/Mobility"');
     // "every week from here on": the fields the database gave go to the card and to each later week
     const card = src("components/coach/exercise-builder-card.tsx");
     expect(card).toContain("const mineFields = done.result.fields[exercise.id] as TrackedField[] | undefined;");

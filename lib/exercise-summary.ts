@@ -1,7 +1,7 @@
 // A short, honest summary of what an exercise prescribes (pure): "3x10", "3x10 @ 50 lb", "3x60s", "3x8-10", "10/8/6 @ 135 lb". Used on the collapsed builder card and in the "Preview as my
 // client sees it" sheet, so a built day can be read at a glance.
 
-import type { TrackedField } from "@/lib/exercise-fields";
+import { workTimeText, type TrackedField } from "@/lib/exercise-fields";
 import type { ExerciseSetTarget } from "@/lib/types";
 
 type SummarySet = Pick<ExerciseSetTarget, "targetReps" | "targetWeight" | "targetTimeSeconds" | "targetDistance" | "targetHeight" | "targetRestSeconds" | "targetRestMaxSeconds"> &
@@ -40,7 +40,8 @@ function primary(sets: SummarySet[], tracked: TrackedField[]): { values: string[
   }
   if (tracked.includes("time")) {
     const v = sets.map((s) => (s.targetTimeSeconds != null ? clean(s.targetTimeSeconds) : "")).filter(Boolean);
-    if (v.length === sets.length && v.length > 0) return { values: v, suffix: "s" };
+    // from two minutes on a time reads "20:00", not "1200s"
+    if (v.length === sets.length && v.length > 0) return sets.some((s) => (s.targetTimeSeconds ?? 0) >= 120) ? { values: sets.map((s) => workTimeText(s.targetTimeSeconds as number)), suffix: "" } : { values: v, suffix: "s" };
   }
   if (tracked.includes("distance")) {
     const v = sets.map((s) => (s.targetDistance != null ? clean(s.targetDistance) : "")).filter(Boolean);
