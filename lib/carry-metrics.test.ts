@@ -118,14 +118,14 @@ describe("the AI week edit's swap", () => {
 
 describe("every place a new exercise gets its fields uses the name", () => {
   it("logger add, quick add, scan, builder quick entry, slot, rename, swap, AI builder, AI week edit, import", () => {
-    expect(src("components/logging/session-logger.tsx")).toContain("tracked_fields: defaultTrackedFieldsFor(name),");
+    expect(src("components/logging/session-logger.tsx")).toContain("tracked_fields: loggerFieldsFor(name),");
     expect(src("lib/add-session-exercises.ts")).toMatch(/if \(isCarryName\(d\.exerciseName\)\) return \[/);
     expect(src("app/scan/[exerciseId]/page.tsx")).toContain("isCarryName(exercise.name) ? defaultTrackedFieldsFor(exercise.name)");
     expect(src("components/coach/desktop/day-card.tsx")).toContain(": { tracked_fields: defaultTrackedFieldsFor(resolvedExerciseName) }");
     expect(src("components/coach/desktop/slot-card.tsx")).toContain("tracked_fields: defaultTrackedFieldsFor(slotPlaceholderName(spec)),");
     expect(src("lib/rename-program-exercise.ts")).toContain("const trackedFields = trackedFieldsAfterRename(oldName, name,");
     expect(src("components/coach/exercise-builder-card.tsx")).toContain("...(renamed.trackedFields ? { trackedFields: renamed.trackedFields } : {})");
-    expect(src("components/logging/exercise-card.tsx")).toContain("const swappedFields = trackedFieldsAfterRename(oldName, name, exercise.trackedFields);");
+    expect(src("components/logging/exercise-card.tsx")).toContain("const swappedFields = loggerFieldsAfterSwap(oldName, name, exercise.trackedFields);");
     expect(src("components/logging/exercise-card.tsx")).toContain("if (swappedFields) onTrackedFieldsChange(swappedFields);");
     expect(src("app/api/ai/build-day/route.ts")).toContain("const base = defaultTrackedFieldsFor(r.exerciseName);");
     expect(src("app/api/ai/edit-weeks/route.ts")).toContain("tracked_fields: defaultTrackedFieldsFor(");

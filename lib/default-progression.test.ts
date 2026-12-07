@@ -9,7 +9,7 @@ vi.mock("@/lib/supabase/client", () => ({ createBrowserClient: () => ({}) }));
 import { defaultProgressionGoal, increasedLoad, missStreak, isLowerBody, mergeSetPatch, nextLoad, repsForShownWeight, resetLoad, startingReps, suggestForSet, withSwapSuggestion, type PastSet } from "@/lib/default-progression";
 import { suggestionText } from "@/lib/day-logged";
 import { repTargetRange, repTargetValue } from "@/lib/rep-target";
-import { setSuggestionsFromHistory, suggestedWeightsFromHistory, tracksReps, tracksRepsAfterRename } from "@/lib/suggested-weights";
+import { setSuggestionsFromHistory, suggestedWeightsFromHistory, tracksReps } from "@/lib/suggested-weights";
 import { findCorrelatingWeightSuggestion } from "@/lib/set-suggestions";
 import { historyFromRows } from "@/lib/exercise-history-fetch";
 import { kgToLb } from "@/lib/units";
@@ -594,12 +594,7 @@ describe("owner decisions (Dec 4): jump size, layoff hold, second miss", () => {
     expect(read("components/logging/session-logger.tsx")).toContain("withSwapSuggestion(s, suggestions.get(s.id), history.lastWeight)");
   });
   it("a swap mid-workout reads the tracked fields as they will be under the new name", () => {
-    expect(tracksRepsAfterRename("Back Squat", "Suitcase Carry", ["reps", "weight"])).toBe(false);
-    expect(tracksRepsAfterRename("Suitcase Carry", "Back Squat", ["weight", "distance"])).toBe(true);
-    // fields someone chose stay
-    expect(tracksRepsAfterRename("Back Squat", "Suitcase Carry", ["reps", "weight", "rpe"])).toBe(true);
-    expect(tracksRepsAfterRename("Back Squat", "Back Squat", ["reps", "weight"])).toBe(true);
-    expect(tracksRepsAfterRename(null, "Suitcase Carry", null)).toBe(false);
-    expect(read("components/logging/session-logger.tsx")).toContain("tracksReps: tracksRepsAfterRename(current.exerciseName, name, current.trackedFields)");
+    // (which fields those are: lib/cardio-fields.test.ts)
+    expect(read("components/logging/session-logger.tsx")).toContain("tracksReps: tracksReps(loggerFieldsAfterSwap(current.exerciseName, name, current.trackedFields) ?? current.trackedFields, name)");
   });
 });

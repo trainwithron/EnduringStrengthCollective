@@ -18,6 +18,7 @@ import {
 } from "@/lib/exercise-fields";
 import { repTargetValue } from "@/lib/rep-target";
 import { completingFields, isSetFilled } from "@/lib/set-complete";
+import { CLOCK_LABEL, clockSeconds, clockText, clockTyped } from "@/lib/cardio-fields";
 import { InfoTip } from "@/components/shared/info-tip";
 import { MAX_REST_SECONDS, formatRest, formatRestSpan, parseRestInput, restForSet } from "@/lib/rest-time";
 
@@ -110,9 +111,12 @@ function GridCell({
   setNumber,
   coachRest,
   coachRestMax,
+  clock,
 }: {
   set: SetLogEntry;
   field: TrackedField;
+  // The time of a cardio exercise: minutes and seconds (lib/cardio-fields.ts), not plain seconds.
+  clock: boolean;
   // The rest the coach prescribed for this set (own or inherited): shown here as a fixed time, not an input.
   coachRest?: number | null;
   // The high end when the coach gave a range (coachRest is the low end).
@@ -138,7 +142,9 @@ function GridCell({
       ? ""
       : field === "rest" && typeof v === "number"
         ? formatRest(v)
-        : field === "weight" && typeof v === "number"
+        : clock && typeof v === "number"
+          ? clockText(v)
+          : field === "weight" && typeof v === "number"
           ? liftCellText(v, unit)
           : String(v);
   const [draft, setDraft] = useState(shown(value));
@@ -156,7 +162,7 @@ function GridCell({
     []
   );
   const def = fieldDef(field);
-  const isNumeric = (def.kind === "number" || field === "reps") && field !== "rest"; // logged reps is always a real integer
+  const isNumeric = (def.kind === "number" || field === "reps") && field !== "rest" && !clock; // logged reps is always a real integer
 
   useEffect(() => {
     setDraft(shown(value));
@@ -170,7 +176,7 @@ function GridCell({
 
   // Just the number: the row's label already says what it is, and a longer hint does not fit in the cell.
   // The suggestion as text in the person's unit (a stored pound value shows as kilograms for a kilogram client).
-  const suggestionText = suggestion === null || suggestion === undefined ? null : field === "weight" && typeof suggestion === "number" ? liftCellText(suggestion, unit) : String(suggestion);
+  const suggestionText = suggestion === null || suggestion === undefined ? null : field === "weight" && typeof suggestion === "number" ? liftCellText(suggestion, unit) : clock ? clockText(Number(suggestion)) : String(suggestion);
   // Reps shows the goal reps in grey when the default progression set one ("9"), else the coach's whole range ("12–15") while what a tap fills in is its low end (Ron, Nov 21: a range showed only "—").
   const placeholder = field === "rest" ? "m:ss" : field === "reps" && set.suggestedReps == null && set.targetRepsHint ? set.targetRepsHint : suggestionText ?? "—";
 
@@ -214,13 +220,15 @@ function GridCell({
             // A bare number under 20 is probably minutes typed without a unit ("2" for 2:00), so it is asked for again rather than saved as 2 seconds.
             return r.ok && !r.bare ? { ok: true as const, value: r.seconds } : { ok: false as const, message: "Rest needs a time like 1:30." };
           })()
-        : validateSetFieldInput(field, draft, unit);
+        : validateSetFieldInput(field, clock ? clockSeconds(draft) : draft, unit);
     if (!checked.ok) {
       setInvalid(checked.message);
       return;
     }
     setInvalid(null);
     onTouched();
+    // "0:90" reads back as 1:30
+    if (clock && typeof checked.value === "number") setDraft(clockText(checked.value));
     // A weight typed in kilograms is saved once as pounds. A cell the person only looked at keeps its stored pounds exactly (the shown kilograms are rounded, so converting them back would drift).
     if (field === "weight" && unit === "kg" && typeof checked.value === "number") {
       const same = typeof value === "number" && liftDisplayValue(value, unit) === checked.value;
@@ -260,15 +268,15 @@ function GridCell({
     <div className="relative w-full h-12 min-w-0">
       <input
         type={isNumeric ? "number" : "text"}
-        inputMode={isNumeric ? (field === "reps" ? "numeric" : "decimal") : undefined}
-        aria-label={`${field === "weight" ? `Weight (${liftUnitLabel(unit)})` : def.label} for set ${setNumber}${
+        inputMode={isNumeric ? (field === "reps" ? "numeric" : "decimal") : clock ? "numeric" : undefined}
+        aria-label={`${field === "weight" ? `Weight (${liftUnitLabel(unit)})` : clock ? "Time in minutes and seconds" : def.label} for set ${setNumber}${
           suggestion != null && draft.trim() === "" ? `, suggested ${suggestionText ?? suggestion}` : ""
         }${unsaved ? ", not saved yet" : ""}`}
-        placeholder={placeholder}
+        placeholder={clock && suggestionText == null ? "0:00" : placeholder}
         value={draft}
         disabled={readOnly}
         onChange={(e) => {
-          setDraft(e.target.value);
+          setDraft(clock ? clockTyped(e.target.value) : e.target.value);
           if (invalid) setInvalid(null);
         }}
         aria-invalid={invalid ? true : undefined}
@@ -443,7 +451,10 @@ export function ExerciseSetGrid({
   onSetChange,
   weightOptional = false,
   arrivedDone = false,
+  cardio = false,
 }: {
+  // A cardio exercise: its time is minutes and seconds.
+  cardio?: boolean;
   sets: SetLogEntry[];
   weightOptional?: boolean;
   trackedFields: TrackedField[];
@@ -457,7 +468,7 @@ export function ExerciseSetGrid({
   const { save } = useSetSave();
   // The weight row is labelled with the person's own unit (kg or lb), never a fixed "lb".
   const unit = useLiftUnit();
-  const rowLabel = (f: TrackedField) => (f === "weight" ? liftUnitLabel(unit) : fieldDef(f).label);
+  const rowLabel = (f: TrackedField) => (f === "weight" ? liftUnitLabel(unit) : cardio && f === "time" ? CLOCK_LABEL : fieldDef(f).label);
   // Sets the athlete has interacted with (see SetCompletionSync).
   const [touchedSetIds, setTouchedSetIds] = useState<Set<string>>(new Set());
   // Why a typed value can't be saved, per cell ("setId:field"): shown under the grid, where nothing cuts it off.
@@ -705,6 +716,7 @@ export function ExerciseSetGrid({
               ...fields.map((field) => (
                 <div key={`${set.id}:${field}`} data-set-row={set.id} data-set-field={field} className="min-w-0">
                   <GridCell
+                    clock={cardio && field === "time"}
                     set={set}
                     field={field}
                     readOnly={readOnly}

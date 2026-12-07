@@ -2,7 +2,7 @@ import { repTargetValue } from "@/lib/rep-target";
 import { isLowerBody, suggestForSet, type PastSet, type SetSuggestion } from "@/lib/default-progression";
 import { progressionKey } from "@/lib/progressions";
 import type { LoadUnit } from "@/lib/load-rounding";
-import { defaultTrackedFieldsFor, trackedFieldsAfterRename } from "@/lib/exercise-fields";
+import { defaultTrackedFieldsFor } from "@/lib/exercise-fields";
 
 // The gray weight (and goal reps) a set shows before anything is typed: found in the athlete's real logged history (the most recent past set of the same exercise with the same target reps, or the
 // same reps and RPE/RIR), reconciled with an explicit target weight on the set, and moved on by the default progression when the exercise has no rule of its own (lib/default-progression.ts).
@@ -41,13 +41,6 @@ export const PRIOR_SETS_SELECT = `
 // Whether an exercise is logged with reps: its own tracked fields, or the default for its name when it has none (a carry has no reps).
 export function tracksReps(trackedFields: readonly string[] | null | undefined, exerciseName: string | null | undefined): boolean {
   return (trackedFields ?? defaultTrackedFieldsFor(exerciseName)).includes("reps");
-}
-
-// The same for an exercise being swapped mid-workout, before its fields are saved under the new name: fields still the old name's default follow the new name (a squat swapped to a carry
-// stops tracking reps), fields someone chose stay.
-export function tracksRepsAfterRename(oldName: string | null | undefined, newName: string, trackedFields: readonly string[] | null | undefined): boolean {
-  const renamed = oldName != null && oldName !== newName && trackedFields ? trackedFieldsAfterRename(oldName, newName, trackedFields) : null;
-  return tracksReps(renamed ?? trackedFields, newName);
 }
 
 // A set marked unclear (set_logs.data_flag, e.g. weight and reps swapped in an import) is left out of the numbers until a coach counts it ("accepted") or fixes it.

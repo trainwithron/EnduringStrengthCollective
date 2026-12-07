@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { saved } from "@/lib/saved";
 import type { SessionExerciseEntry, SetLogEntry } from "@/lib/types";
-import { TRACKED_FIELD_DEFS, ACTUAL_COLUMN, ACTUAL_PROP, fieldDef, trackedFieldsAfterRename, type TrackedField } from "@/lib/exercise-fields";
+import { TRACKED_FIELD_DEFS, ACTUAL_COLUMN, ACTUAL_PROP, fieldDef, type TrackedField } from "@/lib/exercise-fields";
 import { UnclearPointsNote } from "@/components/logging/unclear-points-note";
 import { ExerciseSetGrid } from "./exercise-set-grid";
 import { AddSetButton, SetStepper } from "./set-stepper";
@@ -15,6 +15,8 @@ import { UNDO_REMOVE_SET_MS, canRemoveSet, lastSet, prescribedNote, removeSetCon
 import { useSetSave } from "./set-save-context";
 import { classifyEquipmentType } from "@/lib/equipment-classifier";
 import { isNoLoadExercise } from "@/lib/exercise-load";
+import { cardioSwitched, isCardioName, loggedAsCardio, loggerFieldsAfterSwap } from "@/lib/cardio-fields";
+import { isSetFilled } from "@/lib/set-complete";
 import { ExerciseVideoThread } from "./exercise-video-thread";
 import { useDemoLibrary, useOpenDemo } from "./demo-library-context";
 import { DemoHero } from "./demo-hero";
@@ -179,8 +181,8 @@ export function ExerciseCard({
     setSwapBusy(true);
     setSwapError(null);
     const oldName = exercise.exerciseName;
-    // Swapped to a carry or loaded walk, the fields become weight + distance while they are still the old exercise's default (lib/exercise-fields.ts); fields someone chose stay.
-    const swappedFields = trackedFieldsAfterRename(oldName, name, exercise.trackedFields);
+    // Swapped to a carry or loaded walk, the fields become weight + distance (to cardio: time + distance) while they are still the old exercise's default (lib/cardio-fields.ts); fields someone chose stay.
+    const swappedFields = loggerFieldsAfterSwap(oldName, name, exercise.trackedFields);
     const supabase = createBrowserClient();
     const { error } = await supabase
       .from("session_exercises")
@@ -366,6 +368,41 @@ export function ExerciseCard({
       }
       for (const set of exercise.sets) {
         onSetChange(set.id, { [prop]: null } as Partial<SetLogEntry>);
+      }
+    } finally {
+      setFieldsBusy(false);
+    }
+  }
+
+  // The Cardio button (Ron, Dec 7): one tap switches a cardio exercise from reps and pounds to time and distance, and back. What was typed in the boxes that go is cleared, asked first.
+  const isCardio = isCardioName(exercise.exerciseName);
+  const cardioOn = loggedAsCardio(exercise.trackedFields);
+  async function handleCardio() {
+    if (fieldsBusy) return;
+    const nextFields = cardioSwitched(exercise.trackedFields);
+    const dropped = exercise.trackedFields.filter((f) => !nextFields.includes(f));
+    const has = (s: SetLogEntry) => dropped.some((f) => s[ACTUAL_PROP[f] as keyof SetLogEntry] != null);
+    const filled = exercise.sets.filter(has);
+    if (filled.length > 0) {
+      const ok = await confirmDialog({
+        message: `Log ${cardioOn ? "reps and weight" : "time and distance"} instead? This clears the ${dropped.map((f) => (f === "time" ? "time" : metricName(f).toLowerCase())).join(" and ")} on ${filled.length} ${filled.length === 1 ? "set" : "sets"}.`,
+        confirmLabel: "Switch",
+      });
+      if (!ok) return;
+    }
+    setFieldsBusy(true);
+    try {
+      const supabase = createBrowserClient();
+      if (!(await saved(supabase.from("session_exercises").update({ tracked_fields: nextFields }).eq("id", exercise.id)))) return;
+      onTrackedFieldsChange(nextFields);
+      const cleared = Object.fromEntries(dropped.map((f) => [ACTUAL_COLUMN[f], null]));
+      const patch = Object.fromEntries(dropped.map((f) => [ACTUAL_PROP[f], null])) as Partial<SetLogEntry>;
+      const props = nextFields.filter((f) => f !== "rest").map((f) => ACTUAL_PROP[f]);
+      for (const set of filled) {
+        // a set with nothing left in it is not done any more
+        const undone = set.status === "completed" && !isSetFilled({ ...set, ...patch } as unknown as Record<string, unknown>, props, false);
+        if (!(await saved(supabase.from("set_logs").update({ ...cleared, ...(undone ? { status: "pending", completed_at: null } : {}) }).eq("id", set.id)))) return;
+        onSetChange(set.id, { ...patch, ...(undone ? { status: "pending" as const } : {}) });
       }
     } finally {
       setFieldsBusy(false);
@@ -619,7 +656,21 @@ export function ExerciseCard({
         />
       )}
 
+      {isCardio && !readOnly && (
+        <button
+          type="button"
+          aria-pressed={cardioOn}
+          aria-label="Cardio: log time and distance"
+          onClick={() => void handleCardio()}
+          disabled={fieldsBusy}
+          className={`mb-2 min-h-11 px-4 rounded-token-pill border font-body text-sm font-medium disabled:opacity-40 ${cardioOn ? "bg-rust border-rust text-graphite" : "border-rust text-rust-ink"}`}
+          data-cardio-button
+        >
+          Cardio
+        </button>
+      )}
       <ExerciseSetGrid
+        cardio={isCardio}
         sets={exercise.sets}
         trackedFields={gridFields}
         readOnly={readOnly}

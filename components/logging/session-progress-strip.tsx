@@ -1,6 +1,7 @@
 "use client";
 
 import type { SessionExerciseEntry } from "@/lib/types";
+import { clockText, isCardioName } from "@/lib/cardio-fields";
 import type { WeightUnit } from "@/lib/units";
 import { formatLift } from "@/lib/lift-weight";
 import { useLiftUnit } from "./lift-unit-context";
@@ -26,7 +27,7 @@ function lastCompletedSetSummary(exercise: SessionExerciseEntry, unit: WeightUni
     return `${setCount}×${last.reps}${weightPart}`;
   }
   if (exercise.trackedFields.includes("time") && last.timeSeconds != null) {
-    return `${setCount}×${last.timeSeconds}s`;
+    return isCardioName(exercise.exerciseName) ? `${setCount}×${clockText(last.timeSeconds)}` : `${setCount}×${last.timeSeconds}s`;
   }
   if (exercise.trackedFields.includes("distance") && last.distance != null) {
     return `${setCount}×${last.distance}`;

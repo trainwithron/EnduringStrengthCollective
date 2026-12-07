@@ -4,6 +4,7 @@ import { useState } from "react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { checked } from "@/lib/checked-write";
 import { fieldDef, orderTrackedFields, type TrackedField } from "@/lib/exercise-fields";
+import { CLOCK_LABEL, clockText, isCardioName } from "@/lib/cardio-fields";
 import { recapSetValue, type RecapExercise } from "@/lib/session-recap-data";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
@@ -18,7 +19,7 @@ function condensedSummary(exercise: RecapExercise): string {
     return `${count}×${first.reps}${weightPart}`;
   }
   if (exercise.trackedFields.includes("time") && first.timeSeconds != null) {
-    return `${count}×${first.timeSeconds}s`;
+    return isCardioName(exercise.exerciseName) ? `${count}×${clockText(first.timeSeconds)}` : `${count}×${first.timeSeconds}s`;
   }
   return `${count} ${count === 1 ? "set" : "sets"}`;
 }
@@ -127,7 +128,7 @@ export function RecapExerciseRow({
                   <th className="font-body text-xs text-steel uppercase pr-3 pb-1">Set</th>
                   {fields.map((f) => (
                     <th key={f} className="font-body text-xs text-steel uppercase pr-3 pb-1">
-                      {fieldDef(f).label}
+                      {f === "time" && isCardioName(exercise.exerciseName) ? CLOCK_LABEL : fieldDef(f).label}
                     </th>
                   ))}
                 </tr>
@@ -138,7 +139,7 @@ export function RecapExerciseRow({
                     <td className="font-body text-xs text-chalk pr-3 py-0.5">{i + 1}</td>
                     {fields.map((f) => (
                       <td key={f} className="font-body text-xs text-chalk pr-3 py-0.5">
-                        {recapSetValue(set, f as TrackedField) ?? "—"}
+                        {f === "time" && set.timeSeconds != null && isCardioName(exercise.exerciseName) ? clockText(set.timeSeconds) : recapSetValue(set, f as TrackedField) ?? "—"}
                       </td>
                     ))}
                   </tr>

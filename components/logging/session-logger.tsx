@@ -14,7 +14,7 @@ import type { SwipeDirection } from "@/components/athlete/swipe-direction-settin
 import { CompleteWorkoutButton } from "@/components/session/complete-workout-button";
 import { ResumeWorkoutButton } from "@/components/session/resume-workout-button";
 import { isNoLoadExercise } from "@/lib/exercise-load";
-import { defaultTrackedFieldsFor } from "@/lib/exercise-fields";
+import { loggerFieldsAfterSwap, loggerFieldsFor } from "@/lib/cardio-fields";
 import { RestTimerBar, type PendingGateTask } from "@/components/session/rest-timer-bar";
 import { QuickAddNlButton } from "./quick-add-nl-button";
 import { SessionProgressStrip } from "./session-progress-strip";
@@ -26,7 +26,7 @@ import type { DemoRow } from "@/lib/exercise-demo";
 import type { ReadForViewer } from "@/lib/read-content/for-viewer";
 import { ExerciseNameInput } from "@/components/coach/exercise-name-input";
 import { historyFromRows } from "@/lib/exercise-history-fetch";
-import { PRIOR_SETS_SELECT, setSuggestionsFromHistory, tracksRepsAfterRename } from "@/lib/suggested-weights";
+import { PRIOR_SETS_SELECT, setSuggestionsFromHistory, tracksReps } from "@/lib/suggested-weights";
 import { mergeSetPatch, withSwapSuggestion, type SetSuggestion } from "@/lib/default-progression";
 import { useLiftUnit } from "./lift-unit-context";
 import { afterSupersetSet, supersetLine, supersetPlaces } from "@/lib/supersets";
@@ -300,7 +300,7 @@ export function SessionLogger({
               patternName: current.patternName ?? null,
               ownRule: current.ownProgressionRule ?? false,
               // a swap: `current` is still the old exercise here, so its fields are read as they will be under the new name
-              tracksReps: tracksRepsAfterRename(current.exerciseName, name, current.trackedFields),
+              tracksReps: tracksReps(loggerFieldsAfterSwap(current.exerciseName, name, current.trackedFields) ?? current.trackedFields, name),
               sets: current.sets.map((s) => ({
                 id: s.id,
                 targetReps: s.targetRepsHint ?? s.targetReps ?? null,
@@ -388,8 +388,8 @@ export function SessionLogger({
           exercise_name: name,
           exercise_order: nextOrder,
           is_added: true,
-          // A carry or loaded walk starts with weight + distance (lib/exercise-fields.ts); anything else keeps the column's reps + weight.
-          tracked_fields: defaultTrackedFieldsFor(name),
+          // Cardio starts with time + distance, a carry or loaded walk with weight + distance (lib/cardio-fields.ts); anything else keeps the column's reps + weight.
+          tracked_fields: loggerFieldsFor(name),
         })
         .select("id, exercise_name, exercise_order, is_swapped, is_added, tracked_fields")
         .single();
