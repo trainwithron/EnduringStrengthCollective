@@ -14,24 +14,26 @@ describe("resolveProgressionTarget", () => {
   });
 
   describe("linear model", () => {
-    it("adds a fixed weight increment per elapsed step", () => {
+    it("adds a fixed weight increment for each session where every set hit", () => {
       const result = resolveProgressionTarget({
         model: "linear",
         config: { weightIncrement: 5, repIncrement: 0, unit: "lbs" },
         occurrenceIndex: 3,
-        referenceLog: { weight: 200, reps: 5 },
+        referenceLog: null,
         previousOccurrenceLog: null,
+        sessions: [[{ weight: 200, reps: 5 }], [{ weight: 205, reps: 5 }]],
       });
       expect(result).toMatchObject({ weight: 210, reps: 5 });
     });
 
-    it("applies a percentage increment relative to the reference weight", () => {
+    it("applies a percentage increment relative to the last weight", () => {
       const result = resolveProgressionTarget({
         model: "linear",
         config: { weightIncrement: 5, repIncrement: 0, unit: "percent" },
         occurrenceIndex: 2,
-        referenceLog: { weight: 200, reps: 5 },
+        referenceLog: null,
         previousOccurrenceLog: null,
+        sessions: [[{ weight: 200, reps: 5 }]],
       });
       expect(result).toMatchObject({ weight: 210, reps: 5 });
     });
@@ -41,8 +43,9 @@ describe("resolveProgressionTarget", () => {
         model: "linear",
         config: { weightIncrement: 0, repIncrement: 1, unit: "lbs" },
         occurrenceIndex: 4,
-        referenceLog: { weight: 100, reps: 5 },
+        referenceLog: null,
         previousOccurrenceLog: null,
+        sessions: [[{ weight: 100, reps: 5 }], [{ weight: 100, reps: 6 }], [{ weight: 100, reps: 7 }]],
       });
       expect(result).toMatchObject({ weight: 100, reps: 8 });
     });

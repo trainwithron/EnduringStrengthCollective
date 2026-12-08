@@ -51,7 +51,8 @@ describe("loads that can be loaded", () => {
       model: "linear",
       config: { weightIncrement: 5, repIncrement: 0, unit: "percent" },
       occurrenceIndex: 2,
-      referenceLog: { weight: 135, reps: 5 },
+      referenceLog: null,
+      sessions: [[{ weight: 135, reps: 5 }]],
       previousOccurrenceLog: null,
     });
     expect(up.weight).toBe(140); // 141.75 rounds down to 140
@@ -59,7 +60,8 @@ describe("loads that can be loaded", () => {
       model: "linear",
       config: { weightIncrement: 2, repIncrement: 0, unit: "percent" },
       occurrenceIndex: 2,
-      referenceLog: { weight: 20, reps: 5 },
+      referenceLog: null,
+      sessions: [[{ weight: 20, reps: 5 }]],
       previousOccurrenceLog: null,
     });
     expect(tiny.weight).toBe(25); // 20.4 would round back to 20: one step up instead
@@ -79,7 +81,7 @@ describe("set types", () => {
   });
   it("the progression loaders read the set type and skip uncounted sets", () => {
     const p = src("lib/progressions.ts");
-    expect(p).toContain("weight, reps, set_type,");
+    expect(p).toContain("weight, reps, set_order, set_type,");
     expect(p).toContain("reps, set_order, set_type,");
     expect(p).toContain("if (!countsForProgress(row.set_type)) continue;");
   });

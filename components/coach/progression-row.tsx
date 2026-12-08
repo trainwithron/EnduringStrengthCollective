@@ -31,7 +31,7 @@ function summarize(existing: ExistingProgression | null): string {
 
   if (existing.model === "linear") {
     const c = existing.config as LinearConfig;
-    return `Linear · +${c.weightIncrement}${unit}/occurrence${
+    return `Linear · +${c.weightIncrement}${unit} when every set hits${
       c.repIncrement ? `, +${c.repIncrement} reps` : ""
     }`;
   }
@@ -241,9 +241,9 @@ export function ProgressionRow({
             <div className="flex gap-2">
               <div className="flex-1">
                 <label className="font-body text-xs text-steel uppercase tracking-wide">
-                  Weight increment / occurrence
+                  Weight added when every set hits
                 </label>
-                <input aria-label="Weight increment per occurrence"
+                <input aria-label="Weight added when every set hits"
                   type="number"
                   value={weightIncrement}
                   onChange={(e) => setWeightIncrement(e.target.value)}
@@ -252,9 +252,9 @@ export function ProgressionRow({
               </div>
               <div className="flex-1">
                 <label className="font-body text-xs text-steel uppercase tracking-wide">
-                  Rep increment / occurrence
+                  Reps added when every set hits
                 </label>
-                <input aria-label="Rep increment per occurrence"
+                <input aria-label="Reps added when every set hits"
                   type="number"
                   value={repIncrement}
                   onChange={(e) => setRepIncrement(e.target.value)}

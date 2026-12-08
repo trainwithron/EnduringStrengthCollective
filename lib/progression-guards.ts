@@ -5,7 +5,7 @@ import type { ProgressionTarget } from "@/lib/progressions";
 // so Ron can change a number in one place.
 //   * A break: 21 to 34 days since the exercise was last done, start back at 95 percent; 35 to 55 days, 90 percent; 56 days or more, no number is suggested (the athlete is told to check with the coach).
 //     (Raised from 14 and 28 days so an exercise a program schedules every other week is not a break each time; and a gap close to the exercise's own usual gap is never a break, see normalGapDays.)
-//   * A ladder for misses (double progression): the weight is held after the 1st and 2nd consecutive miss at one weight, and after the 3rd the next goal is 90 percent of it. Only that exercise moves.
+//   * A ladder for misses (double progression and the fixed-step rule): the weight is held after the 1st and 2nd consecutive miss at one weight, and after the 3rd the next goal is 90 percent of it. Only that exercise moves.
 //   * There is NO age-based cap on a step up (Ron, Oct 17: "it's not a cap, it's just progressive overload"): the size of a step is the coach's progression increment (5 lb, or 2.5 kg for a kilogram client, when
 //     the coach has not set one), the same for every athlete whatever their age.
 //   * A session that was scheduled but not done is not a miss and does not move any number (there is simply no previous log to build on).
@@ -90,7 +90,7 @@ export function applyContractGuards(args: {
   // The weight lifted last time (the heaviest counted set), or null.
   previousWeight: number | null;
   daysSince: number | null;
-  // Consecutive misses at the last weight (double progression only; 0 for the other models).
+  // Consecutive misses at the last weight (double progression and the fixed-step rule; 0 for the other models).
   missStreak: number;
   // How many days there normally are between this exercise's sessions (from its last two logged times), or null when that is not known. An exercise a program schedules every other week or every fourth
   // week is not "a break" each time it comes up: the break rules apply only when the gap is clearly longer than usual.

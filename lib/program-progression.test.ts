@@ -40,7 +40,7 @@ describe("program-wide double progression", () => {
     expect(validateDouble(DEFAULT_DOUBLE)).toBeNull();
     expect(validateDouble({ low: 12, high: 8, increment: 5 })).toMatch(/higher/);
     expect(validateDouble({ low: 8, high: 12, increment: 0 })).toMatch(/more than 0/);
-    expect(describeDouble(DEFAULT_DOUBLE)).toBe("Everyone starts at 8 reps. When they hit 12 reps on their heaviest set, the weight goes up 5 lb and reps go back to 8.");
+    expect(describeDouble(DEFAULT_DOUBLE)).toBe("Everyone starts at 8 reps. When they hit 12 reps on every set, the weight goes up 5 lb and reps go back to 8.");
   });
   it("one save writes the engine's own rows for every exercise and the rep range on every set", async () => {
     const { calls, db } = fakeDb();

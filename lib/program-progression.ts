@@ -20,9 +20,9 @@ export function validateDouble(s: DoubleSettings): string | null {
   return null;
 }
 
-// What it will do, in plain words. The engine looks at the heaviest set of the last time the exercise was done.
+// What it will do, in plain words. The engine looks at every working set of the last time the exercise was done.
 export function describeDouble(s: DoubleSettings): string {
-  return `Everyone starts at ${s.low} reps. When they hit ${s.high} reps on their heaviest set, the weight goes up ${s.increment} lb and reps go back to ${s.low}.`;
+  return `Everyone starts at ${s.low} reps. When they hit ${s.high} reps on every set, the weight goes up ${s.increment} lb and reps go back to ${s.low}.`;
 }
 
 export function doubleConfig(s: DoubleSettings): DoubleProgressionConfig {
