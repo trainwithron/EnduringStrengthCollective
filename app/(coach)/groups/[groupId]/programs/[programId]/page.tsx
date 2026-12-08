@@ -50,7 +50,7 @@ export default async function ProgramDetailPage(
     // always landed back at the top and had to manually find and expand
     // that week themselves. `?week=N` lets the mini-view jump straight
     // to the right week already open.
-    searchParams: Promise<{ week?: string; forClient?: string; clientGroup?: string; edit?: string; templateNote?: string; swap?: string; reopened?: string; addSlot?: string }>;
+    searchParams: Promise<{ week?: string; forClient?: string; clientGroup?: string; edit?: string; templateNote?: string; swap?: string; reopened?: string; addSlot?: string; start?: string }>;
   }
 ) {
   const params = await props.params;
@@ -95,6 +95,32 @@ export default async function ProgramDetailPage(
   if (!program) {
     return (
       <NoAccess>This program isn&apos;t available, or you don&apos;t have access to it.</NoAccess>
+    );
+  }
+
+  // "Start workout" on a coach's own Home (Ron, Dec 8): this week's days, one tap starts one. On a computer too, never the builder.
+  if (searchParams.start === "1" && membership.role === "coach" && !(await getEffectiveAthlete(params.groupId, user.id)).isActingAsOther) {
+    const onPhone = await prefersAthleteStyleView();
+    const pickDay = (
+      <ProgramPlainView
+        belowSpotlight={onPhone}
+        groupId={params.groupId}
+        programId={params.programId}
+        userId={user.id}
+        isCoach
+        subjectId={user.id}
+        backHref={`/groups/${params.groupId}`}
+        workoutHrefBase={`/groups/${params.groupId}/workouts`}
+        logging={{ programs: [], startsDay: true }}
+        program={{ name: program.name, start_date: program.start_date, training_days: program.training_days, visibility_window: program.visibility_window as VisibilityWindow | null, athlete_id: (program as { athlete_id?: string | null }).athlete_id ?? null }}
+      />
+    );
+    return onPhone ? (
+      <CoachMobileShell groupId={params.groupId} groupName="">
+        {pickDay}
+      </CoachMobileShell>
+    ) : (
+      pickDay
     );
   }
 

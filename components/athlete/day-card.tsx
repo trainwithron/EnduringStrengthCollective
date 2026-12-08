@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { sessionBalanceLine } from "@/lib/session-credit-copy";
-import { VIEW_PROGRAM_LABEL, startLabel, weekdayName } from "@/lib/coach-log-choice";
 import { Lock, Check } from "lucide-react";
 import { TodayWidget, type TodayMacros, type TodayHabit } from "./today-widget";
 import { WeightLogWidget, type WeightLogEntry } from "./weight-log-widget";
@@ -77,7 +76,7 @@ export function DayCard({
   bookHref?: string | null;
   // The session each finished workout was logged in (audit C13): "View" opens it.
   doneSessionByWorkout?: Record<string, string>;
-  // A coach looking at their OWN training: today's workout offers the same small choice as the client Log page, "Start [Day]'s workout" and "View whole program".
+  // A coach looking at their OWN training: Start opens their program on the week where they left off, to pick the day (Ron, Dec 8).
   ownChoice?: boolean;
   // Shown right under the workout card(s) for the day, before nutrition and weight (the client's programs on Home).
   afterWorkout?: React.ReactNode;
@@ -229,8 +228,14 @@ function WorkoutSection({
 }) {
   // The workout left open is this one: one button that resumes it (CL7, Nov 21: a "Finish your workout" card and a "Start workout" both did it).
   const isResume = (workoutId: string | null) => isToday && !!resume && workoutId === resume.workoutId;
-  const startOrResumeHref = (workoutId: string | null) => (isResume(workoutId) ? `/sessions/${resume!.sessionId}?resume=1` : startHref(groupId, workoutId, isToday));
-  const startText = (workoutId: string | null) => (isResume(workoutId) ? "Resume workout" : isToday ? (ownChoice ? startLabel(weekdayOfDate(dateKey)) : "Start workout") : "View planned workout");
+  // A coach's own Start opens the program on the week where they left off, to pick the day (Ron, Dec 8); a client's starts today's workout.
+  const startOrResumeHref = (workoutId: string | null, programId: string | null | undefined) =>
+    isResume(workoutId)
+      ? `/sessions/${resume!.sessionId}?resume=1`
+      : ownChoice && isToday && programId
+      ? `/groups/${groupId}/programs/${programId}?start=1`
+      : startHref(groupId, workoutId, isToday);
+  const startText = (workoutId: string | null) => (isResume(workoutId) ? "Resume workout" : isToday ? "Start workout" : "View planned workout");
   const readinessChip = wellnessCheckin ? (
     <span className="font-body text-xs font-normal text-steel bg-surface-2 rounded-token-pill px-2 py-0.5 ml-2 align-middle">
       Feeling {Math.round(computeReadinessAverage(wellnessCheckin))}/5 today
@@ -298,7 +303,7 @@ function WorkoutSection({
                 <div className="mt-3">
                   {x.status === "planned" && (
                     <Link
-                      href={startOrResumeHref(x.workoutId)}
+                      href={startOrResumeHref(x.workoutId, x.programId)}
                       className={
                         isToday && i === firstPlannedIndex
                           ? START_BUTTON
@@ -310,7 +315,6 @@ function WorkoutSection({
                       {startText(x.workoutId)}
                     </Link>
                   )}
-                  {ownChoice && x.status === "planned" && isToday && <ViewWholeProgramLink groupId={groupId} programId={x.programId} />}
                   {x.status === "missed" && <p className="font-body text-sm text-steel">Not logged.</p>}
                   {x.status === "locked" && (
                     <p className="font-body text-sm text-steel flex items-center gap-1.5">
@@ -426,7 +430,7 @@ function WorkoutSection({
         )}
         {workout.status === "planned" && (
           <Link
-            href={startOrResumeHref(workout.workoutId)}
+            href={startOrResumeHref(workout.workoutId, sessions[0]?.programId)}
             className={
               isPrimary
                 ? START_BUTTON
@@ -436,24 +440,8 @@ function WorkoutSection({
             {startText(workout.workoutId)}
           </Link>
         )}
-        {ownChoice && isToday && workout.status === "planned" && <ViewWholeProgramLink groupId={groupId} programId={sessions?.[0]?.programId ?? null} />}
       </div>
     </TodayFrame>
-  );
-}
-
-// "Tuesday" for a calendar date (yyyy-mm-dd); the date is already the coach's own day, so the weekday is read straight from it.
-function weekdayOfDate(dateKey: string): string {
-  return weekdayName(new Date(`${dateKey}T12:00:00Z`), "UTC");
-}
-
-// The second half of the coach's own choice: the whole program (every week and day open), one tap away.
-function ViewWholeProgramLink({ groupId, programId }: { groupId: string; programId: string | null }) {
-  if (!programId) return null;
-  return (
-    <Link href={`/groups/${groupId}/programs/${programId}`} className="mt-2 w-full h-11 flex items-center justify-center rounded-token-pill border border-steel/40 text-chalk font-body text-sm">
-      {VIEW_PROGRAM_LABEL}
-    </Link>
   );
 }
 

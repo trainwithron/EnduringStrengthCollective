@@ -124,8 +124,8 @@ export function CoachSpotHub({
       }
     }
     const request = ++needsRequest.current;
-    // shared with the app icon's badge when both ask at once; a failed read leaves the button with no dot. Opening Spotlight asks for the full answer (where Start goes).
-    void fetchSpotNeeds(opening).then((data) => {
+    // shared with the app icon's badge when both ask at once; a failed read leaves the button with no dot.
+    void fetchSpotNeeds().then((data) => {
       if (!data || request !== needsRequest.current) return;
       try {
         window.sessionStorage.setItem(SPOT_NEEDS_CACHE_KEY, spotNeedsCacheEntry(data, org, Date.now()));

@@ -35,7 +35,7 @@ export function ProgramDayPicker({
   canEdit,
   isCoachViewing,
   nowIso,
-  startLabel,
+  logging = null,
   assign = null,
   belowSpotlight = false,
 }: {
@@ -51,8 +51,10 @@ export function ProgramDayPicker({
   canEdit: boolean;
   isCoachViewing: boolean;
   nowIso: string;
-  // Overrides the day sheet's button text (the coach logging for a client says "Log this workout").
-  startLabel?: string;
+  // A coach starting a workout, a client's or their own (Ron, Dec 8: "it should pull up the program for that week, and then I should be able to select the day quickly"): the days come first (no progress card,
+  // no big Continue) and one tap on a day opens that day, whose own page shows the exercises and Start. programs: a client on two or more switches between them here. footer: Wing it.
+  // startsDay: the tap starts the day at once (their own workout; a client's day page also asks which kind of session it is). A day already done opens its page.
+  logging?: { programs: { id: string; name: string; href: string; on: boolean }[]; footer?: React.ReactNode; startsDay?: boolean } | null;
   // The coach's own view: the builder's "Assign to clients" button and panel, the same ones (null for a client, and for the coach logging for a client).
   assign?: { programId: string; programName: string; groupId: string; aiDraft: boolean } | null;
   // Inside the coach's phone app the Spotlight button is fixed at the top centre: the header starts below it.
@@ -92,10 +94,27 @@ export function ProgramDayPicker({
         <h1 className="font-display font-bold text-3xl leading-none mt-1 uppercase break-words">{title}</h1>
       </header>
 
+      {logging && logging.programs.length > 1 && (
+        <nav className="px-5 pb-2 flex flex-wrap gap-2" aria-label="Programs">
+          {logging.programs.map((p) => (
+            <Link
+              key={p.id}
+              href={p.href}
+              replace
+              aria-current={p.on ? "page" : undefined}
+              className={`min-h-11 inline-flex items-center px-4 rounded-full border font-body text-sm ${p.on ? "border-rust text-rust-ink" : "border-steel/30 text-steel"}`}
+            >
+              {p.name}
+            </Link>
+          ))}
+        </nav>
+      )}
+
       {weeks.length === 0 ? (
         <p className="px-5 pt-4 font-body text-sm text-steel">Nothing in this program yet.</p>
       ) : (
         <>
+          {!logging && (
           <section className="mx-5 mt-2 rounded-2xl bg-surface/70 border border-steel/20 px-4 py-4 grid grid-cols-3 items-center text-center" aria-label="Program progress">
             <div>
               <p className="font-display font-bold text-3xl leading-none">{stats.weeks}</p>
@@ -132,19 +151,22 @@ export function ProgramDayPicker({
               </div>
             </div>
           </section>
+          )}
 
-          {upNext && !upNext.day.lockedLabel && (
+          {!logging && upNext && !upNext.day.lockedLabel && (
             <Link
               href={`${workoutHrefBase}/${upNext.day.id}`}
               className="mx-5 mt-4 flex items-center justify-center min-h-14 rounded-full bg-rust text-graphite font-display font-bold uppercase tracking-wide text-base"
             >
-              {startLabel ? startLabel : isCoachViewing ? "Open" : "Continue"}: {dayCardTitle(upNext.week, upNext.day)}
+              {isCoachViewing ? "Open" : "Continue"}: {dayCardTitle(upNext.week, upNext.day)}
             </Link>
           )}
           {/* (Dec 5 audit: "3/5" sat above "Program complete" when the last workout was done but earlier ones were skipped) */}
           {programComplete && (
             <p className="mx-5 mt-4 font-body text-sm text-chalk text-center">
-              {stats.complete < stats.workouts
+              {logging
+                ? "That was the last workout of this program. Pick any day to do it again."
+                : stats.complete < stats.workouts
                 ? "You reached the end of this program. Every week is below if you want to do a workout you skipped."
                 : "Program complete. Every week is below if you want to do one again."}
             </p>
@@ -177,13 +199,8 @@ export function ProgramDayPicker({
           <ul className="px-5 pt-3 space-y-3" aria-label={`Week ${weekNumber} days`}>
             {(week?.days ?? []).map((d) => {
               const done = d.completedAt != null;
-              return (
-                <li key={d.id}>
-                  <button
-                    type="button"
-                    onClick={() => setOpen({ week: weekNumber, day: d })}
-                    className="w-full flex items-center gap-3 rounded-2xl bg-surface/70 border border-steel/20 p-4 text-left active:bg-surface min-h-[88px]"
-                  >
+              const card = (
+                <>
                     <span className={`shrink-0 w-12 h-12 rounded-full flex items-center justify-center ${done ? "bg-positive/20 text-positive" : "bg-rust/15 text-rust-ink"}`} aria-hidden="true">
                       {done ? <Check className="w-6 h-6" strokeWidth={3} /> : <Dumbbell className="w-5 h-5" />}
                     </span>
@@ -203,13 +220,28 @@ export function ProgramDayPicker({
                       </span>
                     </span>
                     <ChevronRight className="w-5 h-5 text-steel shrink-0" aria-hidden="true" />
-                  </button>
+                </>
+              );
+              const look = `w-full flex items-center gap-3 rounded-2xl bg-surface/70 border p-4 text-left active:bg-surface min-h-[88px] ${logging && d.id === upNextDayId ? "border-rust" : "border-steel/20"}`;
+              return (
+                <li key={d.id}>
+                  {logging ? (
+                    <Link href={`${workoutHrefBase}/${d.id}${logging.startsDay && !done ? "?start=1" : ""}`} prefetch={logging.startsDay ? false : undefined} className={look} data-log-day>
+                      {card}
+                    </Link>
+                  ) : (
+                    <button type="button" onClick={() => setOpen({ week: weekNumber, day: d })} className={look}>
+                      {card}
+                    </button>
+                  )}
                 </li>
               );
             })}
           </ul>
         </>
       )}
+
+      {logging?.footer && <div className="px-5 pt-5">{logging.footer}</div>}
 
       {open && (
         <div className="fixed inset-0 z-50 flex flex-col justify-end" role="dialog" aria-modal="true" aria-label={dayCardTitle(open.week, open.day)}>
@@ -263,7 +295,7 @@ export function ProgramDayPicker({
                   href={`${workoutHrefBase}/${open.day.id}`}
                   className="flex items-center justify-center min-h-14 rounded-full bg-rust text-graphite font-display font-bold uppercase tracking-wide text-lg"
                 >
-                  {startLabel ?? (isCoachViewing ? "Open this workout" : "Start Workout")}
+                  {isCoachViewing ? "Open this workout" : "Start Workout"}
                 </Link>
               )}
             </div>

@@ -18,9 +18,8 @@ import { COACH_CHECKINS_PATH } from "@/lib/weekly-checkin";
 export function SpotNeedsTop({ needs, onNavigated, onChanged }: { needs: SpotNeeds; onNavigated: () => void; onChanged?: () => void }) {
   const now = new Date();
   const showNext = needs.next && needs.next.athleteId !== needs.open?.athleteId;
-  // Audit P11 (Nov 21): the client's log page, which offers today's workout and Wing it (it used to open their profile when they had no program). PH24: when that page would offer
-  // exactly one Start, the workout itself (one Start tap, not two).
-  const nextHref = needs.next ? needs.next.startHref || `/groups/${needs.next.groupId}/athletes/${needs.next.athleteId}/log` : null;
+  // The client's log page: their program on the week where they left off, every day one tap away, and Wing it (Ron, Dec 8; it used to go straight into one day, which was wrong when they came in on another).
+  const nextHref = needs.next ? `/groups/${needs.next.groupId}/athletes/${needs.next.athleteId}/log` : null;
 
   return (
     <div className="col-span-2 space-y-3" data-spot-needs>

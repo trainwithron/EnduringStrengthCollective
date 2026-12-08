@@ -70,8 +70,8 @@ export function CompleteWorkoutButton({
   raised?: boolean;
   // Set when a coach is logging this session FOR a client (not the client's own login): finishing ends on the client's card (Ron, Dec 8), and
   // no feed post is made in the name of a client under 18. offerWalkIn: asked "Put this on your calendar?" after a workout with no session on the calendar (never in a team-sport
-  // group, which does not use sessions).
-  coachMode?: { homeHref: string; clientIsMinor: boolean; offerWalkIn?: boolean };
+  // group, which does not use sessions). askEffort: asked how hard it was for the client, since the next goals use it (lib/effort.ts; Ron, Dec 8); not after a mobility-only workout.
+  coachMode?: { homeHref: string; clientIsMinor: boolean; offerWalkIn?: boolean; askEffort?: boolean };
   // The group's "Post-workout cards and PR notices" setting (off: no feed card, no share card).
   postWorkoutCards?: boolean;
   // Something is being asked or said here: the logger takes its own bar and the rest timer out of the way (they share the bottom of the screen).
@@ -125,9 +125,9 @@ export function CompleteWorkoutButton({
   // Post-session RPE (half_finished_ideas_full_audit.md #18, greenlit by
   // Ron as a single post-session one-tap prompt, not per-set averaged
   // RPE) — the flagship training-load signal. Shown first, before the
-  // weight nudge, for the same own-session-only reason: it's the
-  // athlete's own subjective read on the session that just ended, so a
-  // coach logging a client's in-person session never sees it.
+  // weight nudge. A coach logging a client's in-person session is asked
+  // too, about the client (Ron, Dec 8: the next goals use the effort); the
+  // weight question stays the person's own.
   const [rpeNudge, setRpeNudge] = useState<{ athleteId: string; groupId: string; navHref: string } | null>(null);
   const [rpeSubmitting, setRpeSubmitting] = useState(false);
 
@@ -444,17 +444,20 @@ export function CompleteWorkoutButton({
     // With no card (the group has them off, or it could not be made): a coach stays on this finished workout, anyone else goes home.
     const navHref = announced.href ?? (coachMode ? `/sessions/${sessionId}` : `/groups/${result.group_id}`);
 
-    // RPE comes first (own-session only, same reasoning as the weight
-    // nudge below — it's the athlete's own subjective read on the session
-    // that just ended). Once it's submitted/skipped,
-    // checkWeightThenNavigate below carries on to the existing
-    // weight-nudge-or-navigate logic.
-    if (askAfter ?? raised) {
+    // The effort question comes first. Once it's submitted/skipped,
+    // afterEffort below carries on: the weight question for the person's
+    // own workout, the calendar question for a coach logging a client.
+    if ((askAfter ?? raised) || coachMode?.askEffort) {
       setRpeNudge({ athleteId: result.athlete_id, groupId: result.group_id, navHref });
       setSubmitting(false);
       return;
     }
 
+    await askWalkInThenNavigate(navHref);
+  }
+
+  async function askWalkInThenNavigate(navHref: string) {
+    const supabase = createBrowserClient();
     // Logged for a client with no booking linked (none at Start, and the database found none when it was finished): offer it as a walk-in. Not in a team-sport group (no sessions there).
     if (coachMode?.offerWalkIn) {
       const { data: done } = await supabase.from("athlete_sessions").select("booking_id, started_at, completed_at").eq("id", sessionId).maybeSingle();
@@ -467,6 +470,11 @@ export function CompleteWorkoutButton({
     }
 
     finishNavigation(navHref);
+  }
+
+  async function afterEffort({ athleteId, groupId, navHref }: { athleteId: string; groupId: string; navHref: string }) {
+    if (coachMode) await askWalkInThenNavigate(navHref);
+    else await checkWeightThenNavigate(athleteId, groupId, navHref);
   }
 
   async function checkWeightThenNavigate(athleteId: string, groupId: string, navHref: string) {
@@ -493,16 +501,14 @@ export function CompleteWorkoutButton({
     setRpeSubmitting(false);
     // A failed save keeps the person on the rating prompt (tap again to try again, Skip to move on).
     if (!rpeSaved) return;
-    const { athleteId, groupId, navHref } = rpeNudge;
     setRpeNudge(null);
-    await checkWeightThenNavigate(athleteId, groupId, navHref);
+    await afterEffort(rpeNudge);
   }
 
   async function handleSkipRpe() {
     if (!rpeNudge) return;
-    const { athleteId, groupId, navHref } = rpeNudge;
     setRpeNudge(null);
-    await checkWeightThenNavigate(athleteId, groupId, navHref);
+    await afterEffort(rpeNudge);
   }
 
   const panelOpen = confirming || longRunSeconds != null || !!error || submitting || !!walkIn || !!rpeNudge || !!weightNudge;
@@ -543,7 +549,7 @@ export function CompleteWorkoutButton({
           raised ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]" : "bottom-0"
         } left-0 right-0 z-40 bg-graphite border-t border-steel/20 px-5 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]`}
       >
-        <p className="font-body text-sm text-chalk mb-2">How hard was that whole session? (1-10)</p>
+        <p className="font-body text-sm text-chalk mb-2">{coachMode ? "How hard was that whole session for them? (1-10)" : "How hard was that whole session? (1-10)"}</p>
         <div className="grid grid-cols-5 gap-1.5">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
             <button

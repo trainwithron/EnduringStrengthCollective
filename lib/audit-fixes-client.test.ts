@@ -139,6 +139,20 @@ describe("C8 / C13 Home's Start and View", () => {
     const btn = read("components/logging/start-workout-button.tsx");
     expect(btn).toContain("if (!autoStart || autoStarted.current) return;");
   });
+  it("a coach's own Start opens their program's week to pick the day (Ron, Dec 8); one left open still resumes, and a client's is unchanged", () => {
+    const card = (extra: object) =>
+      renderToStaticMarkup(
+        createElement(DayCard, {
+          ...dayCardProps, workout: { status: "planned", workoutId: "w1", title: "Day 1" }, canBook: false,
+          sessions: [{ programId: "p1", heading: "Strength", status: "planned", workoutId: "w1", title: "Day 1" }], ...extra,
+        } as never)
+      );
+    expect(card({ ownChoice: true })).toContain('href="/groups/g/programs/p1?start=1"');
+    expect(card({ ownChoice: true })).not.toContain("w1?start=1");
+    expect(card({ ownChoice: true, resume: { sessionId: "s1", workoutId: "w1" } })).toContain('href="/sessions/s1?resume=1"');
+    expect(card({})).toContain('href="/groups/g/workouts/w1?start=1"');
+    expect(read("app/(coach)/groups/[groupId]/page.tsx")).toContain("ownChoice={isCoach && !isActingAsOther && athleteId === user?.id}");
+  });
   it("View on a finished workout opens its session", () => {
     expect(viewHref("g", "w1", { w1: "s9" })).toBe("/sessions/s9");
     expect(viewHref("g", "w2", { w1: "s9" })).toBe("/groups/g/workouts/w2");
@@ -247,8 +261,8 @@ describe("Spotlight and the phone coach shell", () => {
     expect(read("components/coach/desktop/use-template-panel.tsx")).toContain("onClick={onClose} data-spot-keep-open>");
   });
   it("P11: Start {Name}'s workout opens their log page (today's workout or Wing it)", () => {
-    // (PH24, Nov 21: straight into the workout when the log page would offer exactly one Start)
-    expect(read("components/coach/mobile/spot-needs-top.tsx")).toContain("const nextHref = needs.next ? needs.next.startHref || `/groups/${needs.next.groupId}/athletes/${needs.next.athleteId}/log` : null;");
+    // (Ron, Dec 8: never straight into one day; the log page is the program's week)
+    expect(read("components/coach/mobile/spot-needs-top.tsx")).toContain("const nextHref = needs.next ? `/groups/${needs.next.groupId}/athletes/${needs.next.athleteId}/log` : null;");
   });
   it("P19: Start your own workout starts it (through the own space's Today)", () => {
     // (PH10, Nov 21: no longer in Spotlight's Clients panel; Home and the computer's picker start it)

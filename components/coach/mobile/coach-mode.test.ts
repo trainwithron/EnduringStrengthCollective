@@ -15,19 +15,19 @@ describe("coach mode: a coach logging a workout for a client on the phone", () =
     expect(read("components/coach/mobile/coach-spot-hub.tsx")).toContain("href={homeHref}");
     expect(bar).toContain("bg-rust");
   });
-  it("the log screens carry the frame (the workout, and the which-session and no-program pages)", () => {
+  it("the log screens carry the frame (the workout, and the program's week and no-program pages)", () => {
     const workout = read("app/(coach)/groups/[groupId]/athletes/[athleteId]/log/[workoutId]/page.tsx");
     expect(workout).toContain("<CoachModeBar");
     expect(workout).toContain("loggedByCoach");
     const list = read("app/(coach)/groups/[groupId]/athletes/[athleteId]/log/page.tsx");
-    expect((list.match(/<CoachModeBar/g) ?? []).length).toBe(3);
+    expect((list.match(/<CoachModeBar/g) ?? []).length).toBe(2);
   });
   it("the coach-logged session screen carries it only for a coach viewing a coach-logged session, and passes the minor flag on", () => {
     const page = read("app/sessions/[sessionId]/page.tsx");
     expect(page).toContain("const coachModeFor = session.logged_by_coach && !isOwnSession && viewerIsCoach;");
     expect(page).toContain("athleteIsMinor(supabase, session.athlete_id)");
     expect(page).toContain("coachMode={coachModeClient ? { homeHref: coachHomeHref, clientIsMinor: coachModeClient.isMinor, offerWalkIn: !isTeamSportGroup((groupRow as { team_mode?: boolean | null } | null)?.team_mode) } : undefined}");
-    expect(read("components/logging/session-logger.tsx")).toContain("coachMode={coachMode}");
+    expect(read("components/logging/session-logger.tsx")).toContain("coachMode={coachMode && { ...coachMode, askEffort:");
   });
   it("finishing ends on the workout card, for a coach logging for a client too (Ron, Dec 8), and posts nothing to the feed for a client under 18", () => {
     const btn = read("components/session/complete-workout-button.tsx");

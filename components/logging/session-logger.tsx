@@ -657,7 +657,7 @@ export function SessionLogger({
           raised={raised && !exercises.every((e) => isNoLoadExercise(e.exerciseName))}
           // The person's own workout asks their effort score after Complete (a no-load session does not); not tied to "raised", which is false while a workout is live.
           askAfter={athleteId === viewerId && !coachMode && !exercises.every((e) => isNoLoadExercise(e.exerciseName))}
-          coachMode={coachMode}
+          coachMode={coachMode && { ...coachMode, askEffort: !exercises.every((e) => isNoLoadExercise(e.exerciseName)) }}
           postWorkoutCards={postWorkoutCards}
           onOpenChange={setFinishOpen}
           pauseHref={coachMode ? coachMode.homeHref : `/groups/${groupId}`}

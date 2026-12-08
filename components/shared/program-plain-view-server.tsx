@@ -17,18 +17,18 @@ export async function ProgramPlainView({
   subjectId: subjectOverride,
   backHref,
   workoutHrefBase,
-  startLabel,
+  logging = null,
   belowSpotlight = false,
 }: {
   groupId: string;
   programId: string;
   userId: string;
   isCoach: boolean;
-  // The coach logging for a client: whose workouts are checked off, where Back goes, where a day's button goes, and what it says.
+  // The coach logging for a client: whose workouts are checked off, where Back goes, where a day goes, and the log page's own extras (program-day-picker.tsx).
   subjectId?: string;
   backHref?: string;
   workoutHrefBase?: string;
-  startLabel?: string;
+  logging?: React.ComponentProps<typeof ProgramDayPicker>["logging"];
   belowSpotlight?: boolean;
   program: { name: string; start_date: string | null; training_days: number[] | null; visibility_window: VisibilityWindow | null; athlete_id: string | null };
 }) {
@@ -126,7 +126,7 @@ export async function ProgramPlainView({
       backHref={backHref ?? (isCoach ? "/programs" : `/groups/${groupId}`)}
       editHref={isCoach && !workoutHrefBase ? `/groups/${groupId}/programs/${programId}?edit=1` : null}
       workoutHrefBase={workoutHrefBase ?? `/groups/${groupId}/workouts`}
-      startLabel={startLabel}
+      logging={logging}
       belowSpotlight={belowSpotlight}
       canEdit={isCoach && !workoutHrefBase}
       assign={canAssign ? { programId, programName: program.name, groupId, aiDraft: (draftRow as { ai_draft?: boolean } | null)?.ai_draft === true } : null}

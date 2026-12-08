@@ -31,7 +31,7 @@ describe("finishing a workout", () => {
   it("the person's own workout asks the effort score again (it had stopped when the bar stopped being raised during a live workout)", () => {
     const logger = read("components/logging/session-logger.tsx");
     expect(logger).toContain("askAfter={athleteId === viewerId && !coachMode && !exercises.every((e) => isNoLoadExercise(e.exerciseName))}");
-    expect(read("components/session/complete-workout-button.tsx")).toContain("if (askAfter ?? raised) {");
+    expect(read("components/session/complete-workout-button.tsx")).toContain("if ((askAfter ?? raised) || coachMode?.askEffort) {");
   });
 });
 

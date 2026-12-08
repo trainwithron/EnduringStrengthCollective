@@ -6,33 +6,12 @@ import { DEFAULT_COACH_TIMEZONE } from "@/lib/timezone";
 import { loadSessionsToCheck } from "@/components/coach/session-check-section";
 import { loadNextClientToday, loadOpenClientWorkout } from "@/components/coach/next-client-workout-section";
 import { pendingCheckinCount } from "@/lib/weekly-checkin-coach";
-import { getActivePrograms } from "@/lib/active-programs";
-import { getTodaysSessions } from "@/lib/todays-workout";
-import { buildLogChoices } from "@/lib/coach-log-choice";
 import { requestsWaitingCount } from "@/lib/requests-center-server";
-import { ACTION_NOTICE_TYPES, newestOf, soleStartWorkoutId, spotCount, type SpotNeeds } from "@/lib/spot-needs";
-
-// PH24: the workout "Start <name>'s workout" opens straight into, when the client's Log page would offer exactly one "Start" (the same choices that page builds); otherwise null.
-async function soleStartHref(supabase: Awaited<ReturnType<typeof createServerClient>>, groupId: string, athleteId: string): Promise<string | null> {
-  try {
-    const [programs, today] = await Promise.all([getActivePrograms(supabase, groupId, athleteId), getTodaysSessions(supabase, { groupId, athleteId })]);
-    const choices = buildLogChoices(
-      programs.map((p) => ({ programId: p.id, name: p.name, label: p.label })),
-      today.cards,
-      {}
-    );
-    const workoutId = soleStartWorkoutId(choices);
-    return workoutId ? `/groups/${groupId}/athletes/${athleteId}/log/${workoutId}` : null;
-  } catch {
-    return null;
-  }
-}
+import { ACTION_NOTICE_TYPES, newestOf, spotCount, type SpotNeeds } from "@/lib/spot-needs";
 
 // The top of the Spotlight drop-down on a coach's phone, its dot and the app icon's badge (lib/spot-needs.ts): for the organization the coach is working in (the active one), the requests
 // waiting, the check-ins to review, the sessions waiting for "did it happen" and the next client's workout (or one left open). Notices are the bell's alone (PH14). Reads only.
-// ?full=1 (opening Spotlight): also where "Start <name>'s workout" goes. The dot and the app icon's badge ask without it and need only the count.
-export async function GET(request: Request) {
-  const full = new URL(request.url).searchParams.get("full") === "1";
+export async function GET() {
   const supabase = await createServerClient();
   const {
     data: { user },
@@ -78,17 +57,12 @@ export async function GET(request: Request) {
     pendingCheckinCount(supabase, groupIds, user.id).catch(() => null),
   ]);
   const newestNoticeAt = ((newestNotice ?? []) as { created_at: string }[])[0]?.created_at ?? null;
-  // Only on a full read, and only for the client the button names (not the one left open, which says Resume instead).
-  const next =
-    full && nextClient && nextClient.hasProgram && nextClient.athleteId !== open?.athleteId
-      ? { ...nextClient, startHref: await soleStartHref(supabase, nextClient.groupId, nextClient.athleteId) }
-      : nextClient;
   const result: SpotNeeds = {
     needsChoice: false,
     groupIds,
     timezone,
     sessionsToCheck,
-    next,
+    next: nextClient,
     open,
     requestsWaiting,
     checkinsToReview: checkins ?? 0,

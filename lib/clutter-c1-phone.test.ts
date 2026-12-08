@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { badgeCountOf, fetchSpotNeeds, soleStartWorkoutId, spotCount, type SpotNeeds } from "./spot-needs";
+import { badgeCountOf, fetchSpotNeeds, spotCount, type SpotNeeds } from "./spot-needs";
 import { phoneNewProgramHref } from "@/components/coach/mobile/programs-phone-list";
 
 // Clutter and flow, part C1 (Ron, Nov 21: "fix all clutter and flow that arent my call"): the coach's phone Spotlight hub.
@@ -56,22 +56,16 @@ describe("PH1: one waiting number (the dot, Waiting for you and the app icon)", 
 });
 
 describe("the shared read", () => {
-  it("a full read answers a plain ask in flight; a plain read does not answer a full ask; a failed or timed-out read is null", async () => {
+  it("two asks at once share one read; a failed or timed-out read is null", async () => {
     const urls: string[] = [];
     let fail = false;
     vi.stubGlobal("fetch", (url: string) => {
       urls.push(url);
       return fail ? Promise.reject(new DOMException("timed out", "TimeoutError")) : Promise.resolve({ ok: true, json: () => Promise.resolve(base) });
     });
-    const full = fetchSpotNeeds(true);
-    const plain = fetchSpotNeeds();
-    expect(await plain).toEqual(base);
-    await full;
-    expect(urls).toEqual(["/api/coach/spot-needs?full=1"]);
-    const plain2 = fetchSpotNeeds();
-    const full2 = fetchSpotNeeds(true);
-    await Promise.all([plain2, full2]);
-    expect(urls.slice(1)).toEqual(["/api/coach/spot-needs", "/api/coach/spot-needs?full=1"]);
+    const [a, b] = await Promise.all([fetchSpotNeeds(), fetchSpotNeeds()]);
+    expect([a, b]).toEqual([base, base]);
+    expect(urls).toEqual(["/api/coach/spot-needs"]);
     fail = true;
     expect(await fetchSpotNeeds()).toBeNull();
     vi.unstubAllGlobals();
@@ -160,18 +154,10 @@ describe("PH22: the Clients page on a phone puts the clients before the coaches"
   });
 });
 
-describe("PH24: Start <name>'s workout opens the workout when there is exactly one Start", () => {
-  it("one Start: that workout; none or two: the Log page (null)", () => {
-    expect(soleStartWorkoutId([{ kind: "start", workoutId: "w1" }, { kind: "pick", workoutId: null }])).toBe("w1");
-    expect(soleStartWorkoutId([{ kind: "start", workoutId: "w1" }, { kind: "start", workoutId: "w2" }])).toBeNull();
-    expect(soleStartWorkoutId([{ kind: "done", workoutId: "w1" }])).toBeNull();
-    expect(route).toContain("buildLogChoices(");
-    // only when Spotlight is opened (?full=1), not for the dot or the icon
-    expect(route).toContain('const full = new URL(request.url).searchParams.get("full") === "1";');
-    expect(route).toMatch(/full && nextClient && nextClient\.hasProgram/);
-    expect(hub).toContain("void fetchSpotNeeds(opening).then(");
-    expect(read("components/coach/app-badge-sync.tsx")).toContain("await fetchSpotNeeds()");
-    expect(route).toContain("`/groups/${groupId}/athletes/${athleteId}/log/${workoutId}`");
-    expect(top).toContain("needs.next.startHref ||");
+describe("Start <name>'s workout opens their program's week, never straight into one day (Ron, Dec 8; it replaced PH24)", () => {
+  it("the log page, with no extra read to pick a day", () => {
+    expect(top).toContain("needs.next ? `/groups/${needs.next.groupId}/athletes/${needs.next.athleteId}/log` : null;");
+    expect(route).not.toContain("startHref");
+    expect(route).not.toContain("getTodaysSessions");
   });
 });

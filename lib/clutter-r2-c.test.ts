@@ -59,14 +59,13 @@ describe("PH14: notices live only in the bell", () => {
     expect(hub).toContain("syncAppBadge(badgeCountOf(data));");
     expect(badge).toContain("applyAppBadge(nav, badgeCountOf(data));");
   });
-  it("round 1's read stays as it was: a minute's memory, one read shared, 15 seconds, ?full=1 and never from a hidden tab", () => {
+  it("round 1's read stays as it was: a minute's memory, one read shared, 15 seconds and never from a hidden tab", () => {
     expect(SPOT_NEEDS_CACHE_MS).toBe(60_000);
     // a new key, so an answer kept before deploy (which counted notices) is never reused
     expect(SPOT_NEEDS_CACHE_KEY).toBe("spot-needs-cache-v2");
     expect(SPOT_NEEDS_TIMEOUT_MS).toBe(15_000);
-    expect(lib).toContain("if (inflight && (inflight.full || !full)) return inflight.request;");
-    expect(lib).toContain('fetch(full ? "/api/coach/spot-needs?full=1" : "/api/coach/spot-needs"');
-    expect(route).toContain('const full = new URL(request.url).searchParams.get("full") === "1";');
+    expect(lib).toContain("if (inflight) return inflight;");
+    expect(lib).toContain('fetch("/api/coach/spot-needs"');
     expect(badge).toContain('if (document.visibilityState !== "visible") return;');
     expect(badge).toContain('if (document.visibilityState === "visible") void refresh();');
   });
