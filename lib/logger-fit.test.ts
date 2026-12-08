@@ -40,7 +40,7 @@ describe("the card fits the screen", () => {
   // Look Refresh (client step, Nov 20): a rest starts any time from the bottom bar's Rest button; the prompt after a set and the countdown are sheets up from the bottom.
   it("a rest can start any time (the bottom bar); the prompt and countdown open as sheets from the bottom; the stopwatch is on the header's top line", () => {
     expect(rest).toContain("{showPrompt && (");
-    expect(rest).toContain("if (!showPrompt && !running && !justFinished) return null;");
+    expect(rest).toContain("if (hidden || (!showPrompt && !running && !justFinished)) return null;");
     expect(rest).toContain("onClick={() => startPreset(seconds)} className={chip(");
     expect(rest).toContain("fixed inset-x-0 bottom-0 z-50");
     expect(read("components/logging/session-logger.tsx")).toContain("onClick={startBarRest}");

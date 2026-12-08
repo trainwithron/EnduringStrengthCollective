@@ -135,6 +135,8 @@ export function SessionLogger({
   } | null>(null);
   // The rest timer is minimized to its slim bar above the bottom bar: the list keeps room for it.
   const [restMinimized, setRestMinimized] = useState(false);
+  // The finish panel (or a question after it) is open: the bottom of the screen is its alone.
+  const [finishOpen, setFinishOpen] = useState(false);
 
   // Smart-default rest duration: the set's own prescribed rest (from the
   // cardio-interval work) when it has one, else a sensible generic
@@ -470,6 +472,7 @@ export function SessionLogger({
           nextUp={nextName}
           raised={raised}
           onMinimizedChange={setRestMinimized}
+          hidden={finishOpen}
         />
       )}
       <SetSaveBanner />
@@ -622,7 +625,7 @@ export function SessionLogger({
       {!isCompleted && exercises.length > 0 && (
         <div
           data-logger-bar
-          className={`fixed ${raised ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]" : "bottom-0"} left-0 right-0 z-30 px-5 pt-3.5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] bg-gradient-to-b from-graphite/0 via-graphite to-graphite flex items-center gap-2.5`}
+          className={`fixed ${raised ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]" : "bottom-0"} left-0 right-0 z-30 px-5 pt-3.5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] bg-gradient-to-b from-graphite/0 via-graphite to-graphite flex items-center gap-2.5 ${finishOpen ? "invisible" : ""}`}
         >
           <button
             type="button"
@@ -656,6 +659,7 @@ export function SessionLogger({
           askAfter={athleteId === viewerId && !coachMode && !exercises.every((e) => isNoLoadExercise(e.exerciseName))}
           coachMode={coachMode}
           postWorkoutCards={postWorkoutCards}
+          onOpenChange={setFinishOpen}
           pauseHref={coachMode ? coachMode.homeHref : `/groups/${groupId}`}
         />
       )}

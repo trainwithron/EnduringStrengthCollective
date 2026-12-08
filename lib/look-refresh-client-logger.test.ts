@@ -80,7 +80,7 @@ describe("Finish is at the top right of the header", () => {
   it("it opens the same choice Complete workout did; the choice opens over the bottom bar only while it is asked", () => {
     expect(page).toContain("<FinishWorkoutButton />");
     expect(read("components/session/finish-workout-button.tsx")).toContain("onClick={askWorkoutChoice}");
-    expect(complete).toContain("if (!confirming && longRunSeconds == null && !error && !submitting) return null;");
+    expect(complete).toContain("if (!panelOpen) return null;");
     expect(complete).toContain("Complete this workout, or pause it and pick it up later.");
   });
 });

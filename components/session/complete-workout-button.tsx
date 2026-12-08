@@ -55,6 +55,7 @@ export function CompleteWorkoutButton({
   coachMode,
   pauseHref,
   postWorkoutCards = true,
+  onOpenChange,
 }: {
   // Ask the person's own effort score (and today's weight) after Complete. Its own prop since Oct 20: the bar is no longer raised while a workout is live (the bottom tabs are hidden then),
   // and the questions were tied to "raised", so they had stopped being asked at all. Without it, "raised" decides, as before.
@@ -73,6 +74,8 @@ export function CompleteWorkoutButton({
   coachMode?: { homeHref: string; clientIsMinor: boolean; offerWalkIn?: boolean };
   // The group's "Post-workout cards and PR notices" setting (off: no feed card, no share card).
   postWorkoutCards?: boolean;
+  // Something is being asked or said here: the logger takes its own bar and the rest timer out of the way (they share the bottom of the screen).
+  onOpenChange?: (open: boolean) => void;
 }) {
   const liftUnit = useLiftUnit();
   const [submitting, setSubmitting] = useState(false);
@@ -185,6 +188,8 @@ export function CompleteWorkoutButton({
 
   // Tapping the button opens the choice: complete the workout (whatever is filled in is saved, empty fields stay empty) or pause it for later.
   function handleTap() {
+    // A box still being typed in is left first, so its number is saved and the keyboard does not cover the choice (an iPhone keeps the cursor when a button is tapped).
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     setConfirming(true);
   }
 
@@ -507,10 +512,16 @@ export function CompleteWorkoutButton({
     await checkWeightThenNavigate(athleteId, groupId, navHref);
   }
 
+  const panelOpen = confirming || longRunSeconds != null || !!error || submitting || !!walkIn || !!rpeNudge || !!weightNudge;
+  useEffect(() => {
+    onOpenChange?.(panelOpen);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [panelOpen]);
+
   if (walkIn) {
     const time = (iso: string) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
     return (
-      <div data-complete-bar data-walk-in className={`fixed ${raised ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]" : "bottom-0"} left-0 right-0 bg-graphite border-t border-steel/20 px-5 py-3`}>
+      <div data-complete-bar data-walk-in className={`fixed ${raised ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]" : "bottom-0"} left-0 right-0 z-40 bg-graphite border-t border-steel/20 px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]`}>
         <p className="font-body text-sm text-chalk">
           Put this on your calendar? {time(walkIn.startIso)} to {time(walkIn.endIso)} today. Uses 1 session.
         </p>
@@ -537,7 +548,7 @@ export function CompleteWorkoutButton({
         data-complete-bar
         className={`fixed ${
           raised ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]" : "bottom-0"
-        } left-0 right-0 bg-graphite border-t border-steel/20 px-5 py-2`}
+        } left-0 right-0 z-40 bg-graphite border-t border-steel/20 px-5 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]`}
       >
         <p className="font-body text-sm text-chalk mb-2">How hard was that whole session? (1-10)</p>
         <div className="grid grid-cols-5 gap-1.5">
@@ -576,7 +587,7 @@ export function CompleteWorkoutButton({
         data-complete-bar
         className={`fixed ${
           raised ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]" : "bottom-0"
-        } left-0 right-0 bg-graphite border-t border-steel/20 px-5 py-2`}
+        } left-0 right-0 z-40 bg-graphite border-t border-steel/20 px-5 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]`}
       >
         <p className="font-body text-sm text-chalk mb-2">Log today&apos;s weight while you&apos;re here?</p>
         <div className="flex items-center gap-2">
@@ -613,7 +624,7 @@ export function CompleteWorkoutButton({
 
   // Finish is at the top right of the workout's header now (Look Refresh, client step, Ron Nov 20: components/session/finish-workout-button.tsx asks for this same choice). This panel opens
   // over the bottom bar only while there is something to answer or say: the choice, the long-workout check, "Finishing…", or an error.
-  if (!confirming && longRunSeconds == null && !error && !submitting) return null;
+  if (!panelOpen) return null;
 
   return (
     <div

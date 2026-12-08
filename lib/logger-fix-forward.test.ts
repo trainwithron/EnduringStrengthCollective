@@ -98,7 +98,7 @@ describe("the chrome is slim so the card gets the height", () => {
   it("the bottom bar is one compact row whose real height the card budget uses", () => {
     const button = read("components/session/complete-workout-button.tsx");
     expect(button).toContain("data-complete-bar");
-    expect(button).toContain("if (!confirming && longRunSeconds == null && !error && !submitting) return null;");
+    expect(button).toContain("if (!panelOpen) return null;");
     expect(logger).toContain("data-logger-bar");
     expect(carousel).toContain('document.querySelector("[data-logger-bar]") ?? document.querySelector("[data-complete-bar]")');
   });

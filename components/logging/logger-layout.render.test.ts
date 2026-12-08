@@ -63,7 +63,7 @@ describe("the review fixes for the layout (Assistant, Oct 7)", () => {
     expect(swipe).toContain("Math.ceil(slide.getBoundingClientRect().height)");
     // the card the row has come to rest on (Oct 23: the height changes only once a swipe has stopped, or iPhone gives up the snap)
     expect(swipe).toContain("restExerciseId");
-    expect(swipe).toContain("else setRestIndex(index);");
+    expect(swipe).toContain("setRestIndex(index);");
     expect(swipe).toContain("transition-[height]");
     expect(swipe).toContain("motion-reduce:transition-none");
   });

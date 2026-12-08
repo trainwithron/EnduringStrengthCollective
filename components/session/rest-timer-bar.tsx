@@ -67,6 +67,7 @@ export function RestTimerBar({
   nextUp = null,
   raised = false,
   onMinimizedChange,
+  hidden = false,
 }: {
   // The logger's bottom bar sits above the tab bar (raised): the slim rest bar docks above it either way.
   raised?: boolean;
@@ -91,6 +92,8 @@ export function RestTimerBar({
   todayDate?: string;
   // Today's short reading for this person, or null/undefined when Read is off or not offered (never offered when a coach is logging for a client).
   read?: ReadForViewer | null;
+  // The finish panel is open: nothing is drawn over it (Ron, Dec 8: Finish opened under the rest timer, so it looked like it did nothing). The countdown goes on.
+  hidden?: boolean;
 }) {
   const [running, setRunning] = useState<RunningState | null>(null);
   const [readOpen, setReadOpen] = useState(false);
@@ -325,7 +328,7 @@ export function RestTimerBar({
   );
   // A rest can be started any time from the workout's bottom bar ("Rest 90s"), not only when a set is ticked (Ron, Oct 31: he fills all the sets in up front once the weight is agreed, and
   // still needs the timer between them). Nothing asked and nothing running: nothing here.
-  if (!showPrompt && !running && !justFinished) return null;
+  if (hidden || (!showPrompt && !running && !justFinished)) return null;
 
   // The ring: how much of the rest is left.
   const ringR = 52;

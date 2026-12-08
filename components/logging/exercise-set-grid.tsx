@@ -303,7 +303,11 @@ function GridCell({
           swipe.onPointerDown(e);
         }}
         onMouseDown={(e) => {
-          if (touchTap.current && tapAccepts) e.preventDefault();
+          if (!touchTap.current || !tapAccepts) return;
+          e.preventDefault();
+          // The tap does not move the cursor here, so a box still being typed in (on this card or another) is left and saved now: otherwise the keyboard, and the screen, go back to it.
+          const typing = document.activeElement;
+          if (typing instanceof HTMLInputElement || typing instanceof HTMLTextAreaElement) typing.blur();
         }}
         onClick={() => {
           if (!touchTap.current || !tapAccepts || suggestion == null) return;

@@ -18,7 +18,7 @@ describe("the swipe always lands on a card (iPhone)", () => {
     const layout = c.slice(c.indexOf("useLayoutEffect(() => {"), c.indexOf("}, [restIndex, restExerciseId, exercises.length]);"));
     expect(layout).toContain("scroller?.children[restIndex]");
     expect(layout).not.toContain("activeIndex");
-    expect(c).toContain("else setRestIndex(index);");
+    expect(c.split("setRestIndex(index)")).toHaveLength(2);
   });
   it("without scrollend (Safari before 18), the scroll stopping or the finger lifting still puts the row on the nearest card", () => {
     expect(c).toContain("export const SETTLE_AFTER_MS = 140;");

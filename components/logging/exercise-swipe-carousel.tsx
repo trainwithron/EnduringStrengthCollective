@@ -174,7 +174,13 @@ export function ExerciseSwipeCarousel({
       const target = index * width;
       // Not on a card: put it on the nearest one (the scroll that makes ends in another settle). On a card: the row takes that card's height now.
       if (Math.abs(scroller.scrollLeft - target) > 2) scroller.scrollTo({ left: target, behavior: "smooth" });
-      else setRestIndex(index);
+      else {
+        setRestIndex(index);
+        // A box typed in on another card lets go once the row has moved on (Ron, Dec 8: "I'll log a weight and it will jump back to the previous exercise"). A swipe does not take the cursor out of
+        // it, so the next tap opened the keyboard for that box and the phone scrolled back to it (and typing went into the wrong exercise). Leaving the box saves it, as a tap elsewhere does.
+        const focused = document.activeElement;
+        if (focused instanceof HTMLElement && scroller.contains(focused) && !scroller.children[index]?.contains(focused)) focused.blur();
+      }
     }
     scroller.addEventListener("touchstart", down, { passive: true });
     scroller.addEventListener("touchend", up, { passive: true });
