@@ -10,9 +10,18 @@ const LA = "America/Los_Angeles";
 
 describe("the calendar's session menu (Ron, Nov 2)", () => {
   it("opens at the pointer, pulled back inside the screen near an edge", () => {
-    expect(menuPosition(100, 120, 1280, 800)).toEqual({ left: 100, top: 120 });
-    expect(menuPosition(1270, 790, 1280, 800)).toEqual({ left: 1280 - 224 - 8, top: 800 - 200 - 8 });
-    expect(menuPosition(2, 2, 375, 812)).toEqual({ left: 8, top: 8 });
+    expect(menuPosition(100, 120, 1280, 800, 340)).toEqual({ left: 100, top: 120 });
+    expect(menuPosition(1270, 790, 1280, 800, 340)).toEqual({ left: 1280 - 224 - 8, top: 800 - 340 - 8 });
+    expect(menuPosition(2, 2, 375, 812, 340)).toEqual({ left: 8, top: 8 });
+    // taller than the screen (a phone held sideways): from the top, and it scrolls
+    expect(menuPosition(100, 300, 800, 320, 340).top).toBe(8);
+  });
+
+  it("is placed by its measured height, so its last choices are never off the screen (Ron, Dec 7)", () => {
+    const menu = read("components/coach/session-menu.tsx");
+    expect(menu).toContain("useLayoutEffect(() => setHeight(menuRef.current?.offsetHeight ?? 0), []);");
+    expect(menu).toContain("window.innerHeight, height)");
+    expect(menu).toContain("max-h-[calc(100%-16px)] overflow-y-auto");
   });
 
   it("Duplicate says what it books, up to 52 weeks", () => {

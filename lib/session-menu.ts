@@ -15,14 +15,14 @@ export const MENU_HELD_MAX_MS = 4000;
 export const DUPLICATE_MAX_WEEKS = 52;
 
 const MENU_WIDTH = 224;
-const MENU_HEIGHT = 200;
 const EDGE = 8;
 
-/** Where the menu's top-left corner goes: at the pointer, pulled back inside the screen when the pointer is near an edge. */
-export function menuPosition(x: number, y: number, viewportWidth: number, viewportHeight: number): { left: number; top: number } {
+/** Where the menu's top-left corner goes: at the pointer, pulled back inside the screen when the pointer is near an edge. menuHeight is the menu's own height, measured
+ * (Ron, Dec 7: a set 200 was shorter than the menu, so Client canceled and Remove were off the bottom of his phone). */
+export function menuPosition(x: number, y: number, viewportWidth: number, viewportHeight: number, menuHeight: number): { left: number; top: number } {
   return {
     left: Math.max(EDGE, Math.min(x, viewportWidth - MENU_WIDTH - EDGE)),
-    top: Math.max(EDGE, Math.min(y, viewportHeight - MENU_HEIGHT - EDGE)),
+    top: Math.max(EDGE, Math.min(y, viewportHeight - menuHeight - EDGE)),
   };
 }
 

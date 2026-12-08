@@ -457,12 +457,14 @@ function CoachDesktopShellFull({
           or hunting through the sidebar. */}
       {/* On a phone this bar also holds the app's back arrow (iPhone, Nov 30) and keeps clear of the notch; it hosts the arrow, so the root bar stays hidden here. */}
       <header data-phone-back-host className="sticky top-0 z-30 h-[calc(3.5rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] flex items-center gap-3 px-3 md:px-4 border-b border-steel/20 bg-graphite">
+        {/* Below lg the arrow and the name stop short of the Spotlight button, which floats in the middle of this bar (Ron's phone, Dec 7: it covered the Group tag). */}
+        <div className="flex items-center gap-3 min-w-0 w-[calc(50%-28px)] shrink-0 lg:w-auto lg:shrink">
         <PhoneBackButton />
         {/* Always visible, not just on mobile — the sidebar's own name
             label is easy to miss when your eyes are on the main content,
             and picking up someone else's client/program by mistake is a
             real risk this exists to head off. */}
-        <div className="flex items-center gap-1.5 min-w-0 max-w-[36%] lg:max-w-none">
+        <div className="flex items-center gap-1.5 min-w-0">
           {/* "You're in: org -> group" — a coach who administers more than
               one organization otherwise has no reliable way to tell which
               org's data/branding a page belongs to just by looking, which
@@ -492,7 +494,7 @@ function CoachDesktopShellFull({
           )}
           {groupKind && !coachLevel && !programLibrary && (
             <span
-              className={`shrink-0 font-body text-xs uppercase tracking-wide px-1.5 py-0.5 border ${
+              className={`hidden md:inline-block shrink-0 font-body text-xs uppercase tracking-wide px-1.5 py-0.5 border ${
                 groupKind === "one_on_one"
                   ? "border-rust text-rust-ink"
                   : groupKind === "social"
@@ -509,6 +511,7 @@ function CoachDesktopShellFull({
               )}
             </span>
           )}
+        </div>
         </div>
         <div className="ml-auto flex items-center gap-1.5 shrink-0">
           {/* Below lg the phone layout's Spotlight has its own floating bell: one bell only (audit, Nov 21). */}

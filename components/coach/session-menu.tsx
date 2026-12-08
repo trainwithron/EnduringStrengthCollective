@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode, type TouchEvent as ReactTouchEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode, type TouchEvent as ReactTouchEvent } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
@@ -201,6 +201,9 @@ export function SessionMenuTarget({ session, timezone, className, openOnTap = fa
 
 function SessionMenuPopup({ session, x, y, timezone, settled, onPick, onClose }: { session: MenuSession; x: number; y: number; timezone: string; settled: () => boolean; onPick: (kind: Dialog["kind"]) => void; onClose: () => void }) {
   const menuRef = useRef<HTMLDivElement>(null);
+  // Measured before it is painted: what it offers depends on the session.
+  const [height, setHeight] = useState(0);
+  useLayoutEffect(() => setHeight(menuRef.current?.offsetHeight ?? 0), []);
   // While the finger that opened the menu is still down (and just after it lifts), a tap, scroll, right-click or resize is part of that same press, not a choice to close.
   const latest = useRef({ settled, onClose, onPick });
   latest.current = { settled, onClose, onPick };
@@ -215,7 +218,9 @@ function SessionMenuPopup({ session, x, y, timezone, settled, onPick, onClose }:
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") latest.current.onClose();
     }
-    function onMove() {
+    function onMove(e: Event) {
+      // the menu's own scrolling (a phone held sideways) is not the page moving
+      if (e.target instanceof Node && menuRef.current?.contains(e.target)) return;
       if (latest.current.settled()) latest.current.onClose();
     }
     document.addEventListener("keydown", onKey);
@@ -227,7 +232,7 @@ function SessionMenuPopup({ session, x, y, timezone, settled, onPick, onClose }:
       window.removeEventListener("resize", onMove);
     };
   }, []);
-  const pos = menuPosition(x, y, window.innerWidth, window.innerHeight);
+  const pos = menuPosition(x, y, window.innerWidth, window.innerHeight, height);
   const item = "w-full min-h-11 px-4 text-left font-body text-sm text-chalk hover:bg-steel/15 focus:bg-steel/15 focus:outline-none";
   // A session that has already started is not cancelled from here (the same rule as the day page); Reschedule and Duplicate still are.
   const canRemove = session.startMs > Date.now();
@@ -242,7 +247,7 @@ function SessionMenuPopup({ session, x, y, timezone, settled, onPick, onClose }:
         dismiss();
       }}
     >
-      <div ref={menuRef} role="menu" aria-label={`${session.name}, session`} className="absolute w-56 bg-surface border border-steel/40 shadow-lg py-1" style={{ left: pos.left, top: pos.top }} onClick={(e) => e.stopPropagation()}>
+      <div ref={menuRef} role="menu" aria-label={`${session.name}, session`} className="absolute w-56 max-h-[calc(100%-16px)] overflow-y-auto overscroll-contain bg-surface border border-steel/40 shadow-lg py-1" style={{ left: pos.left, top: pos.top }} onClick={(e) => e.stopPropagation()}>
         <p className="px-4 pt-2 pb-1 font-body text-xs text-steel truncate">
           {session.name} · {formatInTimezone(new Date(session.startMs), timezone, "dateTime")}
         </p>
