@@ -29,10 +29,11 @@ describe("coach mode: a coach logging a workout for a client on the phone", () =
     expect(page).toContain("coachMode={coachModeClient ? { homeHref: coachHomeHref, clientIsMinor: coachModeClient.isMinor, offerWalkIn: !isTeamSportGroup((groupRow as { team_mode?: boolean | null } | null)?.team_mode) } : undefined}");
     expect(read("components/logging/session-logger.tsx")).toContain("coachMode={coachMode}");
   });
-  it("finishing keeps a coach in coach mode on the finished workout (its page links the card), shows a client their card, and posts nothing to the feed for a client under 18", () => {
+  it("finishing ends on the workout card, for a coach logging for a client too (Ron, Dec 8), and posts nothing to the feed for a client under 18", () => {
     const btn = read("components/session/complete-workout-button.tsx");
-    expect(btn).toContain("if (coachMode) navHref = `/sessions/${sessionId}`;");
-    expect(btn).toContain("else if (announced.href) navHref = announced.href;");
+    expect(btn).toContain("const navHref = announced.href ?? (coachMode ? `/sessions/${sessionId}` : `/groups/${result.group_id}`);");
+    // Back from the card reads the workout again, so it shows finished and not the live screen
+    expect(btn.split("router.push(navHref);")[1].trimStart().startsWith("router.refresh();")).toBe(true);
     // a coach logging for a client under 18 posts nothing to the feed but still gets the card (the rule itself is in lib/announce-workout-log.ts)
     expect(btn).toContain("skipPost: !cardsOn || !!coachMode?.clientIsMinor,");
     // the card is skipped only when the group has cards switched off, never because a coach logged it
@@ -40,7 +41,7 @@ describe("coach mode: a coach logging a workout for a client on the phone", () =
     expect(btn).toContain("const cardsOn = postWorkoutCards;");
     expect(btn).toContain("finishNavigation(`/share/${existingPost.id}`);");
     // a second tap after a lost reply, with no feed post, still gets the signed card link
-    expect(btn).toContain("finishNavigation(card.href ?? `/groups/${existingSession.group_id}`);");
+    expect(btn).toContain("finishNavigation(card.href ?? (coachMode ? `/sessions/${sessionId}` : `/groups/${existingSession.group_id}`));");
   });
   it("it never uses the act-as cookie, which would write as the client", () => {
     for (const rel of ["components/coach/mobile/coach-mode-bar.tsx", "app/(coach)/groups/[groupId]/athletes/[athleteId]/log/[workoutId]/page.tsx"]) {

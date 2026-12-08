@@ -68,7 +68,7 @@ export function CompleteWorkoutButton({
   completedSetCount?: number;
   disabled: boolean;
   raised?: boolean;
-  // Set when a coach is logging this session FOR a client (not the client's own login): finishing goes straight back to the coach's home instead of the client's share card, and
+  // Set when a coach is logging this session FOR a client (not the client's own login): finishing ends on the client's card (Ron, Dec 8), and
   // no feed post is made in the name of a client under 18. offerWalkIn: asked "Put this on your calendar?" after a workout with no session on the calendar (never in a team-sport
   // group, which does not use sessions).
   coachMode?: { homeHref: string; clientIsMinor: boolean; offerWalkIn?: boolean };
@@ -156,9 +156,9 @@ export function CompleteWorkoutButton({
   const { flush: flushSets } = useSetSave();
 
   function finishNavigation(navHref: string) {
-    // A coach stays on this workout's own page (now finished): it reloads in place, still in coach mode.
-    if (navHref === `/sessions/${sessionId}`) router.refresh();
-    else router.push(navHref);
+    // Then the app's saved pages are read again, so Back from the card shows this workout finished, not the live screen it was. (With no card to go to, a coach stays on this page: it reloads in place.)
+    if (navHref !== `/sessions/${sessionId}`) router.push(navHref);
+    router.refresh();
   }
 
   async function handleLogWeight() {
@@ -268,11 +268,6 @@ export function CompleteWorkoutButton({
       .eq("id", sessionId)
       .maybeSingle();
     if (existingSession?.status === "completed") {
-      // A coach stays in coach mode, on this finished workout (its page has the card link), the same as the first time.
-      if (coachMode) {
-        finishNavigation(`/sessions/${sessionId}`);
-        return;
-      }
       const { data: existingLog } = await supabase
         .from("workout_logs")
         .select("id")
@@ -303,7 +298,7 @@ export function CompleteWorkoutButton({
             skipLink: !postWorkoutCards,
           })
         : { href: null };
-      finishNavigation(card.href ?? `/groups/${existingSession.group_id}`);
+      finishNavigation(card.href ?? (coachMode ? `/sessions/${sessionId}` : `/groups/${existingSession.group_id}`));
       return;
     }
 
@@ -445,11 +440,9 @@ export function CompleteWorkoutButton({
       skipSharedGroups: !!coachMode?.clientIsMinor,
     });
 
-    // Every completed workout gets a celebratory, shareable card instead of silently landing back on the group hub. A coach logging for a client stays in coach mode on this
-    // finished workout's own page instead (its "View workout card" link opens the card; Back goes to the client's log), not on the public card outside coach mode.
-    let navHref = `/groups/${result.group_id}`;
-    if (coachMode) navHref = `/sessions/${sessionId}`;
-    else if (announced.href) navHref = announced.href;
+    // Finishing always ends on the workout's card (Ron, Dec 8: "When you click Finish Workout, go ahead and take me to the post-workout card as well"), a coach logging for a client included.
+    // With no card (the group has them off, or it could not be made): a coach stays on this finished workout, anyone else goes home.
+    const navHref = announced.href ?? (coachMode ? `/sessions/${sessionId}` : `/groups/${result.group_id}`);
 
     // RPE comes first (own-session only, same reasoning as the weight
     // nudge below — it's the athlete's own subjective read on the session
