@@ -298,7 +298,7 @@ export default async function SessionPage(
           weight, reps, rpe, rir, set_order, set_type, completed_at, data_flag,
           session_exercises!inner (
             exercise_name, group_workout_exercise_id, session_id,
-            athlete_sessions!inner ( athlete_id, status )
+            athlete_sessions!inner ( athlete_id, status, session_rpe )
           )
         `,
         (q) =>

@@ -745,6 +745,7 @@ export function ExerciseSetGrid({
                 ? [
                     <p key={`l-${set.id}`} data-set-last={set.id} className="-mt-1.5 font-body text-xs text-steel tabular-nums" style={{ gridColumn: "2 / -1" }}>
                       Last: {liftCellText(set.lastLogged.weight, unit)} &times; {set.lastLogged.reps}
+                      {/* said once, on the first set it holds */ set.lastLogged.hard && sets.findIndex((s) => s.lastLogged?.hard) === i ? ". That was hard, so same again." : ""}
                     </p>,
                   ]
                 : []),

@@ -1,6 +1,7 @@
 import { DEFAULT_STEP, MICRO_STEP, type LoadUnit } from "@/lib/load-rounding";
 import { asSetType, countsForProgress } from "@/lib/set-types";
 import { daysBetween, sessionMissed, type PastSession } from "@/lib/progression-guards";
+import { exerciseEffort, feltHard } from "@/lib/effort";
 import { repTargetRange, repTargetValue } from "@/lib/rep-target";
 import { lbToKg } from "@/lib/units";
 import { liftStoredFromInput } from "@/lib/lift-weight";
@@ -11,6 +12,7 @@ import { findCorrelatingEntry, findCorrelatingWeightSuggestion, resolveWeightSug
 //   * every working set hit the target reps (the top of a range, or the number): the weight goes up, +5 lb (2.5 kg) for an upper-body lift or +10 lb (5 kg) for a lower-body lift, but never
 //     by more than about 10 percent of the last weight (at least one small step, 2.5 lb / 1.25 kg: an 8 lb fly goes to 10, a 10 lb curl to 12.5, a 50 lb lower lift to 55; 135 still goes
 //     to 140 and 225 to 235), rounded to a weight that can be loaded, and the goal reps go back to the bottom of the range (increasedLoad);
+//   * every set hit but it was a 9 or 10 effort (lib/effort.ts): the same weight once more; the next time every set hits, it goes up whatever the effort;
 //   * reps were missed: the same weight, and the goal is last time's reps + 1 on that set (never past the top of the range);
 //   * two sessions in a row under the bottom of the range at the same weight, the second with no more reps than the first (missStreak: 205x6 then 205x7 is progress, so it holds with
 //     reps + 1; 205x6 then 205x6 or 205x5 is a second miss): about 10 percent lighter (never more than 15 percent: a light weight whose one step is more than that is held instead), and
@@ -64,6 +66,17 @@ export interface PastSet extends LoggedSetForSuggestion {
   setOrder: number;
   setType?: string | null;
   reps: number | null;
+  // how hard it was: this set's own logged effort, and the rating of the whole workout it was in (1 to 10)
+  rpe?: number | null;
+  rir?: number | null;
+  sessionRpe?: number | null;
+}
+
+// Last time's set; hard when every rep was hit but the effort is why the weight stays the same.
+export interface LastSet {
+  weight: number;
+  reps: number;
+  hard?: true;
 }
 
 export interface DefaultGoal {
@@ -71,7 +84,7 @@ export interface DefaultGoal {
   weight: number;
   reps: number;
   // what this set was last time: "Last: 135 × 8"
-  last: { weight: number; reps: number };
+  last: LastSet;
   status: "up" | "hold" | "reset";
 }
 
@@ -135,6 +148,11 @@ export function defaultProgressionGoal(
   }
   // Up: every judged set of the session reached the top.
   if (matched.sets.every((s) => s.reps >= range.high)) {
+    // A grind holds it, once: not when the session before was already every rep at this same weight.
+    const before = recent[1]?.sets ?? [];
+    const alreadyHit = before.length > 0 && Math.max(...before.map((s) => s.weight)) === missedWeight && before.every((s) => s.reps >= range.high);
+    const thatDay = sameScheme.filter((h) => h.sessionId === lastSet.sessionId && loaded(h));
+    if (!alreadyHit && feltHard(exerciseEffort(thatDay, lastSet.sessionRpe), { rpe: set.targetRpe, rir: set.targetRir })) return { ...hold, last: { ...last, hard: true } };
     return { weight: stored(increasedLoad(inUnit(base), opts.lower, unit, opts.step)), reps: range.low, last, status: "up" };
   }
   return hold;
@@ -257,7 +275,7 @@ export function mergeSetPatch<T extends { suggestedWeight?: number | null; sugge
 // A set of an exercise swapped (or added) mid-workout, once the new name's suggestions are worked out: the shared suggestion's weight wins over anything already offered (a converted
 // weight); without one, last time's weight is offered only into an empty suggestion. Goal reps and the "Last:" line come from the shared suggestion alone.
 export function withSwapSuggestion<
-  T extends { weight: number | null; reps: number | null; suggestedWeight?: number | null; suggestionFrom?: SuggestionFrom | null; suggestedReps?: number | null; lastLogged?: { weight: number; reps: number } | null },
+  T extends { weight: number | null; reps: number | null; suggestedWeight?: number | null; suggestionFrom?: SuggestionFrom | null; suggestedReps?: number | null; lastLogged?: LastSet | null },
 >(set: T, suggestion: SetSuggestion | undefined, lastWeight: number | null): T {
   const out: T = { ...set, lastLogged: suggestion?.last ?? null };
   if (set.weight == null) {
@@ -273,7 +291,7 @@ export interface SetSuggestion {
   weight: number | null;
   reps: number | null;
   // last time's set, shown under the row when the default progression made the goal
-  last: { weight: number; reps: number } | null;
+  last: LastSet | null;
 }
 
 // What one set suggests, in Ron's order: (a) a weight the coach typed keeps today's weight (the coach's number, or a higher last weight at this rep scheme) with the default progression's
@@ -300,7 +318,8 @@ export function suggestForSet(
   if (set.targetWeight != null) {
     const range = repTargetRange(set.targetReps);
     const reps = today.weight != null && range ? repsForShownWeight(today.weight, goal.last, range) : goal.reps;
-    return { weight: today.weight, reps, last: goal.last };
+    // (the coach's number decides the weight here, so effort is not why it is what it is)
+    return { weight: today.weight, reps, last: { weight: goal.last.weight, reps: goal.last.reps } };
   }
   return { weight: goal.weight, reps: goal.reps, last: goal.last };
 }

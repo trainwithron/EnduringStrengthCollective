@@ -336,8 +336,8 @@ describe("review follow-ups (Dec 4)", () => {
     const ex = { exerciseName: "Bench Press", sets: [{ id: "x", targetReps: "8", targetRpe: null, targetRir: null, targetWeight: null, setOrder: 0 }] };
     const out = await setSuggestionsFromHistory(db, [ex], [row(5, "quit", "abandoned", "20"), row(8, "done", "completed", "13")]);
     expect(out.get("x")).toEqual({ weight: 140, reps: 8, last: { weight: 135, reps: 8 } });
-    expect(read("lib/suggested-weights.ts")).toContain("athlete_sessions!inner ( athlete_id, status )");
-    expect(read("app/sessions/[sessionId]/page.tsx")).toContain("athlete_sessions!inner ( athlete_id, status )");
+    expect(read("lib/suggested-weights.ts")).toContain("athlete_sessions!inner ( athlete_id, status, session_rpe )");
+    expect(read("app/sessions/[sessionId]/page.tsx")).toContain("athlete_sessions!inner ( athlete_id, status, session_rpe )");
   });
   it("the workout page reads its history newest first, with a limit", () => {
     const page = read("app/sessions/[sessionId]/page.tsx");

@@ -34,7 +34,7 @@ export const PRIOR_SETS_SELECT = `
         weight, reps, rpe, rir, set_order, set_type, completed_at, data_flag,
         session_exercises!inner (
           exercise_name, group_workout_exercise_id, session_id,
-          athlete_sessions!inner ( athlete_id, status )
+          athlete_sessions!inner ( athlete_id, status, session_rpe )
         )
       `;
 
@@ -101,6 +101,9 @@ export async function setSuggestionsFromHistory(
       targetReps: targets?.targetReps ?? null,
       targetRpe: targets?.targetRpe ?? row.rpe ?? null,
       targetRir: targets?.targetRir ?? row.rir ?? null,
+      rpe: row.rpe ?? null,
+      rir: row.rir ?? null,
+      sessionRpe: row.session_exercises.athlete_sessions?.session_rpe ?? null,
     });
     historyByExerciseName.set(name, list);
   }

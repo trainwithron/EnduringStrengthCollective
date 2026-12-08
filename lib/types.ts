@@ -88,7 +88,8 @@ export interface SetLogEntry {
   // The default progression's goal reps (lib/default-progression.ts): the reps box's grey number instead of the coach's target, taken the same way. Never logged until accepted.
   suggestedReps?: number | null;
   // What this set was last time, shown under its row ("Last: 135 × 8") when the default progression made the goal.
-  lastLogged?: { weight: number; reps: number } | null;
+  // hard: every rep was hit but it was a 9 or 10 effort, so the weight stays (lib/effort.ts).
+  lastLogged?: { weight: number; reps: number; hard?: true } | null;
   // Where suggestedWeight came from: the shared suggestion (lib/suggested-weights.ts) or a swap's converted weight. The shared one always wins (lib/default-progression.ts mergeSetPatch).
   suggestionFrom?: "history" | "conversion" | null;
   // The coach's percent of max for this set, when it has one: a percent decides the weight, never the default progression (kept for a swap mid-workout).

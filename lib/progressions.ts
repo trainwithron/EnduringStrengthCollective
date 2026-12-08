@@ -13,6 +13,7 @@ export type ProgressionModel =
   | "wave_from_training_max";
 import { roundLoad, DEFAULT_STEP } from "@/lib/load-rounding";
 import { countsForProgress } from "@/lib/set-types";
+import { exerciseEffort, feltHard } from "@/lib/effort";
 import { repTargetValue } from "@/lib/rep-target";
 import { applyContractGuards, consecutiveMisses, daysBetween, usualGapDays, type GoalStatus, type PastSession } from "@/lib/progression-guards";
 
@@ -127,7 +128,14 @@ export interface LoggedPerformance {
   weight: number;
   reps: number;
   // The session's sets that are judged (judgedSets below). When given, double progression looks at ALL of them, not just the heaviest.
-  sets?: { weight: number; reps: number }[];
+  sets?: JudgedSet[];
+}
+
+// hard: the exercise was a 9 or 10 effort that day, more than the coach asked for (lib/effort.ts); the same for every set of the day.
+export interface JudgedSet {
+  weight: number;
+  reps: number;
+  hard?: boolean;
 }
 
 // The sets of one session a coach would judge together (Ron, Dec 8: "It needs to take the whole workout into account, just like a coach would"): every set from the first one at the session's heaviest
@@ -147,11 +155,13 @@ export function sessionReps(judged: { reps: number }[], targetReps: number | nul
 }
 
 // The fixed-step rule. Every session so far is gone through in order (a skipped one is not in the list and moves nothing): when every judged set reached the goal reps, the next goal is one step up from
-// the weight actually lifted; when any set was short, the same goal again. misses: how many sessions in a row, at the same weight, were short (the guards drop the weight after three).
-export function resolveLinearTarget(config: LinearConfig, sessions: { weight: number; reps: number }[][], targetReps: number | null): ProgressionTarget & { misses: number } {
+// the weight actually lifted; when any set was short, the same goal again. Every set hit at a 9 or 10 effort is
+// the same goal once more too, then it goes up the next time every set hits. misses: how many sessions in a row, at the same weight, were short (the guards drop the weight after three).
+export function resolveLinearTarget(config: LinearConfig, sessions: JudgedSet[][], targetReps: number | null): ProgressionTarget & { misses: number } {
   let goalReps: number | null = null;
   let out: ProgressionTarget & { misses: number } = { weight: null, reps: null, misses: 0 };
   let lastWeight: number | null = null;
+  let lastHit = false;
   for (const sets of sessions) {
     const judged = judgedSets(sets);
     if (judged.length === 0) continue;
@@ -159,7 +169,11 @@ export function resolveLinearTarget(config: LinearConfig, sessions: { weight: nu
     const goal: number = goalReps ?? sessionReps(judged, targetReps);
     const short = judged.filter((s) => s.reps < goal).length;
     const dropped = judged.filter((s) => s.weight < weight).length;
-    if (short === 0 && dropped === 0) {
+    const hit = short === 0 && dropped === 0;
+    if (hit && judged.some((s) => s.hard) && !(lastHit && weight === lastWeight)) {
+      goalReps = goal;
+      out = { weight, reps: goal, misses: 0, status: "hold", reason: hardReason(weight, goal) };
+    } else if (hit) {
       const next = applyUnit(weight, config.weightIncrement, config.unit);
       goalReps = goal + config.repIncrement;
       out = { weight: next, reps: goalReps, misses: 0, reason: `You got ${goal} reps on every set at ${weight}, so next is ${next} x ${goalReps}.` };
@@ -170,9 +184,12 @@ export function resolveLinearTarget(config: LinearConfig, sessions: { weight: nu
       out = { weight, reps: goal, misses, status: "hold", reason: `Same weight, ${weight}: ${why} last time, so get ${goal} on every set first.` };
     }
     lastWeight = weight;
+    lastHit = hit;
   }
   return out;
 }
+
+const hardReason = (weight: number, reps: number) => `You got every rep at ${weight}, but it was a hard one. Do ${weight} x ${reps} once more, then go up.`;
 
 export interface ProgressionTarget {
   weight: number | null;
@@ -274,6 +291,7 @@ export function resolveProgressionTarget({
   previousOccurrenceLog,
   sessions,
   targetReps,
+  hitBefore,
 }: {
   model: ProgressionModel;
   config: ProgressionConfig;
@@ -281,8 +299,10 @@ export function resolveProgressionTarget({
   referenceLog: LoggedPerformance | null;
   previousOccurrenceLog: LoggedPerformance | null;
   // The fixed-step rule only: every earlier session's working sets in the order they were done, oldest session first, and the first session's rep target.
-  sessions?: { weight: number; reps: number }[][];
+  sessions?: JudgedSet[][];
   targetReps?: number | null;
+  // Double progression only: the session before the last one was already every set at the top at this weight, so a hard effort does not hold it again.
+  hitBefore?: boolean;
 }): ProgressionTarget & { misses?: number } {
   // wave_from_training_max's referenceLog comes from the persisted
   // training max, not a logged set inside this program — it's always
@@ -316,14 +336,17 @@ export function resolveProgressionTarget({
       // EVERY counted set has to reach the top of the range before the weight goes up; the weakest set decides the next rep goal. (Without the list, the single logged set is all there is.)
       // A set checked off with no reps typed (0 here) says nothing about how many reps were done, so it does not decide the goal.
       const listed = previousOccurrenceLog.sets && previousOccurrenceLog.sets.length > 0 ? previousOccurrenceLog.sets : [previousOccurrenceLog];
-      const withReps = listed.filter((s) => s.reps > 0);
-      const weights = withReps.length > 0 ? withReps : [previousOccurrenceLog];
+      const withReps: JudgedSet[] = listed.filter((s) => s.reps > 0);
+      const weights: JudgedSet[] = withReps.length > 0 ? withReps : [previousOccurrenceLog];
       const w = previousOccurrenceLog.weight;
       // the goal reps are for this weight, so they come from the sets done at it; a set where the weight came down still keeps the weight from going up
       const atWeight = weights.filter((s) => s.weight === w);
       const lowestReps = Math.min(...(atWeight.length > 0 ? atWeight : weights).map((s) => s.reps));
       if (lowestReps >= repRangeHigh && atWeight.length > 0 && atWeight.length < weights.length) {
         return { weight: w, reps: repRangeHigh, reason: `Same weight, ${w}: the weight came down before the last set, so get ${repRangeHigh} reps at ${w} on every set first.` };
+      }
+      if (lowestReps >= repRangeHigh && !hitBefore && weights.some((s) => s.hard)) {
+        return { weight: w, reps: repRangeHigh, status: "hold", reason: hardReason(w, repRangeHigh) };
       }
       if (lowestReps >= repRangeHigh) {
         const next = applyUnit(w, weightIncrement, unit);
@@ -341,12 +364,13 @@ export function resolveProgressionTarget({
   }
 }
 
-// The rep target of an exercise's working sets as the coach wrote it (the low end of a range), from its first working set; null when there is none.
-function workingRepTarget(sets: { set_order: number | null; set_type?: string | null; target_reps: string | null }[] | null | undefined): number | null {
+// An exercise's working sets as the coach wrote them, from the first one: the rep target (the low end of a range; null when there is none) and the effort asked for.
+interface TemplateSet { set_order: number | null; set_type?: string | null; target_reps: string | null; target_rpe?: number | null; target_rir?: number | null }
+function workingTarget(sets: TemplateSet[] | null | undefined): { reps: number | null; rpe: number | null; rir: number | null } {
   const first = (sets ?? [])
     .filter((s) => countsForProgress(s.set_type) && s.set_type !== "backoff")
     .sort((a, b) => (a.set_order ?? 0) - (b.set_order ?? 0))[0];
-  return first ? repTargetValue(first.target_reps) : null;
+  return { reps: first ? repTargetValue(first.target_reps) : null, rpe: first?.target_rpe ?? null, rir: first?.target_rir ?? null };
 }
 
 // Batched sibling of getProgressionGoal below — resolves every exercise
@@ -401,7 +425,7 @@ export async function getProgressionGoalsBatch(
 
   const { data: occurrenceRows } = await supabase
     .from("group_workout_exercises")
-    .select("id, exercise_name, progression_slot, workout_id, workouts!inner ( id, week_number, day_index, program_id ), group_workout_exercise_sets ( set_order, set_type, target_reps )")
+    .select("id, exercise_name, progression_slot, workout_id, workouts!inner ( id, week_number, day_index, program_id ), group_workout_exercise_sets ( set_order, set_type, target_reps, target_rpe, target_rir )")
     .in("exercise_name", uniqueNamesWithRules)
     .eq("workouts.program_id", programId);
 
@@ -416,7 +440,7 @@ export async function getProgressionGoalsBatch(
   // Occurrences per (name, slot): a T1 day never counts as an occurrence of the T2 rule, or the other way round.
   const occurrencesByKey = new Map<
     string,
-    { workoutId: string; weekNumber: number; dayIndex: number; targetReps: number | null }[]
+    { workoutId: string; weekNumber: number; dayIndex: number; target: ReturnType<typeof workingTarget> }[]
   >();
   for (const row of (occurrenceRows ?? []) as any[]) {
     const key = progressionKey(row.exercise_name, row.progression_slot);
@@ -425,7 +449,7 @@ export async function getProgressionGoalsBatch(
       workoutId: row.workout_id,
       weekNumber: row.workouts.week_number,
       dayIndex: row.workouts.day_index,
-      targetReps: workingRepTarget(row.group_workout_exercise_sets),
+      target: workingTarget(row.group_workout_exercise_sets),
     });
     occurrencesByKey.set(key, list);
   }
@@ -442,6 +466,8 @@ export async function getProgressionGoalsBatch(
     referenceWorkoutId?: string;
     previousWorkoutId?: string;
     referenceTargetReps: number | null;
+    // The effort the coach asked for, by day.
+    plannedByWorkoutId: Map<string, { rpe: number | null; rir: number | null }>;
     // The fixed-step rule reads every session so far, oldest first.
     earlierWorkoutIds: string[];
     // The up-to-three sessions before this one, most recent first (for the miss ladder).
@@ -546,7 +572,8 @@ export async function getProgressionGoalsBatch(
       occurrenceIndex,
       referenceWorkoutId,
       previousWorkoutId,
-      referenceTargetReps: occurrences[0]?.targetReps ?? null,
+      referenceTargetReps: occurrences[0]?.target.reps ?? null,
+      plannedByWorkoutId: new Map(occurrences.map((o) => [o.workoutId, o.target])),
       earlierWorkoutIds,
       recentWorkoutIds,
     });
@@ -679,10 +706,10 @@ export async function getProgressionGoalsBatch(
   const { data: priorSets } = await readLoggedSets(
     supabase,
     `
-      weight, reps, set_order, set_type, completed_at,
+      weight, reps, rpe, rir, set_order, set_type, completed_at,
       session_exercises!inner (
         exercise_name,
-        athlete_sessions!inner ( athlete_id, workout_id )
+        athlete_sessions!inner ( athlete_id, workout_id, session_rpe )
       )
     `,
     (q) =>
@@ -698,7 +725,7 @@ export async function getProgressionGoalsBatch(
   const bestByNameAndWorkout = new Map<string, LoggedPerformance>();
   const setsByNameAndWorkout = new Map<string, { weight: number; reps: number }[]>();
   // The same sets without the back-off ones (planned lighter), in the order they were done: what the whole-workout rules judge.
-  const workingByNameAndWorkout = new Map<string, { weight: number; reps: number; order: number }[]>();
+  const workingByNameAndWorkout = new Map<string, { weight: number; reps: number; order: number; rpe: number | null; rir: number | null; sessionRpe: number | null }[]>();
   const lastDoneByKey = new Map<string, string>();
   for (const row of (priorSets ?? []) as any[]) {
     // Warm-up and drop sets never count toward what the next goal is.
@@ -712,7 +739,7 @@ export async function getProgressionGoalsBatch(
     setsByNameAndWorkout.set(key, list);
     if (row.set_type !== "backoff") {
       const working = workingByNameAndWorkout.get(key) ?? [];
-      working.push({ weight, reps: row.reps ?? 0, order: row.set_order ?? working.length });
+      working.push({ weight, reps: row.reps ?? 0, order: row.set_order ?? working.length, rpe: row.rpe ?? null, rir: row.rir ?? null, sessionRpe: row.session_exercises.athlete_sessions.session_rpe ?? null });
       workingByNameAndWorkout.set(key, working);
     }
     if (row.completed_at && (!lastDoneByKey.has(key) || row.completed_at > lastDoneByKey.get(key)!)) lastDoneByKey.set(key, row.completed_at);
@@ -723,11 +750,16 @@ export async function getProgressionGoalsBatch(
   }
   for (const list of workingByNameAndWorkout.values()) list.sort((a, b) => a.order - b.order);
   const workingSets = (key: string) => (workingByNameAndWorkout.get(key) ?? []).map(({ weight, reps }) => ({ weight, reps }));
+  // A day's working sets for a rule, with whether the exercise was harder than the coach asked for.
+  const daySets = (r: Resolved, workoutId: string): JudgedSet[] => {
+    const working = workingByNameAndWorkout.get(`${r.performanceName}::${workoutId}`) ?? [];
+    const hard = feltHard(exerciseEffort(working, working.find((s) => s.sessionRpe != null)?.sessionRpe), r.plannedByWorkoutId.get(workoutId) ?? null);
+    return working.map(({ weight, reps }) => ({ weight, reps, hard }));
+  };
   // The whole session is judged together, never one set of it.
   for (const [key, best] of bestByNameAndWorkout) {
     const working = workingSets(key);
     const judged = judgedSets(working);
-    best.sets = judged;
     if (judged.length > 0) {
       best.weight = Math.max(...judged.map((s) => s.weight));
       best.reps = sessionReps(judged.filter((s) => s.weight === best.weight), null);
@@ -742,9 +774,14 @@ export async function getProgressionGoalsBatch(
     const referenceLog = reference ? { ...reference, reps: r.referenceTargetReps ?? reference.reps } : null;
     // The fixed-step rule builds on the last session that was actually done, so the safety rules look at that one too.
     const lastLoggedId = r.model === "linear" ? r.earlierWorkoutIds.filter((id) => workingSets(`${r.performanceName}::${id}`).some((s) => s.reps > 0)).pop() : r.previousWorkoutId;
-    const previousOccurrenceLog = lastLoggedId
+    const lastLogged = lastLoggedId
       ? bestByNameAndWorkout.get(`${r.performanceName}::${lastLoggedId}`) ?? null
       : null;
+    const previousOccurrenceLog = lastLogged && lastLoggedId ? { ...lastLogged, sets: judgedSets(daySets(r, lastLoggedId)) } : null;
+    // Double progression: was the session before that one already every set at the top, at the same weight?
+    const top = r.model === "double_progression" ? (r.config as DoubleProgressionConfig).repRangeHigh : null;
+    const before = r.recentWorkoutIds.filter((id) => id !== lastLoggedId).map((id) => judgedSets(daySets(r, id))).find((sets) => sets.length > 0) ?? [];
+    const hitBefore = top != null && before.length > 0 && before.every((s) => s.reps >= top && s.weight === previousOccurrenceLog?.weight);
 
     const { misses, ...rule } = resolveProgressionTarget({
       model: r.model,
@@ -752,8 +789,9 @@ export async function getProgressionGoalsBatch(
       occurrenceIndex: r.occurrenceIndex,
       referenceLog,
       previousOccurrenceLog,
-      sessions: r.earlierWorkoutIds.map((id) => workingSets(`${r.performanceName}::${id}`)),
+      sessions: r.earlierWorkoutIds.map((id) => daySets(r, id)),
       targetReps: r.referenceTargetReps,
+      hitBefore,
     });
     // The contract's safety rules on top of the rule's number: a break and the miss ladder.
     const recent: PastSession[] = r.recentWorkoutIds

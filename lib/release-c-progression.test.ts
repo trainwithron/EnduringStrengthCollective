@@ -81,7 +81,7 @@ describe("set types", () => {
   });
   it("the progression loaders read the set type and skip uncounted sets", () => {
     const p = src("lib/progressions.ts");
-    expect(p).toContain("weight, reps, set_order, set_type,");
+    expect(p).toContain("weight, reps, rpe, rir, set_order, set_type,");
     expect(p).toContain("reps, set_order, set_type,");
     expect(p).toContain("if (!countsForProgress(row.set_type)) continue;");
   });
