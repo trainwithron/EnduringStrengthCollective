@@ -7,6 +7,21 @@ export interface WeightedSet {
   reps: number;
 }
 
+// The best set of a lift on the card: the heaviest, and at the same weight the one with more reps (Ron, Dec 8: 55 x 8, 8, 5 showed as 55 x 5).
+export function isBetterSet(a: WeightedSet, b: WeightedSet): boolean {
+  return a.weight > b.weight || (a.weight === b.weight && a.reps > b.reps);
+}
+
+// The strongest set by estimated 1RM; null when no set can be estimated (more than 8 reps).
+export function bestEstimatedSet(sets: WeightedSet[]): (WeightedSet & { estimate: number }) | null {
+  let best: (WeightedSet & { estimate: number }) | null = null;
+  for (const s of sets) {
+    const estimate = estimateOneRepMax(s.weight, s.reps);
+    if (estimate != null && (!best || estimate > best.estimate)) best = { weight: s.weight, reps: s.reps, estimate };
+  }
+  return best;
+}
+
 export function pickRecordSet(sessionSets: WeightedSet[], priorSets: WeightedSet[]): WeightedSet | null {
   const earned = sessionSets.filter((s) => s.weight > 0 && !priorSets.some((p) => p.weight >= s.weight && p.reps >= s.reps));
   if (earned.length === 0) return null;

@@ -14,7 +14,7 @@ import { loadSharedSource } from "@/lib/shared-workout-source";
 import { parseShareParam, verifyShareSignature } from "@/lib/share-token";
 import { readLoggedSets } from "@/lib/read-logged-sets";
 import { countsForProgress } from "@/lib/set-types";
-import { pickRecordSet } from "@/lib/record-set";
+import { bestEstimatedSet, isBetterSet, pickRecordSet } from "@/lib/record-set";
 import { prRepNote } from "@/lib/pr-wording";
 
 // Shared by the public /share/[postId] page and the in-feed expanded
@@ -125,7 +125,7 @@ export async function getSharedWorkout(postId: string, opts: { fullName?: boolea
         holdSeconds: null,
         paceSeconds: null,
       };
-      if (weight > existing.weight) {
+      if (isBetterSet({ weight, reps: row.reps ?? 1 }, existing)) {
         existing.weight = weight;
         existing.reps = row.reps ?? 1;
       }
@@ -402,8 +402,8 @@ export async function getSharedWorkout(postId: string, opts: { fullName?: boolea
   // Milestone Celebrations, piece #2 — a lift's estimated 1RM crossing a
   // bodyweight-multiple threshold ("2x bodyweight deadlift") for the
   // first time. A threshold crossing, not a trend — reuses this
-  // session's own `bestByExercise` (the exact same weight/reps pair
-  // `prList`'s oneRepMax already estimates from) and each exercise's
+  // session's strongest set by estimated 1RM (a tied-weight set of more than
+  // 8 reps has no estimate and must not hide one that does) and each exercise's
   // prior best estimated 1RM from every OTHER completed session
   // (excluding this one, same discipline as the PR-fatigue baseline
   // check above). Gated to "full" only, not "prs_only" — body weight is
@@ -453,11 +453,11 @@ export async function getSharedWorkout(postId: string, opts: { fullName?: boolea
         if (current == null || est > current) priorBestEst1RmByName.set(name, est);
       }
 
-      for (const [name, best] of bestByExercise) {
-        const currentEst1Rm = estimateOneRepMax(best.weight, best.reps);
-        if (currentEst1Rm == null) continue;
+      for (const [name, sets] of weightedSetsByExercise) {
+        const best = bestEstimatedSet(sets);
+        if (!best) continue;
         const milestone = computeRelativeStrengthMilestone(
-          currentEst1Rm,
+          best.estimate,
           priorBestEst1RmByName.get(name) ?? null,
           bodyweight
         );
