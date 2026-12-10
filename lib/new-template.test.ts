@@ -85,7 +85,8 @@ describe("making it: the new-program path, as a template", () => {
 describe("which copies are templates (Commander, Nov 30)", () => {
   it("a plain Duplicate (and a copy to another group) of a template stays one", () => {
     const menu = read("components/coach/desktop/program-card-menu.tsx");
-    expect(menu.split("await keepTemplateMark(supabase, programId, result.programId);")).toHaveLength(3);
+    expect(menu.split("await keepTemplateMark(supabase, programId, result.programId);")).toHaveLength(2);
+    expect(read("lib/duplicate-to-library.ts")).toContain("await keepTemplateMark(supabase, programId, result.programId);");
   });
   it("Use this template makes a normal program; assigning and the AI builder's drafts never carry the mark", () => {
     expect(read("components/coach/desktop/use-template-panel.tsx")).not.toMatch(/keepTemplateMark|is_template/);

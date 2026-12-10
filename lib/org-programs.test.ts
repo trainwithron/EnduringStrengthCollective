@@ -78,7 +78,8 @@ describe("what is made as an organization program", () => {
     expect(read("lib/write-imported-program.ts")).toContain("...(input.orgProgram && !input.athleteId ? { org_program: true } : {}),");
     expect(read("components/coach/desktop/program-builder-chat.tsx")).toContain("<ProgramImportLauncher groupId={groupId} athleteId={athleteId} orgProgram={orgProgram} programId={programId} />");
     expect(read("components/coach/mobile/spot-builder-panel.tsx")).toContain("orgProgram={!athleteId}");
-    expect(read("components/coach/desktop/program-card-menu.tsx")).toContain("await keepOrgProgramMark(supabase, programId, result.programId);");
+    // (Dec 10: every Duplicate is a library program of the organization, with no client)
+    expect(read("lib/duplicate-to-library.ts")).toContain("update({ name: copyName(programName), org_program: true })");
   });
 });
 

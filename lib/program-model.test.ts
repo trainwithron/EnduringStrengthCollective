@@ -6,17 +6,17 @@ import { assignedBlockMessage } from "@/lib/program-assigned";
 const read = (rel: string) => readFileSync(join(__dirname, "..", rel), "utf8").replace(/\r\n/g, "\n");
 
 describe("One program in the library, an independent version for each person", () => {
-  it("the menu is Rename, Assign..., Duplicate..., Hide, Delete (the old Assign program / Position / Myself / two Duplicate items are gone)", () => {
+  it("the menu is Rename, Assign..., Duplicate, Hide, Delete (the old Assign program / Position / Myself / two Duplicate items are gone)", () => {
     const menu = read("components/coach/desktop/program-card-menu.tsx");
-    for (const label of ["Rename", "Assign…", "Duplicate…", "Hide", "Delete"]) expect(menu).toContain(label);
+    for (const label of ["Rename", "Assign…", "Duplicate", "Hide", "Delete"]) expect(menu).toContain(label);
     for (const gone of ["Assign program", "Assign to Position", "Assign to Myself", "Duplicate to another organization"]) expect(menu).not.toContain(gone);
-    expect(menu.indexOf("Assign…")).toBeLessThan(menu.indexOf("Duplicate…"));
+    expect(menu.indexOf("Assign…")).toBeLessThan(menu.indexOf('"Duplicate"'));
     expect(menu.indexOf("Hide")).toBeLessThan(menu.indexOf("{busy ? \"Deleting…\" : \"Delete\"}"));
   });
-  it("Duplicate... offers my library (default) or another organization", () => {
+  it("Duplicate is one tap into the library (Ron, Dec 10); another organization is its own line", () => {
     const menu = read("components/coach/desktop/program-card-menu.tsx");
-    expect(menu).toContain("In my library");
-    expect(menu).toContain("In another organization →");
+    expect(menu).toContain("duplicateToLibrary(supabase,");
+    expect(menu).toContain("Copy to another organization…");
   });
   it("the Assign panel lists who has it with Remove, and adds clients, Me, positions or the whole group with a start date and one Assign button", () => {
     const panel = read("components/coach/desktop/program-assign-panel.tsx");

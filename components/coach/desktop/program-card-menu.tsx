@@ -8,7 +8,8 @@ import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { clampedLeft, clampedWidth } from "@/lib/viewport-clamp";
 import { duplicateProgram } from "@/lib/program-duplication";
-import { keepOrgProgramMark, keepTemplateMark } from "@/lib/org-programs";
+import { duplicateToLibrary } from "@/lib/duplicate-to-library";
+import { keepTemplateMark } from "@/lib/org-programs";
 import { makeTemplate } from "@/lib/make-template";
 import { ProgramAssignPanel } from "@/components/coach/desktop/program-assign-panel";
 import { UseTemplatePanel } from "@/components/coach/desktop/use-template-panel";
@@ -32,7 +33,6 @@ interface GroupOption {
 }
 type View =
   | "menu"
-  | "duplicate"
   | "duplicate-org"
   | "duplicate-group";
 
@@ -89,6 +89,7 @@ export function ProgramCardMenu({
   // the same rule as the Programs page's Templates tab (lib/programs-filter.ts isTemplateProgram, for a program with no client)
   const isTemplate = startedAsTemplate || slotCount > 0;
   const [busy, setBusy] = useState(false);
+  const [duplicating, setDuplicating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // Rendered through a portal (see the return below) instead of a plain
@@ -184,34 +185,29 @@ export function ProgramCardMenu({
     setView("duplicate-group");
   }
 
-  async function handleDuplicateSameGroup() {
-    setBusy(true);
+  // Duplicate (Ron, Dec 10): one tap, a standalone copy in the program library, assigned to nobody, at the top of the Programs list. The list stays where it is (the builder goes to the list), so the
+  // copy is opened, renamed and assigned from there.
+  async function handleDuplicate() {
+    if (busy || duplicating) return;
+    setDuplicating(true);
     setError(null);
     const supabase = createBrowserClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      setBusy(false);
+      setDuplicating(false);
       return;
     }
-
-    const result = await duplicateProgram(supabase, {
-      sourceProgramId: programId,
-      destinationGroupId: groupId,
-      createdBy: user.id,
-    });
-
-    if (!("error" in result)) {
-      await keepOrgProgramMark(supabase, programId, result.programId);
-      await keepTemplateMark(supabase, programId, result.programId);
-    }
-    setBusy(false);
+    const result = await duplicateToLibrary(supabase, { programId, programName, groupId, coachId: user.id });
+    setDuplicating(false);
     if ("error" in result) {
       setError(result.error);
       return;
     }
-    router.push(`/groups/${groupId}/programs/${result.programId}`);
+    setView(null);
+    if (assignOnPage) router.push("/programs");
+    else router.refresh();
   }
 
   // "Make a template": a new template ("<Program> template") in the organization's library, opened in the builder with a line saying which exercises became slots.
@@ -411,10 +407,22 @@ export function ProgramCardMenu({
                   )}
                   <button
                     type="button"
-                    onClick={() => setView("duplicate")}
+                    disabled={busy || duplicating}
+                    onClick={() => void handleDuplicate()}
+                    className="w-full text-left px-3 py-2.5 font-body text-sm text-chalk hover:bg-graphite/50 disabled:opacity-40"
+                    data-duplicate
+                  >
+                    {duplicating ? "Duplicating…" : "Duplicate"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setView("duplicate-org");
+                      loadOrgs();
+                    }}
                     className="w-full text-left px-3 py-2.5 font-body text-sm text-chalk hover:bg-graphite/50"
                   >
-                    Duplicate…
+                    Copy to another organization…
                   </button>
                   {/* A new template in the organization's library from this program (the program itself never changes). */}
                   {!isTemplate && (
@@ -447,30 +455,6 @@ export function ProgramCardMenu({
                 className="w-full text-left px-3 py-2.5 font-body text-sm text-rust-ink hover:bg-graphite/50 disabled:opacity-40 border-t border-steel/15"
               >
                 {busy ? "Deleting…" : "Delete"}
-              </button>
-            </div>
-          )}
-
-          {view === "duplicate" && (
-            <div>
-              <p className="font-body text-xs text-steel uppercase tracking-wide px-3 pt-2.5 pb-1.5">Duplicate &ldquo;{programName}&rdquo;</p>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={handleDuplicateSameGroup}
-                className="w-full text-left px-3 py-2.5 font-body text-sm text-chalk hover:bg-graphite/50 disabled:opacity-40"
-              >
-                {busy ? "Duplicating…" : "In my library"}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setView("duplicate-org");
-                  loadOrgs();
-                }}
-                className="w-full text-left px-3 py-2.5 font-body text-sm text-chalk hover:bg-graphite/50"
-              >
-                In another organization →
               </button>
             </div>
           )}
