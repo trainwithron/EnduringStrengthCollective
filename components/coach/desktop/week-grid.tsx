@@ -1,7 +1,7 @@
 "use client";
 
 import { confirmDialog } from "@/components/shared/confirm-dialog";
-import { insertProgramDay, saveDayOrder } from "@/lib/program-days";
+import { insertProgramDay, saveDayOrder, swapWeeks } from "@/lib/program-days";
 import type { DemoRow } from "@/lib/exercise-demo";
 import { NONE_COLLAPSED, allCollapsed, toggleAll, toggleCollapsed } from "@/lib/collapse-state";
 import { ClientPreviewButton } from "@/components/coach/desktop/client-preview";
@@ -17,7 +17,10 @@ import { TARGET_PROP, type TrackedField } from "@/lib/exercise-fields";
 import type { MovementPatternOption } from "../exercise-builder-card";
 import type { AliasEntry } from "@/lib/exercise-matching";
 import type { RestTempoSuggestion } from "@/lib/training-intent";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, GripVertical } from "lucide-react";
+
+// What a dragged week carries (Ron, Dec 10: "Click and drag would be better"): only a week's own handle sets it, so dragging a day or an exercise never swaps weeks.
+export const WEEK_DRAG_TYPE = "application/x-spot-week";
 import { useSaveToastChannel } from "./save-toast-channel";
 import { restoreDays, snapshotDays } from "@/lib/program-restore";
 import { showUndo } from "@/lib/undo-toast";
@@ -45,6 +48,7 @@ export function WeekGrid({
   onWeeksGenerated,
   onWeekDeleted,
   onWeekRestored,
+  onWeeksSwapped,
 }: {
   weekNumber: number;
   days: BuilderDay[];
@@ -69,6 +73,8 @@ export function WeekGrid({
   onWeekDeleted: () => void;
   // The week's days put back by "Undo".
   onWeekRestored?: (days: BuilderDay[]) => void;
+  // This week and another traded places (saved already): the builder swaps their numbers on screen.
+  onWeeksSwapped?: (a: number, b: number) => void;
 }) {
   const { flashSaved, flashSaveError } = useSaveToastChannel();
   const [draggedDayId, setDraggedDayId] = useState<string | null>(null);
@@ -151,6 +157,32 @@ export function WeekGrid({
         const back = await restoreDays(supabase, { programId, groupId, days: goneDays, snapshots });
         if (back) onWeekRestored?.(back);
         else flashSaveError("Couldn't put that week back — add it again.");
+      },
+    });
+  }
+
+  // Drag a week by its handle onto another week, or pick "Swap with week N" (Ron, Dec 10): the two weeks trade places, with Undo (the same swap again).
+  const [swapping, setSwapping] = useState(false);
+  const [dropTarget, setDropTarget] = useState(false);
+  const carriesWeek = (e: React.DragEvent) => Array.from(e.dataTransfer.types).includes(WEEK_DRAG_TYPE);
+  async function handleSwapWeek(other: number) {
+    if (swapping || other === weekNumber) return;
+    setSwapping(true);
+    const supabase = createBrowserClient();
+    const ok = await swapWeeks(supabase, programId, weekNumber, other);
+    setSwapping(false);
+    if (!ok) {
+      flashSaveError("Couldn't swap those weeks. Reload to check.");
+      return;
+    }
+    const here = weekNumber;
+    onWeeksSwapped?.(here, other);
+    flashSaved();
+    showUndo({
+      message: `Swapped Week ${here} and Week ${other}.`,
+      onUndo: async () => {
+        if (await swapWeeks(supabase, programId, here, other)) onWeeksSwapped?.(here, other);
+        else flashSaveError("Couldn't swap them back. Reload to check.");
       },
     });
   }
@@ -257,8 +289,42 @@ export function WeekGrid({
   }
 
   return (
-    <div className="border border-steel/20">
+    <div
+      className={`border ${dropTarget ? "border-rust bg-rust/5" : "border-steel/20"}`}
+      data-week-drop={weekNumber}
+      onDragOver={(e) => {
+        if (!carriesWeek(e)) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        if (!dropTarget) setDropTarget(true);
+      }}
+      onDragLeave={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropTarget(false);
+      }}
+      onDrop={(e) => {
+        if (!carriesWeek(e)) return;
+        e.preventDefault();
+        setDropTarget(false);
+        const other = Number(e.dataTransfer.getData(WEEK_DRAG_TYPE));
+        if (other && other !== weekNumber) void handleSwapWeek(other);
+      }}
+    >
       <div className="w-full flex flex-wrap items-center gap-x-2 gap-y-1 px-5 py-3">
+        {existingWeekNumbers.length > 1 && (
+          <span
+            draggable
+            onDragStart={(e) => {
+              e.dataTransfer.setData(WEEK_DRAG_TYPE, String(weekNumber));
+              e.dataTransfer.effectAllowed = "move";
+            }}
+            title={`Drag Week ${weekNumber} onto another week to swap them`}
+            aria-hidden="true"
+            className="-ml-2 cursor-grab active:cursor-grabbing text-steel hover:text-chalk shrink-0"
+            data-week-handle
+          >
+            <GripVertical className="w-4 h-4" />
+          </span>
+        )}
         <button
           type="button"
           onClick={onToggle}
@@ -290,6 +356,29 @@ export function WeekGrid({
           {allCollapsed(collapsedDayIds, dayIds) ? "Expand all days" : "Collapse all days"}
         </button>
         <ClientPreviewButton days={sortedDays} heading={`Week ${weekNumber}`} label="Preview week" demoLibrary={demoLibrary} />
+        {existingWeekNumbers.length > 1 && (
+          <select
+            value=""
+            disabled={swapping}
+            onChange={(e) => {
+              const other = Number(e.target.value);
+              e.target.value = "";
+              if (other) void handleSwapWeek(other);
+            }}
+            aria-label={`Swap Week ${weekNumber} with another week`}
+            className="font-body text-xs text-steel bg-transparent border border-steel/30 rounded px-1.5 min-h-11 sm:min-h-8 shrink-0 disabled:opacity-40"
+            data-swap-week
+          >
+            <option value="">{swapping ? "Swapping…" : "Swap with…"}</option>
+            {existingWeekNumbers
+              .filter((n) => n !== weekNumber)
+              .map((n) => (
+                <option key={n} value={n}>
+                  Week {n}
+                </option>
+              ))}
+          </select>
+        )}
         <button
           type="button"
           onClick={handleDeleteWeek}

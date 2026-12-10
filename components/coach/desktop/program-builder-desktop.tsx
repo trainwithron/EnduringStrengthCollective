@@ -11,6 +11,7 @@ import type { BuilderDay } from "@/lib/types";
 import { isRestDayTitle } from "@/lib/empty-sweep";
 import type { AliasEntry } from "@/lib/exercise-matching";
 import { WeekGrid } from "./week-grid";
+import { swapWeekNumbers } from "@/lib/program-days";
 import { ChevronRight } from "lucide-react";
 import { builderGridClass, readChatCollapsed, writeChatCollapsed } from "@/lib/builder-chat-collapse";
 import { ProgramScheduleSettings } from "../program-schedule-settings";
@@ -509,6 +510,10 @@ export function ProgramBuilderDesktop({
                 onWeekRestored={(back) => {
                   setDays((prev) => [...prev.filter((d) => !back.some((b) => b.id === d.id)), ...back]);
                   setExpandedWeeks((prev) => new Set(prev).add(wn));
+                }}
+                onWeeksSwapped={(a, b) => {
+                  setDays((prev) => swapWeekNumbers(prev, a, b));
+                  setExpandedWeeks((prev) => new Set([...prev].map((n) => (n === a ? b : n === b ? a : n))));
                 }}
                 onWeekDeleted={() => {
                   setDays((prev) => prev.filter((d) => d.weekNumber !== wn));

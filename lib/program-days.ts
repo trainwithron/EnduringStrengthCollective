@@ -49,3 +49,29 @@ export async function saveDayOrder(supabase: SupabaseClient, orderedDayIds: stri
   const placed = await Promise.all(orderedDayIds.map((id, i) => supabase.from("workouts").update({ day_index: i + 1 }).eq("id", id)));
   return !placed.some((r) => r.error);
 }
+
+// Swaps two whole weeks of a program (Ron, Dec 10: "I want to swap week 3 and week 1"): every day of one takes the other's week number, keeping its day number, its exercises and anything logged on it.
+// The numbers are unique inside a program, so one week first steps out of the way to a number far above the rest. If a later step fails, the earlier ones are put back.
+export const WEEK_PARKING = 100000;
+
+export async function swapWeeks(supabase: SupabaseClient, programId: string, a: number, b: number): Promise<boolean> {
+  if (a === b) return true;
+  const move = (from: number, to: number) => supabase.from("workouts").update({ week_number: to }).eq("program_id", programId).eq("week_number", from);
+  const parked = WEEK_PARKING + a;
+  if ((await move(a, parked)).error) return false;
+  if ((await move(b, a)).error) {
+    await move(parked, a);
+    return false;
+  }
+  if ((await move(parked, b)).error) {
+    await move(a, b);
+    await move(parked, a);
+    return false;
+  }
+  return true;
+}
+
+// The same swap on the builder's own list of days.
+export function swapWeekNumbers<T extends { weekNumber: number }>(days: T[], a: number, b: number): T[] {
+  return days.map((d) => (d.weekNumber === a ? { ...d, weekNumber: b } : d.weekNumber === b ? { ...d, weekNumber: a } : d));
+}
