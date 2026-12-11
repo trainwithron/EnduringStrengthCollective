@@ -3,6 +3,7 @@ import { createServerClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { isPlaceholderEmail, validateClaimEmail, validateNewPassword } from "@/lib/client-claim";
 import { rateLimitResponse } from "@/lib/rate-limit";
+import { WEAK_PASSWORD_MESSAGE, accountWithEmail, freeEmailFromNeverSetUpAccount, isWeakPassword } from "@/lib/never-set-up-account";
 
 // Called by the set-password page once a client has chosen their password.
 // It only ever acts on the signed-in person's OWN account, and it does the
@@ -40,15 +41,18 @@ export async function POST(request: Request) {
     if (emailError) return NextResponse.json({ error: emailError }, { status: 400 });
   }
 
-  const { error: updateError } = await serviceRole.auth.admin.updateUserById(
-    user.id,
-    needsEmail ? { email, password, email_confirm: true } : { password }
-  );
+  const save = () => serviceRole.auth.admin.updateUserById(user.id, needsEmail ? { email, password, email_confirm: true } : { password });
+  let { error: updateError } = await save();
+  // The address is held by an account that was started and never set up (lib/never-set-up-account.ts): that one is removed and this one takes the address.
+  if (updateError && needsEmail && !isWeakPassword(updateError) && (await freeEmailFromNeverSetUpAccount(serviceRole, email, user.id)) === "freed") {
+    ({ error: updateError } = await save());
+  }
   if (updateError) {
     console.error("complete-claim update failed:", updateError.message);
+    if (isWeakPassword(updateError)) return NextResponse.json({ error: WEAK_PASSWORD_MESSAGE }, { status: 400 });
     // GoTrue reports a duplicate email only as a generic "Error updating user", so work out the
     // cause ourselves: does another account already use this address?
-    const taken = needsEmail && (await emailBelongsToAnotherAccount(serviceRole, email, user.id));
+    const taken = needsEmail && !!(await accountWithEmail(serviceRole, email, user.id));
     return NextResponse.json(
       {
         error: taken
@@ -75,19 +79,3 @@ export async function POST(request: Request) {
   return NextResponse.json({ ok: true });
 }
 
-// Looks through the account list for the address. Only runs after a failed update, and the user base
-// is small, so a few pages at most.
-async function emailBelongsToAnotherAccount(
-  serviceRole: ReturnType<typeof createServiceRoleClient>,
-  email: string,
-  selfId: string
-): Promise<boolean> {
-  const wanted = email.toLowerCase();
-  for (let page = 1; page <= 20; page++) {
-    const { data, error } = await serviceRole.auth.admin.listUsers({ page, perPage: 1000 });
-    if (error || !data?.users?.length) return false;
-    if (data.users.some((u) => u.id !== selfId && (u.email ?? "").toLowerCase() === wanted)) return true;
-    if (data.users.length < 1000) return false;
-  }
-  return false;
-}

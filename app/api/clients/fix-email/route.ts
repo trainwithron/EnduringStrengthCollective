@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createServerClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { loadUnclaimedClient } from "@/lib/client-claim-server";
+import { freeEmailFromNeverSetUpAccount } from "@/lib/never-set-up-account";
 
 // Before a client has signed in, the coach can set or correct the email on
 // their account (a typo, or no email yet). After they claim it, it's theirs.
@@ -22,7 +23,10 @@ export async function POST(request: Request) {
   const client = await loadUnclaimedClient(supabase, serviceRole, user.id, groupId, athleteId);
   if (!client.ok) return NextResponse.json({ error: client.error }, { status: client.status });
 
-  const { error } = await serviceRole.auth.admin.updateUserById(athleteId, { email: trimmed, email_confirm: true });
+  const save = () => serviceRole.auth.admin.updateUserById(athleteId, { email: trimmed, email_confirm: true });
+  let { error } = await save();
+  // Held by a sign-up the client never finished (no profile): that empty account is removed and this one takes the address (lib/never-set-up-account.ts).
+  if (error && (await freeEmailFromNeverSetUpAccount(serviceRole, trimmed, athleteId)) === "freed") ({ error } = await save());
   if (error) {
     if (/already|registered|exists/i.test(error.message)) {
       return NextResponse.json({ error: "That email already has an account." }, { status: 409 });

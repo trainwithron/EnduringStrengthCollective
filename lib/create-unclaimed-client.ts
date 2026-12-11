@@ -1,17 +1,24 @@
 import { toFriendlyAuthEmailError } from "@/lib/auth-email-error";
 import { placeholderEmailFor } from "@/lib/client-claim";
 import { clientLimitMessage, isClientLimitError } from "@/lib/free-tier-clients";
+import { freeEmailFromNeverSetUpAccount } from "@/lib/never-set-up-account";
 
 export type CreateUnclaimedClientResult = { ok: true; profileId: string } | { ok: false; error: string; status: number };
 
 // Makes a real account and profile for a client who has never signed in, and puts them in the group. No email is sent. Used by adding one client and by importing a roster, so both behave the same.
 // Without an email the account gets a placeholder address that can never receive mail. If any step fails the half-made account is removed, so nothing is left behind.
 export async function createUnclaimedClient(serviceRole: any, args: { groupId: string; fullName: string; email: string }): Promise<CreateUnclaimedClientResult> {
-  const { data: created, error: createError } = await serviceRole.auth.admin.createUser({
-    email: args.email || placeholderEmailFor(crypto.randomUUID()),
-    email_confirm: true,
-    user_metadata: { full_name: args.fullName },
-  });
+  const create = () =>
+    serviceRole.auth.admin.createUser({
+      email: args.email || placeholderEmailFor(crypto.randomUUID()),
+      email_confirm: true,
+      user_metadata: { full_name: args.fullName },
+    });
+  let { data: created, error: createError } = await create();
+  // Their address is held by a sign-up they never finished (no profile, in no coach's list): that empty account is removed and the coach's client gets the address (Ron, Dec 11).
+  if ((createError || !created?.user) && args.email && /already|registered|exists/i.test(createError?.message ?? "") && (await freeEmailFromNeverSetUpAccount(serviceRole, args.email)) === "freed") {
+    ({ data: created, error: createError } = await create());
+  }
 
   if (createError || !created?.user) {
     const raw: string = createError?.message ?? "Couldn't add this client.";

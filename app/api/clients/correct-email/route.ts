@@ -6,6 +6,7 @@ import { rateLimitResponse } from "@/lib/rate-limit";
 import { isEmailConfigured } from "@/lib/email";
 import { appOrigin } from "@/lib/app-url";
 import { abandonRequest, requestEmailChange, sendEmailChangeMessages, supersedeOlder } from "@/lib/email-change";
+import { freeEmailFromNeverSetUpAccount } from "@/lib/never-set-up-account";
 
 // A coach correcting the email on a client's account AFTER the client has claimed it (a wrong-but-valid address no verification email caught). Before the claim, /api/clients/fix-email does this.
 // Afterwards it is the client's account, so this asks for the address twice, is only for that client's coach, and does NOT change the login: the new address is sent a confirmation link and the login changes only
@@ -72,14 +73,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "That is already their sign-in email." }, { status: 400 });
   }
 
-  // GoTrue reports a duplicate only as a generic failure, so check the list ourselves. This caller is a signed-in coach of the client, so telling them is fine.
-  let taken = false;
-  for (let page = 1; page <= 20 && !taken; page++) {
-    const { data } = await serviceRole.auth.admin.listUsers({ page, perPage: 1000 });
-    if (!data?.users?.length) break;
-    taken = data.users.some((u) => u.id !== athleteId && (u.email ?? "").toLowerCase() === trimmed.toLowerCase());
-    if (data.users.length < 1000) break;
-  }
+  // GoTrue reports a duplicate only as a generic failure, so check the list ourselves. This caller is a signed-in coach of the client, so telling them is fine. An address held only by a
+  // sign-up that was never finished (no profile) is freed for this client (lib/never-set-up-account.ts).
+  const taken = (await freeEmailFromNeverSetUpAccount(serviceRole, trimmed, athleteId)) === "taken";
   if (taken) return NextResponse.json({ error: "That email already has an account, so nothing was changed." }, { status: 409 });
 
   // The login is NOT changed here. The new address gets a link and the change happens only when its owner confirms (lib/email-change.ts); the old address is told at once and can cancel.
