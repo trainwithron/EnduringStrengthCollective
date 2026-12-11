@@ -1056,7 +1056,7 @@ export default async function GroupHubPage(
                 sessionsLeft={sessionsLeft}
                 bookHref={bookHref}
                 doneSessionByWorkout={doneSessionByWorkout}
-                ownChoice={isCoach && !isActingAsOther && athleteId === user?.id}
+                ownChoice={isCoach && athleteId === user?.id}
                 programs={programsBlockReady ? homePrograms : []}
                 checkin={
                   isToday && !isFirstDay ? (

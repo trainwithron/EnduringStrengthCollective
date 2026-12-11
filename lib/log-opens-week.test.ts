@@ -43,7 +43,7 @@ describe("logging for a client opens on their program's week", () => {
     expect(own).toContain('href="/g/log/w2b?start=1"');
     expect(own).toContain('href="/g/log/w2a"');
     const page = read("app/(coach)/groups/[groupId]/programs/[programId]/page.tsx");
-    expect(page).toContain('if (searchParams.start === "1" && membership.role === "coach" &&');
+    expect(page).toContain('if (startAs && membership.role === "coach" && (!startAs.isActingAsOther || startAs.athleteId === user.id)) {');
     expect(page).toContain("logging={{ programs: [], startsDay: true }}");
   });
   it("a client on two programs switches between them; one program shows no switch", () => {
@@ -63,5 +63,18 @@ describe("a coach finishing a client's workout is asked how hard it was (Ron, De
   });
   it("not after a mobility-only workout, like the person's own", () => {
     expect(read("components/logging/session-logger.tsx")).toContain("coachMode={coachMode && { ...coachMode, askEffort: !exercises.every((e) => isNoLoadExercise(e.exerciseName)) }}");
+  });
+});
+
+// Ron, Dec 11: "Whenever I click start today's workout, it should bring up the program list ... the programs that I have assigned to me ... the buttons were dead."
+describe("the coach's own personal space", () => {
+  it("Start opens the week to pick the day there too (that space always counts as acting as yourself)", () => {
+    const home = read("app/(coach)/groups/[groupId]/page.tsx");
+    expect(home).toContain("ownChoice={isCoach && athleteId === user?.id}");
+  });
+  it("each of 'Your other programs' opens that program, never the Home already open", () => {
+    const card = read("components/athlete/other-programs-card.tsx");
+    expect(card).toContain("<Link href={`/groups/${p.groupId}/programs/${p.programId}`}");
+    expect(card).not.toContain("<Link href={`/groups/${p.groupId}`}");
   });
 });

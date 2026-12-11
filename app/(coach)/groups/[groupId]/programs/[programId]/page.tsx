@@ -98,9 +98,12 @@ export default async function ProgramDetailPage(
     );
   }
 
-  // "Start workout" on a coach's own Home (Ron, Dec 8): this week's days, one tap starts one. On a computer too, never the builder.
-  if (searchParams.start === "1" && membership.role === "coach" && !(await getEffectiveAthlete(params.groupId, user.id)).isActingAsOther) {
-    const onPhone = await prefersAthleteStyleView();
+  // "Start workout" on a coach's own Home (Ron, Dec 8): this week's days, one tap starts one. On a computer too, never the builder. In the coach's own personal space too (Ron, Dec 11: Start there
+  // went straight into one day): that space always counts as "acting as yourself", so it is the athlete being the coach himself that matters, not the act-as setting.
+  const startAs = searchParams.start === "1" ? await getEffectiveAthlete(params.groupId, user.id) : null;
+  if (startAs && membership.role === "coach" && (!startAs.isActingAsOther || startAs.athleteId === user.id)) {
+    // Inside his own client app (acting as himself) it opens without the coach's phone frame, like the rest of that app.
+    const onPhone = !startAs.isActingAsOther && (await prefersAthleteStyleView());
     const pickDay = (
       <ProgramPlainView
         belowSpotlight={onPhone}

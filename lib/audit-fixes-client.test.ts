@@ -151,7 +151,7 @@ describe("C8 / C13 Home's Start and View", () => {
     expect(card({ ownChoice: true })).not.toContain("w1?start=1");
     expect(card({ ownChoice: true, resume: { sessionId: "s1", workoutId: "w1" } })).toContain('href="/sessions/s1?resume=1"');
     expect(card({})).toContain('href="/groups/g/workouts/w1?start=1"');
-    expect(read("app/(coach)/groups/[groupId]/page.tsx")).toContain("ownChoice={isCoach && !isActingAsOther && athleteId === user?.id}");
+    expect(read("app/(coach)/groups/[groupId]/page.tsx")).toContain("ownChoice={isCoach && athleteId === user?.id}");
   });
   it("View on a finished workout opens its session", () => {
     expect(viewHref("g", "w1", { w1: "s9" })).toBe("/sessions/s9");
