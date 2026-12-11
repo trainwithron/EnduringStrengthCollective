@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
-import { isPlaceholderEmail, validateClaimEmail, validateNewPassword } from "@/lib/client-claim";
+import { claimUpdateErrorMessage, isPlaceholderEmail, validateClaimEmail, validateNewPassword } from "@/lib/client-claim";
 import { rateLimitResponse } from "@/lib/rate-limit";
 
 // Called by the set-password page once a client has chosen their password.
@@ -45,7 +45,10 @@ export async function POST(request: Request) {
     needsEmail ? { email, password, email_confirm: true } : { password }
   );
   if (updateError) {
-    console.error("complete-claim update failed:", updateError.message);
+    console.error("complete-claim update failed:", updateError.code ?? "no code", updateError.status, updateError.message);
+    // A refusal Supabase names (same password, weak password, ...) is the client's to fix: say which.
+    const known = claimUpdateErrorMessage(updateError);
+    if (known) return NextResponse.json({ error: known }, { status: 400 });
     // GoTrue reports a duplicate email only as a generic "Error updating user", so work out the
     // cause ourselves: does another account already use this address?
     const taken = needsEmail && (await emailBelongsToAnotherAccount(serviceRole, email, user.id));

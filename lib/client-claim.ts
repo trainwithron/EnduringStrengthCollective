@@ -30,6 +30,32 @@ export function validateNewPassword(password: string): string | null {
   return null;
 }
 
+// Supabase (GoTrue) refuses a password or email change for specific reasons, each with its own code.
+// Saying only "Couldn't save your details" left clients retrying the same thing (Dec 11: a client resetting
+// their password kept typing their old one). Name the reason when we know it; null means unknown.
+export function claimUpdateErrorMessage(err: { code?: string | null; message?: string | null }): string | null {
+  const code = err.code ?? "";
+  const message = err.message ?? "";
+  if (code === "same_password" || /different from the old password/i.test(message)) {
+    return "That's the password you already have. Choose a different one, or go back and sign in with it.";
+  }
+  if (code === "weak_password" || /password is known to be weak|password should contain/i.test(message)) {
+    if (/known to be weak|pwned|leaked/i.test(message)) {
+      return "That password has shown up in a data breach elsewhere, so it can't be used. Choose a different one.";
+    }
+    if (/should contain/i.test(message)) {
+      return "That password needs a mix of characters: a lowercase letter, a capital letter and a number.";
+    }
+    return "That password is too easy to guess. Choose a longer or less common one.";
+  }
+  if (code === "email_address_invalid") return "That email address can't be used. Check the spelling.";
+  if (code === "email_exists") {
+    return "That email already has an account, so we haven't changed anything. Check the spelling, or ask your coach for help.";
+  }
+  if (code.startsWith("over_") && code.endsWith("_rate_limit")) return "Too many tries in a row. Wait a few minutes, then try again.";
+  return null;
+}
+
 // The token itself (generateClaimToken, hashClaimToken) is in ./client-claim-token: server code only, so the pages that import this file do not ship Node's crypto.
 
 // What the coach sees per client (the short checklist state).
