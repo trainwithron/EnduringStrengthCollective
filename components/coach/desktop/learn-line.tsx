@@ -21,8 +21,24 @@ const button = "min-h-11 px-4 font-body text-sm";
 
 // After a correction: ONE plain line, "I'll remember: no barbell squats for clients with back limits." with Yes / Change who this applies to / Not now. When no reason can be read it first asks why, once.
 // At most one question per sitting. It never blocks anything: the correction has already been applied to the run.
-export function LearnLine({ correction, programId, groupId, athleteId }: { correction: string; programId: string; groupId: string; athleteId: string | null }) {
-  const [state, setState] = useState<"loading" | "why" | "confirm" | "change" | "saved" | "gone">("loading");
+// "Edit" fixes the words themselves (Ron, Dec 17: voice typing heard "two leg heavy" for "too leg heavy"): the line is read again from the fixed words, and onEdited tells the chat, so the rest of the run follows them too.
+export function LearnLine({
+  correction,
+  programId,
+  groupId,
+  athleteId,
+  onEdited,
+}: {
+  correction: string;
+  programId: string;
+  groupId: string;
+  athleteId: string | null;
+  onEdited?: (from: string, to: string) => void;
+}) {
+  const [state, setState] = useState<"loading" | "why" | "confirm" | "edit" | "change" | "saved" | "gone">("loading");
+  const [words, setWords] = useState(correction);
+  const [draft, setDraft] = useState("");
+  const [editBusy, setEditBusy] = useState(false);
   const [data, setData] = useState<Proposed | null>(null);
   const [whyChips, setWhyChips] = useState<string[]>([]);
   const [whyText, setWhyText] = useState("");
@@ -36,7 +52,7 @@ export function LearnLine({ correction, programId, groupId, athleteId }: { corre
     const res = await fetch("/api/learning/rule", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ correction, groupId, athleteId, programId, ...payload }),
+      body: JSON.stringify({ correction: words, groupId, athleteId, programId, ...payload }),
     });
     return { ok: res.ok, json: (await res.json().catch(() => ({}))) as Record<string, any> };
   }
@@ -52,6 +68,35 @@ export function LearnLine({ correction, programId, groupId, athleteId }: { corre
     setScope(p.proposal.scope);
     setKeys(p.proposal.whenKeys);
     setState(p.askWhy && !extra.whyText && !extra.whyChips ? "why" : "confirm");
+  }
+
+  async function saveEdit() {
+    const next = draft.trim();
+    if (editBusy || next.length < 3) return;
+    if (next === words.trim()) {
+      setState("confirm");
+      return;
+    }
+    setError(null);
+    setEditBusy(true);
+    const { ok, json } = await post({ action: "propose", correction: next, whyText: whyText || undefined, whyChips }).catch(() => ({ ok: false, json: {} as Record<string, any> }));
+    setEditBusy(false);
+    if (!ok) {
+      setError("That didn't save. Nothing was changed.");
+      return;
+    }
+    onEdited?.(words, next);
+    setWords(next);
+    // the fixed words are a rule already known (or questions were turned off meanwhile): nothing left to ask
+    if (json.skip || !json.proposal) {
+      setState("gone");
+      return;
+    }
+    const p = json as Proposed;
+    setData((prev) => ({ ...p, intro: prev?.intro ?? p.intro }));
+    setScope(p.proposal.scope);
+    setKeys(p.proposal.whenKeys);
+    setState("confirm");
   }
 
   useEffect(() => {
@@ -147,11 +192,52 @@ export function LearnLine({ correction, programId, groupId, athleteId }: { corre
             <button type="button" onClick={() => void save({ scope: data.proposal.scope, whenKeys: data.proposal.whenKeys })} className={`${button} bg-rust text-graphite`}>
               Yes
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                setError(null);
+                setDraft(words);
+                setState("edit");
+              }}
+              className={`${button} border border-steel/30 text-chalk`}
+            >
+              Edit
+            </button>
             <button type="button" onClick={() => setState("change")} className={`${button} border border-steel/30 text-chalk`}>
               Change who this applies to
             </button>
             <button type="button" onClick={() => setState("gone")} className={`${button} text-steel`}>
               Not now
+            </button>
+          </div>
+        </>
+      )}
+
+      {state === "edit" && (
+        <>
+          <textarea
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            maxLength={Math.max(300, words.length)}
+            rows={5}
+            autoFocus
+            aria-label="Fix the words"
+            className="w-full bg-graphite border border-steel/30 text-chalk px-2 py-2 font-body text-base sm:text-sm focus:outline-none focus:border-rust"
+          />
+          <div className="flex gap-2">
+            <button type="button" disabled={editBusy || draft.trim().length < 3} onClick={() => void saveEdit()} className={`${button} bg-rust text-graphite disabled:opacity-40`}>
+              {editBusy ? "Saving…" : "Save"}
+            </button>
+            <button
+              type="button"
+              disabled={editBusy}
+              onClick={() => {
+                setError(null);
+                setState("confirm");
+              }}
+              className={`${button} text-steel`}
+            >
+              Cancel
             </button>
           </div>
         </>

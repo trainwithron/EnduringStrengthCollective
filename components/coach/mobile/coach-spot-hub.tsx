@@ -524,9 +524,11 @@ export function CoachSpotHub({
               </button>
             </div>
 
-            <div className="flex-1 min-h-0 overflow-hidden">
+            {/* The menu's panel is as tall as its content up to a limit, so a list that is "h-full" inside it never became a scrolling one: whatever was past the limit was cut off (Ron, Dec 17: Reschedule
+                under a session to check could not be reached). As a shrinking flex child it scrolls. The other views have a set height. */}
+            <div className={`flex-1 min-h-0 overflow-hidden ${view === "grid" ? "flex flex-col" : ""}`}>
               {view === "grid" && (
-                <div className="h-full overflow-y-auto grid grid-cols-2 gap-2 p-4 content-start">
+                <div className="min-h-0 overflow-y-auto overscroll-contain grid grid-cols-2 gap-2 p-4 content-start" data-spot-menu-scroll>
                   {homeHref && (
                     <a
                       href={homeHref}

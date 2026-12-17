@@ -56,6 +56,12 @@ export function encodeMsg(m: ChatMsg): { role: "coach" | "assistant"; body: stri
   return { role: "assistant", body: JSON.stringify({ v: 1, ...rest }) };
 }
 
+// Words fixed after they were sent (Ron, Dec 17: voice typing heard "two" for "too"): the newest of these that has the old words gets the new ones in their place; none has them = unchanged.
+export function fixNewest(list: string[], from: string, to: string): string[] {
+  const at = from ? list.map((t) => t.includes(from)).lastIndexOf(true) : -1;
+  return at === -1 ? list : list.map((t, i) => (i === at ? t.replace(from, () => to) : t));
+}
+
 export function decodeMsg(id: string, role: string, body: string): ChatMsg | null {
   if (role === "coach") return { id, kind: "coach", text: body, historic: true };
   try {

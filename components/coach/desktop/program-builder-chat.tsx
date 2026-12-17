@@ -30,6 +30,7 @@ import type { DemoRow } from "@/lib/exercise-demo";
 import {
   decodeMsg,
   encodeMsg,
+  fixNewest,
   settledDayAction,
   encodeRunMemory,
   isReplyToPlan,
@@ -179,6 +180,30 @@ export function ProgramBuilderChat({
     setMsgs((prev) => prev.map((m) => (m.id === id ? ({ ...m, ...change } as ChatMsg) : m)));
   }
   const say = (text: string, tone: "info" | "error" = "info") => push({ kind: "say", text, tone });
+
+  // The coach fixed words that were already sent ("Edit" on the remember card): the days still to come follow the fixed words, and the message reads that way here and in the kept conversation.
+  function fixWords(from: string, to: string) {
+    const fixed = fixNewest(corrections.current, from, to);
+    if (fixed !== corrections.current) {
+      corrections.current = fixed;
+      if (phaseRef.current === "building" || phaseRef.current === "paused") rememberRun(null);
+    }
+    const mine = [...msgsRef.current].reverse().find((m) => m.kind === "coach" && m.text.includes(from));
+    if (!mine || mine.kind !== "coach") return;
+    const before = mine.text;
+    const after = before.replace(from, () => to);
+    patch(mine.id, { text: after });
+    saveChain.current = saveChain.current
+      .then(async () => {
+        const id = await findThread().then((t) => t ?? threadId.current);
+        if (!id || !coachId.current) return;
+        const supabase = createBrowserClient();
+        const { data: row } = await supabase.from("coach_chat_messages").select("id").eq("thread_id", id).eq("role", "coach").eq("body", before.slice(0, 4000)).order("created_at", { ascending: false }).limit(1).maybeSingle();
+        // only how the old message reads next time: the run and the rule already have the fixed words
+        if (row) await checked(supabase.from("coach_chat_messages").update({ body: after.slice(0, 4000) }).eq("id", row.id));
+      })
+      .catch(() => {});
+  }
 
   useEffect(() => {
     if (loaded.current) return;
@@ -1062,7 +1087,7 @@ export function ProgramBuilderChat({
                   )}
                 </div>
               )}
-              {m.kind === "learn" && !m.historic && <LearnLine correction={m.correction} programId={programId} groupId={groupId} athleteId={athleteId} />}
+              {m.kind === "learn" && !m.historic && <LearnLine correction={m.correction} programId={programId} groupId={groupId} athleteId={athleteId} onEdited={fixWords} />}
               {m.kind === "import" && (
                 <div>
                   <p className="font-body text-sm text-chalk">This looks like a full program. Import it as it is, or build from it?</p>
