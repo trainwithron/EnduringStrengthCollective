@@ -28,7 +28,7 @@ describe("client Home: today first", () => {
     expect(page.indexOf("Finish your workout")).toBeLessThan(day);
     // the goal and streak line sits just above the Today card (CL6, Nov 21)
     expect(page.indexOf("<HomeThread lines={homeThreadLines} />")).toBeLessThan(day);
-    for (const later of ["<GoalSheetPromptCard", "<OtherProgramsCard", "<ReviewPromptSection", "<MyScheduleCard groupId", "data-message-coach", "<FeaturedShopCards", '<AddToHomeScreenPrompt slot="home" />']) {
+    for (const later of ["<GoalSheetPromptCard", "<ReviewPromptSection", "<MyScheduleCard groupId", "data-message-coach", "<FeaturedShopCards", '<AddToHomeScreenPrompt slot="home" />']) {
       expect(page.indexOf(later), later).toBeGreaterThan(day);
     }
   });

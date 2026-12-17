@@ -84,7 +84,7 @@ describe("the pieces are wired", () => {
     expect(banner).not.toContain("My training");
     expect(banner).toContain("writeViewOverride(null)");
     expect(read("components/coach/coach-desktop-shell.tsx")).not.toContain('href: "/my-training"');
-    expect(read("app/(coach)/groups/[groupId]/page.tsx")).toContain("OtherProgramsCard");
+    expect(read("app/(coach)/groups/[groupId]/page.tsx")).toContain("programs={homePrograms} mine={myRows} />");
   });
 });
 

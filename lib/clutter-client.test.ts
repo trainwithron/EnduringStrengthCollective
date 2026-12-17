@@ -36,7 +36,7 @@ describe("Home", () => {
     const lines = buildHomeThread({ goal: null, program: { name: "Main", unscheduled: true, startDate: null, scheduledDates: [], totalWorkouts: 10, doneWorkouts: 3, pickup: null }, logDates: [], today: new Date("2026-11-21T12:00:00Z") });
     expect(lines.some((l) => l.startsWith("Main"))).toBe(false);
     // with one, only on a day the Today card does not link it (part A review, Nov 21)
-    expect(read(HOME)).toContain("showProgramsBlock(homePrograms.length, dayWorkout, daySessions, isToday) ? <MyProgramsBlock");
+    expect(read(HOME)).toContain("(listAddsMore || showProgramsBlock(homePrograms.length, dayWorkout, daySessions, isToday)) ? <MyProgramsBlock");
     const program = { id: "p1", name: "Strength", week: 2, weeks: 8, done: 5, total: 24 };
     const html = renderToStaticMarkup(createElement(DayCard, { ...day, workout: { status: "planned", workoutId: "w1", title: "Day 3" }, sessions: [{ status: "planned", workoutId: "w1", title: "Day 3", programId: "p1", heading: "Strength" }], programs: [program] } as never));
     expect(html).toContain('href="/groups/g/programs/p1"');

@@ -88,7 +88,7 @@ describe("Johann: both programs show on Home", () => {
   it("Home puts the block right under the workout card(s) on every day, under the grid in Week and Month, and the old bottom list only stays for the computer", () => {
     const home = read("app/(coach)/groups/[groupId]/page.tsx");
     // two or more programs; with one, only when the Today card does not link it (CL5 and the part A review, Nov 21)
-    expect(home).toContain("afterWorkout={programsBlockReady && showProgramsBlock(homePrograms.length, dayWorkout, daySessions, isToday)");
+    expect(home).toContain("afterWorkout={programsBlockReady && (listAddsMore || showProgramsBlock(homePrograms.length, dayWorkout, daySessions, isToday))");
     expect(home).toContain("<MyProgramsBlock groupId={params.groupId} programs={homePrograms} />");
     expect(home).toContain('view !== "day" && programsBlockReady && homePrograms.length > 0');
     expect(home).toContain("{!(showMobileView && athleteId && programsBlockReady) && (");

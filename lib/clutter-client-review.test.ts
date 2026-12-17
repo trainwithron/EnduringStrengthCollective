@@ -49,7 +49,7 @@ describe("clutter part A review fixes", () => {
       expect(showProgramsBlock(0, { status: "rest", workoutId: null }, [], true)).toBe(false);
     });
     it("Home uses it", () => {
-      expect(read(HOME)).toContain("afterWorkout={programsBlockReady && showProgramsBlock(homePrograms.length, dayWorkout, daySessions, isToday) ? <MyProgramsBlock");
+      expect(read(HOME)).toContain("afterWorkout={programsBlockReady && (listAddsMore || showProgramsBlock(homePrograms.length, dayWorkout, daySessions, isToday)) ? <MyProgramsBlock");
     });
   });
 

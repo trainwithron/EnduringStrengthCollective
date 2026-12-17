@@ -191,7 +191,7 @@ export function viewHref(groupId: string, workoutId: string | null, doneSessionB
 }
 
 const START_BUTTON = "w-full h-[52px] flex items-center justify-center bg-rust text-graphite font-body text-base font-semibold";
-const SECOND_BUTTON = "w-full h-11 flex items-center justify-center rounded-token-pill border border-rust/50 text-rust-ink font-body text-sm font-semibold";
+const SECOND_BUTTON = "h-11 px-5 shrink-0 flex items-center justify-center rounded-token-pill border border-rust/50 text-rust-ink font-body text-sm font-semibold";
 
 function WorkoutSection({
   ownChoice = false,
@@ -275,8 +275,8 @@ function WorkoutSection({
     );
   }
 
-  // Two or more programs on the same day: one labelled card each, the first thing to do is the
-  // primary action, finished ones collapse to a single checked line.
+  // Two or more programs on the same day: the first thing to do is the primary action, finished ones collapse to a single checked line, and each other one to do is one line with a small Start
+  // (Ron, Dec 17: a full heading and a full-width button for every program filled the screen).
   if (sessions.length > 1) {
     const firstPlannedIndex = sessions.findIndex((x) => x.status === "planned");
     return (
@@ -294,6 +294,19 @@ function WorkoutSection({
                   <span className="block text-chalk">{x.title} — done</span>
                 </span>
               </Link>
+            ) : isToday && x.status === "planned" && i !== firstPlannedIndex ? (
+              <div data-today-second>
+                <div className="flex items-center gap-3">
+                  <p className="min-w-0 flex-1">
+                    <span className="block font-body text-xs font-semibold text-steel break-words">{x.heading}</span>
+                    <span className="block font-display font-semibold text-xl leading-tight break-words">{x.title}</span>
+                  </p>
+                  <Link href={startOrResumeHref(x.workoutId, x.programId)} aria-label={`${startText(x.workoutId)}: ${x.heading}, ${x.title}`} className={SECOND_BUTTON}>
+                    {isResume(x.workoutId) ? "Resume" : "Start"}
+                  </Link>
+                </div>
+                {x.note && <p className="font-body text-sm text-chalk mt-2 whitespace-pre-line">{x.note}</p>}
+              </div>
             ) : (
               <>
                 <p className="font-body text-xs font-semibold text-steel">{x.heading}</p>
@@ -305,10 +318,8 @@ function WorkoutSection({
                     <Link
                       href={startOrResumeHref(x.workoutId, x.programId)}
                       className={
-                        isToday && i === firstPlannedIndex
+                        isToday
                           ? START_BUTTON
-                          : isToday
-                          ? SECOND_BUTTON
                           : "inline-flex items-center min-h-11 font-body text-sm text-rust-ink"
                       }
                     >

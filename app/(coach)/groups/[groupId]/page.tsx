@@ -83,7 +83,7 @@ import { ClassesList } from "@/components/athlete/classes-list";
 import { loadClassCards } from "@/lib/class-cards";
 import type { ProShopLink } from "@/components/coach/desktop/pro-shop-manager";
 import { inOrg, orgIdOfGroup } from "@/lib/org-of-group";
-import { OtherProgramsCard } from "@/components/athlete/other-programs-card";
+import { ownTodaySessions } from "@/lib/own-today";
 import { ReviewPromptSection } from "@/components/athlete/review-prompt-section";
 import type { TodayMacros, TodayHabit } from "@/components/athlete/today-widget";
 import type { WeightLogEntry } from "@/components/athlete/weight-log-widget";
@@ -145,7 +145,7 @@ export default async function GroupHubPage(
   const athleteId = effective?.athleteId;
   const isActingAsOther = effective?.isActingAsOther ?? false;
 
-  // The person's programs in every group they belong to, read alongside the rest (only their own Home uses it: "Your other programs").
+  // The person's programs in every group they belong to, read alongside the rest (only their own Home uses it: "Your programs").
   const myTrainingPromise = user && athleteId === user.id ? loadMyTraining(supabase, user.id).catch(() => null) : Promise.resolve(null);
 
   // Phone speed (B8): the reads start as early as they can and are waited for as late as they can, in waves; nothing about what is read or decided changed.
@@ -748,6 +748,8 @@ export default async function GroupHubPage(
       const [priorCount, threadReads, [macroResult, mealPlanResult, standingTarget, { data: dueLogRows }], todayReads] = dayReads;
       // Today's card for each program is where they pick up (the workout right after the one done last), not the one the calendar puts on today.
       daySessions = resolveSessionsForDate(programContexts, loggedIds, targetDate, today, isToday, assignedByDate, programDoneRead.failed || programWorkoutRead.error ? undefined : { byProgram: homePickups, doneToday: (iso: string) => dateKeyInZone(timezone, new Date(iso)) === todayKey });
+      // A coach's own Home: one workout to start, the rest are in "Your programs" under it.
+      if (isToday && isCoach && athleteId === user?.id) daySessions = ownTodaySessions(daySessions, programWorkoutRead.data, programDoneRead.doneAt);
       dayWorkout = summarizeSessions(daySessions, emptyDayInfo(programContexts, isToday));
       if (isToday) {
         isFirstDay = (priorCount.count ?? 0) === 0;
@@ -934,6 +936,9 @@ export default async function GroupHubPage(
 
   // The phone's program list (MyProgramsBlock) needs every program read to have worked; otherwise the plain list below says the programs could not be loaded.
   const programsBlockReady = !programsError && !programWorkoutRead.error && !programDoneRead.failed;
+  // Today's list also needs to show what only it can: a program from another group, or the menu on one the person can take off their own list.
+  const myRows = isToday ? myTraining?.mine ?? [] : [];
+  const listAddsMore = myRows.some((p) => p.canRemove || !homePrograms.some((h) => h.id === p.programId));
   // The workout left open is today's own planned workout (CL7): then the Today card's button resumes it and the separate "Finish your workout" card is not shown too.
   const openWorkoutId = (openOwnSession as { workout_id?: string | null } | null)?.workout_id ?? null;
   const openIsTodays =
@@ -1070,7 +1075,7 @@ export default async function GroupHubPage(
                   ) : null
                 }
                 // "Your program" only with two or more programs: with one, the Today card's program name opens it (CL5, Nov 21)
-                afterWorkout={programsBlockReady && showProgramsBlock(homePrograms.length, dayWorkout, daySessions, isToday) ? <MyProgramsBlock groupId={params.groupId} programs={homePrograms} /> : null}
+                afterWorkout={programsBlockReady && (listAddsMore || showProgramsBlock(homePrograms.length, dayWorkout, daySessions, isToday)) ? <MyProgramsBlock groupId={params.groupId} programs={homePrograms} mine={myRows} /> : null}
                 resume={openOwnSession && openIsTodays && openWorkoutId ? { sessionId: (openOwnSession as { id: string }).id, workoutId: openWorkoutId } : null}
                 // The week's asks right under the workout and the tiles (CL8, Nov 21: they sat below the fold)
                 asks={
@@ -1103,9 +1108,6 @@ export default async function GroupHubPage(
               )}
               {isToday && aboutYouNeeded && !isCoach && !isActingAsOther && <AboutYouCard groupId={params.groupId} athleteId={athleteId} />}
               {reupState && <ReupCard state={reupState} />}
-              {/* Programs from the person's OTHER groups: this group's own program is listed under today's workout, so it is not repeated here.
-                  A removable one (a coach's own personal copy) stays, because this card holds its only "Remove from my profile" menu. */}
-              {isToday && <OtherProgramsCard programs={(myTraining?.mine ?? []).filter((p) => p.groupId !== params.groupId || p.canRemove)} />}
               {isToday && !isCoach && !isActingAsOther && athleteId && <ReviewPromptSection groupId={params.groupId} athleteId={athleteId} />}
               {scheduleCard && <MyScheduleCard groupId={params.groupId} state={scheduleCard} />}
               {/* One block for group sessions: when the week's list renders below, this short link is not shown as well. */}

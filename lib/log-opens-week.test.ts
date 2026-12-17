@@ -72,9 +72,9 @@ describe("the coach's own personal space", () => {
     const home = read("app/(coach)/groups/[groupId]/page.tsx");
     expect(home).toContain("ownChoice={isCoach && athleteId === user?.id}");
   });
-  it("each of 'Your other programs' opens that program, never the Home already open", () => {
-    const card = read("components/athlete/other-programs-card.tsx");
-    expect(card).toContain("<Link href={`/groups/${p.groupId}/programs/${p.programId}`}");
-    expect(card).not.toContain("<Link href={`/groups/${p.groupId}`}");
+  it("each of 'Your programs' opens that program, never the Home already open (one list since Dec 17: lib/home-one-program-list.test.ts)", () => {
+    const list = read("components/athlete/my-programs-block.tsx");
+    expect(list).toContain("href: `/groups/${groupId}/programs/${p.id}`");
+    expect(list).toContain("href: `/groups/${m.groupId}/programs/${m.programId}`");
   });
 });
