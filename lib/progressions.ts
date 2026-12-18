@@ -28,6 +28,31 @@ export function progressionKey(exerciseName: string, slot: string | null | undef
   return JSON.stringify([exerciseName, slot ?? NO_SLOT]);
 }
 
+// A day logged more than once (a week started over, Dec 17) is judged by its newest log only: the sets of two logs of one day are never mixed into one workout.
+// Rows are logged sets with their exercise's session and workout; the newest log of an exercise on a day is the session whose last set was done latest.
+export function newestLogOfEachDay<T extends { completed_at?: string | null; session_exercises?: { exercise_name?: string; session_id?: string; athlete_sessions?: { workout_id?: string | null } | null } | null }>(rows: T[]): T[] {
+  const lastSetAt = new Map<string, Map<string, string>>();
+  const dayKey = (r: T) => `${r.session_exercises?.exercise_name ?? ""}::${r.session_exercises?.athlete_sessions?.workout_id ?? ""}`;
+  for (const r of rows) {
+    const sessionId = r.session_exercises?.session_id;
+    if (!sessionId) continue;
+    const bySession = lastSetAt.get(dayKey(r)) ?? new Map<string, string>();
+    const at = r.completed_at ?? "";
+    if (at >= (bySession.get(sessionId) ?? "")) bySession.set(sessionId, at);
+    lastSetAt.set(dayKey(r), bySession);
+  }
+  const newest = new Map<string, string>();
+  for (const [key, bySession] of lastSetAt) {
+    let best: [string, string] | null = null;
+    for (const [sessionId, at] of bySession) if (!best || at > best[1] || (at === best[1] && sessionId > best[0])) best = [sessionId, at];
+    if (best) newest.set(key, best[0]);
+  }
+  return rows.filter((r) => {
+    const sessionId = r.session_exercises?.session_id;
+    return !sessionId || newest.get(dayKey(r)) === sessionId;
+  });
+}
+
 // The recent sessions of each named exercise, most recent first, with the heaviest counted weight of each and when it was done: what the safety rules need for the models that do not read the last session
 // themselves (GZCLP T1 and waves from a training max).
 interface RecentSession {
@@ -608,9 +633,9 @@ export async function getProgressionGoalsBatch(
         ? await readLoggedSets(
             supabase,
             `
-              reps, set_order, set_type,
+              reps, set_order, set_type, completed_at,
               session_exercises!inner (
-                exercise_name,
+                exercise_name, session_id,
                 athlete_sessions!inner ( athlete_id, workout_id )
               )
             `,
@@ -630,7 +655,7 @@ export async function getProgressionGoalsBatch(
     const amrapMarked = new Set<string>();
     // The fewest reps typed on any of the session's working sets: one short set is a miss even when the last one was not.
     const fewestByKey = new Map<string, number>();
-    for (const row of (t1Query.data ?? []) as any[]) {
+    for (const row of newestLogOfEachDay((t1Query.data ?? []) as any[])) {
       // Warm-up and drop sets never count.
       if (!countsForProgress(row.set_type)) continue;
       const name = row.session_exercises.exercise_name as string;
@@ -708,7 +733,7 @@ export async function getProgressionGoalsBatch(
     `
       weight, reps, rpe, rir, set_order, set_type, completed_at,
       session_exercises!inner (
-        exercise_name,
+        exercise_name, session_id,
         athlete_sessions!inner ( athlete_id, workout_id, session_rpe )
       )
     `,
@@ -727,7 +752,7 @@ export async function getProgressionGoalsBatch(
   // The same sets without the back-off ones (planned lighter), in the order they were done: what the whole-workout rules judge.
   const workingByNameAndWorkout = new Map<string, { weight: number; reps: number; order: number; rpe: number | null; rir: number | null; sessionRpe: number | null }[]>();
   const lastDoneByKey = new Map<string, string>();
-  for (const row of (priorSets ?? []) as any[]) {
+  for (const row of newestLogOfEachDay((priorSets ?? []) as any[])) {
     // Warm-up and drop sets never count toward what the next goal is.
     if (!countsForProgress(row.set_type)) continue;
     const name = row.session_exercises.exercise_name as string;

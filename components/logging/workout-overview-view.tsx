@@ -49,13 +49,15 @@ export async function WorkoutOverviewView({
   // Coach logging a session on a client's behalf sees no tab bar (they
   // aren't navigating their own athlete experience).
   const showTabBar = !loggingForName;
+  // A day already done can be logged again (Ron, Dec 17: a client did one day, missed the rest of the week, and the week starts over). The earlier log stays in their history.
+  const doneBefore = existingSession?.status === "completed";
   // Goals and last-time numbers are stored in pounds and shown in the unit this person lifts in.
   const liftUnit = await loadLiftUnit(await createServerClient(), athleteId);
 
   return (
     <LiftUnitProvider unit={liftUnit}>
     {/* Room under the last exercise for the fixed Start bar (with a session type picker it is about 150px tall), plus the tab bar under it on the athlete's own page. */}
-    <main className={`min-h-screen bg-graphite text-chalk font-body ${showTabBar ? "pb-56" : "pb-44"}`}>
+    <main className={`min-h-screen bg-graphite text-chalk font-body ${doneBefore ? (showTabBar ? "pb-72" : "pb-60") : showTabBar ? "pb-56" : "pb-44"}`}>
       <RefreshOnBfcacheRestore />
       {actingAs && <ActingAsBanner athleteFullName={actingAs.fullName} groupId={actingAs.groupId} />}
       <header className="px-5 pt-8 pb-6 border-b border-steel/20">
@@ -109,15 +111,19 @@ export async function WorkoutOverviewView({
           showTabBar ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]" : "bottom-0"
         } left-0 right-0 bg-graphite border-t border-steel/20 px-5 py-4`}
       >
-        {existingSession ? (
+        {existingSession && (
           <Link
-            href={existingSession.status === "completed" ? `/sessions/${existingSession.id}` : `/sessions/${existingSession.id}?resume=1`}
+            href={doneBefore ? `/sessions/${existingSession.id}` : `/sessions/${existingSession.id}?resume=1`}
             className="block w-full h-14 bg-rust text-graphite font-display uppercase text-lg font-bold text-center leading-[56px] active:bg-rust/80 transition-colors"
           >
-            {existingSession.status === "completed" ? "View workout" : "Resume workout"}
+            {doneBefore ? "View workout" : "Resume workout"}
           </Link>
-        ) : (
+        )}
+        {(!existingSession || doneBefore) && (
+          <div className={doneBefore ? "mt-2" : undefined}>
           <StartWorkoutButton
+            label={doneBefore ? "Log it again" : undefined}
+            secondary={doneBefore}
             workoutId={workoutId}
             groupId={groupId}
             athleteId={athleteId}
@@ -125,7 +131,7 @@ export async function WorkoutOverviewView({
             sessionTypes={sessionTypes}
             clientName={loggingForName}
             coachTimezone={coachTimezone}
-            autoStart={autoStart && !loggedByCoach}
+            autoStart={autoStart && !loggedByCoach && !doneBefore}
             exercises={exercises.map((ex) => ({
               id: ex.id,
               exerciseName: ex.exerciseName,
@@ -136,6 +142,7 @@ export async function WorkoutOverviewView({
               sets: ex.sets.map((s) => ({ ...s, goalReps: suggestionBySetId.get(s.id)?.reps ?? null })),
             }))}
           />
+          </div>
         )}
       </div>
 

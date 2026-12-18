@@ -135,7 +135,7 @@ describe("C8 / C13 Home's Start and View", () => {
     const page = read("app/(coach)/groups/[groupId]/workouts/[workoutId]/page.tsx");
     expect(page).toContain("const autoStart = wantsStart && !effective.isActingAsOther;");
     expect(page).toContain("if (autoStart && data.existingSession) {");
-    expect(read("components/logging/workout-overview-view.tsx")).toContain("autoStart={autoStart && !loggedByCoach}");
+    expect(read("components/logging/workout-overview-view.tsx")).toContain("autoStart={autoStart && !loggedByCoach && !doneBefore}");
     const btn = read("components/logging/start-workout-button.tsx");
     expect(btn).toContain("if (!autoStart || autoStarted.current) return;");
   });

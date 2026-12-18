@@ -30,6 +30,8 @@ export function StartWorkoutButton({
   clientName,
   coachTimezone,
   autoStart = false,
+  label = "Start workout",
+  secondary = false,
 }: {
   workoutId: string;
   groupId: string;
@@ -53,6 +55,9 @@ export function StartWorkoutButton({
   coachTimezone?: string;
   // Start as soon as it is on the screen, once (Home's one-tap "Start workout", audit C8, Nov 21). A failure shows here with the button to try again.
   autoStart?: boolean;
+  // "Log it again" on a day already done (a week started over, Dec 17): the same Start, worded for it and drawn as the quieter second button.
+  label?: string;
+  secondary?: boolean;
 }) {
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -271,9 +276,11 @@ export function StartWorkoutButton({
         type="button"
         onClick={handleStart}
         disabled={starting}
-        className="w-full h-14 bg-rust text-graphite font-display uppercase text-lg font-bold disabled:opacity-40 active:bg-rust/80 transition-colors"
+        className={secondary
+          ? "w-full h-12 border border-rust/60 text-rust-ink font-display uppercase text-base font-bold disabled:opacity-40 active:bg-rust/10 transition-colors"
+          : "w-full h-14 bg-rust text-graphite font-display uppercase text-lg font-bold disabled:opacity-40 active:bg-rust/80 transition-colors"}
       >
-        {starting ? "Starting…" : "Start workout"}
+        {starting ? "Starting…" : label}
       </button>
     </div>
   );
