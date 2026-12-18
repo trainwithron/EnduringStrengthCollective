@@ -9,7 +9,6 @@ import { CoachDesktopShell } from "@/components/coach/coach-desktop-shell";
 import { UnavailableState } from "@/components/ui/unavailable-state";
 import { programDayShape } from "@/lib/program-completeness";
 import { ProgramCardGrid, type ProgramCardData } from "@/components/coach/desktop/program-card-grid";
-import { computeProgramCardVisuals } from "@/lib/program-card-data";
 import { SwappableTerm } from "@/components/coach/swappable-term";
 import { ALL_PROGRAMS_HREF } from "@/lib/programs-scope";
 import { ProgramImportLauncher } from "@/components/coach/desktop/program-import-launcher";
@@ -85,8 +84,6 @@ export default async function ProgramsListPage(
   // cover photo) — a program with a real uploaded photo never needs
   // this data at all.
   const uncoveredProgramIds = cards.filter((c) => !c.coverImagePath).map((c) => c.id);
-  const visualsMap = await computeProgramCardVisuals(supabase, uncoveredProgramIds, user.id);
-  const visualsByProgramId = Object.fromEntries(visualsMap);
 
   return (
     <CoachDesktopShell groupId={params.groupId} groupName={group?.name ?? "Coaching"} active="programs">
@@ -123,7 +120,7 @@ export default async function ProgramsListPage(
       {programsError ? (
         <UnavailableState what="your programs" />
       ) : (
-        <ProgramCardGrid groupId={params.groupId} programs={cards} visualsByProgramId={visualsByProgramId} />
+        <ProgramCardGrid groupId={params.groupId} programs={cards} chartProgramIds={uncoveredProgramIds} />
       )}
     </CoachDesktopShell>
   );

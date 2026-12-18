@@ -38,12 +38,12 @@ describe("coach phone Calendar (PH4, PH5, PH26)", () => {
   it("Upcoming is one list in time order; their own workouts carry a time to sort by and open the workout", () => {
     expect(phone).toContain("upcoming: { id: string; name: string; when: string; at: string; href: string }[];");
     expect(phone).toContain("upcomingRows.sort((a, b) => a.at.localeCompare(b.at));");
-    const own = body.slice(body.indexOf("const upcomingMine ="), body.indexOf("const uncoveredMine"));
+    const own = body.slice(body.indexOf("const upcomingMine ="), body.indexOf("<ActingAsBanner athleteFullName={actingAsFullName ?? \"Me\"}"));
     expect(own).toContain('at: zonedTimeToUtc(dateKey(d), "00:00", tz).toISOString(),');
     expect(own).toContain("href: `/groups/${params.groupId}/workouts/${w.workoutId}`,");
   });
   it("their own programs with no dates come after the schedule", () => {
-    const branch = body.slice(body.indexOf("const visualsMine"), body.indexOf("if (showMobileView) {"));
+    const branch = body.slice(body.indexOf("const upcomingMine ="), body.indexOf("if (showMobileView) {"));
     expect(branch.indexOf("<CoachPhoneSchedule")).toBeLessThan(branch.indexOf("<UndatedProgramCards"));
   });
   it("the picker says Book a client… and '3 left', with no side padding of its own", () => {

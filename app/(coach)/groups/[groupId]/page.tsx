@@ -43,7 +43,6 @@ import { sumLoggedFood, type FoodTotals } from "@/lib/nutrition-tracking";
 import { ProgramCardList } from "@/components/athlete/program-card-list";
 import { HomeThread } from "@/components/athlete/home-thread";
 import { buildHomeThread } from "@/lib/home-thread";
-import { computeProgramCardVisuals } from "@/lib/program-card-data";
 import { BottomTabBar } from "@/components/athlete/bottom-tab-bar";
 import { ActingAsBanner } from "@/components/athlete/acting-as-bar";
 import { TeamCoachPhoneHome } from "@/components/coach/mobile/team-coach-phone-home";
@@ -308,7 +307,6 @@ export default async function GroupHubPage(
     weekClasses,
     myTraining,
     programReads,
-    visualsMap,
     openOwnSession,
     mobileBase,
     guide,
@@ -388,7 +386,6 @@ export default async function GroupHubPage(
         : { doneAt: new Map<string, string>(), failed: false };
       return { programWorkoutRead, programDoneRead };
     })(),
-    coachId ? computeProgramCardVisuals(supabase, uncoveredProgramIds, coachId) : Promise.resolve(new Map()),
     // A workout the client left open or paused in the last 36 hours (their own, not one a coach logged for them): Home says so, with a way back in. After three days with sets logged the nightly job saves it as done.
     isToday && user && athleteId === user.id && !isCoach
       ? supabase
@@ -582,7 +579,6 @@ export default async function GroupHubPage(
   const { programWorkoutRead, programDoneRead } = programReads;
   const homePrograms = homeProgramCards(homeProgramInputs, programWorkoutRead.data, programDoneRead.doneAt);
   const homePickups = programPickups(homeProgramInputs, programWorkoutRead.data, programDoneRead.doneAt);
-  const visualsByProgramId = Object.fromEntries(visualsMap);
   const guideEligible = guide.eligible;
   const guideDismissed = guide.dismissed;
   const spotVisibleWidgets = spot.visible;
@@ -1203,7 +1199,8 @@ export default async function GroupHubPage(
               workoutCount: p.workouts?.[0]?.count ?? 0,
               coverImagePath: p.cover_image_path ?? null,
             }))}
-            visualsByProgramId={visualsByProgramId}
+            chartProgramIds={uncoveredProgramIds}
+            coachId={coachId}
           />
         ) : (
           <p className="font-body text-sm text-steel py-2">Your coach is setting up your program. It will show up here as soon as it is ready.</p>

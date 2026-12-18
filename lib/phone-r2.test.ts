@@ -83,7 +83,7 @@ describe("their own space", () => {
     const body = read("components/coach/calendar-page-body.tsx");
     expect(body).toContain("if (showMobileView && isActingAsOther && athleteId === user.id && !bodyOrgId) {");
     expect(body).toContain("own={{ byDay, upcoming: upcomingMine }}");
-    expect(body).toContain("<UndatedProgramCards groupId={params.groupId} programs={mine.undated} visuals={visualsMine} />");
+    expect(body).toContain("<UndatedProgramCards groupId={params.groupId} programs={mine.undated} coachId={user.id} />");
     const sched = read("components/coach/mobile/coach-phone-schedule.tsx");
     expect(sched).toContain("text: `You: ${w.title}`");
     expect(sched).toContain('.eq("coach_id", userId)');

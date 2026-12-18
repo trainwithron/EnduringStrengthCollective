@@ -142,16 +142,16 @@ describe("cards for programs with no dates", () => {
     expect(card.upNext).toBe("Up next: Week 14, Day 1");
   });
   it("tapping a card opens the whole program (not straight into a workout); one card fills the width", () => {
-    const html = renderToStaticMarkup(createElement(UndatedProgramCards, { groupId: "g", programs: [{ id: "B", name: "Johann", coverImagePath: null, workoutCount: 4, upNext: "Up next: Week 1, Day 4" }], visuals: {} }));
+    const html = renderToStaticMarkup(createElement(UndatedProgramCards, { groupId: "g", programs: [{ id: "B", name: "Johann", coverImagePath: null, workoutCount: 4, upNext: "Up next: Week 1, Day 4" }] }));
     expect(html).toContain('href="/groups/g/programs/B"');
     expect(html).not.toContain("/workouts/");
     expect(html).toContain("Up next: Week 1, Day 4");
     expect(html).toContain("w-full");
   });
   it("several scroll sideways; none renders nothing", () => {
-    const two = renderToStaticMarkup(createElement(UndatedProgramCards, { groupId: "g", programs: [1, 2].map((n) => ({ id: `p${n}`, name: `P${n}`, coverImagePath: null, workoutCount: 1, upNext: "Up next: Week 1, Day 1" })), visuals: {} }));
+    const two = renderToStaticMarkup(createElement(UndatedProgramCards, { groupId: "g", programs: [1, 2].map((n) => ({ id: `p${n}`, name: `P${n}`, coverImagePath: null, workoutCount: 1, upNext: "Up next: Week 1, Day 1" })) }));
     expect(two).toContain("overflow-x-auto");
-    expect(renderToStaticMarkup(createElement(UndatedProgramCards, { groupId: "g", programs: [], visuals: {} }))).toBe("");
+    expect(renderToStaticMarkup(createElement(UndatedProgramCards, { groupId: "g", programs: [] }))).toBe("");
   });
 });
 

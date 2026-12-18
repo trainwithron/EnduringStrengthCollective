@@ -1,10 +1,14 @@
+"use client";
+
 import { ProgramCard } from "@/components/athlete/program-card-list";
-import type { ProgramCardVisualData } from "@/lib/program-card-data";
+import { useProgramCharts } from "@/components/coach/desktop/program-charts-loader";
 import type { UndatedProgramCard } from "@/lib/client-calendar";
 
 // Above a client's Calendar: one card per active program the coach did not put on dates (Ron, Oct 19: "he's not in the gym the same days every week").
 // Its cover, its name and where they pick up; tapping it opens the whole program, already on that week. One card fills the width; more scroll sideways.
-export function UndatedProgramCards({ groupId, programs, visuals }: { groupId: string; programs: UndatedProgramCard[]; visuals: Record<string, ProgramCardVisualData> }) {
+// The charts load after the page shows (Dec 17), for the cards with no cover of their own.
+export function UndatedProgramCards({ groupId, programs, coachId }: { groupId: string; programs: UndatedProgramCard[]; coachId?: string | null }) {
+  const visuals = useProgramCharts(programs.filter((p) => !p.coverImagePath).map((p) => p.id), coachId);
   if (programs.length === 0) return null;
   const single = programs.length === 1;
   return (

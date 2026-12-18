@@ -42,7 +42,6 @@ import { getEffectiveAthlete } from "@/lib/acting-as";
 import { getActiveAnchor } from "@/lib/active-anchor";
 import { loadClientCalendar, type CalendarDay } from "@/lib/client-calendar";
 import { UndatedProgramCards } from "@/components/athlete/undated-program-cards";
-import { computeProgramCardVisuals } from "@/lib/program-card-data";
 import { getCoachedGroups, groupsInOrgOf, groupsInOrgOfOpened } from "@/lib/coach-groups";
 import { AddGroupEvent } from "@/components/coach/add-group-event";
 import { UpcomingGroupEvents } from "@/components/group/group-event-answer";
@@ -325,8 +324,6 @@ export async function CoachCalendarPageBody(
             href: `/groups/${params.groupId}/workouts/${w.workoutId}`,
           }))
       );
-      const uncoveredMine = mine.undated.filter((c) => !c.coverImagePath).map((c) => c.id);
-      const visualsMine = uncoveredMine.length > 0 ? Object.fromEntries(await computeProgramCardVisuals(supabase, uncoveredMine, user.id)) : {};
       return (
         <main className="min-h-screen bg-graphite text-chalk font-body pb-24">
           <ActingAsBanner athleteFullName={actingAsFullName ?? "Me"} groupId={params.groupId} isSelf />
@@ -346,7 +343,7 @@ export async function CoachCalendarPageBody(
             />
           </div>
           {/* Their own programs with no dates are personal, so they come after the schedule (clutter pass, Nov 21: they used to sit above Today and the month). */}
-          <UndatedProgramCards groupId={params.groupId} programs={mine.undated} visuals={visualsMine} />
+          <UndatedProgramCards groupId={params.groupId} programs={mine.undated} coachId={user.id} />
           <BottomTabBar groupId={params.groupId} activeOverride="calendar" />
         </main>
       );
@@ -481,8 +478,6 @@ export async function CoachCalendarPageBody(
     // What each shown day holds, and the cards for programs with no dates (with the same cover, or the same generated picture, as the program cards on Home).
     const shownDates = view === "month" ? cells.filter((d): d is Date => d !== null) : weekDays;
     const calendar = await loadClientCalendar(supabase, { groupId: params.groupId, athleteId, timezone: displayTz, dates: shownDates, today, withUndated: true });
-    const uncovered = calendar.undated.filter((c) => !c.coverImagePath).map((c) => c.id);
-    const undatedVisuals = coachMembership && uncovered.length > 0 ? Object.fromEntries(await computeProgramCardVisuals(supabase, uncovered, coachMembership.profile_id)) : {};
     const dayOf = (d: Date): CalendarDay => calendar.days.get(dateKey(d)) ?? { workouts: [], sessions: [] };
     // Day cells link with prefetch off: a day page loads when it is tapped, not every day of the month at once on open (31 server renders per month, Oct 27).
     const dayHref = (d: Date) => `${basePath}/${dateKey(d)}${rescheduleSuffix ? `?${rescheduleSuffix.slice(1)}` : ""}`;
@@ -758,7 +753,7 @@ export async function CoachCalendarPageBody(
           </section>
         )}
 
-        <UndatedProgramCards groupId={params.groupId} programs={calendar.undated} visuals={undatedVisuals} />
+        <UndatedProgramCards groupId={params.groupId} programs={calendar.undated} coachId={coachMembership?.profile_id ?? null} />
 
         <UpcomingGroupEvents athleteId={athleteId} timezone={displayTz} />
 

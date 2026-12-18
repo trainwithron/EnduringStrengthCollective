@@ -34,9 +34,9 @@ describe("1-3 /programs", () => {
     expect(route).toContain("const MAX_CHART_PROGRAMS = 12;");
     expect(route).toContain(".filter((id) => UUID.test(id))");
     expect(route).toContain('if (!user) return NextResponse.json({ error: "Sign in again." }, { status: 401 });');
-    expect(route).toContain("computeProgramCardVisuals(supabase, ids, user.id)");
+    expect(route).toContain("computeProgramCardVisuals(supabase, ids, UUID.test(coach) ? coach : user.id)");
     const hook = read("components/coach/desktop/program-charts-loader.tsx");
-    expect(hook).toContain("fetch(`/api/coach/program-charts?ids=${encodeURIComponent(key)}`");
+    expect(hook).toContain("fetch(`/api/coach/program-charts?ids=${encodeURIComponent(key)}");
     expect(read("components/coach/desktop/program-card-grid.tsx")).toContain("const fetchedVisuals = useProgramCharts(chartProgramIds);");
   });
   it("the charts read every row (a bare in() stopped at 1,000 rows without a word)", () => {

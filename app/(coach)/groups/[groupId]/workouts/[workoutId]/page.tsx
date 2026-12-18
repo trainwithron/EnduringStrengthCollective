@@ -32,6 +32,23 @@ export default async function WorkoutOverviewPage(
   }
 
   const effective = await getEffectiveAthlete(params.groupId, user.id);
+
+  // A coach opening a client's own workout (from the client's program, the calendar, a link) logs it for that client, on the coach's "log for a client" page.
+  // Ron, Dec 17: "Coaches never have restricted access to any client program." Before this the page answered "you don't have access to it".
+  if (!effective.isActingAsOther) {
+    const [{ data: owner }, { data: viewer }] = await Promise.all([
+      supabase.from("workouts").select("athlete_id, program_id").eq("id", params.workoutId).eq("group_id", params.groupId).maybeSingle(),
+      supabase.from("group_memberships").select("role").eq("group_id", params.groupId).eq("profile_id", user.id).maybeSingle(),
+    ]);
+    if (viewer?.role === "coach" && owner) {
+      let clientId = (owner.athlete_id as string | null) ?? null;
+      if (!clientId && owner.program_id) {
+        const { data: program } = await supabase.from("programs").select("athlete_id").eq("id", owner.program_id).maybeSingle();
+        clientId = (program?.athlete_id as string | null) ?? null;
+      }
+      if (clientId && clientId !== user.id) redirect(`/groups/${params.groupId}/athletes/${clientId}/log/${params.workoutId}`);
+    }
+  }
   let actingAsFullName: string | null = null;
   if (effective.isActingAsOther) {
     const { data: profile } = await supabase

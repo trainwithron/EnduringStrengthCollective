@@ -18,6 +18,8 @@ export async function GET(request: Request) {
     .filter((id) => UUID.test(id))
     .slice(0, MAX_CHART_PROGRAMS);
   if (ids.length === 0) return NextResponse.json({ visuals: {} });
-  const visuals = await computeProgramCardVisuals(supabase, ids, user.id);
+  // Whose exercise library names the categories: the group's coach on a client's Home or Calendar (read through the signer's own row security), else the signed-in coach.
+  const coach = new URL(request.url).searchParams.get("coach") ?? "";
+  const visuals = await computeProgramCardVisuals(supabase, ids, UUID.test(coach) ? coach : user.id);
   return NextResponse.json({ visuals: Object.fromEntries(visuals) }, { headers: { "cache-control": "private, no-store" } });
 }

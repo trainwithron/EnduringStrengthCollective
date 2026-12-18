@@ -6,6 +6,7 @@ import { LayoutGrid } from "lucide-react";
 import { createBrowserClient } from "@/lib/supabase/client";
 import { ProgramCardVisual } from "@/components/coach/desktop/program-card-visual";
 import type { ProgramCardVisualData } from "@/lib/program-card-data";
+import { useProgramCharts } from "@/components/coach/desktop/program-charts-loader";
 
 export interface AthleteProgramCard {
   id: string;
@@ -17,12 +18,19 @@ export interface AthleteProgramCard {
 export function ProgramCardList({
   groupId,
   programs,
-  visualsByProgramId = {},
+  visualsByProgramId: givenVisuals = {},
+  chartProgramIds = [],
+  coachId,
 }: {
   groupId: string;
   programs: AthleteProgramCard[];
   visualsByProgramId?: Record<string, ProgramCardVisualData>;
+  // The cards whose charts are asked for after the page has shown (Dec 17); they appear when they arrive.
+  chartProgramIds?: string[];
+  coachId?: string | null;
 }) {
+  const fetchedVisuals = useProgramCharts(chartProgramIds, coachId);
+  const visualsByProgramId = { ...givenVisuals, ...fetchedVisuals };
   return (
     <div className="grid grid-cols-2 gap-3">
       {programs.map((p) => (
